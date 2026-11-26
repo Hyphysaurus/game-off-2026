@@ -328,6 +328,8 @@ namespace ShiftJam
             _heightShare = Mathf.Lerp(_heightShare, wantShare, ease);
             // The wide view keeps its own field of view (toy or kid); a weapon out and aim each have theirs, at either size.
             fov = Mathf.Lerp(Mathf.Lerp(fov, settings.armedFieldOfView, _armedView), settings.aimFieldOfView, _aimView);
+            // On the glider the view widens with speed, most in a dive (GlideSettings > Juice; eased by the glider, 0 off it).
+            if (_glider != null) fov += _glider.ViewWiden;
 
             Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
             Quaternion heading = Quaternion.Euler(0f, _yaw, 0f);
@@ -372,6 +374,10 @@ namespace ShiftJam
             // a shake still running (thrown out of a wreck) dies away on foot too; tilt only while a wall or the blend
             // from the car decides where the camera is
             bool free = _leave <= 0f && distance >= wanted - 1e-4f;
+            // On the glider the view rolls a little into a turn (GlideSettings > Juice > Camera Roll): about the view's own
+            // axis, after the place is found, so it moves nothing and is never against a wall.
+            float roll = _glider != null ? _glider.ViewRoll : 0f;
+            if (roll != 0f) rotation *= Quaternion.Euler(0f, 0f, roll);
             AddShake(ref position, ref rotation, scale, free ? settings.collisionRadius * scale : 0f, dt);
             transform.SetPositionAndRotation(position, rotation);
             // Inside the player's own body? Measured to the body's middle line, feet to the top of the capsule.

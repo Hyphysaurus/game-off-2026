@@ -24,8 +24,9 @@ namespace ShiftJam
     {
         public const string ResourceName = "ClothSettings";
 
-        /// <summary>What a ClothDresser dresses: a curtain (held at the top of its model) or a flag (held at its pole).</summary>
-        public enum ClothKind { Curtain, Flag }
+        /// <summary>What a ClothDresser dresses: a curtain (held at the top of its model), a flag (held at its pole) or the bed's
+        /// skirt (D-0251: held along its top edge under the bed's frame).</summary>
+        public enum ClothKind { Curtain, Flag, Skirt }
 
         /// <summary>Which points of a model are held still: those within Hold Distance of its top (a curtain hangs from its
         /// rod), or of its pole (the upright line through the model's own pivot: a flag flies from its pole).</summary>
@@ -123,6 +124,16 @@ namespace ShiftJam
             windInfluence = 1f, windFrequency = 1f, windTurbulence = 1f, shotPoke = 60f,
         };
 
+        [Header("The bed's skirt (D-0251: drapes on the bed's open sides, the monsters' way in left open)")]
+        [Tooltip("The numbers of the bed's skirt: script-made panels of cloth held along their top edge under the bed's frame. Heavier and stiffer than the curtain's cord, so it hangs and only sways where the toy, the kid or a dart pushes it.")]
+        public Kind skirt = new Kind
+        {
+            hold = HoldFrom.Top, holdDistance = 0.6f, joinPieces = 0f, unitsPerMetre = 50f,
+            gravity = 6f, damping = 0.2f, stretchStiffness = 1f, bendStiffness = 0.5f, shapeKeep = 0.3f, shapeKeepAtEnd = 0.15f,
+            tetherSquash = 0.3f, thickness = 0.02f, limitSpeed = true, speedLimit = 2.5f, edgeCollision = true, friction = 0.1f,
+            windInfluence = 0.3f, windFrequency = 1f, windTurbulence = 1f, shotPoke = 25f,
+        };
+
         [Header("Places: each place's breeze and switches")]
         [Tooltip("One row a place, found by its id. A ClothDresser whose place is not on the list moves, with no breeze.")]
         public Place[] places = DefaultPlaces();
@@ -163,6 +174,7 @@ namespace ShiftJam
             new Place { id = "Downstairs", on = true, breeze = 0.5f, gusts = 1f, offWhenFar = true },
             new Place { id = "PlayroomFort", on = true, breeze = 3f, gusts = 1f },
             new Place { id = "TanFort", on = true, breeze = 3f, gusts = 1f },
+            new Place { id = "BedSkirt", on = true, breeze = 0f, gusts = 0f },   // D-0251: no breeze under the bed: it moves when pushed
         };
 
         /// <summary>Goes up by one each time the asset is changed in the Inspector (in Play too): every cloth then fits itself
@@ -191,7 +203,7 @@ namespace ShiftJam
         }
 
         /// <summary>The numbers of a kind.</summary>
-        public Kind For(ClothKind kind) => kind == ClothKind.Flag ? flag : curtain;
+        public Kind For(ClothKind kind) => kind == ClothKind.Flag ? flag : kind == ClothKind.Skirt ? skirt : curtain;
 
         /// <summary>The place with this id, or null.</summary>
         public Place Find(string id)

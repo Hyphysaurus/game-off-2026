@@ -57,6 +57,28 @@ MonoBehaviour:
     windFrequency: 1
     windTurbulence: 1
     shotPoke: 60
+  skirt:
+    on: 1
+    hold: 0
+    holdDistance: 0.6
+    joinPieces: 0
+    unitsPerMetre: 50
+    gravity: 6
+    damping: 0.2
+    stretchStiffness: 1
+    bendStiffness: 0.5
+    shapeKeep: 0.3
+    shapeKeepAtEnd: 0.15
+    tetherSquash: 0.3
+    thickness: 0.02
+    limitSpeed: 1
+    speedLimit: 2.5
+    edgeCollision: 1
+    friction: 0.1
+    windInfluence: 0.3
+    windFrequency: 1
+    windTurbulence: 1
+    shotPoke: 25
   places:
   - id: Bedroom
     on: 1
@@ -90,6 +112,13 @@ MonoBehaviour:
     on: 1
     breeze: 3
     gusts: 1
+    turn: 0
+    tilt: 0
+    offWhenFar: 0
+  - id: BedSkirt
+    on: 1
+    breeze: 0
+    gusts: 0
     turn: 0
     tilt: 0
     offWhenFar: 0

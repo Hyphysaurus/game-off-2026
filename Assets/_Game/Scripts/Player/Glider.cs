@@ -10,7 +10,8 @@ namespace ShiftJam
     /// motor sinks at a fixed rate and the stick steers (GlideSettings); the fall rule reads the landing speed (D-0096), so
     /// a glide lands soft by itself. It goes through the house's doors (HouseCarry), is not saved (Continue and New Game
     /// start without it), and in the Workshop, his sandbox, it is yours from the start. Added to every shifting player by
-    /// the Shifter: nothing to place.
+    /// the Shifter: nothing to place. How it feels (the snap open, the view widening with speed, the wing-tip trails, the
+    /// flutter, the landing's squash and dust) is GlideJuice, which this adds; it changes nothing of the flight.
     /// </summary>
     [RequireComponent(typeof(PlayerMotor))]
     public sealed class Glider : MonoBehaviour
@@ -28,6 +29,7 @@ namespace ShiftJam
         private Quaternion _modelRot; private Vector3 _modelPos; private bool _modelHeld;
         private float _bank, _pitch, _lastYaw;
         private AudioSource _wind, _cue;
+        private GlideJuice _juice;
         private readonly RaycastHit[] _hits = new RaycastHit[8];
 
         /// <summary>The player has a glider: taken from the desk, carried through a door, or the Workshop's.</summary>
@@ -36,6 +38,10 @@ namespace ShiftJam
         public bool Gliding { get; private set; }
         /// <summary>The camera's pull-back share while gliding.</summary>
         public float PullBack => _settings != null ? _settings.cameraPullBack : 0f;
+        /// <summary>Degrees the camera widens its view by now: more with speed, most in a dive (GlideJuice; 0 = none).</summary>
+        public float ViewWiden => _juice != null ? _juice.ViewWiden : 0f;
+        /// <summary>Degrees the camera rolls into a turn now: the plane's bank, scaled to Camera Roll (0 = none).</summary>
+        public float ViewRoll => _settings != null && _settings.juiceOn && _settings.bankDegrees > 0f ? _bank / _settings.bankDegrees * _settings.cameraRoll : 0f;
         public GlideSettings Settings => _settings;
         /// <summary>Where and when the last glide opened (the play log reads them).</summary>
         public Vector3 OpenedAt { get; private set; }
@@ -49,6 +55,8 @@ namespace ShiftJam
             _motor = GetComponent<PlayerMotor>();
             TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation);
             _free = SceneManager.GetActiveScene().name == TitleMenu.WorkshopScene;   // his sandbox: yours from the start
+            _juice = GetComponent<GlideJuice>();   // plain form for Fast Script Reload
+            if (_juice == null) _juice = gameObject.AddComponent<GlideJuice>();
         }
 
         private void OnEnable()
@@ -117,10 +125,30 @@ namespace ShiftJam
             if (_animation != null) _animation.Ride(true);
             Vector3 v = _motor.Velocity;
             _lastYaw = new Vector2(v.x, v.z).sqrMagnitude > 1e-6f ? Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg : transform.eulerAngles.y;
+            FallToForward(v);
             PlayCue(_settings.open);
+            if (_settings.juiceOn) PlayCue(_settings.openWhoosh);
             EnsureSound();
             if (_wind != null && _wind.clip != null && !_wind.isPlaying) _wind.Play();
+            if (_juice != null) _juice.Opened();
             GameEvents.RaiseGlideChanged(this, true);
+        }
+
+        /// <summary>Opened mid-fall, a share of the fall becomes forward speed (Open Fall To Forward): a late open off a bed
+        /// bursts away instead of stopping dead in the air. Added along the flight (the facing if there is none), never past
+        /// the dive's top speed; the motor's glide then bleeds the extra off at Slow Down, as after a ring. Through Knock,
+        /// as the BoostPad's push on a glider is: it only adds sideways speed when there is no upward part.</summary>
+        private void FallToForward(Vector3 velocity)
+        {
+            float scale = Mathf.Max(1e-4f, _motor.Scale);
+            float fall = Mathf.Max(0f, -velocity.y / scale);
+            if (fall <= 0f || _settings.openFallToForward <= 0f) return;
+            Vector3 flat = new Vector3(velocity.x, 0f, velocity.z) / scale;
+            Vector3 heading = flat.sqrMagnitude > 1e-4f ? flat.normalized : Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            if (heading.sqrMagnitude < 0.5f) return;
+            float top = _settings.glideSpeed * Mathf.Max(1f, _settings.diveSpeed);
+            float add = Mathf.Min(fall * _settings.openFallToForward, Mathf.Max(0f, top - flat.magnitude));
+            if (add > 0f) _motor.Knock(heading * (add * scale));
         }
 
         /// <summary>Closes the plane from outside (the Dart Line latching on, D-0109), as a Jump in the air does.</summary>
@@ -136,8 +164,10 @@ namespace ShiftJam
             if (_motor != null) _motor.Glide = null;
             if (_rig != null) _rig.gameObject.SetActive(false);
             if (_animation != null) _animation.Ride(false);
+            Transform rider = why == "landed" ? _model : null;   // the landing's squash, before the body is let go
             if (!ease) { _bank = _pitch = 0f; ReleaseModel(); }
             if (!silent && _settings != null) PlayCue(_settings.fold);
+            if (_juice != null) _juice.Folded(rider);
             GameEvents.RaiseGlideChanged(this, false);
         }
 
@@ -181,13 +211,16 @@ namespace ShiftJam
                 wantPitch = Mathf.Clamp(path * _settings.pitchShare, -_settings.maxPitch, _settings.maxPitch);
             }
             _lastYaw = yaw;
-            if (!Gliding && !_modelHeld) return;
+            // Folded with no body found to tilt: nothing eases back, so the bank is dropped here (the camera's roll reads it).
+            if (!Gliding && !_modelHeld) { _bank = _pitch = 0f; return; }
             float k = 1f - Mathf.Exp(-(Gliding ? 6f : 14f) * dt);
             _bank = Mathf.Lerp(_bank, wantBank, k);
             _pitch = Mathf.Lerp(_pitch, wantPitch, k);
             if (!Gliding && Mathf.Abs(_bank) < 0.3f && Mathf.Abs(_pitch) < 0.3f) { _bank = _pitch = 0f; ReleaseModel(); return; }
             Quaternion tilt = Quaternion.Euler(_pitch, 0f, _bank);
-            if (_rig != null && Gliding) _rig.rotation = Quaternion.Euler(0f, yaw, 0f) * tilt;
+            // The paper's flutter (GlideJuice) rolls the plane only: the rider stands steady on a shivering sheet.
+            float flutter = _juice != null ? _juice.Flutter : 0f;
+            if (_rig != null && Gliding) _rig.rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(_pitch, 0f, _bank + flutter);
             if (_plane != null) _plane.localPosition = _planeBase - _settings.rideOffset;   // live: the rider against the plane
             TiltModel(Gliding ? tilt * Quaternion.Euler(_settings.rideLean, 0f, 0f) : tilt);
         }
@@ -241,6 +274,7 @@ namespace ShiftJam
             _planeBase = new Vector3(-mid.x, _settings.sinkIn * length - deck, _settings.standBack * length - mid.z);
             t.localPosition = _planeBase;
             _plane = t;
+            if (_juice != null) _juice.Rigged(_rig, BoundsIn(t, _rig));   // the wing tips, for the trails
         }
 
         /// <summary>The highest point of the plane's meshes within <paramref name="half"/> of (x, z), in the rig's space

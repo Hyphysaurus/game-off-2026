@@ -154,8 +154,17 @@ namespace ShiftJam
             _shiftRow.Bar.Show(charges * each, PixelKit.Cyan, PixelKit.OffCell);
             bool any = charges > 0;
             Color label = any ? PixelKit.Cyan : PixelKit.QuietText;
-            if (_shiftRow.Label.color != label) _shiftRow.Label.color = label;
             Color icon = new Color(1f, 1f, 1f, any ? 1f : 0.55f);
+            if (ShiftMoments.Danger)
+            {
+                // A shrink now would break the toy (D-0251): the row flashes the warning colour.
+                ShiftMomentsSettings ms = ShiftMomentsSettings.Load();
+                bool lit = Mathf.Repeat(Time.unscaledTime * ms.warnFlashes, 1f) < 0.5f;
+                label = lit ? ms.warnColour : PixelKit.QuietText;
+                icon = lit ? ms.warnColour : new Color(1f, 1f, 1f, 0.55f);
+                _shiftRow.Bar.Show(charges * each, lit ? ms.warnColour : PixelKit.Cyan, PixelKit.OffCell);
+            }
+            if (_shiftRow.Label.color != label) _shiftRow.Label.color = label;
             if (_shiftRow.Icon.color != icon) _shiftRow.Icon.color = icon;
         }
 

@@ -97,6 +97,13 @@ namespace ShiftJam
 
         /// <summary>The landing speed a free fall from Fatal Fall Height reaches under the motor's own gravity, own units a
         /// second (about 26.5 for 14 at gravity 25). 0 with the rule off.</summary>
+        /// <summary>A toy landing as fast as a free fall from this high (own units) goes back (0 = the rule is off).</summary>
+        public float FatalFallHeight => fatalFallHeight;
+
+        /// <summary>Raised when the fall rule sends this player back (before the black cut): the toy's line after a shrink in
+        /// the air broke it (ShiftMoments, D-0251).</summary>
+        public event System.Action Fell;
+
         public float FatalLandingSpeed => fatalFallHeight > 0f && _motor != null ? Mathf.Sqrt(2f * Mathf.Max(0.01f, _motor.OwnGravity) * fatalFallHeight) : 0f;
 
         private void OnLanded(float landingSpeed)
@@ -104,6 +111,7 @@ namespace ShiftJam
             if (fatalFallHeight <= 0f) return;
             if (kidImmune && _shifter != null && _shifter.Size == ShiftSize.Kid) return;
             if (landingSpeed < FatalLandingSpeed) return;   // softer than a fall from Fatal Fall Height (D-0096)
+            Fell?.Invoke();
             Put();
             onFell?.Invoke();
         }

@@ -13,18 +13,20 @@ MonoBehaviour:
   m_Name: Glide
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GlideSettings
   sinkSpeed: 2.5
-  glideSpeed: 9
+  glideSpeed: 13
   idleShare: 0.55
-  acceleration: 10
-  turnRate: 150
+  acceleration: 18
+  turnRate: 190
   brake: 45
   minOpenHeight: 3
+  openFallToForward: 0.35
+  diveSpeed: 1.8
   planePrefab: {fileID: 2789980745514170244, guid: 928b1e83d1c128d41987975074bf465d, type: 3}
   planeEuler: {x: 0, y: 0, z: 0}
   planeLength: 5.4
   standBack: 0.08
   sinkIn: 0.04
-  bankDegrees: 24
+  bankDegrees: 32
   pitchShare: 0.5
   maxPitch: 18
   cameraPullBack: 0.35
@@ -38,3 +40,26 @@ MonoBehaviour:
     pitchSpread: 0.08
   windLoop: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
   windVolume: 0.35
+  juiceOn: 1
+  openWhoosh:
+    clip: {fileID: 8300000, guid: 95b3b6fd60c500b4aadc02cfeba6e8a8, type: 3}
+    volume: 0.3
+    pitchSpread: 0.08
+  openSquash: 0.3
+  openSquashSeconds: 0.35
+  openKick: 5
+  openKickSeconds: 0.4
+  openShake: 0.08
+  speedFov: 8
+  speedFovResponse: 2.5
+  cameraRoll: 3
+  flutterDegrees: 2.5
+  flutterFrequency: 9
+  trailMaterial: {fileID: 2100000, guid: 1b030f1759839064bb75782be1586675, type: 2}
+  trailAlpha: 0.35
+  trailSeconds: 0.3
+  trailWidth: 0.1
+  landSquash: 0.22
+  landSquashSeconds: 0.35
+  landPuff: {fileID: 1095767987829304, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  landPuffSize: 0.25

@@ -14,22 +14,24 @@ namespace ShiftJam
         [Tooltip("The steady fall while gliding. A free fall of 14 (the fall rule) lands at about 26.5; this lands soft.")]
         public float sinkSpeed = 2.5f;
         [Tooltip("Forward speed with the stick pushed all the way (the toy walks 5.5 and sprints 8).")]
-        public float glideSpeed = 9f;
+        public float glideSpeed = 13f;
         [Range(0f, 1f), Tooltip("Share of the glide speed kept with the stick at rest: a paper plane never stops in the air.")]
         public float idleShare = 0.55f;
         [Tooltip("How fast the forward speed moves toward what the stick asks, own units a second per second.")]
-        public float acceleration = 10f;
+        public float acceleration = 18f;
         [Tooltip("Degrees a second the heading turns toward where the stick points.")]
-        public float turnRate = 150f;
+        public float turnRate = 190f;
         [Tooltip("How fast a faster fall (or a rise) is brought to the sink speed once the glider is open, own units a second per second.")]
         public float brake = 45f;
         [Tooltip("The glider does not open nearer the ground than this (own units): a Jump pressed just before landing stays a jump.")]
         public float minOpenHeight = 3f;
         [Tooltip("Above the glide speed (out of a dive, a ring), speed bleeds off this slowly, own units a second per second: speed carries.")]
         public float slowDown = 3.5f;
+        [Range(0f, 1f), Tooltip("Opened mid-fall, this share of the fall speed becomes forward speed: jump off a bed, open late, and the plane bursts away. Never past the dive's top speed (Glide Speed x Dive Speed); the extra bleeds off at Slow Down like any other. 0 = off.")]
+        public float openFallToForward = 0.35f;
 
         [Header("Dive (hold Sprint) and float (hold Crouch), D-0104")]
-        [Tooltip("Diving: the glide speed times this...")] public float diveSpeed = 1.7f;
+        [Tooltip("Diving: the glide speed times this...")] public float diveSpeed = 1.8f;
         [Tooltip("...and the sink times this.")] public float diveSink = 3.2f;
         [Tooltip("Floating: the glide speed times this...")] public float floatSpeed = 0.5f;
         [Tooltip("...and the sink times this.")] public float floatSink = 0.45f;
@@ -50,7 +52,7 @@ namespace ShiftJam
         [Tooltip("The rider leans into the flight by this, degrees (+ forward). Live.")]
         public float rideLean = 8f;
         [Tooltip("Bank on a turn at the full turn rate, degrees.")]
-        public float bankDegrees = 24f;
+        public float bankDegrees = 32f;
         [Tooltip("The nose follows the flight path by this share of its angle...")]
         public float pitchShare = 0.5f;
         [Tooltip("...and never more than this, degrees.")]
@@ -66,6 +68,48 @@ namespace ShiftJam
         [Tooltip("Played while gliding, louder with speed.")]
         public AudioClip windLoop;
         [Range(0f, 1f)] public float windVolume = 0.35f;
+
+        [Header("Juice (how flying feels, never how it flies)")]
+        [Tooltip("Master switch for everything in this block. Off: the glider looks and sounds as it did before; the flight is the same either way.")]
+        public bool juiceOn = true;
+        [Tooltip("A whoosh under the paper's rustle as the plane opens.")]
+        public CourseSounds.Cue openWhoosh;
+        [Range(0f, 0.6f), Tooltip("The plane snaps open: flattened and widened by this share, then springing back. 0 = off.")]
+        public float openSquash = 0.3f;
+        [Tooltip("...over this many seconds.")]
+        public float openSquashSeconds = 0.35f;
+        [Tooltip("The view kicks wider by this many degrees as the plane opens, then eases back. 0 = off.")]
+        public float openKick = 5f;
+        [Tooltip("...over this many seconds.")]
+        public float openKickSeconds = 0.4f;
+        [Range(0f, 1f), Tooltip("A small shake of the view as the plane opens (1 = the camera's strongest shake). 0 = off.")]
+        public float openShake = 0.08f;
+        [Tooltip("The view widens with speed, by up to this many degrees at the dive's top speed. It grows with the square of the speed, so most of it comes in a dive. 0 = off.")]
+        public float speedFov = 8f;
+        [Tooltip("How quickly the view follows the speed, per second (higher = snappier).")]
+        public float speedFovResponse = 2.5f;
+        [Tooltip("The view rolls into a turn by this many degrees at the full bank. 0 = off.")]
+        public float cameraRoll = 3f;
+        [Tooltip("The paper flutters: a quick small roll of the plane (never the rider), up to about this many degrees at the dive's top speed, less when slower. 0 = off.")]
+        public float flutterDegrees = 2.5f;
+        [Tooltip("How fast the flutter shakes, per second.")]
+        public float flutterFrequency = 9f;
+        [Tooltip("The look of the wing tips' trails (Polygon Arsenal's soft gradient, PolyGradientMirror_ADD). Empty = no trails.")]
+        public Material trailMaterial;
+        [Range(0f, 1f), Tooltip("How visible the wing-tip trails are at the dive's top speed (fainter when slower). 0 = off.")]
+        public float trailAlpha = 0.35f;
+        [Tooltip("How long a trail lasts, seconds.")]
+        public float trailSeconds = 0.3f;
+        [Tooltip("How wide a trail starts, own units (the toy is 1.8 tall); it narrows to nothing at its end.")]
+        public float trailWidth = 0.1f;
+        [Range(0f, 0.6f), Tooltip("Landing out of a glide: the rider squashes by this share, then springs back. 0 = off.")]
+        public float landSquash = 0.22f;
+        [Tooltip("...over this many seconds.")]
+        public float landSquashSeconds = 0.35f;
+        [Tooltip("The dust ring where the feet touch down out of a glide (Polygon Arsenal's SmokeCircleBright). Empty = none.")]
+        public GameObject landPuff;
+        [Tooltip("The dust ring's size: the pack effect's own size times this, times the player's size. 0 = off.")]
+        public float landPuffSize = 0.25f;
 
         public static GlideSettings Load() => Resources.Load<GlideSettings>("Glide");
     }

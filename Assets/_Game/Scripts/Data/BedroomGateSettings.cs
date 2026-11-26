@@ -142,6 +142,52 @@ namespace ShiftJam
         [Tooltip("Under the bed, how far the side stars reach during a sweep, and so the stun (world units): the whole room under the bed. Their shadows are on during a sweep, so the bed still stops the light.")]
         [Min(1f)] public float lampSweepRange = 130f;
 
+        [Header("Under the bed, seen from the room (D-0251, Land Under Bed Dark)")]
+        [Tooltip("D-0251 (his 26 Nov: \"make it pitch black except the glows of the monsters, the gun, a faint glow of the pre-activated sky lamp, and the ammo\"): a shade under the bed (CaveShade, a URP decal) turns every surface there black while the camera is outside; only what glows shows. It fades out as the camera goes under the bed, where the cave's own dark takes over, so a flashlight and the stars still light the floor in there. The player is never shaded. Off = the maker removes it.")]
+        public bool shadeOn = true;
+        [Tooltip("How black it goes with the camera outside (1 = only glows show).")]
+        [Range(0f, 1f)] public float shadeStrength = 1f;
+        [Tooltip("How high over the floor the shade reaches (world units): the bed's underside is 8.6 to 9.8 over the floor.")]
+        [Min(1f)] public float shadeHeight = 10f;
+        [Tooltip("Seconds it takes to fade out as the camera goes under the bed, and back.")]
+        [Min(0.01f)] public float shadeFade = 0.35f;
+        [Tooltip("A skirt of cloth (Magica Cloth, ClothSettings > Skirt) hangs from the bed's frame on each side not against a wall, so the room under the bed is hidden; the monsters' way in (and the gun's line from it) is left open. The toy, the kid and darts push it. Off = the maker removes it.")]
+        public bool skirtOn = true;
+        [Tooltip("The opening left at the monsters' way in: this far either side of it (world units; the cave is 8.5 high).")]
+        [Min(0f)] public float skirtMouthHalf = 8f;
+        [Tooltip("The opening also reaches this far past the dart gun's place along the bed's side, so its glint is seen from the room.")]
+        [Min(0f)] public float skirtGunRoom = 4f;
+        [Tooltip("How far outside the bed's edge the skirt hangs (world units).")]
+        [Min(0f)] public float skirtOut = 0.4f;
+        [Tooltip("The skirt's top over the floor (world units): just under the bed's frame.")]
+        [Min(1f)] public float skirtTop = 10.5f;
+        [Tooltip("The gap between the skirt's hem and the floor (world units).")]
+        [Min(0f)] public float skirtHem = 0.4f;
+        [Tooltip("The spacing of the skirt's cloth points (world units): smaller = smoother folds, more work for the cloth.")]
+        [Min(0.5f)] public float skirtCell = 2.5f;
+        [Tooltip("The skirt's colour over the bed's own fabric (white = the fabric as it is).")]
+        public Color skirtTint = new Color(0.55f, 0.5f, 0.75f);
+        [Tooltip("The ammo under the bed glints by itself now and then (LightGlow, as the gun), so it shows in the dark.")]
+        public bool ammoGlint = true;
+        [Tooltip("The ammo's glint at its brightest (over 1 blooms).")]
+        [ColorUsage(false, true)] public Color ammoGlow = new Color(1.2f, 0.95f, 0.45f);
+        [Tooltip("Its slow glint: this share of its full glow...")]
+        [Range(0f, 1f)] public float ammoIdlePeak = 0.45f;
+        [Tooltip("...every this many seconds...")]
+        [Min(0.5f)] public float ammoIdleEvery = 2.6f;
+        [Tooltip("...lasting this long.")]
+        [Min(0.05f)] public float ammoIdleSeconds = 0.8f;
+        [Tooltip("D-0251 (his \"paper airplane on the bed of course\"): a paper plane (GliderPickup, the glider) lies on the bed, glinting now and then so it is seen: the way down for a toy that shrinks up high. The playroom desk's plane stays too. Off = the maker removes it.")]
+        public bool planeOnBed = true;
+        [Tooltip("How far in from the bed's edge on the step's side (the books and the box the toy climbs) it lies (world units; the toy is 1.8 tall).")]
+        [Min(0f)] public float planeIn = 10f;
+        [Tooltip("The plane's glint at its brightest (over 1 blooms).")]
+        [ColorUsage(false, true)] public Color planeGlow = new Color(0.9f, 1.1f, 1.4f);
+        [Tooltip("Its slow glint: this share of its full glow, every Plane Idle Every seconds for Plane Idle Seconds.")]
+        [Range(0f, 1f)] public float planeIdlePeak = 0.5f;
+        [Min(0.5f)] public float planeIdleEvery = 3f;
+        [Min(0.05f)] public float planeIdleSeconds = 0.9f;
+
         [Header("The maker's layout (Land Bedroom Gate)")]
         [Tooltip("How far out from the bed's mouth, toward the toy box, the gun lies before the snatch (toy units).")]
         [Min(1f)] public float gunOut = 10f;

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aef63ebe6fdbb849af9a7f24129fafa, type: 3}
+  m_Name: ShiftMoments
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ShiftMomentsSettings
+  firstShiftOn: 1
+  firstShiftLine: Wh- WHOA. Why is everything so... small?
+  firstShiftWobble: small
+  firstShiftDelay: 0.4
+  warnOn: 1
+  warnColour: {r: 1, g: 0.22, b: 0.3, a: 1}
+  warnFlashes: 4
+  fallLineOn: 1
+  fallLine: Too high for a toy... that paper plane on the bed could float me down.
+  fallLineWobble: float
+  fallLineWindow: 4
+  fallLineDelay: 0.8
+  bedHintOn: 1
+  bedLine: I'm way too big to fit under there. I need to shift back down.
+  bedLineWobble: shift
+  bedHintRadius: 45

@@ -51,6 +51,8 @@ namespace ShiftJam
             if (!TryGetComponent(out ShiftEndBolts _)) gameObject.AddComponent<ShiftEndBolts>();
             // So does the paper-plane glider (D-0095), on a player that has a motor to fly.
             if (GetComponent<PlayerMotor>() != null && GetComponent<Glider>() == null) gameObject.AddComponent<Glider>();   // plain form for Fast Script Reload
+            // And the toy's moments round shifting (D-0251): the first shift's line, the shrink-in-the-air warning.
+            if (GetComponent<PlayerMotor>() != null && GetComponent<ShiftMoments>() == null) gameObject.AddComponent<ShiftMoments>();
             Size = startSize;
             Scale = ScaleOf(Size);
             Apply(Scale);

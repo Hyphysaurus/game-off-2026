@@ -4578,3 +4578,44 @@
   (5) The objective card's "0 / 3" and its chart rule ran past a narrower card's frame (its rows were always laid at the
   card's widest): the rows now span the card as sized. Compiled outside, landed in his open editor, no errors.
   **NOT PLAYED.**
+
+- **D-0251 (26 Nov 2026, 13:5x) Under the bed dark from the room, a skirt, a plane on the bed, and the toy's shift
+  moments.** His 26 Nov asks: "from OUTSIDE the bed ... make it pitch black except the glows of the monsters, the gun, a
+  faint glow of the pre-activated sky lamp, and the ammo"; keep the shrink-in-the-air death and warn ("an incentive to
+  use shift strategically"), a clue toward the glider ("paper airplane on the bed of course"); "it isnt clear that we
+  must SHIFT to regular size" at the bed; "a line for the first shift ... of astonishment and bewilderment"; "fold in
+  Magica cloth". Maker: Shift Jam > House > Land Under Bed Dark (D-0251) (re-run after any Room rebuild).
+  - Why the room under the bed read lit: the scene's Trilight ambient (intensity 1) reaches everywhere, MoonFill (1800,
+    no shadows) shines through the bed, EntryLight (1200, under the floor, no shadows) lights the bed's underside, and
+    UnderBedDark (D-0155) dims only while the CAMERA is inside it.
+  - CaveShade: a URP decal pointing down over the bed's footprint (+0.3), 10 deep, black colour: surfaces there show
+    only what glows (emission). It fades out while the camera is inside UnderBedDark, so a flashlight and the stars
+    still light the floor in there. Shades only rendering layer 1 "Cave Shade" (new, TagManager), given at Play's start
+    to renderers in its box and every monster, never a player; Decal Layers turned on in PC and Mobile renderers.
+    A decal-only approach (always on) was dropped: it would have blacked out the flashlight and the stars inside too.
+  - BedSkirt: 4 Magica cloth panels (ClothSettings > Skirt, a new kind; place BedSkirt, no breeze) on the west, north
+    and south sides (east is against the wall), script-made meshes under Art/Bedroom, the bed's own Sofa fabric copied
+    two-sided and tinted. Open at the way in: z -28.0 to -4.4 (the mouth at -20, the gun at -8.4). No colliders.
+  - The ammo under the bed and a new paper plane on the bed glint by themselves (emissive copies AmmoGlint.mat,
+    PaperPlaneGlint.mat + LightGlow idle glint). The plane: a GliderPickup on the mattress (top 21.5) 10 in from the
+    edge by the StepBox; the playroom desk's plane stays.
+  - ShiftMoments (added to every player by Shifter; words on Resources/ShiftMoments, PLACEHOLDERS): the first shift's
+    line ("Wh- WHOA. Why is everything so... small?", "small" wobbling); while the kid is in the air with a shift ready
+    and no plane and a shrink would drop the toy past Respawn's Fatal Fall Height (an air shift keeps the body's middle,
+    D-0094: the toy starts ~30 up, the limit is 12), the status panel's shift row flashes red; the first time such a
+    shrink breaks the toy, a line points at the plane on the bed. BedHint at the way in: the kid within 45 says once
+    "I'm way too big to fit under there. I need to shift back down." Respawn gains Fell (event) and FatalFallHeight.
+  - Checked in edit mode (stills, shade off/on): the skirt hides the room under the bed from the side; through the way
+    in it reads dark. Speckles of carpet shine show at grazing angles (the decal leaves the surface's shine).
+    The star lamp's glow was left as it was: from the room only its dome shows. **NOT PLAYED.**
+
+- **D-0252 (26 Nov 2026, 13:5x) The glider: faster, and juice.** His "the glider movement" + "any other feel and
+  juice effects". Glide.asset: glide speed 9 -> 13 (the toy sprints 8), acceleration 10 -> 18, turn 150 -> 190, bank
+  24 -> 32, dive x1.8 (top 23.4). New: Open Fall To Forward 0.35 (opening mid-fall turns a share of the fall into forward
+  speed, capped at the dive top, through motor.Knock). Juice (GlideSettings > Juice, master Juice On; GlideJuice.cs, two
+  Feel players built in code): opening whoosh (GameBurp SWIPE Whoosh 01) on the paper cue, a squash-and-stretch, a view
+  kick and shake on this player's own rig (not Feel's camera shake: in a party it would shake every view); the view
+  widens with speed (8 deg at the dive top) and rolls 3 deg into turns (ShoulderCamera reads Glider.ViewWiden/ViewRoll);
+  paper flutter on the plane; wingtip trails (Polygon Arsenal PolyGradientMirror_ADD); landing squash and a dust ring
+  (Polygon Arsenal SmokeCircleBright). Not built: screen-edge speed lines (no pack has one). Fixed beside it: folding
+  with no body to tilt left the bank stuck. Polygon Arsenal and _Imports are git-ignored (as D-0248). **NOT PLAYED.**

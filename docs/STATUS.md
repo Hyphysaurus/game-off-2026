@@ -2,6 +2,20 @@
 
 Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end.
 
+## 26 Nov 2026 13:5x — CARDS FIXED (D-0250), UNDER THE BED DARK + SKIRT + PLANE ON BED + SHIFT MOMENTS (D-0251), GLIDER FASTER + JUICE (D-0252). NOT PLAYED.
+- **HIS TEST:** (1) the HUD cards: one pink outline, "SHIFT" inside the panel, empty shift cells visible, "0 / 3" inside
+  the card. (2) From the bedroom floor, look at the bed: a skirt on three sides; through the way in only glows (eyes,
+  gun, ammo, lamp dome); go under as the toy: the dark lifts to the cave's own dark. (3) First shift: the toy's line.
+  (4) As the kid, jump: the SHIFT row flashes red; shrink anyway: the toy breaks, then the line about the plane on the
+  bed. (5) The kid near the bed's way in: the "too big" line. (6) Take the plane on the bed, glide: faster, whoosh,
+  trails, view widens in a dive, dust on landing.
+- **Off switches:** BedroomGateSettings > Shade On / Skirt On / Ammo Glint / Plane On Bed (re-run Land Under Bed Dark);
+  ShiftMoments asset > each line's On, Warn On; Glide.asset > Juice On; ClothSettings > Skirt On.
+- **Left dirty, NOT committed:** DartGunGlint.mat (lost _EMISSION again) and Data/ShiftWarp.mat (written during Play):
+  restore with `git checkout --` (my checkout was blocked by the auto-mode guard).
+- **Open question for him:** the BedFlashlight lying under the bed has its beam on; its glowing cone shows through the
+  way in. Keep it (it guides the toy) or have it off until picked up?
+
 ## 26 Nov 2026 01:5x — THE PIXEL HUD (D-0243) LANDED; THE DEMO REEL FILMED AND CUT (D-0242). NOT PLAYED.
 - **HIS TEST:** play: the status panel bottom right (HP and SHIFT cells), pixel slots bottom left, the key-glyph
   footer bottom centre (never over the slots), pixel toasts and speech cards, the objective card, Tab for the sticker

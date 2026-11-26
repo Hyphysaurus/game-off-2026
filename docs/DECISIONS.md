@@ -4693,3 +4693,14 @@
   the monster or the gun (the burst toy box), rises in View Lift Step 4 steps up to View Lift Most 40 to the first clear
   height (never into a ceiling), settling over 0.25 s; once the gun is past the bed's mouth the height is held (the bed
   hides them on purpose). Off: BedroomGateSettings > View Keeps Monster. **NOT PLAYED.**
+
+- **D-0260 (26 Nov 2026, 15:2x) Three hearts; his graffiti SHIFT on the bedroom wall.** His "we should start with three
+  [hearts], Zelda Style": Resources/StatusHud > HP Per Heart 33.33 (a third of the player's 100), so 3 hearts with the
+  same health and the same monster damage (quarters are 8.3 HP; the 50 shield shows as 1.5 lilac hearts). Lowering
+  health to 60 instead would make every hit nearly twice as hard: not done. His "lets add our GRAFFITI VERSION (SHIFT)
+  ... as a decal in game in the bedroom": Room/Bedroom/GraffitiShift (D-0260), a URP decal of his drawing
+  (Resources/Titles/title_shift_wide.png, Art/Bedroom/GraffitiShift.mat) 90 x 41.9 on the east wall over the bed, its
+  middle at 72 high (the bed is 40). Lit by the room like paint (dim while the room is dark). Placed straight into the
+  saved scene, not by a maker: a CourseBuilder rebuild of Room would drop it. Also: the SHIFTBOX the user wants is the
+  PIXEL rift candy title (D-0189), not his graffiti: the graffiti SHIFTBOX drafts in Dev\Claude outputs\shiftbox-title
+  are not used. **NOT PLAYED.**

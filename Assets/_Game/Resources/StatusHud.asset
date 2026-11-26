@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StatusHud
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StatusHudSettings
   heartsOn: 1
-  hpPerHeart: 20
+  hpPerHeart: 33.333332
   heartsPerRow: 10
   heartPixels: 2
   heartGap: 1

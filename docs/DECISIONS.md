@@ -4682,3 +4682,14 @@
   "Wait... I can feel it buzzing in me. Can I shift back and forth whenever I want?" (PLACEHOLDER; ShiftMoments, after
   the first-growth lines and the snatch) and the orbs pulse 5 s with an F / RB key chip; the old order toast ("F / RB
   Shift anywhere...") is gone. Built by a subagent, compiled outside, landed. **NOT PLAYED.**
+
+- **D-0259 (26 Nov 2026, 15:1x) The gun snatch plays on the FIRST growth, and its view keeps the monster in sight.**
+  His "dart gun cinematic only triggers after shifting back" and "the camera MUST always show that monster while it
+  sneaks the gun away, it was SLIGHTLY out of view due to the cardboard box". (1) GunSnatch.Show cleared a waiting start
+  on every save read, and the first growth writes the save at once (its gold star, the first shift's line, the charge's
+  refill): the moment was cancelled every first time and only played on a second growth. Now only going under cancels
+  it. (2) The view (it only turned and zoomed from where the camera stood) now leans toward the monster (View Follow
+  0.5), widens to keep it within View Keep Share 0.75 of the half-view, and when anything solid is between the view and
+  the monster or the gun (the burst toy box), rises in View Lift Step 4 steps up to View Lift Most 40 to the first clear
+  height (never into a ceiling), settling over 0.25 s; once the gun is past the bed's mouth the height is held (the bed
+  hides them on purpose). Off: BedroomGateSettings > View Keeps Monster. **NOT PLAYED.**

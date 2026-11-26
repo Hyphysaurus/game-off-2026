@@ -76,6 +76,8 @@ namespace ShiftJam
         private float _viewAt = -1f, _viewOutAt = -1f;
         private Vector3 _frameAt;
         private float _frameSize;
+        private float _lift, _liftWant, _liftSpeed;   // D-0259: how far the view has risen to see past something in the way
+        private static readonly RaycastHit[] ViewHits = new RaycastHit[16];
 
         /// <summary>True while the moment plays (the maker's report and the console can ask).</summary>
         public bool Playing => _phase == Phase.Moment;
@@ -137,8 +139,11 @@ namespace ShiftJam
         private void Show(Phase phase)
         {
             _phase = phase;
-            _beginAt = -1f;
             bool under = phase == Phase.Under;
+            // D-0259: only going under cancels a start that is waiting. The first growth writes the save straight away (its
+            // gold star, the first shift's line, the charge's refill), every write reads the slot again here, and the old
+            // reset to -1 cancelled the moment each time: it only ever played on the SECOND growth (his 26 Nov report).
+            if (under) _beginAt = -1f;
             if (prop != null)
             {
                 if (!under) PutPropBack();
@@ -372,6 +377,7 @@ namespace ShiftJam
             _frameAt = (gun + mouth) * 0.5f + Vector3.up * 0.5f;
             _frameSize = Vector3.Distance(gun, mouth) + 2f * _s.frameMargin;
             _viewAt = Time.time; _viewOutAt = -1f;
+            _lift = _liftWant = _liftSpeed = 0f;
         }
 
         /// <summary>Turns from the camera's own pose to look at the gun's stretch of floor and zooms to frame it; holds;
@@ -389,12 +395,82 @@ namespace ShiftJam
                 w *= 1f - Smooth(k);
             }
             Vector3 eye = _cam.transform.position;
-            Vector3 to = _frameAt - eye;
+            Vector3 aim = _frameAt;
+            Transform monster = _monster != null ? _monster.transform : null;
+            Vector3 body = monster != null ? MonsterMiddle() : aim;
+            if (_s.viewKeepsMonster)
+            {
+                // D-0259: rise past whatever stands in the way of the monster or the gun (the burst toy box's cardboard),
+                // until the gun has gone under the bed (then the bed hides them on purpose: the height is held).
+                if (_viewOutAt < 0f && monster != null) _liftWant = ClearLift(eye, body);
+                _lift = Mathf.SmoothDamp(_lift, _liftWant * w, ref _liftSpeed, _s.viewLiftSeconds, Mathf.Infinity, Time.deltaTime);
+                eye += Vector3.up * _lift;
+                _cam.transform.position = eye;
+                if (monster != null) aim = Vector3.Lerp(_frameAt, body, _s.viewFollow);
+            }
+            Vector3 to = aim - eye;
             float distance = to.magnitude;
             if (distance < 1e-3f) return;
-            _cam.transform.rotation = Quaternion.Slerp(_cam.transform.rotation, Quaternion.LookRotation(to / distance, Vector3.up), w);
+            Quaternion look = Quaternion.LookRotation(to / distance, Vector3.up);
+            _cam.transform.rotation = Quaternion.Slerp(_cam.transform.rotation, look, w);
             float frame = Mathf.Clamp(2f * Mathf.Atan(_frameSize / (2f * distance * _s.frameShare)) * Mathf.Rad2Deg, _s.minFov, _cam.fieldOfView);
+            if (_s.viewKeepsMonster && monster != null)
+            {
+                // Wide enough that the monster sits within Keep Share of the half-view from the middle (either way).
+                Vector3 local = Quaternion.Inverse(look) * (body - eye);
+                if (local.z > 0.01f)
+                {
+                    float aspect = Mathf.Max(0.1f, _cam.aspect);
+                    float needV = Mathf.Atan(Mathf.Abs(local.y) / local.z) * Mathf.Rad2Deg;
+                    float needH = Mathf.Atan(Mathf.Abs(local.x) / local.z);
+                    float needHv = 2f * Mathf.Atan(Mathf.Tan(needH) / aspect) * Mathf.Rad2Deg * 0.5f;
+                    float need = 2f * Mathf.Max(needV, needHv) / _s.viewKeepShare;
+                    frame = Mathf.Max(frame, Mathf.Min(need, 90f));
+                }
+            }
             _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, frame, w);
+        }
+
+        /// <summary>The snatching monster's middle (its walking capsule's centre), world.</summary>
+        private Vector3 MonsterMiddle()
+        {
+            Transform t = _monster.transform;
+            return t.TryGetComponent(out CharacterController cc) ? t.TransformPoint(cc.center) : t.position + Vector3.up * 0.5f;
+        }
+
+        /// <summary>The least rise (in Lift Step steps, up to Lift Most) from which both the monster and the gun are seen
+        /// with nothing solid between, and the view itself is not inside anything; the most when none is clear.</summary>
+        private float ClearLift(Vector3 eye, Vector3 body)
+        {
+            Vector3 gun = prop != null && prop.gameObject.activeInHierarchy ? prop.position : body;
+            float step = Mathf.Max(0.5f, _s.viewLiftStep);
+            for (float up = 0f; up <= _s.viewLiftMost + 1e-3f; up += step)
+            {
+                Vector3 from = eye + Vector3.up * up;
+                if (up > 0f && Blocked(eye, from)) return Mathf.Max(0f, up - step);   // a ceiling or shelf above: as high as it can go
+                if (!Blocked(from, body) && !Blocked(from, gun)) return up;
+            }
+            return _s.viewLiftMost;
+        }
+
+        /// <summary>Something solid lies between the two points: not the player, the snatching monster, the gun, triggers.</summary>
+        private bool Blocked(Vector3 a, Vector3 b)
+        {
+            Vector3 d = b - a;
+            float far = d.magnitude;
+            if (far < 1e-3f) return false;
+            int n = Physics.RaycastNonAlloc(a, d / far, ViewHits, far, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                Transform hit = ViewHits[i].transform;
+                if (hit == null) continue;
+                if (_monster != null && hit.IsChildOf(_monster.transform)) continue;
+                if (prop != null && hit.IsChildOf(prop)) continue;
+                if (_input != null && hit.IsChildOf(_input.transform)) continue;
+                if (hit.GetComponentInParent<Shifter>() != null) continue;
+                return true;
+            }
+            return false;
         }
 
         private void EndView()

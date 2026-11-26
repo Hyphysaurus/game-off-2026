@@ -101,6 +101,18 @@ namespace ShiftJam
         [Range(0.1f, 1f)] public float frameShare = 0.6f;
         [Tooltip("The narrowest the view may zoom to, degrees (the switch's door turn stops at 18; the gun is toy-sized and the kid looks from far).")]
         [Range(2f, 60f)] public float minFov = 8f;
+        [Tooltip("D-0259 (his 26 Nov: \"the camera MUST always show that monster while it sneaks the gun away, it was SLIGHTLY out of view due to the cardboard box\"): the view follows the monster as well as the gun's stretch of floor, widening if needed to keep it in frame, and when anything solid stands between the view and the monster or the gun, it rises until it sees both. Off = the old view (turns and zooms only, from where the camera is).")]
+        public bool viewKeepsMonster = true;
+        [Tooltip("How far the view leans from the gun's stretch toward the monster (0 = the stretch's middle, 1 = the monster).")]
+        [Range(0f, 1f)] public float viewFollow = 0.5f;
+        [Tooltip("The share of the view's width the monster may come to from the middle before the view widens to keep it in.")]
+        [Range(0.3f, 0.95f)] public float viewKeepShare = 0.75f;
+        [Tooltip("The most the view may rise to see past something in the way (world units; the kid is 63 tall).")]
+        [Min(0f)] public float viewLiftMost = 40f;
+        [Tooltip("The steps it tries rising by, each a look to see if the way is clear (world units).")]
+        [Min(0.5f)] public float viewLiftStep = 4f;
+        [Tooltip("Seconds it takes to rise or settle to the height it wants.")]
+        [Min(0.01f)] public float viewLiftSeconds = 0.25f;
         [Tooltip("Toy units added round the gun's stretch of floor when framing it.")]
         [Min(0f)] public float frameMargin = 2f;
         [Tooltip("A small light on the gun during the moment (from the view's turn to the drop), so it reads in the dark room: its colour.")]

@@ -8,6 +8,9 @@ namespace ShiftJam
     /// 2: burning the darkness off), faster with the beam focused or only when focused, and drains when the light leaves.
     /// What it does is wired in the Inspector to its events, so the same part wakes a core, blinds a soldier (ToySoldier
     /// Dazzle), opens a door, reveals a hidden mark (LightReveal) or glows as it charges (LightGlow).
+    /// D-0254: every one also gets a LightReaction by itself as it wakes (sparkles, wobble, hum, glow pulse, rumble, and a
+    /// pop when full: his "it needs to be clear that its reacting"), reading these same events; nothing to wire. Off:
+    /// LightReactionSettings > React On.
     /// </summary>
     public sealed class LightTarget : MonoBehaviour
     {
@@ -22,11 +25,11 @@ namespace ShiftJam
         [SerializeField, Min(0.01f), Tooltip("Seconds between looks for the beam (not every frame).")] private float interval = 0.05f;
 
         [Header("What it does")]
-        [SerializeField] private UnityEvent onLit;
-        [SerializeField] private UnityEvent onUnlit;
-        [SerializeField, Tooltip("Full: the main reaction (wake a core, blind a soldier, open a door).")] private UnityEvent onFilled;
-        [SerializeField, Tooltip("Back to empty after it was full.")] private UnityEvent onEmptied;
-        [SerializeField, Tooltip("How full, 0 to 1, as it changes (a meter, a glow).")] private UnityEvent<float> onFill;
+        [SerializeField] private UnityEvent onLit = new UnityEvent();
+        [SerializeField] private UnityEvent onUnlit = new UnityEvent();
+        [SerializeField, Tooltip("Full: the main reaction (wake a core, blind a soldier, open a door).")] private UnityEvent onFilled = new UnityEvent();
+        [SerializeField, Tooltip("Back to empty after it was full.")] private UnityEvent onEmptied = new UnityEvent();
+        [SerializeField, Tooltip("How full, 0 to 1, as it changes (a meter, a glow).")] private UnityEvent<float> onFill = new UnityEvent<float>();
 
         private float _nextLook, _focus;
         private bool _wasLit, _full, _spent;
@@ -44,8 +47,31 @@ namespace ShiftJam
         public bool IsLit { get; private set; }
         /// <summary>It filled and has not emptied since.</summary>
         public bool Full => _full;
+        /// <summary>Where the beam must land (D-0254: where its reaction's sparkles start).</summary>
+        public Transform Point => point != null ? point : transform;
 
-        private void Awake() { if (point == null) point = transform; }
+        private void Awake()
+        {
+            if (point == null) point = transform;
+            LightReaction.AddTo(this);   // D-0254: its feel and juice (none with LightReactionSettings > React On off)
+        }
+
+        /// <summary>D-0254: switched off (the star lamp does while it sweeps and rests), it is no longer lit; it looks again
+        /// as soon as it is back on.</summary>
+        private void OnDisable() { IsLit = false; _nextLook = 0f; }
+
+        /// <summary>D-0254: the numbers, for a target made from code at run time (a cave monster's, LightReaction); in a
+        /// scene, set them in the Inspector.</summary>
+        public void Setup(float fill, FocusRule rule, float drain, bool repeat, Transform at, float lookEvery)
+        {
+            fillSeconds = Mathf.Max(0.01f, fill);
+            focus = rule;
+            drainSeconds = Mathf.Max(0f, drain);
+            repeatable = repeat;
+            point = at != null ? at : transform;
+            interval = Mathf.Max(0.01f, lookEvery);
+            _nextLook = 0f;
+        }
 
         private void Update()
         {

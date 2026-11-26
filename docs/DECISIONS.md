@@ -4653,3 +4653,17 @@
   wall (stopped dead, 2-3 rams to knock it down); now at speed 6 or more (top 32) a roaming monster takes its whole
   health through Damageable.Hit (its D-0248 knock-down plays), car and monster stop colliding for 0.75 s, the car keeps
   88% of its speed, and DrivingFeel bumps (shake 0.3, rumble 0.6, thump). Slower: the old ram. **NOT PLAYED.**
+
+- **D-0254 (26 Nov 2026, 14:5x) Shining a light on something makes it react.** His "whenever we shine a light on
+  something ... i want visual, haptic, and tactile, and all kinds of feel and juice, it needs to be clear that its
+  reacting". Every LightTarget gets a LightReaction (LightTarget.Awake; numbers on Resources/LightReaction, master React
+  On): while lit, sparkles (Polygon Arsenal SparkleYellow) that grow toward the beam's spot, a wobble 3 -> 11 Hz on a
+  visual part only (never a collider or physics root; a monster's model root bone), a hum rising 0.75 -> 1.7 in pitch
+  (Playroom Star_Light_Glow_Loop), its LightGlow pulsing faster, pad rumble 0.05 -> 0.35 (LightRumble: one runner, the
+  strongest ask, motors zeroed on unlit/pause/focus loss); on full, a pop (MiniExploHoly + Star_Light_Activate), a light
+  flash, a squash and a camera kick on this PC's player's own rig. Rumble and kick only for this PC's player, when its
+  held light is the beam (or within 80 for a light nobody holds). Monsters: DarkMonster stuns by its own beam count, not
+  a LightTarget, so each roaming monster gets one (same point and timings) for the build-up, and the pop plays on the
+  real stun (GameEvents.MonsterDizzy, the star lamp's sweep too); DarkMonster.cs untouched. LightTarget also clears
+  IsLit on disable (the star lamp's sweeps left it stale). Watch: car headlights (D-0255) are Flashlights too, so a
+  headlight on a target may rumble alongside the driving rumble. **NOT PLAYED.**

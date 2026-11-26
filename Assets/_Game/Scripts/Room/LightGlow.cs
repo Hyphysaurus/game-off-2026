@@ -22,9 +22,20 @@ namespace ShiftJam
         private MaterialPropertyBlock _block;
         private static readonly int Emission = Shader.PropertyToID("_EmissionColor");
         private float _fill, _shown = -1f;
+        private bool _ready;
 
         private void Awake()
         {
+            Ready();
+            Show(Mathf.Max(_fill, Idle()));   // a glow set while it was still hidden is kept (0 otherwise, as before)
+        }
+
+        /// <summary>Its parts and its property block, made once: on Awake, or sooner when Glow On comes first (26 Nov: the gun
+        /// snatch dims its prop's glow at Start while the prop is still hidden, before the prop's Awake has run).</summary>
+        private void Ready()
+        {
+            if (_ready) return;
+            _ready = true;
             if (parts == null || parts.Length == 0) parts = GetComponentsInChildren<Renderer>(true);
             _block = new MaterialPropertyBlock();
             if (keepEmissionOn)
@@ -34,12 +45,12 @@ namespace ShiftJam
                     foreach (Material m in r.sharedMaterials)
                         if (m != null && !m.IsKeywordEnabled("_EMISSION")) m.EnableKeyword("_EMISSION");
                 }
-            GlowOn(0f);
         }
 
         /// <summary>This much of the full glow, 0 to 1 (a LightTarget's On Fill).</summary>
         public void GlowOn(float amount)
         {
+            Ready();
             _fill = Mathf.Clamp01(amount);
             Show(Mathf.Max(_fill, Idle()));
         }

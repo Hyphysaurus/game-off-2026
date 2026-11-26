@@ -4705,7 +4705,7 @@
   PIXEL rift candy title (D-0189), not his graffiti: the graffiti SHIFTBOX drafts in Dev\Claude outputs\shiftbox-title
   are not used. **NOT PLAYED.**
 
-- **D-0258 (26 Nov 2026, 15:4x) Melee juice and feel; the pillow and the baseball bat; a light-dazed monster takes
+- **D-0258 (26 Nov 2026, 15:1x) Melee juice and feel; the pillow and the baseball bat; a light-dazed monster takes
   double.** His "juice and feel polish for melee combat, adding in melee weapons" and "proceed with the combat polish".
   Resources/MeleeFeel (Feel On off = the moves as before). Hit-stop by class (jab 0.04, heavy 0.09, finisher 0.12, home
   run 0.18 s; the attacker only); a knockout slow-mo 0.3x for 0.3 s (offline, MMTimeManager); a press during a hit is
@@ -4722,7 +4722,7 @@
   swing poses of the pillow and bat are guesses; a launched monster can fly through the bed skirt (no collider); the
   bat's tip line is a PLACEHOLDER. Built by a subagent, compiled outside, landed, maker run. **NOT PLAYED.**
 
-- **D-0261 (26 Nov 2026, 15:4x) A woken core stays awake; the charge comes from cores and falls, not stars.** His idea:
+- **D-0261 (26 Nov 2026, 15:1x) A woken core stays awake; the charge comes from cores and falls, not stars.** His idea:
   "waking a core should allow the player to activate it permanently to shift back and forth and grant ONE expendable
   shift charge"; asked whether that is ideal long-term, Claude advised against a charge that only comes once per wake
   (hoarding, a fixed total, soft-locks) and he picked "A": ShiftSettings > Cores Stay Awake (Sleep ignored once woken:
@@ -4731,11 +4731,11 @@
   fall resets still refill. Max charges stays 1. Later (not built): charge containers to raise the max, as heart
   containers. **NOT PLAYED.**
 
-- **D-0262 (26 Nov 2026, 16:0x) The star toast says SHINY!** His "the toast should just say SHINY!" then "add a title and
+- **D-0262 (26 Nov 2026, 15:1x) The star toast says SHINY!** His "the toast should just say SHINY!" then "add a title and
   count as well": ObjectiveSet > Star Toast "SHINY!  {0} / {1}" with the star's own title (Star Toast Title, new: off
   = the words alone). **NOT PLAYED.**
 
-- **D-0264 (26 Nov 2026, 16:2x) The game is SHIFTBOX.** His "yes to the rename" (everywhere) and "rename it fully,
+- **D-0264 (26 Nov 2026, 15:2x) The game is SHIFTBOX.** His "yes to the rename" (everywhere) and "rename it fully,
   there are no meaningful saves yet". Unity product name "Shift Jam Project" -> "SHIFTBOX": the window, the build's name
   and where PlayerPrefs live (HKCU\Software\DefaultCompany\SHIFTBOX), so every save, setting and seen-list starts empty
   (his call). The exe is SHIFTBOX.exe (BuildTools.ExeName, SmokeRun, docs/tools/ship.ps1); build folders keep their
@@ -4743,7 +4743,7 @@
   drops SHIFTBOX; ITCH_PAGE lists the title SHIFTBOX and its B, O, X as AI-assisted. Not renamed on purpose: the shift
   mechanic's words (the SHIFT label by the orbs, key names), the flat zone's S-H-I-F-T letters, folders, the repo,
   namespaces. The menu's pixel title and 3D letters: being built (the Land SHIFTBOX Title maker). **NOT PLAYED.**
-  - **The menu title and start card (16:4x):** the pixel title is SHIFTBOX: his rift-candy SHIFT sheet with B, O, X drawn
+  - **The menu title and start card (15:2x):** the pixel title is SHIFTBOX: his rift-candy SHIFT sheet with B, O, X drawn
     by a Claude script in the same outline, rim, gradient and sweep (SHIFT pixel-identical; the sweep re-timed over the
     wider word, 64 frames, 4 s). `Art/Title/ShiftBoxTitleSprite.png` (7488 x 35, 64 x 117 x 35), `shiftbox_title_idle.anim`
     and `ShiftBoxTitle.controller` (copies of his; his sheet, clip and controller untouched). Maker: Shift Jam > Title >
@@ -4755,7 +4755,7 @@
     pixel, as his). Checked in the editor: 64 slices, the clip's 64 keys all on the new sheet, both images on it. The
     reel's opener is the animated pixel SHIFTBOX too (his pick). **NOT PLAYED.**
 
-- **D-0263 (26 Nov 2026, 16:5x) "SHINY!": a gold star is a moment, with his own star.** His "collecting stars should
+- **D-0263 (26 Nov 2026, 15:2x) "SHINY!": a gold star is a moment, with his own star.** His "collecting stars should
   create a visual pop, use our blend model, we want the Mario 64 or Bananza like ... you got a star!", "by blend i meant
   my own star made in blender", and "vary [the title gradients] across zones". On a gold star (Objectives.AwardStar ->
   StarGot.Celebrate; Resources/StarGot, Celebrate On off = the old toast): 0.3 speed for 0.5 s (MMTimeManager, else

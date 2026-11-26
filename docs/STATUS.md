@@ -2,7 +2,7 @@
 
 Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end.
 
-## 26 Nov 2026 17:0x — THE GAME IS SHIFTBOX; D-0253..D-0264 LANDED. ALL NOT PLAYED.
+## 26 Nov 2026 15:2x — THE GAME IS SHIFTBOX; D-0253..D-0264 LANDED. ALL NOT PLAYED.
 - **Fresh saves:** the product name is now SHIFTBOX, so every save and seen-flag starts empty (his call, D-0264).
 - **HIS TEST, in order:**
   1. Title menu: the pixel SHIFTBOX (flat) and its 8 3D letters (smaller than the old SHIFT: MenuPieces.ShiftBoxPixel).

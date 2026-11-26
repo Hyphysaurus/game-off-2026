@@ -43,7 +43,7 @@ namespace ShiftJam
         }
 
         private void OnEnable() { GameEvents.UseRefused += OnUseRefused; }
-        private void OnDisable() { GameEvents.UseRefused -= OnUseRefused; if (_footerGroup != null) _footerGroup.alpha = 0f; }
+        private void OnDisable() { GameEvents.UseRefused -= OnUseRefused; if (_footerGroup != null) _footerGroup.alpha = 0f; PixelKit.FooterTop = 0f; }
         private void OnDestroy() { if (_footer != null) Destroy(_footer); }
 
         private void OnUseRefused(Interactor who, string why)
@@ -136,7 +136,7 @@ namespace ShiftJam
             bool covered = PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen;
             float alpha = covered || !_panel.gameObject.activeSelf ? 0f : 1f;
             if (_footerGroup.alpha != alpha) _footerGroup.alpha = alpha;
-            if (alpha <= 0f) return;
+            if (alpha <= 0f) { PixelKit.FooterTop = 0f; return; }   // hidden: the speech card need not keep above it
 
             // Between the hotbar's right edge and the status panel's left edge, as near the middle as it fits; over both
             // when the room between is too narrow for it.
@@ -155,6 +155,7 @@ namespace ShiftJam
                 y = Mathf.Max(PixelKit.HotbarTop, PixelKit.StatusTop, PixelKit.Edge) + Clear;
             }
             var at = new Vector2(Mathf.Round(x), Mathf.Round(y));
+            PixelKit.FooterTop = at.y + _panel.sizeDelta.y;   // its top edge: the toy's speech card keeps above it (26 Nov)
             float t = Time.unscaledTime - _changedAt;
             float shake = _shaking && t < ShakeSeconds ? Mathf.Sin(t * 60f) * ShakeWidth * (1f - t / ShakeSeconds) : 0f;
             Vector2 now = new Vector2(at.x + Mathf.Round(shake), at.y);

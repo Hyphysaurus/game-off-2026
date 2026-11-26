@@ -51,6 +51,16 @@ namespace ShiftJam
         [Tooltip("The title and pause menus' slab words and their button-prompt footer in the pixel font too (bold). Unticked: the menus keep TextMesh Pro's own font while the HUD is pixel. Only when the menu model's own Font is empty. Read when a slab's words are first made.")]
         public bool menuWords = true;
 
+        [Header("The toy's speech card (his 26 Nov ask: larger, bolder, lower)")]
+        [Range(8, 48), Tooltip("The toy's spoken line's size when it fits on one line; a longer line wraps one sharp size smaller. The pixel font is sharp at 16, 24 and 32. 24 = as first made (D-0243).")]
+        public int speechSize = Huge;
+        [Range(0f, 8f), Tooltip("Bolder in the same font: the line is drawn twice, this many pixels apart (at 1080 high). Half a font pixel (2 at size 32) thickens the letters without filling in their gaps. 0 = drawn once, as first made.")]
+        public float speechHeavier = 2f;
+        [Tooltip("The speech card sits low in the middle of the screen, above the key prompts, the newest line lowest with its tail pointing up at the toy, older lines rising above it. Unticked: at the top, as first made.")]
+        public bool speechAtBottom = true;
+        [Min(0f), Tooltip("How far above the screen's bottom the lowest speech card sits (pixels at 1080 high). It also keeps clear of the key prompts, and of the hotbar and the status panel when a wide line reaches over them.")]
+        public float speechBottom = 96f;
+
         // ---------- the palette (his menu's own colours, MenuModel and his mockup) ----------
 
         public static readonly Color Ink = Hex(0x0A0812), Fill = Hex(0x37125C), Deep = Hex(0x492393), Purple = Hex(0xB24DFF);
@@ -105,14 +115,15 @@ namespace ShiftJam
 
         /// <summary>Where the bottom-left hotbar reaches while it shows (its right edge from the screen's left, its top over
         /// the bottom; both 0 while hidden), and the bottom-right status panel's (its width with the edge, its top), canvas
-        /// pixels: the key prompt footer keeps clear of both. Set by those HUDs when they change.</summary>
-        public static float HotbarRight, HotbarTop, StatusWide, StatusTop;
+        /// pixels: the key prompt footer keeps clear of both. Set by those HUDs when they change. FooterTop: the footer's top
+        /// edge while it shows (0 hidden): the toy's speech card keeps above it (26 Nov).</summary>
+        public static float HotbarRight, HotbarTop, StatusWide, StatusTop, FooterTop;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _loaded = null; _looked = false; _regular = _bold = null;
-            HotbarRight = HotbarTop = StatusWide = StatusTop = 0f;
+            HotbarRight = HotbarTop = StatusWide = StatusTop = FooterTop = 0f;
         }
 
         /// <summary>Resources/PixelKit, or null (the pixel look is off).</summary>

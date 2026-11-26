@@ -20,3 +20,7 @@ MonoBehaviour:
   healthLabel: HP
   shiftLabel: SHIFT
   menuWords: 1
+  speechSize: 32
+  speechHeavier: 2
+  speechAtBottom: 1
+  speechBottom: 96

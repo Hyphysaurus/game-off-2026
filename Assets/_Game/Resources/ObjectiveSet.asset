@@ -422,7 +422,7 @@ MonoBehaviour:
   slotStarsFormat: '{0} / {1} stars'
   zones:
   - id: bedroom
-    title: Bedroom
+    title: Monsters Under the Bed
     room: Bedroom
     order: 0
     scene: Greybox

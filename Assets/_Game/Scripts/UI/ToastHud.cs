@@ -53,6 +53,13 @@ namespace ShiftJam
         private const float PixSayPadX = 26f, PixTail = 14f, PixQuietAlpha = 0.72f, PixCardPadX = 48f, PixCardPadY = 20f;
         private static readonly Color SayInk = new Color32(0x24, 0x11, 0x3D, 0xff);   // his mockup's words on cream
         private bool _pixel;
+        private PixelKit _kit;   // its speech card settings (26 Nov: larger, bolder, lower)
+        /// <summary>The toy's speech card sits low (PixelKit > Speech At Bottom; the pixel look only).</summary>
+        private bool SpeechLow => _pixel && _kit != null && _kit.speechAtBottom;
+        /// <summary>The spoken line's size on one line (PixelKit > Speech Size; the first pixel HUD's 24 without the kit).</summary>
+        private int SpeechSize => _kit != null && _kit.speechSize > 0 ? _kit.speechSize : PixelKit.Big;
+        /// <summary>How far apart the line's two drawings are, whole pixels (PixelKit > Speech Heavier; 0 = drawn once).</summary>
+        private float SpeechHeavier => _kit != null ? Mathf.Max(0f, Mathf.Round(_kit.speechHeavier)) : 0f;
 
         private struct Look { public Color fill, badge, label; public string name; public UiAudio.Kind sound; public float seconds; }
 
@@ -89,6 +96,7 @@ namespace ShiftJam
             public Image frame;
             public RectTransform tail;
             public bool quiet;
+            public TextAnimator_TMP anim2;   // the heavier look's second drawing of the line (26 Nov), typed in step with anim
         }
 
         /// <summary>A line the toy will say once its wait is over (SayStyle.delay).</summary>
@@ -201,6 +209,7 @@ namespace ShiftJam
                 MakeSay(w.text, w.style, w.title);
             }
             float y = Top;
+            float yLow = SpeechLow ? LowBase() : 0f;   // 26 Nov: the toy's lines stack up from here, the newest lowest
             bool newestSay = true;   // the pixel look: only the toy's newest line keeps its cyan frame and tail
             for (int i = 0; i < _cards.Count; i++)
             {
@@ -219,21 +228,41 @@ namespace ShiftJam
                         if (c.tail != null) c.tail.gameObject.SetActive(!quiet);
                     }
                 }
-                c.y = c.y < 0f ? y : Mathf.Lerp(c.y, y, 1f - Mathf.Exp(-14f * dt));   // slides up when one above leaves
+                bool low = SpeechLow && c.kind == ToastKind.Say;
+                float target = low ? yLow : y;
+                c.y = c.y < 0f ? target : Mathf.Lerp(c.y, target, 1f - Mathf.Exp(-14f * dt));   // slides along when one before it leaves
                 float tIn = Mathf.Clamp01((now - c.born) / InSeconds);
-                float drop = (1f - EaseOutBack(tIn)) * (c.height + c.below + Top);
+                float drop = (1f - EaseOutBack(tIn)) * (c.height + c.below + (low ? target : Top));
                 float shake = c.kind == ToastKind.Refused && now - c.born < 0.4f ? Mathf.Sin((now - c.born) * 60f) * 10f * (1f - (now - c.born) / 0.4f) : 0f;
                 float tOut = Mathf.Clamp01((c.until - now) / OutSeconds);
                 c.group.alpha = Mathf.Min(tIn * 2f, 1f) * tOut * (c.quiet ? PixQuietAlpha : 1f);
                 float bump = c.bumped >= 0f ? 1f + 0.12f * Mathf.Clamp01(1f - (now - c.bumped) / 0.25f) : 1f;
-                Vector2 at = new Vector2(shake, -(c.y - drop) + (1f - tOut) * 20f);
+                Vector2 at = low
+                    ? new Vector2(shake, (c.y - drop) + (1f - tOut) * 20f)     // low: rises in from under the screen's bottom
+                    : new Vector2(shake, -(c.y - drop) + (1f - tOut) * 20f);
                 if (_pixel) at = new Vector2(Mathf.Round(at.x), Mathf.Round(at.y));   // whole pixels: the frames stay sharp
                 c.rt.anchoredPosition = at;
                 c.rt.localScale = Vector3.one * bump;
                 c.rt.localRotation = Quaternion.Euler(0f, 0f, c.tilt);
-                y += c.height + c.below + Gap + (_pixel ? 0f : Shadow);
+                if (low) yLow += c.height + c.below + Gap;
+                else y += c.height + c.below + Gap + (_pixel ? 0f : Shadow);
             }
             if (_big != null) ShowBig(now);
+        }
+
+        /// <summary>26 Nov (his "bring it down into the foreground"): where the lowest speech card sits, canvas pixels above the
+        /// screen's bottom: PixelKit > Speech Bottom, always above the key prompt footer, and above the hotbar or the status
+        /// panel when the widest line reaches over them (a narrow screen).</summary>
+        private float LowBase()
+        {
+            float b = _kit != null ? _kit.speechBottom : 96f;
+            if (PixelKit.FooterTop > 0f) b = Mathf.Max(b, PixelKit.FooterTop + Gap);
+            float wide = 0f;
+            for (int i = 0; i < _cards.Count; i++) if (_cards[i].kind == ToastKind.Say) wide = Mathf.Max(wide, _cards[i].rt.sizeDelta.x);
+            float screen = _root.rect.width, left = (screen - wide) * 0.5f, right = (screen + wide) * 0.5f;
+            if (PixelKit.HotbarRight > 0f && left < PixelKit.HotbarRight) b = Mathf.Max(b, PixelKit.HotbarTop + Gap);
+            if (PixelKit.StatusWide > 0f && right > screen - PixelKit.StatusWide) b = Mathf.Max(b, PixelKit.StatusTop + Gap);
+            return Mathf.Round(b);
         }
 
         /// <summary>A big card: <paramref name="text"/> (one short line) on a sticker card of <paramref name="fill"/>.
@@ -314,9 +343,18 @@ namespace ShiftJam
             while (due < c.letterAt.Length && c.letterAt[due] <= t) due++;
             int count = c.anim.CharactersCount;
             int want = Mathf.Min(due, count);
-            while (c.shown < want) { c.anim.SetVisibilityChar(c.shown, true); c.shown++; }
+            while (c.shown < want)
+            {
+                c.anim.SetVisibilityChar(c.shown, true);
+                if (c.anim2 != null && c.shown < c.anim2.CharactersCount) c.anim2.SetVisibilityChar(c.shown, true);   // its twin, in step
+                c.shown++;
+            }
             if (due < c.letterAt.Length) return;
-            if (count == 0 || c.shown < count) c.anim.SetVisibilityEntireText(true);
+            if (count == 0 || c.shown < count)
+            {
+                c.anim.SetVisibilityEntireText(true);
+                if (c.anim2 != null) c.anim2.SetVisibilityEntireText(true);
+            }
             c.typed = true;
         }
 
@@ -334,6 +372,7 @@ namespace ShiftJam
             _group = canvasGo.AddComponent<CanvasGroup>(); _group.blocksRaycasts = false; _group.interactable = false;
             _root = (RectTransform)canvasGo.transform;
             _pixel = PixelKit.On;
+            _kit = _pixel ? PixelKit.Get() : null;
         }
 
         // ---------- the pixel look (D-0243) ----------
@@ -414,53 +453,82 @@ namespace ShiftJam
 
         /// <summary>The pixel speech card: cream with a cyan frame, a stepped tail under its middle, an optional small name,
         /// and the words laid out whole from the start (hidden, then shown letter by letter). The words are big (24, bold)
-        /// when the line fits on one line, else body size (16) and wrapped.</summary>
+        /// when the line fits on one line, else body size (16) and wrapped. 26 Nov (his "slightly larger... bolder... down
+        /// in the foreground"): PixelKit's Speech Size (32: the card grows with it), Speech Heavier (the line drawn twice)
+        /// and Speech At Bottom (low on the screen, its tail on its top edge pointing up at the toy).</summary>
         private Card MakeSpeechPixel(string text, string title, SayStyle style)
         {
             var card = new Card { text = text, title = title, kind = ToastKind.Say };
             bool named = !string.IsNullOrEmpty(title);
             card.letterAt = LetterTimes(Plain(text), style);
 
-            var rt = Rect("Speech", _root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(100f, 100f));
+            bool low = SpeechLow;
+            Vector2 edge = low ? new Vector2(0.5f, 0f) : new Vector2(0.5f, 1f);   // low: placed from the screen's bottom
+            float k = SpeechSize / (float)PixelKit.Big;                          // the card grows with its letters
+            float padX = Mathf.Round(PixSayPadX * k), padY = Mathf.Round(PixPadY * k), maxText = Mathf.Round(PixMaxText * k);
+            int wrapSize = Mathf.Max(PixelKit.Body, SpeechSize - 8);             // a wrapped line: one sharp size smaller
+            float heavy = SpeechHeavier;
+            var rt = Rect("Speech", _root, edge, edge, edge, Vector2.zero, new Vector2(100f, 100f));
             card.rt = rt;
             card.group = rt.gameObject.AddComponent<CanvasGroup>(); card.group.alpha = 0f;
             card.frame = PixelKit.Panel(Rect("Frame", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero), PixelKit.Frame.Speech);
-            card.tail = Rect("Tail", rt, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(24f, PixTail));
+            // The tail: under the card pointing down (at the top), or on its top edge pointing up at the toy (low: flipped
+            // about its own top edge, so it stands on the card).
+            Vector2 tailEdge = low ? new Vector2(0.5f, 1f) : new Vector2(0.5f, 0f);
+            card.tail = Rect("Tail", rt, tailEdge, tailEdge, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(24f, PixTail));
+            if (low) card.tail.localScale = new Vector3(1f, -1f, 1f);
             var tail = card.tail.gameObject.AddComponent<Image>();
             tail.sprite = PixelKit.Tail; tail.color = PixelKit.Cyan; tail.raycastTarget = false;
             card.below = PixTail;
 
-            var textBox = Rect("Words", rt, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(PixSayPadX, 0f), new Vector2(PixMaxText, 10f));
+            var textBox = Rect("Words", rt, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(padX, 0f), new Vector2(maxText, 10f));
             float top = 0f, nameH = 0f, nameW = 0f;
             if (named)
             {
                 var head = PixelKit.Text(Rect("Label", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), PixelKit.Body, PixelKit.Purple, true, TextAlignmentOptions.TopLeft, true);
                 head.text = title;
-                Vector2 nameSize = head.GetPreferredValues(title, PixMaxText, 0f);
+                Vector2 nameSize = head.GetPreferredValues(title, maxText, 0f);
                 nameH = Mathf.Ceil(nameSize.y); nameW = nameSize.x;
                 Pin(head.rectTransform, 0f, nameH);
                 top = nameH + PixLabelGap;
             }
-            var line = PixelKit.Text(Rect("Line", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), PixelKit.Big, SayInk, true, TextAlignmentOptions.TopLeft);
+            var line = PixelKit.Text(Rect("Line", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), SpeechSize, SayInk, true, TextAlignmentOptions.TopLeft);
             // Big and bold when it fits on one line (his mockup's "Am I in a box?"), else body size and wrapped.
             Vector2 bodySize = line.GetPreferredValues(text);
-            if (bodySize.x > PixMaxText)
+            if (bodySize.x > maxText)
             {
                 line.font = PixelKit.Regular;
-                line.fontSize = PixelKit.Body;
+                line.fontSize = wrapSize;
                 line.textWrappingMode = TextWrappingModes.Normal;
-                bodySize = line.GetPreferredValues(text, PixMaxText, 0f);
+                bodySize = line.GetPreferredValues(text, maxText, 0f);
             }
-            float textW = Mathf.Ceil(Mathf.Min(Mathf.Max(bodySize.x, nameW) + 2f, PixMaxText));
+            float textW = Mathf.Ceil(Mathf.Min(Mathf.Max(bodySize.x, nameW) + 2f, maxText));
             float bodyH = Mathf.Ceil(bodySize.y);
             Pin(line.rectTransform, top, bodyH);
+            // Bolder in the same font (26 Nov): the line drawn a second time, Speech Heavier pixels to the right; Type shows
+            // their letters together and Text Animator moves both the same way, so they read as one heavier line.
+            TextMeshProUGUI twin = null;
+            if (heavy > 0f)
+            {
+                twin = PixelKit.Text(Rect("LineHeavier", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), Mathf.RoundToInt(line.fontSize), SayInk, true, TextAlignmentOptions.TopLeft);
+                twin.font = line.font;
+                twin.textWrappingMode = line.textWrappingMode;
+                Pin(twin.rectTransform, top, bodyH);
+                twin.rectTransform.anchoredPosition += new Vector2(heavy, 0f);
+            }
             textBox.sizeDelta = new Vector2(textW, top + bodyH);
-            rt.sizeDelta = new Vector2(Mathf.Round(PixSayPadX * 2f + textW), Mathf.Round(top + bodyH + PixPadY * 2f));
+            rt.sizeDelta = new Vector2(Mathf.Round(padX * 2f + textW + heavy), Mathf.Round(top + bodyH + padY * 2f));
             card.height = rt.sizeDelta.y;
 
             card.anim = TextFx.On(line);
             if (card.anim != null) card.anim.SetText(Spoken(text, style, true), true);   // laid out whole, every letter hidden
             else line.text = text;
+            if (twin != null)
+            {
+                card.anim2 = TextFx.On(twin);
+                if (card.anim2 != null) card.anim2.SetText(Spoken(text, style, true), true);
+                else twin.text = text;
+            }
             return card;
         }
 

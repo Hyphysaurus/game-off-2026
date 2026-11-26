@@ -4533,3 +4533,18 @@
   piece). Unsure: the white blink may be faint in the dark cave (no emission on the slimes' materials); the squash widens
   the CharacterController up to 18% for 0.3 s. **NOT PLAYED.**
 
+- **D-0249 (26 Nov 2026, 10:0x) The toy's speech card: larger, bolder, lower; the first questline is "Monsters Under the
+  Bed".** His words: "make the text card slightly larger (for dialogue, and give the font a bolder look but with same font)
+  and perhaps bring it down into the foreground of the frame rather than up top", and "the very first prompt or toast is
+  Monsters Under the Bed or the first major questline". The pixel speech card (ToastHud, D-0243): its line 24 -> 32 (the next
+  sharp size of the 8-pixel font; a wrapped line 16 -> 24), the card's padding and widest line growing with it; bolder in the
+  same font (it was already Pixel Operator 8 Bold): the line drawn twice, 2 px apart (half a font pixel at 32: a full one
+  would fill the gaps in m, n, u), both typed and animated in step (Text Animator on both, Type shows their letters
+  together); low in the middle of the screen, 96 above the bottom and always above the key prompt footer (InteractPrompt
+  now reports its top, PixelKit.FooterTop) and above the hotbar or status panel when a wide line reaches over them, the
+  newest line lowest and rising in from below, its tail on its top edge pointing up at the toy; tips and rewards stay at
+  the top. Settings on Resources/PixelKit: Speech Size, Speech Heavier, Speech At Bottom, Speech Bottom (each back to the
+  first look). No owned asset replaces this card (his Text Animator types it). The questline: ObjectiveSet > Zones > bedroom's
+  title "Bedroom" -> "Monsters Under the Bed" (the objective card's heading and the sticker chart's row). Left as they were
+  (his call): the bedroom gold star also named "Monsters under the bed"; no big title card. **NOT PLAYED.**
+

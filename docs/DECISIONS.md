@@ -4730,3 +4730,7 @@
   Stars Refill Charge OFF (the star toast is now "Gold star {0} of {1}."); using a woken core still refills (D-0045),
   fall resets still refill. Max charges stays 1. Later (not built): charge containers to raise the max, as heart
   containers. **NOT PLAYED.**
+
+- **D-0262 (26 Nov 2026, 16:0x) The star toast says SHINY!** His "the toast should just say SHINY!" then "add a title and
+  count as well": ObjectiveSet > Star Toast "SHINY!  {0} / {1}" with the star's own title (Star Toast Title, new: off
+  = the words alone). **NOT PLAYED.**

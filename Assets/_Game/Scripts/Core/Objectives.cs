@@ -177,7 +177,7 @@ namespace ShiftJam
             _starHeld[i] = true; _starCount++;
             ObjectiveStar star = _set.stars[i];
             Debug.Log("Objectives: gold star '" + id + "' (" + _starCount + " / " + StarTotal + ")");
-            Toasts.Show(Format(_set.starToast, _starCount, StarTotal), ToastKind.Got, star.title);
+            Toasts.Show(Format(_set.starToast, _starCount, StarTotal), ToastKind.Got, _set.starToastTitle ? star.title : null);
             UiAudio.Play(_set.starSound);
             if (StarsRefill()) RefillLocalCharge();   // D-0261: off by default
             StarAwarded?.Invoke(id, star.title);

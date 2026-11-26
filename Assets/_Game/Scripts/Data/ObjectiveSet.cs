@@ -111,7 +111,9 @@ namespace ShiftJam
         [Header("Words (placeholders, his to rewrite)")]
         [Tooltip("The big goal: the HUD's first line in the house, the same all game.")] public string goal = "Back on the window sill";
         [Tooltip("The toast when a star is earned (its title is the star's name). {0} = stars held now, {1} = how many there are.")]
-        public string starToast = "Gold star {0} of {1}.";   // D-0261: stars no longer fill the charge
+        public string starToast = "SHINY!";   // D-0262, his words; {0} = stars held, {1} = all of them, if wanted again
+        [Tooltip("The star's own title on its toast, over the words above. Off (D-0262, his \"just say SHINY!\"): the words alone.")]
+        public bool starToastTitle;
         [Tooltip("The HUD's star counter beside its star. {0} = stars held, {1} = how many there are.")] public string counterFormat = "{0} / {1}";
         [Tooltip("The end card's line under its title, beside a star. {0} = stars held, {1} = how many there are. Empty = no line.")]
         public string endCardFormat = "{0} of {1} gold stars";

@@ -2,6 +2,27 @@
 
 Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end.
 
+## 26 Nov 2026 17:0x — THE GAME IS SHIFTBOX; D-0253..D-0264 LANDED. ALL NOT PLAYED.
+- **Fresh saves:** the product name is now SHIFTBOX, so every save and seen-flag starts empty (his call, D-0264).
+- **HIS TEST, in order:**
+  1. Title menu: the pixel SHIFTBOX (flat) and its 8 3D letters (smaller than the old SHIFT: MenuPieces.ShiftBoxPixel).
+     Start card shows SHIFTBOX. Back: Shift Jam > Title > Back to the SHIFT Title.
+  2. The toy box: E on the dark core = the toy's thought, no orders (D-0253). Light it: the core stays awake for good
+     and fills the charge (D-0261); grow: "Did I just... transform?!", then the gun snatch on the FIRST growth with the
+     monster in view past the cardboard (D-0259), then the two dream lines.
+  3. The HUD: 3 hearts in quarters + 1.5 lilac shield hearts, one shift orb, the stamina ring when sprinting/gliding;
+     empty = walk and the glide folds (D-0257, D-0260). First refill from a core: the realization line + F/RB chip.
+  4. Gold stars: the SHINY! moment (slow-mo, front camera, cheer, his star in the zone's colour, card, fanfare;
+     D-0263); stars no longer refill the charge (D-0261).
+  5. Light on things: sparkles, hum, rumble, pop (D-0254). Cars: headlights in the dark, run over monsters (D-0255).
+  6. Melee: chains, finishers, roll cancel, the pillow on the bed and the bat by the bed (hold to charge), x2 on
+     light-dazed monsters (D-0258). Breaks sound like toys (D-0256). His graffiti SHIFT on the bedroom wall (D-0260).
+- **Known:** the glint materials (DartGunGlint, AmmoGlint, PaperPlaneGlint) lose `_EMISSION` in the file after Play
+  (Unity's material check, not game code; LightGlow turns it back on at start, so play is fine): restore with
+  `git checkout --` or ignore. Pillow/bat inventory pictures: Workshop > Build Catalog, then Land Melee Polish.
+- **Reel:** 13 picks from his recording in ~/dev/shiftjam-trailer/public/clips/rec1 (STATE.md); opener = pixel
+  SHIFTBOX, end card SHIFTBOX; cuts.json not yet re-cut with the new picks.
+
 ## 26 Nov 2026 13:5x — CARDS FIXED (D-0250), UNDER THE BED DARK + SKIRT + PLANE ON BED + SHIFT MOMENTS (D-0251), GLIDER FASTER + JUICE (D-0252). NOT PLAYED.
 - **HIS TEST:** (1) the HUD cards: one pink outline, "SHIFT" inside the panel, empty shift cells visible, "0 / 3" inside
   the card. (2) From the bedroom floor, look at the bed: a skirt on three sides; through the way in only glows (eyes,

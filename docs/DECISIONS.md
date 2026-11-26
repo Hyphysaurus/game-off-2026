@@ -4632,3 +4632,10 @@
   bedroom? I must be dreaming..." (his words) and "Monsters under the bed... just like that movie I fell asleep to.
   Shrinking kids, portals..." (his idea, Claude's PLACEHOLDER wording, names no film). A save that already had its
   first shift will not hear them (Shift Jam console's bedroom reset, or New Game). **NOT PLAYED.**
+
+- **D-0256 (26 Nov 2026, 14:xx) A toy's break sound.** His "when a car or item breaks, i still hear a knife like
+  sound.. any other alternatives?": every Breakable (props and cars) played one of Case Portman's Impact_Dull 01-04 (car
+  crash hits). Now Resources/Breakables: Break Sounds = ithappy Playroom Block_Fall v1/v2 and Chess_Fall v1/v2 (wooden
+  toy clatter), with a new Break Layer under it (GameBurp IMPACT Thump Thud 04 at 0.45) for weight, and each pitch
+  picked within 0.1 of 1 (Breakable.PlayAt: PlayClipAtPoint cannot change pitch). Back to the old: put Impact_Dull back
+  in Break Sounds, empty Break Layer. Both packs sit under the git-ignored _Imports. **NOT PLAYED.**

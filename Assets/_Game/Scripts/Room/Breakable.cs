@@ -97,8 +97,26 @@ namespace ShiftJam
             else if (s != null && s.dissolve != null) Ghost(s);   // never cut: the whole prop dissolves away
             Show(false);
             if (s != null && s.breakSounds != null && s.breakSounds.Length > 0)
-                AudioSource.PlayClipAtPoint(s.breakSounds[Random.Range(0, s.breakSounds.Length)], transform.position, s.breakVolume);
+                PlayAt(s.breakSounds[Random.Range(0, s.breakSounds.Length)], s.breakVolume, s.breakPitchSpread);
+            if (s != null && s.breakLayerSounds != null && s.breakLayerSounds.Length > 0)
+                PlayAt(s.breakLayerSounds[Random.Range(0, s.breakLayerSounds.Length)], s.breakLayerVolume, s.breakPitchSpread);
             GameEvents.RaisePropBroke(this);
+        }
+
+        /// <summary>A one-shot where the prop broke, its pitch picked within <paramref name="spread"/> of 1 (as
+        /// PlayClipAtPoint, which cannot change the pitch: a 3D source that removes itself when done).</summary>
+        private void PlayAt(AudioClip clip, float volume, float spread)
+        {
+            if (clip == null) return;
+            var go = new GameObject("Break Sound");
+            go.transform.position = transform.position;
+            var a = go.AddComponent<AudioSource>();
+            a.clip = clip;
+            a.volume = volume;
+            a.pitch = 1f + Random.Range(-spread, spread);
+            a.spatialBlend = 1f;
+            a.Play();
+            Destroy(go, clip.length / Mathf.Max(0.1f, a.pitch) + 0.1f);
         }
 
         private void Shatter(BreakSettings s, CarDamageFxSettings.Cut cut, Vector3 from, Vector3 knock)

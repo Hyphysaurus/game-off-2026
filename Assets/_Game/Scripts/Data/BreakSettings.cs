@@ -37,6 +37,9 @@ namespace ShiftJam
         [Header("Sound")]
         [Tooltip("One of these plays where a prop breaks.")] public AudioClip[] breakSounds = new AudioClip[0];
         [Tooltip("How loud the break sound plays.")] [Range(0f, 1f)] public float breakVolume = 0.8f;
+        [Tooltip("D-0256 (his 26 Nov: \"when a car or item breaks, i still hear a knife like sound\"): one of these plays under the break sound at the same moment, for weight (a soft thud under a toy clatter). Empty = the break sound alone.")] public AudioClip[] breakLayerSounds = new AudioClip[0];
+        [Tooltip("How loud the layer plays.")] [Range(0f, 1f)] public float breakLayerVolume = 0.5f;
+        [Tooltip("Each break sound's pitch is picked within this much of 1 (0.1 = 0.9 to 1.1), so many breaks in a row never sound the same.")] [Range(0f, 0.4f)] public float breakPitchSpread = 0.1f;
 
         [Header("Building back (D-0240)")]
         [Tooltip("A prop that carries a Build Back piece (the backyard's gate panel) builds itself back with Artificer: its pieces fly in from round its place, turning and growing, and it is solid again when the last one lands. Off = it dissolves back in like every other prop.")]

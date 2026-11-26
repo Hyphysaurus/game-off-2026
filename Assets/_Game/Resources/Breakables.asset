@@ -326,11 +326,15 @@ MonoBehaviour:
   comeBackAfter: 20
   clearOfPlayer: 1.5
   breakSounds:
-  - {fileID: 8300000, guid: 531e568d77e517042bfdc9ab9c2377e3, type: 3}
-  - {fileID: 8300000, guid: d8814f59821178942b2c8b12c8fa029c, type: 3}
-  - {fileID: 8300000, guid: eaa076e046dbe96419f890a0e6d6612b, type: 3}
-  - {fileID: 8300000, guid: eb39ff7a7d2e7cd4881a4c4cdff29712, type: 3}
+  - {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+  - {fileID: 8300000, guid: 69d9826adbfa3484f87c7b1d0bbddf56, type: 3}
+  - {fileID: 8300000, guid: bc043a22cae738648a699d1d3af6b29e, type: 3}
+  - {fileID: 8300000, guid: bc8f06db2fa92474897cd8a7fed1fd07, type: 3}
   breakVolume: 0.8
+  breakLayerSounds:
+  - {fileID: 8300000, guid: 395ec2849bab7c94e98b511866f04e6b, type: 3}
+  breakLayerVolume: 0.45
+  breakPitchSpread: 0.1
   buildBackOn: 1
   buildBackPieces: 0
   buildBackSeconds: 0.9

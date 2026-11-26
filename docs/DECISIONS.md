@@ -4704,3 +4704,29 @@
   saved scene, not by a maker: a CourseBuilder rebuild of Room would drop it. Also: the SHIFTBOX the user wants is the
   PIXEL rift candy title (D-0189), not his graffiti: the graffiti SHIFTBOX drafts in Dev\Claude outputs\shiftbox-title
   are not used. **NOT PLAYED.**
+
+- **D-0258 (26 Nov 2026, 15:4x) Melee juice and feel; the pillow and the baseball bat; a light-dazed monster takes
+  double.** His "juice and feel polish for melee combat, adding in melee weapons" and "proceed with the combat polish".
+  Resources/MeleeFeel (Feel On off = the moves as before). Hit-stop by class (jab 0.04, heavy 0.09, finisher 0.12, home
+  run 0.18 s; the attacker only); a knockout slow-mo 0.3x for 0.3 s (offline, MMTimeManager); a press during a hit is
+  buffered 0.3 s and chains (every 3rd chained hit a finisher: x1.5 damage, x1.6 shove, launches what it knocks out); a
+  roll cancels a landed hit's recovery; a swing turns toward the nearest cave monster within 2.2 body heights and 55 deg
+  (third person). Camera push and tilt (ShoulderCamera.Push, inside the shake's room), FOV kick on finishers, rumble by
+  class through LightRumble, trails (PolyGradientMirror_ADD), bursts by weapon stuff (Polygon Arsenal / Magic Pig star,
+  leaf, confetti, wood, sword copies under Prefabs/FX/Melee), sounds from GameBurp, CasePortman hit_dart, Playroom, no
+  Impact_Dull. Pillow (ithappy Pillow_001: slow, big shove, silver leaves for feathers: no feather effect in the packs)
+  and BaseballBat (ithappy baseball_bat_001: hold Fire to charge 0.9 s, it shakes, glows, sparkles and hums; full =
+  home run x3, launch with bowling 20); a monster dizzy in a light takes x2 and pops bigger. Maker: Shift Jam > Combat >
+  Land Melee Polish (D-0258): prefabs, pickups, MeleeFeel, the pillow on the mattress by the plane, the bat on the floor
+  by the bed's south-west corner. Inventory pictures need Workshop > Build Catalog, then the maker again. Hand fit and
+  swing poses of the pillow and bat are guesses; a launched monster can fly through the bed skirt (no collider); the
+  bat's tip line is a PLACEHOLDER. Built by a subagent, compiled outside, landed, maker run. **NOT PLAYED.**
+
+- **D-0261 (26 Nov 2026, 15:4x) A woken core stays awake; the charge comes from cores and falls, not stars.** His idea:
+  "waking a core should allow the player to activate it permanently to shift back and forth and grant ONE expendable
+  shift charge"; asked whether that is ideal long-term, Claude advised against a charge that only comes once per wake
+  (hoarding, a fixed total, soft-locks) and he picked "A": ShiftSettings > Cores Stay Awake (Sleep ignored once woken:
+  a flashlight or sensor going dark no longer puts it back), Waking Refills (waking fills this PC's player's charge),
+  Stars Refill Charge OFF (the star toast is now "Gold star {0} of {1}."); using a woken core still refills (D-0045),
+  fall resets still refill. Max charges stays 1. Later (not built): charge containers to raise the max, as heart
+  containers. **NOT PLAYED.**

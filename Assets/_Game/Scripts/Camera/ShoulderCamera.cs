@@ -73,6 +73,7 @@ namespace ShiftJam
         private const float ShakeRoll = 0.5f;     // the roll part of a shake, against its tilt up-down and sideways
         private float _shakeAmount, _shakeTime, _shakeLeft;
         private float _punchDegrees, _punchTime, _punchLeft;
+        private Vector3 _pushWay; private float _pushSizes, _pushDegrees, _pushTime, _pushLeft;   // a jolt along a melee hit (D-0258)
         private float _leave; private Vector3 _leavePos; private Quaternion _leaveRot;   // blending back to the shoulder
         private float _leaveBlend = -1f, _leaveFov = -1f;   // that blend's seconds and the field of view it starts from (-1: the car's blend, no change of view)
         // the rail (D-0198, a Flat Zone): side-on, along a lane, the look ignored
@@ -156,12 +157,39 @@ namespace ShiftJam
         }
 
         /// <summary>
+        /// D-0258: jolts the view along a melee hit, <paramref name="way"/> (world), by <paramref name="sizes"/> of the
+        /// player's size and tipped <paramref name="degrees"/> toward it, out fast and eased back over
+        /// <paramref name="seconds"/>. Added after the camera has found its place, as a shake is: the sideways part stays
+        /// inside the camera's own clearance (none while a wall has pushed the camera in), so it never puts the view
+        /// through anything. A smaller jolt never cuts a bigger one short.
+        /// </summary>
+        public void Push(Vector3 way, float sizes, float degrees, float seconds)
+        {
+            if (seconds <= 0f || (sizes <= 0f && degrees <= 0f) || way.sqrMagnitude < 1e-8f) return;
+            if (_pushLeft > 0f && _pushTime > 0f && sizes < _pushSizes * PushLevel && degrees < _pushDegrees * PushLevel) return;
+            _pushWay = way.normalized; _pushSizes = sizes; _pushDegrees = degrees; _pushTime = seconds; _pushLeft = seconds;
+        }
+
+        /// <summary>How far out the jolt is now, 0..1: out fast, back slower (the punch's shape).</summary>
+        private float PushLevel
+        {
+            get
+            {
+                if (_pushLeft <= 0f || _pushTime <= 0f) return 0f;
+                float p = 1f - _pushLeft / _pushTime;
+                float k = p < PunchAttack ? p / PunchAttack : 1f - (p - PunchAttack) / (1f - PunchAttack);
+                return k * k * (3f - 2f * k);
+            }
+        }
+
+        /// <summary>
         /// The shake for this frame, added to a finished pose. <paramref name="unit"/> is the length shakeOffset is a share
         /// of (the car's length, or the player's size on foot); <paramref name="clearance"/> is the free room known to be
         /// round the camera (its probe's radius), 0 when a wall has pushed it in.
         /// </summary>
         private void AddShake(ref Vector3 position, ref Quaternion rotation, float unit, float clearance, float dt)
         {
+            AddPush(ref position, ref rotation, unit, clearance, dt);
             if (_shakeLeft <= 0f) return;
             _shakeLeft = Mathf.Max(0f, _shakeLeft - dt);
             float level = ShakeLevel;
@@ -173,6 +201,21 @@ namespace ShiftJam
             if (reach > 0f) position += rotation * new Vector3(x * reach, y * reach, 0f);   // never along the view
             float tilt = v.shakeAngle * level;
             rotation *= Quaternion.Euler(y * tilt, x * tilt, z * tilt * ShakeRoll);
+        }
+
+        /// <summary>D-0258: the melee jolt for this frame (Push), on the finished pose like the shake: its move stays inside
+        /// <paramref name="clearance"/>, its tip turns the view toward the hit.</summary>
+        private void AddPush(ref Vector3 position, ref Quaternion rotation, float unit, float clearance, float dt)
+        {
+            if (_pushLeft <= 0f) return;
+            float level = PushLevel;
+            _pushLeft = Mathf.Max(0f, _pushLeft - dt);
+            if (level <= 0f) return;
+            float reach = Mathf.Min(unit * _pushSizes * level, clearance * ShakeRoom);
+            if (reach > 0f) position += _pushWay * reach;
+            Vector3 ahead = rotation * Vector3.forward;
+            Vector3 axis = Vector3.Cross(ahead, _pushWay);
+            if (_pushDegrees > 0f && axis.sqrMagnitude > 1e-6f) rotation = Quaternion.AngleAxis(_pushDegrees * level, axis.normalized) * rotation;
         }
 
         private void Awake()

@@ -23,17 +23,30 @@ namespace ShiftJam
         /// <paramref name="scale"/> the body's size (1 = toy). Returns how many things were hit.
         /// </summary>
         public static int Land(Transform owner, PlayerMoveSettings settings, PlayerMoveSettings.Strike strike, float bodyHeight, float scale)
+            => Land(owner, settings, strike, bodyHeight, scale, 1f, 1f, Vector2.zero, 1f, null);
+
+        /// <summary>
+        /// D-0258: the same, with the juice's numbers: <paramref name="damageScale"/> and <paramref name="shoveScale"/> (a
+        /// finisher's), <paramref name="launch"/> (forward and up, the strike's own shove times these: the velocity a monster
+        /// knocked out by it flies off with; zero = none), <paramref name="tumble"/> (how much a loose thing knocked spins),
+        /// and <paramref name="hits"/>, filled with what it did (null = not wanted). A monster dizzy in a light takes more
+        /// (MeleeStrike).
+        /// </summary>
+        public static int Land(Transform owner, PlayerMoveSettings settings, PlayerMoveSettings.Strike strike, float bodyHeight, float scale,
+            float damageScale, float shoveScale, Vector2 launch, float tumble, MeleeHits hits)
         {
             Vector3 forward = Vector3.ProjectOnPlane(owner.forward, Vector3.up).normalized;
             if (forward.sqrMagnitude < 0.5f) forward = owner.forward;
             Vector3 at = Centre(strike, owner.position, forward, bodyHeight);
             float toyHeight = bodyHeight / Mathf.Max(1e-4f, scale);
             float grow = settings.shoveGrowsWithSize ? Mathf.Sqrt(Mathf.Max(0f, scale)) : 1f;
-            Vector3 shove = (forward + Vector3.up * settings.shoveUp) * (strike.shove * toyHeight * grow);
+            float push = strike.shove * toyHeight * grow;
+            Vector3 shove = (forward + Vector3.up * settings.shoveUp) * (push * shoveScale);
+            Vector3 fly = (forward * launch.x + Vector3.up * launch.y) * push;
 
             int count = Physics.OverlapSphereNonAlloc(at, strike.width * bodyHeight, Overlap, settings.strikeMask, QueryTriggerInteraction.Ignore);
             Struck.Clear();
-            int hits = 0;
+            int landed = 0;
             for (int i = 0; i < count; i++)
             {
                 Collider col = Overlap[i];
@@ -46,11 +59,11 @@ namespace ShiftJam
                 // Unity only answers ClosestPoint for simple shapes; for the rest the box round it is near enough.
                 bool simple = col is BoxCollider || col is SphereCollider || col is CapsuleCollider || (col is MeshCollider mesh && mesh.convex);
                 Vector3 point = simple ? col.ClosestPoint(at) : col.bounds.ClosestPoint(at);
-                if (health != null) { if (health.Hit(new DamageInfo(strike.damage, shove, point, owner))) hits++; }
-                else if (Knockback.Apply(col.gameObject, shove, point)) hits++;
+                if (health != null) { if (MeleeStrike.Hit(health, strike.damage * damageScale, shove, point, owner, fly, tumble, hits)) landed++; }
+                else if (MeleeStrike.Shove(col, shove, point, tumble, hits)) landed++;
             }
             Struck.Clear();
-            return hits;
+            return landed;
         }
     }
 }

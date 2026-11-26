@@ -72,8 +72,14 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
+  sleepCues: 1
   uses: 0
   spentPrompt: 
+  standWithin: 0
+  climbPrompt: Climb up to reach it
   awakeOnly: []
   dormantOnly: []
   marble: {fileID: 0}
@@ -82,6 +88,7 @@ MonoBehaviour:
   onUsed:
     m_PersistentCalls:
       m_Calls: []
+  awakeToast: The core woke up. Use it to shift (E).
   onAwaken:
     m_PersistentCalls:
       m_Calls: []

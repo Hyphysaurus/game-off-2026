@@ -22,6 +22,8 @@ namespace ShiftJam
         private float _progress = 1f;
 
         public ShiftSize Size { get; private set; }
+        /// <summary>The shift settings this player uses (the core rules read them, D-0261).</summary>
+        public ShiftSettings Settings => settings;
         /// <summary>The player's scale right now: 1 at kid size, settings.toyScale at toy size, in between while shifting.</summary>
         public float Scale { get; private set; } = 1f;
         public bool Shifting => _progress < 1f;

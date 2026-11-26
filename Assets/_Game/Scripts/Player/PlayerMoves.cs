@@ -10,6 +10,12 @@ namespace ShiftJam
     /// what to do meanwhile: the motor (no steering, the roll's slide, no jump), the weapons (no firing), the Animator
     /// (which clip). With a weapon drawn and aim held the body faces the aim and cannot sprint. It does not move the
     /// body or size the capsule itself: PlayerMotor and PlayerStance do.
+    /// D-0258 (MeleeFeelSettings, master Feel On): a punch or kick pressed during another is kept (Buffer Seconds) and
+    /// starts once the one under way has landed (Chain From); every Finisher Every-th in an unbroken chain is a finisher. A
+    /// roll pressed during a punch or kick cuts it short once it has landed, or is kept and rolls the moment it has; during
+    /// a melee weapon's swing the same (MeleeWeapon.Committed). A punch or kick turns a little toward the nearest monster
+    /// in front as it starts (MeleeAssist), holds still for its hit-stop when it lands (the clip and the move's clock), and
+    /// tells MeleeJuice for the whoosh, the trails, the bits, the camera and the pad.
     /// </summary>
     [DefaultExecutionOrder(-10)]   // after the stance, before the motor moves this frame
     [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
@@ -41,6 +47,17 @@ namespace ShiftJam
         private float _groundedAt;           // when the feet were last on the ground (a press on a one-frame ground blink is not a jump)
         private const float BlinkSeconds = 0.1f;   // off the ground for less than this is a blink on a step or slope, not a fall (the motor's own grace for the Animator)
         private const float LeastRollLeft = 0.2f;  // a landing roll runs at least this share of the clip before it may hand back to the run
+        // D-0258: chains, the roll cancel and the hit-stop
+        private MeleeFeelSettings _feel;
+        private MeleeJuice _juice;
+        private readonly MeleeHits _hits = new MeleeHits();
+        private Move _queued = Move.Free;    // a punch or kick pressed during another, kept for the chain
+        private float _queuedAt = Never;
+        private float _rollQueuedAt = Never; // a roll pressed before the hit was out, kept for the moment it is
+        private int _chain;                  // strikes in the chain so far, this one included
+        private bool _finisher;              // the move under way is the chain's finisher
+        private float _holdUntil;            // real time the hit-stop lets go
+        private bool _animHeld;              // the clip is stopped for the hit-stop
 
         /// <summary>The move under way; Free in normal control.</summary>
         public Move Current { get; private set; }
@@ -64,7 +81,10 @@ namespace ShiftJam
             _cc = GetComponent<CharacterController>();
             _respawn = GetComponent<Respawn>();
             if (settings == null) settings = PlayerMoveSettings.Load();
+            _feel = MeleeFeelSettings.Load();
         }
+
+        private bool FeelOn => _feel != null && _feel.feelOn;
 
         private void Start() => _grab = GetComponent<ThirdPersonGrab>();   // the Interactor adds it in its Awake
 
@@ -85,6 +105,7 @@ namespace ShiftJam
             _motor.Landed -= OnLanded;
             _motor.Warped -= OnWarped;
             _rollPressedAt = Never;
+            _queued = Move.Free; _rollQueuedAt = Never;
             End();
             Orders();
         }
@@ -110,9 +131,35 @@ namespace ShiftJam
         /// roll. Only a press that failed for being in the air is kept: full hands or a move under way still drop it.</summary>
         private void OnDodge()
         {
+            if (FeelOn && _feel.rollCancelOn && RollCancel()) return;
             if (TryRoll()) return;
             if (Free && OnFoot && !_motor.Grounded && !HandsFull) _rollPressedAt = Time.time;
         }
+
+        /// <summary>D-0258: a roll pressed during a strike or a melee swing. Once the hit is out (a punch or kick that has
+        /// landed, a swing in its recovery or still charging) the move is cut short and the roll starts; before that the
+        /// press is kept and rolls the moment it is. False when there is no strike or swing under way (an ordinary roll).</summary>
+        private bool RollCancel()
+        {
+            if (Current == Move.Punch || Current == Move.Kick)
+            {
+                if (!_landed) { _rollQueuedAt = Time.time; return true; }
+                End();
+                TryRoll();
+                return true;
+            }
+            if (Free && _holder != null && _holder.Current is MeleeWeapon swing && swing.Busy)
+            {
+                if (swing.Committed) { _rollQueuedAt = Time.time; return true; }
+                swing.Cancel();   // its recovery, or a charge not yet let go
+                TryRoll();
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>A kept press still inside the buffer's time.</summary>
+        private bool Kept(float at) => FeelOn && _feel.bufferSeconds > 0f && Time.time - at <= _feel.bufferSeconds;
 
         /// <summary>The motor says the feet are down, with the speed they came down at (own units a second). A real drop
         /// with the stick pushed rolls out of the landing by itself, as a roll press remembered from the air does from
@@ -147,8 +194,15 @@ namespace ShiftJam
         // A click that belongs to the hands is no strike: the third-person grab's, or first person's own hands with a
         // prop in them or having just thrown one (D-0195: the left mouse throws it, the right turns it).
         private bool HandsTookTheClick => (_grab != null && _grab.BusyThisFrame) || (_holder != null && _holder.ViewHandsBusy);
-        private void OnAttack() { if (Captured && EmptyHanded && !HandsTookTheClick) TryPunch(); }
-        private void OnAim() { if (Captured && EmptyHanded && !HandsTookTheClick) TryKick(); }
+        private void OnAttack() { if (Captured && EmptyHanded && !HandsTookTheClick && !TryPunch()) Keep(Move.Punch); }
+        private void OnAim() { if (Captured && EmptyHanded && !HandsTookTheClick && !TryKick()) Keep(Move.Kick); }
+
+        /// <summary>D-0258: a punch or kick pressed during another is kept for the chain (the newest press wins).</summary>
+        private void Keep(Move move)
+        {
+            if (!FeelOn || _feel.bufferSeconds <= 0f || (Current != Move.Punch && Current != Move.Kick)) return;
+            _queued = move; _queuedAt = Time.time;
+        }
 
         /// <summary>Starts a dodge roll the way the stick points (the way the body faces with the stick at rest). False if it may not start.</summary>
         public bool TryRoll() => TryRoll(false);
@@ -195,7 +249,7 @@ namespace ShiftJam
         {
             var profile = _body != null ? _body.Profile : null;
             if (!MayStart || profile == null) return false;
-            Begin(Move.Punch, PlayerAnimation.Punch, profile.punch, settings.punch.playback);
+            StartStrike(Move.Punch, false);
             return true;
         }
 
@@ -203,9 +257,35 @@ namespace ShiftJam
         {
             var profile = _body != null ? _body.Profile : null;
             if (!MayStart || profile == null) return false;
-            Begin(Move.Kick, PlayerAnimation.Kick, profile.kick, settings.kick.playback);
+            StartStrike(Move.Kick, false);
             return true;
         }
+
+        /// <summary>A punch or kick starts: fresh, or <paramref name="chained"/> from the queue (the chain counts on). With
+        /// the juice on it first turns a little toward the nearest monster in front, whooshes and trails.</summary>
+        private void StartStrike(Move move, bool chained)
+        {
+            var profile = _body.Profile;
+            bool kick = move == Move.Kick;
+            _chain = chained ? _chain + 1 : 1;
+            _finisher = FeelOn && _feel.finisherEvery > 1 && _chain % _feel.finisherEvery == 0;
+            _queued = Move.Free;
+            if (FeelOn && !(_holder != null && _holder.FirstPerson))   // first person: the view decides the heading
+            {
+                Vector3 chest = transform.position + Vector3.up * (BodyHeight * 0.6f);
+                Vector3 way = Vector3.ProjectOnPlane(MeleeAssist.Pull(chest, transform.forward, BodyHeight), Vector3.up);
+                if (way.sqrMagnitude > 1e-6f) transform.rotation = Quaternion.LookRotation(way.normalized, Vector3.up);
+            }
+            if (kick) Begin(Move.Kick, PlayerAnimation.Kick, profile.kick, settings.kick.playback);
+            else Begin(Move.Punch, PlayerAnimation.Punch, profile.punch, settings.punch.playback);
+            if (FeelOn && Juice != null)
+            {
+                Juice.Whoosh(kick || _finisher ? MeleeWeight.Heavy : MeleeWeight.Light);
+                Juice.LimbTrails(kick, true, kick || _finisher);
+            }
+        }
+
+        private MeleeJuice Juice => _juice != null ? _juice : (_juice = MeleeJuice.Of(this));
 
         /// <summary>A hit reaction: it cuts into anything but death and a held block. PlayerHurt calls it.</summary>
         public void React(bool heavy)
@@ -235,6 +315,12 @@ namespace ShiftJam
         /// <summary><paramref name="from"/>: the share of the clip the move joins at (0 = its start).</summary>
         private void Begin(Move move, int state, float clipSeconds, float playback, float from = 0f)
         {
+            if (Current == Move.Punch || Current == Move.Kick)
+            {
+                // D-0258: a hit reaction or a death cutting into a strike: the hit-stop lets go and the trails stop.
+                LetGo();
+                if (_juice != null) _juice.LimbTrails(Current == Move.Kick, false, false);
+            }
             Current = move;
             _length = clipSeconds / Mathf.Max(0.01f, playback);
             _time = Mathf.Clamp01(from) * _length;
@@ -247,6 +333,11 @@ namespace ShiftJam
         {
             if (Free) return;
             if (Current == Move.Roll) _rollReadyAt = Time.time + (settings != null ? settings.rollCooldown : 0f);
+            if (Current == Move.Punch || Current == Move.Kick)
+            {
+                LetGo();
+                if (_juice != null) _juice.LimbTrails(Current == Move.Kick, false, false);
+            }
             Current = Move.Free;
             _time = _length = 0f;
             _landRoll = false;
@@ -261,6 +352,14 @@ namespace ShiftJam
             switch (Current)
             {
                 case Move.Free:
+                    // D-0258: a roll kept from a melee swing's committed part rolls the moment the hit is out.
+                    if (Kept(_rollQueuedAt) && !(_holder != null && _holder.Current is MeleeWeapon swing && swing.Committed))
+                    {
+                        _rollQueuedAt = Never;
+                        if (_holder != null && _holder.Current is MeleeWeapon cut && cut.Busy) cut.Cancel();
+                        TryRoll();
+                        break;
+                    }
                     if (_input.BlockHeld && MayStart)
                     {
                         Current = Move.Block; _time = _length = 0f;
@@ -272,8 +371,17 @@ namespace ShiftJam
                     break;
                 case Move.Punch:
                 case Move.Kick:
+                    if (Holding()) break;   // D-0258: the hit-stop holds the clip and the clock
                     _time += dt;
                     Strike();
+                    if (_landed && Kept(_rollQueuedAt)) { _rollQueuedAt = Never; End(); TryRoll(); break; }
+                    if (_landed && _queued != Move.Free && Kept(_queuedAt) && Share >= _feel.chainFrom)
+                    {
+                        Move next = _queued;
+                        End();
+                        if (MayStart) StartStrike(next, true);
+                        break;
+                    }
                     if (_time >= _length) End();
                     break;
                 case Move.HitLight:
@@ -306,8 +414,49 @@ namespace ShiftJam
             bool punch = Current == Move.Punch;
             if (Share < (punch ? profile.punchContact : profile.kickContact)) return;
             _landed = true;
-            int hits = PlayerStrike.Land(transform, settings, punch ? settings.punch : settings.kick, BodyHeight, _motor.Scale);
-            if (hits > 0) StrikeLanded?.Invoke(Current, hits);
+            if (!FeelOn)
+            {
+                int plain = PlayerStrike.Land(transform, settings, punch ? settings.punch : settings.kick, BodyHeight, _motor.Scale);
+                if (plain > 0) StrikeLanded?.Invoke(Current, plain);
+                return;
+            }
+            // D-0258: a finisher takes and shoves more and launches a monster it knocks out.
+            _hits.Clear();
+            float damage = _finisher ? _feel.finisherDamage : 1f, shove = _finisher ? _feel.finisherShove : 1f;
+            Vector2 launch = _finisher ? _feel.finisherLaunch : Vector2.zero;
+            float tumble = punch ? 1f : 1.6f;
+            int hits = PlayerStrike.Land(transform, settings, punch ? settings.punch : settings.kick, BodyHeight, _motor.Scale, damage, shove, launch, _finisher ? tumble * 1.5f : tumble, _hits);
+            if (hits <= 0) return;
+            StrikeLanded?.Invoke(Current, hits);
+            MeleeClass kind = _finisher ? MeleeClass.Finisher : punch ? MeleeClass.Jab : MeleeClass.Heavy;
+            float stop = Juice != null ? Juice.Landed(_hits, kind, MeleeStuff.Fist) : 0f;
+            if (stop > 0f) Hold(stop);
+        }
+
+        /// <summary>D-0258: the hit-stop: the move's clock and its clip stop for <paramref name="seconds"/> of real time.</summary>
+        private void Hold(float seconds)
+        {
+            _holdUntil = Time.unscaledTime + seconds;
+            Animator a = _animation != null ? _animation.Animator : null;
+            if (a != null && a.isActiveAndEnabled) { a.speed = 0f; _animHeld = true; }
+        }
+
+        /// <summary>True while the hit-stop holds; lets go of the clip once it is over.</summary>
+        private bool Holding()
+        {
+            if (!_animHeld && _holdUntil <= 0f) return false;
+            if (Time.unscaledTime < _holdUntil) return true;
+            LetGo();
+            return false;
+        }
+
+        private void LetGo()
+        {
+            _holdUntil = 0f;
+            if (!_animHeld) return;
+            _animHeld = false;
+            Animator a = _animation != null ? _animation.Animator : null;
+            if (a != null) a.speed = 1f;
         }
 
         /// <summary>The roll's slide right now, world units a second. A plain roll starts fast and fades evenly to nothing; a

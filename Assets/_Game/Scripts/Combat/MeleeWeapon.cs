@@ -4,14 +4,24 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// A toy sword / knife / foam finger. A swing has a windup (readable anticipation), an active window during which a
-    /// sphere in front of the holder hits each target at most once (knockback plus a little knockup, never through walls),
-    /// and a recovery. A connecting hit freezes the swing for a moment (hit-stop) so it lands with weight. Reach and shove
-    /// scale with the holder. Loose props are batted too. Online (D-0130), each swing is told to the other PCs (Swung),
-    /// where the copy in this player's hand swings the same way and hits nothing (SwingLook, StepLook).
+    /// A toy sword / knife / foam finger / pillow / bat. A swing has a windup (readable anticipation), an active window
+    /// during which a sphere in front of the holder hits each target at most once (knockback plus a little knockup, never
+    /// through walls), and a recovery. A connecting hit freezes the swing for a moment (hit-stop) so it lands with weight.
+    /// Reach and shove scale with the holder. Loose props are batted too. Online (D-0130), each swing is told to the other
+    /// PCs (Swung), where the copy in this player's hand swings the same way and hits nothing (SwingLook, StepLook).
+    /// D-0258 (MeleeFeelSettings, master Feel On): each weapon has a Weight (its whoosh, trail and plain hit-stop), a Stuff
+    /// (its burst of bits and impact sound) and a Launch (a monster it knocks out flies off). A press during a swing is kept
+    /// and swings again from the recovery (a chain; every Finisher Every-th is a finisher). The swing turns a little toward
+    /// the nearest monster in front as it starts (MeleeAssist). A Charge weapon (the bat) charges while Fire is held: it
+    /// rears back, shakes and glows, sparkles at its tip, the pad hums; let go, it swings at once from the top, harder and
+    /// further the longer it was held, and a full charge is a home run (the big hit-stop, the camera kick, the launch).
+    /// A roll may cut the recovery or a charge short (PlayerMoves; Committed says when it may not).
     /// </summary>
     public sealed class MeleeWeapon : Weapon
     {
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private const float FullShare = 0.95f;   // a charge held to this share of Charge Seconds counts as full (the home run)
+
         [Header("Swing (seconds)")]
         [SerializeField] private float windup = 0.12f;
         [SerializeField] private float active = 0.12f;
@@ -22,36 +32,155 @@ namespace ShiftJam
         [SerializeField] private float hitRadius = 0.8f;
         [SerializeField, Tooltip("Horizontal shove, units per second at scale 1.")] private float knockback = 8f;
         [SerializeField, Tooltip("Upward shove, units per second at scale 1.")] private float knockup = 4f;
-        [SerializeField, Tooltip("Swing freeze on a connecting hit, seconds. 0 = none.")] private float hitStop = 0.06f;
+        [SerializeField, Tooltip("Swing freeze on a connecting hit, seconds. 0 = none. With Resources/MeleeFeel's Feel On the hit's class decides instead (D-0258).")] private float hitStop = 0.06f;
         [SerializeField, Range(-1f, 1f), Tooltip("How far round to the side a target may be and still be hit (dot with facing).")] private float minFacing = 0.2f;
         [SerializeField] private LayerMask hitMask = ~0;
         [Header("Look")]
         [SerializeField, Tooltip("Blade angle at the top of the windup (pitch, yaw, roll) in the hold frame.")] private Vector3 windupPose = new Vector3(-70f, 40f, 0f);
         [SerializeField, Tooltip("Blade angle at the end of the sweep.")] private Vector3 followPose = new Vector3(60f, -50f, 0f);
-        [SerializeField] private AudioClip swingClip, hitClip;
+        [SerializeField, Tooltip("The whoosh, heard here and by other players (D-0130). Light weapons play it a little higher, heavy ones lower.")] private AudioClip swingClip;
+        [SerializeField, Tooltip("The hit, when Resources/MeleeFeel's Feel On is off (on: the feel's own impact sounds by Stuff).")] private AudioClip hitClip;
+        [Header("Feel (D-0258; the shared numbers are on Resources/MeleeFeel)")]
+        [SerializeField, Tooltip("Light: a high whoosh, a thin trail, the jab's hit-stop. Heavy: the low whoosh, a wide trail, the heavy hit-stop, the body stretches on the swing.")] private MeleeWeight weight = MeleeWeight.Light;
+        [SerializeField, Tooltip("What it is made of: the burst of bits and the impact sound.")] private MeleeStuff stuff = MeleeStuff.Plastic;
+        [SerializeField, Tooltip("A monster this knocks out flies off at this speed, forward and up, units a second at scale 1 (MeleeFeel > Launch On). Zero = it drops where it stood.")] private Vector2 launch;
+        [SerializeField, Min(0f), Tooltip("How much a loose thing it knocks spins (1 = MeleeFeel's Tumble).")] private float tumble = 1f;
+        [Header("Charge (hold Fire; D-0258)")]
+        [SerializeField, Min(0f), Tooltip("Seconds of holding Fire to a full charge (a home run). 0 = no charge: a press swings at once.")] private float chargeSeconds;
+        [SerializeField, Min(0f), Tooltip("Let go sooner than this and it is a plain swing (with its windup).")] private float chargeMinimum = 0.15f;
+        [SerializeField, Min(1f), Tooltip("A full charge's damage, times the plain swing's (in between, in proportion).")] private float chargeDamage = 2.5f;
+        [SerializeField, Min(1f), Tooltip("A full charge's shove, times the plain swing's.")] private float chargeKnock = 2.5f;
+        [SerializeField, Tooltip("A full charge's launch, forward and up, units a second at scale 1 (in between, from Launch toward this).")] private Vector2 chargeLaunch = new Vector2(16f, 11f);
 
         private readonly Collider[] _overlap = new Collider[32];
         private readonly HashSet<Object> _struck = new HashSet<Object>();
         private readonly RaycastHit[] _los = new RaycastHit[8];
+        private readonly MeleeHits _hits = new MeleeHits();
         private float _t = -1f;     // seconds into the swing; < 0 = idle
-        private float _frozenUntil;
+        private float _frozenUntil; // hit-stop: game time without the feel, real time with it
+        private bool _frozenReal;
+        // D-0258
+        private MeleeFeelSettings _feel;
+        private MeleeJuice _juice;
+        private Vector3 _forward;   // the way this swing goes (the aim pull's), fixed at its start
+        private bool _aimed;
+        private float _queuedAt = -10f;
+        private int _chain;
+        private bool _finisher;
+        private float _power;       // 0 = a plain swing, 1 = a full charge
+        private bool _charging, _full;
+        private float _charge;      // seconds held so far
+        private int _heldFrame;
+        private Transform _tip;
+        private Renderer[] _renderers;
+        private Color[] _colours;
+        private MaterialPropertyBlock _block;
+        private bool _glowing;
+        private ParticleSystem _sparkle, _ready;
 
         private float Total => windup + active + recovery;
-        public override bool Busy => _t >= 0f;
+        public override bool Busy => _t >= 0f || _charging;
+        /// <summary>D-0258: the swing's windup and active window, when the hit is not yet out (a roll is kept for after).</summary>
+        public bool Committed => !_charging && _t >= 0f && _t < windup + active;
+        /// <summary>D-0258: Fire is being held to charge.</summary>
+        public bool Charging => _charging;
+        public override string HowTo => !string.IsNullOrEmpty(base.HowTo) || chargeSeconds <= 0f ? base.HowTo : "Hold <b>Fire</b> to charge, let go to swing";
+
+        private bool FeelOn => _feel != null && _feel.feelOn;
+        private MeleeJuice Juice => _juice != null ? _juice : (_juice = Holder != null ? MeleeJuice.Of(Holder) : null);
 
         /// <summary>Raised as a swing starts (online: NetCombat has the other PCs play it on this player's copy, D-0130).</summary>
         public static event System.Action<MeleeWeapon> Swung;
 
+        protected override void Awake()
+        {
+            base.Awake();
+            _feel = MeleeFeelSettings.Load();
+            _tip = transform.Find("Muzzle");
+            if (_tip == null) _tip = transform;
+        }
+
         public override void TriggerPressed()
         {
-            if (_t >= 0f || Holder == null) return;
-            _t = 0f;
+            if (Holder == null) return;
+            if (_charging) return;
+            if (_t >= 0f)
+            {
+                // D-0258: a press during a swing is kept; it swings again from the recovery (Update).
+                if (FeelOn && _feel.bufferSeconds > 0f) _queuedAt = Time.time;
+                return;
+            }
+            Press(false);
+        }
+
+        /// <summary>Fire is held this frame (WeaponHolder): a charge goes on while it is.</summary>
+        public override void TriggerHeld() => _heldFrame = Time.frameCount;
+
+        /// <summary>A press: a charge weapon starts charging, anything else swings at once. <paramref name="chained"/>: it
+        /// came from a press kept during the last swing.</summary>
+        private void Press(bool chained)
+        {
+            _chain = chained ? _chain + 1 : 1;
+            if (chargeSeconds > 0f)
+            {
+                _charging = true; _full = false; _charge = 0f;
+                _heldFrame = Time.frameCount;
+                if (FeelOn && Juice != null) Juice.Cue(_feel.chargeRise);
+                Sparkle(true);
+                return;
+            }
+            Swing(0f, false);
+        }
+
+        /// <summary>The swing itself: from the start, or (<paramref name="fromTop"/>, a charge let go) from the top of the
+        /// windup it was held at. <paramref name="power"/>: the charge, 0..1.</summary>
+        private void Swing(float power, bool fromTop)
+        {
+            _t = fromTop ? windup : 0f;
+            _power = Mathf.Clamp01(power);
             _struck.Clear();
-            Holder.PlayClip(swingClip, 1.15f);
+            _finisher = FeelOn && chargeSeconds <= 0f && _feel.finisherEvery > 1 && _chain % _feel.finisherEvery == 0;
+            _aimed = false;
+            // A charge let go: the body turns to where the camera looks now (it was turned at the press, and the view may
+            // have moved while it charged), as a press turns it (WeaponHolder).
+            if (fromTop && !Holder.FirstPerson && !Holder.AimsInSideView)
+            {
+                Vector3 look = Vector3.ProjectOnPlane(Holder.AimForward, Vector3.up);
+                if (look.sqrMagnitude > 1e-6f) Holder.transform.rotation = Quaternion.LookRotation(look.normalized, Vector3.up);
+            }
+            if (FeelOn)
+            {
+                float body = Mathf.Max(0.01f, Scale * 1.8f);   // the toy is 1.8 tall at scale 1
+                _forward = MeleeAssist.Pull(Holder.AttackOrigin, Holder.AttackForward, body);
+                _aimed = true;
+                // Third person: the body turns with the pull, so the swing is seen going there.
+                Vector3 flat = Vector3.ProjectOnPlane(_forward, Vector3.up);
+                if (!Holder.FirstPerson && flat.sqrMagnitude > 1e-6f) Holder.transform.rotation = Quaternion.LookRotation(flat.normalized, Vector3.up);
+            }
+            Holder.PlayClip(swingClip, WhooshPitch());
+            if (FeelOn && Juice != null)
+            {
+                bool heavy = weight == MeleeWeight.Heavy || _power > 0f || _finisher;
+                bool homeRun = _power >= FullShare;
+                Juice.Trail(_tip, true, heavy, homeRun);
+                if (heavy) Juice.Stretch(homeRun);
+            }
             Swung?.Invoke(this);
         }
 
-        public override void Cancel() { _t = -1f; _struck.Clear(); }
+        private float WhooshPitch() => weight == MeleeWeight.Heavy ? Random.Range(0.8f, 0.9f) : Random.Range(1.1f, 1.2f);
+
+        public override void Cancel()
+        {
+            bool was = _t >= 0f || _charging;
+            _t = -1f; _struck.Clear();
+            _charging = false; _full = false; _charge = 0f;
+            _queuedAt = -10f;
+            _frozenUntil = 0f;
+            Glow(0f);
+            Sparkle(false);
+            if (was && _juice != null) _juice.Trail(_tip, false);
+        }
 
         /// <summary>Another player's swing, on the copy in their hand on this PC (D-0130): the same moves and swing sound,
         /// no hit (their PC does the hitting). A copy's own Update does not run, so its holder steps it (StepLook). One
@@ -60,7 +189,7 @@ namespace ShiftJam
         {
             _t = 0f;
             _struck.Clear();
-            if (Holder != null) Holder.PlayClip(swingClip, 1.15f);
+            if (Holder != null) Holder.PlayClip(swingClip, WhooshPitch());
         }
 
         /// <summary>One step of a swing on a copy: the time only, no hit and no hit-stop.</summary>
@@ -75,6 +204,18 @@ namespace ShiftJam
         {
             get
             {
+                if (_charging)
+                {
+                    // Reared back at the top of the windup, shaking harder as it charges.
+                    float share = ChargeShare;
+                    Vector3 held = Vector3.Lerp(Vector3.zero, windupPose, Smooth(_charge / Mathf.Max(0.001f, windup)));
+                    if (FeelOn && _feel.chargeShake > 0f)
+                    {
+                        float a = _feel.chargeShake * share, w = Time.time * _feel.chargeShakeRate;
+                        held += new Vector3(Mathf.Sin(w * 1.3f) * a, Mathf.Sin(w) * a, Mathf.Sin(w * 0.7f) * a * 0.5f);
+                    }
+                    return Quaternion.Euler(held);
+                }
                 if (_t < 0f) return Quaternion.identity;
                 Vector3 e;
                 if (_t < windup) e = Vector3.Lerp(Vector3.zero, windupPose, Smooth(_t / windup));
@@ -84,27 +225,80 @@ namespace ShiftJam
             }
         }
 
+        private float ChargeShare => chargeSeconds > 0f ? Mathf.Clamp01(_charge / chargeSeconds) : 0f;
+
         private static float Smooth(float x) { x = Mathf.Clamp01(x); return x * x * (3f - 2f * x); }
 
         private void Update()
         {
-            if (_t < 0f || Holder == null) return;
-            if (Time.time < _frozenUntil) return;   // hit-stop
+            if (Holder == null) return;
+            if (_charging) { Charge(); return; }
+            if (_t < 0f) return;
+            if ((_frozenReal ? Time.unscaledTime : Time.time) < _frozenUntil) return;   // hit-stop
             _t += Time.deltaTime;
             if (_t >= windup && _t <= windup + active) Strike();
-            if (_t >= Total) _t = -1f;
+            // D-0258: a press kept from this swing swings again from the recovery.
+            if (FeelOn && _feel.bufferSeconds > 0f && Time.time - _queuedAt <= _feel.bufferSeconds && _t >= windup + active + recovery * _feel.swingChainFrom)
+            {
+                _queuedAt = -10f;
+                if (_juice != null) _juice.Trail(_tip, false);
+                _t = -1f;
+                Press(true);
+                return;
+            }
+            if (_t >= Total)
+            {
+                _t = -1f;
+                if (_juice != null) _juice.Trail(_tip, false);
+            }
+        }
+
+        /// <summary>A charge under way: it builds while Fire is held (the bat rears back, shakes, glows, sparkles, the pad
+        /// hums; full: a pop and a chime) and swings when Fire is let go.</summary>
+        private void Charge()
+        {
+            if (Holder.Locked) { Cancel(); return; }   // a hit reaction, a roll: the charge is lost, not swung
+            if (Time.frameCount - _heldFrame > 1)
+            {
+                // Let go: held long enough, it swings from the top with the charge; a tap is a plain swing.
+                float held = _charge;
+                float share = ChargeShare;
+                _charging = false;
+                Glow(0f);
+                Sparkle(false);
+                if (held < chargeMinimum) Swing(0f, false);
+                else Swing(Mathf.Max(share, 0.01f), true);
+                return;
+            }
+            _charge += Time.deltaTime;
+            float s = ChargeShare;
+            if (!FeelOn) return;
+            Glow(s * _feel.chargeGlowShare);
+            if (Juice != null) Juice.ChargeHum(s);
+            if (!_full && s >= FullShare)
+            {
+                _full = true;
+                if (Juice != null) Juice.Cue(_feel.chargeFull);
+                Pop();
+            }
         }
 
         private void Strike()
         {
             float scale = Scale;
             Vector3 origin = Holder.AttackOrigin;
-            Vector3 forward = Holder.AttackForward;
+            Vector3 forward = _aimed ? _forward : Holder.AttackForward;
             Vector3 centre = origin + forward * (reach * scale);
             int count = Physics.OverlapSphereNonAlloc(centre, hitRadius * scale, _overlap, hitMask, QueryTriggerInteraction.Ignore);
-            bool connected = false;
             Vector3 flat = Vector3.ProjectOnPlane(forward, Vector3.up).normalized;
             if (flat.sqrMagnitude < 0.5f) flat = forward;
+            // D-0258: a charge and a finisher take and shove more; the launch grows toward the charge's.
+            float hitDamage = damage * Mathf.Lerp(1f, chargeDamage, _power) * (_finisher ? _feel.finisherDamage : 1f);
+            float shoveScale = Mathf.Lerp(1f, chargeKnock, _power) * (_finisher ? _feel.finisherShove : 1f);
+            Vector2 fly = Vector2.Lerp(launch, chargeLaunch, _power) * scale;
+            Vector3 flyWay = flat * fly.x + Vector3.up * fly.y;
+            float spin = tumble * (1f + _power * 2f);
+            _hits.Clear();
             for (int i = 0; i < count; i++)
             {
                 var col = _overlap[i];
@@ -117,16 +311,22 @@ namespace ShiftJam
                 Vector3 to = at - origin;
                 if (to.sqrMagnitude > 1e-6f && Vector3.Dot(to.normalized, forward) < minFacing) { _struck.Remove(key); continue; }
                 if (Blocked(origin, at, col)) { _struck.Remove(key); continue; }
-                Vector3 shove = flat * (knockback * scale) + Vector3.up * (knockup * scale);
-                if (health != null) connected |= health.Hit(new DamageInfo(damage, shove, at, Holder.transform));
-                else if (Knockback.Apply(col.gameObject, shove, at)) connected = true;
+                Vector3 shove = (flat * (knockback * scale) + Vector3.up * (knockup * scale)) * shoveScale;
+                if (health != null) MeleeStrike.Hit(health, hitDamage, shove, at, Holder.transform, flyWay, spin, _hits);
+                else MeleeStrike.Shove(col, shove, at, spin, _hits);
             }
-            if (connected)
+            if (_hits.Count <= 0) return;
+            if (FeelOn && Juice != null)
             {
-                if (hitStop > 0f) _frozenUntil = Time.time + hitStop;
-                Holder.PlayClip(hitClip, 1f);
-                Holder.Punch(new Vector2(-2f, 1.5f));
+                MeleeClass kind = _power >= FullShare ? MeleeClass.HomeRun : _finisher ? MeleeClass.Finisher
+                    : weight == MeleeWeight.Heavy || _power > 0f ? MeleeClass.Heavy : MeleeClass.Jab;
+                float stop = Juice.Landed(_hits, kind, stuff);
+                if (stop > 0f) { _frozenUntil = Time.unscaledTime + stop; _frozenReal = true; }
+                return;
             }
+            if (hitStop > 0f) { _frozenUntil = Time.time + hitStop; _frozenReal = false; }
+            Holder.PlayClip(hitClip, 1f);
+            Holder.Punch(new Vector2(-2f, 1.5f));
         }
 
         /// <summary>True if a wall stands between the swing and the target.</summary>
@@ -145,6 +345,84 @@ namespace ShiftJam
                 return true;
             }
             return false;
+        }
+
+        // ------------------------------------------------------------------------------------------------ the charge's look (D-0258)
+
+        /// <summary>Pulls the weapon's own colour toward Charge Glow by <paramref name="share"/> (0 = its own colour again).</summary>
+        private void Glow(float share)
+        {
+            if (share <= 0f)
+            {
+                if (!_glowing) return;
+                _glowing = false;
+                if (_renderers != null) foreach (Renderer r in _renderers) if (r != null) r.SetPropertyBlock(null);
+                return;
+            }
+            if (_renderers == null)
+            {
+                var all = new List<Renderer>();
+                foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+                    if (!(r is ParticleSystemRenderer) && !(r is TrailRenderer) && r.sharedMaterial != null && r.sharedMaterial.HasProperty(BaseColorId)) all.Add(r);
+                _renderers = all.ToArray();
+                _colours = new Color[_renderers.Length];
+                for (int i = 0; i < _renderers.Length; i++) _colours[i] = _renderers[i].sharedMaterial.GetColor(BaseColorId);
+                _block = new MaterialPropertyBlock();
+            }
+            _glowing = true;
+            for (int i = 0; i < _renderers.Length; i++)
+            {
+                if (_renderers[i] == null) continue;
+                _block.Clear();
+                _block.SetColor(BaseColorId, Color.Lerp(_colours[i], _feel.chargeGlow, Mathf.Clamp01(share)));
+                _renderers[i].SetPropertyBlock(_block);
+            }
+        }
+
+        /// <summary>The sparkles at the tip while charging (made the first time, under the tip).</summary>
+        private void Sparkle(bool on)
+        {
+            if (!on) { if (_sparkle != null) _sparkle.Stop(true, ParticleSystemStopBehavior.StopEmitting); return; }
+            if (!FeelOn) return;
+            if (_sparkle == null) _sparkle = Effect(_feel.chargeSparkle, "ChargeSparkle (D-0258)");
+            if (_sparkle == null) return;
+            Size(_sparkle, _feel.chargeSparkle.size);
+            _sparkle.Play(true);
+        }
+
+        /// <summary>The pop at the tip when the charge is full.</summary>
+        private void Pop()
+        {
+            if (_ready == null) _ready = Effect(_feel.chargeReady, "ChargeReady (D-0258)");
+            if (_ready == null) return;
+            Size(_ready, _feel.chargeReady.size);
+            _ready.Play(true);
+        }
+
+        private ParticleSystem Effect(MeleeFeelSettings.Burst b, string name)
+        {
+            if (b == null || b.prefab == null || b.size <= 0f) return null;
+            ParticleSystem ps = Instantiate(b.prefab, _tip, false);
+            ps.name = name;
+            ps.transform.localPosition = Vector3.zero;
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            return ps;
+        }
+
+        /// <summary>World size <paramref name="size"/> times the holder's, against the tip's own scale.</summary>
+        private void Size(ParticleSystem ps, float size)
+        {
+            Transform parent = ps.transform.parent;
+            Vector3 p = parent != null ? parent.lossyScale : Vector3.one;
+            float want = size * Scale;
+            ps.transform.localScale = new Vector3(want / Mathf.Max(1e-5f, p.x), want / Mathf.Max(1e-5f, p.y), want / Mathf.Max(1e-5f, p.z));
+        }
+
+        private void OnDisable()
+        {
+            // Put away, dropped or switched off mid-charge: the colour and the sparkles go back.
+            if (_charging) Cancel();
+            Glow(0f);
         }
     }
 }

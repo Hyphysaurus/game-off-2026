@@ -179,7 +179,7 @@ namespace ShiftJam
             Debug.Log("Objectives: gold star '" + id + "' (" + _starCount + " / " + StarTotal + ")");
             Toasts.Show(Format(_set.starToast, _starCount, StarTotal), ToastKind.Got, star.title);
             UiAudio.Play(_set.starSound);
-            RefillLocalCharge();
+            if (StarsRefill()) RefillLocalCharge();   // D-0261: off by default
             StarAwarded?.Invoke(id, star.title);
             Changed?.Invoke();
             return true;
@@ -379,6 +379,14 @@ namespace ShiftJam
             if (string.IsNullOrEmpty(id)) return -1;
             for (int i = 0; i < _set.stars.Length; i++) if (_set.stars[i] != null && _set.stars[i].id == id) return i;
             return -1;
+        }
+
+        /// <summary>ShiftSettings > Stars Refill Charge, read from this PC's player (off when there is none).</summary>
+        private static bool StarsRefill()
+        {
+            foreach (ShiftCharge c in Object.FindObjectsByType<ShiftCharge>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                if (c.HasHud && c.TryGetComponent(out Shifter s) && s.Settings != null) return s.Settings.starsRefillCharge;
+            return false;
         }
 
         /// <summary>Each star refills your charge: every player on this PC (the one whose charge has a HUD here).</summary>

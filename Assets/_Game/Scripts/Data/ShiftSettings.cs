@@ -20,5 +20,13 @@ namespace ShiftJam
         public int maxCharges = 1;
         [Tooltip("Seconds after a shift ends before the Shift key works again.")]
         public float freeShiftWait = 0.5f;
+
+        [Header("Cores and the charge (D-0261, his pick \"A\")")]
+        [Tooltip("A core once woken stays awake for good: taking the light away no longer puts it back to sleep, and it shifts back and forth as often as wanted. Off = the old rule (a core tied to a flashlight or a light sensor sleeps again when the light goes).")]
+        public bool coresStayAwake = true;
+        [Tooltip("Waking a core fills the carried charge of the player played on this PC (as using a woken core does).")]
+        public bool wakingRefills = true;
+        [Tooltip("A gold star also fills the carried charge. Off (D-0261): the charge comes from cores and fall resets only, so a shift away from a core is a choice.")]
+        public bool starsRefillCharge = false;
     }
 }

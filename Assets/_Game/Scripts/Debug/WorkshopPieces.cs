@@ -81,13 +81,27 @@ namespace ShiftJam
             /// <summary>Melee (D-0106): an extra turn in the fist on top of the shared handle hold (WeaponHold > A handle
             /// in the fist), and Worn: worn on the hand (the foam finger), the hand folded away inside it.</summary>
             public Vector3 HandEuler; public bool Worn;
+            /// <summary>Melee feel (D-0258): its weight (whoosh, trail, plain hit-stop), what it is made of (burst, impact
+            /// sound), the launch of a monster it knocks out (forward, up; units a second at scale 1), and, when not zero, its
+            /// swing's timing (Windup, Active, Recovery) and poses. Charge: seconds of holding Fire to a full charge (0 =
+            /// none), with the full charge's damage and shove multipliers and its launch. HowTo: the first-pickup toast's keys.</summary>
+            public MeleeWeight Weight; public MeleeStuff Stuff; public Vector2 Launch;
+            public float Windup, Active, Recovery; public Vector3 WindupPose, FollowPose;
+            public float Charge, ChargeDamage, ChargeKnock; public Vector2 ChargeLaunch; public string HowTo;
         }
 
         private static readonly WeaponSpec[] Weapons =
         {
             // Knife_02 stands ring up, blade tip down: the fist takes the handle just under the finger ring.
-            new WeaponSpec { Name = "ToyKnife", Label = "Toy Knife", Model = CW + "Knives/Knife_02.prefab", Kind = Kind.Melee, Length = 0.6f, Damage = 30f, Knock = 7f, TipDown = true, GripAt = 0.35f },
-            new WeaponSpec { Name = "FoamFinger", Label = "Foam Finger", Model = BS + "Other/foam_finger_001.prefab", Kind = Kind.Melee, Length = 0.9f, Damage = 20f, Knock = 14f, Worn = true },
+            new WeaponSpec { Name = "ToyKnife", Label = "Toy Knife", Model = CW + "Knives/Knife_02.prefab", Kind = Kind.Melee, Length = 0.6f, Damage = 30f, Knock = 7f, TipDown = true, GripAt = 0.35f, Weight = MeleeWeight.Light, Stuff = MeleeStuff.Plastic },
+            new WeaponSpec { Name = "FoamFinger", Label = "Foam Finger", Model = BS + "Other/foam_finger_001.prefab", Kind = Kind.Melee, Length = 0.9f, Damage = 20f, Knock = 14f, Worn = true, Weight = MeleeWeight.Light, Stuff = MeleeStuff.Foam, Launch = new Vector2(8f, 6f) },
+            // D-0258, his "two new weapons with different feel": the pillow (ithappy Christmas Pack's Pillow_001, the toys' own
+            // style and not the playroom's PillowPad model) is slow, low on damage (4 hits fell a monster of 30) and shoves
+            // hard; held by the middle of a short edge, turned on its side so its flat face leads the swing (an overhead
+            // smack). The bat (ithappy Weapons FREE's baseball_bat_001: it stands handle down, so +Y is its tip) charges:
+            // hold Fire, let go for a home run. Poses and the pillow's turn in the fist are first guesses, NOT yet seen.
+            new WeaponSpec { Name = "Pillow", Label = "Pillow", Model = "Assets/ithappy/Christmas_Pack_FREE/Prefabs/Pillow_001.prefab", Kind = Kind.Melee, Length = 0.9f, Damage = 8f, Knock = 22f, GripAt = 0.08f, HandEuler = new Vector3(0f, 0f, 90f), Weight = MeleeWeight.Heavy, Stuff = MeleeStuff.Feather, Launch = new Vector2(14f, 9f), Windup = 0.24f, Active = 0.16f, Recovery = 0.36f, WindupPose = new Vector3(-95f, 30f, 0f), FollowPose = new Vector3(75f, -35f, 0f) },
+            new WeaponSpec { Name = "BaseballBat", Label = "Baseball Bat", Model = "Assets/ithappy/Weapons_FREE/Prefabs/baseball_bat_001.prefab", Kind = Kind.Melee, Length = 0.95f, Damage = 18f, Knock = 10f, GripAt = 0.12f, Weight = MeleeWeight.Heavy, Stuff = MeleeStuff.Wood, Launch = new Vector2(6f, 4f), Windup = 0.16f, Active = 0.12f, Recovery = 0.3f, WindupPose = new Vector3(-55f, 80f, 0f), FollowPose = new Vector3(25f, -85f, 0f), Charge = 0.9f, ChargeDamage = 3f, ChargeKnock = 2.5f, ChargeLaunch = new Vector2(18f, 12f), HowTo = "Hold <b>Fire</b> to charge, let go to swing" },
             new WeaponSpec { Name = "DartPistol", Label = "Dart Pistol", Model = CW + "Weapon_Presets/Pistol/Pistol1.prefab", Kind = Kind.Blaster, Length = 0.4f, Damage = 15f, Interval = 0.2f, Spread = 0f, Pellets = 1, Knock = 8f, Recoil = 1f, ShotSpeed = 1f, Walk = 1f, PackSize = true, Grip = new Vector3(0f, -0.0412f, -0.0258f), MuzzleReach = 0.1726f, Hand = new Vector3(0f, 0.016f, 0f), GripCurl = new Vector3(0f, 20f, 0f), SightDistance = 0.55f, SightFieldOfView = 72f, Rounds = 12, Reserve = 48, ReserveMost = 96, ReloadSeconds = 1.3f },   // the test room's pistol: 5 shots a second, damage 1 (15 here), push 8
             new WeaponSpec { Name = "DartShotgun", Label = "Dart Shotgun", Model = CW + "Weapon_Presets/Shotgun/Shotgun1.prefab", Kind = Kind.Blaster, Length = 0.85f, Damage = 7.5f, Interval = 0.8333f, Spread = 2.5f, Pellets = 8, Knock = 2.5f, Recoil = 2.2f, ShotSpeed = 0.9f, Walk = 0.9f, TwoHands = true, PackSize = true, Grip = new Vector3(0f, -0.0305f, -0.006f), Hand = new Vector3(0.006f, 0.016f, 0f), GripCurl = new Vector3(0f, 8f, 0f), Support = new Vector3(0f, 0.026f, 0.286f), SupportRoll = 50f, SightFieldOfView = 75f, Rounds = 6, Reserve = 24, ReserveMost = 48, ReloadSeconds = 2.2f },   // the test room's shotgun: 1.2 shots a second, 8 pellets of damage 0.5 (7.5 here) and push 2.5 within 2.5 degrees
             new WeaponSpec { Name = "DartSMG", Label = "Dart SMG", Model = CW + "Weapon_Presets/SMG/SMG1.prefab", Kind = Kind.Blaster, Length = 0.55f, Damage = 15f, Interval = 0.1429f, Spread = 0.3f, Pellets = 1, Knock = 7f, Recoil = 0.85f, ShotSpeed = 1.1f, Walk = 0.96f, Auto = true, TwoHands = true, PackSize = true, Grip = new Vector3(0f, -0.0556f, -0.0267f), MuzzleReach = 0.0985f, SightRoll = 45f, Hand = new Vector3(-0.006f, 0f, 0f), GripCurl = new Vector3(0f, 20f, 1f), Support = new Vector3(-0.02f, 0.065f, 0.2731f), SupportRoll = 90f, SightDistance = 0.46f, SightFieldOfView = 68f, Reticle = "Assets/_Game/Data/Sights/Reticle_RingDot.mat", Rounds = 20, Reserve = 60, ReserveMost = 120, ReloadSeconds = 1.5f },   // no SMG in the test room: every number half way between its pistol (12 / 48 / 96, 1.3 s; 5 a second, push 8, kick 1) and its rifle (30 / 90 / 180, 1.8 s; 9 a second, push 6, spread 0.6, speed 1.2, kick 0.7, walk 0.92)
@@ -262,6 +276,7 @@ namespace ShiftJam
                 Set(m, "worn", spec.Worn);
                 Set(m, "viewOffset", new Vector3(0.3f, -0.32f, 0.5f));
                 Set(m, "viewEuler", new Vector3(-35f, -12f, 0f));
+                FitMelee(m, spec, true);
                 weapon = m;
             }
             else
@@ -354,6 +369,56 @@ namespace ShiftJam
                 Set(weapon, "handEuler", spec.HandEuler);
                 Set(weapon, "worn", spec.Worn);
             }
+        }
+
+        /// <summary>D-0258: a melee weapon's feel from its row: weight, stuff, launch, charge, the first-pickup keys and its
+        /// whoosh (GameBurp, git-ignored _Imports: the light or the double whoosh by its weight); with
+        /// <paramref name="timing"/>, also its swing's timing and poses where the row gives them (a rebuild; the in-place
+        /// fit leaves a tuned swing alone).</summary>
+        private static void FitMelee(MeleeWeapon m, WeaponSpec spec, bool timing)
+        {
+            Set(m, "weight", (int)spec.Weight);
+            Set(m, "stuff", (int)spec.Stuff);
+            Set(m, "launch", spec.Launch);
+            Set(m, "chargeSeconds", spec.Charge);
+            if (spec.Charge > 0f)
+            {
+                Set(m, "chargeDamage", Mathf.Max(1f, spec.ChargeDamage));
+                Set(m, "chargeKnock", Mathf.Max(1f, spec.ChargeKnock));
+                Set(m, "chargeLaunch", spec.ChargeLaunch);
+            }
+            if (!string.IsNullOrEmpty(spec.HowTo)) Set(m, "howTo", spec.HowTo);
+            var whoosh = AssetDatabase.LoadAssetAtPath<AudioClip>(spec.Weight == MeleeWeight.Heavy ? "Assets/_Imports/GameBurp/SWIPE Whoosh Double 02.wav" : "Assets/_Imports/GameBurp/SWIPE Whoosh 01.wav");
+            if (whoosh != null) Set(m, "swingClip", whoosh);
+            if (!timing) return;
+            if (spec.Windup > 0f) Set(m, "windup", spec.Windup);
+            if (spec.Active > 0f) Set(m, "active", spec.Active);
+            if (spec.Recovery > 0f) Set(m, "recovery", spec.Recovery);
+            if (spec.WindupPose != Vector3.zero) Set(m, "windupPose", spec.WindupPose);
+            if (spec.FollowPose != Vector3.zero) Set(m, "followPose", spec.FollowPose);
+        }
+
+        /// <summary>D-0258: writes only the melee feel (FitMelee, without the swing's timing) onto the held melee weapons that
+        /// are there, in place (ids kept). Land Melee Polish (D-0258) runs it. Returns the names written.</summary>
+        public static List<string> FitMeleeFeel()
+        {
+            var done = new List<string>();
+            foreach (WeaponSpec spec in Weapons)
+            {
+                if (spec.Kind != Kind.Melee) continue;
+                string path = HeldWeapons + "/" + spec.Name + ".prefab";
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null) continue;
+                GameObject root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    if (!root.TryGetComponent(out MeleeWeapon m)) continue;
+                    FitMelee(m, spec, false);
+                    PrefabUtility.SaveAsPrefabAsset(root, path);
+                    done.Add(spec.Name);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            return done;
         }
 
         /// <summary>Writes only the hold numbers onto the held weapons that are there, in place (ids kept, nothing else
@@ -1221,6 +1286,7 @@ namespace ShiftJam
                 case bool b: p.boolValue = b; break;
                 case string s: p.stringValue = s; break;
                 case Vector3 v: p.vector3Value = v; break;
+                case Vector2 v2: p.vector2Value = v2; break;
                 case Color c: p.colorValue = c; break;
                 case Object o: p.objectReferenceValue = o; break;
                 case null: p.objectReferenceValue = null; break;

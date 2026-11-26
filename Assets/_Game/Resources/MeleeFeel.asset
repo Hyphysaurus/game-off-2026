@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ac44c12684b54f4f883c93d8c3969d7, type: 3}
+  m_Name: MeleeFeel
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MeleeFeelSettings
+  feelOn: 1
+  jabStop: 0.04
+  heavyStop: 0.09
+  finisherStop: 0.12
+  homeRunStop: 0.18
+  knockoutSlowOn: 1
+  knockoutSlowScale: 0.3
+  knockoutSlowSeconds: 0.3
+  bufferSeconds: 0.3
+  chainFrom: 0.7
+  swingChainFrom: 0.35
+  finisherEvery: 3
+  finisherDamage: 1.5
+  finisherShove: 1.6
+  finisherLaunch: {x: 1.4, y: 1}
+  rollCancelOn: 1
+  assistOn: 1
+  assistReach: 2.2
+  assistAngle: 55
+  assistTurn: 35
+  tumble: 1.2
+  launchOn: 1
+  launchSeconds: 1.4
+  launchGravity: 25
+  launchSpin: 720
+  bowlingOn: 1
+  bowlDamage: 20
+  bowlShove: 6
+  dazedDamage: 2
+  pushJab: 0.03
+  pushHeavy: 0.09
+  tiltJab: 0.8
+  tiltHeavy: 2.4
+  pushSeconds: 0.22
+  finisherFov: 4
+  finisherShake: 0.2
+  homeRunFov: 9
+  homeRunShake: 0.5
+  kickSeconds: 0.35
+  viewPunchJab: {x: -1, y: 0.8}
+  viewPunchHeavy: {x: -3, y: 2}
+  rumbleOn: 1
+  jabRumble: 0.25
+  jabRumbleSeconds: 0.08
+  heavyRumble: 0.55
+  heavyRumbleSeconds: 0.16
+  homeRunRumble: 1
+  homeRunRumbleSeconds: 0.35
+  chargeRumble: 0.15
+  swingStretch: 0.08
+  homeRunStretch: 0.16
+  stretchSeconds: 0.3
+  trailsOn: 1
+  trailMaterial: {fileID: 2100000, guid: 1b030f1759839064bb75782be1586675, type: 2}
+  trailSeconds: 0.12
+  trailWidth: 0.12
+  heavyTrailWidth: 0.26
+  trailColour: {r: 1, g: 1, b: 1, a: 0.65}
+  homeRunTrailColour: {r: 1, g: 0.82, b: 0.35, a: 0.9}
+  fist:
+    prefab: {fileID: 2575522921232405516, guid: 7bc2cf3676d02f6498f79fd139186693, type: 3}
+    size: 0.35
+  plastic:
+    prefab: {fileID: 642934382440752984, guid: 388ed81d387044345b6919e933751422, type: 3}
+    size: 0.4
+  foam:
+    prefab: {fileID: 3258171462546463097, guid: 385caaaa91eb49543a3fb2eb39b169f4, type: 3}
+    size: 0.35
+  feather:
+    prefab: {fileID: 5102994748746242287, guid: 445566fb0d1045046bc9214ebb1ab92a, type: 3}
+    size: 0.6
+  wood:
+    prefab: {fileID: 6798216824332459577, guid: b7018df237f4c394a9be4874f9b679b7, type: 3}
+    size: 0.5
+  heavy:
+    prefab: {fileID: 84093015291930136, guid: 8653dc65560b61f41945212506f8f299, type: 3}
+    size: 0.45
+  dazed:
+    prefab: {fileID: 4303190354213696608, guid: dca1e881251686e478aa9275194cbe2f, type: 3}
+    size: 0.6
+  knockout:
+    prefab: {fileID: 3258171462546463097, guid: 385caaaa91eb49543a3fb2eb39b169f4, type: 3}
+    size: 0.6
+  soundVolume: 0.7
+  whooshLight:
+  - {fileID: 8300000, guid: 95b3b6fd60c500b4aadc02cfeba6e8a8, type: 3}
+  whooshLightPitch: {x: 1.15, y: 1.35}
+  whooshHeavy:
+  - {fileID: 8300000, guid: e411ac92fa784ed4ea3245dbd6dec6ef, type: 3}
+  whooshHeavyPitch: {x: 0.75, y: 0.9}
+  hitFist:
+  - {fileID: 8300000, guid: 395ec2849bab7c94e98b511866f04e6b, type: 3}
+  hitPlastic:
+  - {fileID: 8300000, guid: 3f7c924496b546bba8f590c9ec7b9167, type: 3}
+  - {fileID: 8300000, guid: afb21726e85b4b14979f4d615ca7bff8, type: 3}
+  - {fileID: 8300000, guid: e4fc2a58db194a22b96e74a0761e0e42, type: 3}
+  hitFoam:
+  - {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+  - {fileID: 8300000, guid: ebe5ced26fc0f974b9dea74e0d3009ea, type: 3}
+  hitFeather:
+  - {fileID: 8300000, guid: ae7e06befd29c4e4c97b7061d12646c8, type: 3}
+  - {fileID: 8300000, guid: 04880e36107fe134c9292015a1992d46, type: 3}
+  hitWood:
+  - {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+  - {fileID: 8300000, guid: 56acbb148fe08c245a772927260b7e4f, type: 3}
+  hitPitch: {x: 0.92, y: 1.08}
+  heavyLayer:
+  - {fileID: 8300000, guid: 395ec2849bab7c94e98b511866f04e6b, type: 3}
+  heavyLayerVolume: 0.45
+  homeRun:
+  - {fileID: 8300000, guid: 4d31b73decbb5e644a8b44acd2611375, type: 3}
+  dazedChime:
+  - {fileID: 8300000, guid: a2b134b6ba514c545b2e98e76e28fff6, type: 3}
+  chargeGlow: {r: 1, g: 0.85, b: 0.4, a: 1}
+  chargeGlowShare: 0.65
+  chargeShake: 4
+  chargeShakeRate: 30
+  chargeSparkle:
+    prefab: {fileID: 1016729463561889190, guid: 203893f3b78804e4a96e716ae8a1334b, type: 3}
+    size: 0.3
+  chargeReady:
+    prefab: {fileID: 4503346491724689873, guid: 2b80b6f28852f734caf01cdfcdb015c5, type: 3}
+    size: 0.4
+  chargeRise: {fileID: 8300000, guid: 307c99bf3ed7fd74f957800dafbe2e19, type: 3}
+  chargeFull: {fileID: 8300000, guid: 751d0f0ab5a38864dba0b07ea86cb1f8, type: 3}

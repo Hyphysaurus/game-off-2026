@@ -117,8 +117,17 @@ MonoBehaviour:
     m_Bits: 4294967295
   windupPose: {x: -70, y: 40, z: 0}
   followPose: {x: 60, y: -50, z: 0}
-  swingClip: {fileID: 0}
+  swingClip: {fileID: 8300000, guid: 95b3b6fd60c500b4aadc02cfeba6e8a8, type: 3}
   hitClip: {fileID: 0}
+  weight: 0
+  stuff: 1
+  launch: {x: 0, y: 0}
+  tumble: 1
+  chargeSeconds: 0
+  chargeMinimum: 0.15
+  chargeDamage: 2.5
+  chargeKnock: 2.5
+  chargeLaunch: {x: 16, y: 11}
 --- !u!65 &8110900172058919949
 BoxCollider:
   m_ObjectHideFlags: 0

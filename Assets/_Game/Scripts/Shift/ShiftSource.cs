@@ -94,6 +94,26 @@ namespace ShiftJam
             marble = null;
         }
 
+        private static ShiftSettings _rules;
+        private static bool _rulesLooked;
+        /// <summary>The shift settings' core rules (the first Shifter's ShiftSettings; null before any player wakes).</summary>
+        private static ShiftSettings Rules
+        {
+            get
+            {
+                if (_rules == null && !_rulesLooked)
+                {
+                    _rulesLooked = true;
+                    Shifter s = FindFirstObjectByType<Shifter>();
+                    _rules = s != null ? s.Settings : null;
+                }
+                return _rules;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetRules() { _rules = null; _rulesLooked = false; }
+
         /// <summary>Power on: the core lights up and can be used. Nothing happens if already awake.</summary>
         public void Awaken()
         {
@@ -101,6 +121,10 @@ namespace ShiftJam
             Dormant = false;
             ApplyLooks();
             if (!string.IsNullOrEmpty(awakeToast)) Toasts.Show(awakeToast, ToastKind.Core);
+            // D-0261: waking a core gives this PC's player its carried charge.
+            if (Rules != null && Rules.wakingRefills)
+                foreach (ShiftCharge c in FindObjectsByType<ShiftCharge>(FindObjectsSortMode.None))
+                    if (c.HasHud) c.Refill(RefillFrom.Core);
             onAwaken?.Invoke();
             GameEvents.RaiseSourceAwakened(this);
         }
@@ -109,6 +133,7 @@ namespace ShiftJam
         public void Sleep()
         {
             if (Dormant) return;
+            if (Rules == null || Rules.coresStayAwake) return;   // D-0261: once woken, awake for good
             Dormant = true;
             ApplyLooks();
             onSleep?.Invoke();

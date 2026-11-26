@@ -4734,3 +4734,12 @@
 - **D-0262 (26 Nov 2026, 16:0x) The star toast says SHINY!** His "the toast should just say SHINY!" then "add a title and
   count as well": ObjectiveSet > Star Toast "SHINY!  {0} / {1}" with the star's own title (Star Toast Title, new: off
   = the words alone). **NOT PLAYED.**
+
+- **D-0264 (26 Nov 2026, 16:2x) The game is SHIFTBOX.** His "yes to the rename" (everywhere) and "rename it fully,
+  there are no meaningful saves yet". Unity product name "Shift Jam Project" -> "SHIFTBOX": the window, the build's name
+  and where PlayerPrefs live (HKCU\Software\DefaultCompany\SHIFTBOX), so every save, setting and seen-list starts empty
+  (his call). The exe is SHIFTBOX.exe (BuildTools.ExeName, SmokeRun, docs/tools/ship.ps1); build folders keep their
+  ShiftJam_vN names; the itch page's address (shift-jam-playtest) is changed on itch, not here. The reel's end card
+  drops SHIFTBOX; ITCH_PAGE lists the title SHIFTBOX and its B, O, X as AI-assisted. Not renamed on purpose: the shift
+  mechanic's words (the SHIFT label by the orbs, key names), the flat zone's S-H-I-F-T letters, folders, the repo,
+  namespaces. The menu's pixel title and 3D letters: being built (the Land SHIFTBOX Title maker). **NOT PLAYED.**

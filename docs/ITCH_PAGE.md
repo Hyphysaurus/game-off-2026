@@ -7,7 +7,7 @@ The jam entry goes on a NEW public page. The restricted playtest page (hyphysaur
 as it is, for friends' builds. Game Off closes **1 Dec 2026, 13:37 PST**; the public repo must be pushed by then.
 
 ## Page fields
-- **Title:** ✍ (working title "Shift")
+- **Title:** SHIFTBOX (his rename, 26 Nov 2026; was the working title "Shift")
 - **Short description (tagline):** ✍
 - **Kind / platform:** Downloadable, Windows (64-bit). The build is the folder `ship.ps1` makes
   (`Builds/Windows/ShiftJam_vN`): zip it and upload it, or push it with butler to the new page's own channel.
@@ -62,6 +62,8 @@ flashlight.
   by hand, by a script, or with another AI tool).
   On the menu each letter is now a block shape made from that sheet by a script Claude wrote (one box a pixel), and
   its four other colour sets are the same sheet with every hue turned by that script (D-0200): none of it is painted.
+  **SHIFTBOX (26 Nov, D-0264):** the B, O and X were drawn by a script Claude wrote to match his SHIFT letters (same
+  outline, rim, gradient and sweep; SHIFT itself unchanged): the whole SHIFTBOX title is AI-assisted, his pick.
 - **Made by AI (stand-ins):** the Flat Zone's two rifts (D-0207): the pixel rift was drawn by a script Claude wrote, in
   the title's colours; the 3D rift was modelled by a script Claude wrote in Blender, with his warp drawing inside. ✍ He
   plans his own versions: update this line when they replace them.

@@ -9,7 +9,7 @@ namespace ShiftJam
     /// A built player started with -smoketest (D-0040) opens every scene in the build for a few seconds each, counts the
     /// errors and exceptions each one logs, writes one "[smoke]" line per scene to the player log, and quits: exit code 0
     /// when nothing went wrong, 1 when anything did. Does nothing without the flag, so it is safe in every build.
-    /// Run: ShiftJam.exe -batchmode -smoketest -logFile smoke.log
+    /// Run: SHIFTBOX.exe -batchmode -smoketest -logFile smoke.log
     /// </summary>
     public sealed class SmokeRun : MonoBehaviour
     {

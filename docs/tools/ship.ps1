@@ -93,7 +93,7 @@ if ($Existing) {
         $Version = [int]($newest.Name -replace '^ShiftJam_v', '')
     }
     $folder = Join-Path $builds "ShiftJam_v$Version"
-    if (-not (Test-Path -LiteralPath (Join-Path $folder 'ShiftJam.exe'))) { Finish 1 "Not started: $folder has no ShiftJam.exe." }
+    if (-not (Test-Path -LiteralPath (Join-Path $folder 'SHIFTBOX.exe'))) { Finish 1 "Not started: $folder has no SHIFTBOX.exe." }
     Say "1/4  Build: using the one already made, v$Version" 'Cyan'
 } else {
     # The editor this project is on (ProjectSettings\ProjectVersion.txt), where Unity Hub installs it.
@@ -132,7 +132,7 @@ if ($Existing) {
 $smokeLog = Join-Path $logs "ShiftJam_v$Version-smoke.log"
 Remove-Item -LiteralPath $smokeLog -ErrorAction SilentlyContinue
 Say "2/4  Check: v$Version plays every scene headless..." 'Cyan'
-$code = RunLow (Join-Path $folder 'ShiftJam.exe') "-batchmode -smoketest -logFile `"$smokeLog`"" 5 $folder
+$code = RunLow (Join-Path $folder 'SHIFTBOX.exe') "-batchmode -smoketest -logFile `"$smokeLog`"" 5 $folder
 $scenes = @(); $done = $null
 if (Test-Path -LiteralPath $smokeLog) {
     $scenes = @(Select-String -LiteralPath $smokeLog -Pattern '\[smoke\] scene ')

@@ -11,7 +11,7 @@ namespace ShiftJam
 {
     /// <summary>
     /// Shift Jam / Build (D-0040, D-0127): a Windows player of the scenes ticked in Build Settings, written to
-    /// Builds/Windows/ShiftJam_vN/ShiftJam.exe (git-ignored) and ready to ship as it is: the folder holds the game only.
+    /// Builds/Windows/ShiftJam_vN/SHIFTBOX.exe (git-ignored) and ready to ship as it is: the folder holds the game only.
     /// Every build takes the next whole version number, stamped into the player settings so the title shows "vN"; a
     /// failed build puts the old number back. The result, time, size and biggest files go to
     /// Builds/Windows/logs/ShiftJam_vN-build-report.txt, beside the game rather than in it.
@@ -19,11 +19,11 @@ namespace ShiftJam
     /// failure). A development build (D-0043) keeps the dev keys (F1 console, F2 Pocket Core, F8 size) for his playtests;
     /// the title then reads "vN dev", in ShiftJam_vN_dev. The jam release stays a plain build, and drops Burst's
     /// DoNotShip debug folder. Build, check and upload in one go: docs/tools/ship.ps1.
-    /// Check a build with: ShiftJam.exe -batchmode -smoketest -logFile smoke.log (SmokeRun).
+    /// Check a build with: SHIFTBOX.exe -batchmode -smoketest -logFile smoke.log (SmokeRun).
     /// </summary>
     public static class BuildTools
     {
-        private const string ExeName = "ShiftJam.exe";
+        private const string ExeName = "SHIFTBOX.exe";   // D-0264: the game is SHIFTBOX (his rename, 26 Nov)
 
         [MenuItem("Shift Jam/Build/Windows (next version)")]
         public static void WindowsMenu() => Windows(NextVersion());

@@ -39,7 +39,10 @@ Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end
 - **Speech card larger, bolder, lower + "Monsters Under the Bed" (D-0249, 10:0x, NOT PLAYED):** the toy's lines are 32 px,
   drawn twice 2 px apart, low in the middle above the key prompts, tail pointing up; the objective card's heading for the
   bedroom reads MONSTERS UNDER THE BED. Settings: Resources/PixelKit > Speech Size / Heavier / At Bottom / Bottom.
-- **Monster juice on Feel (D-0248):** being built in stage feeljuice/ (his "lets FIX this by prioritizing Feel").
+- **Monster juice on Feel (D-0248, landed 11:0x, NOT PLAYED):** the same moments now on Feel players with his Polygon
+  Arsenal goo, stars and puff; tune them on Prefabs/FX/MonsterFeel in Feel's inspector. Faults to watch: the game staying
+  frozen after a hit (untick the Hit Stop player), a slime staying squashed, the pink edge staying on, goo in the wrong colour.
+  His test list: stage feeljuice/NOTES.md (end). Off: MonsterSettings > Juice > Feel Juice On.
 
 ## 26 Nov 2026 00:3x — THE START HUB'S NEW ORDER (D-0241), LANDED, Greybox saved. NOT PLAYED.
 - **HIS TEST (New Game):** the second toast says "Am I in a box?"; turn the light onto the core and grow: a monster

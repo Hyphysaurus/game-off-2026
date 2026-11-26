@@ -4548,3 +4548,21 @@
   title "Bedroom" -> "Monsters Under the Bed" (the objective card's heading and the sticker chart's row). Left as they were
   (his call): the bedroom gold star also named "Monsters under the bed"; no big title card. **NOT PLAYED.**
 
+- **D-0248 (26 Nov 2026, 11:0x) The monster juice moved onto Feel.** His words: "ALWAYS prioritize using the assets instead
+  of OUR OWN code", "lets FIX this by prioritizing Feel" (D-0246 had been built as our own code beside his Feel v5.9.1 in
+  Assets/_Tools/Feel). One prefab of ours, Prefabs/FX/MonsterFeel (tune it once in Feel's inspector for all four), with ten
+  MMF_Players of Feel's own feedbacks: Hit (MMF_Flicker _BaseColor x8 0.08 s, MMF_SquashAndStretch 0.82 over 0.3 s, goo by
+  MMF_ParticlesInstantiation, MMF_Sound 3 takes +-8%), Hit Stop (MMF_FreezeFrame 0.04 s), Knock Down (flicker, squash 0.65,
+  goo x2, sound), Down Stop (0.08 s), Down Shake (MMF_CameraShake 0.2 s), Dizzy (stars on, MMF_Wiggle 3 s, sound), Bump Lands
+  (sound, shake, MMF_Flash pink #FF72CC 0.25 s), Windup, Spotted, Gets Up (puff, squash 0.75, sound). Effects from his Polygon
+  Arsenal: SlimeExplosion (goo, tinted per kind as prefab variants Prefabs/FX/MonsterGoo<Kind>), Stun3 (dizzy stars),
+  BeamupCloudPurple (the get-up puff); sounds: the D-0246 GameBurp takes. Ours only where no asset does it: the glue
+  (MonsterJuice: plays and stops the players; hit-stop only for this PC's own hits, offline; settles a running squash), the
+  wall-safe slide back (Feel's MMF_Position goes through walls), FeelCameraShake (hands Feel's shake to ShoulderCamera,
+  which owns the camera each frame), the pink edge picture (Art/UI/MonsterFeelEdge.png: none in his packs or Feel), and the
+  Land menu (Shift Jam > Monsters > Land Monster Feel). Deleted: HitStop, EdgeFlash, MonsterStars, MonsterJuiceLander.
+  Scene: MMTimeManager (D-0248), MonsterFeel Screen (D-0248), FeelCameraShake on Main Camera, a MonsterFeel under each of the
+  4 cave monsters (squash on the model's root bone, not the collision body). Checked: 36 per-monster targets set, read back
+  from the saved scene. Off: MonsterSettings > Juice > Feel Juice On. Re-run Land Monster Feel after Land Bedroom Monsters.
+  **NOT PLAYED.**
+

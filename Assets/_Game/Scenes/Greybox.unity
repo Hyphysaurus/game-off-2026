@@ -11504,8 +11504,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5096825993516300042, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1711895489}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5323468595004585097, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1796508371}
   m_SourcePrefab: {fileID: 100100000, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
 --- !u!4 &160715695 stripped
 Transform:
@@ -31298,6 +31304,136 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5550138031721761530, guid: 7518431c199a5da48ab34132805def34, type: 3}
   m_PrefabInstance: {fileID: 264044105}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &264089068
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 837805773}
+    m_Modifications:
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].Axis
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 1520930901}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5072189924313537322, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_Name
+      value: MonsterFeel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.008936286
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0353514
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.04134476
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705917673269230133, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266334].TargetWiggle
+      value: 
+      objectReference: {fileID: 1520930902}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].Axis
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].BoundRenderer
+      value: 
+      objectReference: {fileID: 1898585673}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266322].ParticlesPrefab
+      value: 
+      objectReference: {fileID: 3672640046415461583, guid: fd4d674cdf660f044867eceae676af6c, type: 3}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 1520930901}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].Axis
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].BoundRenderer
+      value: 
+      objectReference: {fileID: 1898585673}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266327].ParticlesPrefab
+      value: 
+      objectReference: {fileID: 3672640046415461583, guid: fd4d674cdf660f044867eceae676af6c, type: 3}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266328].ParticlesPrefab
+      value: 
+      objectReference: {fileID: 3672640046415461583, guid: fd4d674cdf660f044867eceae676af6c, type: 3}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 1520930901}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+--- !u!4 &264089069 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+  m_PrefabInstance: {fileID: 264089068}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &264747116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36858,6 +36994,363 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 899563021143592445, guid: 5a4f230eba320f245a15c6032a78bdce, type: 3}
   m_PrefabInstance: {fileID: 329557242}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &330043980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1030666397477687621, guid: aa140aa82f0514e4485bfa7b87d8759f, type: 3}
+  m_PrefabInstance: {fileID: 529454298}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &330043981 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4560287542825598743, guid: aa140aa82f0514e4485bfa7b87d8759f, type: 3}
+  m_PrefabInstance: {fileID: 529454298}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &330043982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330043980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 347013242dca7c44fb5001793033ea59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMWiggle
+  UpdateMode: 2
+  PositionActive: 0
+  RotationActive: 1
+  ScaleActive: 0
+  PositionWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  RotationWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 3
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 15, y: 0, z: 15}
+    AmplitudeMax: {x: 15, y: 0, z: 15}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.15
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.85
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 1.2, y: 1.2, z: 1.2}
+    NoiseFrequencyMax: {x: 1.6, y: 1.6, z: 1.6}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 10, y: 10, z: 10}
+  ScaleWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  DebugWiggleDuration: 2
 --- !u!1001 &330191125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41027,6 +41520,120 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2589216390814836942, guid: 7c6a0a300215b1340a44bade021bc6b0, type: 3}
   m_PrefabInstance: {fileID: 369683485}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &370755399
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 529454299}
+    m_Modifications:
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 330043981}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5072189924313537322, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_Name
+      value: MonsterFeel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.3193405
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.08541334
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705917673269230133, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266334].TargetWiggle
+      value: 
+      objectReference: {fileID: 330043982}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].BoundRenderer
+      value: 
+      objectReference: {fileID: 2103875715}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266322].ParticlesPrefab
+      value: 
+      objectReference: {fileID: 242111827724767596, guid: 0a695c3c770928e4794b628a70aa511a, type: 3}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 330043981}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].BoundRenderer
+      value: 
+      objectReference: {fileID: 2103875715}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266327].ParticlesPrefab
+      value: 
+      objectReference: {fileID: 242111827724767596, guid: 0a695c3c770928e4794b628a70aa511a, type: 3}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266328].ParticlesPrefab
+      value: 
+      objectReference: {fileID: 242111827724767596, guid: 0a695c3c770928e4794b628a70aa511a, type: 3}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 330043981}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+--- !u!4 &370755400 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+  m_PrefabInstance: {fileID: 370755399}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &371921135
 GameObject:
@@ -58384,6 +58991,183 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8483077040252175525, guid: b8c97aff637c5bf4eac72774b5ebeee7, type: 3}
   m_PrefabInstance: {fileID: 491199538}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &492332090
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 492332091}
+  - component: {fileID: 492332095}
+  - component: {fileID: 492332094}
+  - component: {fileID: 492332093}
+  - component: {fileID: 492332092}
+  m_Layer: 0
+  m_Name: Pink Edge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &492332091
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492332090}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2137548025}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &492332092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492332090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5463d50a0cd9b2449a50f538278303d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMFlash
+  ChannelMode: 0
+  Channel: 0
+  MMChannelDefinition: {fileID: 0}
+  FlashID: 248
+  Interruptable: 1
+  FlashInTween:
+    MMTweenDefinitionType: 0
+    MMTweenCurve: 0
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Initialized: 0
+    ConditionPropertyName: 
+    EnumConditionPropertyName: 
+    EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
+  FlashOutTween:
+    MMTweenDefinitionType: 0
+    MMTweenCurve: 0
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Initialized: 0
+    ConditionPropertyName: 
+    EnumConditionPropertyName: 
+    EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
+  DebugSettings:
+    ChannelMode: 0
+    Channel: 0
+    MMChannelDefinition: {fileID: 0}
+    FlashColor: {r: 1, g: 1, b: 1, a: 1}
+    FlashDuration: 0.2
+    FlashAlpha: 1
+    FlashID: 0
+  DebugTestButton: 0
+--- !u!225 &492332093
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492332090}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &492332094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492332090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.44705883, b: 0.8, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: fe4a250e78c0d714ebefe4b22aa1674a, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.2469136
+--- !u!222 &492332095
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492332090}
+  m_CullTransparentMesh: 1
 --- !u!1001 &493994958
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59082,6 +59866,363 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1875765122058838168, guid: dcae4b9b965a6bb48a6474ac044831f3, type: 3}
   m_PrefabInstance: {fileID: 504082035}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &504196776 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5323468595004585097, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+  m_PrefabInstance: {fileID: 960648972}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &504196777 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8711103522468715227, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+  m_PrefabInstance: {fileID: 960648972}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &504196778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504196776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 347013242dca7c44fb5001793033ea59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMWiggle
+  UpdateMode: 2
+  PositionActive: 0
+  RotationActive: 1
+  ScaleActive: 0
+  PositionWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  RotationWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 3
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 15, y: 0, z: 15}
+    AmplitudeMax: {x: 15, y: 0, z: 15}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.15
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.85
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 1.2, y: 1.2, z: 1.2}
+    NoiseFrequencyMax: {x: 1.6, y: 1.6, z: 1.6}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 10, y: 10, z: 10}
+  ScaleWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  DebugWiggleDuration: 2
 --- !u!1001 &505683376
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60913,8 +62054,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 78527014895669958, guid: aa140aa82f0514e4485bfa7b87d8759f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 370755400}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1030666397477687621, guid: aa140aa82f0514e4485bfa7b87d8759f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 330043982}
   m_SourcePrefab: {fileID: 100100000, guid: aa140aa82f0514e4485bfa7b87d8759f, type: 3}
 --- !u!4 &529454299 stripped
 Transform:
@@ -83737,6 +84884,57 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1723113599494005968, guid: 5e2607191da61b84c93b0f836e66428f, type: 3}
   m_PrefabInstance: {fileID: 817848814}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &820151074
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 820151076}
+  - component: {fileID: 820151075}
+  m_Layer: 0
+  m_Name: MMTimeManager (D-0248)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &820151075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820151074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f7de9ef06f04864391a928af29f4b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMTimeManager
+  NormalTimeScale: 1
+  UpdateTimescale: 1
+  UpdateFixedDeltaTime: 0
+  UpdateMaximumDeltaTime: 0
+  CurrentTimeScale: 1
+  TargetTimeScale: 1
+  TestButton: 0
+--- !u!4 &820151076
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820151074}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &820252728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85544,8 +86742,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3016086930056080057, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 264089069}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7228277406770795076, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1520930902}
   m_SourcePrefab: {fileID: 100100000, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
 --- !u!4 &837805773 stripped
 Transform:
@@ -101674,8 +102878,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5096825993516300042, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2123559260}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5323468595004585097, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 504196778}
   m_SourcePrefab: {fileID: 100100000, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
 --- !u!4 &960648973 stripped
 Transform:
@@ -101695,6 +102905,7 @@ GameObject:
   - component: {fileID: 961739751}
   - component: {fileID: 961739750}
   - component: {fileID: 961739754}
+  - component: {fileID: 961739755}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -101840,6 +103051,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   vehicle: {fileID: 0}
+--- !u!114 &961739755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961739749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 162b173310f65b741b1ebdd6ea760d6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.FeelCameraShake
+  channel: 0
 --- !u!1 &964783248
 GameObject:
   m_ObjectHideFlags: 0
@@ -124137,6 +125361,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8100010956015737578, guid: 3be1d4c08a5386f449d284ba8ab72258, type: 3}
   m_PrefabInstance: {fileID: 1187244433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1191217072 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7459501305983542204, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+  m_PrefabInstance: {fileID: 960648972}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1195630267
 PrefabInstance:
@@ -160707,6 +161936,363 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4337519670410816620, guid: 7fd72bbf703cbe14f8a2dec8f798dec0, type: 3}
   m_PrefabInstance: {fileID: 1520391177}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1520930900 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7228277406770795076, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
+  m_PrefabInstance: {fileID: 837805772}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1520930901 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5704380759055539075, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
+  m_PrefabInstance: {fileID: 837805772}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1520930902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520930900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 347013242dca7c44fb5001793033ea59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMWiggle
+  UpdateMode: 2
+  PositionActive: 0
+  RotationActive: 1
+  ScaleActive: 0
+  PositionWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  RotationWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 3
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 15, y: 0, z: 0}
+    AmplitudeMax: {x: 15, y: 0, z: 0}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.15
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.85
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 1.2, y: 1.2, z: 1.2}
+    NoiseFrequencyMax: {x: 1.6, y: 1.6, z: 1.6}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 10, y: 10, z: 10}
+  ScaleWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  DebugWiggleDuration: 2
 --- !u!1001 &1521519361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -176616,6 +178202,124 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3634490096045016288, guid: 7a100c7d7d8dc3b47a440976638bc55c, type: 3}
   m_PrefabInstance: {fileID: 1711066927}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1711895488
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 160715695}
+    m_Modifications:
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].Axis
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 1796508370}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5072189924313537322, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_Name
+      value: MonsterFeel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0522977
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.021185547
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705917673269230133, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266334].TargetWiggle
+      value: 
+      objectReference: {fileID: 1796508371}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].Axis
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].BoundRenderer
+      value: 
+      objectReference: {fileID: 2115688896}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 1796508370}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].Axis
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].BoundRenderer
+      value: 
+      objectReference: {fileID: 2115688896}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 1796508370}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+--- !u!4 &1711895489 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+  m_PrefabInstance: {fileID: 1711895488}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1711900400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -188949,6 +190653,363 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6184458340783083190, guid: 01efaf4274de09b4981aa1be6192e8a4, type: 3}
   m_PrefabInstance: {fileID: 1796252659}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1796508369 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5323468595004585097, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+  m_PrefabInstance: {fileID: 160715694}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1796508370 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8711103522468715227, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+  m_PrefabInstance: {fileID: 160715694}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1796508371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796508369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 347013242dca7c44fb5001793033ea59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMWiggle
+  UpdateMode: 2
+  PositionActive: 0
+  RotationActive: 1
+  ScaleActive: 0
+  PositionWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  RotationWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 3
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 15, y: 0, z: 15}
+    AmplitudeMax: {x: 15, y: 0, z: 15}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.15
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.85
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 1.2, y: 1.2, z: 1.2}
+    NoiseFrequencyMax: {x: 1.6, y: 1.6, z: 1.6}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 10, y: 10, z: 10}
+  ScaleWiggleProperties:
+    WigglePermitted: 0
+    WiggleType: 1
+    UseUnscaledTime: 0
+    TimeMultiplier: 1
+    StartWigglingAutomatically: 1
+    SmoothPingPong: 1
+    UseSpeedCurve: 0
+    SpeedCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FrequencyMin: 0
+    FrequencyMax: 1
+    AmplitudeMin: {x: 0, y: 0, z: 0}
+    AmplitudeMax: {x: 1, y: 1, z: 1}
+    RelativeAmplitude: 1
+    UniformValues: 0
+    ForceVectorLength: 0
+    ForcedVectorLength: 1
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    RemapCurveZeroMin: {x: 0, y: 0, z: 0}
+    RemapCurveZeroMax: {x: 0, y: 0, z: 0}
+    RemapCurveOneMin: {x: 1, y: 1, z: 1}
+    RemapCurveOneMax: {x: 1, y: 1, z: 1}
+    RelativeCurveAmplitude: 1
+    CurvePingPong: 0
+    PauseMin: 0
+    PauseMax: 0
+    LimitedTime: 0
+    LimitedTimeTotal: 0
+    LimitedTimeFalloff:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: -1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    LimitedTimeResetValue: 1
+    LimitedTimeLeft: 0
+    NoiseFrequencyMin: {x: 0, y: 0, z: 0}
+    NoiseFrequencyMax: {x: 1, y: 1, z: 1}
+    NoiseShiftMin: {x: 0, y: 0, z: 0}
+    NoiseShiftMax: {x: 0, y: 0, z: 0}
+  DebugWiggleDuration: 2
 --- !u!1001 &1797093015
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -196507,6 +198568,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5550138031721761530, guid: 7518431c199a5da48ab34132805def34, type: 3}
   m_PrefabInstance: {fileID: 1895793075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1898585673 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6353288084958796590, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
+  m_PrefabInstance: {fileID: 837805772}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1898886818
 GameObject:
@@ -228073,6 +230139,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 228689226260502686, guid: 957cf1c8d7dcd284cac22e3a868dd0a5, type: 3}
   m_PrefabInstance: {fileID: 2103182519}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &2103875715 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6761554560761037539, guid: aa140aa82f0514e4485bfa7b87d8759f, type: 3}
+  m_PrefabInstance: {fileID: 529454298}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2104632655
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -229197,6 +231268,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4913341478034314437, guid: 329c3ddb4c976104ea791aaf8391ee18, type: 3}
   m_PrefabInstance: {fileID: 2114957949}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &2115688896 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7459501305983542204, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+  m_PrefabInstance: {fileID: 160715694}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2116451176
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -229700,6 +231776,124 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4913341478034314437, guid: 329c3ddb4c976104ea791aaf8391ee18, type: 3}
   m_PrefabInstance: {fileID: 2123136964}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2123559259
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 960648973}
+    m_Modifications:
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].Axis
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1006074079851679717, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266342].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 504196777}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5072189924313537322, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_Name
+      value: MonsterFeel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0522977
+      objectReference: {fileID: 0}
+    - target: {fileID: 6064036587149524517, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.021185547
+      objectReference: {fileID: 0}
+    - target: {fileID: 7705917673269230133, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266334].TargetWiggle
+      value: 
+      objectReference: {fileID: 504196778}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].Axis
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].BoundRenderer
+      value: 
+      objectReference: {fileID: 1191217072}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266321].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 504196777}
+    - target: {fileID: 7765722315241327096, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266320].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].Axis
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].BoundRenderer
+      value: 
+      objectReference: {fileID: 1191217072}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266326].SquashAndStretchTarget
+      value: 
+      objectReference: {fileID: 504196777}
+    - target: {fileID: 7805557278830609806, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+      propertyPath: managedReferences[3945120893519266325].MaterialIndexes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+--- !u!4 &2123559260 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2402618029799288132, guid: 1780d8d4435d8b54caf2c53c961b6f91, type: 3}
+  m_PrefabInstance: {fileID: 2123559259}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2124291482
 PrefabInstance:
@@ -231545,6 +233739,90 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6382093475051419825, guid: 803a06d8ddbb31c44bbaf5fc84a922f7, type: 3}
   m_PrefabInstance: {fileID: 2137346369}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2137548022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2137548025}
+  - component: {fileID: 2137548024}
+  - component: {fileID: 2137548023}
+  m_Layer: 0
+  m_Name: MonsterFeel Screen (D-0248)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2137548023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137548022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 1
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &2137548024
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137548022}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 15
+  m_TargetDisplay: 0
+--- !u!224 &2137548025
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137548022}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 492332091}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1001 &2139281265
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -231852,3 +234130,5 @@ SceneRoots:
   - {fileID: 1558757667}
   - {fileID: 1296628145}
   - {fileID: 1006796920}
+  - {fileID: 820151076}
+  - {fileID: 2137548025}

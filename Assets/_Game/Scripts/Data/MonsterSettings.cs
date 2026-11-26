@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ShiftJam
 {
@@ -14,8 +15,10 @@ namespace ShiftJam
     /// hub's new order) and turns Stay Down off (they always get up again).
     /// Loaded from Resources/MonsterSettings; Shift Jam > House > Land Bedroom Monsters (D-0222, D-0223, D-0228) makes the
     /// asset (the numbers on an existing asset are kept, apart from the D-0228 pass below; a missing kind is added).
-    /// D-0246 adds Juice: how a fight with them feels and sounds (MonsterJuice), each piece with its own switch and a
-    /// master Juice On; Shift Jam > Monsters > Land Monster Juice (D-0246) fills its sounds.
+    /// D-0246 added Juice: how a fight with them feels and sounds. D-0248 moved all of it onto Feel: every look and sound
+    /// is a Feel feedback on the MonsterFeel prefab (Assets/_Game/Prefabs/FX/MonsterFeel.prefab, tuned in Feel's
+    /// inspector; Shift Jam > Monsters > Land Monster Feel (D-0248) makes it), and Juice keeps only the master switch
+    /// (Feel Juice On) and the slide back from a hit (ours: MonsterJuice).
     /// </summary>
     [CreateAssetMenu(menuName = "Shift Jam/Monster Settings", fileName = "MonsterSettings")]
     public sealed class MonsterSettings : ScriptableObject
@@ -76,165 +79,26 @@ namespace ShiftJam
             public CaveSpot(string kind, float along, float side, float apart) { this.kind = kind; this.along = along; this.side = side; this.apart = apart; }
         }
 
-        /// <summary>D-0246: one moment's sound: two or three takes, one picked at random each time (never the same one
-        /// twice in a row while there is another), a little higher or lower each time.</summary>
-        [Serializable]
-        public sealed class Sfx
-        {
-            [Tooltip("The takes (2 or 3). One is picked at random each time, never the same one twice in a row. Empty: the moment's D-0228 sound plays as before (if it had one), else nothing. Shift Jam > Monsters > Land Monster Juice (D-0246) fills an empty set.")]
-            public AudioClip[] takes = Array.Empty<AudioClip>();
-            [Range(0f, 1f), Tooltip("How loud. 0 = silent (and the old sound does not come back either).")] public float volume = 0.7f;
-            [Range(0.5f, 2f), Tooltip("Its pitch before the spread (1 = as recorded; lower is bigger and slower).")] public float pitch = 1f;
-            [Range(0f, 0.3f), Tooltip("Each play is up to this share higher or lower (0.08 = 8%), so a repeat never sounds the same.")] public float pitchSpread = 0.08f;
-
-            [NonSerialized] private int _last = -1;   // the take played last (run time only)
-
-            public Sfx() { }
-            public Sfx(float volume, float pitch) { this.volume = volume; this.pitch = pitch; }
-
-            /// <summary>A take picked at random, never the one picked last time while there is another; null when it has none.</summary>
-            public AudioClip Pick()
-            {
-                if (takes == null) return null;
-                int count = 0;
-                for (int i = 0; i < takes.Length; i++) if (takes[i] != null) count++;
-                if (count == 0) return null;
-                bool skip = count > 1 && _last >= 0 && _last < takes.Length && takes[_last] != null;
-                int pick = UnityEngine.Random.Range(0, skip ? count - 1 : count);
-                for (int i = 0; i < takes.Length; i++)
-                {
-                    if (takes[i] == null || (skip && i == _last)) continue;
-                    if (pick-- == 0) { _last = i; return takes[i]; }
-                }
-                return null;
-            }
-
-            /// <summary>True when it has a take to play.</summary>
-            public bool Any
-            {
-                get
-                {
-                    if (takes == null) return false;
-                    for (int i = 0; i < takes.Length; i++) if (takes[i] != null) return true;
-                    return false;
-                }
-            }
-        }
-
-        /// <summary>D-0246: one kind's colour (its goo).</summary>
-        [Serializable]
-        public struct KindColour
-        {
-            [Tooltip("The kind (a Kind's name).")] public string kind;
-            [Tooltip("Its colour.")] public Color colour;
-
-            public KindColour(string kind, Color colour) { this.kind = kind; this.colour = colour; }
-        }
-
         /// <summary>
-        /// D-0246, his "we need to add some juice and feel to combatting the small monsters (and find another sound effect
-        /// for them)": the hit, the knock-down, the dizzy spell, the bump on the toy, getting up again, and a set of sounds
-        /// for each moment. Every piece has its own switch; Juice On switches them all. Lengths and speeds are toy units.
+        /// D-0246, his "we need to add some juice and feel to combatting the small monsters": the hit, the knock-down, the
+        /// dizzy spell, the bump on the toy, getting up again, and a set of sounds for each moment. D-0248, his "lets FIX
+        /// this by prioritizing Feel": every look and sound of those moments is now a Feel feedback on the MonsterFeel
+        /// prefab (Assets/_Game/Prefabs/FX/MonsterFeel.prefab, one MMF_Player per moment, tuned in Feel's inspector; each
+        /// feedback there has its own tick). What stays here: the master switch, and the slide back from a hit (ours:
+        /// MonsterJuice; Feel's own position feedbacks would push the monster through walls).
         /// </summary>
         [Serializable]
         public sealed class Juice
         {
-            [Tooltip("D-0246 OFF SWITCH: unticked, none of the pieces below happen and the monsters sound exactly as before (D-0228's squeak and bounce).")]
-            public bool juiceOn = true;
+            [FormerlySerializedAs("juiceOn")]
+            [Tooltip("D-0248 OFF SWITCH: unticked, the monsters' Feel players never play (no blink, squash, goo, hit-stop, camera shake, stars, wobble, pink edge, puff or new sounds) and nothing slides; the monsters sound exactly as they did before D-0246 (D-0228's squeak and bounce). Every look and sound is tuned on the MonsterFeel prefab.")]
+            public bool feelJuiceOn = true;
 
-            [Header("A hit (a dart, a punch, a kick, a grenade)")]
-            [Tooltip("A quick flash of light over its body and its glow on every hit, the knock-down's too (a MaterialPropertyBlock: no material is copied). Off: Damageable's own orange tint only.")]
-            public bool flashOn = true;
-            [Range(0.01f, 0.3f), Tooltip("Seconds the flash lasts.")] public float flashSeconds = 0.08f;
-            [Tooltip("The flash's colour.")] public Color flashColour = Color.white;
-            [Range(1f, 20f), Tooltip("How bright its body flashes. The body is lit by the room, so the dark cave under the bed (lamps at 5%, ambient at 10%) needs a high number to read; in a lit room it blooms.")] public float flashBright = 8f;
-            [Range(0f, 8f), Tooltip("How bright its glow (the soft light behind it) flashes. 0: the glow does not flash.")] public float flashGlow = 1.5f;
-            [Tooltip("A jiggle: it squashes flat and wide and springs back (Squash).")] public bool jiggleOn = true;
-            [Range(0f, 0.5f), Tooltip("How far it squashes, as a share of its height.")] public float jiggle = 0.18f;
-            [Range(0.05f, 1f), Tooltip("Seconds it takes to spring back.")] public float jiggleSeconds = 0.3f;
-            [Tooltip("A short slide back, away from the hit, through its own collider: it never goes through a wall, out of the cave or onto the flashlight.")] public bool slideOn = true;
-            [Range(0f, 5f), Tooltip("How far it slides (toy units; the slime is about 1.7 tall).")] public float slideDistance = 1.5f;
-            [Range(0.02f, 1f), Tooltip("Seconds the slide takes (fast first, easing out).")] public float slideSeconds = 0.15f;
-            [Tooltip("A small splat of goo in its own colour thrown from where the hit landed (the knock-down throws more).")] public bool gooOn = true;
-            [Range(1, 40), Tooltip("Drops of goo on a hit.")] public int gooDrops = 10;
-            [Range(1f, 4f), Tooltip("The knock-down throws this many times as many.")] public float gooDownTimes = 2f;
-            [Range(0f, 20f), Tooltip("How fast the drops fly (toy units a second).")] public float gooSpeed = 5f;
-            [Range(0.01f, 0.5f), Tooltip("Each drop's radius (toy units).")] public float gooSize = 0.07f;
-            [Range(0f, 60f), Tooltip("How fast they fall (toy units a second squared).")] public float gooFall = 18f;
-            [Range(0.1f, 2f), Tooltip("Seconds a drop lasts.")] public float gooSeconds = 0.45f;
-            [Tooltip("Each kind's goo: its own colour, a little lighter so it reads as jelly, never as a wound.")]
-            public KindColour[] gooColours =
-            {
-                new KindColour("Slime", new Color(1f, 0.42f, 0.52f, 1f)),
-                new KindColour("TurtleShell", new Color(0.36f, 0.56f, 1f, 1f)),
-                new KindColour("BlueSlime", new Color(0.36f, 0.76f, 1f, 1f)),
-            };
-            [Tooltip("The goo of a kind not in that list.")] public Color gooOther = new Color(0.6f, 1f, 0.5f, 1f);
-
-            [Header("Hit-stop (offline only)")]
-            [Tooltip("The whole game holds still for a blink when this PC's player lands a hit, so it lands with weight (HitStop). Never online or in a party, never while paused or a menu is up, never stacking, and time always comes back.")] public bool hitStopOn = true;
-            [Range(0f, 0.2f), Tooltip("Seconds of hold on a hit (0.04 = two or three frames).")] public float hitStopSeconds = 0.04f;
-            [Range(0f, 0.3f), Tooltip("Seconds of hold on the hit that knocks it down.")] public float downStopSeconds = 0.08f;
-
-            [Header("Knocked down")]
-            [Tooltip("A bigger squash-pop on top of the soldiers' burst of bits it already has.")] public bool popOn = true;
-            [Range(0f, 0.6f), Tooltip("How far it squashes, as a share of its height.")] public float pop = 0.35f;
-            [Range(0.05f, 1f), Tooltip("Seconds it takes to spring back.")] public float popSeconds = 0.4f;
-            [Tooltip("A small kick of this PC's player's camera when its own hit knocks a monster down (third person: a short shake; first person: the view kicks up).")] public bool kickOn = true;
-            [Range(0f, 1f), Tooltip("Third person: how hard the shake is (1 = the strongest the camera allows). A dart's knock-down already shakes 0.3 (HitConfirm): the stronger of the two plays, they never add up.")] public float kickShake = 0.35f;
-            [Range(0.05f, 1f), Tooltip("Third person: seconds the shake lasts.")] public float kickSeconds = 0.2f;
-            [Range(0f, 6f), Tooltip("First person: degrees the view kicks up.")] public float kickDegrees = 1.5f;
-
-            [Header("Dizzy in the beam")]
-            [Tooltip("Small glowing stars circling over its head while it is dizzy (MonsterStars).")] public bool starsOn = true;
-            [Range(3, 5), Tooltip("How many stars.")] public int stars = 4;
-            [Range(0.03f, 0.5f), Tooltip("Each star's size, as a share of its height.")] public float starSize = 0.16f;
-            [Range(0.1f, 1.5f), Tooltip("The circle's radius, as a share of its height.")] public float starRing = 0.35f;
-            [Range(0f, 1f), Tooltip("How far over its head the circle floats, as a share of its height.")] public float starGap = 0.12f;
-            [Range(0f, 3f), Tooltip("Turns a second.")] public float starSpin = 0.8f;
-            [Tooltip("The stars' material (unlit; a colour over 1 glows under bloom). Empty: Eye Calm, the calm eye glint's gold.")] public Material starMaterial;
-            [Tooltip("A wobble while it is dizzy: its body leans round in a slow circle.")] public bool wobbleOn = true;
-            [Range(0f, 30f), Tooltip("How far it leans, degrees.")] public float wobble = 9f;
-            [Range(0.1f, 4f), Tooltip("Sways a second.")] public float wobbleSpeed = 1.2f;
-
-            [Header("Bumping the toy (this PC's player only)")]
-            [Tooltip("A small shake of the player's camera when a bump lands (first person: a small jolt of the view).")] public bool bumpShakeOn = true;
-            [Range(0f, 1f), Tooltip("Third person: how hard (1 = the strongest the camera allows).")] public float bumpShake = 0.22f;
-            [Range(0.05f, 1f), Tooltip("Third person: seconds.")] public float bumpShakeSeconds = 0.25f;
-            [Range(0f, 6f), Tooltip("First person: degrees the view jolts.")] public float bumpDegrees = 1f;
-            [Tooltip("A soft flash of colour at the screen's edges when a bump lands (EdgeFlash): hard pixel steps while the pixel HUD is on (Resources/PixelKit), a smooth glow without it.")] public bool edgeOn = true;
-            [Tooltip("The edge flash's colour: the pixel HUD's pink, #FF72CC.")] public Color edgeColour = new Color32(0xFF, 0x72, 0xCC, 0xFF);
-            [Range(0f, 1f), Tooltip("How strong it is at the very edge.")] public float edgeAlpha = 0.5f;
-            [Range(0.05f, 1f), Tooltip("Seconds it takes to fade away.")] public float edgeSeconds = 0.25f;
-            [Range(0.02f, 0.4f), Tooltip("How far in from the edges it reaches, as a share of the screen's height.")] public float edgeWidth = 0.12f;
-
-            [Header("Getting up again (Stay Down off)")]
-            [Tooltip("A small puff where it lay and where it stands up again, and a pop as it comes back, so it reads as coming back.")] public bool comeBackOn = true;
-            [Tooltip("The puff's colour.")] public Color puffColour = new Color(0.86f, 0.8f, 1f, 1f);
-            [Range(1, 40), Tooltip("Bits in each puff.")] public int puffBits = 14;
-            [Range(0f, 10f), Tooltip("How fast they spread (toy units a second).")] public float puffSpeed = 2.5f;
-            [Range(0.01f, 0.5f), Tooltip("Each bit's radius (toy units).")] public float puffSize = 0.14f;
-            [Range(0.1f, 2f), Tooltip("Seconds a puff lasts.")] public float puffSeconds = 0.55f;
-            [Range(0f, 0.6f), Tooltip("The pop it stands up with: how far it squashes, as a share of its height (0: none).")] public float comeBackPop = 0.25f;
-            [Range(0.05f, 1f), Tooltip("Seconds it takes to spring back.")] public float comeBackPopSeconds = 0.4f;
-
-            [Header("Sounds (heard from where the monster is)")]
-            [Tooltip("The new sounds below (GameBurp's are mastered loud: the volumes are low on purpose, to sit just under the dart's own hit). Off, or a set left empty: the D-0228 sound plays where the moment had one (the spotting squeak, the bump's bounce, the knock-down squeak, the dizzy squeak); the new moments (wind-up, hit, getting up) are silent.")] public bool soundsOn = true;
-            [Tooltip("Spotting the toy, with the \"!\" (also the gun snatch's grab).")] public Sfx spotted = new Sfx(0.35f, 1f);
-            [Tooltip("The wind-up before a bump: the tell, time to step away.")] public Sfx windup = new Sfx(0.6f, 1f);
-            [Tooltip("The bump landing on the toy.")] public Sfx bumpLands = new Sfx(0.4f, 1f);
-            [Tooltip("A hit that does not knock it down: the squish.")] public Sfx hit = new Sfx(0.45f, 1f);
-            [Tooltip("The hit that knocks it down: the splat (with the soldiers' thud, which stays).")] public Sfx knockout = new Sfx(0.6f, 0.92f);
-            [Tooltip("Going dizzy in the beam: the warble.")] public Sfx dizzy = new Sfx(0.35f, 1f);
-            [Tooltip("Getting up again at its spot.")] public Sfx getsUp = new Sfx(0.35f, 1f);
-
-            /// <summary>The goo colour of <paramref name="kind"/> (Goo Colours, else Goo Other).</summary>
-            public Color GooFor(string kind)
-            {
-                if (gooColours != null)
-                    for (int i = 0; i < gooColours.Length; i++) if (gooColours[i].kind == kind) return gooColours[i].colour;
-                return gooOther;
-            }
+            [Header("The slide back from a hit (ours)")]
+            [Range(0f, 5f), Tooltip("How far a hit that does not knock it down slides it back, away from the hit, through its own collider (toy units; the slime is about 1.7 tall): never through a wall, out of the cave or onto the flashlight. 0 = no slide.")]
+            public float slideDistance = 1.5f;
+            [Range(0.02f, 1f), Tooltip("Seconds the slide takes (fast first, easing out).")]
+            public float slideSeconds = 0.15f;
         }
 
         private static MonsterSettings _loaded;
@@ -380,17 +244,17 @@ namespace ShiftJam
         [Min(1f), Tooltip("The glow's square is this many times the body's width and height (the maker sizes it).")] public float haloSpread = 3f;
 
         [Header("Sounds (heard from where the monster is)")]
-        [Tooltip("The flinch from a beam: the Playroom's Toy_Squeak_Single_v1. Also going dizzy (played low) while D-0246's Juice > Sounds > Dizzy is empty or off.")] public CourseSounds.Cue squeak = new CourseSounds.Cue(null, 0.55f, 0.15f);
-        [Tooltip("D-0228: spotting the toy, with the \"!\" (the maker fills the same squeak; a higher pitch reads as a gasp). D-0246: Juice > Sounds > Spotted plays instead while it has takes.")] public CourseSounds.Cue spotSqueak = new CourseSounds.Cue(null, 0.6f, 0.1f);
+        [Tooltip("The flinch from a beam: the Playroom's Toy_Squeak_Single_v1. Also going dizzy (played low) while Juice > Feel Juice On is off or the monster has no MonsterFeel (D-0248: else its Dizzy player's warble plays).")] public CourseSounds.Cue squeak = new CourseSounds.Cue(null, 0.55f, 0.15f);
+        [Tooltip("D-0228: spotting the toy, with the \"!\" (the maker fills the same squeak; a higher pitch reads as a gasp). D-0248: with Juice > Feel Juice On, its MonsterFeel Spotted player's sound plays instead.")] public CourseSounds.Cue spotSqueak = new CourseSounds.Cue(null, 0.6f, 0.1f);
         [Range(0.5f, 2f), Tooltip("The spotting squeak's pitch (before its spread).")] public float spotPitch = 1.35f;
-        [Tooltip("D-0228: knocked down, with the soldiers' burst and thud (the maker fills the same squeak, played low). D-0246: Juice > Sounds > Knockout plays instead while it has takes.")] public CourseSounds.Cue downSqueak = new CourseSounds.Cue(null, 0.7f, 0.05f);
+        [Tooltip("D-0228: knocked down, with the soldiers' burst and thud (the maker fills the same squeak, played low). D-0248: with Juice > Feel Juice On, its MonsterFeel Knock Down player's splat plays instead.")] public CourseSounds.Cue downSqueak = new CourseSounds.Cue(null, 0.7f, 0.05f);
         [Range(0.5f, 2f), Tooltip("The knocked-down squeak's pitch (before its spread).")] public float downPitch = 0.75f;
-        [Tooltip("The bump, and a frozen one tipping over: the Playroom's Ball_Bounce_v1, a soft rubbery thump. D-0246: the bump plays Juice > Sounds > Bump Lands instead while it has takes (the tip-over keeps this).")] public CourseSounds.Cue bump = new CourseSounds.Cue(null, 0.55f, 0.1f);
+        [Tooltip("The bump, and a frozen one tipping over: the Playroom's Ball_Bounce_v1, a soft rubbery thump. D-0248: with Juice > Feel Juice On, the bump plays its MonsterFeel Bump Lands player instead (the tip-over keeps this).")] public CourseSounds.Cue bump = new CourseSounds.Cue(null, 0.55f, 0.1f);
         [Min(0.1f), Tooltip("Full volume within this many toy units.")] public float soundNear = 2f;
         [Min(1f), Tooltip("Silent past this many toy units.")] public float soundFar = 30f;
 
-        [Header("Juice (D-0246)")]
-        [Tooltip("D-0246, his \"we need to add some juice and feel to combatting the small monsters (and find another sound effect for them)\": the hit, the knock-down, the dizzy spell, the bump on the toy, getting up again, and new sounds for each moment (MonsterJuice). Each piece has its own switch inside; Juice On switches them all off.")]
+        [Header("Juice (D-0246, on Feel since D-0248)")]
+        [Tooltip("D-0248: how a fight with them feels and sounds is Feel's now (the MonsterFeel prefab, Assets/_Game/Prefabs/FX/MonsterFeel.prefab, one MMF_Player per moment). Here: the master switch (Feel Juice On) and the slide back from a hit.")]
         public Juice juice = new Juice();
 
         [Header("The cave's layout (the maker)")]

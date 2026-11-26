@@ -1,233 +1,218 @@
-using System.Collections.Generic;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace ShiftJam
 {
     /// <summary>
-    /// D-0246, his "we need to add some juice and feel to combatting the small monsters (and find another sound effect for
-    /// them)": what a cave monster shows and sounds like in a fight, on top of what DarkMonster does. The monster adds it to
-    /// itself (Roam only; the claw machine's prizes never fight) and tells it each moment:
-    /// - a hit that does not knock it down: a quick flash of light over its body and its glow (a MaterialPropertyBlock: no
-    ///   material is copied), a jiggle (Squash), a short slide back away from the hit (DarkMonster moves it through its own
-    ///   CharacterController, so it never goes through a wall, out of the cave or onto the flashlight), a splat of goo in its
-    ///   own colour from where the hit landed, a squish, and a blink of hit-stop;
-    /// - the hit that knocks it down: the flash and more goo, a bigger squash-pop on top of the soldiers' burst it already
-    ///   has, a splat (DarkMonster plays it), a small kick of the player's camera and a longer hit-stop (a dart's or a
-    ///   grenade's knock-down already nudges the camera through HitConfirm: in third person the stronger of the two shakes
-    ///   plays; in first person, where two kicks of the view would add up, this one is left out);
-    /// - dizzy: stars circling over its head (MonsterStars) and a wobble (its body leans round in a slow circle);
-    /// - its bump landing on the toy: a small shake of the player's camera and a soft pink flash at the screen's edges
-    ///   (EdgeFlash);
-    /// - getting up again at its spot: a puff where it lay and where it stands, a pop, a sound;
-    /// - a set of sounds for each moment (MonsterSettings > Juice > Sounds): 2 or 3 takes each, never the same one twice in
-    ///   a row, a little higher or lower each time. A set left empty, or Sounds off, leaves the moment's D-0228 sound.
-    /// The hit-stop and the camera's kick come only from this PC's own player's hits; the bump's shake and edge flash only
-    /// ever reach this PC's player (the only one a monster bumps). Nothing is networked: online it all shows on this PC
-    /// only, and the hit-stop never runs online (HitStop). Every number and switch: Resources/MonsterSettings > Juice.
-    /// OFF SWITCH: Juice > Juice On (the monsters then look and sound exactly as before).
+    /// D-0248, his "decent start here however, i like the vision but lets FIX this by prioritizing Feel": the glue between a
+    /// cave monster and its Feel players. Every look and sound of a fight is a Feel feedback on the MonsterFeel prefab
+    /// (Assets/_Game/Prefabs/FX/MonsterFeel.prefab: one instance under each cave monster, made and wired by Shift Jam >
+    /// Monsters > Land Monster Feel (D-0248)), tuned in Feel's inspector on that one prefab. This component sits on the
+    /// prefab's root, and the monster finds it there. It only:
+    /// - asks the moment's MMF_Player to play when the monster tells it, with the hit point where it matters (the goo
+    ///   starts there): Hit, Knock Down, Dizzy (stopped again when it comes round, is knocked down or is reset), Bump
+    ///   Lands, Windup, Spotted, Gets Up;
+    /// - plays the hit-stops (Hit Stop, Down Stop: Feel's freeze frame) only for this PC's own player's hits, never online
+    ///   or in a party, never while a menu is up or time is not running at 1 (Feel's time manager gives time back at 1),
+    ///   and once a frame at most (two asked in one frame would add up in Feel's time manager); and the knock-down's
+    ///   camera shake (Down Shake) only for this PC's own player's hits;
+    /// - settles a squash still running on the same model before another starts (Feel's squash springs back to the scale
+    ///   it started from: started in mid-squash, it would leave the model squashed);
+    /// - the slide back from a hit, which no Feel feedback can do safely (Feel moves a transform straight through walls):
+    ///   DarkMonster moves it through its own CharacterController, kept inside the cave and clear of the flashlight.
+    /// OFF SWITCH: MonsterSettings > Juice > Feel Juice On (off: none of the above, and the monsters sound as they did
+    /// before D-0246). A monster with no MonsterFeel instance under it is the same as off. Nothing is networked: online
+    /// every PC shows its own monsters' players; only the hit-stop is never played online.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MonsterJuice : MonoBehaviour
     {
-        /// <summary>The moments that have a sound of their own.</summary>
-        public enum Moment { Spotted, Windup, BumpLands, Hit, Knockout, Dizzy, GetsUp }
+        /// <summary>The moments that need no hit: each plays its own player.</summary>
+        public enum Moment { Spotted, Windup, BumpLands, Dizzy, GetsUp }
 
-        private static readonly int BaseColourId = Shader.PropertyToID("_BaseColor");
-        private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
-        private const float SwayIn = 0.2f;      // seconds the wobble takes to lean in fully (no jump as it goes dizzy)
-        private const float SlideLate = 0.25f;  // a slide not moved within this many seconds of its end is dropped (it was held)
-        private const float PuffRise = 0.35f;   // a puff starts this share of its height above its feet
+        private const float SlideLate = 0.25f;   // a slide not moved within this many seconds of its end is dropped (it was held)
+
+        [Header("The moments (Feel players on this prefab; Land Monster Feel sets them)")]
+        [SerializeField, Tooltip("A hit that does not knock it down: the white blink, the squash, its goo from where the hit landed, the squish. Played for every hit, whoever dealt it.")]
+        private MMF_Player hitFeel;
+        [SerializeField, Tooltip("The hit's hit-stop (Feel's freeze frame; Feel's time manager in the scene does the stop). Played only for this PC's own player's hits, offline, at most once a frame.")]
+        private MMF_Player hitStopFeel;
+        [SerializeField, Tooltip("The hit that knocks it down: the white blink, the bigger squash, twice the goo, the splat. Played for every knock-down (the soldiers' burst still plays from the monster).")]
+        private MMF_Player knockDownFeel;
+        [SerializeField, Tooltip("The knock-down's longer hit-stop (Feel's freeze frame). Only for this PC's own player's hits, offline, at most once a frame.")]
+        private MMF_Player downStopFeel;
+        [SerializeField, Tooltip("The knock-down's camera shake (Feel's camera shake, taken by the camera's FeelCameraShake: third person only). Only for this PC's own player's hits.")]
+        private MMF_Player downShakeFeel;
+        [SerializeField, Tooltip("Dizzy in the beam: the stars over its head, the wobble, the warble. Stopped when it comes round, is knocked down or is reset.")]
+        private MMF_Player dizzyFeel;
+        [SerializeField, Tooltip("Its bump landing on the toy (always this PC's player): the boing, the camera shake, the pink flash at the screen's edges.")]
+        private MMF_Player bumpLandsFeel;
+        [SerializeField, Tooltip("The wind-up before a bump (the tell): its grumble.")]
+        private MMF_Player windupFeel;
+        [SerializeField, Tooltip("Spotting the toy (with the \"!\"), and the gun snatch's grab: its cry.")]
+        private MMF_Player spottedFeel;
+        [SerializeField, Tooltip("Getting up again at its spot: a puff where it stands, a pop, its sound.")]
+        private MMF_Player getsUpFeel;
+
+        private static int _stoppedAt = -1;   // the frame the last hit-stop was asked for
 
         private DarkMonster _monster;
         private MonsterSettings _s;
-        private Renderer[] _body = System.Array.Empty<Renderer>();   // what flashes: every renderer of it but its eye glints and glow
-        private Renderer _glow;
-        private MaterialPropertyBlock _bodyBlock, _glowBlock;
-        private AudioSource _voice, _thud;   // two: a squish never bends the pitch of a warble still playing
-        private MonsterStars _stars;
-        private Color _goo = Color.white;
-
-        private bool _flashing;
-        private float _flashUntil;
+        private bool _dizzyOn;
 
         private bool _sliding;
         private Vector3 _slideWay;
         private float _slideAt, _slideDone;
 
-        private bool _swaying;
-        private float _swayAt;
-        private Quaternion _swayBase = Quaternion.identity, _swayWritten = Quaternion.identity;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Forget() => _stoppedAt = -1;   // the editor may enter Play without reloading scripts
 
-        // This PC's player, as the monster last told it, and its hands, its hit sounds and its camera rig (found once for
-        // each player).
-        private Transform _player;
-        private WeaponHolder _holder;
-        private HitConfirm _confirm;
-        private ShoulderCamera _rig;
-        // A first-person knock-down kick waits for the end of the frame: a dart's knock-down already kicks the view
-        // (HitConfirm, told right after the hit), and two kicks of the view add up, so this one is dropped then.
-        private bool _punchDue;
-        private Vector2 _punch;
-        private int _nudgesThen;
+        private bool On => _s != null && _s.juice != null && _s.juice.feelJuiceOn;
 
-        private bool On => _s != null && _s.juice != null && _s.juice.juiceOn;
-
-        /// <summary>Called once by the monster as it wakes: what flashes (every renderer of it but its eye glints and its
-        /// glow), its glow, its goo colour, and two sound sources heard from where it is (as its own).</summary>
-        public void Init(DarkMonster monster, Renderer[] glints, Renderer glow, MonsterSettings settings, string kind)
+        /// <summary>Called once by the monster as it wakes.</summary>
+        public void Init(DarkMonster monster, MonsterSettings settings)
         {
             _monster = monster;
             _s = settings;
-            _glow = glow;
-            Renderer[] all = GetComponentsInChildren<Renderer>(true);
-            var body = new List<Renderer>(all.Length);
-            for (int i = 0; i < all.Length; i++)
-            {
-                Renderer r = all[i];
-                if (r == null || r == glow || Contains(glints, r)) continue;
-                body.Add(r);
-            }
-            _body = body.ToArray();
-            _bodyBlock = new MaterialPropertyBlock();
-            _glowBlock = new MaterialPropertyBlock();
-            _voice = Source();
-            _thud = Source();
-            if (_s.juice != null) _goo = _s.juice.GooFor(kind);
-        }
-
-        private AudioSource Source()
-        {
-            var a = gameObject.AddComponent<AudioSource>();
-            a.playOnAwake = false; a.spatialBlend = 1f; a.dopplerLevel = 0f;
-            a.rolloffMode = AudioRolloffMode.Linear;
-            a.minDistance = _s.soundNear; a.maxDistance = Mathf.Max(_s.soundNear + 1f, _s.soundFar);
-            return a;
-        }
-
-        private static bool Contains(Renderer[] list, Renderer r)
-        {
-            if (list == null) return false;
-            for (int i = 0; i < list.Length; i++) if (list[i] == r) return true;
-            return false;
         }
 
         // ------------------------------------------------------------------------------------------------ the moments
 
-        /// <summary>A hit that did not knock it down: the flash, the jiggle, the slide back, the goo, the squish, and a blink
-        /// of hit-stop when <paramref name="player"/> (this PC's player; null when not known) dealt it.</summary>
-        public void Hit(in DamageInfo hit, Transform player)
-        {
-            if (!On) return;
-            MonsterSettings.Juice j = _s.juice;
-            Flash();
-            if (j.jiggleOn) Squash.Hit(transform, j.jiggle, j.jiggleSeconds);
-            if (j.slideOn && j.slideDistance > 0f) StartSlide(hit);
-            Goo(hit, 1f);
-            Play(Moment.Hit);
-            if (j.hitStopOn && Mine(hit, player)) HitStop.Hold(j.hitStopSeconds);
-        }
-
-        /// <summary>The hit that knocked it down: the flash, more goo, the bigger squash-pop, and when this PC's player
-        /// dealt it, the camera's kick and the longer hit-stop. (Its splat is played by the monster, which falls back to its
-        /// old squeak.)</summary>
-        public void KnockedDown(in DamageInfo hit, Transform player)
-        {
-            _sliding = false;   // it lies where it fell
-            if (!On) return;
-            MonsterSettings.Juice j = _s.juice;
-            Flash();
-            Goo(hit, j.gooDownTimes);
-            if (j.popOn) Squash.Hit(transform, j.pop, j.popSeconds);
-            if (!Mine(hit, player)) return;
-            if (j.kickOn) Kick(player, j.kickShake, j.kickSeconds, new Vector2(-j.kickDegrees, 0f), true);
-            if (j.hitStopOn) HitStop.Hold(j.downStopSeconds);
-        }
-
-        /// <summary>Its bump landed on <paramref name="player"/> (this PC's player, the only one a monster bumps): a small
-        /// shake of its camera and a soft flash at the screen's edges.</summary>
-        public void Bumped(Transform player)
-        {
-            if (!On || player == null) return;
-            MonsterSettings.Juice j = _s.juice;
-            if (j.bumpShakeOn)
-            {
-                float side = Random.value < 0.5f ? -j.bumpDegrees : j.bumpDegrees;
-                Kick(player, j.bumpShake, j.bumpShakeSeconds, new Vector2(-0.5f * j.bumpDegrees, side), false);
-            }
-            if (j.edgeOn) EdgeFlash.Show(j.edgeColour, j.edgeAlpha, j.edgeSeconds, j.edgeWidth);
-        }
-
-        /// <summary>It got up again at its spot (it lay at <paramref name="lay"/>): a puff there and where it stands, a pop,
-        /// its sound.</summary>
-        public void CameBack(Vector3 lay)
-        {
-            if (!On) return;
-            MonsterSettings.Juice j = _s.juice;
-            if (j.comeBackOn)
-            {
-                PaintSplats keeper = PaintSplats.InScene();
-                Vector3 at = transform.position;
-                Vector3 rise = Vector3.up * (PuffRise * Mathf.Max(0.1f, _monster.BodyTall));
-                if ((lay - at).sqrMagnitude > 1f) keeper.Puff(lay + rise, Vector3.up, j.puffColour, j.puffBits, j.puffSpeed, j.puffSize, 0f, j.puffSeconds);
-                keeper.Puff(at + rise, Vector3.up, j.puffColour, j.puffBits, j.puffSpeed, j.puffSize, 0f, j.puffSeconds);
-                if (j.comeBackPop > 0f) Squash.Hit(transform, j.comeBackPop, j.comeBackPopSeconds);
-            }
-            Play(Moment.GetsUp);
-        }
-
-        /// <summary>Everything stopped at once (a reset, switched off, taken by a scene moment): the flash off, no slide,
-        /// the wobble ended upright, the stars hidden.</summary>
-        public void Clear()
-        {
-            EndFlash();
-            _sliding = false;
-            _punchDue = false;
-            Sway(false);
-            if (_stars != null && _stars.Showing) _stars.Show(false);
-        }
-
-        // ------------------------------------------------------------------------------------------------ sounds
-
-        /// <summary>A take of <paramref name="moment"/>'s set, heard from the monster. False when it has nothing to play (the
-        /// juice or its sounds switched off, or the set empty): the caller then plays the moment's old sound, if it has one.
-        /// A set with takes but no volume plays nothing and still answers true (silenced on purpose).</summary>
+        /// <summary>Plays <paramref name="moment"/>'s player. False when there is nothing to play (Feel Juice On off, or no
+        /// player): the caller then plays the moment's old sound, if it has one. True means the player took the moment,
+        /// even if it is empty or switched off in Feel (silenced on purpose).</summary>
         public bool Play(Moment moment)
         {
-            if (!On || !_s.juice.soundsOn) return false;
-            MonsterSettings.Sfx set = Set(moment);
-            if (set == null) return false;
-            AudioClip clip = set.Pick();
-            if (clip == null) return false;
-            if (set.volume <= 0f) return true;
-            AudioSource source = moment == Moment.Hit || moment == Moment.Knockout || moment == Moment.BumpLands ? _thud : _voice;
-            if (source == null) return false;
-            source.pitch = Mathf.Max(0.1f, set.pitch * (1f + Random.Range(-set.pitchSpread, set.pitchSpread)));
-            source.PlayOneShot(clip, set.volume);
+            if (!On) return false;
+            MMF_Player player = PlayerFor(moment);
+            if (player == null) return false;
+            player.PlayFeedbacks();
+            if (moment == Moment.Dizzy) _dizzyOn = true;
             return true;
         }
 
-        private MonsterSettings.Sfx Set(Moment moment)
+        /// <summary>A hit that did not knock it down: its player (from where the hit landed), the slide back, and the
+        /// hit-stop when <paramref name="player"/> (this PC's player; null when not known) dealt it.</summary>
+        public void Hit(in DamageInfo hit, Transform player)
         {
-            MonsterSettings.Juice j = _s.juice;
+            if (!On) return;
+            Settle(getsUpFeel);   // shot just as it stands up: that pop gives the true size back first
+            if (hitFeel != null) hitFeel.PlayFeedbacks(hit.Point, 1f);
+            if (_s.juice.slideDistance > 0f) StartSlide(hit);
+            if (hitStopFeel != null && Mine(hit, player) && MayStop()) hitStopFeel.PlayFeedbacks();
+        }
+
+        /// <summary>The hit that knocked it down: the dizzy spell ends at once, its player plays from where the hit landed,
+        /// and when <paramref name="player"/> (this PC's player) dealt it, the camera's shake and the longer hit-stop.
+        /// False when there is nothing to play (the monster then squeaks as it did before).</summary>
+        public bool KnockedDown(in DamageInfo hit, Transform player)
+        {
+            _sliding = false;   // it lies where it fell
+            if (!On) return false;
+            StopDizzy();
+            if (knockDownFeel == null) return false;
+            Settle(hitFeel);    // a hit's squash still springing gives the true size back first
+            Settle(getsUpFeel);
+            knockDownFeel.PlayFeedbacks(hit.Point, 1f);
+            if (Mine(hit, player))
+            {
+                if (downShakeFeel != null) downShakeFeel.PlayFeedbacks();
+                if (downStopFeel != null && MayStop()) downStopFeel.PlayFeedbacks();
+            }
+            return true;
+        }
+
+        /// <summary>Everything stopped at once (a reset, switched off, taken by a scene moment): every player stopped and
+        /// its targets given back (the model's true size, its colour), the stars hidden, no slide.</summary>
+        public void Clear()
+        {
+            _sliding = false;
+            _dizzyOn = false;
+            Calm(hitFeel, true);
+            Calm(hitStopFeel, false);
+            Calm(knockDownFeel, true);
+            Calm(downStopFeel, false);
+            Calm(downShakeFeel, false);
+            Calm(dizzyFeel, false);   // the stars hide on its stop; the Animator puts the wobbled bone back itself
+            Calm(bumpLandsFeel, false);
+            Calm(windupFeel, false);
+            Calm(spottedFeel, false);
+            Calm(getsUpFeel, true);
+        }
+
+        private MMF_Player PlayerFor(Moment moment)
+        {
             switch (moment)
             {
-                case Moment.Spotted: return j.spotted;
-                case Moment.Windup: return j.windup;
-                case Moment.BumpLands: return j.bumpLands;
-                case Moment.Hit: return j.hit;
-                case Moment.Knockout: return j.knockout;
-                case Moment.Dizzy: return j.dizzy;
-                default: return j.getsUp;
+                case Moment.Spotted: return spottedFeel;
+                case Moment.Windup: return windupFeel;
+                case Moment.BumpLands: return bumpLandsFeel;
+                case Moment.Dizzy: return dizzyFeel;
+                default: return getsUpFeel;
             }
+        }
+
+        /// <summary>Stops a player that has played (and gives its targets back when <paramref name="restore"/>).</summary>
+        private static void Calm(MMF_Player player, bool restore)
+        {
+            if (player == null || player.PlayCount <= 0) return;   // never played: nothing to stop (nor set up yet)
+            player.StopFeedbacks();
+            if (restore) player.RestoreInitialValues();
+        }
+
+        /// <summary>A player still running is stopped and its targets given back, before another squashes the same model.</summary>
+        private static void Settle(MMF_Player player)
+        {
+            if (player == null || !player.IsPlaying) return;
+            player.StopFeedbacks();
+            player.RestoreInitialValues();
+        }
+
+        private void StopDizzy()
+        {
+            if (!_dizzyOn) return;
+            _dizzyOn = false;
+            if (dizzyFeel != null && dizzyFeel.PlayCount > 0) dizzyFeel.StopFeedbacks();
+        }
+
+        /// <summary>The dizzy spell's end, however it ends (it comes round, a reset, the juice switched off): its player
+        /// stops in the same frame. Only a flag is read while it is not dizzy.</summary>
+        private void LateUpdate()
+        {
+            if (_dizzyOn && (!On || _monster == null || !_monster.Dizzy)) StopDizzy();
+        }
+
+        /// <summary>True when this PC's player (or its first-person body) dealt the hit.</summary>
+        private static bool Mine(in DamageInfo hit, Transform player)
+        {
+            Transform by = hit.Source;
+            if (by == null || player == null) return false;
+            if (by == player || by.IsChildOf(player)) return true;
+            FirstPersonMode fp = FirstPersonMode.Active;
+            return fp != null && fp.Body != null && by.IsChildOf(fp.Body.transform);
+        }
+
+        /// <summary>May a hit-stop play now? Never online or in a party (time is everyone's there), never while a menu or
+        /// the console is up, only while time runs at 1 (Feel's time manager gives time back at 1, so a slow-down or a
+        /// pause must not be overwritten), and once a frame.</summary>
+        private static bool MayStop()
+        {
+            if (NetSession.Online || NetSession.InParty) return false;
+            if (!Mathf.Approximately(Time.timeScale, 1f)) return false;
+            if (PauseMenu.IsOpen || TitleMenu.IsOpen || DebugConsole.IsOpen || KeyHelp.IsOpen) return false;
+            if (_stoppedAt == Time.frameCount) return false;
+            _stoppedAt = Time.frameCount;
+            return true;
         }
 
         // ------------------------------------------------------------------------------------------------ the slide back
 
         private void StartSlide(in DamageInfo hit)
         {
+            Transform body = _monster != null ? _monster.transform : transform;
             Vector3 way = Level(hit.Knock);                                         // along the shot
-            if (way.sqrMagnitude < 1e-6f) way = Level(transform.position - hit.Point);   // a hit with no shove: away from where it landed
-            if (way.sqrMagnitude < 1e-6f) way = -Level(transform.forward);
+            if (way.sqrMagnitude < 1e-6f) way = Level(body.position - hit.Point);   // a hit with no shove: away from where it landed
+            if (way.sqrMagnitude < 1e-6f) way = -Level(body.forward);
             if (way.sqrMagnitude < 1e-6f) return;
             _slideWay = way.normalized;
             _slideAt = Time.time;
@@ -242,7 +227,7 @@ namespace ShiftJam
         public Vector3 SlideStep()
         {
             if (!_sliding) return Vector3.zero;
-            if (!On || !_s.juice.slideOn) { _sliding = false; return Vector3.zero; }
+            if (!On || _s.juice.slideDistance <= 0f) { _sliding = false; return Vector3.zero; }
             MonsterSettings.Juice j = _s.juice;
             float seconds = Mathf.Max(0.01f, j.slideSeconds);
             float since = Time.time - _slideAt;
@@ -254,147 +239,6 @@ namespace ShiftJam
             if (u >= 1f) _sliding = false;
             return _slideWay * step;
         }
-
-        // ------------------------------------------------------------------------------------------------ flash, goo, camera
-
-        private void Flash()
-        {
-            MonsterSettings.Juice j = _s.juice;
-            if (!j.flashOn || j.flashSeconds <= 0f) return;
-            Color c = j.flashColour;
-            // The body: its own texture swapped for plain white and lit brighter than white, so it reads even in the dark.
-            _bodyBlock.Clear();
-            _bodyBlock.SetColor(BaseColourId, new Color(c.r * j.flashBright, c.g * j.flashBright, c.b * j.flashBright, 1f));
-            _bodyBlock.SetTexture(BaseMapId, Texture2D.whiteTexture);
-            _glowBlock.Clear();
-            _glowBlock.SetColor(BaseColourId, new Color(c.r * j.flashGlow, c.g * j.flashGlow, c.b * j.flashGlow, 1f));
-            _flashUntil = Time.time + j.flashSeconds;
-            _flashing = true;
-            ApplyFlash();
-        }
-
-        /// <summary>The flash's blocks on (every frame while it lasts: Damageable's own hit tint clears every renderer's block
-        /// when its time is up, and this runs after it).</summary>
-        private void ApplyFlash()
-        {
-            for (int i = 0; i < _body.Length; i++) if (_body[i] != null) _body[i].SetPropertyBlock(_bodyBlock);
-            if (_glow != null && _s.juice.flashGlow > 0f) _glow.SetPropertyBlock(_glowBlock);
-        }
-
-        private void EndFlash()
-        {
-            if (!_flashing) return;
-            _flashing = false;
-            for (int i = 0; i < _body.Length; i++) if (_body[i] != null) _body[i].SetPropertyBlock(null);
-            if (_glow != null) _glow.SetPropertyBlock(null);
-        }
-
-        /// <summary>Goo in its own colour thrown from where the hit landed, back the way the hit came and up, falling.</summary>
-        private void Goo(in DamageInfo hit, float times)
-        {
-            MonsterSettings.Juice j = _s.juice;
-            if (!j.gooOn || j.gooDrops <= 0) return;
-            Vector3 back = -Level(hit.Knock);
-            if (back.sqrMagnitude < 1e-6f) back = Level(hit.Point - transform.position);
-            back = back.sqrMagnitude > 1e-6f ? back.normalized : Vector3.zero;
-            int drops = Mathf.Max(1, Mathf.RoundToInt(j.gooDrops * times));
-            PaintSplats.InScene().Puff(hit.Point + back * 0.05f, back * 0.8f + Vector3.up, _goo, drops, j.gooSpeed, j.gooSize, j.gooFall, j.gooSeconds);
-        }
-
-        /// <summary>True when this PC's player (or its first-person body) dealt the hit.</summary>
-        private static bool Mine(in DamageInfo hit, Transform player)
-        {
-            Transform by = hit.Source;
-            if (by == null || player == null) return false;
-            if (by == player || by.IsChildOf(player)) return true;
-            FirstPersonMode fp = FirstPersonMode.Active;
-            return fp != null && fp.Body != null && by.IsChildOf(fp.Body.transform);
-        }
-
-        /// <summary>A small kick of <paramref name="player"/>'s own view: in first person its view is punched by
-        /// <paramref name="punch"/> degrees (<paramref name="unlessConfirmed"/>: at the end of the frame, and not at all when
-        /// HitConfirm kicked it meanwhile); in third person its camera rig (that player's own, PlayerSlot) shakes, and the
-        /// stronger of two shakes plays, they never add up. Never another player's camera.</summary>
-        private void Kick(Transform player, float shake, float seconds, Vector2 punch, bool unlessConfirmed)
-        {
-            if (player == null) return;
-            if (player != _player)
-            {
-                _player = player;
-                _holder = player.GetComponent<WeaponHolder>();
-                _confirm = player.GetComponent<HitConfirm>();
-                _rig = null;
-            }
-            if (_holder != null && _holder.FirstPerson)
-            {
-                if (punch.sqrMagnitude <= 0f) return;
-                if (!unlessConfirmed) { _holder.Punch(punch); return; }
-                if (_confirm == null) _confirm = player.GetComponent<HitConfirm>();   // the holder adds it after it wakes
-                _punchDue = true; _punch = punch;
-                _nudgesThen = _confirm != null ? _confirm.Nudges : 0;
-                return;
-            }
-            if (_rig == null) _rig = PlayerSlot.RigFor(player);
-            if (_rig != null && _rig.isActiveAndEnabled) _rig.Shake(shake, seconds);
-        }
-
-        // ------------------------------------------------------------------------------------------------ every frame
-
-        private void LateUpdate()
-        {
-            if (_s == null || _monster == null) return;
-            if (_punchDue)
-            {
-                _punchDue = false;
-                bool kicked = _confirm != null && _confirm.Nudges != _nudgesThen;
-                if (!kicked && _holder != null && _holder.FirstPerson) _holder.Punch(_punch);
-            }
-            if (_flashing)
-            {
-                if (Time.time >= _flashUntil) EndFlash();
-                else ApplyFlash();
-            }
-            MonsterSettings.Juice j = _s.juice;
-            bool dizzy = On && _monster.isActiveAndEnabled && _monster.Dizzy;
-            Sway(dizzy && j.wobbleOn && j.wobble > 0f);
-            if (dizzy && j.starsOn)
-            {
-                if (_stars == null) _stars = MonsterStars.Make(_monster, _s);
-                if (!_stars.Showing) _stars.Show(true);
-            }
-            else if (_stars != null && _stars.Showing) _stars.Show(false);
-        }
-
-        /// <summary>The dizzy wobble: the whole body leans round in a slow circle (side to side, and half as far fore and aft
-        /// a quarter-turn behind) on top of whatever turn it has. Like Flinch, it knows its own last pose: when something else
-        /// turned the monster since (a reset putting it home), that turn is the one it leans from; when the wobble ends, the
-        /// monster is set back upright only if nothing else has turned it.</summary>
-        private void Sway(bool want)
-        {
-            Quaternion now = transform.rotation;
-            if (!want)
-            {
-                if (!_swaying) return;
-                _swaying = false;
-                if (now == _swayWritten) transform.rotation = _swayBase;
-                return;
-            }
-            float time = Time.time;
-            if (!_swaying) { _swaying = true; _swayAt = time; _swayBase = now; }
-            else if (now != _swayWritten) _swayBase = now;
-            MonsterSettings.Juice j = _s.juice;
-            float age = time - _swayAt;
-            float lean = j.wobble * Mathf.Clamp01(age / SwayIn);
-            float phase = age * j.wobbleSpeed * 2f * Mathf.PI;
-            Vector3 ahead = Level(_swayBase * Vector3.forward);
-            ahead = ahead.sqrMagnitude > 1e-6f ? ahead.normalized : Vector3.forward;
-            Vector3 side = Vector3.Cross(Vector3.up, ahead);
-            Quaternion tilt = Quaternion.AngleAxis(lean * Mathf.Sin(phase), ahead) * Quaternion.AngleAxis(0.5f * lean * Mathf.Cos(phase), side);
-            transform.rotation = tilt * _swayBase;
-            _swayWritten = transform.rotation;
-        }
-
-        private void OnDisable() => Clear();
 
         private static Vector3 Level(Vector3 v) { v.y = 0f; return v; }
     }

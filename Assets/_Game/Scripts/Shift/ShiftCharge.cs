@@ -3,6 +3,10 @@ using UnityEngine.SceneManagement;
 
 namespace ShiftJam
 {
+    /// <summary>What refilled the shift charge (D-0257): only a core or a star can bring on the toy's realization that it
+    /// can shift back and forth (ShiftMoments); a reset, a loaded save, a door or a pickup never does.</summary>
+    public enum RefillFrom { Other, Core, Star, Reset, Load }
+
     /// <summary>
     /// The shift you carry (D-0045): the Shift action (F, pad RB) grows or shrinks you anywhere and spends a charge.
     /// Cores still shift you as before and also refill the charge (cores are batteries, D-0013); a fall reset or a loaded
@@ -20,12 +24,11 @@ namespace ShiftJam
     [RequireComponent(typeof(Shifter))]
     public sealed class ShiftCharge : MonoBehaviour
     {
-        private const string HintId = "hint.shiftcharge", GliderHintId = "hint.findglider";
+        private const string GliderHintId = "hint.findglider";
         private const float GroundGrace = 0.15f;
 
         // Placeholder wording (his to change).
         public const string NoRoom = "No room to grow", Empty = "No charge: a core refills it";
-        public const string Hint = "<b>F</b> / RB  Shift anywhere. Uses the charge; cores refill it.";
 
         [SerializeField] private ShiftSettings settings;
 
@@ -81,17 +84,18 @@ namespace ShiftJam
             if (_motor != null && _motor.Grounded) _lastGrounded = Time.time;
         }
 
-        /// <summary>Back to full: a core used, a fall reset, a save loaded. The first refill of a save shows the hint once.</summary>
-        public void Refill()
+        /// <summary>Raised when a refill fills at least one charge, with what refilled it (ShiftMoments hears a core's or a
+        /// star's first and the toy realizes it can shift, D-0257).</summary>
+        public event System.Action<RefillFrom> Refilled;
+
+        /// <summary>Back to full: a core used, a star, a fall reset, a save loaded. <paramref name="from"/> says which
+        /// (D-0257: the first from a core or a star is the toy's realization line; the old first-refill tip is gone).</summary>
+        public void Refill(RefillFrom from = RefillFrom.Other)
         {
-            bool wasEmpty = Charges == 0;
+            int before = Charges;
             Charges = Max;
             if (_hud != null) _hud.Refresh();
-            if (wasEmpty && Max > 0 && !SaveGame.Seen(SaveGame.Slot, HintId))
-            {
-                SaveGame.MarkSeen(SaveGame.Slot, HintId);
-                if (_hud != null) _hud.ShowHint(Hint, ToastKind.Tip, "Shift charge");
-            }
+            if (Charges > before) Refilled?.Invoke(from);
         }
 
         /// <summary>A toast for this player (the glider's "how to", D-0095): only on the screen where it is played.</summary>
@@ -106,7 +110,7 @@ namespace ShiftJam
         /// <summary>Down to none: New Game starts here.</summary>
         public void Drain() { Charges = 0; if (_hud != null) _hud.Refresh(); }
 
-        private void OnPlayerReset(Respawn who) { if (who != null && who.gameObject == gameObject) Refill(); }
+        private void OnPlayerReset(Respawn who) { if (who != null && who.gameObject == gameObject) Refill(RefillFrom.Reset); }
         private void OnShifted(ShiftSize size) => _readyAt = Time.time + (settings != null ? settings.freeShiftWait : 0.5f);
 
         private void OnShiftPressed()

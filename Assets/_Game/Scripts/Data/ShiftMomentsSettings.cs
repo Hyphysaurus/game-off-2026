@@ -62,6 +62,22 @@ namespace ShiftJam
         [Min(1f), Tooltip("How near the way in the kid's feet must come (world units; the kid is 63 tall).")]
         public float bedHintRadius = 45f;
 
+        [Header("The realization (his 26 Nov: \"a toast for when the player is able to realize they can shift back and forth\")")]
+        [Tooltip("The first time a core or a gold star fills the shift charge (never a reset, a loaded save, a door or a pickup), the toy says Realize Line and the status panel's shift orb pulses with the Shift key beside it. Replaces the old first-refill tip. Off = nothing.")]
+        public bool realizeOn = true;
+        [Tooltip("PLACEHOLDER words.")]
+        public string realizeLine = "Wait... I can feel it buzzing in me. Can I shift back and forth whenever I want?";
+        [Tooltip("This word in the line wobbles (empty = none).")]
+        public string realizeWobble = "whenever";
+        [Min(0f), Tooltip("Seconds after the refill before the line starts. It also waits for a shift under way, the first shift's lines and the gun snatch to be over.")]
+        public float realizeDelay = 1.2f;
+        [Min(0f), Tooltip("Seconds it waits after another of the toy's lines here (the first shift's) so the two do not land together.")]
+        public float realizeAfterLine = 4.5f;
+        [Min(0f), Tooltip("Seconds the shift orb pulses with the key beside it, from the line's start.")]
+        public float realizePulse = 5f;
+        [Tooltip("The keys shown beside the orb while it pulses, as the HUD's prompts write them (\"F/RB\": the F key's glyph and the pad's RB). Empty = the orb pulses alone.")]
+        public string realizeKeys = "F/RB";
+
         private static ShiftMomentsSettings _loaded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

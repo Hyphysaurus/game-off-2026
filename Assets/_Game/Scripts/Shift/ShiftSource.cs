@@ -193,7 +193,7 @@ namespace ShiftJam
                 // A battery and nothing else: the charge fills, the size stays. Full already: nothing to take.
                 var battery = shifter.GetComponent<ShiftCharge>();
                 if (battery == null || battery.Charges >= battery.Max) { GameEvents.RaiseUseRefused(who, ChargeFullPrompt); return; }
-                battery.Refill();
+                battery.Refill(RefillFrom.Core);
                 UiAudio.Play(UiAudio.Kind.Toast);   // the charge filled: a charge-only core makes no shift sound of its own (D-0100)
                 onUsed?.Invoke();
                 Used?.Invoke();
@@ -210,7 +210,7 @@ namespace ShiftJam
             }
             if (shifter.Size == before) { GameEvents.RaiseUseRefused(who, wrongSizePrompt); return; }
             // A core is a battery: using one also refills the shift the player carries (D-0045).
-            if (shifter.TryGetComponent(out ShiftCharge charge)) charge.Refill();
+            if (shifter.TryGetComponent(out ShiftCharge charge)) charge.Refill(RefillFrom.Core);
             onUsed?.Invoke();
             Used?.Invoke();
             _used++;

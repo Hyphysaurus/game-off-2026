@@ -11,6 +11,8 @@ namespace ShiftJam
     /// THE PIXEL LOOK (D-0243, PixelKit > Pixel On): the charge is the SHIFT row of the bottom-right status panel, which
     /// HealthHud draws for a player that has health; this HUD then shows nothing (it still marks the local player). A
     /// player with no health HUD gets the row here, on a status panel of its own in the same corner.
+    /// With the Zelda panel (D-0257, StatusHudSettings > Hearts On) that row is the shift orbs (PixelStatus.Orbs), the panel
+    /// sized to them.
     /// </summary>
     public sealed class ShiftChargeHud : MonoBehaviour
     {
@@ -32,6 +34,11 @@ namespace ShiftJam
         private RectTransform _status;
         private PixelKit.StatusRow _pixelRow;
         private int _shownMax = -1;
+        // The Zelda panel's orbs (D-0257).
+        private PixelStatus.Orbs _orbs;
+        private Canvas _canvas;
+        private float _laidUnit = -1f;
+        private int _laidMax = -1;
 
         public static ShiftChargeHud Create(ShiftCharge charge)
         {
@@ -48,6 +55,7 @@ namespace ShiftJam
         public void Refresh()
         {
             if (_charge == null) return;
+            if (_orbs != null) return;   // drawn every frame in Update (its pop and pulses)
             if (_pixel) { RefreshPixel(); return; }
             int max = _charge.Max;
             if (_cells.Length != max)
@@ -90,7 +98,13 @@ namespace ShiftJam
                 // The health HUD's panel carries the row when there is one (and tells the kit where it is): nothing here.
                 if (HealthHud.DrawsShift(_charge)) { if (_group.alpha != 0f) _group.alpha = 0f; return; }
                 _group.alpha = show ? 1f : 0f;
-                float wide = show ? PixelKit.StatusWidth + PixelKit.Edge : 0f, top = show ? PixelKit.Edge + _status.sizeDelta.y : 0f;
+                float panel = PixelKit.StatusWidth;
+                if (_orbs != null)
+                {
+                    if (show) ShowOrbs();
+                    panel = _status.sizeDelta.x + _orbs.ChipWide;
+                }
+                float wide = show ? panel + PixelKit.Edge : 0f, top = show ? PixelKit.Edge + _status.sizeDelta.y : 0f;
                 if (PixelKit.StatusWide != wide) PixelKit.StatusWide = wide;
                 if (PixelKit.StatusTop != top) PixelKit.StatusTop = top;
                 return;
@@ -100,6 +114,22 @@ namespace ShiftJam
             if (_inventory == null) _inventory = _charge.GetComponent<Inventory>();
             float lift = _inventory != null && _inventory.isActiveAndEnabled && _inventory.Items.Count > 0 ? RaisedRowY - RowY : 0f;
             if (lift != _lift) { _lift = lift; _row.anchoredPosition = new Vector2(0f, RowY + lift); }
+        }
+
+        /// <summary>The orbs this frame (laid out again when the charge's cap or the canvas scale changes).</summary>
+        private void ShowOrbs()
+        {
+            StatusHudSettings hs = StatusHudSettings.Load();
+            int max = Mathf.Max(1, _charge.Max);
+            float unit = PixelStatus.Unit(_canvas);
+            if (unit != _laidUnit || max != _laidMax)
+            {
+                _laidUnit = unit; _laidMax = max;
+                _orbs.Lay(max, unit, PixelKit.StatusPadX, -PixelKit.StatusPadY, hs);
+                _status.sizeDelta = new Vector2(Mathf.Ceil(_orbs.Width + PixelKit.StatusPadX * 2f), Mathf.Ceil(_orbs.Height + PixelKit.StatusPadY * 2f));
+            }
+            ShiftMomentsSettings ms = ShiftMomentsSettings.Load();
+            _orbs.Show(_charge.Charges, ShiftMoments.Danger, ms.warnColour, ms.warnFlashes, ShiftMoments.Realizing, ms.realizeKeys, Time.unscaledDeltaTime, hs);
         }
 
         private void Build()
@@ -114,6 +144,13 @@ namespace ShiftJam
                 _pixel = true;
                 _group.alpha = 0f;
                 _status = PixelKit.StatusPanel(canvasGo.transform, 1);
+                if (StatusHudSettings.Load().heartsOn)
+                {
+                    _canvas = canvas;
+                    canvas.pixelPerfect = true;
+                    _orbs = new PixelStatus.Orbs(_status, PixelKit.ShiftLabel);
+                    return;
+                }
                 _pixelRow = new PixelKit.StatusRow(_status, 0, IconSet.Shift, PixelKit.ShiftLabel, PixelKit.Cyan, PixelKit.BarCells);
                 return;
             }

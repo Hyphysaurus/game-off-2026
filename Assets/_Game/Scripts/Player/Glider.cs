@@ -46,7 +46,7 @@ namespace ShiftJam
         /// <summary>Where and when the last glide opened (the play log reads them).</summary>
         public Vector3 OpenedAt { get; private set; }
         public float OpenedTime { get; private set; }
-        /// <summary>Why the last glide ended: "landed", "jump", "grew", "stopped".</summary>
+        /// <summary>Why the last glide ended: "landed", "jump", "grew", "stopped", "tired" (out of stamina, D-0257).</summary>
         public string LastFold { get; private set; } = "";
 
         private void Awake()
@@ -108,6 +108,8 @@ namespace ShiftJam
             if (_shifter != null && _shifter.Size != ShiftSize.Toy) return false;   // a kid is too heavy for paper
             if (!GameMode.OnFoot || PauseMenu.IsOpen || TitleMenu.IsOpen || Time.timeScale <= 0f) return false;   // on foot in either view (D-0194)
             if (_moves != null && !_moves.Free) return false;
+            var stamina = GetComponent<PlayerStamina>();   // worn out (D-0257): no plane until the meter is full again
+            if (stamina != null && !stamina.CanGlide) return false;
             // Not this near the ground: the press stays a jump on landing (the jump buffer).
             float scale = Mathf.Max(1e-4f, _motor.Scale), reach = _settings.minOpenHeight * scale;
             int n = Physics.RaycastNonAlloc(transform.position + Vector3.up * (0.2f * scale), Vector3.down, _hits, reach + 0.2f * scale, ~0, QueryTriggerInteraction.Ignore);

@@ -4667,3 +4667,18 @@
   real stun (GameEvents.MonsterDizzy, the star lamp's sweep too); DarkMonster.cs untouched. LightTarget also clears
   IsLit on disable (the star lamp's sweeps left it stale). Watch: car headlights (D-0255) are Flashlights too, so a
   headlight on a target may rumble alongside the driving rumble. **NOT PLAYED.**
+
+- **D-0257 (26 Nov 2026, 15:0x) Zelda-style status: hearts, shield hearts, shift orbs, a stamina wheel; the realization
+  line.** His "always showing 10 cells ... follow the zelda formula", stamina for "a" (gliding and sprinting), and "a
+  toast for when [the player] is able to realize they can shift back and forth". Resources/StatusHud (Hearts On off =
+  the old cells): 20 HP a heart (5 at 100), quarters (rounded up), pixel hearts drawn in code (PixelStatus), a lost
+  quarter flashes white then drops, the last heart beats at or under the low-health share; the shield as lilac hearts
+  after the red (50 = 2.5), the refilling one glows. Shift: one orb per charge (bright, dim, a pop on refill), the
+  D-0251 danger flash kept. Resources/Stamina (Stamina On off = endless): 100, sprint 18/s, glide 12/s (a glide lasts
+  about 8 s), back after 0.8 s at 35/s; empty = worn out: walk speed until full (PlayerMotor.SprintTired), the glide
+  folds and will not open until full (Fold Glide When Empty; the fall rule then applies: his "use shift strategically").
+  The wheel: a green pixel ring beside the player while not full, red and flashing under 25%, fades 0.6 s after full.
+  ShiftCharge.Refill(from): the first refill from a CORE or a STAR (not a reset, a load, a pickup) makes the player say
+  "Wait... I can feel it buzzing in me. Can I shift back and forth whenever I want?" (PLACEHOLDER; ShiftMoments, after
+  the first-growth lines and the snatch) and the orbs pulse 5 s with an F / RB key chip; the old order toast ("F / RB
+  Shift anywhere...") is gone. Built by a subagent, compiled outside, landed. **NOT PLAYED.**

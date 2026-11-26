@@ -76,7 +76,8 @@ namespace ShiftJam
             if (_shifter != null) _shifter.SetSizeNow(d.size);
             SetPoint(d.position, Quaternion.Euler(0f, d.yaw, 0f));
             _motor.Warp(d.position + Vector3.up * 0.2f, _facing);
-            if (TryGetComponent(out ShiftCharge charge)) charge.Refill();   // a loaded save starts charged (D-0045)
+            if (TryGetComponent(out ShiftCharge charge)) charge.Refill(RefillFrom.Load);   // a loaded save starts charged (D-0045); never the realization (D-0257)
+            if (TryGetComponent(out PlayerStamina stamina)) stamina.Fill();   // and rested (D-0257)
             if (TryGetComponent(out Glider glider)) glider.SetOwned(false);   // the glider is not saved (D-0095)
             Debug.Log("Loaded slot " + (slot + 1) + ": " + d.room + " as " + d.size);
             return true;

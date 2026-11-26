@@ -12,6 +12,10 @@ namespace ShiftJam
     /// health as a bar of cells and "HP"; under it the shift charge (the player's ShiftCharge: a shift icon, its cells,
     /// "SHIFT"; ShiftChargeHud then draws none of its own). The shield is a thin lilac strip of cells over the health's.
     /// The same flashes and pulse; the cells' colours change only when what they show changes.
+    /// THE ZELDA PANEL (D-0257, StatusHudSettings > Hearts On, with the pixel look): health as hearts emptying a quarter at
+    /// a time (20 a heart: 5 at 100), the shield as more hearts after them in its own colour (drained first, filling back
+    /// up), and under them one shift orb per charge with SHIFT (PixelStatus). The panel is sized to what it holds; the
+    /// realization's key chip (ShiftMoments.Realizing) sits left of it and the kit is told how far it reaches.
     /// </summary>
     public sealed class HealthHud : MonoBehaviour
     {
@@ -28,6 +32,14 @@ namespace ShiftJam
         private PixelKit.StatusRow _healthRow, _shiftRow;
         private RectTransform _status;
         private int _shownMax = -1;
+        // The Zelda panel (D-0257).
+        private bool _zelda;
+        private StatusHudSettings _hs;
+        private Canvas _canvas;
+        private PixelStatus.Hearts _hearts;
+        private PixelStatus.Orbs _orbs;
+        private float _laidUnit = -1f, _laidHealth = -1f, _laidShield = -1f;
+        private int _laidCharges = -1;
         private static ShiftCharge _drawsShift;   // the charge whose row a pixel status panel draws
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -71,6 +83,8 @@ namespace ShiftJam
         {
             _pixel = true;
             _hurt.TryGetComponent(out _charge);
+            _hs = StatusHudSettings.Load();
+            if (_hs.heartsOn) { BuildZelda(); return; }
             int cells = PixelKit.BarCells;
             _status = PixelKit.StatusPanel(_root.transform, _charge != null ? 2 : 1);
             _healthRow = new PixelKit.StatusRow(_status, 0, IconSet.Heart, PixelKit.HealthLabel, PixelKit.Pink, cells);
@@ -80,6 +94,55 @@ namespace ShiftJam
                 _shiftRow = new PixelKit.StatusRow(_status, 1, IconSet.Shift, PixelKit.ShiftLabel, PixelKit.Cyan, cells);
                 _drawsShift = _charge;
             }
+        }
+
+        /// <summary>The Zelda panel (D-0257): hearts, and the shift orbs when the player carries a shift charge. Laid out
+        /// by <see cref="LayZelda"/> (again whenever the health, the shield, the charges or the canvas scale change).</summary>
+        private void BuildZelda()
+        {
+            _zelda = true;
+            _canvas = _root.GetComponent<Canvas>();
+            _canvas.pixelPerfect = true;   // the hearts' pixels land on screen pixels
+            _status = PixelKit.StatusPanel(_root.transform, 1);
+            _hearts = new PixelStatus.Hearts(_status);
+            if (_charge != null)
+            {
+                _orbs = new PixelStatus.Orbs(_status, PixelKit.ShiftLabel);
+                _drawsShift = _charge;
+            }
+            LayZelda();
+        }
+
+        private void LayZelda()
+        {
+            float unit = PixelStatus.Unit(_canvas);
+            float health = _hurt.Health.MaxHealth, shield = _hurt.Shield.Max;
+            int charges = _charge != null ? Mathf.Max(1, _charge.Max) : 0;
+            _laidUnit = unit; _laidHealth = health; _laidShield = shield; _laidCharges = charges;
+            _hearts.Lay(health, shield, unit, _hs);
+            float padX = PixelKit.StatusPadX, padY = PixelKit.StatusPadY;
+            _hearts.Root.anchoredPosition = new Vector2(padX, -padY);
+            float w = _hearts.Size.x, h = _hearts.Size.y;
+            if (_orbs != null)
+            {
+                _orbs.Lay(charges, unit, padX, -(padY + h + PixelKit.RowGap), _hs);
+                w = Mathf.Max(w, _orbs.Width);
+                h += PixelKit.RowGap + _orbs.Height;
+            }
+            _status.sizeDelta = new Vector2(Mathf.Ceil(w + padX * 2f), Mathf.Ceil(h + padY * 2f));
+        }
+
+        /// <summary>The Zelda panel's hearts and orbs this frame.</summary>
+        private void ShowZelda(float hpShare, float hp, PlayerShield shield, float dt)
+        {
+            int charges = _charge != null ? Mathf.Max(1, _charge.Max) : 0;
+            if (PixelStatus.Unit(_canvas) != _laidUnit || _hurt.Health.MaxHealth != _laidHealth || shield.Max != _laidShield || charges != _laidCharges) LayZelda();
+            bool low = hpShare <= _s.lowHealthShare && hp > 0f;
+            _hearts.Show(hp, shield.Current, shield.Refilling, low, dt, _hs);
+            if (_orbs == null) return;
+            if (_charge == null) { _orbs.Root.gameObject.SetActive(false); return; }
+            ShiftMomentsSettings ms = ShiftMomentsSettings.Load();
+            _orbs.Show(_charge.Charges, ShiftMoments.Danger, ms.warnColour, ms.warnFlashes, ShiftMoments.Realizing, ms.realizeKeys, dt, _hs);
         }
 
         private void OnDestroy()
@@ -118,6 +181,7 @@ namespace ShiftJam
             _shieldFlash = Mathf.Max(0f, _shieldFlash - dt * 4f);
 
             float hpShare = Mathf.Clamp01(hp / Mathf.Max(1f, health.MaxHealth));
+            if (_zelda) { ShowZelda(hpShare, hp, shield, dt); return; }
             if (_pixel) { ShowPixel(hpShare, hp, shield); return; }
 
             float w = _s.barWidth - 4f;
@@ -171,7 +235,8 @@ namespace ShiftJam
         /// <summary>Tells the kit where the panel is while it shows (the key prompt footer keeps clear of it).</summary>
         private void Corner(bool show)
         {
-            float wide = show ? PixelKit.StatusWidth + PixelKit.Edge : 0f;
+            float panel = _zelda ? _status.sizeDelta.x + (_orbs != null ? _orbs.ChipWide : 0f) : PixelKit.StatusWidth;
+            float wide = show ? panel + PixelKit.Edge : 0f;
             float top = show ? PixelKit.Edge + _status.sizeDelta.y : 0f;
             if (PixelKit.StatusWide != wide) PixelKit.StatusWide = wide;
             if (PixelKit.StatusTop != top) PixelKit.StatusTop = top;

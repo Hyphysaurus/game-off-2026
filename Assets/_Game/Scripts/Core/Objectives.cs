@@ -385,7 +385,7 @@ namespace ShiftJam
         private static void RefillLocalCharge()
         {
             foreach (ShiftCharge charge in Object.FindObjectsByType<ShiftCharge>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
-                if (charge.HasHud) charge.Refill();
+                if (charge.HasHud) charge.Refill(RefillFrom.Star);
         }
 
         private static Transform FindTarget(ObjectiveStep step, Scene scene)

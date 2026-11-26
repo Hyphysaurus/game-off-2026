@@ -88,6 +88,11 @@ namespace ShiftJam
         public bool SteerLocked { get; set; }
         /// <summary>Sprint is ignored (aim is held).</summary>
         public bool SprintLocked { get; set; }
+        /// <summary>Sprint is a walk: worn out (PlayerStamina sets it, D-0257).</summary>
+        public bool SprintTired { get; set; }
+        /// <summary>True on a frame the walk ran at the sprint's speed: on the ground, steering, Sprint held and allowed
+        /// (PlayerStamina uses stamina up while it is).</summary>
+        public bool Sprinting { get; private set; }
         /// <summary>The sideways velocity is this, world units a second, whatever the stick says (a dodge roll).</summary>
         public Vector3? Drive { get; set; }
         /// <summary>The body turns to this heading instead of the way it travels (aiming: it steps sideways and backwards).</summary>
@@ -315,6 +320,7 @@ namespace ShiftJam
             // at the old size, a shrink that lost the ground for a frame fell at a kid's speed, which the fall rule read as a
             // toy's fatal fall, and the player went back to the checkpoint (D-0041). The direction is kept: a kid's leap
             // becomes a toy-sized leap and a toy's hop a kid-sized one.
+            Sprinting = false;
             float pivot = 0f;
             if (_lastScale > 0f && !Mathf.Approximately(scale, _lastScale))
             {
@@ -377,7 +383,9 @@ namespace ShiftJam
             else
             {
                 // Horizontal speed eases toward the target instead of snapping: that is the "weight".
-                float topSpeed = Mathf.Min(input.Sprint && !SprintLocked ? settings.sprintSpeed : settings.walkSpeed, SpeedCap) * SpeedShare * AimShare * scale;
+                bool sprint = input.Sprint && !SprintLocked && !SprintTired;
+                float topSpeed = Mathf.Min(sprint ? settings.sprintSpeed : settings.walkSpeed, SpeedCap) * SpeedShare * AimShare * scale;
+                Sprinting = sprint && steering && Grounded && !Drive.HasValue && SpeedCap > settings.walkSpeed;
                 float rate = (steering ? settings.acceleration : settings.deceleration) * scale;
                 if (!Grounded) rate *= settings.airControl;
                 if (Drive.HasValue) _planar = flat ? DriveAlongLane(_flat.Value, Drive.Value, goingBefore) : Drive.Value;

@@ -53,6 +53,8 @@ namespace ShiftJam
             if (GetComponent<PlayerMotor>() != null && GetComponent<Glider>() == null) gameObject.AddComponent<Glider>();   // plain form for Fast Script Reload
             // And the toy's moments round shifting (D-0251): the first shift's line, the shrink-in-the-air warning.
             if (GetComponent<PlayerMotor>() != null && GetComponent<ShiftMoments>() == null) gameObject.AddComponent<ShiftMoments>();
+            // And stamina for sprinting and gliding (D-0257): its wheel shows beside the player played on this PC.
+            if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerStamina>() == null) gameObject.AddComponent<PlayerStamina>();
             Size = startSize;
             Scale = ScaleOf(Size);
             Apply(Scale);

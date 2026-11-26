@@ -12,15 +12,24 @@ namespace ShiftJam
     ///   true and the status panel's shift row flashes. A shift in the air keeps the body's middle (D-0094), so the toy
     ///   starts where the kid's chest was: about 30 over the kid's feet, past the toy's 12.
     /// - The first time such a shrink breaks the toy, a line points at the paper plane on the bed.
+    /// - The realization (D-0257): the first time a core or a gold star fills the shift charge (ShiftCharge.Refilled with
+    ///   RefillFrom.Core or Star; never a reset or a loaded save), the toy wonders aloud whether it can shift back and forth
+    ///   whenever it wants, once a shift under way, the first shift's lines and the gun snatch are over; from the line's
+    ///   start the status panel's shift orb pulses with the Shift key beside it (<see cref="Realizing"/>). In place of the
+    ///   old first-refill tip toast (his rule: hints are the toy's own words).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ShiftMoments : MonoBehaviour
     {
-        private const string FirstShiftId = "moment:first-shift", FallId = "moment:shrink-fall";
+        private const string FirstShiftId = "moment:first-shift", FallId = "moment:shrink-fall", RealizeId = "moment:realize";
         private static readonly RaycastHit[] Hits = new RaycastHit[8];
 
         /// <summary>True while this PC's kid would break the toy by shrinking now (the HUD flashes the shift row).</summary>
         public static bool Danger { get; private set; }
+
+        /// <summary>True while the realization's pulse lasts (the HUD pulses the shift orb and shows the Shift key).</summary>
+        public static bool Realizing => Time.unscaledTime < _realizeUntil;
+        private static float _realizeUntil = -1f;
 
         private Shifter _shifter;
         private ShiftCharge _charge;
@@ -34,9 +43,11 @@ namespace ShiftJam
         private float _snatchEnded = -1f;
         private bool _snatchSeen;
         private bool _shrankInAir;
+        private float _realizeAt = -1f;      // the realization waits to be said from then (unscaled), -1 = not waiting
+        private float _lastLineAt = -100f;   // when this player last said one of these lines (unscaled)
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ForgetAll() => Danger = false;
+        private static void ForgetAll() { Danger = false; _realizeUntil = -1f; }
 
         private void Awake()
         {
@@ -52,12 +63,14 @@ namespace ShiftJam
         {
             if (_shifter != null) { _shifter.ShiftStarted += OnShiftStarted; _shifter.Shifted += OnShifted; }
             if (_respawn != null) _respawn.Fell += OnFell;
+            if (_charge != null) _charge.Refilled += OnRefilled;
         }
 
         private void OnDisable()
         {
             if (_shifter != null) { _shifter.ShiftStarted -= OnShiftStarted; _shifter.Shifted -= OnShifted; }
             if (_respawn != null) _respawn.Fell -= OnFell;
+            if (_charge != null) _charge.Refilled -= OnRefilled;
             if (Mine) Danger = false;
         }
 
@@ -96,6 +109,30 @@ namespace ShiftJam
             Later(s.fallLine, s.fallLineWobble, s.fallLineDelay);
         }
 
+        private void OnRefilled(RefillFrom from)
+        {
+            if (!Mine || (from != RefillFrom.Core && from != RefillFrom.Star) || _realizeAt >= 0f) return;
+            ShiftMomentsSettings s = ShiftMomentsSettings.Load();
+            if (!s.realizeOn || string.IsNullOrWhiteSpace(s.realizeLine) || SaveGame.Seen(SaveGame.Slot, RealizeId)) return;
+            _realizeAt = Time.unscaledTime + s.realizeDelay;
+        }
+
+        /// <summary>Says the realization once it has waited its delay and nothing else of the toy's is under way.</summary>
+        private void Realize(bool snatching)
+        {
+            if (_realizeAt < 0f || Time.unscaledTime < _realizeAt || !Mine) return;
+            ShiftMomentsSettings s = ShiftMomentsSettings.Load();
+            if (_lines.Count > 0 || snatching || (_shifter != null && _shifter.Shifting)) return;
+            if (Time.unscaledTime - _lastLineAt < s.realizeAfterLine) return;
+            if (_snatchEnded >= 0f && Time.unscaledTime - _snatchEnded < s.afterSnatchGap) return;
+            _realizeAt = -1f;
+            if (!s.realizeOn || SaveGame.Seen(SaveGame.Slot, RealizeId)) return;
+            SaveGame.MarkSeen(SaveGame.Slot, RealizeId);
+            Toasts.Say(s.realizeLine, ShiftMomentsSettings.Style(s.realizeWobble));
+            _lastLineAt = Time.unscaledTime;
+            _realizeUntil = Time.unscaledTime + s.realizePulse;
+        }
+
         private void Later(string line, string wobble, float delay, bool afterSnatch = false)
         {
             if (string.IsNullOrWhiteSpace(line)) return;
@@ -115,9 +152,11 @@ namespace ShiftJam
                 if (l.afterSnatch && _snatchEnded >= 0f && Time.unscaledTime - _snatchEnded < ShiftMomentsSettings.Load().afterSnatchGap) { _lines[i] = (l.at + Time.unscaledDeltaTime, l.line, l.wobble, true); continue; }
                 if (Time.unscaledTime < _lines[i].at) continue;
                 Toasts.Say(_lines[i].line, ShiftMomentsSettings.Style(_lines[i].wobble));
+                _lastLineAt = Time.unscaledTime;
                 _lines.RemoveAt(i);
                 i--;
             }
+            Realize(snatching);
             if (Mine) Danger = WouldBreak();
         }
 

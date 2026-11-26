@@ -367,7 +367,7 @@ MonoBehaviour:
   friendsSayStep: 1
   stepTalk:
   - step: wake-box
-    line: The core in your box is asleep. Shine the flashlight on it.
+    line: That glowing thing in here is fast asleep. Maybe it needs some light...
   - step: little-door
     line: The switch on the shelf opens the little door.
   - step: through-door

@@ -4619,3 +4619,16 @@
   paper flutter on the plane; wingtip trails (Polygon Arsenal PolyGradientMirror_ADD); landing squash and a dust ring
   (Polygon Arsenal SmokeCircleBright). Not built: screen-edge speed lines (no pack has one). Fixed beside it: folding
   with no body to tilt left the bank stuck. Polygon Arsenal and _Imports are git-ignored (as D-0248). **NOT PLAYED.**
+
+- **D-0253 (26 Nov 2026, 14:xx) The status bars fit; hints as the toy's thoughts; the first growth's lines round the
+  gun snatch.** His screenshot ("still a bit scrunched"): D-0250 narrowed the bars for the labels but never laid their
+  cells out again, so they ran under HP and SHIFT; now laid again (PixelKit.StatusRow). His "the toast shouldnt TELL us
+  what to do ... it should be a hint thats dialogue based out of the character": ShiftSource gains Dormant Thought (E on
+  a dark core: the player says it in the speech card, at most every 8 s); the toy box core's prompt is just "Dark" and
+  its thought "So dark in here... that thing looks like it's waiting for some light." (PLACEHOLDER); the wake-box step
+  line is now "That glowing thing in here is fast asleep. Maybe it needs some light..." (PLACEHOLDER; ObjectiveSet and
+  HelperWords' default; CourseBuilder.BedroomLight writes the same). The first growth (ShiftMoments): "Did I just...
+  transform?!" (his words) as it lands; then the gun snatch plays; once it has ended (+0.8 s) "Is this... my childhood
+  bedroom? I must be dreaming..." (his words) and "Monsters under the bed... just like that movie I fell asleep to.
+  Shrinking kids, portals..." (his idea, Claude's PLACEHOLDER wording, names no film). A save that already had its
+  first shift will not hear them (Shift Jam console's bedroom reset, or New Game). **NOT PLAYED.**

@@ -13,8 +13,15 @@ MonoBehaviour:
   m_Name: ShiftMoments
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ShiftMomentsSettings
   firstShiftOn: 1
-  firstShiftLine: Wh- WHOA. Why is everything so... small?
-  firstShiftWobble: small
+  firstShiftLine: Did I just... transform?!
+  firstShiftWobble: transform
+  firstShiftLine2: Is this... my childhood bedroom? I must be dreaming...
+  firstShiftWobble2: dreaming
+  firstShiftLine3: Monsters under the bed... just like that movie I fell asleep to.
+    Shrinking kids, portals...
+  firstShiftWobble3: portals
+  afterSnatchGap: 0.8
+  firstShiftGap: 3.2
   firstShiftDelay: 0.4
   warnOn: 1
   warnColour: {r: 1, g: 0.22, b: 0.3, a: 1}

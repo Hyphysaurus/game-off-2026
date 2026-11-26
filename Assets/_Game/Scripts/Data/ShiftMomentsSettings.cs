@@ -15,10 +15,22 @@ namespace ShiftJam
         [Header("The first shift (his 26 Nov: \"a line for the first shift, immediately after, of astonishment and bewilderment\")")]
         [Tooltip("The first time this save shifts, the toy says First Shift Line as the shift lands. Off = nothing.")]
         public bool firstShiftOn = true;
-        [Tooltip("PLACEHOLDER words. The first shift grows the toy into the kid.")]
-        public string firstShiftLine = "Wh- WHOA. Why is everything so... small?";
+        [Tooltip("HIS words (26 Nov: \"did i just transform?!\"). Said as the first growth lands, before the gun snatch.")]
+        public string firstShiftLine = "Did I just... transform?!";
         [Tooltip("This word in the line wobbles (empty = none).")]
-        public string firstShiftWobble = "small";
+        public string firstShiftWobble = "transform";
+        [Tooltip("After the gun snatch (a monster takes the dart gun under the bed, GunSnatch) has finished and the view is back: HIS words (26 Nov). Empty = none.")]
+        public string firstShiftLine2 = "Is this... my childhood bedroom? I must be dreaming...";
+        [Tooltip("This word in the second line wobbles (empty = none).")]
+        public string firstShiftWobble2 = "dreaming";
+        [Tooltip("Straight after the second: his idea (it alludes back to the dream: a bad movie about monsters under the bed and portals, a nod to shrinking-kids films), Claude's PLACEHOLDER wording; it names no film. Empty = none.")]
+        public string firstShiftLine3 = "Monsters under the bed... just like that movie I fell asleep to. Shrinking kids, portals...";
+        [Tooltip("This word in the third line wobbles (empty = none).")]
+        public string firstShiftWobble3 = "portals";
+        [Min(0f), Tooltip("Seconds after the gun snatch ends (or after the first line, when no snatch plays) before the second line.")]
+        public float afterSnatchGap = 0.8f;
+        [Min(0f), Tooltip("Seconds between the second line starting and the third.")]
+        public float firstShiftGap = 3.2f;
         [Min(0f), Tooltip("Seconds after the shift lands before the line starts.")]
         public float firstShiftDelay = 0.4f;
 

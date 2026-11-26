@@ -4379,6 +4379,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 1
   dormantPrompt: Dark. It needs light.
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -22197,6 +22200,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -40461,7 +40467,11 @@ MonoBehaviour:
   mode: 1
   wrongSizePrompt: Too big to hold
   startDormant: 1
-  dormantPrompt: Dark. Grab the turntable (E), turn the light onto this (A / D).
+  dormantPrompt: Dark
+  dormantThought: So dark in here... that thing looks like it's waiting for some
+    light.
+  thoughtWobble: light
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -40792,6 +40802,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -41949,6 +41962,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -51740,6 +51756,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 1
   dormantPrompt: 
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -59475,6 +59494,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 1
   dormantPrompt: 
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -125923,6 +125945,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -128060,6 +128085,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -136237,6 +136265,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 
@@ -138462,6 +138493,9 @@ MonoBehaviour:
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
+  dormantThought: 
+  thoughtWobble: 
+  thoughtEvery: 8
   sleepCues: 1
   uses: 0
   spentPrompt: 

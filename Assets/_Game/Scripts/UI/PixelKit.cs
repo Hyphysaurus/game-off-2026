@@ -464,6 +464,7 @@ namespace ShiftJam
                 float room = Mathf.Max(LabelWide, Mathf.Max(Wide(Label, label), Mathf.Max(Wide(Label, HealthLabel), Wide(Label, ShiftLabel))));
                 words.sizeDelta = new Vector2(room, RowHigh);
                 bar.offsetMax = new Vector2(-(room + IconGap), 8f);
+                Bar.Lay();   // the cells were laid for the wider bar: lay them again for this one (his 26 Nov screenshot: under the labels)
             }
 
             /// <summary>Adds a thin bar (4 high) over the main one, which moves down to make room.</summary>
@@ -476,6 +477,7 @@ namespace ShiftJam
                 strip.offsetMin = new Vector2(bar.offsetMin.x, 7f);
                 strip.offsetMax = new Vector2(bar.offsetMax.x, 11f);
                 Strip = new Cells(strip, cells, 3f);
+                Bar.Lay();   // the main bar moved down: same width, but laid again in case its room changed
                 return Strip;
             }
         }

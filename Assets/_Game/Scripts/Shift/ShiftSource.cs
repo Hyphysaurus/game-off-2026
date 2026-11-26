@@ -20,6 +20,10 @@ namespace ShiftJam
         [Header("Power")]
         [SerializeField, Tooltip("Dark and unusable until Awaken() is called (by a Flashlight or a LightSensor).")] private bool startDormant;
         [SerializeField, Tooltip("Shown while dormant. Empty hides the prompt (and E does nothing: the core is not a target). A Sleep Hint beside it can bring a line back later (D-0215).")] private string dormantPrompt = "Dark";
+        [SerializeField, Tooltip("D-0253 (his 26 Nov: \"the toast shouldnt TELL us what to do ... it should be a hint thats dialogue based out of the character\"): E on it while dormant, the player says this in its speech card (a thought, not an order), at most once every Thought Every seconds. Empty = none (the prompt alone shakes, as before). PLACEHOLDER words.")]
+        private string dormantThought = "";
+        [SerializeField, Tooltip("The word in the thought that wobbles (empty = none).")] private string thoughtWobble = "";
+        [SerializeField, Min(0f), Tooltip("Seconds before the thought can come again.")] private float thoughtEvery = 8f;
         [SerializeField, Tooltip("While dormant (and not spent) its orb breathes and hums so it can be found in the dark (D-0214; the breath and the hum's numbers are on the orb, Resources/FX/ShiftOrbVisual). Off = dark and silent.")] private bool sleepCues = true;
         [SerializeField, Tooltip("Shifts this core gives before it is spent. 0 = unlimited.")] private int uses = 0;
         [SerializeField, Tooltip("Shown once spent. Empty hides the prompt.")] private string spentPrompt = "";
@@ -153,11 +157,30 @@ namespace ShiftJam
             return HighEnough(who) ? shift : climbPrompt;
         }
 
+        private float _thoughtAt = -100f;
+
+        /// <summary>The dormant thought in the speech card of the player played on this PC (D-0253).</summary>
+        private void Think(Interactor who)
+        {
+            if (string.IsNullOrWhiteSpace(dormantThought) || Time.unscaledTime - _thoughtAt < thoughtEvery) return;
+            var charge = who != null ? who.GetComponent<ShiftCharge>() : null;
+            if (charge == null || !charge.HasHud) return;
+            _thoughtAt = Time.unscaledTime;
+            SayStyle style = SayStyle.Default;
+            style.wobbleWord = thoughtWobble ?? "";
+            Toasts.Say(dormantThought, style);
+        }
+
         public void Interact(Interactor who)
         {
             Shifter shifter = who.Shifter;
             if (shifter == null || shifter.Shifting) return;
-            if (!Usable) { GameEvents.RaiseUseRefused(who, Spent ? spentPrompt : dormantPrompt); return; }
+            if (!Usable)
+            {
+                GameEvents.RaiseUseRefused(who, Spent ? spentPrompt : dormantPrompt);
+                if (!Spent && Dormant) Think(who);
+                return;
+            }
             if (standWithin > 0f)
             {
                 // Up where the core is, and standing: a kid jumping beside the bed must not shrink in mid-air.

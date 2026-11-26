@@ -130,7 +130,9 @@ namespace ShiftJam
             {
                 var so = new SerializedObject(core);
                 so.FindProperty("startDormant").boolValue = true;
-                so.FindProperty("dormantPrompt").stringValue = "Dark. Grab the turntable (E), turn the light onto this (A / D).";
+                so.FindProperty("dormantPrompt").stringValue = "Dark";   // D-0253: no orders; the toy's thought says it instead
+                so.FindProperty("dormantThought").stringValue = ToyBoxThought;
+                so.FindProperty("thoughtWobble").stringValue = "light";
                 so.ApplyModifiedPropertiesWithoutUndo();
                 Transform middle = core.transform.Find("LightPoint");
                 if (middle == null) { middle = new GameObject("LightPoint").transform; middle.SetParent(core.transform, false); }
@@ -429,6 +431,9 @@ namespace ShiftJam
 
         /// <summary>The soft cool fill (A2): moonlight through the bedroom's window (the room HAS one: Window_01 in the north
         /// wall), a wide spot from just inside it down onto the floor, KeepLit. It stays when the lamps come on (the moon).</summary>
+        /// <summary>The toy box core's thought when E finds it dark (D-0253, PLACEHOLDER words: a hint from the toy, not an order).</summary>
+        const string ToyBoxThought = "So dark in here... that thing looks like it's waiting for some light.";
+
         static Light MoonFill(Transform bedroom, Transform root, Bounds room)
         {
             Transform window = bedroom.Find("Window");

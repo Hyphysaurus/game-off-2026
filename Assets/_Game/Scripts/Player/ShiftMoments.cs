@@ -28,8 +28,11 @@ namespace ShiftJam
         private Respawn _respawn;
         private Glider _glider;
         private CharacterController _body;
-        private float _shrankAt = -100f, _sayAt = -1f;
-        private string _say, _wobble, _sayId;
+        private float _shrankAt = -100f;
+        private readonly System.Collections.Generic.List<(float at, string line, string wobble, bool afterSnatch)> _lines = new System.Collections.Generic.List<(float, string, string, bool)>();
+        private GunSnatch _snatch;
+        private float _snatchEnded = -1f;
+        private bool _snatchSeen;
         private bool _shrankInAir;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -75,6 +78,12 @@ namespace ShiftJam
             if (!s.firstShiftOn || SaveGame.Seen(SaveGame.Slot, FirstShiftId)) return;
             SaveGame.MarkSeen(SaveGame.Slot, FirstShiftId);
             Later(s.firstShiftLine, s.firstShiftWobble, s.firstShiftDelay);
+            // The dream lines wait for the gun snatch (it starts just after the first growth): they come once the view is
+            // back, so they answer the monster just seen.
+            _snatch = FindFirstObjectByType<GunSnatch>();
+            float after = s.firstShiftDelay + Mathf.Max(1.5f, s.afterSnatchGap);
+            Later(s.firstShiftLine2, s.firstShiftWobble2, after, true);
+            Later(s.firstShiftLine3, s.firstShiftWobble3, after + s.firstShiftGap, true);
         }
 
         private void OnFell()
@@ -87,20 +96,27 @@ namespace ShiftJam
             Later(s.fallLine, s.fallLineWobble, s.fallLineDelay);
         }
 
-        private void Later(string line, string wobble, float delay)
+        private void Later(string line, string wobble, float delay, bool afterSnatch = false)
         {
             if (string.IsNullOrWhiteSpace(line)) return;
-            _say = line;
-            _wobble = wobble;
-            _sayAt = Time.unscaledTime + delay;
+            _lines.Add((Time.unscaledTime + delay, line, wobble, afterSnatch));
         }
 
         private void Update()
         {
-            if (_say != null && Time.unscaledTime >= _sayAt)
+            // While the gun snatch plays, the lines waiting for it hold, and keep their spacing after it.
+            bool snatching = _snatch != null && _snatch.Playing;
+            if (snatching) { _snatchSeen = true; _snatchEnded = -1f; }
+            else if (_snatchSeen && _snatchEnded < 0f) _snatchEnded = Time.unscaledTime;
+            for (int i = 0; i < _lines.Count; i++)
             {
-                Toasts.Say(_say, ShiftMomentsSettings.Style(_wobble));
-                _say = null;
+                var l = _lines[i];
+                if (l.afterSnatch && snatching) { _lines[i] = (l.at + Time.unscaledDeltaTime, l.line, l.wobble, true); continue; }
+                if (l.afterSnatch && _snatchEnded >= 0f && Time.unscaledTime - _snatchEnded < ShiftMomentsSettings.Load().afterSnatchGap) { _lines[i] = (l.at + Time.unscaledDeltaTime, l.line, l.wobble, true); continue; }
+                if (Time.unscaledTime < _lines[i].at) continue;
+                Toasts.Say(_lines[i].line, ShiftMomentsSettings.Style(_lines[i].wobble));
+                _lines.RemoveAt(i);
+                i--;
             }
             if (Mine) Danger = WouldBreak();
         }

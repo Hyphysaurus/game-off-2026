@@ -94,7 +94,7 @@ namespace ShiftJam
         /// <summary>One line per main step of D-0220's route.</summary>
         public static StepTalk[] DefaultStepTalk() => new[]
         {
-            new StepTalk { step = "wake-box", line = "The core in your box is asleep. Shine the flashlight on it." },
+            new StepTalk { step = "wake-box", line = "That glowing thing in here is fast asleep. Maybe it needs some light..." },   // D-0253: a thought, not an order
             new StepTalk { step = "little-door", line = "The switch on the shelf opens the little door." },
             new StepTalk { step = "through-door", line = "The little door is open. Go on through." },
             new StepTalk { step = "tall-end", line = "Follow the hallway to its tall end. There's room to grow there." },

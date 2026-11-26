@@ -4516,3 +4516,20 @@
   Play is safe (the gun's LightGlow switches it on at start). After a run, `git checkout` DartGunGlint.mat; never commit it
   with `m_ValidKeywords: []`.
 
+- **D-0246 (26 Nov 2026, 09:2x) Juice and feel for fighting the small monsters, and their own sounds.** His words: "we need
+  to add some juice and feel to combatting the small monsters (and find another sound effect for them)". Built by a staged
+  builder, landed after v19 (NOT in v19). A dart hit: a white blink (base colour and the glow behind it), a squash and wobble
+  (on the root: the pack's Animator owns the bones), a short slide back along the dart through its own CharacterController
+  (kept in the cave, off the flashlight), goo drops in its own colour (the red slime's strawberry pink, not blood), a splat,
+  a 0.04 s hit-stop (offline only, never stacking, restored on unscaled time; Esc in that blink is dropped on purpose). A
+  knock-down: twice the goo, a big squash-pop, a squelch, a 0.08 s hold, a small camera kick (first person: HitConfirm's own
+  kick only). Dizzy: 4 gold stars circling and a lean round in a circle, a silly-voice twang. The bump: an angry chirp at the
+  wind-up, a spring boing as it lands, a small shake and a 0.25 s pink edge glow (pixel bands with the pixel HUD). Getting up:
+  a lilac puff and a pop. Sounds: 7 sets of 3 takes from GameBurp's 2000 Game SFX Collection (commercial use, no
+  redistribution: Assets/_Imports/MonsterSfx, git-ignored, its licence beside them), random take never twice running,
+  pitch +-8%, volumes 0.35 to 0.6 (the pack is mastered about 15 dB over the old squeak). Files: Monsters/MonsterJuice.cs,
+  Monsters/MonsterStars.cs, FX/HitStop.cs, UI/EdgeFlash.cs, Debug/MonsterJuiceLander.cs (Shift Jam > Monsters > Land Monster
+  Juice: 7 sets filled), DarkMonster and MonsterSettings hooks. Off: MonsterSettings > Juice > Juice On (and one switch per
+  piece). Unsure: the white blink may be faint in the dark cave (no emission on the slimes' materials); the squash widens
+  the CharacterController up to 18% for 0.3 s. **NOT PLAYED.**
+

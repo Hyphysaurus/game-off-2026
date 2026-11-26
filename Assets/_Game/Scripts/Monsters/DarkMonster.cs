@@ -42,6 +42,12 @@ namespace ShiftJam
     /// - BORROWED (the gun snatch, <see cref="Borrow"/>): a scene moment runs it for a while: its own brain stops, nothing
     ///   hurts it, it does not move itself (the moment moves it, its collider off) and it shows the clip it is told; given
     ///   back, it walks home.
+    /// D-0246, his "we need to add some juice and feel to combatting the small monsters (and find another sound effect for
+    /// them)": a cave monster adds a MonsterJuice to itself and tells it each moment of a fight (a hit: flash, jiggle, a
+    /// slide back through its own controller, goo, a squish, a blink of hit-stop; knocked down: a squash-pop, a splat, the
+    /// camera's kick; dizzy: stars and a wobble; its bump landing: the camera's shake and a pink flash at the screen's
+    /// edges; getting up: a puff and a pop), and each moment's sound comes from MonsterSettings > Juice > Sounds when that
+    /// set has takes, else from its D-0228 cue as before. OFF SWITCH: MonsterSettings > Juice > Juice On.
     /// Online: nothing is networked. Each PC's monsters react to that PC's own player (the one named Player, as the rest of
     /// the house finds it) and to any beam its own PC shows. MonsterSettings > Online off keeps them still toys online.
     /// Numbers, colours and each kind's Animator state names: Resources/MonsterSettings. OFF SWITCH: MonsterSettings > On.
@@ -97,6 +103,7 @@ namespace ShiftJam
         private CharacterController _cc;
         private Damageable _health;
         private AudioSource _audio;
+        private MonsterJuice _juice;   // D-0246: how a fight with it feels and sounds (Roam only)
         private MonsterMark _mark;
         private readonly int[] _hash = new int[(int)Clip.Count];
         private bool _resolved;
@@ -218,6 +225,7 @@ namespace ShiftJam
             _held = false;
             EndTip();
             if (_mark != null) _mark.Hide();
+            if (_juice != null) _juice.Clear();   // D-0246: no flash, slide, wobble or stars carried into the moment
             _health.DamageScale = 0f;
             if (_cc != null) _cc.enabled = false;
             _beam = _seesToy = _kidNear = false;
@@ -235,7 +243,7 @@ namespace ShiftJam
             switch (act)
             {
                 case Act.Run: SetClip(Clip.Run); break;
-                case Act.Grab: SetClip(Clip.Attack, 0.1f, true); PlayCue(_s.spotSqueak, _s.spotPitch); break;
+                case Act.Grab: SetClip(Clip.Attack, 0.1f, true); Say(MonsterJuice.Moment.Spotted, _s.spotSqueak, _s.spotPitch); break;
                 case Act.Drag: SetClip(Clip.Back); break;
                 default: SetClip(Clip.Alert); break;
             }
@@ -289,6 +297,8 @@ namespace ShiftJam
                 _audio.playOnAwake = false; _audio.spatialBlend = 1f; _audio.dopplerLevel = 0f;
                 _audio.rolloffMode = AudioRolloffMode.Linear;
                 _audio.minDistance = _s.soundNear; _audio.maxDistance = Mathf.Max(_s.soundNear + 1f, _s.soundFar);
+                if (!TryGetComponent(out _juice)) _juice = gameObject.AddComponent<MonsterJuice>();   // D-0246
+                _juice.Init(this, glints, halo, _s, kind);
             }
             _glintScale = new Vector3[glints != null ? glints.Length : 0];
             for (int i = 0; i < _glintScale.Length; i++) if (glints[i] != null) _glintScale[i] = glints[i].transform.localScale;
@@ -327,6 +337,7 @@ namespace ShiftJam
             if (animator != null) { if (!animator.enabled) animator.enabled = true; animator.speed = 1f; }
             _shown = Clip.None; _held = false;
             EndTip();
+            if (_juice != null) _juice.Clear();   // D-0246
             ShowGlints(false);
             SetMood(Mood.None);
             if (_mark != null) _mark.Hide();
@@ -341,6 +352,7 @@ namespace ShiftJam
             if (animator != null) { if (!animator.enabled) animator.enabled = true; animator.speed = 1f; }
             _shown = Clip.None; _held = false;
             EndTip();
+            if (_juice != null) _juice.Clear();   // D-0246: before it is stood at home (the wobble's lean is undone first)
             _health.DamageScale = 1f;
             _beamFor = 0f; _lastSpot = -100f;
             if (_mark != null) _mark.Hide();
@@ -412,6 +424,7 @@ namespace ShiftJam
         {
             _state = State.Frozen;
             _health.DamageScale = 0f;   // hits are heard through Blocked: they tip it, they take no health
+            if (_juice != null) _juice.Clear();   // D-0246
             ShowGlints(false);
             SetMood(Mood.None);
             if (_mark != null) _mark.Hide();
@@ -813,7 +826,7 @@ namespace ShiftJam
             SetClip(Clip.Sense, 0.1f, true);
             if (_mark == null) _mark = MonsterMark.Make(transform, _cc);
             _mark.Pop();
-            PlayCue(_s.spotSqueak, _s.spotPitch);
+            Say(MonsterJuice.Moment.Spotted, _s.spotSqueak, _s.spotPitch);
             GameEvents.RaiseMonsterSpotted(this);
         }
 
@@ -840,6 +853,7 @@ namespace ShiftJam
             _state = State.Windup; _stateAt = now; _bumped = false; _held = false;
             Bumps[_bumpNext] = now; _bumpNext = (_bumpNext + 1) % Bumps.Length;
             SetClip(Clip.Attack, 0.1f, true);
+            if (_juice != null) _juice.Play(MonsterJuice.Moment.Windup);   // D-0246: the tell, heard
         }
 
         /// <summary>Fewer than Bumps At Most bumps (all monsters) in the last Bump Window seconds.</summary>
@@ -861,7 +875,8 @@ namespace ShiftJam
             away = away.sqrMagnitude > 1e-6f ? away.normalized : Level(transform.forward).normalized;
             float size = PlayerScale;
             if (!Knockback.Apply(_toy.gameObject, away * (_s.bumpPush * size) + Vector3.up * (_s.bumpLift * size), Middle)) return;
-            PlayCue(_s.bump, 1f);
+            Say(MonsterJuice.Moment.BumpLands, _s.bump, 1f);
+            if (_juice != null) _juice.Bumped(PlayerRoot);   // D-0246: this PC's player's camera shakes, its screen's edges flash
             GameEvents.RaiseMonsterBumped(this);
         }
 
@@ -880,7 +895,7 @@ namespace ShiftJam
             _beamFor = 0f;
             _health.DamageScale = _s.dizzyHitScale;
             SetClip(Clip.Dizzy, 0.1f, true);
-            if (now >= _squeakReady) { _squeakReady = now + _s.squeakEvery; PlayCue(_s.squeak, 0.8f); }
+            if (now >= _squeakReady) { _squeakReady = now + _s.squeakEvery; Say(MonsterJuice.Moment.Dizzy, _s.squeak, 0.8f); }   // D-0246: the warble (its stars and wobble: MonsterJuice, while Dizzy)
             GameEvents.RaiseMonsterDizzy(this);
         }
 
@@ -907,6 +922,9 @@ namespace ShiftJam
         private void OnDamaged(DamageInfo hit)
         {
             if (_state == State.Down || _state == State.Frozen || _state == State.Borrowed || _health.Dead || mode == Mode.StayPut) return;
+            // D-0246: a hit that does not knock it down (the knock-down's is OnDied's): flash, jiggle, slide back, goo,
+            // squish, and a blink of hit-stop when this PC's player dealt it.
+            if (_juice != null) _juice.Hit(hit, PlayerRoot);
             if (_state == State.Dizzy) return;   // a hit while dizzy knocks it down (Died follows)
             if (animator != null) animator.speed = 1f;
             _held = false;
@@ -927,7 +945,8 @@ namespace ShiftJam
             _held = false;
             SetClip(Clip.Die, 0.08f, true);
             KnockDown.Show(transform, hit, null, true);   // the soldiers' burst of bits and thud
-            PlayCue(_s.downSqueak, _s.downPitch);
+            Say(MonsterJuice.Moment.Knockout, _s.downSqueak, _s.downPitch);   // D-0246: the splat (else the D-0228 squeak)
+            if (_juice != null) _juice.KnockedDown(hit, PlayerRoot);   // D-0246: flash, goo, squash-pop, the camera's kick, hit-stop
             GameEvents.RaiseMonsterDown(this);
             int roam = Roamers.Count;
             if (!_allDownTold && roam > 0 && DownCount >= roam)
@@ -941,8 +960,10 @@ namespace ShiftJam
         private void TickDown()
         {
             if (_s.stayDown || Time.time - _downAt < _s.downSeconds) return;
+            Vector3 lay = transform.position;
             StandAtHome();
             ToIdle(Time.time);
+            if (_juice != null) _juice.CameBack(lay);   // D-0246: a puff where it lay and where it stands, a pop, its sound
         }
 
         private void StandAtHome()
@@ -973,7 +994,11 @@ namespace ShiftJam
             }
             if (_cc.isGrounded && _vertical < 0f) _vertical = -1f;
             _vertical -= _s.gravity * dt;
-            _cc.Move((velocity + Vector3.up * _vertical) * dt);
+            // D-0246: the slide back from a hit, through the same controller (walls stop it), kept inside the cave and clear
+            // of the flashlight (no leash, no way rule: a hit may push it across the way).
+            Vector3 slide = _juice != null ? _juice.SlideStep() : Vector3.zero;
+            if (slide.sqrMagnitude > 0f) slide = Vector3.ClampMagnitude(Level(Keep(here + slide, false, false) - here), slide.magnitude);
+            _cc.Move((velocity + Vector3.up * _vertical) * dt + slide);
             face.y = 0f;
             if (face.sqrMagnitude > 1e-6f)
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(face, Vector3.up), _s.turnSpeed * dt);
@@ -1158,6 +1183,17 @@ namespace ShiftJam
             _audio.pitch = pitch * (1f + Random.Range(-cue.pitchSpread, cue.pitchSpread));
             _audio.PlayOneShot(cue.clip, cue.volume);
         }
+
+        /// <summary>D-0246: a take of the moment's new sound (MonsterSettings > Juice > Sounds); while that set is empty, or
+        /// the juice or its sounds are switched off, the moment's D-0228 cue as before.</summary>
+        private void Say(MonsterJuice.Moment moment, CourseSounds.Cue old, float pitch)
+        {
+            if (_juice != null && _juice.Play(moment)) return;
+            PlayCue(old, pitch);
+        }
+
+        /// <summary>This PC's player's root (the one named Player, found by Look), or null before it is found.</summary>
+        private Transform PlayerRoot => _player != null ? _player.transform : null;
 
         private void OnDrawGizmosSelected()
         {

@@ -30,7 +30,12 @@ Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end
   edge, down from where the gun waits, toward the bed's foot), shrunk to fit; shine the flashlight on it and its stars sweep
   the floor and stun the monsters (it reaches all 4 spots now). NOT PLAYED. Off: BedroomGateSettings > Lamp Under Bed (then
   put it back by the report's numbers).
-- **Monster juice and sounds (D-0246):** being built in stage monsterjuice/ (his "proceed", 08:3x).
+- **Monster juice and sounds (D-0246, landed 09:2x, NOT in v19, NOT PLAYED):** a dart hit flashes, squashes, slides it
+  back, splats goo in its colour and holds the game a blink; a knock-down pops bigger and kicks the camera; dizzy = gold stars
+  circling; a bump = grumble, boing, shake, pink screen edges; getting up = a lilac puff and a pop; new GameBurp sounds
+  for spotting, wind-up, bump, hit, knock-down, dizzy, getting up. His test list: stage monsterjuice/NOTES.md (end). Faults to
+  watch: the game staying frozen after a hit (untick Juice > Hit Stop On), the pink edge staying on, a slime sliding through
+  a wall. Off: MonsterSettings > Juice > Juice On.
 
 ## 26 Nov 2026 00:3x — THE START HUB'S NEW ORDER (D-0241), LANDED, Greybox saved. NOT PLAYED.
 - **HIS TEST (New Game):** the second toast says "Am I in a box?"; turn the light onto the core and grow: a monster

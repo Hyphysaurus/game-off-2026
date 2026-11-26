@@ -547,6 +547,8 @@ namespace ShiftJam
 
         /// <summary>The rail in use (a Flat Zone, D-0198), or null.</summary>
         public FlatRail Rail => _rail;
+        /// <summary>D-0263: true while it follows a vehicle (SetChase), not the player on foot.</summary>
+        public bool Chasing => _chase != null;
 
         /// <summary>True while the camera swings back from a rail to behind the player (ClearRail, over the zone's
         /// blend). The zone keeps its cutaway until this is over: the camera is outside the cut wall for most of it.</summary>

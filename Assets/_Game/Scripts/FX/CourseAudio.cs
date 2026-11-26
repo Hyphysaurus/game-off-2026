@@ -13,6 +13,7 @@ namespace ShiftJam
     /// of track crossfades on two players: the old one goes over Music Out while the new one starts from its beginning and
     /// comes in over Music In. While a room reveal's own music swells the track dips to silence, waits in place, and comes
     /// back up after. The fades run on unscaled time (the title stops time); the timings are on CourseSounds.
+    /// D-0263: <see cref="Duck"/> dips it part-way for a moment (a gold star's fanfare), without holding it in place.
     /// </summary>
     public sealed class CourseAudio : MonoBehaviour
     {
@@ -43,6 +44,22 @@ namespace ShiftJam
 
         /// <summary>Each cue as it plays: its name in CourseSounds and its clip (for checks: a batch run is muted).</summary>
         public static event System.Action<string, AudioClip> CuePlayed;
+
+        private const float DuckFade = 0.15f;   // seconds the D-0263 dip takes down and back up
+        private static float _duckLevel = 1f, _duckUntil = -1f;
+        private float _duck = 1f;                // the dip now: 1 = none
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetDuck() { _duckLevel = 1f; _duckUntil = -1f; }
+
+        /// <summary>D-0263: the music dips to <paramref name="level"/> of itself for <paramref name="seconds"/> (real
+        /// seconds), then comes back up. A level of 1 or no seconds ends a dip now. It is not held in place as a reveal's
+        /// swell holds it: the track plays on, quieter.</summary>
+        public static void Duck(float level, float seconds)
+        {
+            _duckLevel = Mathf.Clamp01(level);
+            _duckUntil = seconds > 0f && level < 1f ? Time.unscaledTime + seconds : -1f;
+        }
 
         private void Awake()
         {
@@ -168,6 +185,8 @@ namespace ShiftJam
             bool swelling = _swells > 0;
             _dip = Mathf.MoveTowards(_dip, swelling ? 0f : 1f, Step(dt, swelling ? sounds.musicDip : sounds.musicIn));
             float dip = Smooth(_dip);
+            _duck = Mathf.MoveTowards(_duck, Time.unscaledTime < _duckUntil ? _duckLevel : 1f, dt / DuckFade);
+            dip *= _duck;
 
             if (_now.clip != null)
             {

@@ -133,6 +133,15 @@ namespace ShiftJam
             // the pack's Jump_Loop held on its first frame until his first play: that frame turns the body 37 degrees
             // off its facing and sets it back and to one side, which took the right shoulder out of reach of the rope.
             State(sm, "RopeHang", clips["Rope_Hang"], 0f);
+            // The gold star's cheer (D-0263): the Funny Characters pack's Win (both arms up), started and ended by StarGot
+            // through PlayerAnimation (Play, Resume), so no transitions; its playback is MoveSpeed like the moves'.
+            AnimationClip cheer = AssetDatabase.LoadAssetAtPath<AnimationClip>(StarGotSettings.CheerClipPath);
+            if (cheer != null)
+            {
+                AnimatorState cheerState = State(sm, StarGotSettings.CheerState, cheer, 1f);
+                cheerState.speedParameter = "MoveSpeed";
+                cheerState.speedParameterActive = true;
+            }
 
             Layer(c, "Arms", ArmMask, HoldPose, "Hold", ik: false);
             Layer(c, "Carry", CarryMask, CarryPoseClip, "Carry", ik: true);

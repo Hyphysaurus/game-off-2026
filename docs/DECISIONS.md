@@ -4754,3 +4754,21 @@
     The Greybox start card's own title (Image + Animator) pointed at the new sheet and controller, 1872 x 560 (16 px a
     pixel, as his). Checked in the editor: 64 slices, the clip's 64 keys all on the new sheet, both images on it. The
     reel's opener is the animated pixel SHIFTBOX too (his pick). **NOT PLAYED.**
+
+- **D-0263 (26 Nov 2026, 16:5x) "SHINY!": a gold star is a moment, with his own star.** His "collecting stars should
+  create a visual pop, use our blend model, we want the Mario 64 or Bananza like ... you got a star!", "by blend i meant
+  my own star made in blender", and "vary [the title gradients] across zones". On a gold star (Objectives.AwardStar ->
+  StarGot.Celebrate; Resources/StarGot, Celebrate On off = the old toast): 0.3 speed for 0.5 s (MMTimeManager, else
+  timeScale put back only if still its own; never online, over a menu or when time is not 1); the camera blends to a
+  front shot (1.9 -> 1.35 heights) over the rig's own pose, the rig untouched; the music ducks to 0.35 (CourseAudio.Duck);
+  the player cheers (Funny_Characters Win.anim as a base-layer Cheer state in PlayerMale/PlayerFemale.controller, on foot
+  with empty hands only; PlayerPortBuilder keeps it on a rebuild); HIS NitroStar.fbx (D-0068) in his material for the
+  zone (bedroom StarPink, hallway StarOrange, playroom StarLime, garden and backyard StarGold, downstairs StarCyan; glow by
+  a property block and a light: his materials untouched) rises over the head spinning and flares; a sparkle burst tinted to
+  the zone's rim and confetti (the D-0258 copies); a fanfare (CasePortman Level_Up_02), a chime (Star_Light_Activate) and
+  a kid's cheer (Playroom Celebration_Male/Female); the pixel "SHINY!" card in the zone's title palette (rim frame, the
+  word in four fill bands with outline and rim rings), the star's title and "{0} / {1}" under it; 2.5 s, any button
+  skips after 1 s; the toast plays instead when the card is off, PixelKit is off or a second star lands mid-moment.
+  Palettes (his title sets): Candy bedroom, Set 1 hallway, Set 2 playroom, Set 3 garden/backyard, Set 4 downstairs.
+  Built by a subagent, compiled outside, landed, maker run. Unseen: the cheer on his body (untick Cheer On if wrong),
+  an airborne star (an Any State air transition may cut the cheer). **NOT PLAYED.**

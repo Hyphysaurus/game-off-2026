@@ -15,7 +15,8 @@ namespace ShiftJam
     /// Raceway's finish and the Colour Corner's end are heard in code in their own scenes. D-0241: also a weapon taken
     /// (GameEvents.WeaponTaken, matched by the stand it came from) and the bedroom gate opening (BedroomGate.Opened).
     /// A star earned: a Got toast with its title, one sound, the shift charge refilled for the player on this PC (each
-    /// star refills your charge), and <see cref="StarAwarded"/> (the HUD's counter pops).
+    /// star refills your charge), and <see cref="StarAwarded"/> (the HUD's counter pops). D-0263: the gold star
+    /// celebration (StarGot) plays first; while its card shows the same words, the toast and the sound are left out.
     /// Nothing is networked: online (a party is a sandbox with no ending, D-0125, and other players' copies raise the same
     /// events on every PC) nothing is marked, and batch runs leave the saves alone. Made at run time, nothing in a scene.
     /// OFF SWITCH: untick On on Resources/ObjectiveSet: nothing is marked or awarded and the HUD stays hidden (the hooks
@@ -177,8 +178,13 @@ namespace ShiftJam
             _starHeld[i] = true; _starCount++;
             ObjectiveStar star = _set.stars[i];
             Debug.Log("Objectives: gold star '" + id + "' (" + _starCount + " / " + StarTotal + ")");
-            Toasts.Show(Format(_set.starToast, _starCount, StarTotal), ToastKind.Got, _set.starToastTitle ? star.title : null);
-            UiAudio.Play(_set.starSound);
+            // D-0263: the celebration (StarGot) shows the same words on its big card and plays its own fanfare; when it
+            // shows no card (off, or no pixel kit) the toast and the sound are as before.
+            if (!StarGot.Celebrate(star.title, _starCount, StarTotal, _set.starToast, _set.starToastTitle, _set.counterFormat))
+            {
+                Toasts.Show(Format(_set.starToast, _starCount, StarTotal), ToastKind.Got, _set.starToastTitle ? star.title : null);
+                UiAudio.Play(_set.starSound);
+            }
             if (StarsRefill()) RefillLocalCharge();   // D-0261: off by default
             StarAwarded?.Invoke(id, star.title);
             Changed?.Invoke();

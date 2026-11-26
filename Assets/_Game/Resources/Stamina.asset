@@ -15,7 +15,7 @@ MonoBehaviour:
   staminaOn: 1
   max: 100
   sprintDrain: 18
-  glideDrain: 12
+  glideDrain: 8
   regenDelay: 0.8
   regenRate: 35
   tiredRegenRate: 30

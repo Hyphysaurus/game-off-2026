@@ -38,7 +38,8 @@ namespace ShiftJam
     /// follows <see cref="Driving.Vehicle"/>, so it works for any car with an ArcadeCar and costs next to nothing when
     /// nobody drives. Everything stops in Build Mode, in the garage menu, while paused, when the driver gets out and when
     /// the car is wrecked, parked or destroyed. The wooden ToyCar is not an ArcadeCar: it gets the camera's speed look
-    /// (through IChaseTarget) and nothing from here.
+    /// (through IChaseTarget) and nothing from here. A monster run over (D-0255) is a bump: a little shake, a rumble kick
+    /// and a thump.
     /// </summary>
     public sealed class DrivingFeel : MonoBehaviour
     {
@@ -129,6 +130,7 @@ namespace ShiftJam
                 _car.Landed -= OnLanded;
                 _car.Crashed -= OnCrashed;
                 _car.DriftLevelChanged -= OnDriftLevel;
+                _car.RanOver -= OnRanOver;
             }
             _vehicle = vehicle;
             _car = vehicle != null ? vehicle.GetComponentInParent<ArcadeCar>() : null;
@@ -143,6 +145,7 @@ namespace ShiftJam
             _car.Landed += OnLanded;
             _car.Crashed += OnCrashed;
             _car.DriftLevelChanged += OnDriftLevel;
+            _car.RanOver += OnRanOver;
         }
 
         // The car raises these from its physics step; they only set a few numbers, the parts play them out in Update.
@@ -178,6 +181,16 @@ namespace ShiftJam
             // squared (D-0058): a knock or a glance barely moves the camera; a real crash still lands hard
             if (_camera != null) _camera.Shake(_settings.crashShake * k * k, _settings.crashShakeSeconds);
             _rumble.Kick(_settings.rumbleCrash * k * k);
+        }
+
+        /// <summary>D-0255: a monster run over, at <paramref name="speedShare"/> of top speed: a bump, not a crash.</summary>
+        private void OnRanOver(float speedShare)
+        {
+            if (!_live) return;
+            float k = Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(speedShare));
+            if (_camera != null && _settings.runOverShake > 0f) _camera.Shake(_settings.runOverShake * k, _settings.runOverShakeSeconds);
+            _rumble.Kick(_settings.rumbleRunOver * k);
+            _sound.Thump(_settings.runOverThump * k);
         }
 
         private void OnDriftLevel(int level)

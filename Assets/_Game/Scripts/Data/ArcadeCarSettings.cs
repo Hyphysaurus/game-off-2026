@@ -78,9 +78,18 @@ namespace ShiftJam
         public float ramDamagePerSpeed = 6f;
         public float ramMaxDamage = 80f;
         [Tooltip("Shove given to whatever is rammed, units per second at scale 1.")] public float ramKnockback = 9f;
+        [Tooltip("D-0255: a cave monster hit at Run Over Speed or faster is knocked down in one go (its own knock-down juice plays) and the car drives on through it: no crash, no damage to the car. Off: monsters are rammed like anything else with health (a share of their health, and the car stops against them).")]
+        public bool runOver = true;
+        [Tooltip("Speed (units per second at scale 1, top speed is 32) from which a monster is run over. Slower, it is rammed as before.")] public float runOverSpeed = 6f;
+        [Range(0f, 1f), Tooltip("Share of its speed the car loses going over a monster: a bump, not a wall.")] public float runOverSlowdown = 0.12f;
+        [Min(0.05f), Tooltip("Seconds the car and a monster it ran over pass through each other (the monster lying down stops nothing anyway).")] public float runOverPassSeconds = 0.75f;
         [Tooltip("Seconds a wreck sits smoking before it is put back at its start, repaired. 0 = never.")] public float wreckRespawn = 5f;
         [Tooltip("Mending while driving (D-0038): seconds without a hit before health starts to climb back.")] public float regenDelay = 4f;
         [Tooltip("Mending while driving: share of full health mended per second.")] public float regenPerSecond = 0.05f;
+
+        [Header("Headlights (D-0255)")]
+        [Tooltip("Two lamps at the car's own headlights that come on in the dark (or always), light the way and count as a flashlight's beam: aimed at a cave monster they stun it, at the star lamp they set it off.")]
+        public HeadlightTuning headlights = new HeadlightTuning();
 
         [Header("Seat")]
         [Tooltip("Above this speed (units per second at scale 1) E brakes first and lets you out once slow.")] public float maxExitSpeed = 5f;

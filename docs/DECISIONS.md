@@ -4639,3 +4639,17 @@
   toy clatter), with a new Break Layer under it (GameBurp IMPACT Thump Thud 04 at 0.45) for weight, and each pitch
   picked within 0.1 of 1 (Breakable.PlayAt: PlayClipAtPoint cannot change pitch). Back to the old: put Impact_Dull back
   in Break Sounds, empty Break Layer. Both packs sit under the git-ignored _Imports. **NOT PLAYED.**
+
+- **D-0255 (26 Nov 2026, 14:4x) Car headlights; cars run over monsters.** His "we need to add headlights to our cars so
+  we can drive around in the dark AND they can run over monsters". CarHeadlights (added to every ArcadeCar at Start):
+  two lamps at the front of the model's own headlight part (Car_NN_Headlight_Simple/_Cool on every Cyber car; one per
+  side; the front corners of the body when a model has none), moved when the garage swaps the part; the glass glows.
+  On In The Dark (a DarkZone with the car inside at least 0.35 dark), only while driven; reach 14, brightness 14, 60 deg
+  cone, 6 down, warm white, shadows off (ArcadeCarSettings > Headlights). Each lamp is a real Flashlight under a KeepLit,
+  so DarkZone never dims it and LightQuery, LightSensor and DarkMonster's beam all count it: headlights stun monsters,
+  set off the star lamp and WAKE SLEEPING CORES (one switch for all: Count As Light). Its beam is set through four
+  private Flashlight fields by reflection (beam, beamIntensity, showShaft, bulbGlow): one warning and plain lights if
+  they are renamed; a public Flashlight.Setup would be cleaner. Run-over: before, a car met a monster's controller as a
+  wall (stopped dead, 2-3 rams to knock it down); now at speed 6 or more (top 32) a roaming monster takes its whole
+  health through Damageable.Hit (its D-0248 knock-down plays), car and monster stop colliding for 0.75 s, the car keeps
+  88% of its speed, and DrivingFeel bumps (shake 0.3, rumble 0.6, thump). Slower: the old ram. **NOT PLAYED.**

@@ -36,6 +36,12 @@ namespace ShiftJam
         [Range(0f, 1f), Tooltip("Camera shake at a full-strength crash. A crash's strength is squared before it shakes (D-0058), so knocks and glances barely move the camera and only real crashes do.")] public float crashShake = 0.7f;
         public float crashShakeSeconds = 0.45f;
 
+        [Header("Running over a monster (D-0255; the monster's own splat, goo and hit-stop play besides)")]
+        [Range(0f, 1f), Tooltip("Camera shake when the car runs a monster over at top speed (less when slower, down to 60% of it). 0 = none.")] public float runOverShake = 0.3f;
+        public float runOverShakeSeconds = 0.2f;
+        [Range(0f, 1f), Tooltip("Controller rumble kick when the car runs a monster over at top speed.")] public float rumbleRunOver = 0.6f;
+        [Range(0f, 1f), Tooltip("The landing thump played as the bump, as a share of a full landing's. 0 = silent.")] public float runOverThump = 0.6f;
+
         [Header("Speed lines (screen overlay)")]
         [Tooltip("Share of top speed where the lines start to show.")] public float linesFrom = 0.8f;
         [Tooltip("Share of top speed where they reach linesAlpha.")] public float linesFullAt = 1f;

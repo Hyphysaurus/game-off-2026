@@ -78,6 +78,9 @@ namespace ShiftJam
         private float _midZ;                // car space: wheels behind this are rear wheels
         private float _nextImpactFeel;      // Crashed is raised at most ten times a second
         private Vector3 _stepVelocity;      // the velocity at the start of the last physics step (what a hit came in at)
+        private Vector3 _stepSpin;          // the spin at the start of the last physics step (a run-over gives it back, D-0255)
+        // D-0255: a run-over monster's colliders and the car's, kept apart until the time given (or until both are on again)
+        private readonly List<(Collider car, Collider other, float until)> _passing = new List<(Collider, Collider, float)>();
         private Vector3 _groundUp = Vector3.up;   // the road's up under the wheels in the last step (world up in the air)
         private float _wallUntil = -1f;     // physics time until which a wall's knock is settled (D-0058)
         private Vector3 _wallAlong;         // the way along the wall the last glance sent the car (zero: no glance to align to)
@@ -130,6 +133,9 @@ namespace ShiftJam
         public event Action<float> BoostStarted;
         /// <summary>Raised when the drift charge reaches level 1 or 2, and with 0 when it is spent or lost.</summary>
         public event Action<int> DriftLevelChanged;
+        /// <summary>Raised when the car runs a cave monster over (D-0255), with its speed then as a share of its top speed.
+        /// DrivingFeel makes it a bump: a little shake, a rumble kick and a thump.</summary>
+        public event Action<float> RanOver;
         /// <summary>Sideways speed over the ground as a share of top speed (0 in the air).</summary>
         public float Slip => _slip;
         /// <summary>Sliding sideways on the ground hard enough for tyre smoke (BoostTuning.driftMinSlip).</summary>
@@ -204,6 +210,8 @@ namespace ShiftJam
             // smoke, sparks, flecks, knock sounds and loose parts for the hurt car (D-0059); a Build Mode copy has one already
             if (!TryGetComponent(out _damageFx)) _damageFx = gameObject.AddComponent<CarDamageFx>();
             _damageFx.Bind(this);
+            // headlights that come on in the dark and count as a light (D-0255); a copy of a live car has the part already
+            if (!TryGetComponent(out CarHeadlights _)) gameObject.AddComponent<CarHeadlights>();
         }
 
         private float AverageZ()
@@ -296,7 +304,7 @@ namespace ShiftJam
             n.IndexOf("wheel", StringComparison.OrdinalIgnoreCase) >= 0 && n.IndexOf("steering", StringComparison.OrdinalIgnoreCase) < 0;
 
         private void OnEnable() { _health.Died += OnDied; _health.Damaged += OnHurt; }
-        private void OnDisable() { _health.Died -= OnDied; _health.Damaged -= OnHurt; }
+        private void OnDisable() { _health.Died -= OnDied; _health.Damaged -= OnHurt; EndPasses(true); }
         private void OnHurt(DamageInfo _) => _lastHurt = Time.time;
 
         /// <summary>Hands the car to a driver (the player's input, a rival), or takes it back with null.</summary>
@@ -574,7 +582,7 @@ namespace ShiftJam
             var tuning = Tuning;
 
             Vector3 ground = grounded > 0 ? (normal / grounded).normalized : Vector3.up;
-            _stepVelocity = v; _groundUp = ground;
+            _stepVelocity = v; _groundUp = ground; _stepSpin = _rb.angularVelocity;
             // Sticky track (D-0050): on a loop, a spiral or a banked bend the car's weight presses onto the road, not toward
             // the floor. The world's pull is cancelled and the same pull is put along the road's own down, so the springs
             // carry what they carry on level ground and climbing costs no speed: a loop is driven at any pace. (The
@@ -775,6 +783,7 @@ namespace ShiftJam
         {
             float dt = Time.deltaTime;
             DropLostDriver();
+            if (_passing.Count > 0) EndPasses(false);
             if (wheels == null) return;
             Vector3 v = _rb.linearVelocity;
             float along = Vector3.Dot(v, transform.forward);
@@ -829,6 +838,7 @@ namespace ShiftJam
         private void OnCollisionEnter(Collision c)
         {
             if (settings == null) return;
+            if (RunOver(c)) return;   // a cave monster under the wheels: knocked down, driven through, no crash (D-0255)
             float s = Scale;
             float speed = c.relativeVelocity.magnitude / s;
             var target = Damageable.Find(c.collider);
@@ -886,6 +896,93 @@ namespace ShiftJam
                 _nextCrash = Time.time + 0.35f;
                 DropDrift();   // a crash that hurts ends the slide's charge
                 _health.Hit(new DamageInfo((impact - settings.crashMinSpeed) * settings.crashDamagePerSpeed, Vector3.zero, hitPoint, c.transform));
+            }
+        }
+
+        /// <summary>
+        /// D-0255 (his "they can run over monsters"): a cave monster met at settings.runOverSpeed or faster is knocked down
+        /// in one go through its own health (so its D-0248 knock-down juice plays: the splat, the goo, and for the player's
+        /// own hit the camera's shake and hit-stop, the driver counting as the one who dealt it), and the car drives on
+        /// through it: the two are kept apart for settings.runOverPassSeconds and the car gets back the speed and spin it
+        /// came in with, less settings.runOverSlowdown. No crash, no damage to the car, no wall glance; RanOver tells the
+        /// feel. Before this a monster's controller was a fixed wall to the car: rammed for a share of its health (two or
+        /// three rams to knock it down), and the car stopped dead against it, felt as a crash. Slower than the speed, a
+        /// monster that is down, frozen, borrowed or a claw-machine prize, or a hit its health turns away: as before.
+        /// Every contact the same step with a monster just run over is swallowed too. True when the collision is handled.
+        /// </summary>
+        private bool RunOver(Collision c)
+        {
+            if (!settings.runOver || Wrecked || _rb.isKinematic || c.collider == null) return false;
+            var monster = c.collider.GetComponentInParent<DarkMonster>();
+            if (monster == null) return false;
+            if (Passing(c.collider)) return true;   // another contact with one just run over
+            if (monster.Role != DarkMonster.Mode.Roam || monster.Down || monster.Frozen || monster.Borrowed) return false;
+            var target = Damageable.Find(c.collider);
+            if (target == null || target.Dead) return false;
+            float s = Scale;
+            Vector3 came = _stepVelocity;
+            if (Vector3.ProjectOnPlane(came, _groundUp).magnitude / s < settings.runOverSpeed) return false;
+
+            int from = _passing.Count;
+            KeepApart(monster, Time.time + settings.runOverPassSeconds);   // before the hit: a knocked-down monster's controller goes off
+            Vector3 point = c.contactCount > 0 ? c.GetContact(0).point : monster.transform.position;
+            Vector3 away = Vector3.ProjectOnPlane(monster.transform.position - transform.position, Vector3.up).normalized;
+            Transform by = transform;
+            if (_driver != null && !(_driver is UnityEngine.Object gone && gone == null)) by = _driver.transform;
+            float amount = target.Health / Mathf.Max(0.01f, target.DamageScale) + 1f;
+            if (!target.Hit(new DamageInfo(amount, (away * settings.ramKnockback + Vector3.up * 3f) * s, point, by)))
+            {
+                for (int i = _passing.Count - 1; i >= from; i--) { Apart(_passing[i], false); _passing.RemoveAt(i); }
+                return false;
+            }
+            _nextRam[target] = Time.time + 0.35f;
+            _rb.linearVelocity = came * (1f - settings.runOverSlowdown);
+            _rb.angularVelocity = _stepSpin;
+            float top = TopSpeed;
+            RanOver?.Invoke(top > 1e-3f ? came.magnitude / top : 0f);
+            return true;
+        }
+
+        /// <summary>The car's solid colliders and <paramref name="monster"/>'s ignore each other until <paramref name="until"/>.</summary>
+        private void KeepApart(DarkMonster monster, float until)
+        {
+            var mine = GetComponentsInChildren<Collider>(false);
+            var theirs = monster.GetComponentsInChildren<Collider>(false);
+            foreach (var a in mine)
+            {
+                if (!a.enabled || a.isTrigger || a.GetComponentInParent<PlayerMotor>() != null) continue;   // not a seated driver
+                foreach (var b in theirs)
+                {
+                    if (!b.enabled || b.isTrigger) continue;
+                    var pair = (a, b, until);
+                    Apart(pair, true);
+                    _passing.Add(pair);
+                }
+            }
+        }
+
+        private bool Passing(Collider other)
+        {
+            foreach (var p in _passing) if (p.other == other) return true;
+            return false;
+        }
+
+        private static void Apart((Collider car, Collider other, float until) pair, bool ignore) => Physics.IgnoreCollision(pair.car, pair.other, ignore);
+
+        /// <summary>Lets run-over monsters meet the car again once their time is up (<paramref name="all"/>: every one now).
+        /// A pair with a collider switched off (the monster lying down) waits until it is on again, as switching it on
+        /// later might find it still ignored.</summary>
+        private void EndPasses(bool all)
+        {
+            float now = Time.time;
+            for (int i = _passing.Count - 1; i >= 0; i--)
+            {
+                var p = _passing[i];
+                if (p.car == null || p.other == null) { _passing.RemoveAt(i); continue; }
+                if (!all && now < p.until) continue;
+                bool on = p.car.enabled && p.car.gameObject.activeInHierarchy && p.other.enabled && p.other.gameObject.activeInHierarchy;
+                if (on) { Apart(p, false); _passing.RemoveAt(i); }
+                else if (all) _passing.RemoveAt(i);   // switched off: Unity refuses the call now (the car is going anyway)
             }
         }
 

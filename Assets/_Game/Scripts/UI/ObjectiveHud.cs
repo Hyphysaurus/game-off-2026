@@ -584,7 +584,15 @@ namespace ShiftJam
                 y += high;
             }
             y += PixPadBottom;
-            _card.sizeDelta = new Vector2(Mathf.Round(Mathf.Clamp(inner + PixPadX * 2f, PixMinWide, PixMaxWide)), Mathf.Round(y));
+            float cardWide = Mathf.Round(Mathf.Clamp(inner + PixPadX * 2f, PixMinWide, PixMaxWide));
+            _card.sizeDelta = new Vector2(cardWide, Mathf.Round(y));
+            // The rows span the card as it is, not its widest: the count (anchored at the heading's right) and the chart
+            // line's rule ran past a narrower card's frame (26 Nov).
+            float rows = cardWide - PixPadX * 2f;
+            _starRow.sizeDelta = new Vector2(rows, _starRow.sizeDelta.y);
+            _goalRt.sizeDelta = new Vector2(rows, _goalRt.sizeDelta.y);
+            _stepRow.sizeDelta = new Vector2(rows, _stepRow.sizeDelta.y);
+            _hintRt.sizeDelta = new Vector2(rows, _hintRt.sizeDelta.y);
         }
 
         private static TextMeshProUGUI Text(RectTransform rt, TMP_FontAsset font, float size, Color colour, FontStyles style, bool wrap)

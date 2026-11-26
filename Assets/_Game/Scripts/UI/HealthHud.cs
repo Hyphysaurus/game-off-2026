@@ -139,19 +139,19 @@ namespace ShiftJam
             if (hpShare <= _s.lowHealthShare && hp > 0f) hc = Color.Lerp(hc, Color.white, 0.35f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f)));
             hc = Color.Lerp(hc, Color.white, _healthFlash);
             PixelKit.Cells bar = _healthRow.Bar;
-            bar.Show(PixelKit.Cells.LitFor(hpShare, bar.Count), hc, PixelKit.EmptyCell);
+            bar.Show(PixelKit.Cells.LitFor(hpShare, bar.Count), hc, PixelKit.OffCell);
             PixelKit.Cells strip = _healthRow.Strip;
             if (strip != null)
             {
                 Color sc = shield.Refilling ? Color.Lerp(PixelKit.Lilac, Color.white, 0.25f) : PixelKit.Lilac;
-                strip.Show(PixelKit.Cells.LitFor(shield.Share, strip.Count), Color.Lerp(sc, Color.white, _shieldFlash), PixelKit.EmptyCell);
+                strip.Show(PixelKit.Cells.LitFor(shield.Share, strip.Count), Color.Lerp(sc, Color.white, _shieldFlash), PixelKit.OffCell);
             }
             if (_shiftRow == null) return;
             if (_charge == null) { _shiftRow.Root.gameObject.SetActive(false); return; }
             int max = _charge.Max, charges = Mathf.Clamp(_charge.Charges, 0, Mathf.Max(0, max));
             int each = max > 0 ? Mathf.Max(1, Mathf.RoundToInt((float)PixelKit.BarCells / max)) : 1;
             if (max != _shownMax) { _shownMax = max; _shiftRow.Bar.Resize(Mathf.Max(1, max * each)); }
-            _shiftRow.Bar.Show(charges * each, PixelKit.Cyan, PixelKit.EmptyCell);
+            _shiftRow.Bar.Show(charges * each, PixelKit.Cyan, PixelKit.OffCell);
             bool any = charges > 0;
             Color label = any ? PixelKit.Cyan : PixelKit.QuietText;
             if (_shiftRow.Label.color != label) _shiftRow.Label.color = label;

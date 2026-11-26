@@ -69,6 +69,9 @@ namespace ShiftJam
         public static readonly Color BandTop = Hex(0xA8319D), BandBottom = Hex(0xBF329C), BandSide = Hex(0xC0389B);
         /// <summary>An unlit bar cell, a held slot's fill; an empty slot's fill; a quiet panel's fill and its words.</summary>
         public static readonly Color EmptyCell = Hex(0x3A1B5E), SlotFill = Hex(0x1A0C2E), QuietFill = Hex(0x24113D), QuietText = Hex(0x6D3BAB);
+        /// <summary>An unlit cell in the health and shift bars: lighter than the fill so an empty bar still shows its cells
+        /// (EmptyCell sat almost on the fill's own colour: an empty shift bar read as nothing, 26 Nov).</summary>
+        public static readonly Color OffCell = Hex(0x58348F);
         /// <summary>The key prompts' see-through dark fill (his mockup: rgba(20, 9, 36, 0.92)).</summary>
         public static readonly Color ChipFill = new Color32(0x14, 0x09, 0x24, 235);
 
@@ -215,7 +218,7 @@ namespace ShiftJam
             img.sprite = FrameSprite(frame);
             img.type = Image.Type.Sliced;
             img.fillCenter = true;
-            img.pixelsPerUnitMultiplier = 1f;
+            PixelSnap.On(img);
             if (frame != Frame.Solid && frame != Frame.Box) img.color = Color.white;
         }
 
@@ -226,8 +229,17 @@ namespace ShiftJam
             img.raycastTarget = false;
             img.sprite = SpriteOf(new Spec { frame = frame, fill = fill, frameW = 4, notch = 6, innerNotch = 4 });
             img.type = Image.Type.Sliced;
-            img.pixelsPerUnitMultiplier = 1f;
+            PixelSnap.On(img);
             return img;
+        }
+
+        /// <summary>The Image's pixels-per-unit multiplier that draws each frame pixel as a whole number of screen pixels at
+        /// the canvas scale <paramref name="canvasScale"/>: the nearest whole number (at least 1). Without it a 4-pixel frame
+        /// at a scale of 1.1 drew 4 pixels on one side and 5 on another (26 Nov).</summary>
+        public static float SnapMultiplier(float canvasScale)
+        {
+            if (canvasScale <= 0f) return 1f;
+            return canvasScale / Mathf.Max(1f, Mathf.Round(canvasScale));
         }
 
         /// <summary>The sprite of a frame (drawn the first time it is asked for).</summary>
@@ -447,6 +459,11 @@ namespace ShiftJam
                 var words = BuildUiKit.Rect("Label", Root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(LabelWide, RowHigh));
                 Label = Text(words, Body, colour, true, TextAlignmentOptions.MidlineLeft);
                 Label.text = label;
+                // Room for the widest of the panel's labels (both rows the same, so their bars line up): "SHIFT" ran past
+                // the frame in the fixed 56 (26 Nov).
+                float room = Mathf.Max(LabelWide, Mathf.Max(Wide(Label, label), Mathf.Max(Wide(Label, HealthLabel), Wide(Label, ShiftLabel))));
+                words.sizeDelta = new Vector2(room, RowHigh);
+                bar.offsetMax = new Vector2(-(room + IconGap), 8f);
             }
 
             /// <summary>Adds a thin bar (4 high) over the main one, which moves down to make room.</summary>
@@ -766,7 +783,9 @@ namespace ShiftJam
         }
 
         /// <summary>The look of each frame, from his mockup's CSS (a 4-pixel frame cut 6 at the corners round a fill cut 4;
-        /// the fill's bands 3 under the top, 6 along the bottom, 4 down the sides).</summary>
+        /// the fill's bands 3 under the top, 6 along the bottom, 4 down the sides). 26 Nov: the bands read as a second pink
+        /// outline on every card; now a faint bevel as in his menu mockup: a light line under the top, a dark one along the
+        /// bottom, none down the sides.</summary>
         private static Spec SpecOf(Frame frame)
         {
             Color banded = Fill;
@@ -797,7 +816,7 @@ namespace ShiftJam
             Spec Banded(Color edge) => new Spec
             {
                 frame = edge, fill = banded, frameW = 4, notch = 6, innerNotch = 4,
-                top = BandTop, topW = 3, bottom = BandBottom, bottomW = 6, side = BandSide, sideW = 4,
+                top = Color.Lerp(banded, edge, 0.25f), topW = 3, bottom = Color.Lerp(banded, Ink, 0.4f), bottomW = 4,
             };
         }
 

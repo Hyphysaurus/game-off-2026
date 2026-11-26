@@ -73,7 +73,7 @@ namespace ShiftJam
             int max = _charge.Max, charges = Mathf.Clamp(_charge.Charges, 0, Mathf.Max(0, max));
             int each = max > 0 ? Mathf.Max(1, Mathf.RoundToInt((float)PixelKit.BarCells / max)) : 1;
             if (max != _shownMax) { _shownMax = max; _pixelRow.Bar.Resize(Mathf.Max(1, max * each)); }
-            _pixelRow.Bar.Show(charges * each, PixelKit.Cyan, PixelKit.EmptyCell);
+            _pixelRow.Bar.Show(charges * each, PixelKit.Cyan, PixelKit.OffCell);
             _pixelRow.Label.color = charges > 0 ? PixelKit.Cyan : PixelKit.QuietText;
             _pixelRow.Icon.color = new Color(1f, 1f, 1f, charges > 0 ? 1f : 0.55f);
         }

@@ -4566,3 +4566,15 @@
   from the saved scene. Off: MonsterSettings > Juice > Feel Juice On. Re-run Land Monster Feel after Land Bedroom Monsters.
   **NOT PLAYED.**
 
+
+- **D-0250 (26 Nov 2026, 13:0x) The pixel cards fixed: one outline, even lines, everything inside the frame.** His
+  screenshots of the objective card and the status panel ("we need to fix the cards"). Measured from them: (1) the fill's
+  pink bands (D-0243) sat right inside the pink frame and read as a second outline; now a faint bevel as in his menu
+  mockup (a light line under the top, a dark one along the bottom, none down the sides). (2) The canvas scale (1.09 at
+  his Game view) drew the 4-pixel frame 4 wide on one side and 5 on another: `PixelSnap` (on every PixelKit frame) sets
+  the Image's pixels-per-unit multiplier so each frame pixel is a whole number of screen pixels (PixelKit.SnapMultiplier).
+  (3) "SHIFT" ran past the status panel's frame (label room fixed at 56): the room is now the widest of the two labels,
+  both rows alike. (4) The empty shift bar was invisible (EmptyCell on the fill): unlit bar cells are `OffCell` (#58348F).
+  (5) The objective card's "0 / 3" and its chart rule ran past a narrower card's frame (its rows were always laid at the
+  card's widest): the rows now span the card as sized. Compiled outside, landed in his open editor, no errors.
+  **NOT PLAYED.**

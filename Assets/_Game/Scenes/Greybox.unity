@@ -39451,7 +39451,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 60}
-  m_SizeDelta: {x: 1200, y: 560}
+  m_SizeDelta: {x: 1872, y: 560}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &353228711
 Animator:
@@ -39463,7 +39463,7 @@ Animator:
   m_GameObject: {fileID: 353228709}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c927d3aedf06f0c40945041ad918b35d, type: 2}
+  m_Controller: {fileID: 9100000, guid: 8299cfeb976901441be66dd67b6a52d2, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -39495,7 +39495,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 194974686, guid: 9218eabf06bb81f48aea81ebb892a7d7, type: 3}
+  m_Sprite: {fileID: -585875848, guid: 285b2e52c4510584fa2dd4026dd3e69f, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

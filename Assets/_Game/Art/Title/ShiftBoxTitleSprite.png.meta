@@ -1,0 +1,1602 @@
+fileFormatVersion: 2
+guid: 285b2e52c4510584fa2dd4026dd3e69f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a7f94d735a970d4c8684af3c4527ba6
+      internalID: -585875848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0001
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 972d5b3c41880704faadb93998e3e0a6
+      internalID: 1668820003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0002
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd5d51f1735871640abee61ea6317260
+      internalID: 1057215220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0003
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a24a8338695265447b7290ad9fd1b2aa
+      internalID: -574972402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0004
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97dc76bb7f694934d9650c052df58553
+      internalID: 518467865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0005
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adb3a23e624426a49a473f30427e7ed7
+      internalID: -2069413363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0006
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ab062e0c82abd4f818b16c3ece321e
+      internalID: -287244306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0007
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783bb229881301242854f02a9e9bcc75
+      internalID: -1651854248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0008
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18101fe078d82d3488653fea0b1c929f
+      internalID: 1328697266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0009
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ba5d28fd00466245b56f8b330a40635
+      internalID: -1596414813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0010
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b401656e32ee9ea4a984d205d4da60fd
+      internalID: -632333085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0011
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c148b4099b9352419e78f5e93abb88c
+      internalID: 809942198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0012
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f5fc72994de75747ba2912ff59ef8c2
+      internalID: 1300353058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0013
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cd4312cadf23b946816b0b6a26abd3d
+      internalID: 224406646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0014
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae0228dbbe7b52b4aa1e3f8e9315750f
+      internalID: -1326678166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0015
+      rect:
+        serializedVersion: 2
+        x: 1755
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd650cf657226cd4987627da3f8fd4d9
+      internalID: 273193890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0016
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b9c131faf012444c916cac8f7c1ffb6
+      internalID: -1670322834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0017
+      rect:
+        serializedVersion: 2
+        x: 1989
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f1cc2e43bab31046a89b0ceb42fcc86
+      internalID: 1137984173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0018
+      rect:
+        serializedVersion: 2
+        x: 2106
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3af8cb3aa9a021e4fb7efbb4c94f24e9
+      internalID: -696596142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0019
+      rect:
+        serializedVersion: 2
+        x: 2223
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a65ecc3f097ff4aa21dcf5d31321a0
+      internalID: -1231403194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0020
+      rect:
+        serializedVersion: 2
+        x: 2340
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce7df015f58a334459161f0134408beb
+      internalID: 247164009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0021
+      rect:
+        serializedVersion: 2
+        x: 2457
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a92a80ce6d198469de9d29c679b9b7
+      internalID: 1793326599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0022
+      rect:
+        serializedVersion: 2
+        x: 2574
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6777146cd6ea51f4d8de9d3513112423
+      internalID: 1652538627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0023
+      rect:
+        serializedVersion: 2
+        x: 2691
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00108a1370b6d184cbff0c2ce2c64720
+      internalID: -1056778603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0024
+      rect:
+        serializedVersion: 2
+        x: 2808
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aebc390edde75242aa415b75d74d58e
+      internalID: -1684573953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0025
+      rect:
+        serializedVersion: 2
+        x: 2925
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83c5b7de430dc9a48be25ccf2ebed150
+      internalID: 971056534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0026
+      rect:
+        serializedVersion: 2
+        x: 3042
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7f1baf91eedea043b39626cb8a6752c
+      internalID: -171243457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0027
+      rect:
+        serializedVersion: 2
+        x: 3159
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1f5187cb1005e44ca5c062bce71f1c8
+      internalID: -1060381507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0028
+      rect:
+        serializedVersion: 2
+        x: 3276
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeda478f84af4af4eb24a004338dcb15
+      internalID: 826558815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0029
+      rect:
+        serializedVersion: 2
+        x: 3393
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5590ae821f9446d49b0876799c658714
+      internalID: 513845772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0030
+      rect:
+        serializedVersion: 2
+        x: 3510
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 936f5f80181182741ad1b9f3fa5b935c
+      internalID: -2064872802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0031
+      rect:
+        serializedVersion: 2
+        x: 3627
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da93148e6a2c1cd42a8bec810eca6820
+      internalID: 1199100525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0032
+      rect:
+        serializedVersion: 2
+        x: 3744
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a17d8abc0efdf2a4499cdfb1335099e7
+      internalID: 1496538933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0033
+      rect:
+        serializedVersion: 2
+        x: 3861
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03fd2848255ed5c4ca2d618dc6e723f6
+      internalID: 1869076082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0034
+      rect:
+        serializedVersion: 2
+        x: 3978
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c965246b2d8c8d43ae881ee4f140855
+      internalID: 438297768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0035
+      rect:
+        serializedVersion: 2
+        x: 4095
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 788eb117583ff4c4c8a708e229ef8c6b
+      internalID: 1746601936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0036
+      rect:
+        serializedVersion: 2
+        x: 4212
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34934377c0f450d4aa7b9453a6774d6d
+      internalID: 2017817323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0037
+      rect:
+        serializedVersion: 2
+        x: 4329
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1671bd3757f854b48aeb018fe5b7e61e
+      internalID: 1516059406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0038
+      rect:
+        serializedVersion: 2
+        x: 4446
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66f93004be0c9b24e9b435db747d12c2
+      internalID: -249837996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0039
+      rect:
+        serializedVersion: 2
+        x: 4563
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49e6c7a31511cfd42ae8b9f7fe598821
+      internalID: -1701730504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0040
+      rect:
+        serializedVersion: 2
+        x: 4680
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6770fee60a1d1045bb00e544bd92bab
+      internalID: 287377689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0041
+      rect:
+        serializedVersion: 2
+        x: 4797
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 432a66ba8d0c3cb46992e028306b45c1
+      internalID: -126011631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0042
+      rect:
+        serializedVersion: 2
+        x: 4914
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c41d2c5c6311e3b4f8d20f7e56a868fe
+      internalID: -812204180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0043
+      rect:
+        serializedVersion: 2
+        x: 5031
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eb4c063d6ca37b44970dabbef58ba96
+      internalID: -1672289661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0044
+      rect:
+        serializedVersion: 2
+        x: 5148
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b911956ab80dba4d8f6784eda6a71c2
+      internalID: 720160747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0045
+      rect:
+        serializedVersion: 2
+        x: 5265
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e340a44bc4cd7f342b2467a0cfe3a59f
+      internalID: -1849833876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0046
+      rect:
+        serializedVersion: 2
+        x: 5382
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf970451dd4ae1e4f8fd0838a3914a36
+      internalID: 1539065488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0047
+      rect:
+        serializedVersion: 2
+        x: 5499
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac7db22198249e34d9e2f61eb211e4ca
+      internalID: 1506778113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0048
+      rect:
+        serializedVersion: 2
+        x: 5616
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db8cc6824530ec947bf13a8091d871f9
+      internalID: -2038911137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0049
+      rect:
+        serializedVersion: 2
+        x: 5733
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 806713f5ff8b9d845b3cb0843a72eaa0
+      internalID: 1373267877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0050
+      rect:
+        serializedVersion: 2
+        x: 5850
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83b45a4041462cf498c6f9297cae1888
+      internalID: -2029157994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0051
+      rect:
+        serializedVersion: 2
+        x: 5967
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dc9be2c694da3f4699f244d7cc6e3c6
+      internalID: 112789959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0052
+      rect:
+        serializedVersion: 2
+        x: 6084
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f931bea0ac654f4baa473fea34e2b0d
+      internalID: 537915864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0053
+      rect:
+        serializedVersion: 2
+        x: 6201
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3dd7b42decd2e0459bfaa01ead66a9c
+      internalID: -2130757229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0054
+      rect:
+        serializedVersion: 2
+        x: 6318
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beadbef3c6742ca43bd82e2ad3dd3e34
+      internalID: -1573884359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0055
+      rect:
+        serializedVersion: 2
+        x: 6435
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01c633e11daab0345bac46f43c4e058c
+      internalID: -2035270885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0056
+      rect:
+        serializedVersion: 2
+        x: 6552
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15f40da676c49d841a4d22a5c7fed94d
+      internalID: -1025293557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0057
+      rect:
+        serializedVersion: 2
+        x: 6669
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82488ff4912a56f42bdae1a75b45433c
+      internalID: 273258774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0058
+      rect:
+        serializedVersion: 2
+        x: 6786
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f890fe7190cb2468ccf13e692e618a
+      internalID: 2111897085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0059
+      rect:
+        serializedVersion: 2
+        x: 6903
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6905c356ac2fdf44b943bf50fb5ff51a
+      internalID: -702399380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0060
+      rect:
+        serializedVersion: 2
+        x: 7020
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cefd7c31244f6ce4f8d38ba06ce90348
+      internalID: -904375213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0061
+      rect:
+        serializedVersion: 2
+        x: 7137
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9282447ba2f31ad4989e3c947f6028ba
+      internalID: -750374011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0062
+      rect:
+        serializedVersion: 2
+        x: 7254
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610c14a507b60a1459e5a73b685fe1cf
+      internalID: 8856609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShiftBoxTitleSprite_0063
+      rect:
+        serializedVersion: 2
+        x: 7371
+        y: 0
+        width: 117
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdf355efc9559fb42bfa461d33d140bd
+      internalID: 1307166414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c159ecbd11a3c3f4f97d9d0dca7a02da
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShiftBoxTitleSprite_0000: -585875848
+      ShiftBoxTitleSprite_0001: 1668820003
+      ShiftBoxTitleSprite_0002: 1057215220
+      ShiftBoxTitleSprite_0003: -574972402
+      ShiftBoxTitleSprite_0004: 518467865
+      ShiftBoxTitleSprite_0005: -2069413363
+      ShiftBoxTitleSprite_0006: -287244306
+      ShiftBoxTitleSprite_0007: -1651854248
+      ShiftBoxTitleSprite_0008: 1328697266
+      ShiftBoxTitleSprite_0009: -1596414813
+      ShiftBoxTitleSprite_0010: -632333085
+      ShiftBoxTitleSprite_0011: 809942198
+      ShiftBoxTitleSprite_0012: 1300353058
+      ShiftBoxTitleSprite_0013: 224406646
+      ShiftBoxTitleSprite_0014: -1326678166
+      ShiftBoxTitleSprite_0015: 273193890
+      ShiftBoxTitleSprite_0016: -1670322834
+      ShiftBoxTitleSprite_0017: 1137984173
+      ShiftBoxTitleSprite_0018: -696596142
+      ShiftBoxTitleSprite_0019: -1231403194
+      ShiftBoxTitleSprite_0020: 247164009
+      ShiftBoxTitleSprite_0021: 1793326599
+      ShiftBoxTitleSprite_0022: 1652538627
+      ShiftBoxTitleSprite_0023: -1056778603
+      ShiftBoxTitleSprite_0024: -1684573953
+      ShiftBoxTitleSprite_0025: 971056534
+      ShiftBoxTitleSprite_0026: -171243457
+      ShiftBoxTitleSprite_0027: -1060381507
+      ShiftBoxTitleSprite_0028: 826558815
+      ShiftBoxTitleSprite_0029: 513845772
+      ShiftBoxTitleSprite_0030: -2064872802
+      ShiftBoxTitleSprite_0031: 1199100525
+      ShiftBoxTitleSprite_0032: 1496538933
+      ShiftBoxTitleSprite_0033: 1869076082
+      ShiftBoxTitleSprite_0034: 438297768
+      ShiftBoxTitleSprite_0035: 1746601936
+      ShiftBoxTitleSprite_0036: 2017817323
+      ShiftBoxTitleSprite_0037: 1516059406
+      ShiftBoxTitleSprite_0038: -249837996
+      ShiftBoxTitleSprite_0039: -1701730504
+      ShiftBoxTitleSprite_0040: 287377689
+      ShiftBoxTitleSprite_0041: -126011631
+      ShiftBoxTitleSprite_0042: -812204180
+      ShiftBoxTitleSprite_0043: -1672289661
+      ShiftBoxTitleSprite_0044: 720160747
+      ShiftBoxTitleSprite_0045: -1849833876
+      ShiftBoxTitleSprite_0046: 1539065488
+      ShiftBoxTitleSprite_0047: 1506778113
+      ShiftBoxTitleSprite_0048: -2038911137
+      ShiftBoxTitleSprite_0049: 1373267877
+      ShiftBoxTitleSprite_0050: -2029157994
+      ShiftBoxTitleSprite_0051: 112789959
+      ShiftBoxTitleSprite_0052: 537915864
+      ShiftBoxTitleSprite_0053: -2130757229
+      ShiftBoxTitleSprite_0054: -1573884359
+      ShiftBoxTitleSprite_0055: -2035270885
+      ShiftBoxTitleSprite_0056: -1025293557
+      ShiftBoxTitleSprite_0057: 273258774
+      ShiftBoxTitleSprite_0058: 2111897085
+      ShiftBoxTitleSprite_0059: -702399380
+      ShiftBoxTitleSprite_0060: -904375213
+      ShiftBoxTitleSprite_0061: -750374011
+      ShiftBoxTitleSprite_0062: 8856609
+      ShiftBoxTitleSprite_0063: 1307166414
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

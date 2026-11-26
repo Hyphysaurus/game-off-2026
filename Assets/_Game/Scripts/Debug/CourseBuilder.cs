@@ -687,7 +687,7 @@ namespace ShiftJam
                 var sx = t2.AddComponent<TMPro.TextMeshProUGUI>(); sx.text = sub; sx.fontSize = 40f; sx.alignment = TMPro.TextAlignmentOptions.Center; sx.color = new Color(1, 1, 1, 0.85f);
                 return card;
             }
-            var start = Card("StartCard", "SHIFT", "press any key");
+            var start = Card("StartCard", TitleSettings.GameName, "press any key");   // the game's name (D-0264)
             var end = Card("EndCard", "You made it to the window.", EndCardChoices);
             end.SetActive(false);
             var flow = hud.GetComponent<GameFlow>() ?? hud.AddComponent<GameFlow>();

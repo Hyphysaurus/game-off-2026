@@ -23,6 +23,13 @@ namespace ShiftJam
     /// worked out from the sheet, so they ARE written again every run. It also makes the colour sets that are missing
     /// (Art/Title/Sets/title_set_N.png: the sheet with every hue turned; a file that is there is never written over, so
     /// one he repaints stays) and keeps their import settings (point filter, no mip maps, not rescaled, uncompressed).
+    /// WHICH title (D-0264): Resources/TitleSettings says SHIFTBOX (the default) or SHIFT. SHIFT = his 75-wide sheet, five
+    /// letters in Art/Title/Letters, sets title_set_N, 0.02 m a pixel, exactly as D-0200. SHIFTBOX = the 117-wide sheet
+    /// ShiftBoxTitleSprite.png, eight letters in Art/Title/Letters/ShiftBox (the SHIFT files are not touched: their corners
+    /// point into his 4800-wide sheet and the flat zone uses them), sets shiftbox_set_N, a smaller pixel so the longer word
+    /// keeps to the room the model leaves the title. The MenuTitle's colour sets are written again when they belong to the
+    /// other title (their first is not this title's sheet); the model's title room is moved between the two titles' rooms
+    /// only while it holds one of them (a room he set by hand stays).
     /// The menu's own sounds (a let-go, the shift, a page, a letter's colour change) are given to the slots that have
     /// no clip, from the playroom sound pack, chosen by their names.
     /// The paint (D-0201): it makes the menu's paint ball (Prefabs/Menu/MenuPaintBall.prefab: the game's ball's child
@@ -74,13 +81,51 @@ namespace ShiftJam
         private const string TitleSheet = "Assets/_Game/Art/Title/ShiftJamTitlePixelRiftCandySprite.png";
         private const string TitleLetters = "Assets/_Game/Art/Title/Letters";      // one file a letter (Title_S.asset and so on): a file's first object takes the file's name
         private const string TitleSets = "Assets/_Game/Art/Title/Sets";
-        private const int TitleFrameWidth = 75;
-        private const float TitlePixel = 0.02f;     // metres of the model to one pixel of the art: 12 screen pixels on a 1080-high screen, as the flat title was drawn
-        private const float TitleDepth = 0.08f;     // how thick the letters are, metres
-        private static readonly string[] LetterNames = { "Title_S", "Title_H", "Title_I", "Title_F", "Title_T" };
-        private static readonly int[] LetterFrom = { 6, 20, 34, 40, 54 }, LetterTo = { 20, 34, 40, 54, 68 };   // each letter's columns in a frame, both ends in
+        private const float TitleDepthPixels = 4f;  // how thick the letters are, in pixels of the art (0.08 m at SHIFT's 0.02 m a pixel)
         // The further colour sets: the sheet with every hue turned this many degrees.
         private static readonly float[] SetHues = { 70f, 150f, 215f, 290f };
+
+        // ---- SHIFTBOX (D-0264): the same lettering with B, O, X added (made by make_shiftbox.py from his sheet): 64 frames of
+        // 117 by 35; S to T are pixel for pixel his, B, O, X are 13 wide boxes at 69, 83 and 97 whose outline columns (68,
+        // 82, 96, 110) are shared as his are. The block runs 6 to 110 (105 pixels): at 0.02 m a pixel that is 2.1 m, past the
+        // 1.5 m room the model leaves the title, so a pixel is 8 screen pixels at 1080 high (840 by 104 on screen; the largest
+        // whole number that keeps the word inside the room); the room itself is made 117 x 8 = 936 wide for the flat
+        // fallback, so it too shows whole pixels.
+        public const string ShiftBoxSheet = "Assets/_Game/Art/Title/ShiftBoxTitleSprite.png";
+        public const int ShiftBoxFrameWidth = 117;
+        public const float ShiftBoxPixel = 8f / 600f;   // metres a pixel: the model is 600 screen pixels a metre at 1080 high
+
+        /// <summary>One title's lettering: its sheet, the width of a frame, its letters' columns (both ends in), where the
+        /// letters and colour sets go, metres a pixel, and the room the model leaves the flat title.</summary>
+        private sealed class TitleSpec
+        {
+            public string Sheet, Letters, SetPrefix;
+            public int FrameWidth;
+            public float Pixel;
+            public string[] Names;
+            public int[] From, To;
+            public Vector2 Room;
+        }
+
+        // His title as D-0200 measured it: one outlined block whose five letters share their outline columns (20, 34, 40 and
+        // 54 belong to both neighbours, so each letter keeps a whole outline when the one beside it is knocked away).
+        // If the lettering is redrawn, measure it again and change these.
+        private static readonly TitleSpec ShiftTitle = new TitleSpec
+        {
+            Sheet = TitleSheet, Letters = TitleLetters, SetPrefix = "title_set_", FrameWidth = 75, Pixel = 0.02f,   // 12 screen pixels on a 1080-high screen, as the flat title was drawn
+            Names = new[] { "Title_S", "Title_H", "Title_I", "Title_F", "Title_T" },
+            From = new[] { 6, 20, 34, 40, 54 }, To = new[] { 20, 34, 40, 54, 68 },
+            Room = new Vector2(1.5f, 0.7f),     // 900 by 420: 75 by 35 at 12
+        };
+        private static readonly TitleSpec ShiftBoxTitle = new TitleSpec
+        {
+            Sheet = ShiftBoxSheet, Letters = TitleLetters + "/ShiftBox", SetPrefix = "shiftbox_set_", FrameWidth = ShiftBoxFrameWidth, Pixel = ShiftBoxPixel,
+            Names = new[] { "Title_S", "Title_H", "Title_I", "Title_F", "Title_T", "Title_B", "Title_O", "Title_X" },
+            From = new[] { 6, 20, 34, 40, 54, 68, 82, 96 }, To = new[] { 20, 34, 40, 54, 68, 82, 96, 110 },
+            Room = new Vector2(ShiftBoxFrameWidth * ShiftBoxPixel, 0.7f),   // 936 by 420: 117 by 35 at 8 (280 high) inside the old room's height
+        };
+
+        private static TitleSpec SpecOf(TitleSettings.Word word) => word == TitleSettings.Word.Shift ? ShiftTitle : ShiftBoxTitle;
 
         // The menu's own sounds as they are first given: the slot, the file, its loudness, how much its pitch varies. They
         // were chosen by their NAMES in the playroom sound pack, unheard: swap them on the prefab.
@@ -112,7 +157,9 @@ namespace ShiftJam
             var paint = AssetDatabase.LoadAssetAtPath<PaintSettings>(PaintSettingsPath);
             GameObject ball = paint != null ? EnsureBall(did) : null;
             var facts = new List<string>();     // what it found, said every run (not changes)
-            bool haveTitle = BakeTitle(did, facts, out Mesh[] letters, out Vector2[] middles, out int frames, out Texture2D[] sets);
+            TitleSpec spec = SpecOf(TitleSettings.Chosen);
+            facts.Add("title " + TitleSettings.NameOf(TitleSettings.Chosen));
+            bool haveTitle = BakeTitle(spec, did, facts, out Mesh[] letters, out Vector2[] middles, out int frames, out Texture2D[] sets);
 
             bool there = File.Exists(PrefabPath);
             Scene stage = default;
@@ -134,6 +181,14 @@ namespace ShiftJam
                 var m = new SerializedObject(model);
                 Fill(m, "slabMaterial", AssetDatabase.LoadAssetAtPath<Material>(SlabLook), did);
                 foreach (SoundRow row in ModelSounds) FillCue(m, row, did);
+                // The room for the flat title (D-0264): moved to this title's only while it holds one of the two titles' rooms.
+                SerializedProperty room = m.FindProperty("titleMetres");
+                if (room == null) did.Add("NO field titleMetres");
+                else if (!Near(room.vector2Value, spec.Room) && (Near(room.vector2Value, ShiftTitle.Room) || Near(room.vector2Value, ShiftBoxTitle.Room)))
+                {
+                    room.vector2Value = spec.Room;
+                    did.Add("the title's room = " + spec.Room.x.ToString("F2") + " by " + spec.Room.y.ToString("F2") + " m");
+                }
                 m.ApplyModifiedPropertiesWithoutUndo();
 
                 if (!root.TryGetComponent(out MenuDarts darts)) { darts = root.AddComponent<MenuDarts>(); did.Add("added MenuDarts"); }
@@ -204,7 +259,8 @@ namespace ShiftJam
                     if (count.intValue != frames) { count.intValue = frames; changed = true; }
                     if (changed) did.Add("the title's letters and their places written");
                     SerializedProperty list = t.FindProperty("colourSets");
-                    if (list.arraySize == 0) { SetObjects(list, sets); did.Add(sets.Length + " colour sets (his sheet first)"); }
+                    // Written when empty, or when they are the other title's (their first is not this title's sheet).
+                    if (list.arraySize == 0 || list.GetArrayElementAtIndex(0).objectReferenceValue != sets[0]) { SetObjects(list, sets); did.Add(sets.Length + " colour sets (the sheet first)"); }
                     foreach (SoundRow row in TitleSounds) FillCue(t, row, did);
                     t.ApplyModifiedPropertiesWithoutUndo();
                 }
@@ -219,6 +275,8 @@ namespace ShiftJam
             return (did.Count == 0 ? "nothing was empty: " + PrefabPath + " left as it is." : string.Join("; ", did) + ".")
                 + (facts.Count > 0 ? " [" + string.Join("; ", facts) + "]" : "");
         }
+
+        private static bool Near(Vector2 a, Vector2 b) => (a - b).sqrMagnitude < 1e-8f;
 
         private static void Fill(SerializedObject on, string field, Object with, List<string> did)
         {
@@ -323,47 +381,47 @@ namespace ShiftJam
         /// <summary>Bakes the title's letters from the sheet and makes the colour sets that are missing. False, with the
         /// reason in <paramref name="did"/>, when the sheet is not there or is no longer what was measured: the title then
         /// stays the flat art.</summary>
-        private static bool BakeTitle(List<string> did, List<string> facts, out Mesh[] letters, out Vector2[] middles, out int frames, out Texture2D[] sets)
+        private static bool BakeTitle(TitleSpec spec, List<string> did, List<string> facts, out Mesh[] letters, out Vector2[] middles, out int frames, out Texture2D[] sets)
         {
             letters = null; middles = null; frames = 0; sets = null;
-            if (!File.Exists(TitleSheet)) { did.Add("no title sheet at " + TitleSheet + ": the title stays flat art"); return false; }
-            var own = AssetDatabase.LoadAssetAtPath<Texture2D>(TitleSheet);
+            if (!File.Exists(spec.Sheet)) { did.Add("no title sheet at " + spec.Sheet + ": the title stays flat art"); return false; }
+            var own = AssetDatabase.LoadAssetAtPath<Texture2D>(spec.Sheet);
             if (own == null) { did.Add("the title sheet is not a picture Unity has: the title stays flat art"); return false; }
             // The file itself is read (the asset is not readable, and its import settings are not to be touched).
             var sheet = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             try
             {
-                if (!sheet.LoadImage(File.ReadAllBytes(TitleSheet))) { did.Add("the title sheet could not be read: the title stays flat art"); return false; }
+                if (!sheet.LoadImage(File.ReadAllBytes(spec.Sheet))) { did.Add("the title sheet could not be read: the title stays flat art"); return false; }
                 int w = sheet.width, h = sheet.height;
-                if (w % TitleFrameWidth != 0 || LetterTo[LetterTo.Length - 1] >= TitleFrameWidth)
+                if (w % spec.FrameWidth != 0 || spec.To[spec.To.Length - 1] >= spec.FrameWidth)
                 {
-                    did.Add("the title sheet is " + w + " wide, not whole frames of " + TitleFrameWidth + ": measure it again (MenuPieces); the title stays flat art");
+                    did.Add("the title sheet is " + w + " wide, not whole frames of " + spec.FrameWidth + ": measure it again (MenuPieces); the title stays flat art");
                     return false;
                 }
                 Color32[] px = sheet.GetPixels32();     // row 0 is the BOTTOM row of the picture
-                frames = w / TitleFrameWidth;
+                frames = w / spec.FrameWidth;
 
-                WorkshopPieces.EnsureFolder(TitleLetters);
-                letters = new Mesh[LetterNames.Length]; middles = new Vector2[LetterNames.Length];
+                WorkshopPieces.EnsureFolder(spec.Letters);
+                letters = new Mesh[spec.Names.Length]; middles = new Vector2[spec.Names.Length];
                 var counts = new List<string>();
-                for (int i = 0; i < LetterNames.Length; i++)
+                for (int i = 0; i < spec.Names.Length; i++)
                 {
                     // A shape that is there already is filled again in place, so whatever points at it still does.
-                    string file = TitleLetters + "/" + LetterNames[i] + ".asset";
+                    string file = spec.Letters + "/" + spec.Names[i] + ".asset";
                     Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(file);
                     bool fresh = mesh == null;
-                    if (fresh) mesh = new Mesh { name = LetterNames[i] };
-                    int pixels = BakeLetter(mesh, px, w, h, LetterFrom[i], LetterTo[i], out middles[i]);
+                    if (fresh) mesh = new Mesh { name = spec.Names[i] };
+                    int pixels = BakeLetter(mesh, px, w, h, spec.From[i], spec.To[i], spec.FrameWidth, spec.Pixel, out middles[i]);
                     if (pixels == 0)
                     {
-                        did.Add("no pixels in the columns of " + LetterNames[i] + " (" + LetterFrom[i] + " to " + LetterTo[i] + "): the lettering changed, measure it again (MenuPieces); the title stays flat art");
+                        did.Add("no pixels in the columns of " + spec.Names[i] + " (" + spec.From[i] + " to " + spec.To[i] + "): the lettering changed, measure it again (MenuPieces); the title stays flat art");
                         if (fresh) Object.DestroyImmediate(mesh);
                         return false;
                     }
                     if (fresh) { AssetDatabase.CreateAsset(mesh, file); did.Add("made " + file); }
                     else EditorUtility.SetDirty(mesh);
                     letters[i] = mesh;
-                    counts.Add(LetterNames[i] + " " + pixels + " px");
+                    counts.Add(spec.Names[i] + " " + pixels + " px");
                 }
                 AssetDatabase.SaveAssets();
                 facts.Add("letters: " + string.Join(", ", counts));
@@ -372,7 +430,7 @@ namespace ShiftJam
                 var list = new List<Texture2D> { own };
                 for (int n = 0; n < SetHues.Length; n++)
                 {
-                    string path = TitleSets + "/title_set_" + (n + 1) + ".png";
+                    string path = TitleSets + "/" + spec.SetPrefix + (n + 1) + ".png";
                     if (!File.Exists(path))
                     {
                         var turned = new Color32[px.Length];
@@ -406,10 +464,10 @@ namespace ShiftJam
         /// faces toward and away from the viewer are slot 0, the sides slot 1. In the shape, x runs across, y up, and the
         /// viewer is on the -z side; the letter's own middle column is x = 0, the art's middle row y = 0.
         /// Returns how many pixels it holds; <paramref name="middle"/> is the letter's middle, metres from the title's.</summary>
-        private static int BakeLetter(Mesh mesh, Color32[] px, int w, int h, int from, int to, out Vector2 middle)
+        private static int BakeLetter(Mesh mesh, Color32[] px, int w, int h, int from, int to, int frameWidth, float pixel, out Vector2 middle)
         {
-            float cx = (from + to + 1) * 0.5f, cy = h * 0.5f, half = TitleDepth * 0.5f;
-            middle = new Vector2((cx - TitleFrameWidth * 0.5f) * TitlePixel, 0f);
+            float cx = (from + to + 1) * 0.5f, cy = h * 0.5f, half = TitleDepthPixels * pixel * 0.5f;
+            middle = new Vector2((cx - frameWidth * 0.5f) * pixel, 0f);
             var points = new List<Vector3>(); var normals = new List<Vector3>(); var places = new List<Vector2>();
             var faces = new List<int>(); var sides = new List<int>();
             bool Solid(int x, int y) => x >= from && x <= to && y >= 0 && y < h && px[y * w + x].a > 10;
@@ -429,7 +487,7 @@ namespace ShiftJam
                 {
                     if (!Solid(x, y)) continue;
                     pixels++;
-                    float x0 = (x - cx) * TitlePixel, x1 = x0 + TitlePixel, y0 = (y - cy) * TitlePixel, y1 = y0 + TitlePixel;
+                    float x0 = (x - cx) * pixel, x1 = x0 + pixel, y0 = (y - cy) * pixel, y1 = y0 + pixel;
                     var place = new Vector2((x + 0.5f) / w, (y + 0.5f) / h);
                     Quad(faces, new Vector3(x0, y0, -half), new Vector3(x0, y1, -half), new Vector3(x1, y1, -half), new Vector3(x1, y0, -half), Vector3.back, place);
                     Quad(faces, new Vector3(x0, y0, half), new Vector3(x0, y1, half), new Vector3(x1, y1, half), new Vector3(x1, y0, half), Vector3.forward, place);

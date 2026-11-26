@@ -4,8 +4,9 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// The menu's title as five solid letters on the model (D-0200): S, H, I, F, T, each made of one small box for every
-    /// pixel of his pixel title, standing where the flat title art stood. Each letter is a plaything of the MenuModel
+    /// The menu's title as solid letters on the model (D-0200): S, H, I, F, T (or S, H, I, F, T, B, O, X for SHIFTBOX,
+    /// D-0264: which one is Resources/TitleSettings, baked by the maker), each made of one small box for every pixel of
+    /// the pixel title, standing where the flat title art stood. Each letter is a plaything of the MenuModel
     /// (AddToy): the pointer brushing past stirs it, a press that pulls away stretches it, a dart or a knock tips it, and
     /// with the model's shift it goes from a drawn title (flat) to a row of blocks with sides (deep).
     /// Beside the MenuModel on its prefab. The letters' shapes and places are made from the title sheet by the editor's

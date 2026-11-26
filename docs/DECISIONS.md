@@ -4743,3 +4743,14 @@
   drops SHIFTBOX; ITCH_PAGE lists the title SHIFTBOX and its B, O, X as AI-assisted. Not renamed on purpose: the shift
   mechanic's words (the SHIFT label by the orbs, key names), the flat zone's S-H-I-F-T letters, folders, the repo,
   namespaces. The menu's pixel title and 3D letters: being built (the Land SHIFTBOX Title maker). **NOT PLAYED.**
+  - **The menu title and start card (16:4x):** the pixel title is SHIFTBOX: his rift-candy SHIFT sheet with B, O, X drawn
+    by a Claude script in the same outline, rim, gradient and sweep (SHIFT pixel-identical; the sweep re-timed over the
+    wider word, 64 frames, 4 s). `Art/Title/ShiftBoxTitleSprite.png` (7488 x 35, 64 x 117 x 35), `shiftbox_title_idle.anim`
+    and `ShiftBoxTitle.controller` (copies of his; his sheet, clip and controller untouched). Maker: Shift Jam > Title >
+    Land SHIFTBOX Title (D-0264), and Back to the SHIFT Title (one switch back; Resources/TitleSettings > Word).
+    TitleMenuArt: 1755 x 525 (15 px a pixel: 16 would overflow the menu's 1840). The menu's 3D letters: 8 baked letters
+    in Art/Title/Letters/ShiftBox/ (his 5 untouched), 8 screen px a pixel (840 wide; the old SHIFT was 12 px: these are
+    about two thirds as tall, change MenuPieces.ShiftBoxPixel), colour sets shiftbox_set_1..4 (hue turned 70/150/215/290).
+    The Greybox start card's own title (Image + Animator) pointed at the new sheet and controller, 1872 x 560 (16 px a
+    pixel, as his). Checked in the editor: 64 slices, the clip's 64 keys all on the new sheet, both images on it. The
+    reel's opener is the animated pixel SHIFTBOX too (his pick). **NOT PLAYED.**

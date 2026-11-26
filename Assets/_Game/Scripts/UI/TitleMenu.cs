@@ -218,7 +218,7 @@ namespace ShiftJam
             // sit a little lower and closer to make the room (D-0099).
             if (TitleArt.Place(_root.transform, new Vector2(0.5f, 0.74f), Vector2.zero, new Vector2(1500f, 540f), prefabPath: TitleArt.MenuPrefabPath) == null)
             {
-                var t = Text("Title", _root.transform, "SHIFT", 180, new Vector2(0.5f, 0.72f), new Vector2(1400, 240));
+                var t = Text("Title", _root.transform, TitleSettings.GameName, 180, new Vector2(0.5f, 0.72f), new Vector2(1400, 240));
                 t.fontStyle = FontStyles.Bold; t.characterSpacing = 18f;
             }
 
@@ -289,7 +289,7 @@ namespace ShiftJam
             if (!_model.Point("Anchor_Title", out at)) at = new Vector2(0f, 400f);
             if (!letters && TitleArt.Place(_root.transform, middle, at, _model.TitleBox, 40f, TitleArt.MenuPrefabPath, true) == null)
             {
-                var t = At("Title", "SHIFT", 120f, at, _model.TitleBox, TextAlignmentOptions.Center);
+                var t = At("Title", TitleSettings.GameName, 120f, at, _model.TitleBox, TextAlignmentOptions.Center);
                 t.fontStyle = FontStyles.Bold; t.characterSpacing = 18f;
             }
             if (!_model.Point("Anchor_Hint", out at)) at = new Vector2(0f, -500f);

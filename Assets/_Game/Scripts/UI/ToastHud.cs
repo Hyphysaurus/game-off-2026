@@ -118,6 +118,18 @@ namespace ShiftJam
         private static ToastHud _instance;
         private readonly List<Card> _cards = new List<Card>();
         private readonly List<Waiting> _waiting = new List<Waiting>();
+
+        // D-0266: cards wait here for their turn (ToastPacingSettings): one at a time, a gap apart, the toy's lines first.
+        private sealed class Queued
+        {
+            public bool say;
+            public string text, title;
+            public ToastKind kind;
+            public SayStyle style;
+            public float asked;
+        }
+        private readonly List<Queued> _queue = new List<Queued>();
+        private float _nextAt;
         private BigCard _big;
         private RectTransform _root;
         private CanvasGroup _group;
@@ -137,6 +149,34 @@ namespace ShiftJam
         public void Add(string text, ToastKind kind, string title)
         {
             text ??= ""; title ??= "";
+            float now = Time.unscaledTime;
+            var look = LookOf(kind);
+            ToastPacingSettings pace = ToastPacingSettings.Load();
+            if (pace.paced)
+            {
+                // Already up: it counts up as before. Already waiting: no second copy.
+                foreach (var c in _cards)
+                    if (c.kind == kind && c.text == text && c.title == title && now < c.until - OutSeconds) { Bump(c, look, text, now); return; }
+                foreach (var q in _queue)
+                    if (!q.say && q.kind == kind && q.text == text && q.title == title) return;
+                _queue.Add(new Queued { say = false, text = text, title = title, kind = kind, asked = now });
+                return;
+            }
+            Show(text, kind, title);
+        }
+
+        private void Bump(Card c, Look look, string text, float now)
+        {
+            c.times++;
+            c.count.text = "x" + c.times;
+            c.until = now + Life(look, text);
+            c.bumped = now;
+            UiAudio.Play(look.sound);
+        }
+
+        /// <summary>A toast card now (the queue's turn came, or pacing is off).</summary>
+        private void Show(string text, ToastKind kind, string title)
+        {
             float now = Time.unscaledTime;
             var look = LookOf(kind);
             foreach (var c in _cards)
@@ -173,7 +213,35 @@ namespace ShiftJam
         {
             if (string.IsNullOrWhiteSpace(text)) return;
             if (style.delay > 0f) { _waiting.Add(new Waiting { text = text, title = title ?? "", style = style, at = Time.unscaledTime + style.delay }); return; }
-            MakeSay(text, style, title ?? "");
+            QueueSay(text, style, title ?? "");
+        }
+
+        /// <summary>The toy's line goes to the front of the queue, behind its other lines (pacing on), or shows now.</summary>
+        private void QueueSay(string text, SayStyle style, string title)
+        {
+            if (!ToastPacingSettings.Load().paced) { MakeSay(text, style, title); return; }
+            int at = 0;
+            while (at < _queue.Count && _queue[at].say) at++;
+            _queue.Insert(at, new Queued { say = true, text = text, title = title, style = style, asked = Time.unscaledTime });
+        }
+
+        /// <summary>The next waiting card, when its turn has come (D-0266).</summary>
+        private void ServeQueue(float now, bool paused)
+        {
+            if (_queue.Count == 0) return;
+            ToastPacingSettings pace = ToastPacingSettings.Load();
+            for (int i = _queue.Count - 1; i >= 0; i--)
+                if (!_queue[i].say && now - _queue[i].asked > pace.dropAfter) _queue.RemoveAt(i);   // old news
+            if (_queue.Count == 0 || paused || now < _nextAt) return;
+            if (pace.holdForShiny && StarGot.Playing) return;
+            int showing = 0;
+            foreach (var c in _cards) if (now < c.until - OutSeconds) showing++;
+            if (showing >= Mathf.Max(1, pace.mostOnScreen)) return;
+            Queued next = _queue[0];
+            _queue.RemoveAt(0);
+            if (next.say) MakeSay(next.text, next.style, next.title);
+            else Show(next.text, next.kind, next.title);
+            _nextAt = now + (next.say && _queue.Count > 0 && _queue[0].say ? pace.sayGap : pace.gap);
         }
 
         private void MakeSay(string text, SayStyle style, string title)
@@ -206,8 +274,9 @@ namespace ShiftJam
                 if (paused) { w.at += dt; continue; }
                 if (now < w.at) continue;
                 _waiting.RemoveAt(i); i--;
-                MakeSay(w.text, w.style, w.title);
+                QueueSay(w.text, w.style, w.title);
             }
+            ServeQueue(now, paused);
             float y = Top;
             float yLow = SpeechLow ? LowBase() : 0f;   // 26 Nov: the toy's lines stack up from here, the newest lowest
             bool newestSay = true;   // the pixel look: only the toy's newest line keeps its cyan frame and tail

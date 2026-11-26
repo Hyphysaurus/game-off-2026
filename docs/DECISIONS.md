@@ -4772,3 +4772,9 @@
   Palettes (his title sets): Candy bedroom, Set 1 hallway, Set 2 playroom, Set 3 garden/backyard, Set 4 downstairs.
   Built by a subagent, compiled outside, landed, maker run. Unseen: the cheer on his body (untick Cheer On if wrong),
   an airborne star (an Any State air transition may cut the cheer). **NOT PLAYED.**
+
+- **D-0266 (26 Nov 2026, 15:5x) Toasts take turns.** His "we need to space out the toasts a bit more.. they arrive too
+  fast". ToastHud queues every new toast and toy line (Resources/ToastPacing, Paced off = all at once as before): one
+  card at a time 1.2 s apart (the toy's lines 0.8 s apart and first in line), at most 2 showing, none while the SHINY!
+  moment plays (StarGot.Playing), a waiting toast older than 12 s dropped (never the toy's lines); a toast already up
+  still counts up "x2". **NOT PLAYED.**

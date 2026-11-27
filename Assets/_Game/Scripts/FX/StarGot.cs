@@ -49,6 +49,10 @@ namespace ShiftJam
         private float _tall = 1.8f, _scale = 1f, _t, _outAt = -1f, _spin;
         private Vector3 _shotWay = Vector3.forward;
         private float _shotRoom = float.MaxValue;
+        private Vector3 _shotFeet;                       // the feet when it starts: the shot never chases the cheering body
+        private bool _shotPosed;                         // the rig's pose at the start is taken (first LateUpdate)
+        private Vector3 _shotStartPos;
+        private Quaternion _shotStartRot = Quaternion.identity;
         private Slow _slow;
         private float _slowSet = 1f, _fixedWas = 0.02f;
 
@@ -276,6 +280,8 @@ namespace ShiftJam
             if (face.sqrMagnitude < 1e-6f) face = Vector3.forward;
             face.Normalize();
             float want = _s.shotFrom * _tall;
+            _shotFeet = _player.position;
+            _shotPosed = false;
             Vector3 from = _player.position + Vector3.up * _tall * _s.shotHeight;
             float best = -1f;
             foreach (Vector3 turn in ShotTurns)
@@ -305,21 +311,36 @@ namespace ShiftJam
             return Mathf.Max(0f, free);
         }
 
-        /// <summary>The shot over the rig's own pose: eased in, pushed in while it holds, eased back out.</summary>
+        /// <summary>The shot over the rig's own pose (D-0268). Steady Shot: the place it looks from and at is fixed once,
+        /// at the start (the feet then, the way FindShot chose, the heights), so the cheer moving the body does not shake
+        /// it; only the scripted push-in moves. It swings in from the rig's pose at the start (held still, not the rig
+        /// still following in slowed time), holds, then eases back out to the live rig. All timing is real seconds.</summary>
         private void Shot(float o)
         {
             if (_rig == null || !_rig.isActiveAndEnabled) return;
-            float w = Ease(_t / Mathf.Max(0.05f, _s.cameraInSeconds)) * (1f - o);
-            if (w <= 0f) return;
+            Transform cam = _rig.transform;
+            if (!_shotPosed) { _shotPosed = true; _shotStartPos = cam.position; _shotStartRot = cam.rotation; }
+            float inW = Ease(_t / Mathf.Max(0.05f, _s.cameraInSeconds));
+            float w = inW * (1f - o);
+            if (w <= 0f && (!_s.steadyShot || o >= 1f)) return;
             float push = Ease(_t / Mathf.Max(0.1f, _s.holdSeconds));
             float distance = Mathf.Min(Mathf.Lerp(_s.shotFrom, _s.shotTo, push) * _tall, _shotRoom);
-            Vector3 feet = _player.position;
+            Vector3 feet = _s.steadyShot ? _shotFeet : _player.position;
             Vector3 position = feet + Vector3.up * _tall * _s.shotHeight + _shotWay * distance;
             Vector3 look = feet + Vector3.up * _tall * _s.lookHeight - position;
             if (look.sqrMagnitude < 1e-8f) return;
             Quaternion rotation = Quaternion.LookRotation(look, Vector3.up);
-            Transform cam = _rig.transform;
-            cam.SetPositionAndRotation(Vector3.Lerp(cam.position, position, w), Quaternion.Slerp(cam.rotation, rotation, w));
+            if (!_s.steadyShot)
+            {
+                cam.SetPositionAndRotation(Vector3.Lerp(cam.position, position, w), Quaternion.Slerp(cam.rotation, rotation, w));
+                return;
+            }
+            // Swinging in (or holding): from the still start pose to the shot. The way back: from there to wherever the
+            // rig has put itself this frame, so a skip before the swing has finished does not jump.
+            Vector3 inPos = Vector3.Lerp(_shotStartPos, position, inW);
+            Quaternion inRot = Quaternion.Slerp(_shotStartRot, rotation, inW);
+            float back = 1f - o;
+            cam.SetPositionAndRotation(Vector3.Lerp(cam.position, inPos, back), Quaternion.Slerp(cam.rotation, inRot, back));
         }
 
         // ------------------------------------------------------------------------------------------------ his star

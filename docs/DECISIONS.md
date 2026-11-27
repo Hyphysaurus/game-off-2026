@@ -4825,3 +4825,14 @@
   turns in 8 redrawn steps: winds at 1 turn/s with a click a step (CasePortman UI Clicked_In_08, 0.25) while refilling,
   unwinds slowly while used; worn out it rattles 0.6 s by whole pixels. StaminaSettings > Wind-up key (Key On off =
   the old ring). A full refill is ~24 clicks: lower Wind Turns or Click Volume if busy. Built by a subagent. **NOT PLAYED.**
+- **D-0268 also: steady cameras, a current-only chart, the bat in two hands.** His "the shiny toasts, especially the
+  camera adjustments, are wayyyy too jittery and jerky, same with the zone on the monster grabbing the gun": both
+  re-aimed every frame at moving things against a still-moving camera. SHINY's shot is now fixed at its start (only the
+  push-in moves), out in real seconds from wherever it got to (StarGotSettings > Steady Shot); the snatch's view only
+  rises during the moment and its aim and zoom are SmoothDamped in real seconds (BedroomGateSettings > View Steady,
+  View Aim Seconds 0.3, View Fov Seconds 0.35). His "almost all of the text in the log here should be hidden except
+  for the current or ROOT objectives": ObjectiveSet > Chart Current Only (on): the chart shows the goal and the current
+  step under its zone's name only. The bat: two hands (MeleeWeapon > Two Hand Grip, Second Hand Below 0.09 m; the left
+  hand on the handle under the right), a level swing (windup 0,80,0 -> follow -40,-100,0); Shift Jam > Combat > Fit Bat
+  Two Hands (D-0268) writes the prefab. Unchecked: the bat's +Z being its tip (if the hands come out the wrong way round,
+  flip Second Hand Below). Built by a subagent. **NOT PLAYED.**

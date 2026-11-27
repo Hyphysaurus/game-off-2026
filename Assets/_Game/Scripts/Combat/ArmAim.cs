@@ -460,6 +460,23 @@ namespace ShiftJam
             if (wristShare > 0f) _right.hand.rotation = inWorld(Quaternion.Slerp(Quaternion.identity, turn, wristShare)) * _right.hand.rotation;
         }
 
+        /// <summary>D-0268, a two-handed melee grip (the bat): the left hand on the handle at <paramref name="palm"/> (world),
+        /// turned as the right hand is now (fingers and thumb the same way round, so both wrap the handle like a bat
+        /// grip), its elbow out the support way. Blended in by <paramref name="weight"/>; call it after the swing has
+        /// turned the right arm, so the left goes round with it.</summary>
+        public void SecondHandOn(Vector3 palm, float weight, WeaponHoldSettings s)
+        {
+            if (!_left.ok || !_right.ok || weight <= 0f || s == null) return;
+            Vector3 fingers = _right.hand.rotation * _right.fingers, thumb = _right.hand.rotation * _right.thumb;
+            if (fingers.sqrMagnitude < 1e-8f || thumb.sqrMagnitude < 1e-8f) return;
+            Quaternion turn = Quaternion.LookRotation(fingers, thumb) * Quaternion.Inverse(Quaternion.LookRotation(_left.fingers, _left.thumb));
+            // Where the wrist goes so the palm's middle lands on the handle, with the hand turned so.
+            Vector3 palmFromWrist = Quaternion.Inverse(_left.hand.rotation) * (SupportPalm - _left.hand.position);
+            _left.Remember();
+            Bend(_left, palm - turn * palmFromWrist, turn, s.supportElbow, s.forearmRoll, s);
+            _left.Blend(Mathf.Clamp01(weight));
+        }
+
         /// <summary>The free (left) arm on its own, for a throw: its wrist goes to <paramref name="fromShoulder"/> (from
         /// the left shoulder, in the body's own space, world lengths), the elbow points along
         /// <paramref name="elbowWay"/>, and the hand keeps the turn it has. Blended in by <paramref name="weight"/> over

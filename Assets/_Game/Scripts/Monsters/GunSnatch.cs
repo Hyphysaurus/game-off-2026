@@ -77,6 +77,10 @@ namespace ShiftJam
         private Vector3 _frameAt;
         private float _frameSize;
         private float _lift, _liftWant, _liftSpeed;   // D-0259: how far the view has risen to see past something in the way
+        // D-0268: the aim point and the zoom, eased toward where they want to be (so a walking monster does not shake them).
+        private bool _viewEased;
+        private Vector3 _aimNow, _aimSpeed;
+        private float _fovNow, _fovSpeed;
         private static readonly RaycastHit[] ViewHits = new RaycastHit[16];
 
         /// <summary>True while the moment plays (the maker's report and the console can ask).</summary>
@@ -378,6 +382,8 @@ namespace ShiftJam
             _frameSize = Vector3.Distance(gun, mouth) + 2f * _s.frameMargin;
             _viewAt = Time.time; _viewOutAt = -1f;
             _lift = _liftWant = _liftSpeed = 0f;
+            _viewEased = false;
+            _aimSpeed = Vector3.zero; _fovSpeed = 0f;
         }
 
         /// <summary>Turns from the camera's own pose to look at the gun's stretch of floor and zooms to frame it; holds;
@@ -402,11 +408,26 @@ namespace ShiftJam
             {
                 // D-0259: rise past whatever stands in the way of the monster or the gun (the burst toy box's cardboard),
                 // until the gun has gone under the bed (then the bed hides them on purpose: the height is held).
-                if (_viewOutAt < 0f && monster != null) _liftWant = ClearLift(eye, body);
-                _lift = Mathf.SmoothDamp(_lift, _liftWant * w, ref _liftSpeed, _s.viewLiftSeconds, Mathf.Infinity, Time.deltaTime);
+                // D-0268 Steady View: the height only ever rises during the moment (the most it has needed is held, so it
+                // does not step up and down as the monster walks); it settles back only on the turn out.
+                if (_viewOutAt < 0f && monster != null)
+                {
+                    float need = ClearLift(eye, body);
+                    _liftWant = _s.viewSteady ? Mathf.Max(_liftWant, need) : need;
+                }
+                float liftDt = _s.viewSteady ? Time.unscaledDeltaTime : Time.deltaTime;
+                _lift = Mathf.SmoothDamp(_lift, _liftWant * w, ref _liftSpeed, _s.viewLiftSeconds, Mathf.Infinity, liftDt);
                 eye += Vector3.up * _lift;
                 _cam.transform.position = eye;
                 if (monster != null) aim = Vector3.Lerp(_frameAt, body, _s.viewFollow);
+            }
+            if (_s.viewSteady)
+            {
+                // D-0268: the aim point eases toward where it wants to be (real seconds), instead of snapping to the
+                // monster's every step.
+                if (!_viewEased) _aimNow = aim;
+                else _aimNow = Vector3.SmoothDamp(_aimNow, aim, ref _aimSpeed, _s.viewAimSeconds, Mathf.Infinity, Time.unscaledDeltaTime);
+                aim = _aimNow;
             }
             Vector3 to = aim - eye;
             float distance = to.magnitude;
@@ -427,6 +448,14 @@ namespace ShiftJam
                     float need = 2f * Mathf.Max(needV, needHv) / _s.viewKeepShare;
                     frame = Mathf.Max(frame, Mathf.Min(need, 90f));
                 }
+            }
+            if (_s.viewSteady)
+            {
+                // D-0268: the zoom eases too (real seconds), so the framing does not breathe with each step.
+                if (!_viewEased) _fovNow = frame;
+                else _fovNow = Mathf.SmoothDamp(_fovNow, frame, ref _fovSpeed, _s.viewFovSeconds, Mathf.Infinity, Time.unscaledDeltaTime);
+                frame = _fovNow;
+                _viewEased = true;
             }
             _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, frame, w);
         }

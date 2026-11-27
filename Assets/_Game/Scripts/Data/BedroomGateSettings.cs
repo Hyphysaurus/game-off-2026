@@ -113,6 +113,12 @@ namespace ShiftJam
         [Min(0.5f)] public float viewLiftStep = 4f;
         [Tooltip("Seconds it takes to rise or settle to the height it wants.")]
         [Min(0.01f)] public float viewLiftSeconds = 0.25f;
+        [Tooltip("D-0268 (his 26 Nov: \"same with the zone on the monster grabbing the gun\", too jittery): the rise only ever goes up during the moment (the highest it has needed is held, settling back only on the turn out), and the aim point and the zoom ease toward where they want to be, in real seconds. Off = the old view (the rise re-picked every frame, aim and zoom snapped to the monster).")]
+        public bool viewSteady = true;
+        [Tooltip("Seconds the aim point takes to catch up with where it wants to look (Steady View).")]
+        [Min(0.01f)] public float viewAimSeconds = 0.3f;
+        [Tooltip("Seconds the zoom takes to catch up with the framing it wants (Steady View).")]
+        [Min(0.01f)] public float viewFovSeconds = 0.35f;
         [Tooltip("Toy units added round the gun's stretch of floor when framing it.")]
         [Min(0f)] public float frameMargin = 2f;
         [Tooltip("A small light on the gun during the moment (from the view's turn to the drop), so it reads in the dark room: its colour.")]

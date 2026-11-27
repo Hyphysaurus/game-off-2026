@@ -38,6 +38,10 @@ namespace ShiftJam
         [Header("Look")]
         [SerializeField, Tooltip("Blade angle at the top of the windup (pitch, yaw, roll) in the hold frame.")] private Vector3 windupPose = new Vector3(-70f, 40f, 0f);
         [SerializeField, Tooltip("Blade angle at the end of the sweep.")] private Vector3 followPose = new Vector3(60f, -50f, 0f);
+        [SerializeField, Tooltip("D-0268 (the bat: \"two hands\", a baseball grip): the free (left) hand holds the handle too, just below the main hand, and goes round with the swing. Third person only; skipped while the left hand carries something. Off = one hand, as before.")]
+        private bool twoHandGrip;
+        [SerializeField, Min(0f), Tooltip("How far below the main hand the second hand holds, along the handle (metres at scale 1).")]
+        private float secondHandBelow = 0.09f;
         [SerializeField, Tooltip("The whoosh, heard here and by other players (D-0130). Light weapons play it a little higher, heavy ones lower.")] private AudioClip swingClip;
         [SerializeField, Tooltip("The hit, when Resources/MeleeFeel's Feel On is off (on: the feel's own impact sounds by Stuff).")] private AudioClip hitClip;
         [Header("Feel (D-0258; the shared numbers are on Resources/MeleeFeel)")]
@@ -199,6 +203,11 @@ namespace ShiftJam
             _t += deltaTime;
             if (_t >= Total) _t = -1f;
         }
+
+        /// <summary>D-0268: the second hand holds the handle too (Two Hand Grip).</summary>
+        public bool TwoHandGrip => twoHandGrip;
+        /// <summary>D-0268: how far below the main hand the second hand holds, metres at scale 1.</summary>
+        public float SecondHandBelow => secondHandBelow;
 
         public override Quaternion PoseRotation
         {

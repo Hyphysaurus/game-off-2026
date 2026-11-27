@@ -74,6 +74,8 @@ namespace ShiftJam
         [Min(0.3f), Tooltip("How far in front it has pushed in to by the way back, in the player's heights.")] public float shotTo = 1.35f;
         [Tooltip("The camera's height, in the player's heights from the feet.")] public float shotHeight = 0.75f;
         [Tooltip("Where it looks, in the player's heights from the feet (between the face and the star overhead).")] public float lookHeight = 0.95f;
+        [Tooltip("D-0268: the shot is set once at the start (the feet then, not the cheering body), swings in from the camera's still start pose and eases back to the live camera. Off = the old way: it re-aims at the body every frame and blends against the moving camera.")]
+        public bool steadyShot = true;
 
         [Header("The cheer (the body's own Animator)")]
         [Tooltip("The player plays the Cheer state (Funny Characters' Win: both arms up), on foot with empty hands. Needs Land Star Get to have added the state; without it the body is left alone.")]

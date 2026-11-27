@@ -738,8 +738,19 @@ namespace ShiftJam
                 // the palm with the hand standing still).
                 _armAim.Swing(w.PoseRotation, _hold.swingWrist);
                 Quaternion held = _hand.rotation * HoldTurn(w);
-                w.transform.SetPositionAndRotation(HandPoint(_armAim.InHand(HoldCentre(w))) + held * (w.HandOffset * s), held);
+                Vector3 gripAt = HandPoint(_armAim.InHand(HoldCentre(w)));
+                w.transform.SetPositionAndRotation(gripAt + held * (w.HandOffset * s), held);
                 CloseFingers(w, false);
+                // D-0268: a two-handed melee weapon (the bat) has the left hand on the handle just below the right,
+                // unless that hand carries something.
+                bool leftBusy = carrier != null && ((carrier.Held != null && carrier.InLeftHand) || carrier.ToolUp);
+                if (w is MeleeWeapon twoHands && twoHands.TwoHandGrip && _armAim.FreeArm && !leftBusy)
+                {
+                    float closed = Mathf.SmoothStep(0f, 1f, _grip);
+                    _armAim.SecondHandOn(gripAt - w.transform.forward * (twoHands.SecondHandBelow * s), closed, _hold);
+                    Vector3 curl = w.HandleCurl(_hold);
+                    _support.Close(closed, curl.x, curl.y, curl.z);
+                }
                 return;
             }
             // No humanoid arm.

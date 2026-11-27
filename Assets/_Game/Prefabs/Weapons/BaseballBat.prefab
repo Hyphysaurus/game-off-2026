@@ -98,7 +98,7 @@ MonoBehaviour:
   sightFieldOfView: 0
   sightDistance: 0
   reticle: {fileID: 0}
-  icon: {fileID: 0}
+  icon: {fileID: 2800000, guid: 2d7ca60995b534d49b91b983f64f9af6, type: 3}
   worn: 0
   moveSpeed: 1
   windup: 0.16
@@ -114,8 +114,10 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  windupPose: {x: -55, y: 80, z: 0}
-  followPose: {x: 25, y: -85, z: 0}
+  windupPose: {x: 0, y: 80, z: 0}
+  followPose: {x: -40, y: -100, z: 0}
+  twoHandGrip: 1
+  secondHandBelow: 0.09
   swingClip: {fileID: 8300000, guid: e411ac92fa784ed4ea3245dbd6dec6ef, type: 3}
   hitClip: {fileID: 0}
   weight: 1

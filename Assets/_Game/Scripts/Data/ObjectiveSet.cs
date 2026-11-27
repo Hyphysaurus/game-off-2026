@@ -210,6 +210,8 @@ namespace ShiftJam
         public string unknownWord = "???";
         [Tooltip("Ticked: a zone not visited yet shows the Unknown Word as its name too. Unticked: its name shows, its stars say the Unknown Word.")]
         public bool hideUnvisitedNames;
+        [Tooltip("D-0268 (his 26 Nov: \"almost all of the text in the log here should be hidden except for the current or ROOT objectives\"): the chart shows only the root goal (Goal, at the top) and the step to do now (under its zone's name). Done and later steps, the stars and the other zones are hidden. Unticked = the full chart (every zone's steps, ticks and stars).")]
+        public bool chartCurrentOnly = true;
         [Tooltip("The pause menu's slab that opens the chart. Its second line is the End Card Format (stars held of all).")] public string chartSlabWords = "Sticker Chart";
         [Tooltip("Where that slab sits on the pause menu's model, metres up from the menu's middle (Resume is at 0.24, the slabs 0.16 apart).")]
         public float chartSlabUp = 0.40f;

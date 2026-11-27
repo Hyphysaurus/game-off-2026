@@ -22,6 +22,8 @@ namespace ShiftJam
     /// One for the whole game, made at the first scene and kept across loads; built in code like the other HUDs. Its
     /// parts are made once and only filled and placed when it opens or something changes while it is open: nothing is
     /// made or allocated per frame. Words: Resources/ObjectiveSet. OFF SWITCH: ObjectiveSet > Chart On.
+    /// CURRENT ONLY (D-0268, ObjectiveSet > Chart Current Only, on by default): just the root goal and the step to do now
+    /// under its zone's name; the done and later steps, the stars, the star counts and the other zones are hidden.
     /// The heading carries the IconSet's sticker-chart icon on its left (D-0226; none without it).
     /// THE PIXEL LOOK (D-0243, PixelKit > Pixel On), his mockup's chart: a pink-framed pixel panel; the heading in big pink
     /// pixel capitals after the sticker-chart icon, the gold star and the total at the right; each zone's name in cream
@@ -98,7 +100,8 @@ namespace ShiftJam
         private RectTransform _canvasRt, _panel, _content, _hintRt, _totalIcon;
         private CanvasGroup _group;
         private Image _dim;
-        private TextMeshProUGUI _title, _total, _hint;
+        private TextMeshProUGUI _title, _total, _hint, _goal;
+        private RectTransform _goalRt;   // D-0268 Current Only: the root goal's line, at the top of the rows
         private ZoneView[] _zones = new ZoneView[0];
         private TMP_FontAsset _font;
         private bool _built, _peeking, _page;
@@ -233,6 +236,10 @@ namespace ShiftJam
             _title.text = set.chartTitle;
             _total.text = Objectives.Format(set.counterFormat, Objectives.StarCount, Objectives.StarTotal);
             PlaceTotalIcon();
+            // D-0268 Current Only: the root goal and the step to do now; no stars, no other zones, no done or later steps.
+            bool currentOnly = set.chartCurrentOnly;
+            _total.gameObject.SetActive(!currentOnly);
+            _totalIcon.gameObject.SetActive(!currentOnly);
             string unknown = string.IsNullOrEmpty(set.unknownWord) ? "???" : set.unknownWord;
             int current = Objectives.CurrentZone, step = Objectives.CurrentStepIndex;
             float columnWide = (Wide - _pad * 2f - ColumnGap) * 0.5f;
@@ -241,8 +248,16 @@ namespace ShiftJam
             Color nowStep = _pixel ? PixelKit.Cyan : Label, doneStep = _pixel ? PixelKit.QuietText : new Color(Ink.r, Ink.g, Ink.b, DoneFade);
             Color gotStar = _pixel ? PixelKit.Gold : Ink, seenStar = _pixel ? PixelKit.Lilac : new Color(Ink.r, Ink.g, Ink.b, UnheldFade);
 
+            ZoneView nowZone = null;   // Current Only: the zone row holding the step to do now (none when all are done)
+            if (currentOnly)
+                foreach (ZoneView zv in _zones)
+                    foreach (StepView sv in zv.steps)
+                        if (sv.step == step && step >= 0) nowZone = zv;
+
             foreach (ZoneView zv in _zones)
             {
+                zv.rt.gameObject.SetActive(!currentOnly || zv == nowZone);
+                if (currentOnly && zv != nowZone) { zv.high = 0f; continue; }
                 ChartZone zone = Objectives.ZoneAt(zv.zone);
                 bool visited = Objectives.ZoneVisited(zv.zone);
                 string shown = zone != null ? (string.IsNullOrWhiteSpace(zone.title) ? zone.room : zone.title) : "";
@@ -250,19 +265,20 @@ namespace ShiftJam
                 zv.name.color = visited ? named : unnamed;
                 int held = Objectives.ZoneStarCount(zv.zone, out int total);
                 zv.count.text = Objectives.Format(set.counterFormat, held, total);
-                zv.countIcon.gameObject.SetActive(total > 0);
-                zv.count.gameObject.SetActive(total > 0);
+                zv.countIcon.gameObject.SetActive(total > 0 && !currentOnly);
+                zv.count.gameObject.SetActive(total > 0 && !currentOnly);
                 float countWide = zv.count.GetPreferredValues(zv.count.text, columnWide * 0.25f, 0f).x;
                 zv.countIcon.anchoredPosition = new Vector2(-countWide - 6f - _countIcon * 0.5f, -_zoneHigh * 0.5f);
                 if (_pixel) zv.countIcon.anchoredPosition = new Vector2(Mathf.Round(zv.countIcon.anchoredPosition.x), zv.countIcon.anchoredPosition.y);
                 zv.band.gameObject.SetActive(zv.zone == current);
 
-                zv.showSteps = visited && zv.steps.Length > 0;
+                zv.showSteps = (visited || currentOnly) && zv.steps.Length > 0;
                 float y = _zoneHigh + ItemGap;
                 foreach (StepView sv in zv.steps)
                 {
-                    sv.rt.gameObject.SetActive(zv.showSteps);
-                    if (!zv.showSteps) continue;
+                    bool shownStep = zv.showSteps && (!currentOnly || sv.step == step);
+                    sv.rt.gameObject.SetActive(shownStep);
+                    if (!shownStep) continue;
                     ObjectiveStep s = Objectives.StepAt(sv.step);
                     bool done = Objectives.StepDoneAt(sv.step), now = sv.step == step;
                     sv.tick.enabled = done;
@@ -284,6 +300,8 @@ namespace ShiftJam
                 bool any = false;
                 foreach (StarView st in zv.stars)
                 {
+                    st.rt.gameObject.SetActive(!currentOnly);
+                    if (currentOnly) continue;
                     ObjectiveStar star = Objectives.StarAt(st.star);
                     bool got = Objectives.StarHeldAt(st.star);
                     st.text.text = got || visited ? (star != null ? star.title : "") : unknown;
@@ -307,6 +325,21 @@ namespace ShiftJam
                 zv.band.sizeDelta = new Vector2(columnWide + BandPad * 2f, _zoneHigh);
             }
 
+            // Current Only: the root goal's line across the top, the one zone row under it.
+            float goalHigh = 0f;
+            string goalWords = currentOnly ? Objectives.Goal : null;
+            bool goalShown = !string.IsNullOrWhiteSpace(goalWords);
+            _goalRt.gameObject.SetActive(goalShown);
+            if (goalShown)
+            {
+                _goal.text = goalWords;
+                _goal.color = named;
+                goalHigh = Mathf.Max(_zoneHigh, _goal.GetPreferredValues(goalWords, Wide - _pad * 2f, 0f).y);
+                if (_pixel) goalHigh = Mathf.Ceil(goalHigh);
+                _goalRt.sizeDelta = new Vector2(Wide - _pad * 2f, goalHigh);
+                _goalRt.anchoredPosition = new Vector2(_pad, -(_pad + _titleHigh + _titleGap));
+            }
+
             // Two columns, in order: the split that leaves the taller column shortest.
             int n = _zones.Length, split = n;
             float best = float.MaxValue, all = 0f;
@@ -320,6 +353,18 @@ namespace ShiftJam
                 if (tallest < best - 0.5f) { best = tallest; split = k; }
             }
             float colY = 0f, height = 0f;
+            if (currentOnly)
+            {
+                // One column: the goal, then the step's zone row (when a step is left).
+                height = goalHigh;
+                if (nowZone != null)
+                {
+                    float rowTop = goalShown ? goalHigh + ZoneGap : 0f;
+                    nowZone.rt.anchoredPosition = new Vector2(0f, -rowTop);
+                    height = rowTop + nowZone.high;
+                }
+                n = 0;   // the columns below are skipped
+            }
             for (int i = 0; i < n; i++)
             {
                 if (i == split) colY = 0f;
@@ -429,6 +474,12 @@ namespace ShiftJam
             _total.alignment = TextAlignmentOptions.MidlineRight;
             _totalIcon = BuildUiKit.Rect("Star", _panel, topRight, topRight, middle, Vector2.zero, new Vector2(_totalIconSize, _totalIconSize));
             MakeStar(_totalIcon, true);
+
+            _goalRt = BuildUiKit.Rect("Goal", _panel, topLeft, topLeft, topLeft, new Vector2(_pad, -(_pad + _titleHigh + _titleGap)), new Vector2(Wide - _pad * 2f, _zoneHigh));
+            _goal = Text(_goalRt, ZoneLetters, _pixel ? PixelKit.Cream : Ink, FontStyles.Bold);
+            _goal.alignment = TextAlignmentOptions.TopLeft;
+            _goal.textWrappingMode = TextWrappingModes.Normal;
+            _goalRt.gameObject.SetActive(false);
 
             _content = BuildUiKit.Rect("Rows", _panel, topLeft, topLeft, topLeft, new Vector2(_pad, -(_pad + _titleHigh + _titleGap)), new Vector2(Wide - _pad * 2f, 100f));
 

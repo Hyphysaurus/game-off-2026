@@ -4818,3 +4818,10 @@
   Resources/WallArt (picture, place, wall's way, width, depth) as a URP decal under Room/WallArt with its own material
   in Art/WallArt, replacing the last run's; the first run made the asset with his graffiti SHIFT over the bed (same
   spot and size) and removed the hand-placed one.
+- **D-0268 also: the stamina wheel is a toy wind-up key** (his "make our stamina wheel a bit more personalized to our
+  game", his pick of Claude's options). StaminaWheel draws a 22-px brass key in code (Ink outline, PixelKit gold, shine
+  and shade; two lobes on a hub, a collar, a stem), same place and fade rules as the ring; the lobes' window fills from
+  the bottom a pixel row at a time with stamina (green; red and flashing when low or worn out); seen from the side it
+  turns in 8 redrawn steps: winds at 1 turn/s with a click a step (CasePortman UI Clicked_In_08, 0.25) while refilling,
+  unwinds slowly while used; worn out it rattles 0.6 s by whole pixels. StaminaSettings > Wind-up key (Key On off =
+  the old ring). A full refill is ~24 clicks: lower Wind Turns or Click Volume if busy. Built by a subagent. **NOT PLAYED.**

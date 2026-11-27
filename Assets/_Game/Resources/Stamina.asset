@@ -33,3 +33,4 @@ MonoBehaviour:
   wheelColour: {r: 0.44705883, g: 0.9411765, b: 0.5411765, a: 1}
   lowColour: {r: 1, g: 0.22, b: 0.3, a: 1}
   flashes: 5
+  clickClip: {fileID: 8300000, guid: 3f4dfffb6fa045e4b8784d3a00f6b198, type: 3}

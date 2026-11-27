@@ -7,7 +7,7 @@ namespace ShiftJam
     /// tune); without one these defaults play. Sprinting and gliding use it up; it comes back a moment after the last use.
     /// Run it down to nothing and the toy is worn out (the Zelda rule): no sprint, and no paper plane, until it is full
     /// again. Everything is a share of the meter, so the toy and the kid use it the same. The wheel beside the player shows
-    /// it only while it is not full.
+    /// it only while it is not full (a toy wind-up key since D-0268).
     /// </summary>
     [CreateAssetMenu(menuName = "Shift Jam/Stamina Settings", fileName = "Stamina")]
     public sealed class StaminaSettings : ScriptableObject
@@ -64,6 +64,30 @@ namespace ShiftJam
         public Color lowColour = new Color(1f, 0.22f, 0.3f);
         [Min(0.5f), Tooltip("Flashes a second when low or worn out.")]
         public float flashes = 5f;
+
+        [Header("Wind-up key (D-0268)")]
+        [Tooltip("The wheel is a toy's wind-up key: its bow fills with stamina, it winds (clicking) while stamina comes back, unwinds slowly while it is used, and rattles when worn out. Unticked: the old green ring (D-0257).")]
+        public bool keyOn = true;
+        [Range(4, 16), Tooltip("Pictures in one full turn of the key (8 = a step every eighth of a turn). Each step is a redrawn pixel picture, not a smooth spin.")]
+        public int keySteps = 8;
+        [Min(0f), Tooltip("Turns a second while stamina comes back (1 with 8 steps = 8 clicks a second).")]
+        public float windTurns = 1f;
+        [Min(0f), Tooltip("Turns a second the other way while stamina is being used (slow: the spring letting go).")]
+        public float unwindTurns = 0.25f;
+        [Tooltip("A small click at each winding step. Unticked: the key winds silently.")]
+        public bool clickOn = true;
+        [Tooltip("The winding click (CasePortman UI Clicked_In_08). None = silent.")]
+        public AudioClip clickClip;
+        [Range(0f, 1f), Tooltip("How loud the winding click is.")]
+        public float clickVolume = 0.25f;
+        [Tooltip("When stamina runs out the key shakes for a moment. Unticked: no shake (it still flashes red).")]
+        public bool rattleOn = true;
+        [Min(0f), Tooltip("Seconds the key shakes when stamina runs out.")]
+        public float rattleSeconds = 0.6f;
+        [Range(1, 3), Tooltip("How far the key shakes, in key pixels.")]
+        public int rattlePixels = 1;
+        [Tooltip("The key's tint on its red flashes while worn out (multiplies the brass).")]
+        public Color tiredKeyTint = new Color(1f, 0.45f, 0.45f);
 
         private static StaminaSettings _loaded;
 

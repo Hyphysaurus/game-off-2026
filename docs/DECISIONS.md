@@ -4804,3 +4804,11 @@
   through the hallway's Lost_Wooden_Rocket_01; the tunnel's wall along R3's south wall; the top car touching its wall).
   Built by a subagent (cut off once by the usage limit, resumed lean), compiled outside, landed, maker run, saved.
   Not built: the jump, banked turns, a dark tunnel. **NOT PLAYED.**
+
+- **D-0267 (26 Nov 2026, 16:5x) No shifting online yet; the snatch line; three red hearts.** His "no shifting in
+  multiplayer YET": ShiftSettings > Shift Online (off) — in an online party the Shift key and every core refuse with
+  "No shifting online yet" (ShiftCharge, ShiftSource). His "its not obvious its a gun.. so the toast shouldnt say Hey my
+  dart gun just what the heck a monster?!": BedroomGateSettings > Snatch Line "What the heck... a monster?!". His "the
+  hearts should only show the three red hearts for now": the shield is off for now (new Resources/PlayerHealth, a copy
+  of the defaults with Shield Max 0: hits go straight to the hearts; hiding the hearts but keeping the shield would
+  soak hits invisibly). **NOT PLAYED.**

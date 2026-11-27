@@ -200,6 +200,7 @@ namespace ShiftJam
         {
             Shifter shifter = who.Shifter;
             if (shifter == null || shifter.Shifting) return;
+            if (shifter.Settings != null && shifter.Settings.HeldOnline) { GameEvents.RaiseUseRefused(who, shifter.Settings.notOnlineWords); return; }   // D-0267
             if (!Usable)
             {
                 GameEvents.RaiseUseRefused(who, Spent ? spentPrompt : dormantPrompt);

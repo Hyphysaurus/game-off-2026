@@ -28,5 +28,14 @@ namespace ShiftJam
         public bool wakingRefills = true;
         [Tooltip("A gold star also fills the carried charge. Off (D-0261): the charge comes from cores and fall resets only, so a shift away from a core is a choice.")]
         public bool starsRefillCharge = false;
+
+        [Header("Online (D-0267)")]
+        [Tooltip("His 26 Nov: \"no shifting in multiplayer YET\". Off: in an online party nobody shifts: the Shift key and every core say Not Online words and do nothing. On = shifting online as before.")]
+        public bool shiftOnline = false;
+        [Tooltip("What a refused shift says online.")]
+        public string notOnlineWords = "No shifting online yet";
+
+        /// <summary>Shifting is held back now: in an online party with Shift Online off.</summary>
+        public bool HeldOnline => !shiftOnline && NetSession.InParty;
     }
 }

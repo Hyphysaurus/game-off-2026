@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbef353d4583ce499741166efa90775, type: 3}
+  m_Name: PlayerHealth
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PlayerHealthSettings
+  maxHealth: 100
+  invulnerability: 0.1
+  respawnProtection: 2
+  skipAfter: 0.6
+  restock: 1
+  shieldMax: 0
+  shieldDelay: 4
+  shieldRate: 25
+  hudCorner: {x: 1, y: 0}
+  hudOffset: {x: -40, y: 40}
+  barWidth: 320
+  barHeight: 16
+  healthColor: {r: 1, g: 0.42, b: 0.3, a: 1}
+  shieldColor: {r: 0.35, g: 0.85, b: 1, a: 1}
+  lowHealthShare: 0.3

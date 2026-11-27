@@ -28,7 +28,7 @@ MonoBehaviour:
   openTitle: 
   snatchOn: 1
   snatchKey: bedroom:gun-snatched
-  snatchLine: Hey! My dart gun!
+  snatchLine: What the heck... a monster?!
   startDelay: 0.4
   watchRadius: 170
   runSpeed: 10
@@ -42,6 +42,12 @@ MonoBehaviour:
   turnOutSeconds: 0.45
   frameShare: 0.6
   minFov: 8
+  viewKeepsMonster: 1
+  viewFollow: 0.5
+  viewKeepShare: 0.75
+  viewLiftMost: 40
+  viewLiftStep: 4
+  viewLiftSeconds: 0.25
   frameMargin: 2
   gunLightColour: {r: 1, g: 0.85, b: 0.6, a: 1}
   gunLightIntensity: 6
@@ -51,12 +57,46 @@ MonoBehaviour:
   glintColour: {r: 2.4, g: 2, b: 1.2, a: 1}
   glintFillSeconds: 0.25
   glintDrainSeconds: 1.2
+  glintIdlePeak: 0.45
+  glintIdleEvery: 2.2
+  glintIdleSeconds: 0.7
+  lampUnderBed: 1
+  lampScale: 0.4
+  lampMinIn: 6
+  lampGunClear: 6
+  lampStarRange: 30
+  lampSweepRange: 130
+  shadeOn: 1
+  shadeStrength: 1
+  shadeHeight: 10
+  shadeFade: 0.35
+  skirtOn: 1
+  skirtMouthHalf: 8
+  skirtGunRoom: 4
+  skirtOut: 0.4
+  skirtTop: 10.5
+  skirtHem: 0.4
+  skirtCell: 2.5
+  skirtTint: {r: 0.55, g: 0.5, b: 0.75, a: 1}
+  ammoGlint: 1
+  ammoGlow: {r: 1.2, g: 0.95, b: 0.45, a: 1}
+  ammoIdlePeak: 0.45
+  ammoIdleEvery: 2.6
+  ammoIdleSeconds: 0.8
+  planeOnBed: 1
+  planeIn: 10
+  planeGlow: {r: 0.9, g: 1.1, b: 1.4, a: 1}
+  planeIdlePeak: 0.5
+  planeIdleEvery: 3
+  planeIdleSeconds: 0.9
   gunOut: 10
   pickupGridStep: 3
   pickupLaneClear: 8
   pickupMonsterClear: 4
   pickupThingsClear: 5
   pickupHeadroom: 3
+  pickupNearMouth: 1
+  pickupMinIn: 10
   gunStepId: under-bed
   gunStepText: Find what's under the bed
   gateStepId: knock-out

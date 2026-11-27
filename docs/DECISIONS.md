@@ -4784,3 +4784,23 @@
   - **Fix seen in his 15:37 take:** the realization line ("Wait... I can feel it buzzing in me...") talked over "Did
     I just... transform?!": waking the box's core fills the charge (D-0261) before the grow. It now waits until the first
     shift has happened (ShiftMoments.Realize).
+
+- **D-0265 (26 Nov 2026, 16:3x) The Stairway Run: the fall to the living room is the route.** His: keep the SHINY!
+  slow-mo that made him miss the sprint gap and glide down ("an AWESOME diegetic mistake"); "a race track from where we
+  land in the living room that runs up the staircase where halfway ... another hole in the wall connects back to the
+  rest of the hallway"; two-way; "a car parked at the top section" locked until the run is done; monsters at the
+  landing, on the road, in the flat zone and the hallway; "RUN MONSTERS ON THE ROADWAY" with pickups that mend the car.
+  Maker: Shift Jam > House > Land Stairway Run (D-0265), all under Room/StairwayRun (D-0265); Resources/StairwayRun.
+  The sprint gap is at x 68-73.5 (not 230). Built (from the maker's report): a Playroom pillow landing at (232, -155,
+  -228) + CP_Landing; baby gates closing the kitchen/dining and the front-door hall; the Expressway's toy track from
+  (190, z -112) north, onto z 30, up the stairs at their own 31.8 deg (sticky track: the car holds top speed), a landing
+  at y -86 (steps 12-17 lowered), 3 boost arrows, 6 repair hearts, CP_TrackStart and CP_Halfway; a lit mouse hole in
+  the north wall (x 417-437) into a 39-piece tunnel under the house (y -27..-16) round to the hallway's tall end, out
+  through its west wall at (240, 0, -180); the bottom car CyberCar14 at the track start, the top car CyberCar09 on the
+  tall end's floor LOCKED ("Not yet") until "stairway:climbed" (a trigger at the tunnel's mouth, driving or walking
+  east); 11 monsters (couch: 2 slimes + turtle; road slime; landing Beholder; tunnel slime + turtle; hallway slime; tall
+  end blue slime; flat zone slime + starfish kept to the lane by a body-wide strip). 13 "NOT clear" in the report (gate
+  posts touching skirting; a gate wall through the Tan Splinter's sandbag: the kitchen fight is now walled off; OffRamp_60
+  through the hallway's Lost_Wooden_Rocket_01; the tunnel's wall along R3's south wall; the top car touching its wall).
+  Built by a subagent (cut off once by the usage limit, resumed lean), compiled outside, landed, maker run, saved.
+  Not built: the jump, banked turns, a dark tunnel. **NOT PLAYED.**

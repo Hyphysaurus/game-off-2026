@@ -76,6 +76,7 @@ namespace ShiftJam
 
         public string PromptFor(Interactor who)
         {
+            if (!isActiveAndEnabled) return null;   // switched off (D-0265: the Stairway Run's locked car says why itself)
             if (Occupied || _car.Occupied || who == null || GameMode.Current != GameMode.Mode.Play) return null;   // the car's own Occupied: a rival has it
             if (TakenOnline) return "Taken";   // another player is driving it (D-0116)
             if (_car.Wrecked) return "Wrecked";
@@ -87,6 +88,7 @@ namespace ShiftJam
 
         public void Interact(Interactor who)
         {
+            if (!isActiveAndEnabled) return;
             if (Occupied || _car.Occupied || who == null || _car.Wrecked || TooBig(who) || GameMode.Current != GameMode.Mode.Play || TakenOnline) return;
             var carrier = who.GetComponent<Carrier>();
             if (carrier != null && carrier.Held != null) return;

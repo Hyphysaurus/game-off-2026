@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20ea7006adda4104c810cf3c11a73b17, type: 3}
+  m_Name: StairwayRun
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StairwaySettings
+  on: 1
+  landing: 1
+  blockers: 1
+  track: 1
+  boosts: 1
+  repairs: 1
+  cars: 1
+  monsters: 1
+  hallMonsters: 1
+  climbedKey: stairway:climbed
+  stairLaneZ: 30
+  stairClear: 1.5
+  tunnelClimb: 25
+  bottomCar: CyberCar14
+  topCar: CyberCar09
+  monsterScale: 1.8
+  lockedPrompt: Not yet
+  lockedLine: Locked. Drive up from the living room first.
+  climbedLine: Made it up! The car up here is free now.

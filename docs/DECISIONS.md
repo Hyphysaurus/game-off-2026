@@ -4836,3 +4836,12 @@
   hand on the handle under the right), a level swing (windup 0,80,0 -> follow -40,-100,0); Shift Jam > Combat > Fit Bat
   Two Hands (D-0268) writes the prefab. Unchecked: the bat's +Z being its tip (if the hands come out the wrong way round,
   flip Second Hand Below). Built by a subagent. **NOT PLAYED.**
+- **D-0265 update (26 Nov 2026, 17:1x):** his "maybe the raceway goes all the way to the top", "we need an ammo box
+  down there, some aerial boosters", the stuck kid (no core downstairs) and "the Tan Splinter ... we dont need that just
+  yet", "add some loops, bends, obstacles". The maker now: the track all the way up (y -26 at x 480; all 21 steps kept;
+  CP_StairTop), the lit mouse hole at the top in the stairwell's east wall (x 484, z 22.5-37.5) into the tunnel (41
+  pieces, round north and west at y -26 to the hallway's tall end); 1 S-bend on the floor leg; 3 book obstacles on the
+  tunnel road; 8 repair hearts; Core_Landing (Toggle, awake) and LandingAmmo by the cushion; 3 glide rings on the way
+  down from the sprint gap; the Tan Splinter switched off (StairwayRun > Tan Splinter Off). Not built (the agent was cut
+  off by the credit limit): a loop-the-loop, and the "Jump! Open the plane!" fall prompt. Maker split into
+  StairwayRun/StairwayTop/StairwayHelpers. **NOT PLAYED.**

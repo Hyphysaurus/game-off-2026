@@ -15,19 +15,21 @@ namespace ShiftJam
     ///   kitchen and dining nook (x 485) and the front-door hall (x 30..140, z -60), so the open floor is the couch, the
     ///   stairs and the car;
     /// - a car parked on the track's start by the couch, and the playroom's orange toy track (the Expressway's pieces)
-    ///   from there up the 21 stairs on one steady grade (eased in and out), to a landing halfway up; boost arrows on the
-    ///   steep part, repair hearts along the road, checkpoints at the start and the landing;
-    /// - a lit mouse hole in the stairs' north wall at the landing, and a tunnel through the ground and the gap under the
-    ///   hallway floor that climbs and comes out through the tall end's west wall, onto the tall end's floor (grow, the
-    ///   shelf, the exit door as before);
+    ///   from there up all 21 stairs on one steady grade (eased in and out) to the top step (his 26 Nov: the old halfway
+    ///   landing looked like a dead end); boost arrows on the steep part, repair hearts up the climb, checkpoints at the
+    ///   start and on the top step (CP_StairTop), a Beholder on the top step beside the road;
+    /// - a lit mouse hole in the stairwell's east wall at the top (StairwayTop), and a tunnel from it through the gap
+    ///   under the floors, level at Top Road Y, that comes out through the tall end's west wall, onto the tall end's floor
+    ///   (grow, the shelf, the exit door as before);
+    /// - by the landing cushion (StairwayHelpers): a Toggle shift core (awake, never spent), an ammo box, and glide boost
+    ///   rings on the way down from the sprint gap; the Tan Splinter switched off for now (Tan Splinter Off);
     /// - a second car parked at the tall end, locked (StairwayCarLock) until the run up has been done once on this save
     ///   (StairwayClimbed at the tunnel's top: "stairway:climbed"), then the ride back down;
     /// - Roam monsters (the Monsters prefabs) round the couch, on the road, on the landing, in the hallway and in its
     ///   Flat Zone (kept on the lane's line by a thin cave strip).
     /// Things it changes outside its root (each written in the report, each put back by the next run before it builds):
-    /// the stairs' baby gate swung open, steps under the landing lowered (hidden, a lower block in their place), the north
-    /// wall's modules round the hole and the tall end's west wall swapped for copies with a hole, furniture standing in
-    /// the road hidden. Settings: Resources/StairwayRun (StairwaySettings). Menu: Shift Jam / House / Land Stairway Run.
+    /// the stairs' baby gate swung open, the stairwell's east wall and the tall end's west wall swapped for copies with a
+    /// hole, furniture and hallway dressing (the wooden rocket) standing in the road hidden, the Tan Splinter switched off. Settings: Resources/StairwayRun (StairwaySettings). Menu: Shift Jam / House / Land Stairway Run.
     /// </summary>
     public static partial class CourseBuilder
     {
@@ -57,6 +59,14 @@ namespace ShiftJam
                 All.Add(p); if (Tunnel) Enclosed.Add(p);
                 At += turn * Vector3.forward * length; Length += length;
                 return p;
+            }
+
+            /// <summary>One of the Expressway's 45 degree corners, flat.</summary>
+            public void Bend(bool left, string label)
+            {
+                var p = XwCurve(Kit, Parent, label + "_" + (_n++), ref At, ref Heading, !left);
+                All.Add(p); if (Tunnel) Enclosed.Add(p);
+                Length += XwRadius * 45f * Mathf.Deg2Rad;
             }
 
             /// <summary>A long flat run cut into pieces of at most 30.</summary>
@@ -158,7 +168,7 @@ namespace ShiftJam
 
             // ---- 2/3. the track: the couch to the stairs, up them, the landing, the hole, the tunnel, the tall end ----
             XwKit kit = null; float deck = 0f;
-            Vector3 hole = Vector3.zero; float landingY = 0f, holeX0 = 0f, holeX1 = 0f;
+            float landingY = 0f;
             Vector3 bottomCarAt = new Vector3(190f, DownFloor, -100f);
             var repairSpots = new List<(Vector3 at, Vector3 dir)>(); var boostSpots = new List<(Vector3 at, Quaternion turn)>();
             var roadMonsters = new List<(string piece, string name, Vector3 at, Bounds cave)>();
@@ -183,8 +193,24 @@ namespace ShiftJam
                 path.At = new Vector3(190f, DownFloor + 0.01f, zStart - ramp); path.Heading = Vector3.forward;
                 path.Straight(ramp, -Mathf.Asin(Mathf.Clamp01((roadF - DownFloor) / ramp)) * Mathf.Rad2Deg, "OnRamp");
                 bottomCarAt = new Vector3(190f, roadF + 0.02f, zStart + 10f);
+                // S-bends on the floor leg (his 26 Nov: "feel free to add some loops, bends"): each a 45 degree corner one way
+                // and one back, the road stepping sideways by 2 R (1 - cos 45) over 2 R sin 45 of the leg
+                float sForward = 2f * XwRadius * Mathf.Sin(45f * Mathf.Deg2Rad), legLeft = (z - XwRadius) - path.At.z;
+                int bends = Mathf.Max(0, s.floorBends);
+                Vector3 heartAt = new Vector3(190f, roadF, (zStart + z - XwRadius) * 0.5f + 15f);
+                if (bends > 0 && s.bendsFrom + bends * sForward > legLeft - 1f) { SRep.Add($"NOT made: {bends} S-bends on the floor leg ({legLeft:F0} long, each takes {sForward:F1} after Bends From {s.bendsFrom}); fewer fit"); bends = 0; }
+                if (bends > 0)
+                {
+                    path.Run(s.bendsFrom, "Floor");
+                    for (int k = 0; k < bends; k++)
+                    {
+                        bool left = k % 2 == 0;
+                        path.Bend(left, "SBend"); if (k == 0) heartAt = path.At; path.Bend(!left, "SBend");
+                    }
+                    Log.AppendLine($"2. {bends} S-bend(s) on the floor leg from z {zStart + s.bendsFrom:F0}, the road coming out at x {path.At.x:F1}");
+                }
                 path.Run((z - XwRadius) - path.At.z, "Floor");
-                repairSpots.Add((new Vector3(190f, roadF, (zStart + z - XwRadius) * 0.5f + 15f), Vector3.forward));
+                repairSpots.Add((heartAt, Vector3.forward));
                 roadMonsters.Add(("SlimeMonster", "Road_Slime", new Vector3(190f, roadF, -40f), StripAlong(new Vector3(190f, roadF, -70f), new Vector3(190f, roadF, -15f), 4f)));
                 path.Turn(false, "FloorTurn");
                 // b: up the stairs. The steady part's underside runs over the steps' front edges plus Stair Clear
@@ -193,44 +219,39 @@ namespace ShiftJam
                 float footX = StairX0 - StairRun;   // the line through the steps' front edges meets the floor here
                 float steadyFrom = footX + (easeRise - s.stairClear + (roadF - DownFloor - deck)) / tan;
                 path.Run(steadyFrom - easeRun - path.At.x, "Foot");
-                landingY = DownFloor + 74f;   // halfway up the stairs' 130, about the step 11 the hole is cut beside
+                // the whole stairs (his 26 Nov: the halfway landing with the steps going on above it looked like a dead
+                // end): one steady climb to Top Road Y, the tunnel's own height, so the road needs no climb behind the hole
                 path.Sticky = true;
-                var steady = path.Climb(landingY - path.At.y, stairDeg, "Stairs");
+                var steady = path.Climb(s.topRoadY - path.At.y, stairDeg, "Stairs");
                 path.Sticky = false;
                 landingY = path.At.y;
-                foreach (var f in new[] { 0.3f, 0.7f })
-                {
-                    float total = steady.Sum(p => p.Boxes[0].half.z * 2f), want = total * f; XwPiece on = steady[0]; float into = want;
-                    foreach (var p in steady) { float len = p.Boxes[0].half.z * 2f; if (into <= len) { on = p; break; } into -= len; }
-                    var bx = on.Boxes[0]; Vector3 start = bx.centre - bx.turn * new Vector3(0f, bx.half.y - (kit.Shape.Depth * XwScale - 0.15f), bx.half.z);
-                    boostSpots.Add((start + bx.turn * Vector3.forward * into, bx.turn));
-                }
-                float xb = path.At.x;
-                Checkpoint("CP_Halfway", root, new Vector3(xb + 4f, landingY + 2f, z), new Vector3(8f, 4f, 12f));
-                path.Straight(10f, 0f, "Landing");
-                float xt = path.At.x;
-                repairSpots.Add((new Vector3(xb + 5f, landingY, z + 3f), Vector3.right));
-                roadMonsters.Add(("BeholderMonster", "Landing_Beholder", new Vector3(xt + 12f, landingY, z + 14f), BoxXZ(xb + 2f, xt + 30f, z - 4f, DownZ1 - 4f, landingY)));
-                Log.AppendLine($"2. track: on the floor from (190, {zStart}) north, turned onto z {z}, the steady grade {stairDeg:F1} deg (the stairs' own: rise {rise:F2} a step over {StairRun}) from x {steadyFrom:F1}, eased in and out over {EaseLength} pieces, sticky (StickyTrack); the landing at y {landingY:F1}, x {xb:F1}..{xt + 41f:F1}");
-                // c: on the landing a left turn north through the wall; the hole is where the turn crosses the wall's face
-                holeX0 = xt + XwRadius - kit.Half - 6f; holeX1 = xt + XwRadius + kit.Half + 3f;
-                path.Turn(true, "HoleTurn");
-                hole = new Vector3((holeX0 + holeX1) * 0.5f, landingY, DownZ1);
-                // d: the tunnel. Round to the west behind the wall, climbing west under the garden to the void under the
-                // floors, south under the bedroom and the hallway (clear of its pits), east and up to the tall end's west wall
+                foreach (var f in s.stairBoosts ?? new float[0]) boostSpots.Add(AlongClimb(steady, f, kit));
+                foreach (var f in s.stairRepairs ?? new float[0]) { var (at, turn) = AlongClimb(steady, f, kit); repairSpots.Add((at, turn * Vector3.forward)); }
+                float xTop = path.At.x, topStepX = StairX0 + (StairSteps - 0.5f) * StairRun;
+                var wellE = stairs != null ? stairs.Find("WellE") : null;
+                float wellX = wellE != null && wellE.GetComponent<Renderer>() != null ? wellE.GetComponent<Renderer>().bounds.min.x : DownX0 + (StairTileX + 1) * Tile - 1.5f;
+                if (wellX - xTop < s.topMinFlat) SRep.Add($"NOT clear: the climb ends at x {xTop:F1}, {wellX - xTop:F1} short of the stairwell's east wall (x {wellX:F1}; Top Min Flat {s.topMinFlat}): lower Top Road Y or Stair Clear");
+                Checkpoint("CP_StairTop", root, new Vector3(topStepX, landingY + 2f, z), s.topCheckpointSize);
+                float topStep0 = StairX0 + (StairSteps - 1) * StairRun;
+                roadMonsters.Add(("BeholderMonster", "Top_Beholder", new Vector3(topStepX, DownCeiling, s.topBeholderZ), BoxXZ(topStep0 + 1f, topStep0 + StairRun - 1f, z + kit.Half + 3f, DownZ1 - 3f, DownCeiling)));
+                Log.AppendLine($"2. track: on the floor from (190, {zStart}) north, turned onto z {z}, the steady grade {stairDeg:F1} deg (the stairs' own: rise {rise:F2} a step over {StairRun}) from x {steadyFrom:F1}, eased in and out over {EaseLength} pieces, sticky (StickyTrack), all the way up: the road reaches y {landingY:F1} at x {xTop:F1} (the top step x {topStep0}..{topStep0 + StairRun}, top {DownCeiling}); CP_StairTop on the top step");
+                // c: straight on into the mouse hole in the stairwell's east wall, then the tunnel: a little way into the gap
+                // under the floors, a left turn north (out past the house's north wall), a left turn west
+                path.Run(wellX - path.At.x, "TopRun");
+                StairTopHole(root, stairs, z, landingY, deck, kit.Half, s, dark, Hide);
                 path.Tunnel = true;
+                path.Run(s.topRunPast, "TunnelIn");
+                float tunnelX = path.At.x;
+                path.Turn(true, "TunnelTurnN");
                 path.Turn(true, "Tunnel");
-                path.Sticky = true;
-                var climbW = path.Climb(VoidRoad - path.At.y, s.tunnelClimb, "TunnelClimb");
-                path.Sticky = false;
-                if (climbW.Count > 0) { var bx = climbW[climbW.Count / 2].Boxes[0]; boostSpots.Add((bx.centre - bx.turn * new Vector3(0f, bx.half.y - (kit.Shape.Depth * XwScale - 0.15f), 0f), bx.turn)); }
                 float westFrom = path.At.x;
                 path.Run(path.At.x - (20f + XwRadius), "TunnelWest");
                 repairSpots.Add((new Vector3((westFrom + 55f) * 0.5f, VoidRoad, path.At.z - 3f), Vector3.left));
                 roadMonsters.Add(("SlimeMonster", "Tunnel_Slime", new Vector3((westFrom + 55f) * 0.5f - 20f, VoidRoad, path.At.z), StripAlong(new Vector3(westFrom - 10f, VoidRoad, path.At.z), new Vector3(70f, VoidRoad, path.At.z), 3.5f)));
                 path.Turn(true, "TunnelTurnS");
-                float southFrom = path.At.z;
+                float southFrom = path.At.z; Vector3 southStart = path.At;
                 path.Run(path.At.z - (-145f), "TunnelSouth");
+                if (s.obstacles) StairObstacles(root, southStart, path.At, kit, trackRoot, s);
                 repairSpots.Add((new Vector3(path.At.x + 3f, VoidRoad, (southFrom - 145f) * 0.5f + 40f), Vector3.back));
                 repairSpots.Add((new Vector3(path.At.x - 3f, VoidRoad, (southFrom - 145f) * 0.5f - 40f), Vector3.back));
                 roadMonsters.Add(("TurtleShellMonster", "Tunnel_Turtle", new Vector3(path.At.x, VoidRoad, -60f), StripAlong(new Vector3(path.At.x, VoidRoad, -110f), new Vector3(path.At.x, VoidRoad, 0f), 3.5f)));
@@ -246,7 +267,7 @@ namespace ShiftJam
                 float exitZ = path.At.z;
                 path.Straight(5f, 0f, "Mouth");
                 path.Straight(ramp, Mathf.Asin(Mathf.Clamp01((hallRoad - 0.01f) / ramp)) * Mathf.Rad2Deg, "OffRamp");
-                Log.AppendLine($"3. tunnel: {path.Enclosed.Count} pieces enclosed; {path.Length:F0} of road in all. Its way: the hole (x {holeX0:F0}..{holeX1:F0}, y {landingY:F1}, z {DownZ1}) -> round behind the wall to z {DownZ1 + 2f * XwRadius:F0} -> climbing west at {s.tunnelClimb} deg to y {VoidRoad} (by x {westFrom:F0}) -> west along z {DownZ1 + 2f * XwRadius:F0} to x 55 -> south along x 20 (under the bedroom, the hallway at x 20, clear of its pits at x -32..-28.5 and 68..73.5) to z -145 -> east along z {exitZ:F0}, climbing to the hallway's floor by x ~{wallX - 60f:F0} -> through the tall end's west wall (x {wallX}) onto its floor at (240, 0, {exitZ:F0}). Under the house it keeps between y {VoidRoad - deck:F1} and {VoidRoad + TunnelHigh + 1f:F1}: over the downstairs ceiling (-30), under the floors (0)");
+                Log.AppendLine($"3. tunnel: {path.Enclosed.Count} pieces enclosed; {path.Length:F0} of road in all. Its way: the mouse hole at the top (x {wellX:F1}, y {landingY:F1}, z {z}) -> on east to x {tunnelX:F1} -> round north past the house's north wall and west, to z {z + 2f * XwRadius:F0} at y {landingY:F1} -> west along z {z + 2f * XwRadius:F0} to x 55 -> south along x 20 (under the bedroom, the hallway at x 20, clear of its pits at x -32..-28.5 and 68..73.5) to z -145 -> east along z {exitZ:F0}, climbing to the hallway's floor by x ~{wallX - 60f:F0} -> through the tall end's west wall (x {wallX}) onto its floor at (240, 0, {exitZ:F0}). Under the house it keeps between y {VoidRoad - deck:F1} and {VoidRoad + TunnelHigh + 1f:F1}: over the downstairs ceiling (-30), under the floors (0)");
 
                 // the tunnel's walls and roof, its lamps
                 var tun = Child(root, "TunnelShell");
@@ -263,9 +284,9 @@ namespace ShiftJam
                     }
                 Log.AppendLine($"3. tunnel shell: walls and roof round {path.Enclosed.Count} pieces, {lamps} lamps");
 
-                // the steps under the landing (and the easing out of the climb) come down to the road's underside
+                // no step is lowered now (the road climbs over them all): any step that would poke into the road is reported
                 Physics.SyncTransforms();
-                int lowered = 0;
+                int poking = 0;
                 if (stairs != null)
                     for (int i = 0; i < StairSteps; i++)
                     {
@@ -275,38 +296,9 @@ namespace ShiftJam
                             for (float sz = StairZ0 + 1f; sz < DownZ1; sz += 3f)
                                 foreach (var h in Physics.RaycastAll(new Vector3(sx, DownCeiling, sz), Vector3.down, DownCeiling - DownFloor, ~0, QueryTriggerInteraction.Ignore))
                                     if (h.collider.transform.IsChildOf(trackRoot) && h.collider.gameObject.layer != Layers.CarGuard) under = Mathf.Min(under, h.point.y - deck - 0.25f);
-                        if (under >= top) continue;
-                        Hide(step.gameObject, "under the landing: a lower block in its place");
-                        Cube("LandingStep_" + (i + 1), Child(root, "LandingSteps"), new Vector3((x0 + x1) / 2f, (DownFloor + under) / 2f, (StairZ0 + DownZ1 - 0.5f) / 2f), new Vector3(StairRun, under - DownFloor, DownZ1 - 0.5f - StairZ0), DownMats.Stair);
-                        lowered++;
-                        foreach (Transform t in stairs) if (t.name == "Post" && Mathf.Abs(t.position.x - (x0 + StairRun / 2f)) < 1f) Hide(t.gameObject, "a banister post that stood on that step");
+                        if (under < top) { SRep.Add($"NOT clear: Step_{i + 1} (top {top:F1}) pokes into the road (its underside {under:F1}): raise Stair Clear"); poking++; }
                     }
-                Log.AppendLine($"3. {lowered} steps lowered to make the landing");
-
-                // the hole in the north wall: the wall modules round it swapped for painted blocks with an opening, a trim
-                // frame, a warm light inside
-                var hw = Child(root, "MouseHole");
-                float hy0 = landingY - deck - 0.5f, hy1 = landingY + TunnelHigh + 1f, minX = float.MaxValue, maxX = float.MinValue;
-                var shell = down.Find("Shell");
-                if (shell != null)
-                    foreach (Transform w in shell)
-                        if (w.name.StartsWith("Wall_North_") && w.gameObject.activeSelf && w.position.x + Tile / 2f > holeX0 - 1f && w.position.x - Tile / 2f < holeX1 + 1f)
-                        { minX = Mathf.Min(minX, w.position.x - Tile / 2f); maxX = Mathf.Max(maxX, w.position.x + Tile / 2f); Hide(w.gameObject, "the mouse hole is cut here: painted blocks with the opening in its place"); }
-                if (minX < maxX)
-                {
-                    float zc = DownZ1 + 2.75f, th = 5.5f, h = DownCeiling - DownFloor;
-                    Cube("WallW", hw, new Vector3((minX + holeX0) / 2f, DownFloor + h / 2f, zc), new Vector3(holeX0 - minX, h, th), DownMats.Paint);
-                    Cube("WallE", hw, new Vector3((holeX1 + maxX) / 2f, DownFloor + h / 2f, zc), new Vector3(maxX - holeX1, h, th), DownMats.Paint);
-                    Cube("WallUnder", hw, new Vector3((holeX0 + holeX1) / 2f, (DownFloor + hy0) / 2f, zc), new Vector3(holeX1 - holeX0, hy0 - DownFloor, th), DownMats.Paint);
-                    Cube("WallOver", hw, new Vector3((holeX0 + holeX1) / 2f, (hy1 + DownCeiling) / 2f, zc), new Vector3(holeX1 - holeX0, DownCeiling - hy1, th), DownMats.Paint);
-                    Cube("FrameTop", hw, new Vector3((holeX0 + holeX1) / 2f, hy1 + 0.8f, DownZ1 - 0.3f), new Vector3(holeX1 - holeX0 + 3f, 1.6f, 0.8f), DownMats.Trim);
-                    Cube("FrameW", hw, new Vector3(holeX0 - 0.8f, (hy0 + hy1) / 2f, DownZ1 - 0.3f), new Vector3(1.6f, hy1 - hy0, 0.8f), DownMats.Trim);
-                    Cube("FrameE", hw, new Vector3(holeX1 + 0.8f, (hy0 + hy1) / 2f, DownZ1 - 0.3f), new Vector3(1.6f, hy1 - hy0, 0.8f), DownMats.Trim);
-                    PointLight("HoleGlow", hw, new Vector3((holeX0 + holeX1) / 2f, landingY + 5f, DownZ1 + 4f), 30f, 3f, new Color(1f, 0.8f, 0.5f));
-                    PointLight("HoleLight", hw, new Vector3((holeX0 + holeX1) / 2f, landingY + 8f, DownZ1 - 8f), 26f, 1.5f, new Color(1f, 0.85f, 0.6f));
-                    Log.AppendLine($"3. mouse hole: x {holeX0:F1}..{holeX1:F1}, y {hy0:F1}..{hy1:F1} in the north wall (z {DownZ1}), walls rebuilt x {minX:F0}..{maxX:F0}, lit");
-                }
-                else SRep.Add("NOT cut: the mouse hole (no Downstairs/Shell/Wall_North_ module over x " + holeX0.ToString("F0") + ".." + holeX1.ToString("F0") + ")");
+                Log.AppendLine($"3. steps: all {StairSteps} kept; {poking} poke into the road");
 
                 // the tall end's west wall: the same, the hole at the tunnel's mouth
                 var tallW = r3.Find("TallWallW");
@@ -330,6 +322,7 @@ namespace ShiftJam
                 // what stands in the road: furniture is hidden; anything else is reported
                 Physics.SyncTransforms();
                 var furniture = down.Find("Furniture");
+                var hallDressing = r3.Find("Dressing");
                 var clashes = new List<string>();
                 foreach (var p in path.All)
                     foreach (var bx in p.Boxes)
@@ -341,6 +334,12 @@ namespace ShiftJam
                             {
                                 var top = c.transform; while (top.parent != furniture) top = top.parent;
                                 Hide(top.gameObject, "it stood in the road at " + p.Go.name);
+                                continue;
+                            }
+                            if (s.hideHallDressingInRoad && hallDressing != null && c.transform.IsChildOf(hallDressing))
+                            {
+                                var top = c.transform; while (top.parent != hallDressing) top = top.parent;
+                                Hide(top.gameObject, "hallway dressing standing in the road at " + p.Go.name);
                                 continue;
                             }
                             if (p.Go.name.StartsWith("OnRamp") || p.Go.name.StartsWith("OffRamp")) { if (c.bounds.max.y < bx.centre.y + 0.5f) continue; }   // a ramp's foot ends in the floor
@@ -390,6 +389,12 @@ namespace ShiftJam
                 }
             }
             else if (s.track) SRep.Add("NOT built: the track (no Playroom RoadLoop_02 for the Expressway's kit)");
+
+            // ---- 6. downstairs helpers (StairwayHelpers): a core, an ammo box, glide rings, the Tan Splinter off ----
+            if (s.landingCore) StairLandingCore(root, s);
+            if (s.landingAmmo) StairLandingAmmo(root, s);
+            if (s.glideRings) StairGlideRings(root, s);
+            if (s.tanSplinterOff) StairTanSplinterOff(down, Hide);
 
             // ---- 4. the cars ----
             if (s.cars)

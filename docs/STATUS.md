@@ -1,5 +1,9 @@
 # STATUS — Shift Jam
 
+
+## D-0270 — Greybox HUD minimap repaired and skinned
+- Existing scan rebound; pink stepped frame, Pixel Operator MAP tab and outlined cyan pin verified in the Edit Mode Game View. One frame, map and pin in the saved scene. Player movement and menu visibility in Play Mode not tested.
+
 Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end.
 ## D-0269 — Four optional Life Sized activities: all four placed and verified in the saved Greybox; NOT PLAYTESTED. The scene also has unrelated local edits, so it is left in the working tree.
 - Greybox House makers: Land Family Computer (Paddle Rally), Land Stairway Stunt, Land Claw Prize Shelf, Land House Skittles. Separate from the Raceway update and main objectives.

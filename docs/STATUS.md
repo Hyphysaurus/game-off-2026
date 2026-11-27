@@ -1,4 +1,7 @@
 # STATUS — Shift Jam
+## D-0271 — Minimap character and camera headings
+- Cyan inner dart: body facing. Gold outer chevron: camera facing. Both rendered in the Greybox Edit Mode Game View; independent rotation while orbiting still needs a Play Mode check.
+
 
 
 ## D-0270 — Greybox HUD minimap repaired and skinned

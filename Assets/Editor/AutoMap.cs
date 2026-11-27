@@ -140,6 +140,15 @@ public static class AutoMapSetup
         }
 
         ApplyHudSkin(mapRect, pinImage);
+        // Replace only the visual pin, not the tracked anchor or its calibration.
+        var headings = GetSkinChild(pinRect, "MinimapHeadings");
+        Vector2 centerAnchor = Vector2.one * 0.5f;
+        const float headingDiameter = 38f;
+        LayoutSkinRect(headings, centerAnchor, centerAnchor, centerAnchor, Vector2.zero, Vector2.one * headingDiameter);
+        if (!headings.TryGetComponent<MinimapHeadings>(out _)) Undo.AddComponent<MinimapHeadings>(headings.gameObject);
+        pinImage.enabled = false;
+        var previousPip = pinRect.Find(PipName);
+        if (previousPip != null) Undo.DestroyObjectImmediate(previousPip.gameObject);
 
         foreach (Object editedObject in editedObjects)
             PrefabUtility.RecordPrefabInstancePropertyModifications(editedObject);
@@ -246,16 +255,7 @@ public static class AutoMapSetup
         text.text = "MAP";
         PrefabUtility.RecordPrefabInstancePropertyModifications(text);
 
-        if (pip == null) pip = CreateUiChild(pin, PipName);
-        var center = Vector2.one * 0.5f;
-        LayoutSkinRect(pip, center, center, center, Vector2.zero, Vector2.one * PipFaceSize);
-        ColorSkinImage(pip, PixelKit.Cyan);
-        var outline = pip.TryGetComponent(out Outline existingOutline) ? existingOutline : Undo.AddComponent<Outline>(pip.gameObject);
-        Undo.RecordObject(outline, UndoLabel);
-        outline.effectColor = PixelKit.Ink;
-        outline.effectDistance = new Vector2(PipStroke, -PipStroke);
-        outline.useGraphicAlpha = false;
-        PrefabUtility.RecordPrefabInstancePropertyModifications(outline);
+        // Direction glyphs are installed by SetupMap in both HUD styles.
     }
 
     private static RectTransform GetSkinChild(RectTransform parent, string name) =>

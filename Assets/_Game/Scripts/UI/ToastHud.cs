@@ -195,6 +195,7 @@ namespace ShiftJam
             card.tilt = _pixel ? 0f : (_made++ % 2 == 0 ? -1.4f : 1f);
             card.y = -1f;   // placed on its first frame (Update), then the drop-in comes from the offset
             _cards.Add(card);
+            ToastLog.Add(false, kind, title, text);   // D-0266: the review log
             UiAudio.Play(look.sound);
         }
 
@@ -259,6 +260,7 @@ namespace ShiftJam
             card.tilt = _pixel ? 0f : SayTilt;
             card.y = -1f;
             _cards.Insert(0, card);   // the toy's words sit at the top: other toasts stack under them
+            ToastLog.Add(true, ToastKind.Say, title, text);   // D-0266: the review log
             UiAudio.Play(style.sound);
         }
 

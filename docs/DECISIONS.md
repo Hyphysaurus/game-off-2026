@@ -4778,3 +4778,9 @@
   card at a time 1.2 s apart (the toy's lines 0.8 s apart and first in line), at most 2 showing, none while the SHINY!
   moment plays (StarGot.Playing), a waiting toast older than 12 s dropped (never the toy's lines); a toast already up
   still counts up "x2". **NOT PLAYED.**
+  - **Toast log (his "create a log that can be accessed to review those toasts"):** `UI/ToastLog.cs`: every toast and
+    toy line that actually shows (after the queue) is kept, the last 60 with their time, and written to the play log
+    as "toast: [Kind] title | words" or "says: words" (Playtests/play-*.txt). An in-game review panel: not built yet.
+  - **Fix seen in his 15:37 take:** the realization line ("Wait... I can feel it buzzing in me...") talked over "Did
+    I just... transform?!": waking the box's core fills the charge (D-0261) before the grow. It now waits until the first
+    shift has happened (ShiftMoments.Realize).

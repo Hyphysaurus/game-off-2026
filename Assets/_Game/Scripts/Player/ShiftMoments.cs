@@ -121,6 +121,9 @@ namespace ShiftJam
         private void Realize(bool snatching)
         {
             if (_realizeAt < 0f || Time.unscaledTime < _realizeAt || !Mine) return;
+            // Not before the first growth (D-0266): waking the box's core fills the charge (D-0261), which came before the
+            // grow, and the line talked over "Did I just... transform?!" in his 15:37 take. It waits for the first shift.
+            if (!SaveGame.Seen(SaveGame.Slot, FirstShiftId)) return;
             ShiftMomentsSettings s = ShiftMomentsSettings.Load();
             if (_lines.Count > 0 || snatching || (_shifter != null && _shifter.Shifting)) return;
             if (Time.unscaledTime - _lastLineAt < s.realizeAfterLine) return;

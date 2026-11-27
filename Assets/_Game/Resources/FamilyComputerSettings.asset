@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e466ed87942320c429d18fef92c36d52, type: 3}
+  m_Name: FamilyComputerSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.FamilyComputerSettings
+  on: 1
+  online: 0
+  playPrompt: Play Paddle Rally
+  pointsToWin: 3
+  paddleSpeed: 1.65
+  rivalSpeed: 0.68
+  paddleHeight: 0.23
+  serveSpeed: 0.87
+  maxBallSpeed: 1.95
+  speedGainPerHit: 0.11
+  serveDelay: 0.65
+  stickDeadZone: 0.18

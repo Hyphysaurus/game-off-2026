@@ -23,8 +23,8 @@ namespace ShiftJam
         private const float SlotGap = 1.2f, Rim = 0.55f, MinPad = 3.4f, PrizeMargin = 0.45f;
         private const float ClawGap = 10f, Approach = 22f, Clearance = 1f, FloorTolerance = 0.22f, FloorProbe = 6f;
         private const float MinFloorNormal = 0.85f, FirstPersonFloorClearance = 3f;
-        private static readonly float[] ForeOffsets = { -6f, -16f, 4f };
-        private static readonly float[] SideOffsets = { 0f, 6f };
+        private static readonly float[] ForeOffsets = { -6f, -16f, 4f, 14f, 24f, -26f, 34f, -36f };
+        private static readonly float[] SideOffsets = { 0f, 6f, 12f, 18f, 24f, 30f };
         private static readonly string[] PadArt = { "Wooden_Cylinder_01", "Wooden_Cylinder_02", "Wooden_Cylinder_01" };
         private static readonly Color TextColor = new Color32(255, 246, 209, 255);
 
@@ -177,7 +177,9 @@ namespace ShiftJam
                 if (hit.normal.y < MinFloorNormal || (previous != null && hit.transform.IsChildOf(previous))) continue;
                 height = Mathf.Max(height, hit.point.y);
             }
-            return Mathf.Abs(height - at.y) <= FloorTolerance;
+            // The cabinet collider starts at the cabinet body, not necessarily at floor level.
+            // Accept a nearby support here; the corner/approach checks compare actual heights.
+            return !float.IsNegativeInfinity(height) && Mathf.Abs(height - at.y) <= FloorProbe;
         }
 
         private static void Build(Transform station, ClawGame claw, Transform pool, GameObject wood, GameObject back,

@@ -4812,3 +4812,9 @@
   hearts should only show the three red hearts for now": the shield is off for now (new Resources/PlayerHealth, a copy
   of the defaults with Shield Max 0: hits go straight to the hearts; hiding the hearts but keeping the shield would
   soak hits invisibly). **NOT PLAYED.**
+
+- **D-0268 (26 Nov 2026, 17:0x) Wall art by a maker (his "avoid hard coding and shortcuts").** D-0260's graffiti decal
+  was placed by hand into the scene; now Shift Jam > House > Land Wall Art (D-0268) places every row of
+  Resources/WallArt (picture, place, wall's way, width, depth) as a URP decal under Room/WallArt with its own material
+  in Art/WallArt, replacing the last run's; the first run made the asset with his graffiti SHIFT over the bed (same
+  spot and size) and removed the hand-placed one.

@@ -4844,4 +4844,6 @@
   tunnel road; 8 repair hearts; Core_Landing (Toggle, awake) and LandingAmmo by the cushion; 3 glide rings on the way
   down from the sprint gap; the Tan Splinter switched off (StairwayRun > Tan Splinter Off). Not built (the agent was cut
   off by the credit limit): a loop-the-loop, and the "Jump! Open the plane!" fall prompt. Maker split into
+
+- **D-0269 — Optional Life Sized house activities.** The family computer uses the existing Playroom desk: first-to-three Paddle Rally against the CPU, orange center stripe, car paddles and a family challenge note. A separate stair-foot launcher uses a visual-only spare car and its own cushion; it does not move a progression car or modify Raceway. The bedroom shelf handles three real claw prizes (session-only placement). The downstairs skittles lane uses Playroom wooden pins and ball. Each has its own repeatable House maker and Resources off switch; no new mandatory objective. New activity copy is placeholder. Test kid/toy access, reach, exit/retry, offline behavior and clearance before filming or shipping.
   StairwayRun/StairwayTop/StairwayHelpers. **NOT PLAYED.**

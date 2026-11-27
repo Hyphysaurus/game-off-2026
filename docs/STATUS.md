@@ -1,6 +1,10 @@
 # STATUS — Shift Jam
 
 Truth for what is BUILT vs DESIGNED. Newest entry first. Versions log at the end.
+## D-0269 — Four optional Life Sized activities: implementation added; NOT PLAYTESTED.
+- Greybox House makers: Land Family Computer (Paddle Rally), Land Stairway Stunt, Land Claw Prize Shelf, Land House Skittles. Separate from the Raceway update and main objectives.
+- Test first: at kid size, play Paddle Rally to three, retry and exit; check the desk also reads from toy height. Launch the spare car twice without moving the progression car. Place and retrieve a won prize. Roll and re-rack the wooden pins. No footage or release build claimed.
+
 
 ## 26 Nov 2026 15:2x — THE GAME IS SHIFTBOX; D-0253..D-0264 LANDED. ALL NOT PLAYED.
 - **Fresh saves:** the product name is now SHIFTBOX, so every save and seen-flag starts empty (his call, D-0264).

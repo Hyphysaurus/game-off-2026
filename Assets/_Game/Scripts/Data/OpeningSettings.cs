@@ -65,7 +65,7 @@ namespace ShiftJam
                + "or not in the line = no wobble.")] public string wakeLineWobble = "shifty";
         [Tooltip("The Text Animator effect that wobbles it, by its tag: wave, wiggle, swing, pend, dangle, rot, shake, "
                + "bounce. Empty = no wobble.")] public string wakeLineWobbleEffect = "wave";
-        [Tooltip("Seconds after the toy starts to get up (or after a skip) before the line drops in: the strike's flash "
+        [Tooltip("Seconds after the opening hands control back (including a skip) before the line drops in: the strike's flash "
                + "and the skip's fade from black are gone by then. Real time.")] public float wakeLineDelay = 0.6f;
         [Tooltip("Letters typed a second.")] public float wakeLineLettersPerSecond = 28f;
         [Tooltip("The beat the typing waits after a sentence ends (\". \", \"... \", \"? \"), seconds.")] public float wakeLinePause = 0.3f;

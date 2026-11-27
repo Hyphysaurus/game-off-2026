@@ -1,4 +1,7 @@
 # STATUS — Shift Jam
+## D-0273 — Opening dialogue waits until the first cutscene ends
+- Check New Game and Skip: no wake dialogue during the get-up; first line after handoff, then the goal line. Existing speech assets and timing reused. Not playtested.
+
 ## D-0272 — Bedroom paper map unlocks the HUD
 - Greybox: use Interact on the printed HOUSE MAP on the carpet southeast of the opening toy box. Ownership is per slot. Map and frame saved inactive; runtime gates check gameplay, ownership and controls. Printed prop visually checked. Title preview still showed a map despite both roots being inactive; fresh-launch, pickup, pause/resume and Continue/New Game need playtesting.
 

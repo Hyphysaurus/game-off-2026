@@ -4852,4 +4852,6 @@
 - **D-0271 — Two minimap bearings.** The north-up scan stays fixed. An ink-outlined cyan dart follows the player body's X/Z facing; an outer gold chevron follows the player's camera forward projected on X/Z. At a vertical camera angle it retains its last bearing. No movement input, camera control or scan recalibration.
 
 - **D-0272 — Find the paper house map.** Place a printed house map on the bedroom carpet near the opening toy box. Normal Interact records ownership in the active save slot’s seen list. Map image and frame start hidden; only show during local gameplay after collection, never on title, start/end cards, opening, or pause. Normal player control and the gameplay UI gates also suppress the map when other activities own the screen. Continue keeps ownership, New Game clears it. No arrow or calibration changes.
+
+- **D-0273 — Opening speech after wake-up.** WakeLine listens only to OpeningEnded (normal or skipped), after the HUD/control handoff. Keep the existing opening text, speech styling, 0.6 s delay and once-per-slot mark. Prefer installed project assets before creating new ones; no new asset for this change.
   StairwayRun/StairwayTop/StairwayHelpers. **NOT PLAYED.**

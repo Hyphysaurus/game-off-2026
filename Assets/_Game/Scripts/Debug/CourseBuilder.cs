@@ -473,7 +473,12 @@ namespace ShiftJam
                 if (balloons != null) Listener(calls.GetArrayElementAtIndex(ci++), balloons, typeof(ParticleSystem).AssemblyQualifiedName, "Play");
                 gso.ApplyModifiedPropertiesWithoutUndo();
             }
-            Cube("Ground", r6, new Vector3(700f, -1.5f, nz + 400f), new Vector3(1000f, 2f, 800f), grass);
+            // The upstairs window opens onto the yard, but the lawn joins the downstairs floor, not the playroom wall.
+            const float gardenDepth = 800f, gardenThickness = 2f;
+            float gardenNearZ = DownZ0 + DownTilesZ * Tile;
+            float gardenFarZ = nz + gardenDepth;
+            Cube("Ground", r6, new Vector3(700f, DownFloor - gardenThickness * 0.5f, (gardenNearZ + gardenFarZ) * 0.5f),
+                new Vector3(1000f, gardenThickness, gardenFarZ - gardenNearZ), grass);
             var rnd = new System.Random(7);
             var trees = new List<Vector2>();
             for (int i = 0, tries = 0; i < 24 && tries < 400; tries++)

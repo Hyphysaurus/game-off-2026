@@ -1,4 +1,7 @@
 # STATUS — Shift Jam
+## D-0274 — Backyard seam and hallway descent landed in Greybox
+- Lawn and living-room floor meet at y=-160, z=60; no enabled stair-track collider overlaps the lawn. SprintGapDrop bound at (70.75,-1,-150). Entry assist + scoped tall-end retry. Unity compiled; test the descent, crash/retry and stair climb in Play Mode. Separate follow-up: previously generated outdoor maze/checkpoint remain well above the lawn. No living-room replacement or map repaint made.
+
 ## D-0273 — Opening dialogue waits until the first cutscene ends
 - Check New Game and Skip: no wake dialogue during the get-up; first line after handoff, then the goal line. Existing speech assets and timing reused. Not playtested.
 

@@ -32,6 +32,7 @@ namespace ShiftJam
         private Shifter shifter;
 
         private CharacterController _controller;
+        private Respawn _respawn;
         private Vector3 _planar;            // horizontal velocity, world space
         private float _vertical;            // vertical speed, positive up
         private float _lastScale;           // the size the speeds above were last moving at
@@ -274,6 +275,7 @@ namespace ShiftJam
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
+            TryGetComponent(out _respawn);
             if (animator == null) animator = GetComponentInChildren<Animator>();
             if (shifter == null) shifter = GetComponent<Shifter>();
             if (cameraTransform == null) { Camera view = PlayerSlot.ViewFor(this); if (view != null) cameraTransform = view.transform; }   // a party player's own camera (D-0110)
@@ -299,7 +301,12 @@ namespace ShiftJam
         }
 
         private void OnEnable() { input.Jump += OnJumpPressed; }
-        private void OnDisable() { input.Jump -= OnJumpPressed; _flung = false; }   // parked (a car seat, first person): whatever comes after is not that fling
+        private void OnDisable()
+        {
+            input.Jump -= OnJumpPressed;
+            _flung = false;   // parked (a car seat, first person): whatever comes after is not that fling
+            if (_respawn != null) _respawn.EndStairwayDrop();
+        }
 
         private void OnJumpPressed()
         {
@@ -336,6 +343,7 @@ namespace ShiftJam
 
             if (Pull.HasValue)
             {
+                if (_respawn != null) _respawn.EndStairwayDrop();
                 // On the line: it moves the body, nothing else does. Facing the heading its owner asks for (a rope), or
                 // the way it travels, across the ground.
                 Vector3 v = Pull.Value;
@@ -431,7 +439,12 @@ namespace ShiftJam
             }
 
             // On the plane the fall is brought to its steady sink (and a rise braked to it), in place of gravity.
-            if (Glide != null) _vertical = Mathf.MoveTowards(_vertical, -Glide.sinkSpeed * GlideSinkShare * scale, Glide.brake * scale * dt);
+            if (Glide != null)
+            {
+                float sink = Glide.sinkSpeed * GlideSinkShare;
+                if (_respawn != null) sink = Mathf.Max(sink, _respawn.StairwayGlideSink(transform.position));
+                _vertical = Mathf.MoveTowards(_vertical, -sink * scale, Glide.brake * scale * dt);
+            }
             else _vertical = Mathf.Max(_vertical - gravity * dt, -settings.maxFallSpeed * scale);
             // Wind, after gravity, so a column only lifts when it blows harder than gravity pulls.
             if (_windFrame >= Time.frameCount - 1)
@@ -445,7 +458,17 @@ namespace ShiftJam
             // and any drift off the plane is eased away (never faster than the zone's snap speed).
             Vector3 flatFix = Vector3.zero;
             if (flat) { _planar = _flat.Value.Flatten(_planar); flatFix = _flat.Value.Correction(transform.position, dt); }
+            Vector3 from = transform.position;
             CollisionFlags flags = _controller.Move((_planar + Vector3.up * _vertical) * dt + Vector3.up * pivot + flatFix);
+            // The authored sprint-gap drop gets a one-time head start once the toy is below the lip.
+            // Use actual motion, not the input or a trigger callback; a jump that clears the gap gets nothing.
+            if (_respawn != null)
+            {
+                _respawn.EndStairwayDropIfReturned(transform.position);
+                if (_vertical < 0f && (flags & CollisionFlags.Below) == 0
+                    && _respawn.BeginStairwayDrop(from, transform.position) && Glide == null)
+                    _vertical = Mathf.Min(_vertical, -Mathf.Min(_respawn.StairwayDropSpeed, settings.maxFallSpeed) * scale);
+            }
             if ((flags & CollisionFlags.Above) != 0 && _vertical > 0f) _vertical = 0f;
             // A fling that meets a wall keeps only what the wall let through (the walk re-aims its speed every frame; a
             // fling does not, and would push into the wall all the way down).

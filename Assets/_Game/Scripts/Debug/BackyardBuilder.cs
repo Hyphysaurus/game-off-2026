@@ -365,11 +365,18 @@ namespace ShiftJam
                 }
                 if (!hitWall)
                     foreach (Vector3 c in Corners(wb)) face = Mathf.Max(face, Vector3.Dot(c - _window.position, _fwd));
-                Vector3 probe = _window.position + _fwd * (face + 30f);
+                // The downstairs floor can extend beyond the upstairs window wall. Start the outdoor layout at the lawn edge.
+                const float groundProbeInset = 30f;
+                Bounds lawn = _groundCol.bounds;
+                Vector3 edgeRayStart = new Vector3(_window.position.x, lawn.center.y, _window.position.z);
+                float yardFront = face;
+                if (!lawn.Contains(edgeRayStart) && lawn.IntersectRay(new Ray(edgeRayStart, _fwd), out float lawnEdge))
+                    yardFront = Mathf.Max(yardFront, lawnEdge);
+                Vector3 probe = _window.position + _fwd * (yardFront + groundProbeInset);
+                _groundY = lawn.max.y;
                 _groundY = GroundAt(probe, out bool onGround);
-                _origin = new Vector3(_window.position.x, 0f, _window.position.z) + _fwd * face;
-                _origin.y = _groundY;
-                _log.AppendLine($"FRAME: out of the window is {F(_fwd)}; the house's outer wall {(hitWall ? "found by a ray" : "NOT found by a ray (the window's own depth used)")} {face:F2} out from the window's pivot; the lawn at y {_groundY:F2}{(onGround ? " (the Ground's top)" : " (NO Ground under the yard: the window's foot used)")}. The yard's origin (the wall at the window, on the lawn) {F(_origin)}; u across (+ = {F(_right)}), v out.");
+                _origin = new Vector3(_window.position.x, _groundY, _window.position.z) + _fwd * yardFront;
+                _log.AppendLine($"FRAME: out of the window is {F(_fwd)}; the upstairs wall {(hitWall ? "found by a ray" : "NOT found by a ray (the window's own depth used)")} {face:F2} out from the window's pivot; the lawn at y {_groundY:F2}{(onGround ? " (the Ground's top)" : " (probe missed; Ground bounds top used)")}. The yard's origin at the lawn front is {F(_origin)}; u across (+ = {F(_right)}), v out.");
             }
 
             private Vector3 P(float u, float v) => _origin + _right * u + _fwd * v;
@@ -715,11 +722,12 @@ namespace ShiftJam
                 seals.SetParent(holder, false);
                 float sealTop = _s.capHeight > 0f ? _s.capHeight : (sideTop < float.MaxValue ? sideTop - _groundY + 10f : 150f);
                 int layer = Layers.CarGuard;
-                Wall(seals, "Seal W", -_seal - 10f, -8f, -_seal, _farV + 10f, -3f, sealTop, layer);
-                Wall(seals, "Seal E", _seal, -8f, _seal + 10f, _farV + 10f, -3f, sealTop, layer);
+                const float sealFront = 0f; // Meet the house at the lawn edge without extending into the room behind it.
+                Wall(seals, "Seal W", -_seal - 10f, sealFront, -_seal, _farV + 10f, -3f, sealTop, layer);
+                Wall(seals, "Seal E", _seal, sealFront, _seal + 10f, _farV + 10f, -3f, sealTop, layer);
                 Wall(seals, "Seal End", -_seal - 10f, _farV, _seal + 10f, _farV + 10f, -3f, sealTop, layer);
                 Bounds lawn = _groundCol.bounds;
-                var corners = new[] { P(-_seal - 10f, -8f), P(_seal + 10f, -8f), P(-_seal - 10f, _farV + 10f), P(_seal + 10f, _farV + 10f) };
+                var corners = new[] { P(-_seal - 10f, sealFront), P(_seal + 10f, sealFront), P(-_seal - 10f, _farV + 10f), P(_seal + 10f, _farV + 10f) };
                 bool inside = true;
                 foreach (Vector3 c in corners) if (c.x < lawn.min.x || c.x > lawn.max.x || c.z < lawn.min.z || c.z > lawn.max.z) inside = false;
                 _log.AppendLine($"BOUNDARY: {pieces} blocky pieces in two side rows from the house to the back wall (each {_s.boundaryHeight.x:F0} to {_s.boundaryHeight.y:F0} tall; the lowest top {(sideTop < float.MaxValue ? (sideTop - _groundY).ToString("F0") : "?")}; the kid jumps {_kidJump:F0}), reaching {outer - _halfW:F1} outside the side lines. SEALS: three invisible walls on {(layer >= 0 ? "the CarGuard layer (bodies bump; the camera, shots and sight pass)" : "Default (NO CarGuard layer: the camera stops on them)")}, up to {sealTop:F0}: just outside each row (u {_seal:F1}) from the house's wall to behind the end, and across behind the end (v {_farV:F0}). The yard and its end, walls included, lie {(inside ? "INSIDE the Ground (x " + lawn.min.x.ToString("F0") + ".." + lawn.max.x.ToString("F0") + ", z " + lawn.min.z.ToString("F0") + ".." + lawn.max.z.ToString("F0") + "): nobody reaches its edge" : "PARTLY OUTSIDE the Ground: its edge can be reached (shrink the yard)")}.");

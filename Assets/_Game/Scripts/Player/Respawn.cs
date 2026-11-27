@@ -23,7 +23,13 @@ namespace ShiftJam
         [SerializeField] private float cutOut = 0.12f, cutIn = 0.25f;
         [SerializeField, Tooltip("Start at the last save point when a save exists (SaveGame). Off = always the scene's spawn.")] private bool loadSave = true;
 
+        [SerializeField, Tooltip("Optional Stairway sprint-gap entry. Unbound players keep the normal fall and reset rules.")]
+        private StairwayDrop stairwayDrop;
+
         private PlayerMotor _motor;
+        private Checkpoint _checkpoint;
+        private bool _inStairwayDrop;
+        private Transform _pendingDropRetry;
         private Shifter _shifter;
         private Vector3 _point;
         private Quaternion _facing;
@@ -41,12 +47,14 @@ namespace ShiftJam
             _warpNow = WarpNow;
         }
 
-        private void Put()
+        private void Put(Transform dropRetry = null)
         {
             if (_motor == null) return;   // Unity also sends Reset() in the editor (adding the component, the Reset menu)
             // One put at a time. The kill-height check asks every frame, and a new Cut restarts the fade before it
             // darkens, so the warp would never come. After the cut the player is back up and the check stops asking.
             if (Busy) return;
+            _pendingDropRetry = dropRetry;
+            _inStairwayDrop = false;
             // D-0230: the toy comes apart here and builds itself at the checkpoint (Busy while it plays); when it does
             // not play, the short black cut.
             bool rebuilt = _rebuild != null && _rebuild.Play(_warpNow);
@@ -57,7 +65,13 @@ namespace ShiftJam
             else WarpNow();
         }
 
-        private void WarpNow() => _motor.Warp(_point, _facing);
+        private void WarpNow()
+        {
+            Transform retry = _pendingDropRetry;
+            _pendingDropRetry = null;
+            if (retry != null) _motor.Warp(retry.position, Quaternion.Euler(0f, retry.eulerAngles.y, 0f));
+            else _motor.Warp(_point, _facing);
+        }
 
         private Vector3 _spawn; private Quaternion _spawnFacing;
 
@@ -93,8 +107,47 @@ namespace ShiftJam
             _motor.Warp(_spawn, _spawnFacing);
         }
 
-        private void OnEnable() { _motor.Landed += OnLanded; }
-        private void OnDisable() { _motor.Landed -= OnLanded; }
+        private void OnEnable()
+        {
+            _motor.Landed += OnLanded;
+            _motor.Warped += OnWarped;
+        }
+
+        private void OnDisable()
+        {
+            _motor.Landed -= OnLanded;
+            _motor.Warped -= OnWarped;
+            EndStairwayDrop();
+        }
+
+        private void OnWarped(Vector3 position, Quaternion rotation) => EndStairwayDrop();
+
+        /// <summary>Tracks the first real toy descent through the bound sprint gap, including glides.</summary>
+        internal bool BeginStairwayDrop(Vector3 from, Vector3 to)
+        {
+            if (!isActiveAndEnabled || stairwayDrop == null || !stairwayDrop.isActiveAndEnabled || _inStairwayDrop || Busy
+                || _shifter == null || _shifter.Shifting || _shifter.Size != ShiftSize.Toy || !stairwayDrop.CrossedEntry(from, to)) return false;
+            _inStairwayDrop = true;
+            return true;
+        }
+
+        internal float StairwayDropSpeed => stairwayDrop.MinDownSpeed;
+
+        internal float StairwayGlideSink(Vector3 position)
+        {
+            if (!_inStairwayDrop || stairwayDrop == null || !stairwayDrop.isActiveAndEnabled) return 0f;
+            return stairwayDrop.GlideSinkAt(stairwayDrop.DepthAt(position));
+        }
+
+        internal void EndStairwayDropIfReturned(Vector3 position)
+        {
+            if (_inStairwayDrop && (stairwayDrop == null || !stairwayDrop.isActiveAndEnabled || stairwayDrop.DepthAt(position) < 0f))
+                EndStairwayDrop();
+        }
+
+        internal void EndStairwayDrop() => _inStairwayDrop = false;
+        private Transform StairwayRetry() => _inStairwayDrop && stairwayDrop != null && stairwayDrop.isActiveAndEnabled
+            ? stairwayDrop.RetryFor(_checkpoint) : null;
 
         /// <summary>The landing speed a free fall from Fatal Fall Height reaches under the motor's own gravity, own units a
         /// second (about 26.5 for 14 at gravity 25). 0 with the rule off.</summary>
@@ -109,11 +162,13 @@ namespace ShiftJam
 
         private void OnLanded(float landingSpeed)
         {
+            Transform retry = StairwayRetry();
+            EndStairwayDrop();
             if (fatalFallHeight <= 0f) return;
             if (kidImmune && _shifter != null && _shifter.Size == ShiftSize.Kid) return;
             if (landingSpeed < FatalLandingSpeed) return;   // softer than a fall from Fatal Fall Height (D-0096)
             Fell?.Invoke();
-            Put();
+            Put(retry);
             onFell?.Invoke();
         }
 
@@ -125,15 +180,20 @@ namespace ShiftJam
         public bool Busy => Time.unscaledTime < _busyUntil || (_rebuild != null && _rebuild.Playing);
 
         /// <summary>Where the next respawn lands. Checkpoints call this.</summary>
-        public void SetPoint(Vector3 position, Quaternion rotation)
+        public void SetPoint(Vector3 position, Quaternion rotation) => SetPoint(position, rotation, null);
+
+        internal void SetPoint(Vector3 position, Quaternion rotation, Checkpoint checkpoint)
         {
             _point = position;
             _facing = rotation;
+            _checkpoint = checkpoint;
+            _pendingDropRetry = null;
+            EndStairwayDrop();
         }
 
         private void Update()
         {
-            if (transform.position.y < killHeight) Put();
+            if (transform.position.y < killHeight) Put(StairwayRetry());
         }
     }
 }

@@ -440,6 +440,7 @@ namespace ShiftJam
                 Log.AppendLine($"5. monsters: {placed} placed under {StairRoot}/Monsters (the Flat Zone's two too: kept on its lane by a cave strip the width of their body)");
             }
 
+            if (s.track && !BindStairDrop(root, r3)) SRep.Add("NOT bound: sprint-gap drop (need the tall-end tunnel, hallway checkpoints and Player Respawn)");
             EditorSceneManager.MarkSceneDirty(roomGo.scene);
             var report = "[Stairway D-0265] built under Room/" + StairRoot + " (scene marked changed, NOT saved)\n" + Log + (SRep.Count > 0 ? string.Join("\n", SRep) + "\n" : "") + $"{SRep.Count} NOT lines";
             if (SRep.Count > 0) Debug.LogWarning(report); else Debug.Log(report);

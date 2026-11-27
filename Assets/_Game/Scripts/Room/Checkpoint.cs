@@ -21,6 +21,7 @@ namespace ShiftJam
         [SerializeField] private UnityEvent onClaimed;
 
         public bool Claimed { get; private set; }
+        internal Transform Point => point != null ? point : transform;
 
         private void Reset() { GetComponent<Collider>().isTrigger = true; }
 
@@ -34,8 +35,8 @@ namespace ShiftJam
             if (!anySize && shifter.Size != requiredSize) return;
             Respawn respawn = shifter.GetComponent<Respawn>();
             if (respawn == null) return;
-            Transform p = point != null ? point : transform;
-            respawn.SetPoint(p.position, Quaternion.Euler(0f, p.eulerAngles.y, 0f));
+            Transform p = Point;
+            respawn.SetPoint(p.position, Quaternion.Euler(0f, p.eulerAngles.y, 0f), this);
             if (savePoint) { SaveGame.Save(p.position, p.eulerAngles.y, shifter.Size, saveLabel.Length > 0 ? saveLabel : transform.parent != null ? transform.parent.name : name); Debug.Log("Saved to slot " + (SaveGame.Slot + 1) + " at " + name); }
             Claimed = true;
             if (litWhenClaimed != null) litWhenClaimed.SetActive(true);

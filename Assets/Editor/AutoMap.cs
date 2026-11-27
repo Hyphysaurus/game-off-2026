@@ -150,6 +150,16 @@ public static class AutoMapSetup
         var previousPip = pinRect.Find(PipName);
         if (previousPip != null) Undo.DestroyObjectImmediate(previousPip.gameObject);
 
+        var visibility = hud.TryGetComponent<HouseMapHud>(out var boundHud) ? boundHud : Undo.AddComponent<HouseMapHud>(hud.gameObject);
+        var frameRoot = hud.Find(FrameName)?.gameObject;
+        Undo.RecordObject(visibility, UndoLabel);
+        visibility.Bind(mapRect.gameObject, frameRoot, playerTransform.GetComponent<ShiftJam.PlayerInput>());
+        PrefabUtility.RecordPrefabInstancePropertyModifications(visibility);
+        // Save hidden: neither the editor's title preview nor the first frame of a loaded save flashes the map.
+        Undo.RecordObject(mapRect.gameObject, UndoLabel);
+        mapRect.gameObject.SetActive(false);
+        if (frameRoot != null) { Undo.RecordObject(frameRoot, UndoLabel); frameRoot.SetActive(false); }
+
         foreach (Object editedObject in editedObjects)
             PrefabUtility.RecordPrefabInstancePropertyModifications(editedObject);
         Undo.CollapseUndoOperations(undoGroup);

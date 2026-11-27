@@ -81,8 +81,13 @@ namespace ShiftJam
             else ShowEndCard();
         }
 
-        private void OnEnable() => Objectives.Changed += OnObjectives;
-        private void OnDisable() => Objectives.Changed -= OnObjectives;
+        private static GameFlow activeFlow;
+        /// <summary>True from the end trigger onward or while the pre-game start card is visible.</summary>
+        public static bool ShowingCard => activeFlow != null && (activeFlow._ended ||
+            (activeFlow.startCard != null && activeFlow.startCard.activeInHierarchy));
+
+        private void OnEnable() { activeFlow = this; Objectives.Changed += OnObjectives; }
+        private void OnDisable() { if (activeFlow == this) activeFlow = null; Objectives.Changed -= OnObjectives; }
 
         /// <summary>A star earned with the card already up (the sill's own star lands with the Goal): count again.</summary>
         private void OnObjectives() { if (_stars != null && endCard != null && endCard.activeInHierarchy) CountStars(); }

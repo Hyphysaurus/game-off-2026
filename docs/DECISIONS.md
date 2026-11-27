@@ -4850,4 +4850,6 @@
 - **D-0270 — Match the minimap to the pixel HUD.** Tools > Auto-Setup World Map reuses the original calibrated scan and imports it as a single sprite. With PixelKit on it builds a stepped pink/deep-purple panel, Pixel Operator Bold MAP tab and ink-outlined cyan pin. Re-run with PixelKit off for the plain style. The pin uses normalized X/Z anchors rather than pivot-relative offsets. Verified in Edit Mode, not played.
 
 - **D-0271 — Two minimap bearings.** The north-up scan stays fixed. An ink-outlined cyan dart follows the player body's X/Z facing; an outer gold chevron follows the player's camera forward projected on X/Z. At a vertical camera angle it retains its last bearing. No movement input, camera control or scan recalibration.
+
+- **D-0272 — Find the paper house map.** Place a printed house map on the bedroom carpet near the opening toy box. Normal Interact records ownership in the active save slot’s seen list. Map image and frame start hidden; only show during local gameplay after collection, never on title, start/end cards, opening, or pause. Normal player control and the gameplay UI gates also suppress the map when other activities own the screen. Continue keeps ownership, New Game clears it. No arrow or calibration changes.
   StairwayRun/StairwayTop/StairwayHelpers. **NOT PLAYED.**

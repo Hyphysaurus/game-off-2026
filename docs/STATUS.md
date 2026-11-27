@@ -1,4 +1,7 @@
 # STATUS — Shift Jam
+## D-0272 — Bedroom paper map unlocks the HUD
+- Greybox: use Interact on the printed HOUSE MAP on the carpet southeast of the opening toy box. Ownership is per slot. Map and frame saved inactive; runtime gates check gameplay, ownership and controls. Printed prop visually checked. Title preview still showed a map despite both roots being inactive; fresh-launch, pickup, pause/resume and Continue/New Game need playtesting.
+
 ## D-0271 — Minimap character and camera headings
 - Cyan inner dart: body facing. Gold outer chevron: camera facing. Both rendered in the Greybox Edit Mode Game View; independent rotation while orbiting still needs a Play Mode check.
 

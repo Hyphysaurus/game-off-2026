@@ -5023,3 +5023,31 @@
     off, `fogIntegration` UnityFog; a local change, the pack's folder is git-ignored). Mobile_RPAsset still has the depth
     and opaque textures off: the water would draw flat on that quality level.
   - **NOT PLAYED.**
+- **D-0281 (30 Nov 2026, 02:4x) The game ends at the bedroom window: a porch, a balcony, a veranda and the climb home.**
+  His words: "a porch would be cool, especially since the bedroom is on the second floor"; "we could keep it shut until
+  we reach it there, it could be a main objective"; "proceed". The sill question (any size or toy only) went unanswered:
+  any size, my pick, easy to change (the Goal's Any Size).
+  - **The porches** (`Debug/Grounds/GroundsPorch.cs`, data `GroundsLayout` > Porches And The Climb Home, pieces
+    `GaiaYardSettings` > Porch): Bedroom Porch x -135..135, z 130..205, a balcony floor at 2 (underside -4, 39 under the
+    window's sill), 5 posts on a deck, rails west, east and north (the north open from x -50 for the landing), bench and
+    pots; Veranda x 135..545, z 62..124, roof at -6 (underside -31) on 6 posts. A slab is solid only on its top and
+    underside (fascia faces have no collider, none on the back): the Stairway Run's tunnel runs inside the veranda's
+    slab (y -28..-16) untouched. Toon Suburban posts and rails (TSP_House_Pole_01A / Rail_01A, stretched, the pack's
+    colliders off, plain box colliders of ours), plain URP colours `Porch_Deck`, `Porch_Ceiling` (a pale porch blue),
+    `Porch_Fascia`.
+  - **The climb** (kid size): you glide in as the toy; `Core_Garden` (Toggle, awake, never spent, `CourseBuilder.Core`
+    now internal) by the landing at (510, 140) makes you the kid; the kit's trampoline at (40, 275), 124 wide, carries a
+    LaunchPad for the kid only (5.5 of its units, about 193 up from its bed) onto the balcony.
+  - **The window** (`Room/WindowLatch.cs`): the bedroom's Window_01 stays shut (its own collider) until a player stands
+    in the latch box on the balcony (x -45..45, y 2..80, z 130..175), then swings 100 outward on its east side and its
+    collider goes off. Nothing inside opens it. Its sill is the game's last Goal: `Garden Gameplay/Window Goal` (either
+    size, inside the window's outer face, x -22..22, y 43..80, z 130..134.5), calling `GameFlow.End`.
+  - **Objectives:** the last main step is `window-home` "Climb back up to the bedroom window" (GoalReached Window Goal),
+    replacing `back-fence`; the gate's Goal became the checkpoint `CP_gate` (the maker converts it once) and the new star
+    `back-fence` "Through the back fence" (15 stars now); the garden's arrival line "Climb back up to your window". All
+    words placeholders, his to rewrite.
+  - **The house shell** (`HouseShellSettings` > Bare Parts And Covers): brick on the hallway's tall end (8 TallWall
+    faces) and a roof over its ceiling; three covers over the tunnel where it poked out (on the downstairs roof by the
+    playroom, along the hallway's south side, the corner west of the downstairs): brick and roof, no colliders.
+  - Built by the grounds maker (commit 8bb0185); the front door and pet flap (staged in `connect`) stay parked.
+    **NOT PLAYED.**

@@ -4859,3 +4859,145 @@
   StairwayRun/StairwayTop/StairwayHelpers. **NOT PLAYED.**
 
 - **D-0275 — Gaia backyard (his "just set up a backyard with Gaia" + "a small pond area, a picnic area, a clothsline area").** The refactor had removed the D-0239 yard. New maker `GaiaYardBuilder` (Shift Jam > House > Land Gaia Backyard (D-0275); batch `ShiftJam.GaiaYardBuilder.Batch`), every number and prefab in `Resources/GaiaYardSettings`. The Gaia terrain (under Gaia Terrains) wears our own `Art/Garden/Terrain/GaiaBackyard.asset` (800 x 720, lawn y -160.3 meeting the living room, pond bowl, berm then hills past the fence; Fantasy Nature ground layers copied at our tiling). Yard x 280..680, z 72..560 (house back wall at z 64). Pond (365,330), picnic (590,240), clothesline (520..650, 455), stone path to a 70-wide gate at x 480; trees/bushes/grass/flowers from Toon Fantasy Nature, props from Toon Suburban, laundry = our coloured cloths (the Adventure Island "cloths" are tarps). Pack pieces wear URP Lit copies (grass tinted: its colour lives in the pack shader). Gameplay copied whole from the 28 Nov yard (`_Recovery/0 (4).unity`) so links survive: WindowOpening (rewired to PlayroomWindow/Window), CP_sill, step, ramp, spare plane, CP_landing/pond/fence, Goal + balloons past the gate, garden arrival. Invisible seals 400 high. ObjectiveSet: 44/44 paths resolve. Gaia Player (FlyCam) switched off. Gaia's spawner was NOT used for the scatter (its AreaSpawn is an editor coroutine; placed by the maker instead). **NOT PLAYED.**
+
+- **D-0276 (29 Nov 2026, 22:2x) Views as a system: no camera found by tag or by search.** His "it looks like our
+  interactive title and such was also destroyed... we need to get that back", "also i see no camera rendering", then
+  "it shouldnt be on camera main.. remember our goal is to be very modular, advoid monolothic components, avoid
+  hardcoding and shortcuts". After his refactor and the Gaia setup, Gaia's FlyCam was the only live camera and the title
+  had nothing to stand on.
+  - **The pieces (`Scripts/Camera/`):** `ViewRole` (an asset: priority + exclusive; `Data/Views/Gameplay.asset` 0,
+    `Title.asset` 100, both exclusive); `ViewSource` (on each camera: its role and its ears, the AudioListener; joins
+    `GameView` while enabled); `GameView` (static: the highest priority draws, an exclusive top switches lower cameras
+    off, exactly one AudioListener; `Current`, `Changed`); `TitleStage` (the title's own camera,
+    `Resources/Titles/TitleStage.prefab`: copies culling mask, clear, clip planes, field of view and the URP settings of
+    the view it stands in for, posed by a `TitleShot` marker in the scene or by that view; lowered when the title
+    closes); `RenderReady` (true once the pipeline has drawn a frame); `ViewWiring` (editor: Shift Jam > Views > Make View
+    Roles / Make Title Stage / Wire Open Scenes / Wire Everything / Check Open Scenes, and a check on every scene save: a
+    scene with a PlayerMotor needs a live view, and no enabled base camera may lack a ViewSource). Wire Everything wired
+    HubCamera.prefab and Greybox, Workshop, Raceway, ColourCorner and Stadium.
+  - **The view by relationship:** `PlayerSlot.RigFor` = the slot's rig, else the rig following that body
+    (`ShoulderCamera.Following`), else `ShoulderCamera.Primary`; `ViewFor` = the slot's view, else that rig's view, else
+    `GameView.Current`.
+  - **The title waits for the first drawn frame:** Gaia's `PhysicallyBasedSkyURP.Create` threw a NullReferenceException
+    when the title stacked its model camera before the first frame (the renderer was built before the VolumeManager was
+    ready; 1 error in each of his 22:52 and 22:54 plays). `TitleMenu.Start` now holds the game (input and rig off, time
+    scale 0), waits for `RenderReady`, then raises the stage and builds the model on the stage's view. His 23:45 play: 0
+    errors.
+  - **32 scripts off Camera.main** (workflow wf_21ea3668-cf9, 10 agents, all passed): Billboard, BoltBurst, CarWreck,
+    CauseCamera, ShiftOrb, FootageRig, DamageNumbers, DarkMonster, MonsterMark, GunSnatch, Opening, RoomReveal, TalkMark,
+    DarkZone, Portal, CarPortal, DrivingFeel, Garage, RaceGrid, RaceRescue, ShiftWarp, HouseCarry, NetPlayer, NetNameTag,
+    PartyJoin, PartyBuilder, PauseMenu, StaminaWheel, BuildMode, DebugConsole, FootageRecorder, CourseBuilder.ColourCorner.
+    Left for later: Portal should hand the player to RoomReveal, PauseMenu's hold should ask the menu's own rig,
+    CarWreck's shake in a party.
+  - Commits d651452, d14f0f0, 8c5419b. His 23:45 play (title, house, garden) ran with 0 errors; not judged item by item.
+
+- **D-0277 (29 Nov 2026, 22:4x) Mountains instead of Gaia's ocean.** His "im thinking we switch the backlground to
+  mountains instead of water". Gaia's ocean (Unity Water) and its underwater effects are off; a mountain backdrop stands
+  round the yard. `Data/BackdropSettings.cs` + `Debug/BackdropBuilder.cs` (Shift Jam > House > Land Mountain Backdrop
+  (D-0277); the grounds maker runs it too), numbers in `Data/Garden/BackdropSettings.asset`: a 9000 x 9000 terrain
+  (`Art/Garden/Terrain/MountainBackdrop.asset`, "Mountain Backdrop (D-0277)" under R0_Outside), hidden under the yard
+  terrain and 1.5 under the house; its near zone carries on the yard terrain's border height (sampled) over Blend Width,
+  then plain bumps (45 high, scale 1100), foothills, and ridged mountains from 1200 out rising 2200, on a ring with noise
+  (Start Variation 500, Ring Swells 1.6, Sector Variation 0.6) so they never read as a crater's rim. Layers grass, earth,
+  stone (`Backdrop_Grass/Earth/Stone`, copies of Fantasy Nature Grass_2A, Earth_2A and Enchanted Meadow Stone_01A). The
+  first pass gave a crater and a grey fog wall: fixed with the ring noise, the foothills and a sky-blue, thinner garden
+  fog (D-0278). Commit 087362d. His 23:45 play reached the garden; no word on it yet. **NOT JUDGED.**
+
+- **D-0278 (29 Nov 2026, 22:4x) A house atmosphere and a garden atmosphere.** Gaia's lighting, fog and sky lit the whole
+  house, the dark bedroom too. `Scripts/Atmosphere/`: `AtmosphereProfile` (an asset: fog on, mode, colour, density,
+  start and end; trilight ambient sky, equator and ground, and its intensity; skybox; reflection intensity; view
+  distance); `AtmosphereZone` (a profile, a priority, Everywhere or a box, Blend Seconds 1.2, the lights and volumes it
+  owns); `AtmosphereDirector` (made by the first zone at run time: every LateUpdate the highest-priority zone holding
+  `GameView.Current` wins; the shares move in real seconds; on a change it writes fog, ambient and reflections weighted
+  by share, the lead's skybox, each zone's lights and volumes at their saved strength times its share, and the current
+  view's far clip from the view distances; `SetAmbientShare` / `ClearAmbientShare` let a dark room dim the ambient, as
+  DarkZone does while the director runs). `Data/Atmosphere/House.asset` (fog off; trilight 0.3/0.3/0.34,
+  0.24/0.22/0.2, 0.12/0.1/0.09; Default-Skybox; reflections 0.2; view 1000) and `Garden.asset` (Gaia's colours; fog
+  0.66/0.75/0.86 at density 0.00028; view 6000). Wiring (`AtmosphereWiring.cs`, Shift Jam > Atmosphere > Land House And
+  Garden (D-0278)): the Garden zone Everywhere at priority 0, owning Gaia's sun (RenderSettings.sun) and the global
+  volumes beside it; one "House: <room>" box per house room (its renderers' bounds + 2) at priority 10, owning the
+  house's directional lights; the house sun back on; the House profile written into the scene's own lighting. The first
+  pass's one big garden box overlapped the bedroom and the tunnel: replaced by the room boxes. For COZY (deferred): the
+  wiring takes every directional light other than RenderSettings.sun for a house sun. Commit 087362d. His 23:45 play
+  went from the house to the garden; no word on it yet. **NOT JUDGED.**
+
+- **D-0279 (29 Nov 2026, 23:3x) The house seen from outside: skirts and roofs.** His "the house itself needs adjustments
+  since there are gaps in the spaces between floors". The rooms were built to be seen from inside: from the garden the
+  upper rooms floated over the ground floor and every room was open to the sky. `Data/HouseShellSettings.cs`
+  (`Data/House/HouseShellSettings.asset`: house root Environment/Zones; not rooms R0_Outside and Rides; ground floor
+  Downstairs; no roof on R2_FlatzoneHallway, whose tall end would show through; skirt = the walls' own brick
+  Wall_Side_1; roof = a slate made on the first run, `House_Roof.mat`; texture tile 130, skirt step 16, roof lift 0.6) and
+  `Debug/HouseShellBuilder.cs` (Shift Jam > House > Land House Shell (D-0279); the grounds maker runs it too): a roof over
+  every Ceiling* tile at its top + 0.6; a skirt along every edge of an upper Floor* tile with no floor beside it, in
+  16-long pieces, from the ground floor's roof (-29) where its floor is below, else from the ground, up to the tile's
+  underside. One-sided quads facing out, world-scaled UVs (the brick lines up; the first pass streaked), shadows
+  two-sided, NO colliders: nothing changes for play. Meshes `Data/House/HouseShell_Skirts.asset` and `_Roofs.asset` under
+  "House Shell (D-0279)". First run: 284 skirt faces, 111 roof tiles. The first pass measured whole rooms (one roof over
+  the playroom and the wardrobe at 172, skirts over empty space): rewritten tile by tile. Since D-0282 it reads the house
+  through `HouseTiles`. Commit 345daad. Seen from the garden in his 23:45 play; no word on it yet. **NOT JUDGED.**
+
+- **D-0280 (29 Nov 2026, 23:3x) The grounds from his sketch.** His "and we're definitely expanding the
+  backgyardeventually, i have some details" with his Concepts drawing (iCloudDrive, Concepts `Drawing.concept`; "its the main
+  house buildings" for the three overlapping outlines), "if we can fold the new yardwork into the scene now, lets do
+  iot", D-0275's "a small pond area, a picnic area, a clothsline area", and for the flower bed "doesnt need to be roses,
+  feel free bei ngfdreative here". D-0275's one-file maker is gone (`GaiaYardBuilder` deleted):
+  - **Where (`Data/GroundsLayout.cs`, `Data/Garden/GroundsLayout.asset`, from the sketch):** the plot (-344, -1246) to
+    (1186, 709), margin 220; the gate (1186, 288), 80 wide; the landing (480, 135); checkpoints (900, 160) and (1110,
+    288); a pond from 27 sketch points (z + 140; depth 10, bank 14, lilies, reeds, rocks, a log); a picnic row (x
+    360..599, z -587: 4 tables and umbrellas); two clotheslines (z -708 and -741, laundry 6); a playground (-23..248,
+    -636..-474: swing, trampoline); a flower bed (705..860, -506..-101: a cottage mix of 40 flowers, 9 bushes at the
+    back); the shed at (-112, 363) with tools; a stone path from the landing to the gate and a loop path round the house;
+    trees 160 apart, bushes 70, seed 280.
+  - **With what (`Data/GaiaYardSettings.cs`, `Resources/GaiaYardSettings.asset`, the kit):** the ground (the yard terrain
+    `Art/Garden/Terrain/GaiaBackyard.asset`: lawn -160.3, berm 35, hills 140, lawn bumps 0.8, Edge Lift 20, texture tile
+    90, six layers) and each piece's prefabs and sizes (SICS Toon packs, the ithappy trampoline); pack pieces wear URP
+    Lit copies in `Art/Garden/Materials` (grass tinted).
+  - **How (`Debug/Grounds/`, one builder per part):** GroundsShape, GroundsKit, GroundsTerrain, GroundsFence, GroundsPond,
+    GroundsPicnic, GroundsClothesline, GroundsPlayground, GroundsFlowerBed, GroundsShed, GroundsPaths, GroundsGreenery and
+    GroundsBuilder (Shift Jam > House > Land Grounds (D-0280)). The gameplay pieces moved once from `Backyard
+    (Gaia)/Gameplay` to `R0_Outside/Garden Gameplay` (ObjectiveSet paths updated) and are only moved to the layout's places,
+    never remade: CP_landing, Goal, GoalBalloons, CP_pond, CP_fence and the garden's arrival box over the plot (its line
+    "Find the gate out of the garden" is Claude's placeholder). Then it brings the house shell, the atmospheres and the
+    backdrop up to date (and the nets, D-0282).
+  - Fixed while building: white grass (tint), tarps for "cloths" (our own laundry now), the fence running into the gate,
+    the Goal on the berm (the gate's pen is flat), the yard's edge into the house wall.
+  - **Seam fix (30 Nov 00:2x, commit a24e785):** the yard's outer margin rises over its last 60 to Edge Lift (20), so it
+    meets the backdrop's near zone (which copies the yard's border) without the brown ring and dark seam seen from the
+    air. Applied by re-running the grounds maker on 30 Nov together with D-0282.
+  - Commit 345daad. In his 23:45 play he ran round the garden as the kid (he got there through the hop: D-0282); no word
+    on it yet. Not built yet: the house-to-garden connections and the porch he asked for (see STATUS). **NOT JUDGED.**
+
+- **D-0212 update (30 Nov 2026, 00:2x): first person no longer walks past a Flat Zone.** His "im noticing our flatzones
+  arent working". His 29 Nov 23:45 play (Playtests/play-20261129-234504.txt): V at 5:42.7 in the dark bedroom, first
+  person until 6:57.2, so the whole hallway run (CP_start 6:12.7, CP_afterHop 6:15.2) was in first person; inside the hall
+  box his z wandered from -149.1 to -151.9 where a held toy stays on the lane at z -150: the zone never took him. That was
+  D-0212's "known edge, not fixed" (the zone holds only in Play); nothing this session had touched FlatZone. Now
+  (`Flat/FlatZone.cs`): a toy that walks in as the take rule allows (first run, or through the rift once done) while its
+  own first person is on (`FirstPersonMode.Active` on its body, toy size, not shifting) is put in Play
+  (`HandOutOfFirstPerson`) and taken the next frame; when the zone lets it go (walked out of the box, or out through the
+  exit) first person comes back (`GiveFirstPersonBack`): only from Play, and only while the zone holds no one else (the
+  mode is the whole game's and `OnModeChanged` lets every held player go, so a party member still on the lane keeps its
+  side view). A kid in first person keeps its view. Landed and compiled 30 Nov 00:2x. **NOT PLAYED.**
+
+- **D-0282 (30 Nov 2026, 00:2x) Nets under the overhangs; one reader for the house.** Found in the same 23:45 play: at
+  6:53.9 he dropped into the hallway's hop (the floor gap at x -32..-28.5), opened the glider at -36 and flew out from
+  under the house, onto the lawn by 7:10 (x -3, z -327) with the course still on "follow the hallway": the playroom was
+  skipped. The hallway walls end 13 under its floor; below that there is only the house shell's brick (no colliders,
+  D-0279) and, since D-0280, the yard's ground (-161.8 under the house). The kill height (-200) lies below that ground,
+  so only the hard-landing rule caught a free fall (his reset at 6:48.4) and a glide landed soft.
+  - **`Debug/HouseTiles.cs`:** the house read from its own Floor and Ceiling tiles, shared by the house shell, the nets,
+    `AtmosphereWiring` and `GroundsBuilder.HouseRects` (`HouseTiles.IsRoom`: not the Not Rooms, and not the makers' own
+    roots, whose names start "House "). `Overhang(room)`: the box round a room's floor tiles less the ground floor's tiles,
+    cut as they are (growing them left a 2-wide gap in the bedroom's net); pieces thinner than 4 dropped. The box, not
+    tile by tile: the hop lies between two floor pieces.
+  - **`Debug/HouseNetsBuilder.cs`** (Shift Jam > House > Land Under-Floor Nets (D-0282); the grounds maker runs it after
+    the shell): one trigger box per overhang piece under "House Nets (D-0282)", on the Ignore Raycast layer (the Player is
+    on Default, which meets it), from Net Gap (5) under the floor's underside down Net Depth (40), stopping Net Clearance
+    (2) over the highest solid thing wholly below it: the Stairway Run's tunnel runs at y -28..-16 under the bedroom and
+    the hallway's west end. A net thinner than Net Min Depth (3) is not hung. Settings: `HouseShellSettings` > Nets
+    under the overhangs. By that rule the hallway's west end (x -60..30, z -160..-140) gets a net from about -6 down to
+    -14: a toy that drops into the hop falls about 5, then resets; the cars in the tunnel never meet it.
+  - **`Room/PitReset.cs`:** a body entering (or staying in) any of its boxes goes back to its checkpoint
+    (`Respawn.Reset`); not while a reset is under way (`Busy`), never a disabled Respawn (a network puppet's,
+    `NetPlayer.SetUpPuppet`).
+  - Landed 30 Nov 00:2x, committed fefc611. The grounds maker ran from its menu (a run scheduled with EditorApplication.delayCall from RunCommand never fires in his open editor: the known trap); shell output unchanged (284 skirt faces, 111 roofs). The nets were hung again after the seam fix: the bedroom's four meet at z -70, -5 and 60 (y -5 down to -14, over the tunnel's roof), the hallway's at x -60..30, z -160..-140, y -6 down to -14, the playroom's at x 280..675, z -489..-330, y -6 down to -28. **NOT PLAYED.**

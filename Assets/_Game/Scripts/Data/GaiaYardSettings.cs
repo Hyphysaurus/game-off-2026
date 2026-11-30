@@ -59,6 +59,7 @@ namespace ShiftJam
         public Piece shovel = new Piece { height = new Vector2(52f, 52f) };
 
         [Header("Look")]
+        [Tooltip("The pond's water (D-0283): Art/Garden/Materials/Garden_Pond_Water, a copy of Stylized Water 3's Clear with its lengths and speeds scaled to 50 units a metre (tilings / 50, normal and foam speeds x 50) and a teal tint over the pond's 10 of depth. Tune it on the material. Empty: the plain lit Garden_Pond material.")] public Material pondWater;
         [Tooltip("Picnic blanket colour (a flat cloth beside the picnic row).")] public Color blanket = new Color(0.82f, 0.22f, 0.2f);
         public Color rope = new Color(0.92f, 0.9f, 0.84f);
         [Tooltip("The laundry on a line: one colour a piece, in turn.")] public Color[] laundry = { new Color(0.97f, 0.96f, 0.92f), new Color(0.55f, 0.75f, 0.95f), new Color(0.98f, 0.82f, 0.35f), new Color(0.95f, 0.6f, 0.68f), new Color(0.6f, 0.85f, 0.7f) };

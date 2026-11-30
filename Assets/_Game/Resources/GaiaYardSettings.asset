@@ -156,6 +156,7 @@ MonoBehaviour:
     prefabs:
     - {fileID: 819540904005975586, guid: f0b410a8b6c69bc4cbf9332e92e3e52a, type: 3}
     height: {x: 52, y: 52}
+  pondWater: {fileID: 2100000, guid: eaa737b0edfabc642bbd6ec421af86ef, type: 2}
   blanket: {r: 0.82, g: 0.22, b: 0.2, a: 1}
   rope: {r: 0.92, g: 0.9, b: 0.84, a: 1}
   laundry:

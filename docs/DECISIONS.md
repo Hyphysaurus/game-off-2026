@@ -5001,3 +5001,25 @@
     (`Respawn.Reset`); not while a reset is under way (`Busy`), never a disabled Respawn (a network puppet's,
     `NetPlayer.SetUpPuppet`).
   - Landed 30 Nov 00:2x, committed fefc611. The grounds maker ran from its menu (a run scheduled with EditorApplication.delayCall from RunCommand never fires in his open editor: the known trap); shell output unchanged (284 skirt faces, 111 roofs). The nets were hung again after the seam fix: the bedroom's four meet at z -70, -5 and 60 (y -5 down to -14, over the tunnel's roof), the hallway's at x -60..30, z -160..-140, y -6 down to -14, the playroom's at x 280..675, z -489..-330, y -6 down to -28. **NOT PLAYED.**
+- **D-0283 (30 Nov 2026, 01:5x) The pond wears Stylized Water 3.** His "i have staggart stylized water that we can use for
+  the pond" and, after the plan, "add it in now".
+  - **The material:** `Art/Garden/Materials/Garden_Pond_Water.mat`, a copy of the pack's `StylizedWater3_Clear` (the
+    pack's own material untouched; the pack is git-ignored, the copy is ours). The pack's numbers are written for 1 unit
+    = 1 metre; ours is 50 a metre. Read from its shaders (`Libraries/Common.hlsl` TileOffsetUV/PackedUV, `Caustics.hlsl`,
+    `Foam.hlsl`, `ForwardPass.hlsl` GetWaterDensity): world-space UV = world xz x tiling, so every tiling / 50 (normals
+    0.5 to 0.01, caustics 0.14 to 0.0028, shore 0.21 to 0.0042); normals and surface foam scroll by time x speed x tiling
+    (world units a second), so their speeds x 50 (normals 0.7 to 35); caustics and the shore line scroll in texture units,
+    so theirs stay. Edge Fade works over Edge Fade x 0.01 of depth: 250 (2.5 of the pond's 10). The shore line spans
+    ln(Intersection Length) of depth: 3 (about 1.1). Density is a rate per unit: Vertical Depth 0.09, Distance Depth 0.2
+    (about 60% of the deep colour at the pond's 10 of depth). Colours: a garden teal deep (0.04, 0.26, 0.30) over a
+    see-through shallow (0.30, 0.90, 0.80, alpha 0). Screen-space reflections off (they need the pack's renderer feature,
+    which PC_Renderer does not have). All tunable on the material.
+  - **Data, not a path:** `GaiaYardSettings` > Pond Water (the kit) names the material; `GroundsPond` uses it (the old
+    hard-coded `Garden_Pond.mat` is the fallback when the slot is empty) and no longer lets the water cast a shadow on
+    its own bed.
+  - **Settings:** `Assets/Settings/PC_RPAsset` Opaque Downsampling 2x bilinear to None (the pack's setup check; the
+    refraction reads the opaque texture). The water shader's importer had Auto integration on, which picks the first fog
+    asset installed: COZY is installed but not in the scene, so its fog is pinned to Unity's (`settings.autoIntegration`
+    off, `fogIntegration` UnityFog; a local change, the pack's folder is git-ignored). Mobile_RPAsset still has the depth
+    and opaque textures off: the water would draw flat on that quality level.
+  - **NOT PLAYED.**

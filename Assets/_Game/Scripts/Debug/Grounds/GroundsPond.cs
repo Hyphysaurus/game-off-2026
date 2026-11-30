@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ShiftJam
 {
@@ -80,8 +81,10 @@ namespace ShiftJam
             go.transform.SetParent(parent, false);
             go.AddComponent<MeshFilter>().sharedMesh = AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(path);
             var mr = go.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(PondMaterial);
-            if (mr.sharedMaterial == null) k.log.AppendLine($"[Grounds] POND: no {PondMaterial}: the water is unlit default.");
+            mr.sharedMaterial = k.kit.pondWater != null ? k.kit.pondWater : AssetDatabase.LoadAssetAtPath<Material>(PondMaterial);
+            mr.shadowCastingMode = ShadowCastingMode.Off;   // a water surface throws no shadow on its own bed
+            if (mr.sharedMaterial == null) k.log.AppendLine($"[Grounds] POND: no water material (kit > Pond Water, or {PondMaterial}): the water is unlit default.");
+            else k.log.AppendLine($"[Grounds] POND {pond.name}: water {mr.sharedMaterial.name}.");
             if (tris.Count / 3 < o.Length - 2) k.log.AppendLine($"[Grounds] POND {pond.name}: its outline crosses itself; only {tris.Count / 3} of {o.Length - 2} water triangles made.");
         }
     }

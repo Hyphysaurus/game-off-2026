@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -87,16 +88,30 @@ namespace ShiftJam
         private GameObject _root; private Button _continue; private readonly Button[] _slots = new Button[SaveGame.Slots];
         private TMP_Text _continueLabel;
 
-        private void Start()
+        private IEnumerator Start()
         {
             var player = GameObject.Find("Player");
             _respawn = player.GetComponent<Respawn>(); _input = player.GetComponent<PlayerInput>(); _camera = PlayerSlot.RigFor(player.transform);
             var startCard = GameObject.Find("HUD/StartCard"); if (startCard != null) startCard.SetActive(false);
             if (FindFirstObjectByType<EventSystem>() == null) { var es = new GameObject("EventSystem"); es.AddComponent<EventSystem>(); es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>(); }
+            // D-0276: the menu's model stacks on the title's camera, which makes that camera's renderer; a renderer made
+            // before the pipeline has drawn once fails in renderer features that need the volume system (Gaia's sky). The
+            // player is held from the first frame, and the menu is built once a frame has been drawn.
+            Hold();
+            while (!RenderReady.Ready) yield return null;
             Build();
             Open();
             // D-0230: while the title builds itself the menu waits (no slabs, hint or buttons); FirstPage brings it up.
             if (_buildIn != null) { _root.SetActive(false); if (_driver != null) _driver.enabled = false; }
+        }
+
+        /// <summary>The player held still under the title (as Open does), before the menu itself is up.</summary>
+        private void Hold()
+        {
+            IsOpen = true;
+            if (_input != null) _input.enabled = false;
+            if (_camera != null) _camera.enabled = false;
+            Time.timeScale = 0f;
         }
 
         private void Open()

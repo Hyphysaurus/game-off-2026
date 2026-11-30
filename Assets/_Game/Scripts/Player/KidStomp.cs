@@ -99,6 +99,7 @@ namespace ShiftJam
                 if (health != null)
                 {
                     if (health.transform == transform || health.transform.IsChildOf(transform) || !Done.Add(health)) continue;   // never the stomper itself (its first-person body hands hits to it)
+                    if (health.GetComponentInParent<ArcadeCar>() != null || health.GetComponentInParent<Switch>() != null) continue;   // the cars (150 health: two stomps wreck one) and the switches (a stomp must not open a door out of turn)
                     if (health.Hit(new DamageInfo(_s.damage * share, away.normalized * _s.knock * scale * share, at, transform))) hit++;
                     continue;
                 }

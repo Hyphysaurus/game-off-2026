@@ -17,7 +17,7 @@ namespace ShiftJam
         [SerializeField, Tooltip("Seconds it waits for a free moment before giving up until the next visit.")] private float giveUpAfter = 20f;
 
         private RoomReveal _reveal;
-        private float _waitingSince = -1f;
+        private float _waitingSince = -1f, _nextLook;
 
         private void Awake() => _reveal = GetComponent<RoomReveal>();
         private void OnEnable() => Objectives.ZoneEntered += OnZone;
@@ -34,6 +34,8 @@ namespace ShiftJam
         {
             if (_waitingSince < 0f) return;
             if (Time.time - _waitingSince > giveUpAfter || NetSession.InParty) { _waitingSince = -1f; return; }
+            if (Time.unscaledTime < _nextLook) return;
+            _nextLook = Time.unscaledTime + 0.25f;   // asked four times a second, not every frame (it looks the scene over)
             if (!Free()) return;
             _waitingSince = -1f;
             _reveal.Play();
@@ -41,7 +43,7 @@ namespace ShiftJam
 
         private bool Free()
         {
-            if (TitleMenu.IsOpen || PauseMenu.IsOpen || Opening.Playing || StarGot.Playing || GunSnatch.CameraBusy || CreditsRoll.Blocking || GameFlow.ShowingCard) return false;
+            if (TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || Opening.Playing || StarGot.Playing || GunSnatch.CameraBusy || CreditsRoll.Blocking || GameFlow.ShowingCard) return false;
             foreach (RoomReveal other in FindObjectsByType<RoomReveal>(FindObjectsSortMode.None)) if (other.Running) return false;
             GameObject player = GameObject.Find("Player");
             if (player == null || !player.TryGetComponent(out PlayerMotor motor) || !motor.isActiveAndEnabled) return false;

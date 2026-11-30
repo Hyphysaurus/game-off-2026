@@ -22,7 +22,7 @@ namespace ShiftJam
         private static CreditsRoll _open;
         private static int _closedFrame = -1;
 
-        private RectTransform _words;
+        private RectTransform _words, _view;
         private float _height, _viewHeight;
         private bool _once;
         private int _openedFrame;
@@ -84,7 +84,8 @@ namespace ShiftJam
             _height = tmp.GetPreferredValues(tmp.text, Wide, 0f).y;
             _words.sizeDelta = new Vector2(Wide, _height);
             Canvas.ForceUpdateCanvases();
-            _viewHeight = Mathf.Max(1f, view.rect.height);
+            _view = view;
+            _viewHeight = view.rect.height;   // may be 0 until the canvas is sized: measured again in Update
             _words.anchoredPosition = new Vector2(0f, -Margin);   // the first line comes up from under the view's foot
 
             var hint = Child("Hint", transform);
@@ -107,9 +108,10 @@ namespace ShiftJam
 
             bool fast = (k != null && (k.spaceKey.isPressed || k.downArrowKey.isPressed || k.sKey.isPressed)) || (pad != null && (pad.buttonSouth.isPressed || pad.leftStick.ReadValue().y < -0.5f || pad.dpad.down.isPressed));
             bool backUp = (k != null && (k.upArrowKey.isPressed || k.wKey.isPressed)) || (pad != null && (pad.leftStick.ReadValue().y > 0.5f || pad.dpad.up.isPressed));
+            if (_view != null && _view.rect.height > 1f) _viewHeight = _view.rect.height;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             float y = _words.anchoredPosition.y + (backUp ? -FastSpeed : fast ? FastSpeed : Speed) * dt;
-            float gone = _viewHeight + _height + Margin;     // the last line has left the view's top
+            float gone = Mathf.Max(_viewHeight, 600f) + _height + Margin;     // the last line has left the view's top
             if (y > gone)
             {
                 if (_once) { Close(); return; }

@@ -5198,3 +5198,22 @@
     and the trampoline, closer on the trampoline, up to the bedroom window). Keys checked by stills
     (`%TEMP%\shiftjam-stage\rev-sheet.png`, `rev-garden-sheet.png`). No hallway reveal: its first run is a Flat Zone
     that takes the camera. Any key skips after 1 s (RoomReveal). **NOT PLAYED.**
+- **D-0295 (30 Nov 2026, 10:xx) Fixes from a fresh-eyes review of D-0288..D-0294 and from the v21 practice build.**
+  - **The fort never went grey:** its grade Volume sits on Ignore Raycast (layer 2) and both Greybox cameras' Volume
+    Mask held Default only. Main Camera and FlyCam now take Default + Ignore Raycast (1 -> 5); the fort's is the only
+    Volume on that layer (checked).
+  - **Paint stayed loadable after the fort:** leaving now sets the belt back to darts only (`AmmoBelt.SetKinds(null, 0)`).
+  - **The fort zone could lose the player** (V, Build Mode and doors switch the capsule off and on: a lost exit, a
+    doubled enter): `ColourCornerZone` asks the box every frame whether the player's middle is inside.
+  - **The stomp wrecked RC cars** (150 health; two stomps) **and could press switches:** both skipped now.
+  - **Credits could close early:** the view's height is measured once the canvas is sized (Update), with a floor.
+  - **ZoneReveal** asks for a free moment 4x a second, and waits for the Sticker Chart and the key sheet too.
+  - **v21 practice build (ship -NoUpload, not uploaded):** FAILED its check: Gaia's ScreenShotter threw every frame in a
+    built game (4,805 in Greybox, 12 carried into the Workshop) and grabbed F12 from the bug note: switched off in
+    Greybox. The build also logged 14 shader errors: the TOON packs' and COZY Plume's custom shaders call
+    `EncodeMeshRenderingLayer(renderingLayers)`, which Unity 6's URP takes without an argument (their rendering-layers
+    variants failed; the garden's grass and plants could draw wrong in a build). 52 shader files patched to
+    `EncodeMeshRenderingLayer()` (TOON Suburban, Fantasy Nature, Adventure Island, Toon Series, ToonScapes, COZY Plume).
+    🔴 Those packs are git-ignored: the patch lives on this PC only; a re-import undoes it. Originals:
+    `Dev\_backups\shiftjam-shaders-2026-11-30`.
+  - Also learned: itch already has **v20** (27 Nov, build #2522274); the STATUS Versions log only listed v19.

@@ -1,4 +1,11 @@
 # STATUS — Shift Jam
+## 30 Nov 2026 14:00 — After his 12:59 play: A + B + most of C landed (D-0297..D-0313), committed locally 7f83061 / 6e7e869 / b76eb96. NOT PLAYED, NOT PUSHED
+- **His 12:59 play** (recording `Videos/Screen Recordings/Screen Recording 2026-11-30 131129.mp4`, log `Playtests/play-20261130-125908.txt`): 14 frames over 100 ms (was 51/87), load hitch 9.7 s. Pain points: his list + the garden zone firing in the house (D-0297), the stale end card (D-0298), monsters met before their reveal (D-0305).
+- **Landed:** D-0297 zones from the body's middle; D-0298 end card; D-0299 plane prompt; D-0300 stale count tips; D-0301 ammo pips by the aim; D-0302 toned coins; D-0303 toys pop on knockout; D-0304 melee combo/wind-up/lunge; D-0305 the snatch reveal first; D-0306 popped stay gone per save; D-0307 5 weapon stands + 4 ammo + 2 cores; D-0308 way-back star (16 stars); D-0309 ground fog (8 patches); D-0310 bedside run (ruler thinned, shuttle, pins, secret); D-0311 tunnel boosts/strips/windows/hops + 5 seam fairings; D-0312 clean window burst; D-0313 shelf snap help.
+- **Not landed:** Foam Finger stand (spot blocked at (522, 0, -78)); fog "Tunnel east leg"; Stairway Run crests (6, need new track pieces) and banks.
+- **After the jam (his call kept):** the window as a pathway / unlock-driven progression; a full sound pass (findings in chat 30 Nov 14:0x); Lattice squash.
+- **His test:** `docs/PLAYTEST_2026-11-30.md` section "After the 12:59 play".
+
 ## 30 Nov 2026 11:xx — D-0296 LANDED (window gust + throw/window juice) in his open editor while he was in WoW. NOT PLAYED, NOT COMMITTED
 - Files in `%TEMP%\shiftjam-stage\juice` (manifest.tsv): ClothDresser, ClothSettings, LaunchPad, WindowLatch (changed), Data/MomentJuiceSettings + FX/MomentJuice (new).
 - **Landed** (editor in Edit mode, checked first): six scripts in (originals in `Dev\_backups\shiftjam-d0296-2026-11-30`), Unity compiled with 0 console errors, `Resources/MomentJuiceSettings.asset` made with Energy Nova Yellow Impact, Unlock_02 and the launch twang. No scene change. Uncommitted (his word).

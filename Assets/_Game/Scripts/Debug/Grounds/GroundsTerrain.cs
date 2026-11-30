@@ -58,7 +58,10 @@ namespace ShiftJam
                 if (gate.Pen(L).Contains(p)) return g;   // the level patch past the gate, where the Goal stands
                 float berm = S.bermHeight * Smooth(outside / 70f);
                 float hills = S.hillHeight * Smooth((outside - 60f) / Mathf.Max(1f, L.margin - 60f)) * (0.55f + 0.45f * Mathf.PerlinNoise(x * 0.006f + 3.1f, z * 0.006f + 7.7f));
-                return g + Mathf.Max(berm, hills);
+                // The last stretch settles to one edge height, so the mountain backdrop (sampled far more coarsely) meets
+                // this terrain on a flat line and no crack or steep bare slope shows where the two join.
+                float toEdge = Smooth((outside - (L.margin - 70f)) / 60f);
+                return g + Mathf.Lerp(Mathf.Max(berm, hills), S.edgeLift, toEdge);
             }
             float water = g - WaterBelowLawn;
             for (int i = 0; i < L.ponds.Length; i++)

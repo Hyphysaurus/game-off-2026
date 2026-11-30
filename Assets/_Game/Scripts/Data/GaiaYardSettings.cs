@@ -28,6 +28,7 @@ namespace ShiftJam
         [Tooltip("The lawn's height: the living-room floor meets it at the house's back wall (D-0274).")] public float groundY = -160.3f;
         [Tooltip("Height of the berm just past the fence, and of the hills past it.")] public float bermHeight = 35f, hillHeight = 140f;
         [Tooltip("Gentle lawn bumps (kept flat round the house, the features, the paths and the fence).")] public float lawnBumps = 0.8f;
+        [Tooltip("Height over the lawn the yard terrain settles to at its outer edge, where the mountain backdrop takes over.")] public float edgeLift = 20f;
         [Tooltip("Heightmap samples a side (power of two plus one).")] public int heightmapResolution = 1025;
         [Tooltip("Size in world units of one repeat of the ground textures.")] public float textureTile = 90f;
         [Tooltip("0 grass, 1 grass variation, 2 path dirt, 3 pond bank earth, 4 playground sand, 5 flower bed soil. Copies of the packs' layers (made on the first run).")] public TerrainLayer[] layers = new TerrainLayer[0];

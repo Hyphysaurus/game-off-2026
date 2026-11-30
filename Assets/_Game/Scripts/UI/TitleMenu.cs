@@ -25,6 +25,9 @@ namespace ShiftJam
     /// THE TITLE BUILDS ITSELF (D-0230): on the model with its letters, the first time the title opens in a launch the
     /// letters fly in cube by cube first (TitleBuildIn, with Artificer); meanwhile the slabs, the hint and the buttons
     /// wait, and they come up as before once it stands (any key or click skips to that). Off: BuildFx > Title On.
+    /// ITS OWN VIEW (D-0276): the title is shown by its own camera (TitleStage, the Title view role), never by the game's:
+    /// the model's overlay stacks on the stage, so the title stands whether or not the game's camera is there or on. The
+    /// game's rig is the one that follows the Player (PlayerSlot.RigFor), held still while the title is up.
     /// </summary>
     public sealed class TitleMenu : MonoBehaviour
     {
@@ -80,13 +83,14 @@ namespace ShiftJam
         private float _menuX = 0.5f;
 
         private Respawn _respawn; private PlayerInput _input; private ShoulderCamera _camera;
+        private TitleStage _stage;   // the title's own view (D-0276); null without its prefab
         private GameObject _root; private Button _continue; private readonly Button[] _slots = new Button[SaveGame.Slots];
         private TMP_Text _continueLabel;
 
         private void Start()
         {
             var player = GameObject.Find("Player");
-            _respawn = player.GetComponent<Respawn>(); _input = player.GetComponent<PlayerInput>(); _camera = FindFirstObjectByType<ShoulderCamera>();
+            _respawn = player.GetComponent<Respawn>(); _input = player.GetComponent<PlayerInput>(); _camera = PlayerSlot.RigFor(player.transform);
             var startCard = GameObject.Find("HUD/StartCard"); if (startCard != null) startCard.SetActive(false);
             if (FindFirstObjectByType<EventSystem>() == null) { var es = new GameObject("EventSystem"); es.AddComponent<EventSystem>(); es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>(); }
             Build();
@@ -112,6 +116,7 @@ namespace ShiftJam
         {
             IsOpen = false;
             ShowMenu(false);
+            if (_stage != null) _stage.Lower();   // the game's view shows again
             Time.timeScale = 1f;
             if (_input != null) _input.enabled = true;
             if (_camera != null) _camera.enabled = true;   // its OnEnable locks the cursor again
@@ -122,6 +127,7 @@ namespace ShiftJam
             IsOpen = false; NetSession.StatusChanged -= OnPartyStatus;   // there is only ever one title
             if (_menuParties != null) _menuParties.StatusChanged -= OnPartyStatus;
             if (_model != null) Destroy(_model.gameObject);
+            if (_stage != null) Destroy(_stage.gameObject);
         }
 
         private TMP_Text _hint;
@@ -207,7 +213,9 @@ namespace ShiftJam
 
             // His Blender menu (D-0196), when its prefab is there and whole: the slabs are drawn by a camera of their own
             // and this canvas lays the text and the real buttons over them. Sized by the screen's height, as that camera is.
-            _model = MenuModel.Spawn(_camera != null ? _camera.GetComponent<Camera>() : Camera.main, ModelControls);
+            // That camera stacks on the title's own view (D-0276); without the stage's prefab, on the view on the screen.
+            _stage = TitleStage.Raise();
+            _model = MenuModel.Spawn(_stage != null ? _stage.View : GameView.Current, ModelControls);
             if (_model != null) { scaler.matchWidthOrHeight = 1f; BuildOnModel(); return; }
 
             var dim = Rect("Dim", _root.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);

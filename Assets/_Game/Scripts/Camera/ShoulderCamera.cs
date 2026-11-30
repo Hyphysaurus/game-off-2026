@@ -91,6 +91,30 @@ namespace ShiftJam
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Rigs.Clear();
 
+        /// <summary>Seat 1's rig: the first rig awake (the scene's own; a party's copies wake after it). Null when none is
+        /// awake. For things that belong to no player; a player's own parts ask PlayerSlot.RigFor (D-0276).</summary>
+        public static ShoulderCamera Primary
+        {
+            get
+            {
+                for (int i = 0; i < Rigs.Count; i++) if (Rigs[i] != null) return Rigs[i];
+                return null;
+            }
+        }
+
+        /// <summary>The awake rig that follows <paramref name="part"/>'s body (its Target is the part or holds it); null
+        /// when no rig follows it (D-0276: found by who it follows, not by a search of the scene).</summary>
+        public static ShoulderCamera Following(Transform part)
+        {
+            if (part == null) return null;
+            for (int i = 0; i < Rigs.Count; i++)
+            {
+                ShoulderCamera rig = Rigs[i];
+                if (rig != null && rig.target != null && (part == rig.target || part.IsChildOf(rig.target))) return rig;
+            }
+            return null;
+        }
+
         private VehicleCameraSettings Vehicle
         {
             get

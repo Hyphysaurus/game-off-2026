@@ -5175,3 +5175,16 @@
   - The playroom's door to the ColourCorner scene is switched off; the scene stays (the title's Playground opens it).
     Star "Bring the colour back" now counts in Greybox. Stills: `%TEMP%\shiftjam-stage\fort-top2.png`, `fort-mouth.png`.
     **NOT PLAYED.**
+- **D-0293 (30 Nov 2026, 09:3x) Breadcrumb coins (borrowed from Mario Odyssey's coins and DK Bananza's bananas).**
+  Written by one helper agent in a staging folder (compiled outside Unity against the project), landed and placed by me.
+  - `Room/Collectible.cs` (spins, bobs in a ripple down its trail, pulled in near the player, pops with gold sparks and
+    a climbing pitch on a streak; saved per slot as `coin:<trail>:<n>`; pickup and pull reach grow with the player's
+    size, so the kid sweeps toy coins up), `UI/CollectibleHud.cs` (a coin chip "12 / 40" top right, made at start,
+    hidden under menus, cards, stars, races, online), `Data/CollectibleSettings.cs` (Resources/CollectibleSettings),
+    `Data/CollectibleTrails.cs` (`Data/CollectibleTrails.asset`: trails between named landmarks or "x,y,z" points),
+    `Debug/CollectibleBuilder.cs` (Shift Jam > Collectibles > Land Coins: raycasts every spot down, skips and reports
+    spots in a gap or inside something). Notes: `docs/COINS.md`.
+  - Landed: 184 coins on 10 starter trails (garden 102, bedroom 24, hallway 27, playroom 22, the fort 9); 6 spots
+    skipped (inside a toy, or over the hallway's sprint gap on purpose). Model: Battle Stadium's coin (ithappy).
+    Literal-point trails are first guesses: tune by eye in the trails asset, then Land Coins again. **NOT PLAYED.**
+  - Also: `Resources/StompSettings.asset` made (D-0291) with GameBurp's "IMPACT Thump Thud 04".

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63ff4eeb6003e6943ac4cbb072da7760, type: 3}
+  m_Name: CollectibleSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.CollectibleSettings
+  model: {fileID: 2318904818979739028, guid: 4b686d735d1855a4996f97af85fba70e, type: 3}
+  autoStand: 1
+  modelTurn: {x: 0, y: 0, z: 0}
+  spinDegrees: 180
+  bobShare: 0.12
+  bobSeconds: 1.6
+  waveStep: 0.12
+  toyMagnet: 3
+  toyPickup: 0.6
+  kidMagnet: 40
+  kidPickup: 8
+  flySeconds: 0.22
+  flyShrink: 0.6
+  pickupSound:
+    clip: {fileID: 8300000, guid: 5d432c82f4b9e70439d7ce7df63ca033, type: 3}
+    volume: 0.6
+    pitchSpread: 0.02
+  fallbackSound: 4
+  streakGap: 0.6
+  streakPitch: 0.05
+  streakMax: 10
+  burstCount: 10
+  burstColour: {r: 1, g: 0.85, b: 0.3, a: 1}
+  burstGravityPerSize: 0.08
+  hudAlways: 1
+  hudShowSeconds: 4
+  counterFormat: '{0} / {1}'

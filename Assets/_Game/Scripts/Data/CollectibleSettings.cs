@@ -1,0 +1,101 @@
+using UnityEngine;
+
+namespace ShiftJam
+{
+    /// <summary>
+    /// D-0293, the breadcrumb coins (Mario Odyssey's coins, DK Bananza's bananas): how a coin looks, moves, is pulled in
+    /// and sounds, and how the counter on the HUD shows. Loaded from Resources/CollectibleSettings; Shift Jam >
+    /// Collectibles > Land Coins makes the asset when it is missing and only fills an empty model or sound, never what he
+    /// set. Without the asset these defaults are used (no model: a plain gold disc; no sound: the UI's Select click).
+    /// Every distance has a toy number and a kid number: in between (during a shift) it slides from one to the other.
+    /// Where the coins go is Data/CollectibleTrails (the trails), not here.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Shift Jam/Collectible Settings", fileName = "CollectibleSettings")]
+    public sealed class CollectibleSettings : ScriptableObject
+    {
+        public const string ResourceName = "CollectibleSettings";
+        /// <summary>Where Land Coins puts the asset (a Resources folder, so the game can load it).</summary>
+        public const string AssetPath = "Assets/_Game/Resources/CollectibleSettings.asset";
+        /// <summary>The coin Land Coins puts in Model when it is empty (ithappy Battle Stadium, already credited).</summary>
+        public const string ModelPath = "Assets/_Imports/ithappy/Battle_Stadium/Prefabs/Props/coin_001.prefab";
+        /// <summary>The pick-up sound Land Coins puts in Pickup Sound when it is empty (GameBurp, already credited).</summary>
+        public const string SoundPath = "Assets/_Imports/ShiftJamMix/stadium_pickup (GameBurp Collect Beep 13).wav";
+
+        [Header("The coin")]
+        [Tooltip("The coin's look. Its own scripts and colliders are taken off; it is sized to each coin's Size (its widest side).")]
+        public GameObject model;
+        [Tooltip("A coin lying flat in its file is stood up on its edge, so the spin shows its face.")]
+        public bool autoStand = true;
+        [Tooltip("An extra turn for the model, degrees (after standing it up). Use it if the face points the wrong way.")]
+        public Vector3 modelTurn = Vector3.zero;
+        [Tooltip("Spin speed, degrees a second.")]
+        public float spinDegrees = 180f;
+        [Min(0f), Tooltip("How high it bobs, as a share of the coin's size.")]
+        public float bobShare = 0.12f;
+        [Min(0.1f), Tooltip("Seconds for one bob up and down.")]
+        public float bobSeconds = 1.6f;
+        [Min(0f), Tooltip("Seconds of delay from one coin to the next along a trail, so the bob runs down the line like a wave.")]
+        public float waveStep = 0.12f;
+
+        [Header("Pulled in (distances in world units, from the player's body)")]
+        [Min(0f), Tooltip("As the toy: a coin this close starts flying to the player.")]
+        public float toyMagnet = 3f;
+        [Min(0f), Tooltip("As the toy: a coin this close is collected at once.")]
+        public float toyPickup = 0.6f;
+        [Min(0f), Tooltip("As the kid: a coin this close starts flying to the player (the kid sweeps up toy coins).")]
+        public float kidMagnet = 40f;
+        [Min(0f), Tooltip("As the kid: a coin this close is collected at once.")]
+        public float kidPickup = 8f;
+        [Min(0.02f), Tooltip("Seconds a pulled coin takes to reach the player.")]
+        public float flySeconds = 0.22f;
+        [Range(0.1f, 1f), Tooltip("How small a pulled coin has shrunk when it arrives, a share of its size.")]
+        public float flyShrink = 0.6f;
+
+        [Header("Sound")]
+        [Tooltip("Played on each coin. Empty = Fallback Sound (one of the UI's sounds).")]
+        public CourseSounds.Cue pickupSound = new CourseSounds.Cue(null, 0.6f, 0.02f);
+        [Tooltip("The UI sound used when Pickup Sound has no clip.")]
+        public UiAudio.Kind fallbackSound = UiAudio.Kind.Select;
+        [Min(0f), Tooltip("Coins picked up within this many seconds of each other count as a streak: each one plays a little higher.")]
+        public float streakGap = 0.6f;
+        [Range(0f, 0.2f), Tooltip("How much higher each coin of a streak plays (0.05 = 5% higher).")]
+        public float streakPitch = 0.05f;
+        [Range(0, 20), Tooltip("A streak stops climbing after this many coins.")]
+        public int streakMax = 10;
+
+        [Header("Pop (a small puff of gold sparks)")]
+        [Range(0, 40), Tooltip("Sparks per coin. 0 = no puff.")]
+        public int burstCount = 10;
+        [Tooltip("The sparks' colour.")]
+        public Color burstColour = new Color(1f, 0.85f, 0.3f, 1f);
+        [Min(0f), Tooltip("How fast the sparks fall, per unit of the coin's size.")]
+        public float burstGravityPerSize = 0.08f;
+
+        [Header("Counter on the HUD (top right)")]
+        [Tooltip("Ticked: the counter shows the whole time there are coins in the scene. Unticked: it slides in for Show Seconds after a coin.")]
+        public bool hudAlways = true;
+        [Min(0.5f), Tooltip("Unticked Hud Always: seconds the counter stays after a coin.")]
+        public float hudShowSeconds = 4f;
+        [Tooltip("The counter's words: {0} the coins collected, {1} all the coins in the scene.")]
+        public string counterFormat = "{0} / {1}";
+
+        private static CollectibleSettings _loaded;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Forget() => _loaded = null;
+
+        /// <summary>Resources/CollectibleSettings, or these defaults when there is no such asset. Loaded once and kept.</summary>
+        public static CollectibleSettings Load()
+        {
+            if (_loaded != null) return _loaded;
+            _loaded = Resources.Load<CollectibleSettings>(ResourceName);
+            if (_loaded == null)
+            {
+                Debug.LogWarning("COINS no Resources/" + ResourceName + ": run Shift Jam > Collectibles > Land Coins. Using defaults.");
+                _loaded = CreateInstance<CollectibleSettings>();
+                _loaded.name = ResourceName + " (defaults)";
+            }
+            return _loaded;
+        }
+    }
+}

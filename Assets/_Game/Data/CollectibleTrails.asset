@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d83ceff7f7809f645885566effb089aa, type: 3}
+  m_Name: CollectibleTrails
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.CollectibleTrails
+  trails:
+  - name: garden_main
+    zone: R0_Outside
+    waypoints:
+    - Environment/Zones/R0_Outside/Garden Gameplay/CP_landing
+    - Environment/Zones/R0_Outside/Garden Gameplay/CP_pond
+    - Environment/Zones/R0_Outside/Garden Gameplay/CP_fence
+    - Environment/Zones/R0_Outside/Garden Gameplay/CP_gate
+    perSegment: 8
+    lift: 8
+    size: 12
+    loop: 0
+  - name: garden_loop
+    zone: R0_Outside
+    waypoints:
+    - 905,-140,100
+    - 910,-140,-200
+    - 920,-140,-560
+    - 700,-140,-660
+    - 500,-140,-660
+    - 300,-140,-660
+    - 110,-140,-680
+    - -80,-140,-700
+    - -230,-140,-400
+    - -230,-140,-75
+    - -230,-140,250
+    - -112,-140,290
+    - 150,-140,200
+    - 330,-140,165
+    perSegment: 5
+    lift: 8
+    size: 12
+    loop: 0
+  - name: garden_picnic
+    zone: R0_Outside
+    waypoints:
+    - 360,-130,-587
+    - 599,-130,-587
+    perSegment: 4
+    lift: 8
+    size: 12
+    loop: 0
+  - name: garden_playground
+    zone: R0_Outside
+    waypoints:
+    - -45,-140,-455
+    - 270,-140,-455
+    perSegment: 6
+    lift: 8
+    size: 12
+    loop: 0
+  - name: bedroom_toy
+    zone: R1_Bedroom
+    waypoints:
+    - 35,0,-2
+    - 28,0,-60
+    - -15,0,-112
+    perSegment: 6
+    lift: 1
+    size: 1.5
+    loop: 0
+  - name: bedroom_kid
+    zone: R1_Bedroom
+    waypoints:
+    - -30,0,30
+    - -95,0,0
+    - -60,0,-70
+    perSegment: 5
+    lift: 6
+    size: 8
+    loop: 0
+  - name: hallway_run
+    zone: R2_FlatzoneHallway
+    waypoints:
+    - Environment/Zones/R2_FlatzoneHallway/CP_afterHop
+    - Environment/Zones/R2_FlatzoneHallway/CP_beforeSprint
+    - Environment/Zones/R2_FlatzoneHallway/CP_afterSprint
+    - Environment/Zones/R2_FlatzoneHallway/CP_darts
+    - Environment/Zones/R2_FlatzoneHallway/CP_afterSoldier
+    - Environment/Zones/R2_FlatzoneHallway/CP_charge
+    - Environment/Zones/R2_FlatzoneHallway/CP_afterBridge
+    - Environment/Zones/R2_FlatzoneHallway/CP_tall
+    perSegment: 4
+    lift: 1.2
+    size: 1.5
+    loop: 0
+  - name: playroom_toy
+    zone: R3_Playroom
+    waypoints:
+    - Environment/Zones/R3_Playroom/BackToHallway
+    - 400,0,-120
+    - 520,0,-100
+    perSegment: 7
+    lift: 1.2
+    size: 1.5
+    loop: 0
+  - name: playroom_kid
+    zone: R3_Playroom
+    waypoints:
+    - 570,0,-15
+    - Environment/Zones/R3_Playroom/CP_table
+    perSegment: 6
+    lift: 6
+    size: 8
+    loop: 0
+  - name: fort_ring
+    zone: Downstairs
+    waypoints:
+    - 352,-160,-185
+    - 365,-160,-172
+    - 378,-160,-185
+    - 365,-160,-198
+    perSegment: 3
+    lift: 1
+    size: 1.5
+    loop: 1

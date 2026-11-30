@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 358dd1cd426cef14c92a64bb6edcade2, type: 3}
+  m_Name: GroundFogSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GroundFogSettings
+  on: 1
+  colour: {r: 0.46, g: 0.52, b: 0.66, a: 1}
+  opacity: 0.16
+  puffsPer1000: 5
+  mostPuffs: 40
+  puffWidth: 3.2
+  puffFlatness: 0.4
+  puffSeconds: 16
+  drift: 0.06
+  softEdge: 0.6
+  cameraFade: 1.2
+  patches:
+  - name: Under the bed
+    anchor: UnderBedDark
+    anchorShare: 0.85
+    centre: {x: 0, y: 0, z: 0}
+    size: {x: 40, y: 40}
+    fixedFloor: 0
+    height: 2.6
+    density: 1.3
+  - name: Hallway dark stretch
+    anchor: 
+    anchorShare: 0.85
+    centre: {x: 189, y: -3.5, z: -150}
+    size: {x: 34, y: 18}
+    fixedFloor: 1
+    height: 3.5
+    density: 1.2
+  - name: Tunnel west leg
+    anchor: 
+    anchorShare: 0.85
+    centre: {x: 270, y: -26, z: 100}
+    size: {x: 420, y: 10}
+    fixedFloor: 0
+    height: 1.6
+    density: 0.8
+  - name: Tunnel south leg
+    anchor: 
+    anchorShare: 0.85
+    centre: {x: 20, y: -26, z: -25}
+    size: {x: 10, y: 230}
+    fixedFloor: 0
+    height: 1.6
+    density: 0.8
+  - name: Tunnel east leg
+    anchor: 
+    anchorShare: 0.85
+    centre: {x: 85, y: -26, z: -180}
+    size: {x: 100, y: 10}
+    fixedFloor: 0
+    height: 1.6
+    density: 0.8
+  - name: Under the blanket fort
+    anchor: 
+    anchorShare: 0.85
+    centre: {x: 365, y: -160, z: -185}
+    size: {x: 40, y: 40}
+    fixedFloor: 0
+    height: 3
+    density: 1
+  - name: Under the couch
+    anchor: Couch_08
+    anchorShare: 0.8
+    centre: {x: 0, y: 0, z: 0}
+    size: {x: 40, y: 40}
+    fixedFloor: 0
+    height: 3
+    density: 0.9
+  - name: Under the coffee table
+    anchor: Coffee_Table_03
+    anchorShare: 0.8
+    centre: {x: 0, y: 0, z: 0}
+    size: {x: 40, y: 40}
+    fixedFloor: 0
+    height: 3
+    density: 0.9
+  - name: Under the bedside table
+    anchor: BedsideTable
+    anchorShare: 0.8
+    centre: {x: 0, y: 0, z: 0}
+    size: {x: 40, y: 40}
+    fixedFloor: 0
+    height: 2.2
+    density: 0.9

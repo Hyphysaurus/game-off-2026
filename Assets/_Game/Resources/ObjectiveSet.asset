@@ -328,6 +328,10 @@ MonoBehaviour:
       - Environment/Zones/R0_Outside/Garden Gameplay/CP_gate
       scene: Greybox
       needed: 1
+  - id: hall-wayback
+    title: The long way back
+    room: Hallway
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6
@@ -392,6 +396,10 @@ MonoBehaviour:
     where: on the window sill
   - core: CoreF_Garden
     where: by the back wall
+  - core: CoreW_ToyDoor
+    where: by the little door
+  - core: CoreW_LivingRoom
+    where: in the middle of the living room
   growRooms:
   - id: hallway
     words: No room to grow here. The hallway's tall end has room.

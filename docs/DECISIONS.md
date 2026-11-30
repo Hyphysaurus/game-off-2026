@@ -5364,3 +5364,63 @@
   knock-down itself, before the pop. Stay Gone off: monsters grow back after Down Seconds, soldiers after their Down Time.
   Files: Room/BedroomGate.cs, Room/SquadGate.cs, DarkMonster, ToySoldier. Note: GameEvents.MonstersAllDown can now fire
   once every roamer in the scene is gone (they stay Down); only the play log listens. **NOT PLAYED.**
+- **D-0307 (30 Nov 2026) Weapons, ammo and cores along the route.** His play (12:59): one gun all game (the dart pistol
+  under the bed), "No charge" by the bed (5:25, 5:30 as the kid at (-50,0,-117) and (27,0,-35)) and "No room to grow" in
+  the living room (6:42, 7:46 at (319..315,-160,-205): under the blanket fort's west fold, y -126).
+  - `Resources/WorldPassSettings` (new, `Data/WorldPassSettings.cs`): every spot, size and reason. The lander drops each
+    spot onto the ground under it, or the nearest clear level ground round it (rings of tries; a box the size of the
+    thing must be empty; cores also need 75 of clear room overhead so a kid can grow beside them).
+  - Stands (the catalogue's `*Pickup` pieces, size 1.4 on the toy's route, 14 for the kid): Dart Rifle in the hallway's
+    flat zone before the soldier (124,0,-150); Dart Shotgun by the landing cushion (246,-160,-206); Dart SMG beside the
+    Stairway Run's car (178,-160,-96); Foam Finger kid-size by the army fort (522,0,-78); Dart Sniper on the playroom sill
+    (472,46,16.5); Toy Knife at the garden landing (492,-160,150). Bat and Pillow are shelved (Unavailable) and skipped.
+  - Each stand stands on a low pedestal that glows faintly and under a point light that breathes (`FX/PickupGlint.cs`,
+    numbers on the settings), dark while the stand has nothing to give.
+  - Ammo: boxes at the tall end (246,0,-160), the playroom save point (312,0,-132), the garden landing (470,-160,150); a
+    supply crate (refills grenades) at the Stairway Run's start (204,-160,-112).
+  - Cores (copies of Core_Landing: Toggle, awake, never spent, usable from the floor, CoreMarker): CoreW_ToyDoor
+    (-36,0,-98), CoreW_LivingRoom (300,-160,-150, out from under the fort). Their place words are added to ObjectiveSet >
+    Core Places. Note: the living room refusals were "No room to grow", not "No charge": the fort's fold was over him; the
+    new core stands where there is room.
+- **D-0308 (30 Nov 2026) The hallway's way-back star.** His "no reason or indicator that a player should complete the mid
+  section of flatzone hallway" and "no post living room star in the flatzone hallway". `Room/WayBackStar.cs`: a gold star
+  (Battle Stadium's star_001) at the west end of the hallway's middle (81, 1.6 up, -150), out only once the slot has been
+  in the living room (chart zone `downstairs`) and until held; its own warm light, and 22 floor lights from the tall end
+  (234,0,-146) that pulse toward it one after another (none over the pencil bridge's drop). Touch: `Objectives.AwardStar`
+  (the star's moment). ObjectiveSet gains star `hall-wayback` "The long way back" (Hallway, no rules: awarded in code,
+  like `bedside-books`). No coin trail: the hallway's middle already has one on the same line.
+- **D-0309 (30 Nov 2026) Ocarina-style ground fog in the dark.** `FX/GroundFog.cs` + `Resources/GroundFogSettings`
+  (`Data/GroundFogSettings.cs`): each patch a small particle system of big, low, soft puffs that drift and fade over 16 s,
+  drawn with URP's own Particles/Unlit (transparent, soft particles against the floor and walls, camera fade near the
+  lens; the PC renderer already makes the depth texture). Cheap: up to 40 quads a patch, no shadows, no lights. The
+  scene's fog and the atmospheres (D-0278, D-0285) are untouched. Patches: under the bed (its DarkZone box), the
+  hallway's dark stretch (lying in the drop under the pencils), the tunnel's three legs, under the blanket fort, under
+  the couch, the coffee table and the bedside table. Off switch: GroundFogSettings > On (every patch switches off at
+  start). Material `Art/WorldPass/GroundFog.mat`, puff `Art/WorldPass/GroundFogPuff.png` (made by the lander).
+- **D-0310 (30 Nov 2026) The Bedside Book Run: the black ruler, and more to do.** Video 3:36-3:52 (play 4:20-4:36,
+  frames `frames/bed_*.png`): the "glitch" read as the ruler bridge: the run's prefab stretched Ruler_01 3.33 times
+  thick, and its edge (no lit face toward the side camera) showed as a long black slab in front of the wall's brown
+  rail. Now 0.3 of that (the collider is unchanged, the top kept on the walking top). Best guess from the video: not
+  confirmed in play. The old D-0237 walls behind it are off (checked), so no z-fighting there.
+  - More rhythm (no builder exists for the run: added under the lander's root, the prefab untouched): a moving book
+    (`Room/RidingPlatform.cs`, carries a toy standing on it) shuttling x 22..30 over two pins (copies of the hallway's
+    pins: touch = reset), a toy checkpoint just before them, a secret (a bounce eraser just before the exit throws the
+    toy up to a book at 6.5 high over the final book, 3 coins and a small glint on it), and a coin line over the steps,
+    the ruler and the bookmark (trails `wp_bedside_run`, `wp_bedside_secret`; all coins landed again by Land Coins).
+- **D-0311 (30 Nov 2026) The Stairway Run's ride.** His "bumps and long stretches of empty"; the video's tunnel
+  (7:20-8:00, `frames/tunnel_sheet.png`) is 30 s of straight dark road at 145 km/h. The maker (`LandStairwayRun`) can no
+  longer run (it looks for `Room/Course`, gone since the refactor), so the lander works on the track as it stands:
+  - Seams: each pair of straight neighbours is sampled on the road; where the road dips under the chord at the seam
+    (a pitch change at the climb's foot, the tunnel's climb), an invisible slab along the chord fills it (StickyTrack
+    where its neighbours are sticky). Crests cannot be filled by adding: they are listed in the report.
+  - The tunnel's straights: a boost arrow every 120, light strips on both walls every 10 in three cycling colours (bloom
+    catches them), a warm lit "window" panel every sixth, two gentle glowing hops (0.6 over 9). All inside the tunnel
+    (y -28..-16, D-0282) and on the track's own road (D-0284's boxes). Banks: not done (they need new track pieces).
+- **D-0312 (30 Nov 2026) The window burst without a missing script.** The play's 12:10 warnings ("The referenced script
+  on this Behaviour ... is missing") came from Polygon Arsenal's Energy Nova Yellow Impact. The lander saves an
+  unpacked copy without its missing script at `Prefabs/FX/WindowBurst_EnergyNovaYellow.prefab` and points
+  MomentJuiceSettings > Window Burst at it (Make Moment Juice Settings keeps a pick that is set).
+- All of it: `Debug/WorldPassLander.cs` (Shift Jam > World Pass > Land (D-0307..D-0312); batch
+  `-executeMethod ShiftJam.WorldPassLander.Land`), everything under "World Pass (D-0307)" at Greybox's top, replaced
+  whole each run. Compiled outside Unity both ways (editor and built game): 0 errors. **NOT LANDED, NOT PLAYED.**
+  - Landed 30 Nov 14:3x in batch (113 s, exit 0, scene saved, no trailing zeros). NOT landed: Playroom_FoamFinger (no clear ground at (522, 0, -78)) and the fog patch "Tunnel east leg" (no floor under (85, -26, -180)). Scene backup: Dev/_backups/shiftjam-worldpass-2026-11-30.

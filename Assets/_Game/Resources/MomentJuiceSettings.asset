@@ -21,7 +21,7 @@ MonoBehaviour:
   bounceCue: {fileID: 8300000, guid: 4d31b73decbb5e644a8b44acd2611375, type: 3}
   bounceCueVolume: 0.8
   windowOn: 1
-  windowBurst: {fileID: 8030794207359816494, guid: 76e3758121c954798920ab8fa5f76256, type: 3}
+  windowBurst: {fileID: 1893625770618092492, guid: d984c714a0278d948abb245a9ceeec78, type: 3}
   windowBurstSize: 12
   windowCue: {fileID: 8300000, guid: a89b22ac66495db498c51a0c28aaad0a, type: 3}
   windowCueVolume: 1

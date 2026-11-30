@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93c7d6dd8c984dc40948cf1a078f0fc1, type: 3}
+  m_Name: WorldPassSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.WorldPassSettings
+  placeRoute: 1
+  weapons:
+  - label: Hall_DartRifle
+    piece: DartRiflePickup
+    at: {x: 124, y: 0, z: -150}
+    search: 6
+    scale: 1.4
+    facing: 90
+    kid: 0
+    why: 'the hallway''s flat zone, before the soldier behind his cover (x 142):
+      a longer reach for the first fight that shoots back'
+  - label: Living_DartShotgun
+    piece: DartShotgunPickup
+    at: {x: 246, y: -160, z: -206}
+    search: 6
+    scale: 1.4
+    facing: 90
+    kid: 0
+    why: 'beside the landing cushion, the first thing seen after the glide down:
+      the couch slimes and the Tan Splinter are close work'
+  - label: Stairway_DartSMG
+    piece: DartSMGPickup
+    at: {x: 178, y: -160, z: -96}
+    search: 6
+    scale: 1.4
+    facing: 0
+    kid: 0
+    why: 'beside the car at the Stairway Run''s start: monsters wait on the road
+      and in the tunnel on the way back up'
+  - label: Playroom_FoamFinger
+    piece: FoamFingerPickup
+    at: {x: 522, y: 0, z: -78}
+    search: 6
+    scale: 14
+    facing: 200
+    kid: 1
+    why: 'kid-size, by the army fort''s sandbags where the kid grows (core A): a
+      big melee for the fort''s soldiers'
+  - label: Sill_DartSniper
+    piece: DartSniperPickup
+    at: {x: 472, y: 46, z: 16.5}
+    search: 4
+    scale: 1.4
+    facing: 0
+    kid: 0
+    why: 'on the playroom sill, over the garden: the long view down to the trampoline
+      and the balcony'
+  - label: Garden_ToyKnife
+    piece: ToyKnifePickup
+    at: {x: 492, y: -160, z: 150}
+    search: 10
+    scale: 1.4
+    facing: 180
+    kid: 0
+    why: 'by the garden landing: a quick melee for the walk to the trampoline'
+  ammo:
+  - label: Tall_AmmoBox
+    piece: AmmoBox
+    at: {x: 246, y: 0, z: -160}
+    search: 6
+    scale: 1
+    facing: 0
+    kid: 0
+    why: the hallway's tall end, where the Stairway Run comes out
+  - label: Stairway_SupplyCrate
+    piece: SupplyCrate
+    at: {x: 204, y: -160, z: -112}
+    search: 10
+    scale: 1
+    facing: 0
+    kid: 0
+    why: 'the Stairway Run''s start: fills every reserve and the grenades before
+      the ride'
+  - label: Playroom_AmmoBox
+    piece: AmmoBox
+    at: {x: 312, y: 0, z: -132}
+    search: 6
+    scale: 1
+    facing: 0
+    kid: 0
+    why: by the playroom's save point, where the toy comes in
+  - label: Garden_AmmoBox
+    piece: AmmoBox
+    at: {x: 470, y: -160, z: 150}
+    search: 10
+    scale: 1
+    facing: 0
+    kid: 0
+    why: the garden landing
+  coreSource: Core_Landing
+  cores:
+  - name: CoreW_ToyDoor
+    at: {x: -36, y: 0, z: -98}
+    search: 30
+    headroom: 75
+    where: by the little door
+  - name: CoreW_LivingRoom
+    at: {x: 300, y: -160, z: -150}
+    search: 40
+    headroom: 75
+    where: in the middle of the living room
+  pedestalColour: {r: 0.32, g: 0.85, b: 1, a: 1}
+  pedestalRadius: 0.9
+  pedestalHeight: 0.12
+  glintColour: {r: 1, g: 0.86, b: 0.45, a: 1}
+  glintIntensity: 2.2
+  glintRange: 7
+  glintSeconds: 1.8
+  glintDepth: 0.6
+  hallStar: 1
+  starId: hall-wayback
+  starTitle: The long way back
+  starRoom: Hallway
+  unlockZone: downstairs
+  starAt: {x: 81, y: 0, z: -150}
+  starLift: 1.6
+  starSize: 1.8
+  trailFrom: {x: 234, y: 0, z: -146}
+  trailLights: 22
+  trailColour: {r: 1, g: 0.85, b: 0.35, a: 1}
+  starGlow: {r: 1, g: 0.8, b: 0.3, a: 1}
+  placeFog: 1
+  bedside: 1
+  rulerThickness: 0.3
+  shuttleX: {x: 22, y: 30}
+  shuttleY: 1.6
+  shuttleSeconds: 2.4
+  pinsX:
+  - 24
+  - 27
+  secretPadX: 38
+  secretLedge: {x: 34.5, y: 6.5}
+  secretPadHeight: 10
+  stairway: 1
+  smoothSeams: 1
+  fairReach: 5
+  fairMinDip: 0.03
+  tunnelBoostEvery: 120
+  stripEvery: 10
+  stripColours:
+  - {r: 1, g: 0.45, b: 0.75, a: 1}
+  - {r: 0.35, g: 0.9, b: 1, a: 1}
+  - {r: 1, g: 0.85, b: 0.35, a: 1}
+  stripGlow: 2.5
+  windowEvery: 6
+  hops: 2
+  hopRise: 0.6
+  hopLength: 9
+  burstCopyPath: Assets/_Game/Prefabs/FX/WindowBurst_EnergyNovaYellow.prefab

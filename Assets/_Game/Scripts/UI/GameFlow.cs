@@ -14,6 +14,8 @@ namespace ShiftJam
     /// The end card also counts the gold stars (D-0220): a star and "n of 10 gold stars" (ObjectiveSet's End Card Format)
     /// under its title, the choices moved down to make room. Made in code the first time the card comes up; no line when
     /// the set has no stars or the format is empty.
+    /// The credits (30 Nov, CreditsRoll) roll over the card Credits After seconds after it comes up, once, and leave it
+    /// standing again; while they roll R and P do nothing.
     /// </summary>
     public sealed class GameFlow : MonoBehaviour
     {
@@ -27,6 +29,9 @@ namespace ShiftJam
         [SerializeField, Tooltip("The star count's letter size.")] private float starsSize = 48f;
         [SerializeField, Tooltip("How far the choices (the card's Sub line) move down to make room for the star count.")]
         private float choicesDrop = 60f;
+        [Header("Credits (30 Nov)")]
+        [SerializeField, Min(0f), Tooltip("Seconds after the end card comes up before the credits roll over it (once; any of their keys closes them). 0: no credits at the end.")]
+        private float creditsAfter = 5f;
 
         private bool _ended, _started;
         private TMP_Text _stars;
@@ -56,7 +61,7 @@ namespace ShiftJam
                 if (startCard != null) startCard.SetActive(false);
             }
             // The choices count only once the card is up: A is also jump, and R also reloads, on the way into the goal.
-            if (_ended && endCard != null && endCard.activeInHierarchy)
+            if (_ended && endCard != null && endCard.activeInHierarchy && !CreditsRoll.Blocking)
             {
                 var k = Keyboard.current; var g = Gamepad.current;
                 if ((k != null && k.rKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame)) Restart();
@@ -97,6 +102,13 @@ namespace ShiftJam
             if (endCard == null) return;
             endCard.SetActive(true);
             CountStars();
+            if (creditsAfter > 0f) StartCoroutine(RollCredits());
+        }
+
+        private System.Collections.IEnumerator RollCredits()
+        {
+            yield return new WaitForSecondsRealtime(creditsAfter);
+            if (endCard != null && endCard.activeInHierarchy) CreditsRoll.Show(true);
         }
 
         /// <summary>The end card's star line (D-0220): made under the title the first time, filled with the count now.</summary>

@@ -1,0 +1,61 @@
+<size=150%><b>SHIFTBOX</b></size>
+Made for GitHub Game Off 2026 · theme: Shift
+
+
+<color=#8ef2ef><b>DESIGN, DIRECTION AND PLAYTESTING</b></color>
+Hyphysaurus
+
+<color=#8ef2ef><b>GRAFFITI TITLE, PORTAL AND ORB DRAWINGS</b></color>
+Hyphysaurus
+
+<color=#8ef2ef><b>CODE</b></color>
+Written with AI coding tools (Claude Code by Anthropic, and OpenAI Codex),
+directed, playtested and reviewed by Hyphysaurus
+
+
+<color=#ff5ca8><b>ART, CHARACTERS, ANIMATION AND MUSIC</b></color>
+ithappy
+Playroom · Battle Stadium · Cartoon Weapons · Funny Characters
+Modular Cyber Racing Cars · Claw Machine · Christmas · Cute Furniture · Food
+
+<color=#ff5ca8><b>THE HOUSE OUTSIDE AND THE GARDEN</b></color>
+TOON Suburban · TOON Fantasy Nature · TOON Adventure Island
+TOON Nature Assets · TOON Farm · TOON Enchanted Meadow
+Gaia (Procedural Worlds) · Stylized Water 3 (Staggart Creations)
+
+<color=#ff5ca8><b>MONSTERS</b></color>
+Dungeon Mason (Polyart monster packs)
+
+<color=#ff5ca8><b>SOUND</b></color>
+Case Portman Audio (Cute & Cozy UI, Forge & Fantasy)
+GameBurp, 2000 Game Sound FX Collection · gameburp.com
+
+<color=#ff5ca8><b>EFFECTS</b></color>
+Polygon Arsenal (Archanor VFX) · MudBun
+
+<color=#ff5ca8><b>TEXT AND FONTS</b></color>
+Modular 3D Text (Tiny Giant Studio) · Text Animator (Febucci) · TextMesh Pro
+Fredoka and Teko (SIL Open Font License) · Pixel Operator
+
+<color=#ff5ca8><b>ICONS AND PROMPTS</b></color>
+Kenney (CC0) · at-icons by Valentin Fossati (MIT)
+
+<color=#ff5ca8><b>TOOLS</b></color>
+Feel (More Mountains) · Shapes (Freya Holmér) · DOTween (Demigiant)
+Grabbit 2 · Magica Cloth 2 (Magica Soft) · Fraggo (Unluck Software)
+Dynamic Panels and In-game Debug Console (yasirkula)
+Unity Netcode for GameObjects · Unity 6
+
+
+<color=#8ef2ef><b>MADE WITH AI</b></color>
+The code and most on-screen text were written with Claude Code and OpenAI Codex.
+Made by scripts those tools wrote (no image, sound or 3D generator):
+the shift orb, portal ring and nitro star models, a spark texture,
+the Flat Zone's two rifts, and the B, O and X of the SHIFTBOX title.
+The title menu's 3D slabs: ChatGPT writing Blender scripts to a directed layout.
+AI-assisted: the pixel SHIFT title, redrawn by hand from a mock-up made by an AI-written script.
+Not AI: the graffiti title drawing and the portal and orb drawings.
+The game makes nothing with AI while you play.
+
+
+Thanks for playing!

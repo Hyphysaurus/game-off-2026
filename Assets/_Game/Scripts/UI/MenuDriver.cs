@@ -92,6 +92,7 @@ namespace ShiftJam
         private void Update()
         {
             if (_model == null) return;
+            if (CreditsRoll.Blocking) { if (_darts != null) _darts.Trigger = false; return; }   // the credits are over the menu: no presses reach it
             Mouse mouse = Mouse.current; Keyboard keys = Keyboard.current; Gamepad pad = Gamepad.current;
             if (_darts != null) _darts.Trigger = false;     // held again below, by the mouse or the pad
 

@@ -5129,3 +5129,17 @@
     'garden' (Greybox); the CP_landing rule stays. The objectives maker reports the zone ids it checks.
   - **Checked:** compiles; the asset has both rules. Batch runs do not count objectives (Live is off), so it is **NOT
     PLAYED**: drop or glide into the garden any way and the card should read "Climb back up to the bedroom window".
+- **D-0290 (30 Nov 2026, 09:xx) Credits in the game.** His "lets make sure we have a credits in the itch page AND in the
+  game itself" + "proceed" (name: Hyphysaurus).
+  - **One text:** `Resources/Credits.txt` (TextMesh Pro rich text; edit the words there, no code): the same credits as
+    the jam page kit (`Marketing/ItchPage/Jam/description.html`), from a scan of what the build's scenes and Resources
+    actually use (30 Nov), and the "Made with AI" lines.
+  - **`UI/CreditsRoll.cs`:** the words rolling up a dark screen over everything (its own overlay canvas, unscaled time).
+    Esc / Backspace / pad B or Start / a click closes; Space, Down or pad A hold rolls faster, Up rolls back.
+    `CreditsRoll.Blocking` (up, or the frame it closed) keeps the press that closes it from reaching anything else:
+    MenuDriver, PauseMenu and TitleMenu's pad Start, and the end card's R / P check it.
+  - **At the ending:** GameFlow rolls them once, Credits After (5 s) after the end card comes up; they close themselves
+    when the last line has gone and leave the card standing.
+  - **On the Options page** (the title's and the pause menu's): a Credits slab, a copy of the Saves page's Back, right of
+    Back; Back moved left on the prefab's Made Controls (x 0 -> -0.27). Checked headless: both 276 px wide, 48 apart,
+    12 below Body. **NOT PLAYED** (nothing of it can be seen without Play).

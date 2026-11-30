@@ -510,7 +510,7 @@ namespace ShiftJam
             if (_model == null || _driver == null || _nameField == null) return;
             // The pad's Start leaves Options too, as it leaves the old panel.
             var pad = UnityEngine.InputSystem.Gamepad.current;
-            if (_driver.enabled && pad != null && pad.startButton.wasPressedThisFrame && _model.Page == MenuOptions.Page) { UiAudio.Play(UiAudio.Kind.Click); ToPage("Main", "Btn_Options"); }
+            if (_driver.enabled && !CreditsRoll.Blocking && pad != null && pad.startButton.wasPressedThisFrame && _model.Page == MenuOptions.Page) { UiAudio.Play(UiAudio.Kind.Click); ToPage("Main", "Btn_Options"); }
             _driver.Typing = _nameField.isFocused;
             // The name field rides its slab: deep, the slab is not where it is flat.
             if (!_nameField.gameObject.activeSelf || !_model.TryGet("Slab_Name", out MenuModel.Control slab)) return;

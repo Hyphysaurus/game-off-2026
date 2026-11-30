@@ -11,14 +11,19 @@ namespace ShiftJam
     /// colour. Every change is saved into PlayerOptions at once, as the panel does. Back is the owner's (it knows where
     /// Options was opened from). Made by whoever owns the model (the title, the pause menu); with its slabs missing it
     /// is not made, and the owner opens the old panel.
+    /// Credits (30 Nov) is a slab beside Back (a copy of the Saves page's Back, made here; Back stands left of it on the
+    /// prefab's Made Controls): choosing it raises the CreditsRoll over the menu.
     /// </summary>
     public sealed class MenuOptions
     {
         public const string Page = "Options";
         public const string Look = "Opt_Look", Invert = "Opt_Invert", Volume = "Opt_Volume", Fullscreen = "Opt_Fullscreen",
-            Graphics = "Opt_Graphics", Shots = "Opt_Shots", Body = "Opt_Body", Back = "Opt_Back";
+            Graphics = "Opt_Graphics", Shots = "Opt_Shots", Body = "Opt_Body", Back = "Opt_Back", Credits = "Opt_Credits";
         public const string Outline = "Opt_Outline";
-        private static readonly string[] Mine = { Look, Invert, Volume, Fullscreen, Graphics, Shots, Body, Back, Outline };
+        /// <summary>The Credits slab's middle (metres from the menu's middle): right of Back (at -0.27, -0.68 on the prefab),
+        /// the two 0.46 wide with 0.08 between.</summary>
+        private static readonly Vector2 CreditsAt = new Vector2(0.27f, -0.68f);
+        private static readonly string[] Mine = { Look, Invert, Volume, Fullscreen, Graphics, Shots, Body, Back, Outline, Credits };
 
         /// <summary>What this page adds to the hint line.</summary>
         public const string HintMore = "left / right or a click on a side changes a value";
@@ -35,6 +40,7 @@ namespace ShiftJam
             if (model == null) return null;
             if (!model.MakePage(Page, out string missing)) { Debug.LogWarning("MenuOptions: the old Options panel shows (" + missing + ").", model); return null; }
             model.AddSlab(Outline, "Btn_NewGame", Page, new Vector2(0f, 0.44f));
+            model.AddSlab(Credits, "Btn_SavesBack", Page, CreditsAt);
             foreach (string name in Mine)
                 if (!model.TryGet(name, out _)) { Debug.LogWarning("MenuOptions: the old Options panel shows (no " + name + " on the page " + Page + ").", model); return null; }
             model.SetSteps(Look, true); model.SetSteps(Volume, true); model.SetSteps(Body, true);
@@ -66,6 +72,7 @@ namespace ShiftJam
                 case Graphics: PlayerOptions.HighGraphics = !PlayerOptions.HighGraphics; break;   // D-0119
                 case Shots: PlayerOptions.FoamDarts = !PlayerOptions.FoamDarts; break;   // D-0227
                 case Look: case Volume: case Body: Step(control, 1); return;
+                case Credits: CreditsRoll.Show(false); return;
                 default: return;
             }
             Refresh();
@@ -125,6 +132,7 @@ namespace ShiftJam
                 _model.SetUsable(Body, false);
             }
             _model.SetWords(Back, "Back");
+            _model.SetWords(Credits, "Credits");
         }
     }
 }

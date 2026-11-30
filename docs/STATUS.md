@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 30 Nov 2026 09:xx — Credits in the game (D-0290) + the jam page kit. NOT PLAYED
+- **Credits:** `Resources/Credits.txt` (the words) rolls after the ending (5 s after the end card) and from a new Credits slab beside Back on the Options page (title and pause menu). Compiled headless, layout numbers checked. HIS TEST (7): Options > Credits, Esc back; finish the game and let them roll.
+- **Jam page kit:** `Marketing/ItchPage/Jam/` (description.html with credits + Made with AI, page-fields.json, CHECKLIST.md). Target = the playtest page, made public by him near the deadline; credited as Hyphysaurus (his word). Not finalised (his call).
+- **Pushed** 30 Nov 08:3x: origin/main = 4456045 (his "push"). Everything after it is local.
+
 ## 30 Nov 2026 08:2x — Porch pots fit (D-0288), the garden step finishes on arrival (D-0289). NOT PLAYED
 - **Landed headless** (Unity closed; one batch, Land Grounds NOT re-run; 0 compile errors; scene save checked, no trailing zeros): the four porch pots resized to 40 across, square to their porch, clear of the posts (Bedroom Porch (-99, 169), (99, 169); Veranda (171, 88), (509, 88)); the veranda's facing fixed in the yard maker; the 'sill' step and star also finish on entering the garden zone.
 - **HIS TEST (add to the list below):** (5) look at both porches' pots: planters on the deck, not in the posts; (6) reach the garden any way you like (as the kid off the playroom sill, too): the card should change to "Climb back up to the bedroom window".

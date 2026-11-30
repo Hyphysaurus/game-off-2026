@@ -109,6 +109,7 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (CreditsRoll.Blocking) return;   // the credits take Esc / B themselves (from Options)
             var k = Keyboard.current; var pad = Gamepad.current;
             bool press = (k != null && k.escapeKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame);
             if (_foldoutOpen) { ReadFoldout(k, pad, press); return; }

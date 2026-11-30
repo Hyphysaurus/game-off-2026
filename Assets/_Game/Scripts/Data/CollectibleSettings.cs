@@ -37,6 +37,16 @@ namespace ShiftJam
         [Min(0f), Tooltip("Seconds of delay from one coin to the next along a trail, so the bob runs down the line like a wave.")]
         public float waveStep = 0.12f;
 
+        [Header("The coin's finish (D-0302)")]
+        [Tooltip("On: the model wears toned copies of its materials (the numbers below), so it sits with the toon look. Off: the pack's own material (a bright glow that blooms).")]
+        public bool toneDown = true;
+        [Tooltip("Multiplies the material's colour, and is the colour of what glow is left: a warm gold.")]
+        public Color coinTint = new Color(1f, 0.8f, 0.45f, 1f);
+        [Min(0f), Tooltip("How much it glows (the pack's is 3, in white: a bloom ball). Around 0.2 keeps a coin readable in a dark room without blooming. 0 = no glow.")]
+        public float coinGlow = 0.2f;
+        [Range(0f, 1f), Tooltip("How glossy it is (the pack's is 1: a mirror whose highlights bloom).")]
+        public float coinShine = 0.3f;
+
         [Header("Pulled in (distances in world units, from the player's body)")]
         [Min(0f), Tooltip("As the toy: a coin this close starts flying to the player.")]
         public float toyMagnet = 3f;

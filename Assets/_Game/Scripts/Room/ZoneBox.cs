@@ -85,6 +85,39 @@ namespace ShiftJam
             return best;
         }
 
+        /// <summary>A player's zone point (D-0297): the middle of its body, half its height over its feet (the toy is 1.8
+        /// tall at scale 1), not its feet. A foot a hair under a room's floor (a grow, a landing, a box whose floor is the
+        /// room's floor) fell out of the room's box and into the garden's, which wraps the whole plot under y 0.</summary>
+        public static Vector3 PointOf(Transform player)
+        {
+            if (player == null) return Vector3.zero;
+            Shifter s = player.GetComponentInParent<Shifter>();
+            float scale = s != null ? Mathf.Max(1e-3f, s.Scale) : 1f;
+            return player.position + Vector3.up * (BodyHeight * 0.5f * scale);
+        }
+
+        /// <summary>The toy's height at scale 1 (its walking capsule), in our units.</summary>
+        public const float BodyHeight = 1.8f;
+
+        /// <summary>True when some box of the zone row <paramref name="row"/> in the scene, grown by
+        /// <paramref name="margin"/> on every side, holds <paramref name="point"/> (D-0297: the zone a player is in is kept
+        /// while it is that near, so a dip at a room's edge never hands it to a bigger box around it).</summary>
+        public static bool Near(int row, Vector3 point, float margin, int sceneHandle, ChartZone[] zones)
+        {
+            if (row < 0) return false;
+            for (int i = 0; i < Boxes.Count; i++)
+            {
+                Box b = Boxes[i];
+                if (b.scene != sceneHandle || b.owner == null) continue;
+                if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
+                if (b.zone != row) continue;
+                Bounds grown = b.bounds;
+                grown.Expand(margin * 2f);
+                if (grown.Contains(point)) return true;
+            }
+            return false;
+        }
+
         /// <summary>The zone row of the box in the scene <paramref name="sceneHandle"/> nearest to <paramref name="point"/>
         /// (a save point between two boxes), or -1 when the scene has none. Nothing is allocated.</summary>
         public static int Nearest(Vector3 point, int sceneHandle, ChartZone[] zones)

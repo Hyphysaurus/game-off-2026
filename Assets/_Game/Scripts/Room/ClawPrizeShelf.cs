@@ -26,6 +26,8 @@ namespace ShiftJam
             [NonSerialized] public Rigidbody body;
             [NonSerialized] public RigidbodyConstraints previousConstraints;
             [NonSerialized] public ClawPrizeShelfReveal reveal;
+            [NonSerialized] public Vector3 labelScale;   // the label's own size, read the first time it pulses
+            [NonSerialized] public bool labelScaleKnown;
         }
 
         [SerializeField] private ClawGame claw;
@@ -175,7 +177,9 @@ namespace ShiftJam
                 TryWonToy(item, out Rigidbody loose, out string seenKey) && !loose.isKinematic && loose.useGravity &&
                 !item.GetComponent<Carryable>().IsCarried && SaveGame.Seen(saveSlot, seenKey))
                 TrySeat(loose);
+            if (_settings.snapAssist && GameMode.Current == GameMode.Mode.Play) SeatResting();
             RefreshLabels(true);
+            PulseNearest();
         }
 
         private bool TryWonToy(Transform item, out Rigidbody body, out string key)
@@ -191,6 +195,79 @@ namespace ShiftJam
                 item.TryGetComponent(out CapsuleCollider capsule) && capsule.enabled && !capsule.isTrigger && capsule.direction == 1;
         }
 
+        /// <summary>D-0313, his "placing Treasure Chest monsters on shelf feels very awkward ... manipulating tiny objects as
+        /// large human": every released won toy that has come to rest (not carried, slow) near a free pad is set on the
+        /// nearest one. This also covers first person, whose pickup never raises SetDown, so a toy let go there was never
+        /// seated at all.</summary>
+        private void SeatResting()
+        {
+            float slow = _settings.restSpeed * _settings.restSpeed;
+            foreach (Rigidbody body in _releasedPrizes)
+            {
+                if (body == null || body.isKinematic || !body.useGravity || body.linearVelocity.sqrMagnitude > slow) continue;
+                bool seated = false;
+                foreach (Slot slot in slots) if (slot.body == body) { seated = true; break; }
+                if (seated) continue;
+                Carryable carry = body.GetComponent<Carryable>();
+                if (carry == null || carry.IsCarried) continue;
+                if (NearestFreePad(body, _settings.snapReachPads, true) == null) continue;
+                TrySeat(body);
+            }
+        }
+
+        /// <summary>The free pad nearest across to <paramref name="body"/>'s middle within <paramref name="reachPads"/> pad
+        /// widths (and, when <paramref name="checkHeight"/>, within the snap heights of its top), or null.</summary>
+        private Slot NearestFreePad(Rigidbody body, float reachPads, bool checkHeight)
+        {
+            var capsule = body.GetComponent<CapsuleCollider>();
+            if (capsule == null) return null;
+            Bounds toy = capsule.bounds;
+            float tall = Mathf.Max(0.01f, toy.size.y);
+            Slot best = null;
+            float bestGap = float.MaxValue;
+            foreach (Slot slot in slots)
+            {
+                if (slot.body != null || !slot.pad.enabled || !slot.pad.gameObject.activeInHierarchy) continue;
+                Bounds pad = slot.pad.bounds;
+                if (checkHeight)
+                {
+                    float above = toy.min.y - pad.max.y;
+                    if (above > _settings.snapAbove * tall || above < -_settings.snapBelow * tall) continue;
+                }
+                float width = Mathf.Max(pad.size.x, pad.size.z);
+                Vector2 gap = new Vector2(toy.center.x - pad.center.x, toy.center.z - pad.center.z);
+                float across = gap.magnitude;
+                if (across > reachPads * width || across >= bestGap) continue;
+                best = slot;
+                bestGap = across;
+            }
+            return best;
+        }
+
+        /// <summary>While a won toy is carried near the shelf, the nearest free pad's label grows and shrinks a little:
+        /// where to put it, without a word on screen (D-0313).</summary>
+        private void PulseNearest()
+        {
+            Slot target = null;
+            if (_settings.pulseNearestPad)
+                foreach (Rigidbody body in _releasedPrizes)
+                {
+                    if (body == null) continue;
+                    Carryable carry = body.GetComponent<Carryable>();
+                    if (carry == null || !carry.IsCarried) continue;
+                    target = NearestFreePad(body, _settings.pulseReachPads, false);
+                    if (target != null) break;
+                }
+            foreach (Slot slot in slots)
+            {
+                if (slot.label == null) continue;
+                Transform t = slot.label.transform;
+                if (!slot.labelScaleKnown) { slot.labelScale = t.localScale; slot.labelScaleKnown = true; }
+                float s = slot == target ? 1f + 0.12f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f)) : 1f;
+                t.localScale = slot.labelScale * s;
+            }
+        }
+
         private void TrySeat(Rigidbody body)
         {
             foreach (Slot slot in slots)
@@ -198,13 +275,17 @@ namespace ShiftJam
 
             var capsule = body.GetComponent<CapsuleCollider>();
             Bounds toy = capsule.bounds;
+            Slot assisted = _settings.snapAssist ? NearestFreePad(body, _settings.snapReachPads, true) : null;
             foreach (Slot slot in slots)
             {
                 if (slot.body != null || !slot.pad.enabled || !slot.pad.gameObject.activeInHierarchy) continue;
                 Bounds pad = slot.pad.bounds;
-                if (Mathf.Abs(toy.min.y - pad.max.y) > SeatTolerance) continue;
-                Vector3 local = slot.pad.transform.InverseTransformPoint(toy.center) - slot.pad.center;
-                if (Mathf.Abs(local.x) > slot.pad.size.x * 0.5f || Mathf.Abs(local.z) > slot.pad.size.z * 0.5f) continue;
+                if (slot != assisted)   // the snap help's pad is taken as it is; any other must be met squarely
+                {
+                    if (Mathf.Abs(toy.min.y - pad.max.y) > SeatTolerance) continue;
+                    Vector3 local = slot.pad.transform.InverseTransformPoint(toy.center) - slot.pad.center;
+                    if (Mathf.Abs(local.x) > slot.pad.size.x * 0.5f || Mathf.Abs(local.z) > slot.pad.size.z * 0.5f) continue;
+                }
 
                 // Leave the original prize's parenting, scale, ownership and collision alone. FreezeAll keeps the
                 // dynamic Rigidbody grabbable; only this shelf's constraints are undone on pickup.

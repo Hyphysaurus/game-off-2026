@@ -5235,3 +5235,67 @@
   - Shift Jam > FX > Make Moment Juice Settings (D-0296) makes the asset with the three picks (a pick he set is kept).
   - Written in `%TEMP%\shiftjam-stage\juice` while his editor was open (he was away), compiled outside Unity both ways
     (editor and built game): 0 errors. Landed the same hour in his open editor at his word ("land it while im in wow"): Unity compiled clean, the asset made. **NOT PLAYED.**
+- **D-0297 (30 Nov 2026, 13:4x) Zones read from the body's middle, kept near the room you are in; arrival cards only in their own room.**
+  His 12:59 play: right after the toy-box core woke, Editor.log shows "zone 'garden' visited" (the garden's first look
+  played over the bedroom and the card read "Climb back up to the bedroom window" from then on); in the living room
+  "THE GARDEN / Climb back up to your window" showed. Cause: the garden's arrival box (also its zone box) wraps the
+  whole plot from the lawn (y -160.3) to y -0.3, so the house's living room (on the lawn's level) is inside it, and a
+  player's feet a hair under a room box's floor (the bedroom's from y -1, the living room's from -160, both the floor)
+  fell into it. `ZoneBox.PointOf` (the body's middle, half the toy's 1.8 times its size over the feet) is the zone point
+  now; `Objectives.TrackZones` keeps the zone it is in while within one body height of that zone's boxes
+  (`ZoneBox.Near`); `ArrivalCard` asks for its card only when the smallest zone box round the body's middle is its own
+  (looked at again every 0.25 s while inside). Code only: the boxes stay as the makers build them. **NOT PLAYED.**
+- **D-0313 (30 Nov 2026, 13:5x) The claw prize shelf snaps a resting won toy onto the nearest free pad.** His "placing
+  Treasure Chest monsters on shelf feels very awkward, as does manipulating tiny objects as large human". A won toy had
+  to be set down squarely on a pad (0.35 of height), and first person's pickup never raises SetDown, so a toy let go in
+  first person (as in his play) was never seated. `ClawPrizeShelf.SeatResting`: any released won toy at rest (slower than
+  Rest Speed), not carried, within Snap Reach Pads (2.5 pad widths) across and Snap Above / Below (1.5 / 0.5 of its
+  height) of a free pad's top is seated on the nearest; while one is carried within Pulse Reach Pads (6) the nearest
+  free pad's label pulses. Numbers on `ClawPrizeShelfSettings` > Snap help for big hands. **NOT PLAYED.**
+- **D-0298 (30 Nov 2026) The end card in the pixel look.** Seen in his 12:59 play (rec 11:30): the title "You made it to
+  the end of the garden." wrapped to two lines in TMP's plain font, the star line sat on its second line, and the choices
+  still said "the playroom is open" (P / Y opens the Workshop; the game now ends at the bedroom window).
+  - `UI/GameFlow.cs`: with PixelKit on, the scene's Title and Sub are hidden and the card is made in code the first time
+    it comes up: the title in bold pixel letters with an ink shadow one font pixel down and right, never wrapped, shrunk
+    to fit a narrow screen; the gold star badge and "6 of 10 gold stars" in gold capitals under it; the two choices as a
+    key prompt footer (R glyph / A cap, gold dash, P glyph / Y cap) under that. Each line has its own height (80, -8, -96
+    from the middle), all under his title drawing (its bottom edge is at 160), so nothing overlaps at any aspect (the HUD
+    is scaled by height: only the width changes, and the title shrinks for it).
+  - Juice: the title pops in (30% swell that settles), the stars count up from 0 one tick at a time (0.14 s, the badge
+    jumps, a Select tick each, Confirm on the last, Win when every star is had), then the choices fade in. A star earned
+    with the card already up counts on to it. Real time throughout.
+  - Words and numbers on the new `Resources/UiPolish` (`Data/UiPolishSettings.cs`): End Title "Home again.", End Choices
+    "R / A  play again    P / Y  the Workshop" (placeholders: his to rewrite). Without the pixel look the old card is
+    kept, with these words and the title on one line (auto-sized).
+- **D-0299 (30 Nov 2026) The paper plane's prompt matches the other prompts.** It was a plain grey bar "PAPER PLANE —
+  Press Space". `UI/GliderDeployHud.cs`: with PixelKit on it is the key prompt footer's twin a little over it (bottom 120):
+  the jump key's glyph (Space; a cream cap for the pad's A) and "PAPER PLANE" (held from the jump: "LET GO, PRESS AGAIN"),
+  on the footer's dark pixel panel; it pops in and breathes gently (4%) while it shows. Words, height and breath on
+  UiPolish. The old bar stays for the look switched off.
+- **D-0300 (30 Nov 2026) A running count never shows an old number.** His play log (12:59): the four bedroom monsters were
+  down by 3:27.7 and the gate opened, then "Monsters knocked out: 1 of 4" showed at 3:32 and "3 of 4" at 3:39, and the
+  opening line only at 3:47. The toasts are paced (D-0266, one at a time): each count line waited its turn behind the gun's
+  toast and came up after the fact.
+  - `UI/ToastHud.cs` + `UI/Toasts.cs`: `Toasts.ShowLatest(topic, ...)` is a running line: a line of the same topic still
+    waiting takes the new words in its place (and its wait starts again), one up now leaves early. `Toasts.Withdraw(topic)`
+    drops its waiting line and sends one up now away; it never makes the HUD.
+  - `Room/BedroomGate.cs`: the count uses ShowLatest("bedroom-gate-count"), and the gate's opening withdraws it before
+    its own toast. So the count only climbs, and nothing of it shows once the gate is open.
+- **D-0301 (30 Nov 2026) The ammo where the eyes are.** He never noticed the purple box bottom right. `UI/WeaponHud.cs`:
+  a short column of pips just right of the crosshair (or of the side view's reticle), one per round in the gun (bigger
+  than 16 rounds: one bar that empties), on a faint ink backing. A shot punches the column and the spent pip flashes
+  white; low (WeaponAmmo > Low Share) the rounds left blink pink; empty, the empty pips blink and the R glyph shows under
+  them while there is a reserve; a reload fills the pips gold from the bottom as it runs. Faint (0.35) while the gun
+  hangs at the side, solid while aiming, low, reloading, in the side view, and for 1.2 s after a shot or a reload. The
+  corner box is compact (260 wide, the count in big not huge letters, the gun's name and grenades kept). All on UiPolish
+  (Aim Ammo off brings back the box alone; Compact Corner off its old width).
+- **D-0302 (30 Nov 2026) The coins sit with the toon look.** The ithappy coin's import material is the pack's shared
+  "Emission" (URP Lit: an emission map of its atlas at 3x white, Smoothness 1), so under the bloom every coin was a bright
+  yellow ball. `Room/Collectible.cs`: every coin's model wears one toned copy of each of its materials (made once, shared
+  by all the coins; the pack's material and the Stadium's other users are untouched): colour times Coin Tint (warm gold
+  FFCC73), glow Coin Tint x Coin Glow (0.2; the map is kept so the face still reads), shine Coin Shine (0.3). No keyword
+  is switched (a build strips variants no material uses). On `CollectibleSettings > The coin's finish` (Tone Down off =
+  the pack's look). The pop, the sparks and the sound are as they were.
+  - Written in `%TEMP%\shiftjam-stage\ui-polish` while his editor was open, compiled outside Unity both ways (editor and
+    built game): 0 errors. `Debug/UiPolishLander.cs` (Shift Jam > UI > Make UI Polish Settings, or -executeMethod
+    ShiftJam.UiPolishLander.Land) only makes Resources/UiPolish; no scene, prefab or material is changed. **NOT PLAYED.**

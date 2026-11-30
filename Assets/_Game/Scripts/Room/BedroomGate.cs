@@ -31,7 +31,8 @@ namespace ShiftJam
     /// - It OPENS when every Roam monster under BedMonsters has been knocked out at least once in this visit (not all at
     ///   the same time: they get up again). Darts Only (on): a knockout counts when the shot that finished it is heard in
     ///   the same moment (GameEvents.ShotLanded right after GameEvents.MonsterDown); a punch, a kick or a grenade does not.
-    ///   Each new one shows a count toast; the last one a toast of its own, and <see cref="Opened"/> (Objectives hears it:
+    ///   Each new one shows a count toast (one running line: a count still waiting takes the newer number, and the opening
+    ///   drops it, D-0300); the last one a toast of its own, and <see cref="Opened"/> (Objectives hears it:
     ///   the step "Knock out the monsters" and the gold star "monsters" listen for it).
     /// - Saved per save slot (Settings > Save Key in SaveGame's seen list): Continue finds the room open. New Game, another
     ///   slot and the console's "bedroom reset" (it forgets the key) shut it and start the count again.
@@ -62,6 +63,7 @@ namespace ShiftJam
         private int _count, _readSlot = -1, _pendingFrame = -1;
         private bool _cleared, _found, _bound;
         private DarkMonster _pending;            // knocked out this frame: a dart says so in the same moment
+        private const string CountTopic = "bedroom-gate-count";   // the count toast's running line (D-0300)
         private Component _shotRefused;          // the last thing a shot was refused at, and when
         private float _shotRefusedAt = -100f;
 
@@ -178,7 +180,8 @@ namespace ShiftJam
             _knocked[i] = true; _count++;
             Playtest.PlayLog.Tell("bedroom gate: " + _monsters[i].name + " knocked out (" + _count + " of " + _monsters.Length + ")");
             if (_count >= _monsters.Length) { Open(); return; }
-            if (!string.IsNullOrEmpty(_s.countFormat)) Toasts.Show(Objectives.Format(_s.countFormat, _count, _monsters.Length), ToastKind.Tip);
+            // D-0300: one running line, not a toast each: a count still waiting its turn takes the newer number.
+            if (!string.IsNullOrEmpty(_s.countFormat)) Toasts.ShowLatest(CountTopic, Objectives.Format(_s.countFormat, _count, _monsters.Length), ToastKind.Tip);
         }
 
         /// <summary>Every monster knocked out once: the slot remembers it, a toast, and Opened (the step and the star).</summary>
@@ -186,6 +189,7 @@ namespace ShiftJam
         {
             if (_cleared) return;
             _cleared = true;   // first: MarkSeen raises SaveGame.Changed, and Read must find it open
+            Toasts.Withdraw(CountTopic);   // D-0300: a count still waiting (toasts are paced) would say "1 of 4" after this
             if (!string.IsNullOrEmpty(_s.saveKey)) SaveGame.MarkSeen(SaveGame.Slot, _s.saveKey);
             if (!string.IsNullOrEmpty(_s.openLine)) Toasts.Show(_s.openLine, ToastKind.Got, string.IsNullOrEmpty(_s.openTitle) ? null : _s.openTitle);
             Playtest.PlayLog.Tell("bedroom gate OPEN: every monster knocked out once");

@@ -512,8 +512,16 @@ namespace ShiftJam
                     if (player == null || player.scene.handle != scene.handle) return;
                     _player = player.transform;
                 }
-                Vector3 at = _player.position;
+                Vector3 at = ZoneBox.PointOf(_player);   // the body's middle, not the feet (D-0297)
                 found = ZoneBox.ZoneAt(at, scene.handle, _set.zones);
+                // Kept in the zone it is in while within one body height of that zone's box (D-0297): a dip below a room's
+                // floor, or a jump over its top, never flips it into the garden's box round the whole plot.
+                if (found != _zone && _zone >= 0)
+                {
+                    Shifter shifter = _player.GetComponentInParent<Shifter>();
+                    float body = ZoneBox.BodyHeight * (shifter != null ? Mathf.Max(1e-3f, shifter.Scale) : 1f);
+                    if (ZoneBox.Near(_zone, at, body, scene.handle, _set.zones)) found = _zone;
+                }
                 if (found < 0) found = _zone >= 0 ? _zone : ZoneBox.Nearest(at, scene.handle, _set.zones);
                 if (found < 0) found = _startZone;   // no box in the scene (the chart maker not run): the start zone
             }

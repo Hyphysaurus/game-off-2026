@@ -25,13 +25,33 @@ namespace ShiftJam
         private void OnEnable() => ZoneBox.Track(this, id, GetComponent<BoxCollider>());   // its room's zone box (D-0224)
         private void OnDisable() => ZoneBox.Untrack(this);
 
-        private void OnTriggerEnter(Collider other)
+        private const float StaySeconds = 0.25f;   // how often a player inside is looked at again (OnTriggerStay)
+        private float _lookAt;
+
+        private void OnTriggerEnter(Collider other) => Look(other);
+
+        /// <summary>Still inside: looked at again now and then, as the card may only be asked for once the player is
+        /// truly in this room (D-0297).</summary>
+        private void OnTriggerStay(Collider other)
         {
-            if (string.IsNullOrEmpty(id)) return;
+            if (Time.time < _lookAt) return;
+            _lookAt = Time.time + StaySeconds;
+            Look(other);
+        }
+
+        /// <summary>Asks for the card when this PC's player is in this room: the smallest zone box round the middle of
+        /// its body is this card's (D-0297). The garden's box wraps the whole plot, the house too (the living room is
+        /// on the lawn's level), so being inside the garden's box alone never shows "THE GARDEN" in the house.</summary>
+        private void Look(Collider other)
+        {
+            if (string.IsNullOrEmpty(id) || !Objectives.Live) return;
             Shifter who = PlayerTouch.Find(other, out _);   // on foot, or the first-person body
             if (who == null) return;
             ShiftCharge charge = who.GetComponent<ShiftCharge>();
             if (charge == null || !charge.HasHud) return;   // this PC's own player only
+            ChartZone[] zones = Objectives.Set != null ? Objectives.Set.zones : null;
+            int row = ZoneBox.ZoneAt(ZoneBox.PointOf(who.transform), gameObject.scene.handle, zones);
+            if (row >= 0 && zones[row] != null && zones[row].id != id) return;   // inside a smaller room's box: not here yet
             ObjectiveHelpers.Arrive(id, who);
         }
     }

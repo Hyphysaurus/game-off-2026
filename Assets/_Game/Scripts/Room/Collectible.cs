@@ -13,6 +13,10 @@ namespace ShiftJam
     /// Placed by Shift Jam > Collectibles > Land Coins from Data/CollectibleTrails; never placed by hand.
     /// Nothing is collected online (the coins hide in a party: they are not shared), on the title, under the end card,
     /// during the credits or in Build Mode.
+    /// D-0302, the finish: the ithappy coin's own material glows three times over in white (an emission map) with a mirror
+    /// shine, so under the game's bloom each coin read as a bright yellow ball. Every coin now wears one toned copy of each
+    /// of its model's materials (made once, shared by all the coins: the pack's material and its other users are left as
+    /// they are): its colour warmed by Coin Tint, its glow cut to Coin Glow, its shine to Coin Shine (CollectibleSettings).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class Collectible : MonoBehaviour
@@ -46,6 +50,11 @@ namespace ShiftJam
         private static ParticleSystem _burst;
         private static Material _burstMaterial;
         private static bool _warnedNoModel;
+        // D-0302: the toned copy of each of the model's materials, shared by every coin.
+        private static readonly Dictionary<Material, Material> Toned = new Dictionary<Material, Material>();
+        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+        private static readonly int SmoothnessId = Shader.PropertyToID("_Smoothness");
+        private static readonly int GlossinessId = Shader.PropertyToID("_Glossiness");
 
         private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
         private static readonly int MainTexId = Shader.PropertyToID("_MainTex");
@@ -83,6 +92,7 @@ namespace ShiftJam
             _savedSlot = _savedVersion = -1; _listening = false;
             _frame = -1; _local = null; _localShifter = null; _localCapsule = null; _findAt = 0f;
             _audio = null; _streak = 0; _lastPickup = -10f; _burst = null; _burstMaterial = null; _warnedNoModel = false;
+            Toned.Clear();
             Picked = null;
         }
 
@@ -306,6 +316,7 @@ namespace ShiftJam
             foreach (MonoBehaviour mb in model.GetComponentsInChildren<MonoBehaviour>(true)) { mb.enabled = false; Destroy(mb); }
             foreach (Collider c in model.GetComponentsInChildren<Collider>(true)) { c.enabled = false; Destroy(c); }
             foreach (Transform t in model.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = gameObject.layer;
+            if (s.model != null && s.toneDown) ToneDown(model, s);
 
             Transform mt = model.transform;
             if (!Measure(mt, out Bounds b)) return;
@@ -316,6 +327,47 @@ namespace ShiftJam
             if (big > 1e-5f) mt.localScale *= size / big;
             Measure(mt, out b);
             mt.position += _pivot.position - b.center;
+        }
+
+        /// <summary>D-0302: every renderer of the model wears the toned copy of its materials (made the first time one is
+        /// met, then shared).</summary>
+        private static void ToneDown(GameObject model, CollectibleSettings s)
+        {
+            foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r is ParticleSystemRenderer) continue;
+                Material[] mats = r.sharedMaterials;
+                bool changed = false;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (mats[i] == null) continue;
+                    if (!Toned.TryGetValue(mats[i], out Material toned) || toned == null)
+                    {
+                        toned = MakeToned(mats[i], s);
+                        Toned[mats[i]] = toned;
+                    }
+                    mats[i] = toned; changed = true;
+                }
+                if (changed) r.sharedMaterials = mats;
+            }
+        }
+
+        /// <summary>A copy of <paramref name="source"/>: its colour times Coin Tint, its glow Coin Tint times Coin Glow (the
+        /// emission map kept, so the face's pattern still reads; no glow at 0), its shine Coin Shine.</summary>
+        private static Material MakeToned(Material source, CollectibleSettings s)
+        {
+            var m = new Material(source) { name = source.name + " (coin, toned)" };
+            if (m.HasProperty(BaseColorId)) m.SetColor(BaseColorId, source.GetColor(BaseColorId) * s.coinTint);
+            if (m.HasProperty(ColorId)) m.SetColor(ColorId, source.GetColor(ColorId) * s.coinTint);
+            if (m.HasProperty(EmissionColorId))
+            {
+                Color glow = s.coinTint * s.coinGlow;
+                glow.a = 1f;
+                m.SetColor(EmissionColorId, glow);   // black at 0: no keyword is switched (a build strips variants no material uses)
+            }
+            if (m.HasProperty(SmoothnessId)) m.SetFloat(SmoothnessId, s.coinShine);
+            if (m.HasProperty(GlossinessId)) m.SetFloat(GlossinessId, s.coinShine);
+            return m;
         }
 
         /// <summary>All the model's renderers' bounds together (world). False when it has none.</summary>

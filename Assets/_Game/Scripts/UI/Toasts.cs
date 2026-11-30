@@ -43,6 +43,25 @@ namespace ShiftJam
             ToastHud.Get().Add(text, kind, title);
         }
 
+        /// <summary>D-0300: a line of a running count named <paramref name="topic"/> ("Monsters knocked out: 2 of 4"). A
+        /// line of the same count still waiting its turn takes these words in its place (a count never shows an older
+        /// number after a newer one); one up now leaves early. <see cref="Withdraw"/> ends the count.</summary>
+        public static void ShowLatest(string topic, string text, ToastKind kind = ToastKind.Tip, string title = null)
+        {
+            if (string.IsNullOrEmpty(text) && string.IsNullOrEmpty(title)) return;
+            if (Application.isBatchMode) return;   // batch runs draw nothing
+            if (kind == ToastKind.Say) { Say(text, SayStyle.Default, title); return; }
+            ToastHud.Get().Add(text, kind, title, false, topic);
+        }
+
+        /// <summary>D-0300: the running count <paramref name="topic"/> is over: its waiting line is dropped and its line up
+        /// now leaves early. Makes no HUD.</summary>
+        public static void Withdraw(string topic)
+        {
+            if (Application.isBatchMode || !ToastHud.Exists) return;
+            ToastHud.Get().Withdraw(topic);
+        }
+
         /// <summary>The toy says <paramref name="text"/> (D-0213): a speech sticker at the top of the stack, its letters
         /// typed out on real time, <see cref="SayStyle.wobbleWord"/> wobbling, held a while once typed. Never pushed out
         /// early by other toasts. <paramref name="title"/> (optional) is a small name over the words.</summary>

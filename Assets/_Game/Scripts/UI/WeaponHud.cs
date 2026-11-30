@@ -24,6 +24,13 @@ namespace ShiftJam
     /// status panel (the hotbar has the bottom left now): the gun icon and the count in big pixel letters (cream; pink when
     /// the magazine is low, gold while reloading), the name line under it in lilac, the grenade line over it. The
     /// crosshair, the hit marker and the reticle are as before. WeaponAmmo's sizes, colours and Corner are the old look's.
+    /// AMMO BY THE AIM (D-0301): the corner box went unnoticed, so the magazine also sits where the eyes are: a short column
+    /// of pips just right of the crosshair (or of the side view's reticle), one pip per round in the gun (a magazine
+    /// bigger than UiPolish > Most Pips is one bar that empties). A shot punches the column and the spent pip flashes; low,
+    /// the rounds left blink pink; empty, the empty pips blink and the reload key's glyph shows under them (while there is
+    /// a reserve); a reload fills the pips gold from the bottom as it runs. It is faint while the gun hangs at the side and
+    /// solid while aiming, for a moment after a shot or a reload, and whenever it is low. Numbers on Resources/UiPolish.
+    /// The corner box is compact there too (UiPolish > Compact Corner): narrower, the count in big letters, not huge.
     /// </summary>
     public sealed class WeaponHud : MonoBehaviour
     {
@@ -56,6 +63,19 @@ namespace ShiftJam
         private const float PixelPad = 20f, PixelLineGap = 8f, OverStatus = 10f;
         private bool _pixel;
         private float _boxY = -1f;
+        // The ammo by the aim (D-0301): its column, the pips (or the bar for a big magazine), the reload key's hint, and
+        // what it last showed (the punch on a shot, the flash of the spent pip, when it was last woken).
+        private UiPolishSettings _p;
+        private Canvas _canvas;
+        private bool _compact;
+        private RectTransform _aim, _pipRoot, _barBack, _barFill;
+        private Image _aimBack, _barBackImg, _barFillImg, _hint;
+        private TextMeshProUGUI _hintWords;
+        private readonly System.Collections.Generic.List<Image> _pips = new System.Collections.Generic.List<Image>();
+        private int _pipsFor = -1, _lastRounds = -1, _spent = -1;
+        private bool _wasReloading;
+        private float _punchAt = -100f, _wokeAt = -100f;
+        private const float PunchSeconds = 0.16f, PunchSwell = 0.18f, SpentSeconds = 0.18f;
 
         /// <summary>What the count shows now ("12 / 48", "RELOADING").</summary>
         public string CountText => _count.text;
@@ -118,6 +138,7 @@ namespace ShiftJam
             var hud = go.AddComponent<WeaponHud>();
             hud._holder = holder;
             hud._s = WeaponAmmoSettings.Load();
+            hud._p = UiPolishSettings.Load();
             holder.TryGetComponent(out hud._belt);
             holder.TryGetComponent(out hud._thrower);
             if (hud._belt != null) hud._belt.Changed += hud.OnBeltChanged;
@@ -133,14 +154,14 @@ namespace ShiftJam
             if (_pixel)
             {
                 // The pixel font's sharp sizes: the numbers big (32), any other line body size (16).
-                int letters = numbers ? PixelKit.Huge : PixelKit.Body;
+                int letters = numbers ? (_compact ? PixelKit.Big : PixelKit.Huge) : PixelKit.Body;   // D-0301: compact, big not huge
                 float high = letters + PixelLineGap;
                 var line = BuildUiKit.Rect(name, _box, Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, _top), new Vector2(0f, high));
                 line.offsetMin = new Vector2(PixelPad, line.offsetMin.y);
                 line.offsetMax = new Vector2(-PixelPad, line.offsetMax.y);
                 var words = PixelKit.Text(line, letters, numbers ? PixelKit.Cream : PixelKit.Lilac, numbers, TextAlignmentOptions.MidlineLeft);
                 _top += high;
-                _box.sizeDelta = new Vector2(PixelKit.StatusWidth, _top + PixelKit.StatusPadY - PixelLineGap * 0.5f);
+                _box.sizeDelta = new Vector2(CornerWidth, _top + PixelKit.StatusPadY - PixelLineGap * 0.5f);
                 return words;
             }
             var rt = BuildUiKit.Rect(name, _box, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(Pad, _top), new Vector2(Width - Pad * 2f, size * 1.15f));
@@ -208,6 +229,7 @@ namespace ShiftJam
             // the light aimed. A gun hanging at the side does not point at it.
             _dot.SetActive(!side && ((show && _holder.Aiming) || lightAim) && !_holder.FirstPerson);
             ShowReticle(reticle, aimAt);
+            TickAimAmmo(show && free, side && reticle, aimAt);
             if (show && _stale) Refresh();
             // The hit marker: big and solid as the shot lands, back to its size and gone over the flash.
             float flash = (Time.time - _flashAt) / _flashSeconds;
@@ -275,6 +297,7 @@ namespace ShiftJam
             var canvasGo = new GameObject("Canvas", typeof(RectTransform));
             canvasGo.transform.SetParent(transform, false);
             var canvas = canvasGo.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 35;
+            _canvas = canvas;
             var scaler = canvasGo.AddComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f); scaler.matchWidthOrHeight = BuildUiKit.HudMatch;   // by screen height (D-0133)
             _group = canvasGo.AddComponent<CanvasGroup>(); _group.blocksRaycasts = false; _group.interactable = false; _group.alpha = 0f;
@@ -284,7 +307,8 @@ namespace ShiftJam
                 // The pixel read-out (D-0243), bottom right over the status panel: the name at the bottom, the count (with
                 // the gun icon at its left) above it, the grenades above that.
                 _pixel = true;
-                _box = BuildUiKit.Rect("Ammo", canvasGo.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-PixelKit.Edge, PixelKit.Edge), new Vector2(PixelKit.StatusWidth, 10f));
+                _compact = _p.compactCorner;
+                _box = BuildUiKit.Rect("Ammo", canvasGo.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-PixelKit.Edge, PixelKit.Edge), new Vector2(CornerWidth, 10f));
                 PixelKit.Panel(_box, PixelKit.Frame.Normal);
                 _top = PixelKit.StatusPadY - PixelLineGap * 0.5f;
                 _name = AddLine("Name", _s.nameSize, false);
@@ -351,6 +375,144 @@ namespace ShiftJam
                 _ticks[i] = BuildUiKit.Panel(tick, _s.hitColour);
                 _ticks[i].raycastTarget = false;
             }
+
+            BuildAimAmmo(canvasGo.transform);
         }
+
+        /// <summary>The corner box's width: UiPolish's compact width, or the status panel's.</summary>
+        private float CornerWidth => _compact ? Mathf.Max(160f, _p.cornerWidth) : PixelKit.StatusWidth;
+
+        // ------------------------------------------------------------------ the ammo by the aim (D-0301)
+
+        /// <summary>The column by the aim: a faint ink backing, the pips (made for the gun's magazine when it shows), the
+        /// big magazine's bar, and the reload key's glyph under it. Its pivot is its left middle, so it grows to the right
+        /// of the aim and stays centred on it up and down.</summary>
+        private void BuildAimAmmo(Transform canvas)
+        {
+            var centre = new Vector2(0.5f, 0.5f);
+            _aim = BuildUiKit.Rect("AimAmmo", canvas, centre, centre, new Vector2(0f, 0.5f), _p.aimOffset, new Vector2(10f, 10f));
+            _aimBack = BuildUiKit.Panel(_aim, new Color(PixelKit.Ink.r, PixelKit.Ink.g, PixelKit.Ink.b, 0.55f));
+            _aimBack.raycastTarget = false;
+            _pipRoot = BuildUiKit.Rect("Pips", _aim, centre, centre, centre, Vector2.zero, Vector2.zero);
+            _barBack = BuildUiKit.Rect("Bar", _aim, centre, centre, centre, Vector2.zero, _p.barSize);
+            _barBackImg = PixelKit.Block(_barBack, PixelKit.OffCell);
+            _barFill = BuildUiKit.Rect("Fill", _barBack, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(0f, _p.barSize.y));
+            _barFillImg = PixelKit.Block(_barFill, PixelKit.Cream);
+            var hint = BuildUiKit.Rect("ReloadKey", _aim, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -6f), new Vector2(24f, 24f));
+            _hint = hint.gameObject.AddComponent<Image>();
+            _hint.raycastTarget = false; _hint.preserveAspect = true;
+            IconSet set = IconSet.Get();
+            Sprite glyph = set != null && !string.IsNullOrEmpty(_p.emptyHint) ? set.KeyGlyph(_p.emptyHint) : null;
+            if (glyph != null) _hint.sprite = glyph;
+            else
+            {
+                // No glyph for the key: its name in small pixel letters.
+                _hint.enabled = false;
+                var words = BuildUiKit.Rect("Words", hint, Vector2.zero, Vector2.one, centre, Vector2.zero, Vector2.zero);
+                _hintWords = PixelKit.Regular != null ? PixelKit.Text(words, PixelKit.Body, PixelKit.Cream, true, TextAlignmentOptions.Center, true) : BuildUiKit.Label(words, "", 18f);
+                _hintWords.text = _p.emptyHint ?? "";
+            }
+            hint.gameObject.SetActive(false);
+            _aim.gameObject.SetActive(false);
+        }
+
+        /// <summary>Lays the column out for a magazine of <paramref name="size"/>: a pip per round, bottom up, or the bar.</summary>
+        private void FitPips(int size)
+        {
+            if (size == _pipsFor) return;
+            _pipsFor = size;
+            bool bar = size > Mathf.Max(1, _p.mostPips);
+            int pips = bar ? 0 : size;
+            while (_pips.Count < pips)
+            {
+                var rt = BuildUiKit.Rect("Pip" + _pips.Count, _pipRoot, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, Vector2.zero);
+                _pips.Add(PixelKit.Block(rt, PixelKit.Cream));
+            }
+            Vector2 pip = _p.pipSize;
+            float high = pips > 0 ? pips * pip.y + (pips - 1) * _p.pipGap : 0f;
+            for (int i = 0; i < _pips.Count; i++)
+            {
+                bool on = i < pips;
+                _pips[i].gameObject.SetActive(on);
+                if (!on) continue;
+                var rt = _pips[i].rectTransform;
+                rt.sizeDelta = pip;
+                rt.anchoredPosition = new Vector2(0f, i * (pip.y + _p.pipGap));
+            }
+            _pipRoot.sizeDelta = new Vector2(pip.x, high);
+            _barBack.gameObject.SetActive(bar);
+            _barBack.sizeDelta = _p.barSize;
+            Vector2 inner = bar ? _p.barSize : new Vector2(pip.x, high);
+            _aim.sizeDelta = new Vector2(Mathf.Round(inner.x + 6f), Mathf.Round(inner.y + 6f));
+            _pipRoot.anchoredPosition = Vector2.zero;
+        }
+
+        /// <summary>Each frame: where the column sits (by the dot, or by the side view's reticle), how solid it is, and each
+        /// pip's colour for the rounds in the gun, a low or empty blink, a reload filling, and the spent pip's flash.</summary>
+        private void TickAimAmmo(bool show, bool side, Vector2 aimAt)
+        {
+            BlasterWeapon gun = show ? _holder.Current as BlasterWeapon : null;
+            Magazine m = gun != null ? gun.Magazine : null;
+            bool on = _p.aimAmmo && m != null && !m.Endless && (!side || aimAt != default);
+            if (_aim.gameObject.activeSelf != on) _aim.gameObject.SetActive(on);
+            if (!on) { _lastRounds = -1; return; }
+
+            float now = Time.unscaledTime;
+            FitPips(m.size);
+            bool reloading = _holder.Reloading;
+            int rounds = m.Rounds;
+            if (_lastRounds >= 0 && rounds < _lastRounds) { _punchAt = now; _spent = rounds; _wokeAt = now; }
+            if (reloading != _wasReloading) _wokeAt = now;
+            _lastRounds = rounds; _wasReloading = reloading;
+
+            // Where: right of the aim point. An overlay canvas: positions are screen pixels, so the offset is scaled.
+            float scale = _canvas != null ? _canvas.scaleFactor : 1f;
+            float punch = now - _punchAt < PunchSeconds ? 1f + PunchSwell * (1f - (now - _punchAt) / PunchSeconds) : 1f;
+            if (side) _aim.position = aimAt + _p.aimOffset * scale;
+            else _aim.anchoredPosition = _p.aimOffset;
+            _aim.localScale = new Vector3(punch, punch, 1f);
+
+            // How solid: full while aimed, low, reloading or just used; faint while the gun hangs at the side.
+            bool low = m.Low(_s.lowShare);
+            bool awake = _holder.Aiming || _holder.AimHeld || reloading || low || now - _wokeAt < _p.awakeSeconds || side;
+            float alpha = awake ? 1f : _p.idleAlpha;
+            _aimBack.color = new Color(PixelKit.Ink.r, PixelKit.Ink.g, PixelKit.Ink.b, 0.55f * alpha);
+
+            bool blink = Mathf.Repeat(now * _p.lowBlink, 1f) < 0.5f;
+            int fillTo = rounds;
+            if (reloading) fillTo = rounds + Mathf.FloorToInt((Mathf.Min(m.size, rounds + m.Reserve) - rounds) * _holder.ReloadDone);
+            Color full = reloading ? PixelKit.Gold : low ? (blink ? PixelKit.Pink : Dim(PixelKit.Pink, 0.55f)) : PixelKit.Cream;
+            Color empty = rounds == 0 && !reloading && blink ? Dim(PixelKit.Pink, 0.45f) : PixelKit.OffCell;
+            if (_barBack.gameObject.activeSelf)
+            {
+                float share = m.size > 0 ? Mathf.Clamp01((float)fillTo / m.size) : 0f;
+                _barFill.sizeDelta = new Vector2(0f, Mathf.Round(_p.barSize.y * share));
+                _barFillImg.color = WithAlpha(full, alpha);
+                _barBackImg.color = WithAlpha(empty, alpha);
+            }
+            else
+            {
+                for (int i = 0; i < m.size && i < _pips.Count; i++)
+                {
+                    Color c = i < fillTo ? (reloading && i >= rounds ? PixelKit.Gold : full) : empty;
+                    if (i == _spent && now - _punchAt < SpentSeconds) c = Color.white;   // the round just fired flashes
+                    _pips[i].color = WithAlpha(c, alpha);
+                }
+            }
+
+            // The reload key under it while the gun is empty and there is something to load.
+            bool hint = rounds == 0 && !reloading && m.Reserve > 0 && !string.IsNullOrEmpty(_p.emptyHint);
+            Transform hintRt = _hint.transform;
+            if (hintRt.gameObject.activeSelf != hint) hintRt.gameObject.SetActive(hint);
+            if (hint)
+            {
+                Color c = WithAlpha(blink ? Color.white : PixelKit.Lilac, alpha);
+                if (_hint.enabled) _hint.color = c;
+                if (_hintWords != null) _hintWords.color = c;
+            }
+        }
+
+        private static Color Dim(Color c, float k) => new Color(c.r * k, c.g * k, c.b * k, c.a);
+        private static Color WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, c.a * a);
     }
 }

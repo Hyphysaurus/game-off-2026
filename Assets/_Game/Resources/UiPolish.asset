@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2c0cf4bc5163d140a7b3106bc5a4953, type: 3}
+  m_Name: UiPolish
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.UiPolishSettings
+  endTitle: Home again.
+  endChoices: R / A  play again    P / Y  the Workshop
+  endTitleSize: 64
+  endTitleY: 80
+  endStarsY: -8
+  endChoicesY: -96
+  endPopSeconds: 0.35
+  endPopSwell: 0.3
+  starsDelay: 0.6
+  starsStep: 0.14
+  starsBump: 0.35
+  choicesAfter: 0.35
+  planeWords: Paper plane
+  planeHeldWords: Let go, press again
+  planeBottom: 120
+  planeBreath: 0.04
+  aimAmmo: 1
+  aimOffset: {x: 34, y: 0}
+  pipSize: {x: 10, y: 4}
+  pipGap: 2
+  mostPips: 16
+  barSize: {x: 6, y: 48}
+  idleAlpha: 0.35
+  awakeSeconds: 1.2
+  lowBlink: 4
+  emptyHint: R
+  compactCorner: 1
+  cornerWidth: 260

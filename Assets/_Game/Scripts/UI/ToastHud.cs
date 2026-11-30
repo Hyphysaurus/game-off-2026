@@ -82,6 +82,7 @@ namespace ShiftJam
             public CanvasGroup group;
             public TextMeshProUGUI count;
             public string text, title;
+            public string topic;   // D-0300: a running count's name ("" for none): a newer line of it replaces this one
             public ToastKind kind;
             public int times = 1;
             public float born, until, bumped = -1f, height, y, tilt;
@@ -125,6 +126,7 @@ namespace ShiftJam
             public bool essential;
             public bool say;
             public string text, title;
+            public string topic;   // D-0300: see Card.topic
             public ToastKind kind;
             public SayStyle style;
             public float asked;
@@ -138,6 +140,8 @@ namespace ShiftJam
         private int _made;
         /// <summary>Reading or waiting to read a message; querying this never creates a HUD.</summary>
         public static bool Busy => _instance != null && (_instance._cards.Count > 0 || _instance._queue.Count > 0 || _instance._waiting.Count > 0 || _instance._big != null || Time.unscaledTime < _instance._nextAt);
+        /// <summary>True once the HUD has been made (asking never makes it).</summary>
+        public static bool Exists => _instance != null;
         public static bool Reading => _instance != null && (_instance._cards.Count > 0 || _instance._big != null);
         public static void ClearForOpening()
         {
@@ -158,12 +162,26 @@ namespace ShiftJam
             return _instance;
         }
 
-        public void Add(string text, ToastKind kind, string title, bool essential = false)
+        public void Add(string text, ToastKind kind, string title, bool essential = false, string topic = null)
         {
-            text ??= ""; title ??= "";
+            text ??= ""; title ??= ""; topic ??= "";
             float now = Time.unscaledTime;
             var look = LookOf(kind);
             ToastPacingSettings pace = ToastPacingSettings.Load();
+            if (topic.Length > 0)
+            {
+                // D-0300: a running count ("Monsters knocked out: 2 of 4"). A line of it still waiting takes the new words
+                // in its place in the queue (the count never shows an older number after a newer one); a line of it up
+                // now leaves early, as it is out of date.
+                foreach (var q in _queue)
+                    if (!q.say && q.topic == topic)
+                    {
+                        q.text = text; q.title = title; q.kind = kind; q.asked = now; q.essential |= essential;
+                        return;
+                    }
+                foreach (var c in _cards)
+                    if (c.topic == topic && c.text != text) c.until = Mathf.Min(c.until, now + OutSeconds);
+            }
             if (pace.paced)
             {
                 // Already up: it counts up as before. Already waiting: no second copy.
@@ -171,10 +189,22 @@ namespace ShiftJam
                     if (c.kind == kind && c.text == text && c.title == title && now < c.until - OutSeconds) { Bump(c, look, text, now); return; }
                 foreach (var q in _queue)
                     if (!q.say && q.kind == kind && q.text == text && q.title == title) return;
-                _queue.Add(new Queued { say = false, text = text, title = title, kind = kind, asked = now, essential = essential || kind == ToastKind.Got });
+                _queue.Add(new Queued { say = false, text = text, title = title, topic = topic, kind = kind, asked = now, essential = essential || kind == ToastKind.Got });
                 return;
             }
-            Show(text, kind, title);
+            Show(text, kind, title, topic);
+        }
+
+        /// <summary>D-0300: a running count is over (the bedroom gate opened): its line still waiting is dropped, and its
+        /// line up now leaves early.</summary>
+        public void Withdraw(string topic)
+        {
+            if (string.IsNullOrEmpty(topic)) return;
+            for (int i = _queue.Count - 1; i >= 0; i--)
+                if (_queue[i].topic == topic) _queue.RemoveAt(i);
+            float now = Time.unscaledTime;
+            foreach (var c in _cards)
+                if (c.topic == topic) c.until = Mathf.Min(c.until, now + OutSeconds);
         }
 
         private void Bump(Card c, Look look, string text, float now)
@@ -187,7 +217,7 @@ namespace ShiftJam
         }
 
         /// <summary>A toast card now (the queue's turn came, or pacing is off).</summary>
-        private void Show(string text, ToastKind kind, string title)
+        private void Show(string text, ToastKind kind, string title, string topic = "")
         {
             float now = Time.unscaledTime;
             var look = LookOf(kind);
@@ -204,6 +234,7 @@ namespace ShiftJam
             if (_cards.Count >= MaxShown) LeaveEarly(now);
             var card = _pixel ? MakePixel(text, kind, title, look) : Make(text, kind, title, look);
             card.born = now; card.until = now + Life(look, text);
+            card.topic = topic ?? "";
             card.tilt = _pixel ? 0f : (_made++ % 2 == 0 ? -1.4f : 1f);
             card.y = -1f;   // placed on its first frame (Update), then the drop-in comes from the offset
             _cards.Add(card);
@@ -254,7 +285,7 @@ namespace ShiftJam
             Queued next = _queue[0];
             _queue.RemoveAt(0);
             if (next.say) MakeSay(next.text, next.style, next.title);
-            else Show(next.text, next.kind, next.title);
+            else Show(next.text, next.kind, next.title, next.topic);
             _nextAt = now + (next.say && _queue.Count > 0 && _queue[0].say ? pace.sayGap : pace.gap);
         }
 

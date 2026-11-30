@@ -58,6 +58,15 @@ namespace ShiftJam
         [Tooltip("Tools by the shed.")] public Piece wheelbarrow = new Piece { height = new Vector2(32f, 32f) };
         public Piece shovel = new Piece { height = new Vector2(52f, 52f) };
 
+        [Header("Porch (D-0281)")]
+        [Tooltip("A porch's posts, stood from its deck to its roof, Porch Post Width thick (Height is not used).")] public Piece porchPost = new Piece();
+        [Min(1f)] public float porchPostWidth = 11f;
+        [Tooltip("A balcony's rails, stretched along its sides between their ends and openings (Height is not used).")] public Piece porchRail = new Piece();
+        [Min(1f)] public float porchRailHeight = 45f;
+        [Tooltip("A bench against a porch's back.")] public Piece porchBench = new Piece { height = new Vector2(48f, 48f) };
+        [Tooltip("Flower pots by a porch's front corners.")] public Piece porchPot = new Piece { height = new Vector2(30f, 38f) };
+        [Tooltip("Plain colours (URP Lit, made once in Art/Garden/Materials): a deck's boards, a porch ceiling's pale blue, the fascia's white.")] public Color porchDeck = new Color(0.6f, 0.43f, 0.29f), porchCeiling = new Color(0.74f, 0.87f, 0.9f), porchFascia = new Color(0.95f, 0.94f, 0.9f);
+
         [Header("Look")]
         [Tooltip("The pond's water (D-0283): Art/Garden/Materials/Garden_Pond_Water, a copy of Stylized Water 3's Clear with its lengths and speeds scaled to 50 units a metre (tilings / 50, normal and foam speeds x 50) and a teal tint over the pond's 10 of depth. Tune it on the material. Empty: the plain lit Garden_Pond material.")] public Material pondWater;
         [Tooltip("Picnic blanket colour (a flat cloth beside the picnic row).")] public Color blanket = new Color(0.82f, 0.22f, 0.2f);

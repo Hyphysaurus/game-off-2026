@@ -20,7 +20,8 @@ namespace ShiftJam
     /// fence checkpoints, the Goal, the garden's arrival box) live under R0_Outside/Garden Gameplay and are never remade:
     /// this only moves them to the layout's places (each keeping its height above the ground). Then it brings the house
     /// shell, the nets under its overhangs (D-0282), the house and garden atmospheres and the mountain backdrop up to
-    /// date, as each depends on the ground.
+    /// date, as each depends on the ground. Since D-0281 it also builds the porches and the climb home (GroundsPorch): the
+    /// game ends on the bedroom window's sill, and the gate's old Goal is the checkpoint CP_gate.
     /// </summary>
     public static class GroundsBuilder
     {
@@ -65,6 +66,7 @@ namespace ShiftJam
             k.KeepOut(gate.centre, gate.width);
             k.KeepOut(layout.landing, 45f);
             foreach (Vector2 cp in layout.checkpoints) k.KeepOut(cp, 30f);
+            GroundsPorch.KeepOut(k);
 
             GroundsTerrain.Shape(k, house, gate);
             for (int i = 0; i < layout.ponds.Length; i++) GroundsPond.Build(k, layout.ponds[i], i);
@@ -73,9 +75,11 @@ namespace ShiftJam
             for (int i = 0; i < layout.playgrounds.Length; i++) GroundsPlayground.Build(k, layout.playgrounds[i], i);
             for (int i = 0; i < layout.flowerBeds.Length; i++) GroundsFlowerBed.Build(k, layout.flowerBeds[i], i, houseCentre);
             for (int i = 0; i < layout.sheds.Length; i++) GroundsShed.Build(k, layout.sheds[i], i);
+            for (int i = 0; i < layout.porches.Length; i++) GroundsPorch.Build(k, layout.porches[i], i);
             GroundsPaths.Build(k);
             GroundsFence.Build(k, gate);
             GroundsGreenery.Build(k, gate);
+            GroundsPorch.Climb(k, gameplay, scene);   // before Place: it makes the gate's old Goal the checkpoint Place moves
             b.Append(k.log);
 
             if (gameplay != null) Place(k, gameplay, lifts, gate, b);
@@ -138,7 +142,7 @@ namespace ShiftJam
         private static void Place(GroundsKit k, Transform gameplay, Dictionary<Transform, float> lifts, GroundsFence.Gate gate, StringBuilder b)
         {
             GroundsLayout L = k.layout;
-            var at = new Dictionary<string, Vector2> { ["CP_landing"] = L.landing, ["Goal"] = gate.Goal, ["GoalBalloons"] = gate.Goal };
+            var at = new Dictionary<string, Vector2> { ["CP_landing"] = L.landing, ["CP_gate"] = gate.Goal, ["GoalBalloons"] = gate.Goal };
             if (L.checkpoints.Length > 0) at["CP_pond"] = L.checkpoints[0];
             if (L.checkpoints.Length > 1) at["CP_fence"] = L.checkpoints[1];
             var moved = new List<string>();
@@ -209,6 +213,11 @@ namespace ShiftJam
             Fill(s.shed, TNA + "Wood Structures/", "Shed_1A", "Shed_2A");
             Fill(s.swing, FN + "Structures/", "TFF_Wooden_Swing_01A");
             Fill(s.trampoline, "Assets/_Imports/ithappy/Battle_Stadium/Prefabs/Obstacles/", "trampoline_1_001");
+            const string HK = "Assets/Toon Suburban Pack/Prefabs/Buildings/House Kit Pieces/", VP = "Assets/Toon Suburban Pack/Prefabs/Vegetation/Plants/";
+            Fill(s.porchPost, HK, "TSP_House_Pole_01A");
+            Fill(s.porchRail, HK, "TSP_House_Rail_01A");
+            Fill(s.porchBench, SP, "TSP_Bench_01A");
+            Fill(s.porchPot, VP, "TSP_Exterior_Flower_Pot_01A", "TSP_Exterior_Flower_Pot_01B");
             Fill(s.bedFlowers, TNA + "Vegetation/Flowers/", "Flower_3A", "Flower_3B", "Flower_3C", "Flower_3D", "Flower_3E", "Flower_3F", "Flower_3G", "Flower_3H", "Flower_3I", "Flower_3J");
             Fill(s.bedBushes, FN + "Vegetation/Plants/", "TFF_Bush_01A", "TFF_Bush_01B", "TFF_Bush_02A", "TFF_Bush_03A");
             Fill(s.wheelbarrow, "Assets/Toon Series/Toon Farm Pack/Prefabs/Market Presets/", "TFP_Wheelbarrow_02A_Preset_1");

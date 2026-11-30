@@ -156,6 +156,28 @@ MonoBehaviour:
     prefabs:
     - {fileID: 819540904005975586, guid: f0b410a8b6c69bc4cbf9332e92e3e52a, type: 3}
     height: {x: 52, y: 52}
+  porchPost:
+    prefabs:
+    - {fileID: 7665098623451394388, guid: b93c74feeaf3b6742b1f211091641cd2, type: 3}
+    height: {x: 40, y: 40}
+  porchPostWidth: 11
+  porchRail:
+    prefabs:
+    - {fileID: 8895160550782198698, guid: 14e9aee2f5d9f62478d5019fb7cec9e6, type: 3}
+    height: {x: 40, y: 40}
+  porchRailHeight: 45
+  porchBench:
+    prefabs:
+    - {fileID: 2377187982569918886, guid: 0e683deca8680434c99498caf67d1dc0, type: 3}
+    height: {x: 48, y: 48}
+  porchPot:
+    prefabs:
+    - {fileID: 1069538234006982385, guid: 7651e2fa69401424a80bed987dd7d438, type: 3}
+    - {fileID: 2833125727225137352, guid: 25efb19ca53200341911cdb537b60bb8, type: 3}
+    height: {x: 30, y: 38}
+  porchDeck: {r: 0.6, g: 0.43, b: 0.29, a: 1}
+  porchCeiling: {r: 0.74, g: 0.87, b: 0.9, a: 1}
+  porchFascia: {r: 0.95, g: 0.94, b: 0.9, a: 1}
   pondWater: {fileID: 2100000, guid: eaa737b0edfabc642bbd6ec421af86ef, type: 2}
   blanket: {r: 0.82, g: 0.22, b: 0.2, a: 1}
   rope: {r: 0.92, g: 0.9, b: 0.84, a: 1}

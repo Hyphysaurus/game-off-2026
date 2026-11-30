@@ -707,7 +707,9 @@ namespace ShiftJam
             ShadowSize(l);   // a shadowed lamp asks for the room lamps' shadow size (D-0168, CourseBuilder.Light)
             return l;
         }
-        static GameObject Core(string name, Transform parent, Vector3 pos, ShiftSource.Mode mode, Material coreMat, bool dormant)
+        /// <summary>A shift core: the wooden sphere, its glow, sparks and ember. Internal: the garden's climb (GroundsPorch,
+        /// D-0281) makes its core the same way.</summary>
+        internal static GameObject Core(string name, Transform parent, Vector3 pos, ShiftSource.Mode mode, Material coreMat, bool dormant)
         {
             var core = Spawn("Wooden_Sphere_01", name, parent, pos, Vector3.zero, 1f);
             var r = core.GetComponent<MeshRenderer>(); if (r != null) { r.sharedMaterial = coreMat; r.enabled = false; }

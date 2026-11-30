@@ -22,5 +22,34 @@ MonoBehaviour:
   skirt: {fileID: 2100000, guid: 383cb4b210d80f743bd266164f0e85ae, type: 2}
   roof: {fileID: 2100000, guid: 1d859c92e08f7f84eb6bf182751f26f9, type: 2}
   textureTile: 130
+  skirtStep: 16
   roofColour: {r: 0.33, g: 0.35, b: 0.4, a: 1}
   roofLift: 0.6
+  bareWalls:
+  - TallWall
+  bareRoofs:
+  - TallCeiling
+  covers:
+  - name: Tunnel Hood (roof)
+    min: {x: 462, y: 22}
+    max: {x: 545, y: 64}
+    bottom: -28.6
+    top: -6
+    open: 3
+  - name: Tunnel Hood (south)
+    min: {x: 30, y: -199}
+    max: {x: 231, y: -161}
+    bottom: -28.6
+    top: 14
+    open: 13
+  - name: Tunnel Hood (corner)
+    min: {x: 10, y: -199}
+    max: {x: 30, y: -161}
+    bottom: -161
+    top: 14
+    open: 5
+  nets: 1
+  netGap: 5
+  netDepth: 40
+  netClearance: 2
+  netMinDepth: 3

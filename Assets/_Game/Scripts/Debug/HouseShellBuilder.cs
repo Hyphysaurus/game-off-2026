@@ -15,7 +15,9 @@ namespace ShiftJam
     /// rooms' outer edges (from the ground floor's roof, or from the ground where nothing is below, up to the room's floor)
     /// and a roof on each room at its ceiling's height. One-sided meshes facing outward, no colliders, world-scaled texture
     /// so the brick matches the walls. Made again from nothing each run under the house root's "House Shell (D-0279)".
-    /// The house is read through HouseTiles, the same reader the nets under the overhangs (D-0282) use.
+    /// The house is read through HouseTiles, the same reader the nets under the overhangs (D-0282) use. Since D-0281 it
+    /// also skins the walls built to be seen from inside only (the hallway's tall end) and lays the covers over what pokes
+    /// out of the house (the Stairway Run's tunnel), from HouseShellSettings > Bare Parts And Covers.
     /// Menu: Shift Jam > House > Land House Shell (D-0279); marked changed, not saved.
     /// </summary>
     public static class HouseShellBuilder
@@ -68,13 +70,79 @@ namespace ShiftJam
                     }
                 }
 
+            int bare = Bare(house, s, skirtQuads, roofQuads, out int bareRoofs);
+            int coverFaces = Covers(s, skirtQuads, roofQuads);
+
             var holder = new GameObject(RootName).transform;
             holder.SetParent(house, false);
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
             Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false);
             EditorSceneManager.MarkSceneDirty(scene);
             b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
+            b.AppendLine($"{Tag} bare parts (D-0281): {bare} wall face(s) in brick ({string.Join(", ", s.bareWalls)}...), {bareRoofs} roof(s) ({string.Join(", ", s.bareRoofs)}...); {s.covers.Length} cover(s), {coverFaces} brick face(s) and their roofs.");
             return b.ToString();
+        }
+
+        private const float FaceLift = 0.05f;   // a skin stands this far off the wall it covers
+
+        /// <summary>Brick on the outer face of every wall made to be seen from inside only (Bare Walls: the hallway's tall
+        /// end), the face away from the middle of all of them; a roof over every Bare Roofs ceiling.</summary>
+        private static int Bare(Transform house, HouseShellSettings s, List<Vector3[]> skirts, List<Vector3[]> roofs, out int roofCount)
+        {
+            roofCount = 0;
+            var walls = new List<Bounds>();
+            foreach (Transform room in house)
+            {
+                if (!HouseTiles.IsRoom(room, s)) continue;
+                foreach (Renderer rd in room.GetComponentsInChildren<Renderer>(false))
+                {
+                    if (rd is ParticleSystemRenderer) continue;
+                    Bounds bb = rd.bounds;
+                    if (Named(rd.name, s.bareWalls)) walls.Add(bb);
+                    else if (Named(rd.name, s.bareRoofs)) { roofs.Add(Flat(Rect.MinMaxRect(bb.min.x, bb.min.z, bb.max.x, bb.max.z), bb.max.y + s.roofLift)); roofCount++; }
+                }
+            }
+            if (walls.Count == 0) return 0;
+            Bounds all = walls[0];
+            foreach (Bounds w in walls) all.Encapsulate(w);
+            foreach (Bounds w in walls)
+            {
+                if (w.size.x <= w.size.z)
+                {
+                    float sign = w.center.x >= all.center.x ? 1f : -1f, x = (sign > 0f ? w.max.x : w.min.x) + sign * FaceLift;
+                    skirts.Add(Wall(new Vector2(x, w.min.z), new Vector2(x, w.max.z), w.min.y, w.max.y, new Vector2(sign, 0f)));
+                }
+                else
+                {
+                    float sign = w.center.z >= all.center.z ? 1f : -1f, z = (sign > 0f ? w.max.z : w.min.z) + sign * FaceLift;
+                    skirts.Add(Wall(new Vector2(w.min.x, z), new Vector2(w.max.x, z), w.min.y, w.max.y, new Vector2(0f, sign)));
+                }
+            }
+            return walls.Count;
+        }
+
+        /// <summary>The covers: brick on each side that is not open, a roof on top. No bottom: they stand on a roof or
+        /// the ground.</summary>
+        private static int Covers(HouseShellSettings s, List<Vector3[]> skirts, List<Vector3[]> roofs)
+        {
+            int faces = 0;
+            foreach (HouseShellSettings.Cover c in s.covers)
+            {
+                Vector2 a = Vector2.Min(c.min, c.max), d = Vector2.Max(c.min, c.max);
+                if ((c.open & GroundsLayout.Sides.North) == 0) { skirts.Add(Wall(new Vector2(a.x, d.y), new Vector2(d.x, d.y), c.bottom, c.top, Vector2.up)); faces++; }
+                if ((c.open & GroundsLayout.Sides.South) == 0) { skirts.Add(Wall(new Vector2(a.x, a.y), new Vector2(d.x, a.y), c.bottom, c.top, Vector2.down)); faces++; }
+                if ((c.open & GroundsLayout.Sides.East) == 0) { skirts.Add(Wall(new Vector2(d.x, a.y), new Vector2(d.x, d.y), c.bottom, c.top, Vector2.right)); faces++; }
+                if ((c.open & GroundsLayout.Sides.West) == 0) { skirts.Add(Wall(new Vector2(a.x, a.y), new Vector2(a.x, d.y), c.bottom, c.top, Vector2.left)); faces++; }
+                roofs.Add(Flat(Rect.MinMaxRect(a.x, a.y, d.x, d.y), c.top));
+            }
+            return faces;
+        }
+
+        private static bool Named(string name, string[] starts)
+        {
+            if (starts == null) return false;
+            foreach (string st in starts) if (!string.IsNullOrEmpty(st) && name.StartsWith(st)) return true;
+            return false;
         }
 
         private struct Edge { public Vector2 a, b, outward; }

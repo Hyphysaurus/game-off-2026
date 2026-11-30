@@ -66,6 +66,44 @@ namespace ShiftJam
             [Tooltip("A wheelbarrow and a shovel beside it.")] public bool tools = true;
         }
 
+        /// <summary>Sides of a box seen from above (D-0281).</summary>
+        [Flags]
+        public enum Sides { None = 0, North = 1, South = 2, East = 4, West = 8 }
+
+        /// <summary>A porch (D-0281): a roof on posts against the house, a deck under it. Its top is a roof or, for a
+        /// balcony, a floor with rails round it.</summary>
+        [Serializable]
+        public sealed class Porch
+        {
+            public string name = "Porch";
+            [Tooltip("Its roof's footprint: two opposite corners (x, z).")] public Vector2 min, max;
+            [Tooltip("The roof's underside and top (world heights). What runs inside it between the two (the Stairway Run's tunnel) keeps its way: only the top and the underside are solid.")] public float underside = -4f, top = 2f;
+            [Tooltip("Its top is a floor to walk on (deck boards: a balcony); else a roof (the house shell's slate).")] public bool floorOnTop;
+            [Tooltip("The side against the house: no face, no posts, no rails there.")] public Sides back = Sides.South;
+            [Tooltip("Posts stand along these sides, corners included, from the deck up to the underside.")] public Sides posts = Sides.North;
+            [Tooltip("Posts at most this far apart.")] [Min(10f)] public float postSpacing = 80f;
+            [Tooltip("A wooden deck on the ground under it, its top this high over the highest ground under it. 0: none, the posts stand on the lawn.")] [Min(0f)] public float deck = 2f;
+            [Tooltip("Rails round its top (a balcony) along these sides.")] public Sides rails;
+            [Tooltip("Openings in those rails: ranges along their side (x for north and south, z for east and west).")] public Vector2[] railGaps = new Vector2[0];
+            [Tooltip("A bench against the back and pots by the front corners, on its deck.")] public bool dressing = true;
+        }
+
+        /// <summary>The way home (D-0281): the window that opens from outside, its sill as the game's last Goal, the
+        /// trampoline that throws the kid up to it and the core that makes the toy a kid in the garden.</summary>
+        [Serializable]
+        public sealed class Climb
+        {
+            [Tooltip("The bedroom window that stays shut until it is reached from outside (a scene path).")] public string window = "Environment/Zones/R1_Bedroom/Furniture/Window";
+            [Tooltip("Where a player standing opens it: a box's opposite corners (world), outside on the balcony.")] public Vector3 latchMin = new Vector3(-45f, 2f, 130f), latchMax = new Vector3(45f, 80f, 175f);
+            [Tooltip("Degrees it swings open, outward, hinged on its east side.")] public float openAngle = 100f;
+            [Tooltip("The sill: the game's last Goal (either size). A box's corners (world), inside the window's outer face, so nothing reaches it while the window is shut.")] public Vector3 goalMin = new Vector3(-22f, 43f, 130f), goalMax = new Vector3(22f, 80f, 134.5f);
+            [Tooltip("The trampoline that throws a kid onto the balcony (x, z).")] public Vector2 trampoline = new Vector2(40f, 275f);
+            [Tooltip("Its width (the kit's trampoline is scaled to it).")] [Min(10f)] public float trampolineWidth = 124f;
+            [Tooltip("How high it throws, in the kid's own units (35 world units each): 5.5 is about 190, from its bed over the balcony.")] public float launchHeight = 5.5f;
+            [Tooltip("A shift core by the landing (x, z), so the toy that glides into the garden can become the kid: awake, never spent, Toggle.")] public Vector2 core = new Vector2(510f, 140f);
+            [Tooltip("The core's height over the ground.")] public float coreHeight = 3f;
+        }
+
         [Serializable]
         public sealed class Path
         {
@@ -83,7 +121,7 @@ namespace ShiftJam
         [Tooltip("Flat lawn kept round the house's walls.")] public float houseClearance = 10f;
 
         [Header("Gate and play")]
-        [Tooltip("The gate in the fence: its middle (on the fence line). The Goal stands just outside it.")] public Vector2 gate = new Vector2(1186f, 288f);
+        [Tooltip("The gate in the fence: its middle (on the fence line). CP_gate stands just outside it (the \"Through the back fence\" star; the game's end is the bedroom window since D-0281).")] public Vector2 gate = new Vector2(1186f, 288f);
         public float gateWidth = 80f;
         [Tooltip("Where the window's glide comes down: the landing checkpoint.")] public Vector2 landing = new Vector2(480f, 470f);
         [Tooltip("The other checkpoints on the way to the gate.")] public Vector2[] checkpoints = { new Vector2(900f, 520f), new Vector2(1080f, 288f) };
@@ -96,6 +134,10 @@ namespace ShiftJam
         public FlowerBed[] flowerBeds = new FlowerBed[0];
         public Shed[] sheds = new Shed[0];
         public Path[] paths = new Path[0];
+
+        [Header("Porches and the climb home (D-0281)")]
+        public Porch[] porches = new Porch[0];
+        public Climb climb = new Climb();
 
         [Header("Greenery")]
         [Tooltip("Trees round the outside of the fence: one every this many units of fence.")] public float treeSpacing = 160f;

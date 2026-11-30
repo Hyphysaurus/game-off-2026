@@ -29,6 +29,20 @@ namespace ShiftJam
         [Tooltip("The roofs' colour when the maker makes their material.")] public Color roofColour = new Color(0.33f, 0.35f, 0.4f);
         [Tooltip("How far a roof stands above its room's highest wall, so it never flickers with the wall tops.")] public float roofLift = 0.6f;
 
+        [Header("Bare parts and covers (D-0281)")]
+        [Tooltip("Name starts of walls built to be seen from inside only (the hallway's tall end): each gets brick on its outer face, the one away from the middle of all of them.")] public string[] bareWalls = { "TallWall" };
+        [Tooltip("Name starts of ceilings that get a roof even in a No Roof room (the tall end's own ceiling).")] public string[] bareRoofs = { "TallCeiling" };
+        [Tooltip("Boxes of brick with a roof over what pokes out of the house (the Stairway Run's tunnel on the roofs and round the hallway). One-sided and without colliders like the rest of the shell, so what runs inside keeps working.")] public Cover[] covers = new Cover[0];
+
+        [System.Serializable]
+        public sealed class Cover
+        {
+            public string name = "Cover";
+            [Tooltip("Two opposite corners (x, z).")] public Vector2 min, max;
+            [Tooltip("Its bottom and top (world heights).")] public float bottom, top;
+            [Tooltip("Sides with no face: against the house, or carried on by the next cover.")] public GroundsLayout.Sides open;
+        }
+
         [Header("Nets under the overhangs (D-0282)")]
         [Tooltip("Under every upper room's floor where no ground floor room stands below, a trigger that puts a player who falls in back at its checkpoint: a gap in an upper floor (the hallway's hop) is a fall, not a way out to the garden. Off: Land Under-Floor Nets takes them away.")] public bool nets = true;
         [Tooltip("How far under the floor's underside a net starts, so the fall shows for a moment first. Keep it well inside the hallway's hop shaft (its walls end 12 under the floor): a toy that opens its glider at once must meet the net before it can glide out under the walls.")] public float netGap = 5f;

@@ -107,6 +107,46 @@ MonoBehaviour:
     - {x: 480, y: 135}
     width: 22
     stones: 0
+  porches:
+  - name: Bedroom Porch
+    min: {x: -135, y: 130}
+    max: {x: 135, y: 205}
+    underside: -4
+    top: 2
+    floorOnTop: 1
+    back: 2
+    posts: 1
+    postSpacing: 70
+    deck: 2
+    rails: 13
+    railGaps:
+    - {x: -50, y: 140}
+    dressing: 1
+  - name: Veranda
+    min: {x: 135, y: 62}
+    max: {x: 545, y: 124}
+    underside: -31
+    top: -6
+    floorOnTop: 0
+    back: 2
+    posts: 1
+    postSpacing: 85
+    deck: 2
+    rails: 0
+    railGaps: []
+    dressing: 1
+  climb:
+    window: Environment/Zones/R1_Bedroom/Furniture/Window
+    latchMin: {x: -45, y: 2, z: 130}
+    latchMax: {x: 45, y: 80, z: 175}
+    openAngle: 100
+    goalMin: {x: -22, y: 43, z: 130}
+    goalMax: {x: 22, y: 80, z: 134.5}
+    trampoline: {x: 40, y: 275}
+    trampolineWidth: 124
+    launchHeight: 5.5
+    core: {x: 510, y: 140}
+    coreHeight: 3
   treeSpacing: 160
   bushSpacing: 70
   grassPer100: 1.4

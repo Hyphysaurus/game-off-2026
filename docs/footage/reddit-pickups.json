@@ -1,0 +1,100 @@
+{
+  "title": "Reddit reward and size-change pickups",
+  "scene": "Assets/_Game/Scenes/Greybox.unity",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "fov": 50,
+  "near": 0.05,
+  "warmup": 1,
+  "overlays": [
+    "Star Got (D-0263)"
+  ],
+  "shots": [
+    {
+      "name": "Star reward",
+      "move": "game",
+      "seconds": 7,
+      "before": 2,
+      "steps": [
+        {
+          "does": "place",
+          "setup": true,
+          "at": {
+            "x": 78,
+            "y": 0.3,
+            "z": -48
+          },
+          "yaw": 42,
+          "pitch": 8
+        },
+        {
+          "does": "use",
+          "setup": true,
+          "target": "Room/Bedroom/UnderBed/BedFlashlight"
+        },
+        {
+          "does": "light",
+          "setup": true,
+          "target": "Room/Bedroom/UnderBed/BedFlashlight",
+          "on": false
+        },
+        {
+          "does": "look",
+          "setup": true,
+          "target": "Room/Bedroom/NightLamp",
+          "seconds": 1.5
+        },
+        {
+          "does": "light",
+          "after": 0.4,
+          "target": "Room/Bedroom/UnderBed/BedFlashlight",
+          "on": true
+        }
+      ]
+    },
+    {
+      "name": "Grow beside the furniture",
+      "move": "follow",
+      "target": "Player",
+      "seconds": 5,
+      "before": 1,
+      "offset": {
+        "x": 45,
+        "y": 32,
+        "z": -65
+      },
+      "lift": 28,
+      "lag": 0.2,
+      "fov": 55,
+      "noOverlays": true,
+      "steps": [
+        {
+          "does": "light",
+          "setup": true,
+          "target": "Room/Bedroom/UnderBed/BedFlashlight",
+          "on": false
+        },
+        {
+          "does": "drop",
+          "setup": true
+        },
+        {
+          "does": "place",
+          "setup": true,
+          "at": {
+            "x": 25,
+            "y": 0.3,
+            "z": 60
+          },
+          "yaw": 180
+        },
+        {
+          "does": "shift",
+          "after": 0.7,
+          "size": "kid"
+        }
+      ]
+    }
+  ]
+}

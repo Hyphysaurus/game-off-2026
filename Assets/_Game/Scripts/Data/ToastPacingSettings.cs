@@ -16,11 +16,11 @@ namespace ShiftJam
         [Tooltip("Cards wait their turn. Off = every card shows the moment it is asked for (before 26 Nov).")]
         public bool paced = true;
         [Min(0f), Tooltip("Seconds between one card coming and the next.")]
-        public float gap = 1.2f;
+        public float gap = 2f;
         [Min(0f), Tooltip("Seconds between the toy's lines when several are waiting (its lines are read, so they need room).")]
-        public float sayGap = 0.8f;
+        public float sayGap = 2.5f;
         [Range(1, 4), Tooltip("Cards showing at once (the toy's lines count). A waiting card comes once one has left.")]
-        public int mostOnScreen = 2;
+        public int mostOnScreen = 1;
         [Tooltip("Nothing new shows while the SHINY! moment plays; the queue carries on after it.")]
         public bool holdForShiny = true;
         [Min(1f), Tooltip("A card waiting longer than this is dropped (old news), except the toy's lines.")]

@@ -72,6 +72,7 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (PauseMenu.FoldoutOwnsInput) return;
             _fps = Mathf.Lerp(_fps, 1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime), 0.05f);
             var k = Keyboard.current; if (k == null) return;
             if (k.backquoteKey.wasPressedThisFrame) SetOpen(!_open);
@@ -327,6 +328,7 @@ namespace ShiftJam
 
         private void OnGUI()
         {
+            if (PauseMenu.FoldoutOwnsInput) return;
             Styles();
             if (_hud && Bind() && GameMode.Current != GameMode.Mode.Build) DrawHud();   // Build Mode has its own toolbar and status line there
             if (_open) DrawConsole();

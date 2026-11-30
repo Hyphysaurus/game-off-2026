@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ShiftJam
@@ -5,6 +6,9 @@ namespace ShiftJam
     /// <summary>Local Paddle Rally simulation. Coordinates use court-height units, with +Y up.</summary>
     internal sealed class FamilyComputerMatch
     {
+        internal enum Contact { Paddle, Wall }
+        internal event Action<Contact> Bounced;
+
         internal const float Width = 1.66f;
         internal const float BallRadius = 0.018f;
         internal const float PaddleWidth = 0.027f;
@@ -93,7 +97,7 @@ namespace ShiftJam
             if (crosses)
             {
                 float fraction = (face - start.x) / (end.x - start.x);
-                float impactY = ReflectY(Mathf.Lerp(start.y, end.y, fraction), out _);
+                float impactY = ReflectY(Mathf.Lerp(start.y, end.y, fraction), out bool wallBeforePaddle);
                 float paddle = left ? Mathf.Lerp(oldPlayer, Player, fraction) : Mathf.Lerp(oldRival, Rival, fraction);
                 if (Mathf.Abs(impactY - paddle) <= halfPaddle + BallRadius)
                 {
@@ -104,11 +108,18 @@ namespace ShiftJam
                     float speed = Mathf.Min(speedCap, velocity.magnitude * (1f + Mathf.Clamp(settings.speedGainPerHit, 0f, 0.3f)));
                     velocity = new Vector2((left ? 1f : -1f) * Mathf.Cos(angle), Mathf.Sin(angle)) * speed;
                     end = new Vector2(face, impactY) + velocity * (dt * (1f - fraction));
+                    // A corner return can include a wall reflection before the paddle face.
+                    if (wallBeforePaddle) Bounced?.Invoke(Contact.Wall);
+                    Bounced?.Invoke(Contact.Paddle);
                 }
             }
 
             end.y = ReflectY(end.y, out bool wallHit);
-            if (wallHit) velocity.y = -velocity.y;
+            if (wallHit)
+            {
+                velocity.y = -velocity.y;
+                Bounced?.Invoke(Contact.Wall);
+            }
             Ball = end;
             if (end.x < -BallRadius)
             {

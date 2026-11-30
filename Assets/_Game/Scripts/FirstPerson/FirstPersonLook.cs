@@ -61,7 +61,7 @@ namespace ShiftJam
 
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint) return;
+            if (PauseMenu.FoldoutOwnsInput || Event.current.type != EventType.Repaint) return;
             float a = _hurtAlpha * (1f - (Time.unscaledTime - _hurtAt) / HurtFade);
             if (a <= 0f) return;
             var old = GUI.color;
@@ -86,7 +86,7 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            if (_s == null || _camera == null) return;
+            if (PauseMenu.FoldoutOwnsInput || _s == null || _camera == null) return;
             float dt = Time.unscaledDeltaTime;
             bool locked = Cursor.lockState == CursorLockMode.Locked;
             if (!locked && UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.leftButton.wasPressedThisFrame && Time.timeScale > 0f)

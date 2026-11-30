@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ToastPacing
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ToastPacingSettings
   paced: 1
-  gap: 1.2
-  sayGap: 0.8
-  mostOnScreen: 2
+  gap: 2
+  sayGap: 2.5
+  mostOnScreen: 1
   holdForShiny: 1
   dropAfter: 12

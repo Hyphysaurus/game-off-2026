@@ -12,6 +12,8 @@ namespace ShiftJam
         public bool on = true;
         [Tooltip("Play a soft UI sound when a prize snaps into place or is taken back.")]
         public bool sounds = true;
+        [Tooltip("Briefly assemble the prize's visual copy when you set it on a pad. Also respects Build FX > Rebuild On.")]
+        public bool placementReveal = true;
 
         /// <summary>Loads the authored settings; without them the station remains inert.</summary>
         public static ClawPrizeShelfSettings Load()

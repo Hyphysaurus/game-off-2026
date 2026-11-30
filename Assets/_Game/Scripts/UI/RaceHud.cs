@@ -127,7 +127,15 @@ namespace ShiftJam
                 }
                 if (_prompt.alpha <= 0f) _promptAt = now;
             }
-            _hud.Fade(_prompt, offer, dt);
+            bool recover = play && driving && stage == RaceField.Stage.Racing && me != null && !me.Finished;
+            if (recover)
+            {
+                string key = DrivingHud.UsingPad() ? "LB" : "R";
+                _promptText.SetText(RaceRescue.ManualProgress > 0f
+                    ? "RECOVERING  {0}%" : "STUCK?  HOLD " + key + " FOR 1 SECOND", Mathf.FloorToInt(RaceRescue.ManualProgress * 100f));
+                _promptSet = false;
+            }
+            _hud.Fade(_prompt, offer || recover, dt);
             if (_prompt.alpha > 0f) _promptRt.localScale = Vector3.one * DrivingHud.Punch(now - _promptAt, 0.6f);
 
             // the results, while the rest come home

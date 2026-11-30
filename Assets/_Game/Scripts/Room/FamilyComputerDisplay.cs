@@ -26,6 +26,10 @@ namespace ShiftJam
         private const float NoteWidth = 246f;
         private const float NoteHeight = 154f;
         private const float NoteTop = 180f;
+        private const float BallSquashSeconds = 0.14f;
+        private const float PaddleSquash = 0.36f;
+        private const float WallSquash = 0.28f;
+        private static readonly Quaternion PaddleSquashRotation = Quaternion.Euler(0f, 0f, 90f);
         private const string Controls = "W/S or ↑/↓ / stick or D-pad   Move\nEsc / B or Start   Exit";
         private static readonly Color Ink = new Color32(188, 245, 226, 255);
         private static readonly Color Mint = new Color32(93, 245, 181, 255);
@@ -88,6 +92,7 @@ namespace ShiftJam
             rival = CreatePaddle(panel, "CPU", Amber, false);
             float ballSize = FamilyComputerMatch.BallRadius * 2f * CourtHeight;
             ball = Fill(panel, "Ball", 0, 0, ballSize, ballSize, Ink);
+            ball.pivot = Center;
             card = Fill(panel, "Message", 138, 190, 364, 132, Notice);
             Fill(card, "Accent", 0, 0, 364, 2, Mint);
             heading = Label(card, font, "Message heading", 8, 14, 348, 49, 34, Ink, "");
@@ -150,6 +155,7 @@ namespace ShiftJam
             playerScore.gameObject.SetActive(false);
             rivalScore.gameObject.SetActive(false);
             Paddles(0.5f, 0.5f, match.PaddleHeight);
+            ResetBallSquash();
             ball.gameObject.SetActive(false);
             status.text = "STANDBY";
             card.gameObject.SetActive(false);
@@ -178,7 +184,8 @@ namespace ShiftJam
             if (!rivalScore.gameObject.activeSelf) rivalScore.gameObject.SetActive(true);
             Scores(match.PlayerScore, match.RivalScore);
             Paddles(match.Player, match.Rival, match.PaddleHeight);
-            SetBall(match.Ball);
+            ball.anchoredPosition = Point(match.Ball.x, match.Ball.y);
+            if (match.ServeTime > 0f || match.Finished) ResetBallSquash();
             ball.gameObject.SetActive(!match.Finished);
             if (lastTarget != match.Target)
             {
@@ -193,7 +200,26 @@ namespace ShiftJam
             else if (card.gameObject.activeSelf) card.gameObject.SetActive(false);
         }
 
-        internal void Show(bool visible) => root.SetActive(visible);
+        internal void Bounce(FamilyComputerMatch.Contact contact)
+        {
+            bool paddle = contact == FamilyComputerMatch.Contact.Paddle;
+            // Rotate the square to point the shared squash's local Y along the contact normal.
+            ball.localRotation = paddle ? PaddleSquashRotation : Quaternion.identity;
+            Squash.Hit(ball, paddle ? PaddleSquash : WallSquash, BallSquashSeconds);
+        }
+
+        internal void Show(bool visible)
+        {
+            if (!visible) ResetBallSquash();
+            root.SetActive(visible);
+        }
+
+        private void ResetBallSquash()
+        {
+            if (ball.TryGetComponent(out Squash squash)) squash.enabled = false;
+            ball.localRotation = Quaternion.identity;
+        }
+
         internal void Destroy() { if (root != null) Object.Destroy(root); }
 
         private void Scores(int you, int cpu)
@@ -245,7 +271,6 @@ namespace ShiftJam
             rect.anchoredPosition = Point(x, y) + new Vector2(-size.x * 0.5f, size.y * 0.5f);
         }
 
-        private void SetBall(Vector2 at) => ball.anchoredPosition = Point(at.x, at.y) + new Vector2(-ball.sizeDelta.x * 0.5f, ball.sizeDelta.y * 0.5f);
         private static Vector2 Point(float x, float y) => new Vector2(CourtLeft + x * CourtHeight, -CourtTop - (1f - y) * CourtHeight);
 
         private void Message(string title, string info, bool show)

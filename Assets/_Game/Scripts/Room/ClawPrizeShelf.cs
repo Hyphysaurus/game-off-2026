@@ -25,6 +25,7 @@ namespace ShiftJam
             public TMP_Text label;
             [NonSerialized] public Rigidbody body;
             [NonSerialized] public RigidbodyConstraints previousConstraints;
+            [NonSerialized] public ClawPrizeShelfReveal reveal;
         }
 
         [SerializeField] private ClawGame claw;
@@ -153,11 +154,18 @@ namespace ShiftJam
             foreach (Slot slot in slots)
             {
                 Rigidbody body = slot.body;
-                if (body == null) continue;
+                if (body == null)
+                {
+                    // The prize can be destroyed while the visual copy still exists.
+                    StopReveal(slot);
+                    continue;
+                }
                 // First-person pickup does not raise PickedUp; that spring still turns gravity off.
                 if (!body.useGravity || !TryWonToy(body.transform, out Rigidbody current, out string key) ||
                     body != current || (_checkSaves && !SaveGame.Seen(saveSlot, key)))
                     Unseat(slot);
+                else if (slot.reveal != null && (!_settings.placementReveal || slot.reveal.Finished))
+                    StopReveal(slot);
             }
             _checkSaves = false;
 
@@ -198,8 +206,8 @@ namespace ShiftJam
                 Vector3 local = slot.pad.transform.InverseTransformPoint(toy.center) - slot.pad.center;
                 if (Mathf.Abs(local.x) > slot.pad.size.x * 0.5f || Mathf.Abs(local.z) > slot.pad.size.z * 0.5f) continue;
 
-                // Do not reparent, clone, scale, hide, or remove any collision from the prize. FreezeAll lets normal
-                // grab still see the original dynamic Rigidbody; only this shelf's constraints are undone on pickup.
+                // Leave the original prize's parenting, scale, ownership and collision alone. FreezeAll keeps the
+                // dynamic Rigidbody grabbable; only this shelf's constraints are undone on pickup.
                 Transform root = body.transform;
                 Quaternion facing = transform.rotation;
                 Vector3 centerOffset = facing * (Quaternion.Inverse(root.rotation) * (root.TransformPoint(capsule.center) - root.position));
@@ -231,6 +239,7 @@ namespace ShiftJam
                 slot.body = body;
                 Physics.SyncTransforms();
                 if (_settings.sounds) UiAudio.Play(UiAudio.Kind.Confirm);
+                if (_settings.placementReveal) slot.reveal = ClawPrizeShelfReveal.TryStart(root, 2f * halfHeight);
                 return;
             }
         }
@@ -239,9 +248,18 @@ namespace ShiftJam
         {
             Rigidbody body = slot.body;
             slot.body = null;
-            if (body == null) return;
-            body.constraints = slot.previousConstraints;
-            if (!body.isKinematic) body.WakeUp();
+            if (body != null)
+            {
+                body.constraints = slot.previousConstraints;
+                if (!body.isKinematic) body.WakeUp();
+            }
+            StopReveal(slot);
+        }
+
+        private static void StopReveal(Slot slot)
+        {
+            slot.reveal?.Stop();
+            slot.reveal = null;
         }
 
         private void ClearDisplay()

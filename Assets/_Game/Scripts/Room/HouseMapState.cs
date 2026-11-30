@@ -6,6 +6,8 @@ namespace ShiftJam
     public static class HouseMapState
     {
         private const string MapKey = "item:paper-house-map";
+        internal static event System.Action Collected;
+
         public static bool Owned => SaveGame.Seen(SaveGame.Slot, MapKey);
         public static bool ActiveGameplay => Application.isPlaying && Time.timeScale > 0f && !NetSession.InParty &&
             !GameFlow.ShowingCard && !TitleMenu.IsOpen && !PauseMenu.IsOpen && !Opening.Playing && !StarGot.Playing &&
@@ -14,7 +16,9 @@ namespace ShiftJam
         /// <summary>Records the find once in this slot. Clearing a slot also clears the map.</summary>
         public static void Collect()
         {
-            if (ActiveGameplay && !Owned) SaveGame.MarkSeen(SaveGame.Slot, MapKey);
+            if (!ActiveGameplay || Owned) return;
+            SaveGame.MarkSeen(SaveGame.Slot, MapKey);
+            Collected?.Invoke();
         }
     }
 }

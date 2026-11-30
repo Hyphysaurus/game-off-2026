@@ -203,6 +203,19 @@ Logs/
 **/Toon Series.meta
 **/Toon Suburban Pack/
 **/Toon Suburban Pack.meta
+**/Toon Adventure Island/
+**/Toon Adventure Island.meta
+**/Toon Fantasy Nature/
+**/Toon Fantasy Nature.meta
+**/Toon Desert/
+**/Toon Desert.meta
+# ToonScapes Spring Isles + M Studio hierarchy tool (Asset Store, no redistribution), Gaia session/terrain data made from Procedural Worlds stamps (29 Nov)
+**/ToonScapes/
+**/ToonScapes.meta
+**/M Studio/
+**/M Studio.meta
+/Assets/Gaia User Data/
+/Assets/Gaia User Data.meta
 # Embedded Asset Store packages (no redistribution)
 /Packages/com.febucci.text-animator-unity/
 /Packages/com.heath.lattice/

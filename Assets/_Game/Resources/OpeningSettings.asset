@@ -42,14 +42,14 @@ MonoBehaviour:
   riseShot: {x: 0.55, y: 0.95, z: -1.4}
   handOver: 0.8
   skipHold: 0.6
-  wakeLine: Geez, things got shifty last night... How did I get here? Am I dreaming?
+  wakeLine: How did I get here? Am I dreaming?
   wakeLineWobble: shifty
   wakeLineWobbleEffect: wave
-  wakeLineDelay: 0.6
+  wakeLineDelay: 2
   wakeLineLettersPerSecond: 28
   wakeLinePause: 0.3
   wakeLineHold: 4.5
   wakeLineSound: 7
-  goalLine: Am I in a box?
-  goalLineGap: 0.4
+  goalLine:
+  goalLineGap: 3
   goalLineHold: 4

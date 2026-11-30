@@ -17,6 +17,13 @@ namespace ShiftJam
         private static float _look = 1f, _volume = 1f;
         private static bool _invert;
         private static int _body;
+        private static bool _strongOutline = true;
+
+        public static bool StrongOutline
+        {
+            get { Load(); return _strongOutline; }
+            set { Load(); _strongOutline = value; PlayerPrefs.SetInt("opt.strongOutline", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
 
         /// <summary>Multiplies the mouse and stick look speed (1 = as designed).</summary>
         public static float LookScale
@@ -111,6 +118,7 @@ namespace ShiftJam
             _invert = PlayerPrefs.GetInt(InvertKey, 0) == 1;
             _volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 1f));
             _body = Mathf.Max(0, PlayerPrefs.GetInt(BodyKey, 0));
+            _strongOutline = PlayerPrefs.GetInt("opt.strongOutline", 1) == 1;
         }
     }
 }

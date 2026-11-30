@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace ShiftJam
     {
         public const int Slots = 3;
         private const string SlotKey = "ShiftJam.Slot";
+        private const string SeenSeparator = "|";
         private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
         private static string Key(int slot) => "ShiftJam.Save.v2." + slot;
 
@@ -23,14 +25,27 @@ namespace ShiftJam
         /// Nothing in a save's format changed for it.</summary>
         public static event System.Action Changed;
 
+        /// <summary>Changes before notifying listeners, so cached seen lists also stay current in a Changed callback.</summary>
+        internal static int SeenVersion { get; private set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => Changed = null;
+        private static void ResetStatics()
+        {
+            Changed = null;
+            SeenVersion = 0;
+        }
+
+        private static void NotifyChanged()
+        {
+            SeenVersion++;
+            Changed?.Invoke();
+        }
 
         /// <summary>The active slot, 0..2.</summary>
         public static int Slot
         {
             get => Mathf.Clamp(PlayerPrefs.GetInt(SlotKey, 0), 0, Slots - 1);
-            set { PlayerPrefs.SetInt(SlotKey, Mathf.Clamp(value, 0, Slots - 1)); PlayerPrefs.Save(); Changed?.Invoke(); }
+            set { PlayerPrefs.SetInt(SlotKey, Mathf.Clamp(value, 0, Slots - 1)); PlayerPrefs.Save(); NotifyChanged(); }
         }
 
         public static bool Has(int slot) => PlayerPrefs.HasKey(Key(slot));
@@ -59,16 +74,35 @@ namespace ShiftJam
         }
 
         /// <summary>Clears the slot, and what it has seen (reveals play again).</summary>
-        public static void Clear(int slot) { PlayerPrefs.DeleteKey(Key(slot)); PlayerPrefs.DeleteKey(SeenKey(slot)); PlayerPrefs.Save(); Changed?.Invoke(); }
+        public static void Clear(int slot) { PlayerPrefs.DeleteKey(Key(slot)); PlayerPrefs.DeleteKey(SeenKey(slot)); PlayerPrefs.Save(); NotifyChanged(); }
 
         private static string SeenKey(int slot) => "ShiftJam.Seen.v1." + slot;
         /// <summary>One-time moments (the playroom reveal) this slot has already played.</summary>
-        public static bool Seen(int slot, string id) => ("|" + PlayerPrefs.GetString(SeenKey(slot), "") + "|").Contains("|" + id + "|");
+        public static bool Seen(int slot, string id) => (SeenSeparator + PlayerPrefs.GetString(SeenKey(slot), "") + SeenSeparator).Contains(SeenSeparator + id + SeenSeparator);
+
+        /// <summary>Replaces <paramref name="ids"/> with this slot's seen entries that have the prefix, removing the prefix from each.</summary>
+        internal static void CopySeenIds(int slot, string prefix, HashSet<string> ids)
+        {
+            ids.Clear();
+            string entries = PlayerPrefs.GetString(SeenKey(slot), "");
+            for (int start = 0; start < entries.Length;)
+            {
+                int end = entries.IndexOf(SeenSeparator[0], start);
+                if (end < 0) end = entries.Length;
+                int idStart = start + prefix.Length;
+                // Skip other systems' entries without splitting or allocating strings for them.
+                if (idStart < end && string.CompareOrdinal(entries, start, prefix, 0, prefix.Length) == 0)
+                    ids.Add(entries.Substring(idStart, end - idStart));
+                start = end + 1;
+            }
+        }
+
+        /// <summary>Records a seen entry in this slot once.</summary>
         public static void MarkSeen(int slot, string id)
         {
             if (Seen(slot, id)) return;
-            string s = PlayerPrefs.GetString(SeenKey(slot), ""); PlayerPrefs.SetString(SeenKey(slot), s.Length == 0 ? id : s + "|" + id); PlayerPrefs.Save();
-            Changed?.Invoke();
+            string s = PlayerPrefs.GetString(SeenKey(slot), ""); PlayerPrefs.SetString(SeenKey(slot), s.Length == 0 ? id : s + SeenSeparator + id); PlayerPrefs.Save();
+            NotifyChanged();
         }
         /// <summary>Takes one moment off this slot's seen list, so it plays again (D-0228: the console's "bedroom reset");
         /// raises <see cref="Changed"/> when it was there. The rest of the slot is untouched.</summary>
@@ -76,10 +110,10 @@ namespace ShiftJam
         {
             if (string.IsNullOrEmpty(id) || !Seen(slot, id)) return;
             var kept = new System.Text.StringBuilder();
-            foreach (string s in PlayerPrefs.GetString(SeenKey(slot), "").Split('|'))
-                if (s.Length > 0 && s != id) kept.Append(kept.Length > 0 ? "|" : "").Append(s);
+            foreach (string s in PlayerPrefs.GetString(SeenKey(slot), "").Split(SeenSeparator[0]))
+                if (s.Length > 0 && s != id) kept.Append(kept.Length > 0 ? SeenSeparator : "").Append(s);
             PlayerPrefs.SetString(SeenKey(slot), kept.ToString()); PlayerPrefs.Save();
-            Changed?.Invoke();
+            NotifyChanged();
         }
     }
 }

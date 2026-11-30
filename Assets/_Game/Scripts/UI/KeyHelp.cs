@@ -50,6 +50,7 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (PauseMenu.FoldoutOwnsInput) return;
             bool build = GameMode.Current == GameMode.Mode.Build;   // Build Mode's H is its own sheet
             var k = Keyboard.current; var pad = Gamepad.current;
             var focus = UnityEngine.EventSystems.EventSystem.current != null ? UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject : null;
@@ -130,6 +131,7 @@ namespace ShiftJam
             Line(sb, Kb("Block"), "Block (hold)", Pad("Block"));
             Line(sb, Kb("Holster"), "Put down what you hold; holster or draw the weapon", Pad("Holster"));
             Line(sb, "V", "First person on / off");
+            if (HouseMapState.Owned && !NetSession.InParty) Line(sb, "M", "Open the house foldout", "Pause > House Map");
             Line(sb, "Tab", "Sticker Chart (hold); online: scores (hold)");   // D-0118, D-0224 (a pad opens the chart from the pause menu)
             if (!Application.isEditor) Line(sb, "F12", "Save a bug note with a screenshot (to send the developer)");
             sb.Append('\n');
@@ -162,6 +164,7 @@ namespace ShiftJam
             Header(sb, "RACE");
             Line(sb, "R (Raceway, in a car)", "Race the rivals: line up on the grid, 3-2-1-GO", "LB");
             Line(sb, "Drive through the finish", "Start a 3-lap race alone; gates count in number order");
+            Line(sb, "Hold R (during a rival race)", "Recover at the last race checkpoint; hold for one second", "Hold LB");
             Line(sb, Kb("Interact"), "Getting out ends the race", Pad("Interact"));
             sb.Append('\n');
             Header(sb, "GARAGE (roll in slowly)");

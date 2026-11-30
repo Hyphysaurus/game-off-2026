@@ -230,7 +230,8 @@ namespace ShiftJam
         /// the set On), not the opening, not Build Mode, not a team match.</summary>
         private static bool CanShow() =>
             !(PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen) && Objectives.Live
-            && !Opening.Playing && GameMode.Current != GameMode.Mode.Build && !TeamMatch.Running;
+            && !Opening.Playing && !ToastHud.Busy && !StarGot.Playing && !GunSnatch.CameraBusy
+            && GameMode.Current != GameMode.Mode.Build && !TeamMatch.Running;
 
         /// <summary>A step finished or the save was read again. A step finished while the card shows: tick, then slide.
         /// Anything else (a load, New Game, another slot): the card shows the new state at once.</summary>
@@ -312,6 +313,7 @@ namespace ShiftJam
             _wasOpening = opening;
 
             bool content = _stepsHere ? _shown != null || _phase == Phase.Tick : Objectives.StarTotal > 0;
+            if (ToastHud.Busy || StarGot.Playing || GunSnatch.CameraBusy) _showUntil += dt;
             bool news = set.cardAlwaysOn || now < _showUntil || _phase != Phase.Still;
             bool want = content && news && CanShow() && !StickerChart.IsOpen;
             _group.alpha = Mathf.MoveTowards(_group.alpha, want ? 1f : 0f, dt / Mathf.Max(0.01f, set.fadeSeconds));

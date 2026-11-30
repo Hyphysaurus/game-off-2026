@@ -31,6 +31,8 @@ namespace ShiftJam
         private string _hint;
 
         public Rigidbody Held => _hold.Held;
+        /// <summary>The object E will act on this frame, shared with the interaction outline.</summary>
+        public Transform TargetTransform { get; private set; }
         /// <summary>True while holding, and on the frame something was thrown: that click is not a weapon's.</summary>
         public bool BusyThisFrame => Held != null || _busyFrame == Time.frameCount;
         public bool RotatingHeld => Held != null && _input != null && _input.RotateHeld;
@@ -51,6 +53,7 @@ namespace ShiftJam
 
         private void OnDisable()
         {
+            TargetTransform = null;
             if (_shifter != null) _shifter.ShiftStarted -= OnShiftStarted;
             if (_input != null) { _input.Interact -= OnInteract; _input.UseHeld -= OnAttack; }
             Release();
@@ -150,7 +153,8 @@ namespace ShiftJam
             if (_hintText == null || c.act != _hintAct || !ReferenceEquals(of, _hintOf) || !ReferenceEquals(words, _hintWords))
             {
                 _hintAct = c.act; _hintOf = of; _hintWords = words;
-                _hintText = c.act == Act.Lift ? "E  Pick up" : c.act == Act.Take ? "E  Take " + words : c.use is IHintOnly ? words : "E  " + words;
+                _hintText = c.act == Act.Lift ? "E  Pick up" : c.act == Act.Take ? "E  Take " + words
+                    : c.use is IHintOnly || (c.use is CarSeat seat && !seat.CanDrive(_interactor)) ? words : "E  " + words;
             }
             return _hintText;
         }
@@ -240,6 +244,7 @@ namespace ShiftJam
         private void Update()
         {
             _hint = null;
+            TargetTransform = null;
             if (Held == null && Held is object) Release();   // destroyed while held
             if (Held != null)
             {
@@ -248,7 +253,11 @@ namespace ShiftJam
                 _hint = "Click  Throw     E  Drop     Wheel / hold R  Turn";
                 return;
             }
-            _hint = HintFor(Choose());
+            Choice choice = Choose();
+            _hint = HintFor(choice);
+            if (choice.act == Act.Take && choice.pickup != null) TargetTransform = choice.pickup.transform;
+            else if (choice.act == Act.Lift && choice.body != null) TargetTransform = choice.body.transform;
+            else if (choice.act == Act.Use && !(choice.use is IHintOnly) && choice.use is Component part && part != null) TargetTransform = part.transform;
         }
 
         private void FixedUpdate()
@@ -264,7 +273,7 @@ namespace ShiftJam
 
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint) return;
+            if (PauseMenu.FoldoutOwnsInput || Event.current.type != EventType.Repaint) return;
             float cx = Screen.width * 0.5f, cy = Screen.height * 0.5f;
             var old = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, 0.85f);

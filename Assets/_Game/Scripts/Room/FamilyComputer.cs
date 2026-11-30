@@ -19,6 +19,7 @@ namespace ShiftJam
         private BoxCollider playSpot;
         private FamilyComputerMatch match;
         private FamilyComputerDisplay worldDisplay, overlay;
+        private AudioSource bounceAudio;
         private State state;
         private bool wasAvailable, commandArmed;
         private Interactor pending, user;
@@ -39,6 +40,7 @@ namespace ShiftJam
             settings = FamilyComputerSettings.Load(out ownsSettings);
             playSpot = GetComponent<BoxCollider>();
             match = new FamilyComputerMatch(settings);
+            match.Bounced += OnBounce;
         }
 
         private void OnEnable()
@@ -87,6 +89,7 @@ namespace ShiftJam
             if (commandArmed && exit)
             {
                 state = State.Releasing;
+                StopBounceAudio();
                 overlay.Show(false);
                 worldDisplay?.Standby(Available, match);
                 return;
@@ -94,6 +97,7 @@ namespace ShiftJam
             if (commandArmed && confirm && (state == State.Ready || state == State.Result))
             {
                 state = State.Playing;
+                StopBounceAudio();
                 match.Reset();
                 DrawMatch();
             }
@@ -208,6 +212,31 @@ namespace ShiftJam
             return true;
         }
 
+        private void OnBounce(FamilyComputerMatch.Contact contact)
+        {
+            worldDisplay?.Bounce(contact);
+            overlay.Bounce(contact);
+
+            // Reuse the authored levels and clips, but keep playback local so exiting can stop its tail.
+            UiSounds sounds = UiSounds.Load();
+            if (sounds == null) return;
+            CourseSounds.Cue cue = contact == FamilyComputerMatch.Contact.Paddle ? sounds.click : sounds.move;
+            if (cue.clip == null || cue.volume <= 0f) return;
+            if (bounceAudio == null)
+            {
+                bounceAudio = gameObject.AddComponent<AudioSource>();
+                bounceAudio.playOnAwake = false;
+                bounceAudio.spatialBlend = 0f;
+            }
+            // Default listener routing applies PlayerOptions master volume, mute and listener pause.
+            bounceAudio.PlayOneShot(cue.clip, cue.volume);
+        }
+
+        private void StopBounceAudio()
+        {
+            if (bounceAudio != null) bounceAudio.Stop();
+        }
+
         private void DrawMatch()
         {
             worldDisplay?.Game(match);
@@ -223,6 +252,7 @@ namespace ShiftJam
             pending = null;
             if (state == State.Idle) return;
             state = State.Idle;
+            StopBounceAudio();
             overlay?.Show(false);
             wasAvailable = Available;
             worldDisplay?.Standby(wasAvailable, match);
@@ -261,6 +291,7 @@ namespace ShiftJam
         {
             overlay?.Destroy();
             worldDisplay?.Destroy();
+            if (bounceAudio != null) Destroy(bounceAudio);
             if (ownsSettings && settings != null) Destroy(settings);
         }
     }

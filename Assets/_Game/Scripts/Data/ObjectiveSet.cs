@@ -54,6 +54,8 @@ namespace ShiftJam
         WeaponTaken,
         /// <summary>D-0241: the bedroom gate opened, every monster under the bed knocked out once (BedroomGate.Opened).</summary>
         GateOpened,
+        /// <summary>The local player completed a growth, including a carried shift.</summary>
+        PlayerGrew,
     }
 
     /// <summary>One way a step or star is done (D-0220): an event, the objects it must name, the scene it happens in.</summary>
@@ -255,29 +257,29 @@ namespace ShiftJam
         public static ObjectiveStep[] DefaultSteps() => new[]
         {
             new ObjectiveStep { id = "wake-box", text = "Turn the light onto the core",
-                doneWhen = new[] { Rule(ObjectiveEvent.SourceAwakened, "Room/ToyBox/ShiftCore") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.SourceAwakened, "Environment/Zones/R1_Bedroom/ToyBox/ShiftCore") } },
             new ObjectiveStep { id = "under-bed", text = "Find what's under the bed", room = "Bedroom",
-                doneWhen = new[] { Rule(ObjectiveEvent.WeaponTaken, "Room/Bedroom/GunSnatch/BedDartGun") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.WeaponTaken, "Environment/Zones/R1_Bedroom/GunSnatch/BedDartGun") } },
             new ObjectiveStep { id = "knock-out", text = "Knock out the monsters", room = "Bedroom",
-                doneWhen = new[] { Rule(ObjectiveEvent.GateOpened, "Room/Bedroom/BedroomGate") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.GateOpened, "Environment/Zones/R1_Bedroom/Furniture/BedroomGate") } },
             new ObjectiveStep { id = "little-door", text = "Open the little door: the switch on the shelf",
-                doneWhen = new[] { Rule(ObjectiveEvent.SwitchPressed, "Room/Bedroom/ShelfSwitch") } },
-            new ObjectiveStep { id = "through-door", text = "Go through the little door", target = "Room/Bedroom/Goal",
-                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Room/Bedroom/Goal"), Rule(ObjectiveEvent.CheckpointClaimed, "Room/Course/R3_SkirtingRun/CP_start") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.SwitchPressed, "Environment/Zones/R1_Bedroom/Furniture/ShelfSwitch") } },
+            new ObjectiveStep { id = "through-door", text = "Go through the little door", target = "Environment/Zones/R1_Bedroom/Goal",
+                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R1_Bedroom/Goal"), Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R2_FlatzoneHallway/CP_start") } },
             new ObjectiveStep { id = "tall-end", text = "Follow the hallway to its tall end",
-                doneWhen = new[] { Rule(ObjectiveEvent.CheckpointClaimed, "Room/Course/R3_SkirtingRun/CP_tall") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R2_FlatzoneHallway/CP_tall") } },
             new ObjectiveStep { id = "core-a", text = "Grow: the core in the army fort",
-                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Room/Course/R4_Playroom/CoreA_Grow") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Environment/Zones/R3_Playroom/CoreA_Grow") } },
             new ObjectiveStep { id = "safe", text = "Lift the safe off the wardrobe hole",
-                doneWhen = new[] { Rule(ObjectiveEvent.PickedUp, "Room/Course/R4_Playroom/Safe") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.PickedUp, "Environment/Zones/R3_Playroom/Safe") } },
             new ObjectiveStep { id = "core-b", text = "Shrink: the core on the desk",
-                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Room/Course/R4_Playroom/CoreB_Shrink") } },
-            new ObjectiveStep { id = "wardrobe", text = "Go into the hole under the wardrobe", target = "Room/Course/R4_Playroom/WardrobeHole",
-                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Room/Course/R4_Playroom/WardrobeHole"), Rule(ObjectiveEvent.CheckpointClaimed, "Room/Course/R5_Wardrobe/CP_start") } },
-            new ObjectiveStep { id = "core-c", text = "Grow: the core at the top", target = "Room/Course/R5_Wardrobe/CoreC_Grow",
-                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Room/Course/R5_Wardrobe/CoreC_Grow"), Rule(ObjectiveEvent.PortalUsed, "Room/Course/R5_Wardrobe/TopPortal") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Environment/Zones/R3_Playroom/CoreB_Shrink") } },
+            new ObjectiveStep { id = "wardrobe", text = "Go into the hole under the wardrobe", target = "Environment/Zones/R3_Playroom/WardrobeHole",
+                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R3_Playroom/WardrobeHole"), Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/CP_start") } },
+            new ObjectiveStep { id = "core-c", text = "Grow: the core at the top", target = "Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow",
+                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow"), Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/TopPortal") } },
             new ObjectiveStep { id = "sill", text = "Get onto the window sill",
-                doneWhen = new[] { Rule(ObjectiveEvent.GoalReached, "Room/Course/R6_Window/Goal") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.GoalReached, "Environment/Zones/R3_Playroom/PlayroomWindow/Goal") } },
         };
 
         /// <summary>The ten gold stars (every trigger checked against the game as it stands, 25 Nov; NOTES.md has the
@@ -285,25 +287,25 @@ namespace ShiftJam
         public static ObjectiveStar[] DefaultStars() => new[]
         {
             new ObjectiveStar { id = "light-bedroom", title = "Light up the bedroom", room = "Bedroom",
-                doneWhen = new[] { Rule(ObjectiveEvent.LightsOn, "Room/Bedroom/DarkBedroom"), Rule(ObjectiveEvent.LampWoken, "Room/Bedroom/NightLamp") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.LightsOn, "Environment/Zones/R1_Bedroom/Furniture/DarkBedroom"), Rule(ObjectiveEvent.LampWoken, "Environment/Zones/R1_Bedroom/Furniture/NightLamp") } },
             new ObjectiveStar { id = "skittles", title = "Skittle strike", room = "Hallway",
-                doneWhen = new[] { Rule(ObjectiveEvent.KnockedDown, House, 0, "Room/Course/R3_SkirtingRun/Skittle_1", "Room/Course/R3_SkirtingRun/Skittle_2", "Room/Course/R3_SkirtingRun/Skittle_3") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.KnockedDown, House, 0, "Environment/Zones/R2_FlatzoneHallway/Skittle_1", "Environment/Zones/R2_FlatzoneHallway/Skittle_2", "Environment/Zones/R2_FlatzoneHallway/Skittle_3") } },
             new ObjectiveStar { id = "shift-letters", title = "Spell S-H-I-F-T", room = "Hallway",
                 doneWhen = new[] { Rule(ObjectiveEvent.LettersFound, "FlatZone_Hall") } },
             new ObjectiveStar { id = "fort", title = "Clear the sandbag fort", room = "Playroom",
-                doneWhen = new[] { Rule(ObjectiveEvent.KnockedDown, House, 0, "Room/Course/R4_Playroom/ArmyBeat/Soldier_NE", "Room/Course/R4_Playroom/ArmyBeat/Soldier_NW", "Room/Course/R4_Playroom/ArmyBeat/Soldier_W", "Room/Course/R4_Playroom/ArmyBeat/Soldier_Core") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.KnockedDown, House, 0, "Environment/Zones/R3_Playroom/ArmyBeat/Soldier_NE", "Environment/Zones/R3_Playroom/ArmyBeat/Soldier_NW", "Environment/Zones/R3_Playroom/ArmyBeat/Soldier_W", "Environment/Zones/R3_Playroom/ArmyBeat/Soldier_Core") } },
             new ObjectiveStar { id = "tan-splinter", title = "Rout the Tan Splinter", room = "Downstairs",
-                doneWhen = new[] { Rule(ObjectiveEvent.SquadRouted, "Room/Course/Downstairs/TanSplinter") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.SquadRouted, "Environment/Zones/Downstairs/TanSplinter") } },
             new ObjectiveStar { id = "rings", title = "Through all three rings", room = "Playroom",
-                doneWhen = new[] { Rule(ObjectiveEvent.RingPassed, House, 0, "Room/Course/R4_Playroom/GlideBoosters/Ring_1", "Room/Course/R4_Playroom/GlideBoosters/Ring_2", "Room/Course/R4_Playroom/GlideBoosters/Ring_3") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.RingPassed, House, 0, "Environment/Zones/R3_Playroom/GlideBoosters/Ring_1", "Environment/Zones/R3_Playroom/GlideBoosters/Ring_2", "Environment/Zones/R3_Playroom/GlideBoosters/Ring_3") } },
             new ObjectiveStar { id = "raceway", title = "Win the Raceway", room = "Raceway",
                 doneWhen = new[] { Rule(ObjectiveEvent.RaceWon, Raceway, 1) } },
             new ObjectiveStar { id = "colour", title = "Bring the colour back", room = "Colour Corner",
                 doneWhen = new[] { Rule(ObjectiveEvent.ColourBack, ColourCorner, 1) } },
             new ObjectiveStar { id = "top-shelf", title = "Shine on the top shelf", room = "Wardrobe",
-                doneWhen = new[] { Rule(ObjectiveEvent.SourceAwakened, "Room/Course/R5_Wardrobe/CoreC_Grow") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.SourceAwakened, "Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow") } },
             new ObjectiveStar { id = "sill", title = "Back on the sill", room = "Window",
-                doneWhen = new[] { Rule(ObjectiveEvent.GoalReached, "Room/Course/R6_Window/Goal") } },
+                doneWhen = new[] { Rule(ObjectiveEvent.GoalReached, "Environment/Zones/R3_Playroom/PlayroomWindow/Goal") } },
         };
     }
 }

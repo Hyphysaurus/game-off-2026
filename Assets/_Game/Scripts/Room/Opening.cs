@@ -26,6 +26,7 @@ namespace ShiftJam
         public static Opening Play(GameObject player)
         {
             if (player == null) return null;
+            ToastHud.ClearForOpening();
             var old = FindFirstObjectByType<Opening>();
             if (old != null) DestroyImmediate(old.gameObject);
             var o = new GameObject("Opening").AddComponent<Opening>();

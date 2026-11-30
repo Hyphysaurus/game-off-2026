@@ -122,6 +122,7 @@ namespace ShiftJam
         // D-0266: cards wait here for their turn (ToastPacingSettings): one at a time, a gap apart, the toy's lines first.
         private sealed class Queued
         {
+            public bool essential;
             public bool say;
             public string text, title;
             public ToastKind kind;
@@ -135,6 +136,17 @@ namespace ShiftJam
         private CanvasGroup _group;
         private TMP_FontAsset _font;
         private int _made;
+        /// <summary>Reading or waiting to read a message; querying this never creates a HUD.</summary>
+        public static bool Busy => _instance != null && (_instance._cards.Count > 0 || _instance._queue.Count > 0 || _instance._waiting.Count > 0 || _instance._big != null || Time.unscaledTime < _instance._nextAt);
+        public static bool Reading => _instance != null && (_instance._cards.Count > 0 || _instance._big != null);
+        public static void ClearForOpening()
+        {
+            if (_instance == null) return;
+            foreach (var card in _instance._cards) if (card.rt != null) Destroy(card.rt.gameObject);
+            _instance._cards.Clear(); _instance._queue.Clear(); _instance._waiting.Clear();
+            if (_instance._big != null && _instance._big.rt != null) Destroy(_instance._big.rt.gameObject);
+            _instance._big = null; _instance._nextAt = 0f;
+        }
 
         public static ToastHud Get()
         {
@@ -146,7 +158,7 @@ namespace ShiftJam
             return _instance;
         }
 
-        public void Add(string text, ToastKind kind, string title)
+        public void Add(string text, ToastKind kind, string title, bool essential = false)
         {
             text ??= ""; title ??= "";
             float now = Time.unscaledTime;
@@ -159,7 +171,7 @@ namespace ShiftJam
                     if (c.kind == kind && c.text == text && c.title == title && now < c.until - OutSeconds) { Bump(c, look, text, now); return; }
                 foreach (var q in _queue)
                     if (!q.say && q.kind == kind && q.text == text && q.title == title) return;
-                _queue.Add(new Queued { say = false, text = text, title = title, kind = kind, asked = now });
+                _queue.Add(new Queued { say = false, text = text, title = title, kind = kind, asked = now, essential = essential || kind == ToastKind.Got });
                 return;
             }
             Show(text, kind, title);
@@ -232,12 +244,13 @@ namespace ShiftJam
             if (_queue.Count == 0) return;
             ToastPacingSettings pace = ToastPacingSettings.Load();
             for (int i = _queue.Count - 1; i >= 0; i--)
-                if (!_queue[i].say && now - _queue[i].asked > pace.dropAfter) _queue.RemoveAt(i);   // old news
+                if (!_queue[i].say && !_queue[i].essential && now - _queue[i].asked > pace.dropAfter) _queue.RemoveAt(i);
             if (_queue.Count == 0 || paused || now < _nextAt) return;
             if (pace.holdForShiny && StarGot.Playing) return;
             int showing = 0;
             foreach (var c in _cards) if (now < c.until - OutSeconds) showing++;
             if (showing >= Mathf.Max(1, pace.mostOnScreen)) return;
+            if (_cards.Count > 0 && pace.mostOnScreen == 1) return; // Let the previous card finish fading as well.
             Queued next = _queue[0];
             _queue.RemoveAt(0);
             if (next.say) MakeSay(next.text, next.style, next.title);
@@ -266,10 +279,16 @@ namespace ShiftJam
 
         private void Update()
         {
-            bool hidden = PauseMenu.IsOpen || TitleMenu.IsOpen;
+            bool hidden = PauseMenu.IsOpen || TitleMenu.IsOpen || Opening.Playing || StarGot.Playing || KeyHelp.IsOpen || StickerChart.IsOpen;
             _group.alpha = hidden ? 0f : 1f;
             float now = Time.unscaledTime, dt = Time.unscaledDeltaTime;
-            bool paused = PauseMenu.IsOpen;   // the toy's words wait for the pause to close (the title lets them run out)
+            bool paused = hidden;
+            if (paused)
+            {
+                _nextAt += dt;
+                foreach (var queued in _queue) queued.asked += dt;
+                if (_big != null) { _big.born += dt; _big.until += dt; }
+            }
             for (int i = 0; i < _waiting.Count; i++)
             {
                 var w = _waiting[i];
@@ -285,8 +304,14 @@ namespace ShiftJam
             for (int i = 0; i < _cards.Count; i++)
             {
                 var c = _cards[i];
-                if (paused && c.kind == ToastKind.Say) { c.born += dt; c.until += dt; c.typeFrom += dt; }
-                if (now >= c.until) { Destroy(c.rt.gameObject); _cards.RemoveAt(i); i--; continue; }
+                if (paused) { c.born += dt; c.until += dt; c.typeFrom += dt; }
+                if (now >= c.until)
+                {
+                    Destroy(c.rt.gameObject); _cards.RemoveAt(i); i--;
+                    var pace = ToastPacingSettings.Load();
+                    _nextAt = Mathf.Max(_nextAt, now + (c.kind == ToastKind.Say ? pace.sayGap : pace.gap));
+                    continue;
+                }
                 if (c.kind == ToastKind.Say) Type(c, now);
                 if (c.kind == ToastKind.Say && c.frame != null)
                 {

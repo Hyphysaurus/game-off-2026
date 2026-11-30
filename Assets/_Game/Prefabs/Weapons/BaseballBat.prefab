@@ -82,6 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MeleeWeapon
   displayName: Baseball Bat
+  unavailable: 1
   howTo: Hold <b>Fire</b> to charge, let go to swing
   handEuler: {x: 0, y: 0, z: 0}
   handOffset: {x: 0, y: 0, z: 0}

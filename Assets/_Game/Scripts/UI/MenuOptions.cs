@@ -17,7 +17,8 @@ namespace ShiftJam
         public const string Page = "Options";
         public const string Look = "Opt_Look", Invert = "Opt_Invert", Volume = "Opt_Volume", Fullscreen = "Opt_Fullscreen",
             Graphics = "Opt_Graphics", Shots = "Opt_Shots", Body = "Opt_Body", Back = "Opt_Back";
-        private static readonly string[] Mine = { Look, Invert, Volume, Fullscreen, Graphics, Shots, Body, Back };
+        public const string Outline = "Opt_Outline";
+        private static readonly string[] Mine = { Look, Invert, Volume, Fullscreen, Graphics, Shots, Body, Back, Outline };
 
         /// <summary>What this page adds to the hint line.</summary>
         public const string HintMore = "left / right or a click on a side changes a value";
@@ -33,6 +34,7 @@ namespace ShiftJam
         {
             if (model == null) return null;
             if (!model.MakePage(Page, out string missing)) { Debug.LogWarning("MenuOptions: the old Options panel shows (" + missing + ").", model); return null; }
+            model.AddSlab(Outline, "Btn_NewGame", Page, new Vector2(0f, 0.44f));
             foreach (string name in Mine)
                 if (!model.TryGet(name, out _)) { Debug.LogWarning("MenuOptions: the old Options panel shows (no " + name + " on the page " + Page + ").", model); return null; }
             model.SetSteps(Look, true); model.SetSteps(Volume, true); model.SetSteps(Body, true);
@@ -58,6 +60,7 @@ namespace ShiftJam
         {
             switch (control)
             {
+                case Outline: PlayerOptions.StrongOutline = !PlayerOptions.StrongOutline; break;
                 case Invert: PlayerOptions.InvertY = !PlayerOptions.InvertY; break;
                 case Fullscreen: _fullscreenWanted = !_fullscreenWanted; PlayerOptions.Fullscreen = _fullscreenWanted; break;
                 case Graphics: PlayerOptions.HighGraphics = !PlayerOptions.HighGraphics; break;   // D-0119
@@ -90,6 +93,8 @@ namespace ShiftJam
         {
             string editorOnly = Application.isEditor ? "  (built game only)" : "";
             float look = PlayerOptions.LookScale;
+            _model.SetWords(Outline, "Interactable outlines", PlayerOptions.StrongOutline ? "Strong" : "Normal");
+            _model.SetActive(Outline, PlayerOptions.StrongOutline);
             _model.SetWords(Look, "Look speed", look.ToString("0.00") + "×");
             _model.SetFill(Look, Mathf.InverseLerp(PlayerOptions.MinLook, PlayerOptions.MaxLook, look));
             _model.SetWords(Invert, "Invert Y", PlayerOptions.InvertY ? "On" : "Off");

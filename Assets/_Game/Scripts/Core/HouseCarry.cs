@@ -6,11 +6,11 @@ namespace ShiftJam
 {
     /// <summary>
     /// What the player takes through a door between the house's rooms (D-0091): their size, the weapons in their hands
-    /// (the very same guns, so the rounds in each and the reserve go with them), the stored shift charge and the paper-plane
-    /// glider (D-0095), and (D-0145) the whole inventory bar in its order: the hand tools too (the flashlight, on or off),
-    /// which thing was in each hand and whether the gun was out. A HubDoor
-    /// calls Go; the matching HubDoor in the next scene calls Arrive. Nothing is written to disk: a closed game starts
-    /// from the save slot as before. Statics, so it lives across one scene load and no longer.
+    /// (the very same guns, so the rounds in each and the reserve go with them), the stored shift charge, and (D-0145)
+    /// the whole inventory bar in its order: the hand tools too (the flashlight, on or off), which thing was in each
+    /// hand and whether the gun was out. The glider reads its own slot instead, so Workshop and debug grants stay local.
+    /// A HubDoor calls Go; the matching HubDoor in the next scene calls Arrive. This handoff writes nothing to disk.
+    /// Statics, so it lives across one scene load and no longer.
     /// </summary>
     public static class HouseCarry
     {
@@ -18,7 +18,6 @@ namespace ShiftJam
         private static string _arriveAt;
         private static ShiftSize _size;
         private static int _charges;
-        private static bool _glider;
         private static readonly List<Weapon> Weapons = new List<Weapon>();
         private static int _inHand;
         private static bool _drawn;                                         // the gun was out, not holstered
@@ -34,14 +33,14 @@ namespace ShiftJam
         public static string ArriveAt => _pending ? _arriveAt : null;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { _pending = false; _arriveAt = null; _glider = false; Weapons.Clear(); Bar.Clear(); Tools.Clear(); _toolInHand = null; }
+        private static void ResetStatics() { _pending = false; _arriveAt = null; Weapons.Clear(); Bar.Clear(); Tools.Clear(); _toolInHand = null; }
 
         /// <summary>Takes what the player carries and loads <paramref name="scene"/>; there the door named
         /// <paramref name="arriveAt"/> puts the player down.</summary>
         public static void Go(GameObject player, string scene, string arriveAt)
         {
             _arriveAt = arriveAt;
-            _size = ShiftSize.Toy; _charges = 0; _glider = false; Weapons.Clear(); _inHand = -1;
+            _size = ShiftSize.Toy; _charges = 0; Weapons.Clear(); _inHand = -1;
             _drawn = false; Bar.Clear(); Tools.Clear(); _toolInHand = null;
             if (player != null)
             {
@@ -65,7 +64,6 @@ namespace ShiftJam
                 if (player.TryGetComponent(out WeaponHolder armed)) _drawn = armed.Armed;
                 if (player.TryGetComponent(out Shifter shifter)) _size = shifter.Size;
                 if (player.TryGetComponent(out ShiftCharge charge)) _charges = charge.Charges;
-                if (player.TryGetComponent(out Glider glider)) _glider = glider.Owned;
                 if (player.TryGetComponent(out WeaponHolder holder))
                 {
                     Weapons.AddRange(holder.Stow(out _inHand));
@@ -94,7 +92,6 @@ namespace ShiftJam
                 if (cam != null) cam.Warp(at.eulerAngles.y);
             }
             if (player.TryGetComponent(out ShiftCharge charge)) charge.SetCharges(_charges);
-            if (player.TryGetComponent(out Glider glider)) glider.SetOwned(_glider);
             Weapon inHand = null;
             player.TryGetComponent(out WeaponHolder holder);
             player.TryGetComponent(out Carrier carrier);
@@ -130,7 +127,8 @@ namespace ShiftJam
             if (_toolInHand != null && player.TryGetComponent(out Inventory slots) && slots.Holds(_toolInHand)) slots.TakeOut(_toolInHand);
             int tools = Tools.Count;
             Weapons.Clear(); Bar.Clear(); Tools.Clear(); _toolInHand = null;
-            Debug.Log($"[House] arrived at {doorId} as {_size}, charge {_charges}, glider {_glider}, {tools} tool(s)");
+            bool hasGlider = player.TryGetComponent(out Glider glider) && glider.Owned;
+            Debug.Log($"[House] arrived at {doorId} as {_size}, charge {_charges}, glider {hasGlider}, {tools} tool(s)");
             return true;
         }
     }

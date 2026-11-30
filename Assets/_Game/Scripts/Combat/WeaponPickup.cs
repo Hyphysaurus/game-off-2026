@@ -20,7 +20,7 @@ namespace ShiftJam
         private bool _gone;
 
         private bool Dropped => weapon != null && weapon.gameObject == gameObject;
-        public bool Available => enabled && weapon != null && !_gone && (Dropped ? weapon.Holder == null : true);
+        public bool Available => isActiveAndEnabled && weapon != null && weapon.AvailableInGame && !_gone && (Dropped ? weapon.Holder == null : true);
         public Weapon Weapon => weapon;
 
         /// <summary>Makes this a dropped weapon that offers itself.</summary>
@@ -28,6 +28,8 @@ namespace ShiftJam
 
         private void Awake()
         {
+            // A shelved weapon's stand (including one in an older saved layout) must not look usable.
+            if (weapon != null && !weapon.AvailableInGame) { gameObject.SetActive(false); return; }
             if (display == null) return;
             _displayRest = display.localPosition;
             // The gun shown on a stand is the bare model, not a weapon: its sight takes the game's look here (D-0166).

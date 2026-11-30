@@ -307,7 +307,7 @@ namespace ShiftJam
         /// weapon in hand to make room. Returns the weapon now in hand.</summary>
         public Weapon Equip(Weapon source)
         {
-            if (source == null) return null;
+            if (source == null || !source.AvailableInGame) return null;
             Weapon weapon = source.gameObject.scene.IsValid() ? source : Instantiate(source);
             if (weapon.Holder != null && weapon.Holder != this) return null;
             if (_weapons.Contains(weapon)) { Select(_weapons.IndexOf(weapon)); return weapon; }
@@ -803,7 +803,7 @@ namespace ShiftJam
             _current = -1;
             _raise = _hands = _grip = _aimTime = 0f;
             FoldHand(false);
-            if (prefab == null) return;
+            if (prefab == null || !prefab.AvailableInGame) return;
             Weapon copy = Instantiate(prefab);
             copy.name = prefab.name + " (shown)";
             foreach (var b in copy.GetComponentsInChildren<Behaviour>(true)) b.enabled = false;   // a look: no shots, no ammo, no sound

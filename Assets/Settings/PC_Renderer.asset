@@ -50,7 +50,9 @@ MonoBehaviour:
   - {fileID: 1753084703293937907}
   - {fileID: -8256491887987778715}
   - {fileID: 7049384999994194876}
-  m_RendererFeatureMap: ad6b866f10d7b46cf39801d93f355418651b98655f0c6b8dbcfb9ee94e72d461
+  - {fileID: 596401349129902681}
+  - {fileID: 6199141712947449960}
+  m_RendererFeatureMap: ad6b866f10d7b46cf39801d93f355418651b98655f0c6b8dbcfb9ee94e72d461599a73feddd7460868108a208bc60756
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -79,6 +81,24 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+--- !u!114 &596401349129902681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1c34126d0c3824cb7e942eb35d4fa6, type: 3}
+  m_Name: Physically Based Sky URP
+  m_EditorClassIdentifier: PBSkyURP::Gaia.PhysicallyBasedSkyURP
+  m_Active: 1
+  m_Shader: {fileID: 4800000, guid: cba92fa286f80234db50615beb33eab2, type: 3}
+  m_LutShader: {fileID: 4800000, guid: b2d9c6e519415af43a8d8e54c3ca5a4d, type: 3}
+  m_Precomputation: 0
+  m_FallbackSkyMaterial: {fileID: 2100000, guid: 7c6697a3d51c9324c8e9ad3284a1ac04, type: 2}
+  m_VolumetricCloudsMaterial: {fileID: 2100000, guid: 3748131af20412e478461c6445c73923, type: 2}
 --- !u!114 &1753084703293937907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,6 +119,30 @@ MonoBehaviour:
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1
+--- !u!114 &6199141712947449960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af24e90db4bf58443aff8888b8b7e207, type: 3}
+  m_Name: Volumetric Clouds URP
+  m_EditorClassIdentifier: VolumetricCloudsURP::Gaia.VolumetricCloudsURP
+  m_Active: 1
+  material: {fileID: 2100000, guid: 3748131af20412e478461c6445c73923, type: 2}
+  renderingDebugger: 0
+  reflectionProbe: 0
+  resolutionScale: 0.5
+  upscaleMode: 0
+  preferredRenderMode: 1
+  ambientProbe: 1
+  sunAttenuation: 0
+  resetOnStart: 1
+  outputDepth: 1
+  depthTexture: 0
 --- !u!114 &7049384999994194876
 MonoBehaviour:
   m_ObjectHideFlags: 0

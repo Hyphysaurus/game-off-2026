@@ -63,6 +63,7 @@ namespace ShiftJam
         private void Awake()
         {
             _carryable = GetComponent<Carryable>();
+            PickupCue.Attach(this, transform);
             if (beam != null)
             {
                 _range = beam.range;
@@ -153,8 +154,9 @@ namespace ShiftJam
         }
 
         /// <summary>A kid picks up any flashlight (it grows to the kid's hand); a toy one its own size or smaller (D-0138).</summary>
-        private bool CanTake(Interactor who)
+        public bool CanTake(Interactor who)
         {
+            if (who == null || _carryable == null || _carryable.IsCarried) return false;
             Shifter s = who.Shifter;
             if (s == null) return false;
             if (s.Size == ShiftSize.Kid) return true;
@@ -164,7 +166,7 @@ namespace ShiftJam
 
         public string PromptFor(Interactor who)
         {
-            if (CanTake(who)) return "Pick up";
+            if (CanTake(who)) return "Pick up flashlight";
             if (!toyUsesE) return "";
             return IsOn ? "Switch off" : "Switch on";
         }

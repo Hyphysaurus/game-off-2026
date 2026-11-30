@@ -18,7 +18,8 @@ namespace ShiftJam
         private const string FloorPath = "Bedroom/Floor_32.5_-32.5";
         private const string PickupName = "HouseMapPickup";
         private const string ModelName = "PrintedPaper";
-        private const string ScanPath = "Assets/ScannedWorldMap.png";
+        // The legacy asset path preserves the HUD and paper's existing asset references.
+        private const string MapAssetPath = AutoMapSetup.MapAssetPath;
         private const string StockPath = "Assets/_Game/Data/SignCard.mat";
         private const string FontPath = "Assets/_Tools/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
         private const string PrintMaterialPath = "Assets/_Game/Art/Bedroom/HouseMapPrint.mat";
@@ -40,8 +41,6 @@ namespace ShiftJam
         private const float TriggerHeight = 0.42f;
         private const float TriggerPadding = 0.20f;
         private static readonly Vector3 CarpetSpot = new Vector3(21f, 0f, -38f);
-        private static readonly Vector2 ScanOffset = new Vector2(0.25f, 0.346f);
-        private static readonly Vector2 ScanSize = new Vector2(0.50f, 0.442f);
         private static readonly Quaternion FaceUp = Quaternion.Euler(90f, 0f, 0f);
         private static readonly Color32 HeadingInk = new Color32(38, 42, 50, 255);
 
@@ -86,13 +85,14 @@ namespace ShiftJam
             }
 
             var stock = AssetDatabase.LoadAssetAtPath<Material>(StockPath);
-            var scan = AssetDatabase.LoadAssetAtPath<Texture2D>(ScanPath);
+            var artwork = AssetDatabase.LoadAssetAtPath<Texture2D>(MapAssetPath);
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
             var print = AssetDatabase.LoadAssetAtPath<Material>(PrintMaterialPath);
             var shader = Shader.Find(PrintShaderName);
-            if (stock == null || scan == null || font == null || (print == null && shader == null))
+            if (stock == null || artwork == null || font == null || (print == null && shader == null)
+                || (print != null && !print.HasProperty(BaseMap)))
             {
-                Debug.LogWarning($"[{UndoLabel}] Needs the imported map scan, SignCard stock, LiberationSans SDF, and URP Unlit. Nothing changed.");
+                Debug.LogWarning($"[{UndoLabel}] Needs the authored map texture, SignCard stock, LiberationSans SDF, and a URP Unlit print material. Nothing changed.");
                 return;
             }
 
@@ -104,16 +104,21 @@ namespace ShiftJam
                     return;
                 }
                 print = new Material(shader) { name = "HouseMapPrint" };
-                // Keep the house and the garden; crop the scan's empty margins and detached patch below the house.
-                print.SetTexture(BaseMap, scan);
-                print.SetTextureOffset(BaseMap, ScanOffset);
-                print.SetTextureScale(BaseMap, ScanSize);
+                ApplyArtwork(print, artwork);
                 AssetDatabase.CreateAsset(print, PrintMaterialPath);
             }
 
             Undo.IncrementCurrentGroup();
             int undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName(UndoLabel);
+
+            if (print.GetTexture(BaseMap) != artwork || print.GetTextureOffset(BaseMap) != Vector2.zero
+                || print.GetTextureScale(BaseMap) != Vector2.one)
+            {
+                Undo.RecordObject(print, UndoLabel);
+                ApplyArtwork(print, artwork);
+                AssetDatabase.SaveAssetIfDirty(print);
+            }
 
             GameObject root;
             if (matchingRoots.Length == 0)
@@ -150,6 +155,13 @@ namespace ShiftJam
             EditorSceneManager.MarkSceneDirty(scene);
             Selection.activeGameObject = root;
             Debug.Log($"[{UndoLabel}] Room/Bedroom/{PickupName} at {root.transform.position:F2} on the Bedroom carpet. Save Greybox to keep it.", root);
+        }
+
+        private static void ApplyArtwork(Material print, Texture2D artwork)
+        {
+            print.SetTexture(BaseMap, artwork);
+            print.SetTextureOffset(BaseMap, Vector2.zero);
+            print.SetTextureScale(BaseMap, Vector2.one);
         }
 
         private static GameObject BuildModel(Transform parent, Material stock, Material print, TMP_FontAsset font)

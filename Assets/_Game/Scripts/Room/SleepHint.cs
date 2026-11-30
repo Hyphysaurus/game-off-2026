@@ -32,6 +32,8 @@ namespace ShiftJam
         private void Update()
         {
             if (_said || _core == null || Time.time < _next) return;
+            if (Opening.Playing || StarGot.Playing || GunSnatch.CameraBusy || ToastHud.Busy || TitleMenu.IsOpen ||
+                PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen || Time.timeScale <= 0f) return;
             float step = lookEvery;
             _next = Time.time + lookEvery;
             if (!_core.Dormant) { enabled = false; return; }   // woken: nothing to say

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7febf60a2dea8449a2436c114f68b89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Grabbit2Assembly::Grabbit2.GrabbitCreateSettings
+  Collection: {fileID: 0}
+  Count: 1
+  SpawnMode: 2
+  Source: 1
+  Order: 0
+  DuplicateAsGroup: 0
+  Parent: {fileID: 0}
+  UseGravity: 1
+  FreezeSettled: 0
+  SettleMode: 0
+  SettleTime: 1
+  DuplicateLayout: 0
+  DuplicateSpread: 1
+  DuplicatePositionJitter: 0
+  DuplicateVolumeShape: 0
+  DuplicateIgnoreCollision: 0
+  BoxCenter: {x: 305.24576, y: -92.941284, z: 133.92114}
+  BoxSize: {x: 272.23486, y: 137.11743, z: 272.23486}
+  RandomizeRotation: 1
+  RandomizeScale: 0
+  RandomRotationMin: {x: 0, y: 0, z: 0}
+  RandomRotationMax: {x: 360, y: 360, z: 360}
+  ThrowStrength: 1
+  PlacementRadius: 0.5
+  RandomScaleMin: 0.8
+  RandomScaleMax: 1.2

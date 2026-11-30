@@ -31,12 +31,14 @@ namespace ShiftJam
     /// the Sticker Chart page, in the glyphs of the hands used last. Off: IconSet > Icons On, Footer On.
     /// </summary>
     [DefaultExecutionOrder(-100)]
-    public sealed class PauseMenu : MonoBehaviour
+    public sealed partial class PauseMenu : MonoBehaviour
     {
         private const string CourseScene = "Greybox";
         private const string Page = "Pause";
         private const string Resume_ = "Pause_Resume", Options_ = "Pause_Options", Title_ = "Pause_Title", Quit_ = "Pause_Quit";
         private const string Chart_ = "Pause_Chart", ChartLike = "Btn_NewGame";   // D-0224: the chart's slab, a copy of the plain wide one
+        private const string Recover_ = "Pause_Recover";
+        private Button _recoverButton;
 
         public static bool IsOpen { get; private set; }
 
@@ -67,6 +69,7 @@ namespace ShiftJam
         private static void Boot()
         {
             IsOpen = false;
+            ResetFoldoutFocus();
             if (FindFirstObjectByType<PauseMenu>() != null) return;
             var go = new GameObject("PauseMenu");
             DontDestroyOnLoad(go);
@@ -81,11 +84,17 @@ namespace ShiftJam
         }
 
         private void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
-        private void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            if (_foldoutOpen) { HideFoldout(); RestorePlayState(); IsOpen = false; }
+        }
 
         /// <summary>A new scene starts unpaused (Back to Title and Restart load one). The model went with the old scene.</summary>
         private void OnSceneLoaded(Scene s, LoadSceneMode m)
         {
+            bool interruptedFoldout = _foldoutOpen;
+            if (interruptedFoldout) { HideFoldout(); RestorePlayState(); }
             if (_options.IsOpen) _options.Close();
             _root.SetActive(false);
             HideModel();
@@ -94,7 +103,7 @@ namespace ShiftJam
             if (_model != null) Destroy(_model.gameObject);
             _model = null; _modelOptions = null; _modelFailed = false; _chartOnModel = false;
             IsOpen = false;
-            AudioListener.pause = false;
+            if (!interruptedFoldout) AudioListener.pause = false;
             _input = null; _camera = null;
         }
 
@@ -102,8 +111,20 @@ namespace ShiftJam
         {
             var k = Keyboard.current; var pad = Gamepad.current;
             bool press = (k != null && k.escapeKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame);
+            if (_foldoutOpen) { ReadFoldout(k, pad, press); return; }
+            bool readMap = k != null && k.mKey.wasPressedThisFrame;
+            if (!IsOpen && readMap && HouseMapState.ActiveGameplay && CanReadFoldout() && CanPause(true))
+            {
+                Open(true);
+                return;
+            }
             if (IsOpen)
             {
+                if (readMap && !_chartPage && !_options.IsOpen && (!_onModel || _model.Page == Page) && CanReadFoldout())
+                {
+                    OpenFoldout(false);
+                    return;
+                }
                 // The Sticker Chart's page (D-0224): Esc, Start or B come back to the pause page. (Not Backspace: the model's
                 // driver, on again in this same frame, would read it as its own Back and resume the game.)
                 if (_chartPage)
@@ -129,17 +150,20 @@ namespace ShiftJam
             if (press && CanPause()) Open();
         }
 
-        private static bool CanPause()
+        private static bool CanPause(bool forFoldout = false)
         {
-            if (GameMode.Current != GameMode.Mode.Play || TitleMenu.IsOpen || Opening.Playing || KeyHelp.IsOpen || DebugConsole.IsOpen) return false;
+            if ((GameMode.Current != GameMode.Mode.Play && !(forFoldout && GameMode.Current == GameMode.Mode.FirstPerson)) || TitleMenu.IsOpen || Opening.Playing || KeyHelp.IsOpen || DebugConsole.IsOpen) return false;
             if (Time.timeScale <= 0f || GameObject.Find("Player") == null) return false;
             var cam = FindFirstObjectByType<ShoulderCamera>();
             return cam == null || !cam.MenuHeld;   // the garage menu keeps Start for driving out
         }
 
-        private void Open()
+        private void Open(bool directFoldout = false)
         {
             IsOpen = true;
+            _cursorBeforePause = Cursor.lockState;
+            _cursorWasVisible = Cursor.visible;
+            _audioWasPaused = AudioListener.pause;
             var player = GameObject.Find("Player");
             _input = player != null ? player.GetComponent<PlayerInput>() : null;
             _camera = FindFirstObjectByType<ShoulderCamera>();
@@ -151,6 +175,7 @@ namespace ShiftJam
             _timeScale = Time.timeScale;
             if (!NetSession.Online) { Time.timeScale = 0f; AudioListener.pause = true; }   // online the game goes on for the others (D-0111)
             MenuKit.EnsureEventSystem();
+            if (directFoldout) { OpenFoldout(true); return; }
             _onModel = HaveModel();
             UiAudio.Play(UiAudio.Kind.Open);
             UiAudio.Hush();
@@ -165,6 +190,9 @@ namespace ShiftJam
         private void ShowOld()
         {
             _root.SetActive(true);
+            _recoverButton.gameObject.SetActive(!NetSession.Online);
+            _recoverButton.interactable = CanRecover();
+            if (_mapButton != null) _mapButton.gameObject.SetActive(CanReadFoldout());
             MenuIcons.OnButton(_chartButton, IconSet.StickerChart);
             MenuIcons.OnButton(_resume, IconSet.Resume);
             MenuIcons.OnButton(_optionsButton, IconSet.Options);
@@ -181,11 +209,30 @@ namespace ShiftJam
             if (_prompts != null) _prompts.Hide();
             IsOpen = false;
             UiAudio.Play(UiAudio.Kind.Back);
-            Time.timeScale = _timeScale;
-            AudioListener.pause = false;
-            if (_input != null && _inputWasOn) _input.enabled = true;
-            if (_camera != null && _cameraWasOn) _camera.enabled = true;   // its OnEnable locks the mouse again
+            RestorePlayState();
             EventSystem.current?.SetSelectedGameObject(null);
+        }
+
+        private bool CanRecover() => !NetSession.Online && Driving.Vehicle == null && _input != null
+            && _input.TryGetComponent(out Respawn spawn) && !spawn.Busy
+            && !Opening.Playing && !StarGot.Playing && !HouseCarry.Arriving;
+
+        private void ReturnToCheckpoint()
+        {
+            if (!CanRecover()) return;
+            var spawn = _input.GetComponent<Respawn>();
+            Resume();
+            spawn.Reset();
+        }
+
+        private void RestorePlayState()
+        {
+            Time.timeScale = _timeScale;
+            AudioListener.pause = _audioWasPaused;
+            if (_input != null && _inputWasOn) _input.enabled = true;
+            if (_camera != null && _cameraWasOn) _camera.enabled = true;
+            Cursor.lockState = _cursorBeforePause;
+            Cursor.visible = _cursorWasVisible;
         }
 
         private void OpenOptions()
@@ -241,6 +288,8 @@ namespace ShiftJam
             // The Sticker Chart's slab (D-0224), above Resume: made here, so the prefab's Made Controls need no new row.
             _chartOnModel = _model.AddSlab(Chart_, ChartLike, Page, new Vector2(0f, Objectives.Set.chartSlabUp)) != null;
             if (!_chartOnModel && Objectives.Set.chartOn) Debug.LogWarning("PauseMenu: no Sticker Chart slab (the model has no " + ChartLike + " to copy); the chart still opens with Tab.", _model);
+            _mapOnModel = _model.AddSlab(FoldoutSlab, ChartLike, Page, new Vector2(0f, FoldoutSlabY)) != null;
+            _model.AddSlab(Recover_, ChartLike, Page, new Vector2(0f, -0.56f));
             _modelOptions = MenuOptions.Make(_model);      // null: Options opens the old panel over the paused game
             _model.Show(false);
             if (_driver == null)
@@ -272,7 +321,15 @@ namespace ShiftJam
                 _model.SetWords(Chart_, set.chartSlabWords, string.IsNullOrEmpty(stars) ? null : stars);
                 _model.SetHidden(Chart_, !StickerChart.CanOpen(true));
             }
+            if (_mapOnModel)
+            {
+                _model.SetWords(FoldoutSlab, FoldoutTitle);
+                _model.SetHidden(FoldoutSlab, !CanReadFoldout());
+            }
             _model.SetWords(Resume_, "Resume");
+            _model.SetWords(Recover_, "Return to checkpoint", Driving.Vehicle != null ? "Exit the vehicle first" : "Keep your collected progress");
+            _model.SetHidden(Recover_, NetSession.Online);
+            _model.SetUsable(Recover_, CanRecover());
             _model.SetWords(Options_, "Options");
             _model.SetWords(Title_, NetSession.Online ? "Leave Party" : "Back to Title", NetSession.Online ? null : "progress keeps from the last save point");
             _model.SetWords(Quit_, "Quit");
@@ -340,6 +397,8 @@ namespace ShiftJam
             switch (control)
             {
                 case Resume_: Resume(); break;      // Resume plays Back itself (Esc too)
+                case Recover_: ReturnToCheckpoint(); break;
+                case FoldoutSlab: if (CanReadFoldout()) OpenFoldout(false); break;
                 case Chart_: OpenChart(true); break;
                 case Options_:
                     UiAudio.Play(UiAudio.Kind.Click);
@@ -433,15 +492,18 @@ namespace ShiftJam
 
             float y = 0.55f;
             // The Sticker Chart (D-0224) above Resume; the rest a row lower than before.
-            _chartButton = MenuKit.Button(_root.transform, "Sticker Chart", new Vector2(0.5f, y), 0f, 380f, 40f, () => OpenChart(false)); y -= 0.075f;
+            _chartButton = MenuKit.Button(_root.transform, "Sticker Chart", new Vector2(0.5f, y), 0f, 380f, 40f, () => OpenChart(false)); y -= 0.065f;
             UiSound.On(_chartButton).Press = UiAudio.Kind.None;   // OpenChart plays Click itself
-            _resume = MenuKit.Button(_root.transform, "Resume", new Vector2(0.5f, y), 0f, 380f, 40f, Resume); y -= 0.075f;
+            _resume = MenuKit.Button(_root.transform, "Resume", new Vector2(0.5f, y), 0f, 380f, 40f, Resume); y -= 0.065f;
             UiSound.On(_resume).Press = UiAudio.Kind.None;   // Resume plays Back itself (Esc too)
-            _optionsButton = MenuKit.Button(_root.transform, "Options", new Vector2(0.5f, y), 0f, 380f, 40f, OpenOptions); y -= 0.075f;
+            _recoverButton = MenuKit.Button(_root.transform, "Return to checkpoint", new Vector2(0.5f, y), 0f, 480f, 40f, ReturnToCheckpoint); y -= 0.065f;
+            _optionsButton = MenuKit.Button(_root.transform, "Options", new Vector2(0.5f, y), 0f, 380f, 40f, OpenOptions); y -= 0.065f;
             _backButton = MenuKit.Button(_root.transform, "Back to Title", new Vector2(0.5f, y), 0f, 380f, 40f, BackToTitle);
-            UiSound.On(_backButton).Press = UiAudio.Kind.Confirm; y -= 0.075f;
+            UiSound.On(_backButton).Press = UiAudio.Kind.Confirm; y -= 0.065f;
             _backLabel = _backButton.GetComponentInChildren<TMPro.TMP_Text>();
             _quitButton = MenuKit.Button(_root.transform, "Quit", new Vector2(0.5f, y), 0f, 380f, 40f, Quit);
+            _mapButton = MenuKit.Button(_root.transform, FoldoutTitle, new Vector2(0.5f, y - 0.065f), 0f, 380f, 40f, () => { if (CanReadFoldout()) OpenFoldout(false); });
+            UiSound.On(_mapButton).Press = UiAudio.Kind.None;
             MenuKit.Text("Hint", _root.transform, "Esc / Start to resume · progress keeps from the last save point", 22, new Vector2(0.5f, 0.05f), new Vector2(1000, 40)).alpha = 0.6f;
             _root.SetActive(false);
         }

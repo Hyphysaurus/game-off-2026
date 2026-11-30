@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7707f483a4c187e418d283b1c7eec43a, type: 3}
+  m_Name: GaiaYardSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GaiaYardSettings
+  groundY: -160.3
+  yardX: {x: 280, y: 680}
+  yardZ: {x: 72, y: 560}
+  margin: 200
+  bermHeight: 35
+  hillHeight: 140
+  lawnBumps: 0.8
+  heightmapResolution: 513
+  textureTile: 90
+  layers:
+  - {fileID: 8574412962073106934, guid: 012a28977d36ce941951304f726859ff, type: 2}
+  - {fileID: 8574412962073106934, guid: f257ebdd20f8c4340973addd8b26afab, type: 2}
+  - {fileID: 8574412962073106934, guid: 273555fa4cab85c4e9ef06b93af5c5eb, type: 2}
+  - {fileID: 8574412962073106934, guid: ebc6ae34b2f2bcf4f9da1eb47a85e30d, type: 2}
+  landing: {x: 480, y: 160}
+  pond: {x: 365, y: 330}
+  pondRadius: 50
+  pondDepth: 12
+  picnic: {x: 590, y: 240}
+  clothesFrom: {x: 520, y: 455}
+  clothesTo: {x: 650, y: 455}
+  gateWidth: 70
+  trees:
+    prefabs:
+    - {fileID: 1238538692241297931, guid: dc4b49ba209f63341969726f37f99ed9, type: 3}
+    - {fileID: 3306810426510394118, guid: 84e5a30579c8687438ec4e1231302dee, type: 3}
+    - {fileID: 1989155800127970751, guid: d3ef7ddc86cff9240913f14b88772c4e, type: 3}
+    - {fileID: 6067280026813596915, guid: 1cd09309530feb143967ad3180111df6, type: 3}
+    - {fileID: 7255583756726888991, guid: ae163bb9722672d4ea95c83c4d6969e0, type: 3}
+    - {fileID: 2793364243118454616, guid: cf5310e6915870948aadb598976434a3, type: 3}
+    - {fileID: 7398156219902849625, guid: 3af91f2e83bdad0438b53b72c0bda3be, type: 3}
+    height: {x: 320, y: 480}
+  bushes:
+    prefabs:
+    - {fileID: 3443626255250016760, guid: df8e5e284fd16154f8312093c6310f81, type: 3}
+    - {fileID: 2149771049449920610, guid: 595f5eca079c9334e9c248680a3348cb, type: 3}
+    - {fileID: 6490491346398155316, guid: b1a5f6a42b3361645beb9457d27f8024, type: 3}
+    - {fileID: 5522324907791894135, guid: 5672c3f15c8e9bb4c9401ca32e4143c4, type: 3}
+    - {fileID: 7295565647549083207, guid: afb4147c0a55e0e458c75b164cd01418, type: 3}
+    height: {x: 35, y: 55}
+  grass:
+    prefabs:
+    - {fileID: 5386681439892955923, guid: ba25351719974f7478500c06196de010, type: 3}
+    - {fileID: 6011617376074269759, guid: 171cfe3d347322148815a5dffb913f0b, type: 3}
+    - {fileID: 870801350360944892, guid: 2732ea62c0ccbb94d88392bb0fac1e5e, type: 3}
+    - {fileID: 870801350360944892, guid: faa1aa9a8a83b2341a63bd0c1532fd46, type: 3}
+    height: {x: 8, y: 14}
+  flowers:
+    prefabs:
+    - {fileID: 8826354705480561022, guid: 2fd98d6864e84db40a330531d4976123, type: 3}
+    - {fileID: 8826354705480561022, guid: 31695ec91881c594ea4a93e4c7717d56, type: 3}
+    - {fileID: 8826354705480561022, guid: 11a8891e8a0172a42859fb2c9cb4aae8, type: 3}
+    - {fileID: 8826354705480561022, guid: 268f5c8d84e285f49ae0e85bdce5cbd0, type: 3}
+    - {fileID: 8218204736594959539, guid: 8f5c6f6a700c6e045a97b08515ebf92a, type: 3}
+    height: {x: 10, y: 16}
+  reeds:
+    prefabs:
+    - {fileID: 2273648519474141946, guid: b1646f1307b0cfd4fb02d2076d1a2a5a, type: 3}
+    - {fileID: 7286849079600807180, guid: 71b9031b0ddd957409e8afd6ab919208, type: 3}
+    - {fileID: 4463133194295395892, guid: e769abb834733e84eaa63a53112e20fd, type: 3}
+    height: {x: 30, y: 50}
+  lilies:
+    prefabs:
+    - {fileID: 6791409835941839285, guid: 7a4803f4d8cf48f458bfee8f91dc04f2, type: 3}
+    - {fileID: 4538240294927231109, guid: db2008e20eb21ff47a5fff043312cd06, type: 3}
+    - {fileID: 3614464463714430312, guid: 0507ece0895d61643b2b9dff2f07126b, type: 3}
+    - {fileID: 589317509946762782, guid: 93cb5c5f77f630044867f3de33f0f138, type: 3}
+    height: {x: 1.5, y: 3}
+  rocks:
+    prefabs:
+    - {fileID: 4893796000748656967, guid: 9618a6ddb77f88c43a57a30e7615249e, type: 3}
+    - {fileID: 7764396593911530355, guid: 7d91936586d28a04e941ed3dc7cac83c, type: 3}
+    - {fileID: 6774259280301822178, guid: fadc3e28286fafe4bbdaa454339e5ce8, type: 3}
+    height: {x: 5, y: 9}
+  pondLog:
+    prefabs:
+    - {fileID: 7088436377814382313, guid: 32bb7d8eaaf2c9e4cb4e45f0c42fb24e, type: 3}
+    height: {x: 14, y: 14}
+  fence:
+    prefabs:
+    - {fileID: 5696457569393913473, guid: 3279b0b9a742a394ca5593f8e6212f82, type: 3}
+    height: {x: 60, y: 60}
+  fencePost:
+    prefabs:
+    - {fileID: 971680170745943342, guid: a6fbb1aa95578424bb738b55ba0f5bdf, type: 3}
+    height: {x: 66, y: 66}
+  stones:
+    prefabs:
+    - {fileID: 1354219005008626548, guid: 9d5f11a01abba1343bf2df24fab358f8, type: 3}
+    height: {x: 1.5, y: 1.5}
+  picnicTable:
+    prefabs:
+    - {fileID: 6337033709304816816, guid: 19c7c6402d644874ca3bc00d855df54d, type: 3}
+    height: {x: 38, y: 38}
+  umbrella:
+    prefabs:
+    - {fileID: 7015841200831356466, guid: c634b8a71e98a5d4d813180be11646a2, type: 3}
+    height: {x: 115, y: 115}
+  bench:
+    prefabs:
+    - {fileID: 2377187982569918886, guid: 0e683deca8680434c99498caf67d1dc0, type: 3}
+    height: {x: 24, y: 24}
+  grill:
+    prefabs:
+    - {fileID: 6156786742928570343, guid: 340e249373873f3459dce44bb53da499, type: 3}
+    height: {x: 48, y: 48}
+  clothesPole:
+    prefabs:
+    - {fileID: 2572049316255357064, guid: 5062d117c845e2d4cb71b7d2c03cef9c, type: 3}
+    height: {x: 95, y: 95}
+  treeCount: 16
+  bushCount: 26
+  grassCount: 220
+  flowerCount: 60
+  reedCount: 18
+  lilyCount: 9
+  rockCount: 12
+  seed: 275
+  blanket: {r: 0.82, g: 0.22, b: 0.2, a: 1}
+  rope: {r: 0.92, g: 0.9, b: 0.84, a: 1}
+  laundry:
+  - {r: 0.97, g: 0.96, b: 0.92, a: 1}
+  - {r: 0.55, g: 0.75, b: 0.95, a: 1}
+  - {r: 0.98, g: 0.82, b: 0.35, a: 1}
+  - {r: 0.95, g: 0.6, b: 0.68, a: 1}
+  - {r: 0.6, g: 0.85, b: 0.7, a: 1}
+  laundryWidth: {x: 16, y: 26}
+  laundryDrop: {x: 20, y: 32}
+  grassTint: {r: 0.48, g: 0.7, b: 0.32, a: 1}
+  swapSmoothness: 0.15

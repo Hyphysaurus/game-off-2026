@@ -116,6 +116,7 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (PauseMenu.FoldoutOwnsInput) return;
             var k = Keyboard.current;
             if (k != null && !DebugConsole.IsOpen)   // the console's typing is not a key press
             {

@@ -5,18 +5,15 @@ namespace ShiftJam
     /// <summary>
     /// The toy's moments round shifting (D-0251), on every shifting player (Shifter adds it); only the one played on this
     /// PC (its shift charge has a HUD) speaks or warns. Words and switches on Resources/ShiftMoments.
-    /// - The first shift of a save: a line of astonishment as it lands (his 26 Nov ask).
+    /// - The first shift of a save: time to register the bedroom before the gun snatch can interrupt.
     /// - Shrinking in the air breaks the toy (the fall rule, D-0016/D-0096; his 26 Nov: "keep the death and show the
     ///   warning, its an incentive to use shift strategically"): while the kid is in the air with a shift ready and no
     ///   paper plane, and a shrink now would drop the toy further than Respawn's Fatal Fall Height, <see cref="Danger"/> is
     ///   true and the status panel's shift row flashes. A shift in the air keeps the body's middle (D-0094), so the toy
     ///   starts where the kid's chest was: about 30 over the kid's feet, past the toy's 12.
     /// - The first time such a shrink breaks the toy, a line points at the paper plane on the bed.
-    /// - The realization (D-0257): the first time a core or a gold star fills the shift charge (ShiftCharge.Refilled with
-    ///   RefillFrom.Core or Star; never a reset or a loaded save), the toy wonders aloud whether it can shift back and forth
-    ///   whenever it wants, once a shift under way, the first shift's lines and the gun snatch are over; from the line's
-    ///   start the status panel's shift orb pulses with the Shift key beside it (<see cref="Realizing"/>). In place of the
-    ///   old first-refill tip toast (his rule: hints are the toy's own words).
+    /// - After the first shift and the first core or gold-star refill, the status panel's shift orb pulses with the
+    ///   Shift control beside it (<see cref="Realizing"/>), after dialogue and before the monster encounter.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ShiftMoments : MonoBehaviour
@@ -28,7 +25,7 @@ namespace ShiftJam
         public static bool Danger { get; private set; }
 
         /// <summary>True while the realization's pulse lasts (the HUD pulses the shift orb and shows the Shift key).</summary>
-        public static bool Realizing => Time.unscaledTime < _realizeUntil;
+        public static bool Realizing => Time.unscaledTime < _realizeUntil && !ToastHud.Reading;
         private static float _realizeUntil = -1f;
 
         private Shifter _shifter;
@@ -64,6 +61,7 @@ namespace ShiftJam
             if (_shifter != null) { _shifter.ShiftStarted += OnShiftStarted; _shifter.Shifted += OnShifted; }
             if (_respawn != null) _respawn.Fell += OnFell;
             if (_charge != null) _charge.Refilled += OnRefilled;
+            GameEvents.OpeningEnded += NewOpening;
         }
 
         private void OnDisable()
@@ -71,11 +69,18 @@ namespace ShiftJam
             if (_shifter != null) { _shifter.ShiftStarted -= OnShiftStarted; _shifter.Shifted -= OnShifted; }
             if (_respawn != null) _respawn.Fell -= OnFell;
             if (_charge != null) _charge.Refilled -= OnRefilled;
+            GameEvents.OpeningEnded -= NewOpening;
             if (Mine) Danger = false;
         }
 
         /// <summary>This player is the one played on this PC.</summary>
         private bool Mine => _charge != null && _charge.HasHud;
+        private void NewOpening(bool skipped)
+        {
+            _lines.Clear(); _snatchSeen = false; _snatchEnded = -1f;
+            _realizeAt = -1f; _lastLineAt = -100f; _shrankInAir = false;
+            if (Mine) { Danger = false; _realizeUntil = -1f; }
+        }
 
         private void OnShiftStarted(ShiftSize size)
         {
@@ -90,13 +95,9 @@ namespace ShiftJam
             ShiftMomentsSettings s = ShiftMomentsSettings.Load();
             if (!s.firstShiftOn || SaveGame.Seen(SaveGame.Slot, FirstShiftId)) return;
             SaveGame.MarkSeen(SaveGame.Slot, FirstShiftId);
-            Later(s.firstShiftLine, s.firstShiftWobble, s.firstShiftDelay);
-            // The dream lines wait for the gun snatch (it starts just after the first growth): they come once the view is
-            // back, so they answer the monster just seen.
+            // Let the player register the room and their new size before the monster is allowed to interrupt.
             _snatch = FindFirstObjectByType<GunSnatch>();
-            float after = s.firstShiftDelay + Mathf.Max(1.5f, s.afterSnatchGap);
-            Later(s.firstShiftLine2, s.firstShiftWobble2, after, true);
-            Later(s.firstShiftLine3, s.firstShiftWobble3, after + s.firstShiftGap, true);
+            Later(s.firstShiftLine2, s.firstShiftWobble2, Mathf.Max(2.5f, s.firstShiftDelay));
         }
 
         private void OnFell()
@@ -113,26 +114,23 @@ namespace ShiftJam
         {
             if (!Mine || (from != RefillFrom.Core && from != RefillFrom.Star) || _realizeAt >= 0f) return;
             ShiftMomentsSettings s = ShiftMomentsSettings.Load();
-            if (!s.realizeOn || string.IsNullOrWhiteSpace(s.realizeLine) || SaveGame.Seen(SaveGame.Slot, RealizeId)) return;
+            if (!s.realizeOn || SaveGame.Seen(SaveGame.Slot, RealizeId)) return;
             _realizeAt = Time.unscaledTime + s.realizeDelay;
         }
 
-        /// <summary>Says the realization once it has waited its delay and nothing else of the toy's is under way.</summary>
+        /// <summary>Shows the carried Shift control after the refill and the bedroom reveal.</summary>
         private void Realize(bool snatching)
         {
             if (_realizeAt < 0f || Time.unscaledTime < _realizeAt || !Mine) return;
-            // Not before the first growth (D-0266): waking the box's core fills the charge (D-0261), which came before the
-            // grow, and the line talked over "Did I just... transform?!" in his 15:37 take. It waits for the first shift.
+            // Waking the first core can refill the charge before the player has ever shifted. Wait for that first shift.
             if (!SaveGame.Seen(SaveGame.Slot, FirstShiftId)) return;
             ShiftMomentsSettings s = ShiftMomentsSettings.Load();
-            if (_lines.Count > 0 || snatching || (_shifter != null && _shifter.Shifting)) return;
+            if (_lines.Count > 0 || snatching || ToastHud.Busy || (_shifter != null && _shifter.Shifting)) return;
             if (Time.unscaledTime - _lastLineAt < s.realizeAfterLine) return;
             if (_snatchEnded >= 0f && Time.unscaledTime - _snatchEnded < s.afterSnatchGap) return;
             _realizeAt = -1f;
             if (!s.realizeOn || SaveGame.Seen(SaveGame.Slot, RealizeId)) return;
             SaveGame.MarkSeen(SaveGame.Slot, RealizeId);
-            Toasts.Say(s.realizeLine, ShiftMomentsSettings.Style(s.realizeWobble));
-            _lastLineAt = Time.unscaledTime;
             _realizeUntil = Time.unscaledTime + s.realizePulse;
         }
 
@@ -144,6 +142,15 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (Opening.Playing || TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen ||
+                StarGot.Playing || DebugConsole.IsOpen || ToastHud.Reading || Time.timeScale <= 0f)
+            {
+                float dt = Time.unscaledDeltaTime;
+                for (int i = 0; i < _lines.Count; i++) { var line = _lines[i]; _lines[i] = (line.at + dt, line.line, line.wobble, line.afterSnatch); }
+                if (_realizeAt >= 0f) _realizeAt += dt;
+                if (Mine && Time.unscaledTime < _realizeUntil) _realizeUntil += dt;
+                return;
+            }
             // While the gun snatch plays, the lines waiting for it hold, and keep their spacing after it.
             bool snatching = _snatch != null && _snatch.Playing;
             if (snatching) { _snatchSeen = true; _snatchEnded = -1f; }

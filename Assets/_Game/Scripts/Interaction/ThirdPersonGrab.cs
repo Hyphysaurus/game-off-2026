@@ -68,6 +68,8 @@ namespace ShiftJam
         public string Why { get; private set; }
         public bool Holding => _hold.Held != null;
         public Transform HeldTransform => _hold.Held != null ? _hold.Held.transform : null;
+        /// <summary>The loose prop E will grab, for the same outline as other interactions. Never the held prop.</summary>
+        public Transform TargetTransform => !Holding && _target != null ? _target.transform : null;
         /// <summary>True while holding, and on the frame something was thrown: that click is not a weapon's.</summary>
         public bool BusyThisFrame => Holding || _busyFrame == Time.frameCount;
 

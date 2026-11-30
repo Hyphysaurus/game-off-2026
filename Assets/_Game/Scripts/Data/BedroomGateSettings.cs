@@ -73,8 +73,10 @@ namespace ShiftJam
         public string snatchKey = "bedroom:gun-snatched";
         [Tooltip("What the player says as the monster takes the gun (a speech sticker). Placeholder. Empty = nothing.")]
         public string snatchLine = "Hey! My dart gun!";
-        [Tooltip("Seconds after the first growth ends (the box has burst) before the moment starts.")]
-        [Min(0f)] public float startDelay = 0.4f;
+        [Tooltip("Uninterrupted, grounded play seconds after the first growth before the monster may interrupt. Menus, dialogue, shift teaching and celebrations do not count.")]
+        [Min(0f)] public float startDelay = 12f;
+        [Min(1f), Tooltip("After the settling time, approach within this distance of the bed entrance to see the snatch. Exploring elsewhere never steals the camera.")]
+        public float approachRadius = 55f;
         [Tooltip("The moment plays only when the player is within this many toy units of the gun (the bedroom), so an old save that grows elsewhere never turns the view across the house.")]
         [Min(1f)] public float watchRadius = 170f;
         [Tooltip("The monster's run out to the gun, toy units a second (the toy walks 7, a chase is 4.5).")]

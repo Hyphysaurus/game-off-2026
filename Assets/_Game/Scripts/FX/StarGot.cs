@@ -8,7 +8,7 @@ namespace ShiftJam
 {
     /// <summary>
     /// D-0263, his "collecting stars should create a visual pop ... the Mario 64 or Bananza ... you got a star!": the gold
-    /// star celebration, about 2.5 seconds, for this PC's player only. Objectives.AwardStar starts it (<see cref="Celebrate"/>);
+    /// star celebration for this PC's player only. Objectives.AwardStar starts it (<see cref="Celebrate"/>);
     /// numbers, sounds and colours on Resources/StarGot (StarGotSettings, master Celebrate On).
     /// - The game slows to Slow Scale for Slow Seconds: Feel's time manager when the scene has one (Greybox does, as for the
     ///   knockout slow-down, D-0258), else the time scale itself; offline only, never in a party, never over a menu or
@@ -23,7 +23,7 @@ namespace ShiftJam
     /// - The big pixel card (StarGotCard) with ObjectiveSet's own words (SHINY!, the star's title, the count) replaces the
     ///   SHINY! toast while it shows; without the card (Card On off, or no pixel kit) the toast shows as before.
     /// - The fanfare, the chime, the kid's cheer by body; the music dips under it (CourseAudio.Duck).
-    /// - Any key or button after Skip After jumps to the way back.
+    /// - A fresh confirm press after Skip After jumps to the way back.
     /// Stars are never awarded in a party (Objectives.Live), so online nothing plays; the party checks here are kept so
     /// time is never slowed for others should that change. A second star while one plays shows its toast.
     /// </summary>
@@ -155,22 +155,17 @@ namespace ShiftJam
             if (s.cardOn)
             {
                 Words(toastWords, count, total, countFormat, out string word, out string countLine);
-                _card = StarGotCard.Make(transform, _palette, word, withTitle ? title : null, countLine, s.wordSize, s.cardRise, s.cardPop);
+                _card = StarGotCard.Make(transform, _palette, word, title, countLine, s.wordSize, s.cardRise, s.cardPop);
                 if (_card != null) _card.Tick(-1f);
             }
             return _card != null;
         }
 
-        /// <summary>ObjectiveSet's toast words split for the card: before the first { is the big word ("SHINY!"), the rest
-        /// is the count ("{0} / {1}"); words with no {} keep the HUD counter's format for the count.</summary>
+        /// <summary>Name the reward explicitly, even when the short toast only says SHINY.</summary>
         private static void Words(string toast, int count, int total, string countFormat, out string word, out string countLine)
         {
-            toast = toast ?? "";
-            int brace = toast.IndexOf('{');
-            word = (brace >= 0 ? toast.Substring(0, brace) : toast).Trim();
-            string rest = brace >= 0 ? toast.Substring(brace).Trim() : countFormat;
-            countLine = Objectives.Format(rest, count, total).Trim();
-            if (word.Length == 0) word = "SHINY!";
+            word = "STAR COLLECTED!";
+            countLine = total > 0 ? $"{count} / {total} STARS" : $"{count} STARS";
         }
 
         // ------------------------------------------------------------------------------------------------ the timeline
@@ -181,6 +176,11 @@ namespace ShiftJam
             if (_player == null) { Finish(); return; }
             bool paused = PauseMenu.IsOpen || Time.timeScale <= 0f;
             float dt = paused ? 0f : Time.unscaledDeltaTime;
+#if UNITY_EDITOR
+            // Offline frame capture advances game time at its chosen rate, but Unity's
+            // unscaled clock still follows rendering cost. Keep the reward readable in footage.
+            if (!paused && Time.captureFramerate > 0) dt = 1f / Time.captureFramerate;
+#endif
             _t += dt;
 
             if (_slow != Slow.None && _t >= _s.slowSeconds) EndSlow();
@@ -219,17 +219,13 @@ namespace ShiftJam
             if (_shot) Shot(o);
         }
 
-        /// <summary>Any key, mouse button or pad button pressed this frame (the player's own keys are switched off).</summary>
+        /// <summary>Only a fresh confirm press; movement, clicking and shoulder buttons never dismiss the reward.</summary>
         private static bool AnyPress()
         {
             Keyboard k = Keyboard.current;
-            if (k != null && k.anyKey.wasPressedThisFrame) return true;
-            Mouse m = Mouse.current;
-            if (m != null && (m.leftButton.wasPressedThisFrame || m.rightButton.wasPressedThisFrame)) return true;
+            if (k != null && (k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) return true;
             foreach (Gamepad g in Gamepad.all)
-                if (g.buttonSouth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.buttonWest.wasPressedThisFrame
-                    || g.buttonNorth.wasPressedThisFrame || g.startButton.wasPressedThisFrame || g.rightShoulder.wasPressedThisFrame
-                    || g.leftShoulder.wasPressedThisFrame)
+                if (g.buttonSouth.wasPressedThisFrame)
                     return true;
             return false;
         }

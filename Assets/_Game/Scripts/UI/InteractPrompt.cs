@@ -27,6 +27,8 @@ namespace ShiftJam
         private string _shown;
         private float _shakeUntil = -1f;
         private bool _shaking;
+        private string _refusal;
+        private float _refusalUntil;
         // The pixel footer.
         private GameObject _footer;
         private RectTransform _canvasRt, _panel;
@@ -49,6 +51,8 @@ namespace ShiftJam
         private void OnUseRefused(Interactor who, string why)
         {
             if (who != interactor) return;
+            _refusal = why;
+            _refusalUntil = Time.unscaledTime + 1.6f;
             _shakeUntil = Time.unscaledTime + ShakeSeconds;
             _shown = null;   // shown again, shaking
         }
@@ -79,6 +83,8 @@ namespace ShiftJam
                 if (own != null) { own.TryGetComponent(out interactor); if (carrier == null) own.TryGetComponent(out carrier); }
             }
             if (interactor == null || (label == null && _footer == null)) { if (_footer != null) Show(""); return; }
+            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing) { Show(""); return; }
+            if (Time.unscaledTime < _refusalUntil && !string.IsNullOrEmpty(_refusal)) { Show(_refusal); return; }
             // The grab first: what it holds, or the prop under the aim. Then whatever is in reach. Then why the aimed-at
             // prop can't be grabbed ("Too big"), then the hand-carry hint.
             var grab = interactor.Grab;
@@ -86,7 +92,7 @@ namespace ShiftJam
             if (grabOn && !string.IsNullOrEmpty(grab.Hint)) { Show(grab.Hint); return; }
             IInteractable target = interactor.Target;
             string words = target != null ? target.PromptFor(interactor) : "";
-            if (!string.IsNullOrEmpty(words)) Show(target is IHintOnly ? words : $"{keyName}  {words}");   // a hint has no key (D-0046)
+            if (!string.IsNullOrEmpty(words)) Show(target is IHintOnly || (target is CarSeat seat && !seat.CanDrive(interactor)) ? words : $"{keyName}  {words}");
             else if (grabOn && !string.IsNullOrEmpty(grab.Why)) Show(grab.Why);
             else Show(carrier != null && carrier.Held != null ? heldHint : "");
         }
@@ -133,7 +139,8 @@ namespace ShiftJam
         /// pop, bounce or shake. Nothing is made here.</summary>
         private void Tick()
         {
-            bool covered = PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen;
+            bool covered = PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen
+                || Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing;
             float alpha = covered || !_panel.gameObject.activeSelf ? 0f : 1f;
             if (_footerGroup.alpha != alpha) _footerGroup.alpha = alpha;
             if (alpha <= 0f) { PixelKit.FooterTop = 0f; return; }   // hidden: the speech card need not keep above it

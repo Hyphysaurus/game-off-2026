@@ -3,8 +3,8 @@ using UnityEngine.SceneManagement;
 
 namespace ShiftJam
 {
-    /// <summary>What refilled the shift charge (D-0257): only a core or a star can bring on the toy's realization that it
-    /// can shift back and forth (ShiftMoments); a reset, a loaded save, a door or a pickup never does.</summary>
+    /// <summary>What refilled the shift charge (D-0257): only a core or a star can trigger the carried Shift control hint
+    /// (ShiftMoments); a reset, a loaded save, a door or a pickup never does.</summary>
     public enum RefillFrom { Other, Core, Star, Reset, Load }
 
     /// <summary>
@@ -14,17 +14,15 @@ namespace ShiftJam
     /// after each shift, never inside a NoShiftZone, and growing needs room for a kid-size body ("No room to grow": the
     /// charge is kept). Shrinking always fits. On the ground the feet stay put, as always. In the air (D-0094) the body
     /// changes size round its middle: the toy appears where the kid's chest was, the kid grows round the toy (and stands on
-    /// the floor below if the floor is nearer than a kid's half height), and the speed carries over in proportion. The first
-    /// shrink in the air without a glider says once that falling toys break. How many charges, the wait and the refills are
-    /// tuned on ShiftSettings. A refused press says why on the HUD and plays the "refused" sound; since D-0221 the words
-    /// point the way when they can ("No charge" names the nearest core that would refill you, "No room to grow" says where
-    /// there is room: RefusalPointer, words on Resources/ObjectiveSet).
+    /// the floor below if the floor is nearer than a kid's half height), and the speed carries over in proportion.
+    /// ShiftSettings tunes the charges, wait and refills. A refused press says why on the HUD and plays the "refused"
+    /// sound; since D-0221 the words point the way when they can ("No charge" names the nearest core that would refill you,
+    /// "No room to grow" says where there is room: RefusalPointer, words on Resources/ObjectiveSet).
     /// Added to the player by the Shifter at start; draws its own HUD (ShiftChargeHud).
     /// </summary>
     [RequireComponent(typeof(Shifter))]
     public sealed class ShiftCharge : MonoBehaviour
     {
-        private const string GliderHintId = "hint.findglider";
         private const float GroundGrace = 0.15f;
 
         // Placeholder wording (his to change).
@@ -84,12 +82,11 @@ namespace ShiftJam
             if (_motor != null && _motor.Grounded) _lastGrounded = Time.time;
         }
 
-        /// <summary>Raised when a refill fills at least one charge, with what refilled it (ShiftMoments hears a core's or a
-        /// star's first and the toy realizes it can shift, D-0257).</summary>
+        /// <summary>Raised when a refill fills at least one charge. ShiftMoments uses the source to decide when to show
+        /// the carried Shift control hint.</summary>
         public event System.Action<RefillFrom> Refilled;
 
-        /// <summary>Back to full: a core used, a star, a fall reset, a save loaded. <paramref name="from"/> says which
-        /// (D-0257: the first from a core or a star is the toy's realization line; the old first-refill tip is gone).</summary>
+        /// <summary>Back to full after a core, a star, a fall reset, or a save load. <paramref name="from"/> says which.</summary>
         public void Refill(RefillFrom from = RefillFrom.Other)
         {
             int before = Charges;
@@ -147,13 +144,6 @@ namespace ShiftJam
             if (!Free) Charges--;
             _shifter.ShiftTo(to, inAir);
             if (_hud != null) _hud.Refresh();
-            // The first toy made in the air with no glider to open: it is about to fall, and falls break toys (said once a save).
-            var glider = GetComponent<Glider>();   // plain form: Fast Script Reload breaks `TryGetComponent(out ...) &&`
-            if (inAir && to == ShiftSize.Toy && (glider == null || !glider.Owned) && !SaveGame.Seen(SaveGame.Slot, GliderHintId))
-            {
-                SaveGame.MarkSeen(SaveGame.Slot, GliderHintId);
-                ShowHint(Glider.FindHint, ToastKind.Warning);
-            }
         }
 
         /// <summary>

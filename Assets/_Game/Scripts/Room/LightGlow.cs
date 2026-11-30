@@ -23,6 +23,15 @@ namespace ShiftJam
         private static readonly int Emission = Shader.PropertyToID("_EmissionColor");
         private float _fill, _shown = -1f;
         private bool _ready;
+        private Color _readabilityFloor = Color.black;
+
+        /// <summary>A loose pickup can stay readable between glints. Its owner clears this when collected/disabled.</summary>
+        public void SetReadabilityFloor(Color colour)
+        {
+            Ready();
+            _readabilityFloor = colour;
+            Show(Mathf.Max(_fill, Idle()));
+        }
 
         private void Awake()
         {
@@ -77,7 +86,9 @@ namespace ShiftJam
             {
                 if (r == null) continue;
                 r.GetPropertyBlock(_block);
-                _block.SetColor(Emission, glow * amount);
+                Color emission = glow * amount;
+                _block.SetColor(Emission, new Color(Mathf.Max(emission.r, _readabilityFloor.r),
+                    Mathf.Max(emission.g, _readabilityFloor.g), Mathf.Max(emission.b, _readabilityFloor.b)));
                 r.SetPropertyBlock(_block);
             }
         }

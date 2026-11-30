@@ -35,6 +35,7 @@ namespace ShiftJam
         public bool Sprint => _sprint != null && _sprint.IsPressed();
         /// <summary>True while the Jump button is still down; the motor cuts a jump short when it is let go early.</summary>
         public bool JumpHeld => _jump != null && _jump.IsPressed();
+        internal InputAction JumpAction => _jump;
         /// <summary>Raised once per press of the Jump action.</summary>
         public event Action Jump;
         /// <summary>Raised once per press of the Interact action (on the press, not after the asset's Hold).</summary>

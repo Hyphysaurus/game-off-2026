@@ -23,7 +23,7 @@ namespace ShiftJam
     /// Editor only.
     /// </summary>
     [DefaultExecutionOrder(32000)]
-    public sealed class FootageRig : MonoBehaviour
+    public sealed class FootageRig : MonoBehaviour, ICarDriver
     {
         // What the recorder leaves for the take (SessionState lasts through the reload into play).
         public const string ClipKey = "ShiftJam.Footage.Clip", OutKey = "ShiftJam.Footage.Out", ArmedKey = "ShiftJam.Footage.ArmedAt";
@@ -53,6 +53,11 @@ namespace ShiftJam
         private int ownMask;
         private float ownFar, volumeWas = 1f;
         private bool clockTold;
+        private Vector2 drive;
+        private int driveUntil;
+        public Vector2 Move => ticks < driveUntil ? drive : Vector2.zero;
+        public bool JumpHeld => false;
+        public bool Sprint => false;
         // URP draws shadows only so far from a camera, and the game sets that for its own camera (ShadowReach: 50 at toy
         // size). The take's own camera can stand much further from what it films: it gets as far as it needs, then the
         // game's own number again. What the pipeline had before the take, what the game last set, what the take last set.
@@ -495,6 +500,30 @@ namespace ShiftJam
                 case "punch": return Strike(step, false);
                 case "draw": return Draw(step);
                 case "seen": return Seen(step);
+                case "drop":
+                    if (player != null && player.TryGetComponent<Carrier>(out var carrier)) carrier.PutDown();
+                    return true;
+                case "race":
+                    if (RaceGrid.Current == null) return Cannot(step, "no race grid is available");
+                    if (!RaceGrid.Current.StartRace()) return false;
+                    Note("started the race through the grid");
+                    return true;
+                case "glide":
+                    var glider = player != null ? player.GetComponent<Glider>() : null;
+                    var motor = player != null ? player.GetComponent<PlayerMotor>() : null;
+                    if (glider == null || motor == null || !glider.Owned) return Cannot(step, "take a paper plane before gliding");
+                    if (glider.Gliding) return true;
+                    if (motor.AirJump == null || !motor.AirJump()) return false;
+                    Note("opened the paper plane through the normal airborne jump action");
+                    return true;
+                case "drive":
+                    var car = Driving.Vehicle != null ? Driving.Vehicle.GetComponent<ArcadeCar>() : null;
+                    if (car == null) return Cannot(step, "the player must be seated before a drive step");
+                    drive = new Vector2(Mathf.Clamp(step.controls.x, -1f, 1f), Mathf.Clamp(step.controls.y, -1f, 1f));
+                    driveUntil = ticks + Mathf.RoundToInt(step.seconds * clip.fps);
+                    car.Drive(this);
+                    Note($"scripted driving input {drive} for {step.seconds:F1} seconds through normal car physics");
+                    return true;
                 default: return true;
             }
         }

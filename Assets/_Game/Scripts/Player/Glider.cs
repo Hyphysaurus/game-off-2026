@@ -1,15 +1,13 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ShiftJam
 {
     /// <summary>
-    /// The paper-plane glider (D-0095), the toy's way down from height. Once taken (the paper plane lying on the playroom's
-    /// desk, GliderPickup), Jump in the air opens it and the toy rides on top of the plane like a surfer; Jump again, or
-    /// landing, folds it. A kid is too heavy for paper: a kid never opens it, and growing folds it. While it is open the
-    /// motor sinks at a fixed rate and the stick steers (GlideSettings); the fall rule reads the landing speed (D-0096), so
-    /// a glide lands soft by itself. It goes through the house's doors (HouseCarry), is not saved (Continue and New Game
-    /// start without it), and in the Workshop, his sandbox, it is yours from the start. Added to every shifting player by
+    /// The paper-plane glider (D-0095), the toy's way down from height. Once taken (GliderPickup), Jump in the air opens it
+    /// and the toy rides on top of the plane like a surfer; Jump again, or landing, folds it. A kid is too heavy for paper:
+    /// a kid never opens it, and growing folds it. While it is open the motor sinks at a fixed rate and the stick steers
+    /// (GlideSettings); the fall rule reads the landing speed (D-0096), so a glide lands soft by itself. A solo pickup
+    /// belongs to its save slot; the Workshop lends a plane without changing the save. Added to every shifting player by
     /// the Shifter: nothing to place. How it feels (the snap open, the view widening with speed, the wing-tip trails, the
     /// flutter, the landing's squash and dust) is GlideJuice, which this adds; it changes nothing of the flight.
     /// </summary>
@@ -18,11 +16,14 @@ namespace ShiftJam
     {
         // Placeholder wording (his to change).
         public const string TakeHint = "<b>Jump</b> in the air to glide (Space / A). A paper plane holds a toy, not a kid.";
-        public const string FindHint = "Falling toys break. Find a glider.";
+        private const string PaperPlaneKey = "item:paper-plane";   // cleared along with the slot's other finds (SaveGame.Clear)
+        private const int NoSlot = -1;
 
         private GlideSettings _settings;
         private PlayerMotor _motor; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation;
-        private bool _owned, _free;
+        private bool _free, _partyPlayer, _slotOwned;
+        private int _restoredSlot = NoSlot;
+        private bool? _localOwnership;   // a party pickup or debug override, never a source for the save
         private Transform _rig;                      // the plane under the feet, made the first time it opens
         private Transform _plane; private Vector3 _planeBase;   // the plane model, and where it sits before the live ride offset
         private Transform _model;                    // the body, banked with the plane
@@ -32,8 +33,9 @@ namespace ShiftJam
         private GlideJuice _juice;
         private readonly RaycastHit[] _hits = new RaycastHit[8];
 
-        /// <summary>The player has a glider: taken from the desk, carried through a door, or the Workshop's.</summary>
-        public bool Owned => _owned || _free;
+        /// <summary>The player can use a glider: their slot's plane, a local grant, or the Workshop loan.</summary>
+        public bool Owned => _free || (_localOwnership ?? (_slotOwned && UsesSaveSlot));
+        private bool UsesSaveSlot => Application.isPlaying && !_free && !_partyPlayer && !NetSession.InParty && PartyJoin.Current == null;
         /// <summary>True while the plane is open under the toy.</summary>
         public bool Gliding { get; private set; }
         /// <summary>The camera's pull-back share while gliding.</summary>
@@ -54,9 +56,12 @@ namespace ShiftJam
             _settings = GlideSettings.Load();
             _motor = GetComponent<PlayerMotor>();
             TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation);
-            _free = SceneManager.GetActiveScene().name == TitleMenu.WorkshopScene;   // his sandbox: yours from the start
+            string sceneName = gameObject.scene.name;
+            _free = sceneName == TitleMenu.WorkshopScene;   // his sandbox: yours from the start
+            _partyPlayer = sceneName == NetSession.PartyScene || GetComponentInParent<NetPlayer>() != null;
             _juice = GetComponent<GlideJuice>();   // plain form for Fast Script Reload
             if (_juice == null) _juice = gameObject.AddComponent<GlideJuice>();
+            if (!TryGetComponent(out GliderDeployHud _)) gameObject.AddComponent<GliderDeployHud>();
         }
 
         private void OnEnable()
@@ -64,10 +69,13 @@ namespace ShiftJam
             _motor.AirJump = OnAirJump;
             _motor.Landed += OnLanded;
             _motor.Warped += OnWarped;
+            SaveGame.Changed += OnSaveChanged;
+            OnSaveChanged();   // even when Respawn skips the checkpoint warp (for example, a house door arrival)
         }
 
         private void OnDisable()
         {
+            SaveGame.Changed -= OnSaveChanged;
             if (_motor.AirJump == (System.Func<bool>)OnAirJump) _motor.AirJump = null;
             _motor.Landed -= OnLanded;
             _motor.Warped -= OnWarped;
@@ -75,21 +83,40 @@ namespace ShiftJam
             ReleaseModel();
         }
 
-        /// <summary>The paper plane is taken: the glider is yours, and the hint says how to use it.</summary>
+        /// <summary>The paper plane is taken: record a solo pickup in the active slot and show how to fly it.</summary>
         public void Give()
         {
             if (Owned) return;
-            _owned = true;
+            SetOwned(true);
+            if (UsesSaveSlot) SaveGame.MarkSeen(SaveGame.Slot, PaperPlaneKey);
             PlayCue(_settings != null ? _settings.open : default);
             if (TryGetComponent(out ShiftCharge charge)) charge.ShowHint(TakeHint, ToastKind.Got, "Got a paper plane!");
             GameEvents.RaiseGliderTaken(this);
         }
 
-        /// <summary>Has one or not, quietly: a door carried it in (HouseCarry), New Game or a loaded save starts without it.</summary>
-        public void SetOwned(bool owned)
+        /// <summary>Changes live ownership quietly without changing the save (debug or New Game's live reset).</summary>
+        public void SetOwned(bool owned) => SetLocalOwnership(owned);
+
+        /// <summary>Quietly restores the loaded slot and discards live overrides.</summary>
+        internal void RestoreSlotOwnership(int slot) => ReadSlotOwnership(slot, force: true);
+
+        private void OnSaveChanged() => ReadSlotOwnership(SaveGame.Slot, force: false);
+
+        private void ReadSlotOwnership(int slot, bool force)
         {
-            if (!owned) Fold("stopped", false, true);
-            _owned = owned;
+            if (!UsesSaveSlot) return;
+            bool owned = SaveGame.Seen(slot, PaperPlaneKey);
+            // Changed also fires for unrelated finds and hints; those shouldn't undo a debug toggle.
+            if (!force && _restoredSlot == slot && _slotOwned == owned) return;
+            _restoredSlot = slot;
+            _slotOwned = owned;
+            SetLocalOwnership(null);
+        }
+
+        private void SetLocalOwnership(bool? owned)
+        {
+            _localOwnership = owned;
+            if (!Owned) Fold("stopped", false, true);
         }
 
         /// <summary>The motor asks on a Jump press in the air (past the coyote time) and on every press while gliding.
@@ -102,9 +129,16 @@ namespace ShiftJam
             return true;
         }
 
+        /// <summary>The deploy cue is for actual freefall in the sprint-gap shaft, not every aerial hop.</summary>
+        internal bool CanShowDeployPrompt => isActiveAndEnabled && !Gliding && _motor.InAssistedStairwayDrop
+            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen();
+
         private bool CanOpen()
         {
             if (!Owned || _settings == null || !_motor.isActiveAndEnabled || _motor.Grounded) return false;
+            // Air Jump is dispatched before the motor clears a stance-locked jump in Update. Don't open through a
+            // low ceiling, or while a line or grip has the body. These checks don't prevent folding an open plane.
+            if (_motor.JumpLocked || _motor.Pull.HasValue || _motor.HoldAt.HasValue) return false;
             if (_shifter != null && _shifter.Size != ShiftSize.Toy) return false;   // a kid is too heavy for paper
             if (!GameMode.OnFoot || PauseMenu.IsOpen || TitleMenu.IsOpen || Time.timeScale <= 0f) return false;   // on foot in either view (D-0194)
             if (_moves != null && !_moves.Free) return false;
@@ -301,7 +335,7 @@ namespace ShiftJam
         }
 
         /// <summary>The meshes' box under <paramref name="root"/>, in <paramref name="space"/>'s own coordinates.</summary>
-        private static Bounds BoundsIn(Transform root, Transform space)
+        internal static Bounds BoundsIn(Transform root, Transform space)
         {
             Bounds b = default; bool any = false;
             Matrix4x4 toSpace = space.worldToLocalMatrix;

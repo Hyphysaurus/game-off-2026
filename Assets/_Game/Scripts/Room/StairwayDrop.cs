@@ -18,6 +18,9 @@ namespace ShiftJam
         [SerializeField, Tooltip("The upper checkpoint that would skip the Stairway if used on a failed first descent.")]
         private Checkpoint tallEnd;
 
+        // The existing route binding supplies the safe approach in both the saved scene and rebuilt hallways.
+        private void Start() => GliderPickup.PlaceOnApproach(retry, transform.position);
+
         internal float MinDownSpeed => minDownSpeed;
 
         internal float DepthAt(Vector3 position) => -transform.InverseTransformPoint(position).y;

@@ -45,6 +45,8 @@ namespace ShiftJam
         {
             [Tooltip("What it does: newGame, place, shift, use, turn, light, look, stun, wake, fire, hit, kick, punch, draw or seen.")]
             public string does = "";
+            [Tooltip("drive: steering and throttle, each -1 to 1; the player must already be seated.")]
+            public Vector2 controls;
             [Tooltip("Seconds into the filmed part of its shot (ignored for a setup step).")] public float after;
             [Tooltip("A setup step: done in the shot's unfilmed seconds, in list order, each once the one before it has happened.")]
             public bool setup;
@@ -103,7 +105,7 @@ namespace ShiftJam
         public const string Line = "line", Orbit = "orbit", Follow = "follow", Game = "game";
 
         /// <summary>Every step it knows.</summary>
-        public static readonly string[] Steps = { "newgame", "place", "shift", "use", "turn", "light", "look", "stun", "wake", "fire", "hit", "kick", "punch", "draw", "seen" };
+        public static readonly string[] Steps = { "newgame", "place", "shift", "use", "turn", "light", "look", "stun", "wake", "fire", "hit", "kick", "punch", "draw", "seen", "race", "drive", "glide", "drop" };
 
         [Tooltip("The take's title (the log and the report).")] public string title = "";
         [Tooltip("The scene it is filmed in (Assets/...unity).")] public string scene = "";
@@ -180,6 +182,7 @@ namespace ShiftJam
                     if (does == "place" && step.at == Vector3.zero) problems.Add($"{named} has a place step with nowhere to put the player");
                     if (does == "shift" && step.size != "toy" && step.size != "kid") problems.Add($"{named} has a shift step to \"{step.size}\" (toy or kid)");
                     if (does == "seen" && string.IsNullOrEmpty(step.id)) problems.Add($"{named} has a seen step with no id");
+                    if (does == "drive" && step.seconds <= 0f) problems.Add($"{named} has a drive step with no duration");
                 }
             }
             return problems.ToArray();

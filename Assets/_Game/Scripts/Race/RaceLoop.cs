@@ -6,7 +6,7 @@ namespace ShiftJam
 {
     /// <summary>
     /// The finish line and the race it runs (D-0037). Drive through it with no race running and a race begins: a set
-    /// number of laps round every RaceGate in the scene, taken by their numbers, lowest first (gates sharing a number are
+    /// number of laps round every RaceGate in the scene (or the assigned circuit root), taken by their numbers, lowest first (gates sharing a number are
     /// alternatives: either counts). Only the next gate counts, and the line completes a lap only once every gate of that
     /// lap is passed. The race ends after the last lap, or stops when the driver gets out, on F9 (IResettable), or when
     /// Build Mode or first person takes over. The numbers live in RaceState, for the driving HUD and the stadium TV; this
@@ -23,6 +23,8 @@ namespace ShiftJam
         private float minLapSeconds = 3f;
         [SerializeField, Min(0f), Tooltip("After a race ends, seconds before a crossing starts the next one (so the finish screen stays up).")]
         private float restartDelay = 4f;
+        [SerializeField, Tooltip("Only gates under this circuit count. Empty uses all gates in this scene.")] private Transform gateRoot;
+        [SerializeField, Tooltip("Optional scene identity for completion objectives when this circuit is placed in another room. Empty uses the active scene.")] private string objectiveScene = "";
         [Header("Sounds (heard anywhere)")]
         [SerializeField] private AudioClip startClip;
         [SerializeField] private AudioClip gateClip;
@@ -33,6 +35,8 @@ namespace ShiftJam
 
         /// <summary>The line that began the race running now, or null.</summary>
         public static RaceLoop Active { get; private set; }
+        /// <summary>The line announcing a completed lap. Stays available during finish callbacks even after Active clears.</summary>
+        public static RaceLoop Finishing { get; private set; }
         /// <summary>The number of the gate to drive through next, or 0 (no race, or every gate of this lap passed).</summary>
         public static int NextGate => Active != null ? Active.NextOrder : 0;
         /// <summary>The driver crossed the line with a gate still to pass: that gate's number.</summary>
@@ -46,12 +50,13 @@ namespace ShiftJam
         private Transform _lastGate;        // the gate the driver took last this lap (null: none yet)
 
         public int Laps => laps;
+        public string ObjectiveScene => objectiveScene;
         /// <summary>Where the driver last counted this lap: the gate taken last, or the line itself.</summary>
         public Transform LastPassed => _lastGate != null ? _lastGate : transform;
         private int NextOrder => RaceState.Running && RaceState.Gate < _orders.Count ? _orders[RaceState.Gate] : 0;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { Active = null; Missed = null; }
+        private static void ResetStatics() { Active = Finishing = null; Missed = null; }
 
         private void Awake()
         {
@@ -139,7 +144,10 @@ namespace ShiftJam
             }
             _lastGate = null;
             RaceField.Cross(RaceField.Player);   // the field's count first: the finish below announces a race it has already settled
-            bool won = RaceState.CompleteLap();
+            bool won;
+            Finishing = this;
+            try { won = RaceState.CompleteLap(); }
+            finally { Finishing = null; }
             Play(won ? finishClip : lapClip);
         }
 
@@ -158,7 +166,7 @@ namespace ShiftJam
         {
             _orders.Clear();
             foreach (var g in RaceGate.All)
-                if (g != null && g.isActiveAndEnabled && !_orders.Contains(g.Order)) _orders.Add(g.Order);
+                if (OwnsGate(g) && g.isActiveAndEnabled && !_orders.Contains(g.Order)) _orders.Add(g.Order);
             _orders.Sort();
             Active = this;
             _startCrossed = true;   // begun by crossing the line: that crossing was the start
@@ -179,7 +187,7 @@ namespace ShiftJam
         public static void Through(RaceGate gate)
         {
             var loop = Active;
-            if (loop == null || gate == null || !RaceState.Running || gate.Order != loop.NextOrder) return;
+            if (loop == null || !loop.OwnsGate(gate) || !RaceState.Running || gate.Order != loop.NextOrder) return;
             loop._lastGate = gate.transform;
             RaceState.PassGate();
             loop.Play(loop.gateClip);
@@ -190,7 +198,7 @@ namespace ShiftJam
         public static void RivalThrough(RaceGate gate, Collider other)
         {
             var loop = RaceField.Line;
-            if (loop == null || gate == null) return;
+            if (loop == null || !loop.OwnsGate(gate)) return;
             Racer rival = RaceField.Find(other);
             if (rival == null || rival.IsPlayer || rival.Finished) return;
             if (rival.Gate < loop._orders.Count && gate.Order == loop._orders[rival.Gate]) rival.Gate++;
@@ -200,5 +208,8 @@ namespace ShiftJam
         {
             if (clip != null && _audio != null) _audio.PlayOneShot(clip, volume);
         }
+
+        private bool OwnsGate(RaceGate gate) => gate != null && gate.gameObject.scene == gameObject.scene
+            && (gateRoot == null || gate.transform.IsChildOf(gateRoot));
     }
 }

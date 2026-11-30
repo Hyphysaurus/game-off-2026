@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ShiftJam
 {
@@ -26,10 +27,37 @@ namespace ShiftJam
 
         private readonly Dictionary<Racer, Watch> _watches = new Dictionary<Racer, Watch>();
         private RivalSettings _settings;
+        private float _heldFor;
+        private bool _recoveredThisHold;
+        public static float ManualProgress { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetManual() => ManualProgress = 0f;
+
+        private void Update()
+        {
+            Racer player = RaceField.Player;
+            bool eligible = RaceField.Now == RaceField.Stage.Racing && RaceState.Running && player != null && !player.Finished
+                && player.Car != null && Driving.Vehicle == player.Car.transform && RaceField.Path != null && RaceField.Path.Ready
+                && GameMode.Current == GameMode.Mode.Play && Time.timeScale > 0f && !PauseMenu.IsOpen && !TitleMenu.IsOpen
+                && !KeyHelp.IsOpen && !DebugConsole.IsOpen && !Garage.MenuOpen;
+            bool held = (Keyboard.current != null && Keyboard.current.rKey.isPressed)
+                || (Gamepad.current != null && Gamepad.current.leftShoulder.isPressed);
+            if (!eligible || !held) { _heldFor = ManualProgress = 0f; _recoveredThisHold = false; return; }
+            if (_recoveredThisHold) return;
+            _heldFor += Time.deltaTime;
+            ManualProgress = Mathf.Clamp01(_heldFor);
+            if (_heldFor < 1f) return;
+            if (!PutBack(player, RaceField.Path, "manual recovery")) return; // wait for a safe gap
+            _recoveredThisHold = true;
+            ManualProgress = 0f;
+            _watches.Remove(player);
+            Toasts.Show("Back on track");
+        }
 
         private void Awake() { _settings = RivalSettings.Load(); }
         private void OnEnable() { RaceField.Opened += Forget; }
-        private void OnDisable() { RaceField.Opened -= Forget; }
+        private void OnDisable() { RaceField.Opened -= Forget; _heldFor = ManualProgress = 0f; _recoveredThisHold = false; }
         private void Forget() => _watches.Clear();
 
         private void FixedUpdate()

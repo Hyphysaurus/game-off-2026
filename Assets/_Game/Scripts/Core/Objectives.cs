@@ -89,6 +89,7 @@ namespace ShiftJam
         {
             // The editor may enter Play without reloading scripts: take the old hooks off before putting them on.
             GameEvents.SourceAwakened -= OnSource; GameEvents.SourceAwakened += OnSource;
+            GameEvents.Shifted -= OnPlayerShifted; GameEvents.Shifted += OnPlayerShifted;
             GameEvents.SwitchPressed -= OnSwitch; GameEvents.SwitchPressed += OnSwitch;
             GameEvents.DoorOpening -= OnDoor; GameEvents.DoorOpening += OnDoor;
             GameEvents.CheckpointClaimed -= OnCheckpoint; GameEvents.CheckpointClaimed += OnCheckpoint;
@@ -313,9 +314,12 @@ namespace ShiftJam
             int slot = SaveGame.Slot;
             bool changed = slot != _readSlot;
             _readSlot = slot;
-            for (int i = 0; i < _stepDone.Length; i++)
+            bool laterDone = false;
+            for (int i = _stepDone.Length - 1; i >= 0; i--)
             {
-                bool done = SaveGame.Seen(slot, _stepKeys[i]);
+                // Route completion already implies every earlier step; preserve that for steps added to old saves.
+                bool done = SaveGame.Seen(slot, _stepKeys[i]) || laterDone;
+                laterDone = done;
                 if (done != _stepDone[i]) { _stepDone[i] = done; changed = true; }
             }
             _starCount = 0;
@@ -594,6 +598,12 @@ namespace ShiftJam
         // ------------------------------------------------------------------------------------------------ hearing it
 
         private static void OnSource(ShiftSource source) { if (source != null) Heard(ObjectiveEvent.SourceAwakened, source.transform); }
+        private static void OnPlayerShifted(Shifter player, ShiftSize size)
+        {
+            if (player == null || size != ShiftSize.Kid) return;
+            var charge = player.GetComponent<ShiftCharge>();
+            if (charge != null && charge.HasHud) Heard(ObjectiveEvent.PlayerGrew, player.transform);
+        }
         private static void OnSwitch(Switch pressed) { if (pressed != null) Heard(ObjectiveEvent.SwitchPressed, pressed.transform); }
         private static void OnDoor(Door door) { if (door != null) Heard(ObjectiveEvent.DoorOpening, door.transform); }
         private static void OnCheckpoint(Checkpoint checkpoint) { if (checkpoint != null) Heard(ObjectiveEvent.CheckpointClaimed, checkpoint.transform); }
@@ -629,9 +639,11 @@ namespace ShiftJam
         private static void OnRaceFinished()
         {
             if (!Live) return;
-            Racer player = RaceField.Player;
+            RaceLoop line = RaceLoop.Finishing;
+            Racer player = line != null && RaceField.Line == line ? RaceField.Player : null;
             if (player != null && player.FinishRank != 1) return;
-            HeardInScene(ObjectiveEvent.RaceWon, SceneManager.GetActiveScene().name);
+            string scene = line != null ? line.ObjectiveScene : "";
+            HeardInScene(ObjectiveEvent.RaceWon, string.IsNullOrWhiteSpace(scene) ? SceneManager.GetActiveScene().name : scene.Trim());
         }
 
         private static void OnColour(ColourCorner corner)

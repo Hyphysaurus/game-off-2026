@@ -73,6 +73,12 @@ namespace ShiftJam
         /// <summary>Asked on a Jump press in the air (past the coyote time) and on every press while gliding. True: the press
         /// opened or folded the glider and is no jump. The Glider sets it.</summary>
         public Func<bool> AirJump { get; set; }
+        /// <summary>Whether a fresh Jump press can go to the glider rather than a coyote jump.</summary>
+        internal bool PastCoyoteTime => !Grounded && Time.time - _lastGroundedTime > settings.coyoteTime;
+        /// <summary>The input this motor listens to, so the deploy cue follows this player's controls.</summary>
+        internal PlayerInput Controls => input;
+        /// <summary>Whether the player is still descending through the authored, assisted sprint-gap shaft.</summary>
+        internal bool InAssistedStairwayDrop => _respawn != null && _respawn.InStairwayDrop;
 
         // What the moves ask of the motor (PlayerStance and PlayerMoves write these; left alone they change nothing).
         /// <summary>Top speed in the player's own units a second (a crouch); infinity = the motor's own walk and sprint.</summary>
@@ -313,8 +319,7 @@ namespace ShiftJam
             // On a line whose owner takes Jump (a rope lets go on it, D-0170): no jump is remembered and the glider is not asked.
             if (Pull.HasValue && PullOwnsJump) { _jumpPressedTime = -10f; return; }
             // In the air past the coyote time, or while gliding, the press may be the glider's (it opens or folds it): no jump then.
-            bool inAir = !Grounded && Time.time - _lastGroundedTime > settings.coyoteTime;
-            if ((inAir || Glide != null) && AirJump != null && AirJump()) { _jumpPressedTime = -10f; return; }
+            if ((PastCoyoteTime || Glide != null) && AirJump != null && AirJump()) { _jumpPressedTime = -10f; return; }
             _jumpPressedTime = Time.time;
         }
 

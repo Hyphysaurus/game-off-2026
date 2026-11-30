@@ -39,7 +39,7 @@ namespace ShiftJam
         [SerializeField] private Material marbleDark;
         [Header("Events")]
         [SerializeField, Tooltip("Hook Feel feedbacks here: the flash, the punch, the sound.")] private UnityEvent onUsed;
-        [SerializeField, Tooltip("A toast when it wakes (D-0162). Empty: none.")] private string awakeToast = "The core woke up. Use it to shift (E).";
+        // Waking is communicated by the orb and its interaction prompt, not a global success toast.
         [SerializeField] private UnityEvent onAwaken;
         [SerializeField] private UnityEvent onSleep;
         [SerializeField] private UnityEvent onSpent;
@@ -120,7 +120,6 @@ namespace ShiftJam
             if (!Dormant) return;
             Dormant = false;
             ApplyLooks();
-            if (!string.IsNullOrEmpty(awakeToast)) Toasts.Show(awakeToast, ToastKind.Core);
             // D-0261: waking a core gives this PC's player its carried charge.
             if (Rules != null && Rules.wakingRefills)
                 foreach (ShiftCharge c in FindObjectsByType<ShiftCharge>(FindObjectsSortMode.None))

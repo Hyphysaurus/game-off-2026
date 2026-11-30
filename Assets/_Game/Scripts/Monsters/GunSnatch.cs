@@ -68,6 +68,12 @@ namespace ShiftJam
         private bool _propKept, _bound, _started;
         private Shifter _player;                // Toy Only: this PC's player, found by name
         private float _findAgain;
+        private float _settledPlay;
+        private float _nextRevealCheck;
+        private Shifter _waitingPlayer;
+        private static GunSnatch _local;
+        public static bool CameraBusy => _local != null && _local.Playing;
+        public bool Waiting => _phase == Phase.Out && _beginAt >= 0f;
 
         // The view (as CauseCamera turns it).
         private Camera _cam;
@@ -90,6 +96,7 @@ namespace ShiftJam
 
         private void Awake()
         {
+            _local = this;
             _s = BedroomGateSettings.Load();
             if (prop != null)
             {
@@ -104,6 +111,7 @@ namespace ShiftJam
             if (_bound) return;
             SaveGame.Changed += Read;
             GameEvents.Shifted += OnShifted;
+            GameEvents.OpeningEnded += OnOpeningEnded;
             _bound = true;
             if (_started) Read();   // switched on again: the guns as the slot says (Start reads it the first time)
         }
@@ -113,6 +121,7 @@ namespace ShiftJam
             if (!_bound) return;
             SaveGame.Changed -= Read;
             GameEvents.Shifted -= OnShifted;
+            GameEvents.OpeningEnded -= OnOpeningEnded;
             _bound = false;
             // Switched off mid-moment: the keys and the monster go back; the guns are set again on the next Start or save read.
             if (_run != null) { _run.Kill(); _run = null; }
@@ -122,11 +131,19 @@ namespace ShiftJam
             EndView();
             if (_phase == Phase.Moment) _phase = Phase.Out;
             _beginAt = -1f;
+            _settledPlay = 0f;
+            _waitingPlayer = null;
         }
 
         private void Start()
         {
             _started = true;
+            Read();
+        }
+
+        private void OnOpeningEnded(bool skipped)
+        {
+            _beginAt = -1f; _settledPlay = 0f; _waitingPlayer = null;
             Read();
         }
 
@@ -147,7 +164,7 @@ namespace ShiftJam
             // D-0259: only going under cancels a start that is waiting. The first growth writes the save straight away (its
             // gold star, the first shift's line, the charge's refill), every write reads the slot again here, and the old
             // reset to -1 cancelled the moment each time: it only ever played on the SECOND growth (his 26 Nov report).
-            if (under) _beginAt = -1f;
+            if (under) { _beginAt = -1f; _settledPlay = 0f; _waitingPlayer = null; }
             if (prop != null)
             {
                 if (!under) PutPropBack();
@@ -171,7 +188,9 @@ namespace ShiftJam
             var charge = who.GetComponent<ShiftCharge>();   // plain form: Fast Script Reload breaks `TryGetComponent(out ...) &&`
             if (charge == null || !charge.HasHud) return;
             if ((who.transform.position - prop.position).sqrMagnitude > _s.watchRadius * _s.watchRadius) return;
-            _beginAt = Time.time + _s.startDelay;
+            _waitingPlayer = who;
+            _settledPlay = 0f;
+            _beginAt = Time.time;
         }
 
         private void Update()
@@ -179,7 +198,22 @@ namespace ShiftJam
             switch (_phase)
             {
                 case Phase.Out:
-                    if (_beginAt >= 0f && Time.time >= _beginAt) TryBegin();
+                    // Continue after growing but before the snatch must not require growing a second time.
+                    if (!Waiting && !Opening.Playing && !TitleMenu.IsOpen && SaveGame.Seen(SaveGame.Slot, "moment:first-shift"))
+                    {
+                        PlayerIsToy(); // Throttled lookup of the local player.
+                        if (_player != null && prop != null && Vector3.Distance(_player.transform.position, prop.position) <= _s.watchRadius)
+                        { _waitingPlayer = _player; _settledPlay = 0f; _beginAt = Time.time; }
+                    }
+                    if (Waiting && ReadyForMoment())
+                    {
+                        _settledPlay += Mathf.Min(Time.deltaTime, 0.1f);
+                        if (_settledPlay >= _s.startDelay && NearBed() && Time.unscaledTime >= _nextRevealCheck)
+                        {
+                            _nextRevealCheck = Time.unscaledTime + 0.2f;
+                            if (ClearReveal()) TryBegin();
+                        }
+                    }
                     break;
                 case Phase.Moment:
                     if (_monster == null || !_monster.Borrowed) Abort();   // a New Game or "bedroom reset" took it back
@@ -198,11 +232,41 @@ namespace ShiftJam
 
         // ------------------------------------------------------------------------------------------------ the moment
 
+        private bool ReadyForMoment()
+        {
+            if (_waitingPlayer == null || _waitingPlayer.Shifting || Opening.Playing || StarGot.Playing ||
+                TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen ||
+                GameFlow.ShowingCard || Time.timeScale <= 0f || ToastHud.Busy || ShiftMoments.Realizing) return false;
+            if (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return false;
+            var controls = _waitingPlayer.GetComponent<PlayerInput>();
+            var motor = _waitingPlayer.GetComponent<PlayerMotor>();
+            var respawn = _waitingPlayer.GetComponent<Respawn>();
+            return controls != null && controls.isActiveAndEnabled && motor != null && motor.Grounded &&
+                (respawn == null || !respawn.Busy);
+        }
+
+        private bool NearBed()
+        {
+            if (_waitingPlayer == null || prop == null) return false;
+            return Vector3.Distance(_waitingPlayer.transform.position, mouth) <= _s.approachRadius &&
+                Vector3.Distance(_waitingPlayer.transform.position, prop.position) <= _s.watchRadius;
+        }
+
+        private bool ClearReveal()
+        {
+            Camera view = Camera.main;
+            if (view == null || prop == null) return false;
+            // Both ends of the visible action must be clear before taking control. Turning/zooming cannot
+            // repair a shot through the starting cardboard; wait for the player to approach around it.
+            return !Blocked(view.transform.position, prop.position + Vector3.up * 0.5f)
+                && !Blocked(view.transform.position, mouth + Vector3.up * 1.5f);
+        }
+
         /// <summary>Starts the moment once nothing else holds the screen; with no monster to send, the gun is simply under
         /// the bed.</summary>
         private void TryBegin()
         {
-            if (Opening.Playing || TitleMenu.IsOpen || PauseMenu.IsOpen || DebugConsole.IsOpen || Time.timeScale <= 0f) return;
+            if (!ReadyForMoment() || !NearBed() || !ClearReveal()) return;
             if (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return;
             _beginAt = -1f;
             if (runOut == null || runOut.Length == 0 || dragBack == null || dragBack.Length == 0)
@@ -488,7 +552,8 @@ namespace ShiftJam
             Vector3 d = b - a;
             float far = d.magnitude;
             if (far < 1e-3f) return false;
-            int n = Physics.RaycastNonAlloc(a, d / far, ViewHits, far, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            int n = Physics.RaycastNonAlloc(a, d / far, ViewHits, far, Layers.Seen(Physics.DefaultRaycastLayers), QueryTriggerInteraction.Ignore);
+            if (n == ViewHits.Length) return true;
             for (int i = 0; i < n; i++)
             {
                 Transform hit = ViewHits[i].transform;

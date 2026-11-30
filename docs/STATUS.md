@@ -1,4 +1,57 @@
 # STATUS — Shift Jam
+## 29 Nov 2026 21:33 — Gaia backyard landed (D-0275), Greybox saved. NOT PLAYED
+- **HIS TEST:** as the toy, reach the playroom window sill (it opens), take the spare plane, glide down to the lawn; walk the stone path past the pond (left), picnic (right), clothesline (back) to the open gate in the back fence: the Goal past it ends the run. Also walk out of the living room onto the lawn at its back wall.
+- **Watch for:** the window not opening (its fade was rewired to the refactored PlayroomWindow/Window), falling through at the house seam, the kid getting over the fence (seals 400 high), lime grass, the Stairway Run tunnel roof that sticks out over the yard (old, untouched).
+- Stills: Logs/gaia-yard/*.png; report: Logs/gaia-yard/land.txt. Re-run: Shift Jam > House > Land Gaia Backyard (D-0275) after changing Resources/GaiaYardSettings.
+- Still owed before a build: Gaia Lighting/fog over the indoor rooms (bedroom must stay dark); a commit (his word).
+
+## 29 Nov 2026 20:56 — Refactor follow-through (Claude): packs, objective paths. Backyard + Gaia NEXT
+- SICS Toon Adventure Island + Toon Fantasy Nature were only their installer .unitypackages: installed the URP ones headless. Gaia spawner presets (Assets/ThirdParty/SnowStarGames/.../SICS Games) now 0 missing refs (were 117). Audit: Logs/sics-gaia-audit.txt.
+- .gitignore: Toon Adventure Island, Toon Fantasy Nature, Toon Desert, ToonScapes, M Studio, Gaia User Data (paid / generated; repo is PUBLIC).
+- Refactor moved Room -> Environment/Zones (R0_Outside, R1_Bedroom, R2_FlatzoneHallway, R3_Playroom, Downstairs). Remapped 75 scene paths in ObjectiveSet.asset, ObjectiveSet.cs defaults, OnlineWorld.cs spawns; checked headless with Objectives.Resolve: 40/44 resolve, the 4 misses are the backyard (CP_landing, Goal, Gate Panel), which the refactor removed (R0_Outside holds only GardenSun; old yard in git ec2e35f + Assets/_Recovery/0 (4).unity).
+- Still open (backyard + FlyCam done in D-0275 above): Gaia Lighting + its fog apply to the whole house; editor makers in Scripts/Debug still use Room/ paths (only matter when re-run). Backups of touched files: Dev/_backups/shiftjam-refactor-2026-11-29. Nothing committed (checkpoint commit was blocked; needs his word).
+
+## 29 Nov 2026 — Simulated opening playtest and readability review
+- Ran three editor Play Mode reviews, including two 1080p passes. New Game, first growth, delayed monster timing, pause, pickup state, synthetic older-save progression and skip/reset checks completed. Saves restored and verified after every run; Play Mode stopped.
+- Final assertions: 26 passes, 2 failures. Confirmed interaction-outline material cannot load (invalid 33-character GUID); flashlight floating discovery label missing at a tested position where normal pickup succeeds. Visual review also found the monster reveal obstructed by cardboard and the bed plane too dark beside its core.
+- Existing pacing changes passed the tested route: one toast card at a time, growth lesson before under-bed objective, at least 12 eligible seconds before monster, no pause-time accumulation or shift-lesson interruption. This is scripted testing with direct setup, not proof of natural first-time discoverability or a complete game playthrough.
+- Findings and patch order: docs/ONBOARDING_REVIEW_2026-11-29.md. Assertions, timeline and screenshots in Logs/onboarding-*. Test tooling added under Assets/Editor; gameplay fixes intentionally left for assessment.
+
+## 28 Nov 2026 — Final best-clips demo reel
+- Finalized Marketing/DemoReel/out/SHIFTBOX-final-demo-2026-11-28.mp4: 42 seconds, 1920x1080, 30 fps, H.264/AAC, 37.8 MB. Smaller 720p copy: SHIFTBOX-final-demo-720p.mp4, 7.7 MB.
+- Combined the strongest earlier clips with fresh scale-change and star-reward captures: core, flashlight/dart, claw prize, toy-car entry/drift, standalone Raceway boost/loop, paper-plane glide, Flat Zone books/rope, and the clear STAR COLLECTED finale. Only current yellow-shirt character footage or vehicle-only shots; soldier footage excluded.
+- Unified framing, trimmed legacy debug/HUD edges, added short scene labels, arranged the original procedural score to 42 seconds, and closed with a three-second SHIFTBOX card. Previous reels and source recordings preserved.
+- Reviewed one-second frames across the entire final export. Master has exactly 1260 frames; both exports decode without errors. AAC audio peak -3.7 dB. Edit provenance and validation reports saved beside exports. Rebuild instructions: Marketing/DemoReel/FINAL-REEL.md.
+- Local media work only; no Unity changes, release build, or Reddit post in this pass.
+
+## 28 Nov 2026 — Reddit demonstration reel captured and exported
+- User ended AOE4 and authorized full editor/CPU access. Restored the existing Unity editor to Normal priority and affinity 4095 (all 12 logical processors).
+- Export: Marketing/DemoReel/out/SHIFTBOX-reddit-2026-11-28.mp4, 36 seconds, 1920x1080, 30 fps, H.264/AAC. Smaller 720p copy alongside it. Includes size-changing, under-bed play, Flat Zone books/rope, gliding over the integrated playroom Raceway, racing into its loop, and actual star collection. Original procedural score reused at a slower tempo.
+- Fresh automated in-engine takes in Builds/Footage/2026-11-28/reddit-gameplay-0258 and reddit-pickups-0301; under-bed/Flat Zone selects reused. Shot setup repositions the player between takes, then uses normal interactions, glider deployment and car physics. Rejected the obstructed first size-change angle and the failed reward shot from the combined take.
+- Star title now always appears on the reward card. Editor frame capture uses a fixed reward timeline so rendering cost cannot shorten the celebration. Fresh lamp interaction earned Light up the bedroom, showing 1 / 13 STARS; sampled settled frames keep the caption border at the same screen coordinates.
+- Extended the editor-only recorder with drop, glide, race and drive actions. Unity compiled without errors. All eight edit sources cover their trim windows; exported frames reviewed across the entire timeline. Final cut uses RedditDemo.jsx and reddit-edit.json; rebuild with npm run render:reddit from Marketing/DemoReel.
+- Recorder cleanup verified: Greybox saved, Play Mode off, no pending save backup, capture clock reset. ShiftWarp and DartGunGlint materials match their pre-recording copies. No release build or Reddit post made.
+
+## 28 Nov 2026 — Star reward readability and next reel preparation
+- Star card explicitly says STAR COLLECTED! with the earned title and star total. Removed the per-frame star overlap logic that flipped or hid the caption. The card stays fixed, fits within the canvas, fades in gently, and no longer rotates, overshoots, or grows on exit.
+- Reward hold is 3.4 seconds plus a 0.65-second return; a fresh Enter/Space/gamepad south press may skip after 2.6 seconds. Movement, mouse clicks and other buttons no longer skip. Camera entry takes 0.7 seconds, the steady shot holds its distance, and the star spins more slowly.
+- Unity compilation passed with no errors or warnings; scoped diff whitespace checks passed. Play Mode readability, camera transitions and controller behavior remain to be checked. CPU restriction retained.
+- Prepared Marketing/DemoReel/reddit-plan.json: a 36-second gameplay-led cut with size change, exploration, Flat Zone, integrated Raceway and an actual star reward. Existing reel/selects located. Fresh capture/render pending the user's AOE4/recording answer; no new video exported or posted.
+
+## 28 Nov 2026 — Small QoL pass
+- Pause now offers Return to checkpoint on foot in solo play, using the existing respawn and retaining collected progress. Both the model menu and fallback canvas include it; online play hides it and driving disables it.
+- Blocked car interactions explain size, occupied/wrecked state, or carried items. Both camera modes omit the misleading E action for unavailable cars. Refusal messages stay readable for 1.6 seconds.
+- Third-person target changes have a 0.12-second grace period only while the previous target remains valid, in reach, and visible.
+- During a rival race, hold R / LB for one second to recover to the last checkpoint using existing safe-placement logic. The driving HUD shows the hold/progress and Key Help lists it. Releasing is required before another recovery; menus reset the hold.
+- Normal/Strong interactable outlines are saved in player preferences and exposed in both Options menus. Strong remains the default. A collision-free instruction sign is saved beside the playroom Raceway steps.
+- No full build or Play Mode run while background CPU is constrained. Check menu navigation, recovery while stuck/overturned, saved outline preference, and prompt stability in Play Mode.
+
+## 28 Nov 2026 — Playroom Raceway and life-size interaction polish
+- Copied the standalone Raceway gameplay into Greybox as `Playroom Raceway`, at (480, 0, -130), keeping its source scene intact. Replaced the old playroom circuits by disabling them. Moved three obstructing props, preserving the fan and its wind column together; retained the old return arrival ID.
+- Translated the rivals' baked road points, scoped checkpoints to this circuit, restricted grid starts to nearby cars, and preserved the existing Raceway completion star.
+- Added a gold selection outline with a dark edge, camera-aware life-size targeting and 20% extra life-size reach. Separate activity triggers point at their visible controls. Pillow and Baseball Bat weapons are unavailable and their bedroom stands disabled; decorative pillows and jump pads remain.
+- Validation: Unity script compilation completed without errors. All 664 road samples hit the copied track; no existing playroom collider obstructs the sampled driving lane; four cars, three gates, one grid. No full build or Play Mode test (background CPU kept low at the user's request). Test outlines at both sizes, activity controls, race countdown/rivals/rescue/completion, and return travel in Play Mode.
+
 ## D-0274 — Backyard seam and hallway descent landed in Greybox
 - Lawn and living-room floor meet at y=-160, z=60; no enabled stair-track collider overlaps the lawn. SprintGapDrop bound at (70.75,-1,-150). Entry assist + scoped tall-end retry. Unity compiled; test the descent, crash/retry and stair climb in Play Mode. Separate follow-up: previously generated outdoor maze/checkpoint remain well above the lawn. No living-room replacement or map repaint made.
 

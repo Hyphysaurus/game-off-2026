@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7542990542572105263}
   - component: {fileID: 5590458913727383796}
   - component: {fileID: 3222997277405901852}
+  - component: {fileID: 3427772569256625164}
   m_Layer: 0
   m_Name: HubCamera
   m_TagString: MainCamera
@@ -158,3 +159,16 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   vehicle: {fileID: 0}
+--- !u!114 &3427772569256625164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4943644312904582359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 162b173310f65b741b1ebdd6ea760d6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.FeelCameraShake
+  channel: 0

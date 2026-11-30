@@ -80,18 +80,31 @@ namespace ShiftJam
             if (Occupied || _car.Occupied || who == null || GameMode.Current != GameMode.Mode.Play) return null;   // the car's own Occupied: a rival has it
             if (TakenOnline) return "Taken";   // another player is driving it (D-0116)
             if (_car.Wrecked) return "Wrecked";
-            if (TooBig(who)) return "Too big to drive";
+            if (TooBig(who)) return "Shift to toy size to drive";
             var carrier = who.GetComponent<Carrier>();
-            if (carrier != null && carrier.Held != null) return "Hands full";
+            if (carrier != null && carrier.Held != null) return "Put down what you're carrying first";
             return "Drive";
+        }
+
+        public bool CanDrive(Interactor who)
+        {
+            if (!isActiveAndEnabled || _car == null || Occupied || _car.Occupied || who == null || TakenOnline
+                || _car.Wrecked || TooBig(who) || GameMode.Current != GameMode.Mode.Play) return false;
+            var carrier = who.GetComponent<Carrier>();
+            return carrier == null || carrier.Held == null;
         }
 
         public void Interact(Interactor who)
         {
+            if (who != null && isActiveAndEnabled && GameMode.Current == GameMode.Mode.Play)
+            {
+                string reason = TakenOnline ? "Another player is driving this car" : _car.Wrecked ? "This car is wrecked" : TooBig(who) ? "Shift to toy size to drive" : null;
+                if (reason != null) { GameEvents.RaiseUseRefused(who, reason); Toasts.ShowFor(who, reason); return; }
+            }
             if (!isActiveAndEnabled) return;
             if (Occupied || _car.Occupied || who == null || _car.Wrecked || TooBig(who) || GameMode.Current != GameMode.Mode.Play || TakenOnline) return;
             var carrier = who.GetComponent<Carrier>();
-            if (carrier != null && carrier.Held != null) return;
+            if (carrier != null && carrier.Held != null) { GameEvents.RaiseUseRefused(who, "Put down what you're carrying first"); Toasts.ShowFor(who, "Put down what you're carrying first"); return; }
             _driver = who.transform;
             _driverParent = _driver.parent;
             _input = who.GetComponent<PlayerInput>();

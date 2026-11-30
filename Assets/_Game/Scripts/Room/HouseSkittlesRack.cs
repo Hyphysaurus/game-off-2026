@@ -41,6 +41,7 @@ namespace ShiftJam
 
         private RestPose _ballRest;
         private RestPose[] _pinRests;
+        private HouseSkittlesImpactAudio _impactAudio;
 
         public bool Ready => _pinRests != null;
         public int PinCount => pins.Length;
@@ -53,14 +54,36 @@ namespace ShiftJam
             foreach (Rigidbody pin in pins) if (pin == null) return;
             _ballRest = new RestPose(ball);
             _pinRests = new RestPose[pins.Length];
-            for (int i = 0; i < pins.Length; i++) _pinRests[i] = new RestPose(pins[i]);
+            _impactAudio = new HouseSkittlesImpactAudio(headMark.gameObject);
+            for (int i = 0; i < pins.Length; i++)
+            {
+                _pinRests[i] = new RestPose(pins[i]);
+                pins[i].gameObject.AddComponent<HouseSkittlesPinContact>().Initialize(this, pins[i]);
+            }
             ResetPieces();
+        }
+
+        private void OnDisable() => _impactAudio?.Reset();
+        private void OnDestroy() => _impactAudio?.Dispose();
+
+        internal void ReportPinContact(Rigidbody pin, Collision collision)
+        {
+            if (!isActiveAndEnabled || !_impactAudio.IsRolling) return;
+            Rigidbody other = collision.rigidbody;
+            if (other == null) return;
+            bool hitBall = other == ball;
+            if (!hitBall && System.Array.IndexOf(pins, other) < 0) return;
+
+            // Divide by the lighter body mass so the threshold is in house units/sec, not authored mass units.
+            float impactSpeed = collision.impulse.magnitude / Mathf.Min(pin.mass, other.mass);
+            _impactAudio.PlayContact(hitBall, impactSpeed);
         }
 
         /// <summary>Returns the ball and every pin to their stored poses and clears their motion.</summary>
         public void ResetPieces()
         {
             if (!Ready) return;
+            _impactAudio.Reset();
             _ballRest.Restore(ball, transform);
             for (int i = 0; i < pins.Length; i++) _pinRests[i].Restore(pins[i], transform);
         }
@@ -81,6 +104,7 @@ namespace ShiftJam
             ball.maxAngularVelocity = Mathf.Max(ball.maxAngularVelocity, spin);
             ball.linearVelocity = direction * speed;
             ball.angularVelocity = Vector3.Cross(transform.up, direction) * spin;
+            _impactAudio.BeginRoll();
         }
 
         /// <summary>Removes pieces that escaped the station and tests whether the rest have settled.</summary>
@@ -94,6 +118,7 @@ namespace ShiftJam
         /// <summary>Freezes the final layout and returns the number tipped over or out of play.</summary>
         public int Finish(float fallenAngle)
         {
+            _impactAudio.EndRoll();
             Freeze(ball);
             int fallen = 0;
             float uprightDot = Mathf.Cos(fallenAngle * Mathf.Deg2Rad);

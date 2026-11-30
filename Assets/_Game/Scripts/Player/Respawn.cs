@@ -83,26 +83,26 @@ namespace ShiftJam
             if (loadSave && !HouseCarry.Arriving && FindFirstObjectByType<TitleMenu>() == null) LoadSlot(SaveGame.Slot);
         }
 
-        /// <summary>Puts the player at the slot's save point with its size. False if the slot is empty.</summary>
+        /// <summary>Restores the slot's save point, size and glider. False if the slot is empty.</summary>
         public bool LoadSlot(int slot)
         {
             if (!SaveGame.TryLoad(slot, out var d)) return false;
+            if (TryGetComponent(out Glider glider)) glider.RestoreSlotOwnership(slot);
             if (_shifter != null) _shifter.SetSizeNow(d.size);
             SetPoint(d.position, Quaternion.Euler(0f, d.yaw, 0f));
             _motor.Warp(d.position + Vector3.up * 0.2f, _facing);
             if (TryGetComponent(out ShiftCharge charge)) charge.Refill(RefillFrom.Load);   // a loaded save starts charged (D-0045); never the realization (D-0257)
             if (TryGetComponent(out PlayerStamina stamina)) stamina.Fill();   // and rested (D-0257)
-            if (TryGetComponent(out Glider glider)) glider.SetOwned(false);   // the glider is not saved (D-0095)
             Debug.Log("Loaded slot " + (slot + 1) + ": " + d.room + " as " + d.size);
             return true;
         }
 
-        /// <summary>Back to the scene's own spawn (the toy box): New Game.</summary>
+        /// <summary>Back to the scene's own spawn (the toy box) after the caller clears the slot for New Game.</summary>
         public void ToStart()
         {
             if (_shifter != null) _shifter.SetSizeNow(ShiftSize.Toy);
             if (TryGetComponent(out ShiftCharge charge)) charge.Drain();   // New Game: the box core gives the first charge
-            if (TryGetComponent(out Glider glider)) glider.SetOwned(false);   // and the desk gives the glider
+            if (TryGetComponent(out Glider glider)) glider.SetOwned(false);   // the caller cleared the slot; drop any live grant too
             SetPoint(_spawn, _spawnFacing);
             _motor.Warp(_spawn, _spawnFacing);
         }
@@ -131,6 +131,7 @@ namespace ShiftJam
             return true;
         }
 
+        internal bool InStairwayDrop => _inStairwayDrop && !Busy;
         internal float StairwayDropSpeed => stairwayDrop.MinDownSpeed;
 
         internal float StairwayGlideSink(Vector3 position)

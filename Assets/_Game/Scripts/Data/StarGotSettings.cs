@@ -58,9 +58,9 @@ namespace ShiftJam
         public bool celebrateOn = true;
 
         [Header("Timing (real seconds, a pause does not count)")]
-        [Min(0.5f), Tooltip("From the star to the start of the way back (camera, card and star going).")] public float holdSeconds = 2f;
-        [Min(0.05f), Tooltip("The way back: the camera returns, the card and the star go. Control comes back at its end.")] public float outSeconds = 0.5f;
-        [Min(0f), Tooltip("Any key or pad button jumps to the way back, from this long in (so a held jump key cannot skip it at once).")] public float skipAfter = 1f;
+        [Min(0.5f), Tooltip("From the star to the start of the way back (camera, card and star going).")] public float holdSeconds = 3.4f;
+        [Min(0.05f), Tooltip("The way back: the camera returns, the card and the star go. Control comes back at its end.")] public float outSeconds = 0.65f;
+        [Min(0f), Tooltip("A fresh Enter, Space or gamepad south-button press skips after this many seconds. Movement never skips.")] public float skipAfter = 2.6f;
 
         [Header("Slow-down (offline only, never in a party, never over a menu or another slow-down)")]
         [Tooltip("The whole game slows for a moment as the star is won.")] public bool slowOn = true;
@@ -69,9 +69,9 @@ namespace ShiftJam
 
         [Header("Camera (this player's own rig, on foot only)")]
         [Tooltip("The camera swings round in front of the player and pushes in, then goes back exactly where it was.")] public bool cameraOn = true;
-        [Min(0.05f), Tooltip("Seconds the swing round takes.")] public float cameraInSeconds = 0.35f;
+        [Min(0.05f), Tooltip("Seconds the swing round takes.")] public float cameraInSeconds = 0.7f;
         [Min(0.3f), Tooltip("How far in front the camera starts, in the player's heights.")] public float shotFrom = 1.9f;
-        [Min(0.3f), Tooltip("How far in front it has pushed in to by the way back, in the player's heights.")] public float shotTo = 1.35f;
+        [Min(0.3f), Tooltip("How far in front it has pushed in to by the way back, in the player's heights.")] public float shotTo = 1.9f;
         [Tooltip("The camera's height, in the player's heights from the feet.")] public float shotHeight = 0.75f;
         [Tooltip("Where it looks, in the player's heights from the feet (between the face and the star overhead).")] public float lookHeight = 0.95f;
         [Tooltip("D-0268: the shot is set once at the start (the feet then, not the cheering body), swings in from the camera's still start pose and eases back to the live camera. Off = the old way: it re-aims at the body every frame and blends against the moving camera.")]
@@ -89,7 +89,7 @@ namespace ShiftJam
         [Min(0.05f), Tooltip("How wide the star is, in the player's heights.")] public float starSize = 0.42f;
         [Tooltip("Where it rises to over the player, in the player's heights from the feet.")] public float starHeight = 1.3f;
         [Min(0.05f), Tooltip("Seconds it takes to rise from the chest to over the head.")] public float starRise = 0.45f;
-        [Min(0f), Tooltip("Turns a second while it shows.")] public float starSpin = 1.6f;
+        [Min(0f), Tooltip("Turns a second while it shows.")] public float starSpin = 0.65f;
         [Min(0f), Tooltip("When it flares and bursts, seconds in.")] public float flareAt = 0.55f;
         [Min(0f), Tooltip("How much brighter its glow gets at the flare (times its own).")] public float flareGlow = 4f;
         [Min(0f), Tooltip("Its light's brightness (the palette's rim colour). 0 = no light.")] public float lightIntensity = 3f;
@@ -111,12 +111,12 @@ namespace ShiftJam
         [Range(0f, 1f), Tooltip("The music dips to this share while it plays. 1 = no dip.")] public float musicDuck = 0.35f;
 
         [Header("The card (his pixel kit; the words are ObjectiveSet's Star Toast)")]
-        [Tooltip("The big word and the count are ObjectiveSet > Star Toast: the words before the first { are the big word (SHINY!), the rest is the count ({0} / {1}). The star's title shows between when Star Toast Title is ticked there.")]
+        [Tooltip("Shows STAR COLLECTED!, the earned star title, and the star count.")]
         public bool cardOn = true;
-        [Range(32, 160), Tooltip("The big word's size. The pixel font is sharp at whole multiples of 8.")] public int wordSize = 96;
-        [Tooltip("How far above the screen's middle the card sits (pixels at 1080 high).")] public float cardRise = 200f;
-        [Min(0.05f), Tooltip("Seconds the card's pop takes.")] public float cardPop = 0.3f;
-        [Min(0f), Tooltip("When the card pops, seconds in.")] public float cardAt = 0.12f;
+        [Range(32, 160), Tooltip("The big word's size. The pixel font is sharp at whole multiples of 8.")] public int wordSize = 48;
+        [Tooltip("Vertical caption offset from screen center (negative = below, in reference canvas pixels).")] public float cardRise = -350f;
+        [Min(0.05f), Tooltip("Seconds the card's pop takes.")] public float cardPop = 0.2f;
+        [Min(0f), Tooltip("When the card pops, seconds in.")] public float cardAt = 0.55f;
 
         [Header("Zone colours (his title gradients: Candy, Set1..Set4)")]
         public Palette[] palettes =

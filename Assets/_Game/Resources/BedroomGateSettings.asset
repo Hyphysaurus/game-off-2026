@@ -29,7 +29,8 @@ MonoBehaviour:
   snatchOn: 1
   snatchKey: bedroom:gun-snatched
   snatchLine: What the heck... a monster?!
-  startDelay: 0.4
+  startDelay: 12
+  approachRadius: 55
   watchRadius: 170
   runSpeed: 10
   dragSpeed: 5

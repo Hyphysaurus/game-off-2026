@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ObjectiveSet
   on: 1
   goal: Figure out what happened
-  starToast: SHINY!  {0} / {1}
-  starToastTitle: 1
+  starToast: SHINY!
+  starToastTitle: 0
   counterFormat: '{0} / {1}'
   endCardFormat: '{0} of {1} gold stars'
   starSound: 8
@@ -25,12 +25,22 @@ MonoBehaviour:
   fadeSeconds: 0.25
   steps:
   - id: wake-box
-    text: Turn the light onto the core
+    text: Turn the flashlight toward the core
     target: 
     doneWhen:
     - when: 0
       objects:
-      - Room/ToyBox/ShiftCore
+      - Environment/Zones/R1_Bedroom/ToyBox/ShiftCore
+      scene: Greybox
+      needed: 1
+    room: Bedroom
+  - id: first-grow
+    text: Use the glowing core to grow
+    target: Environment/Zones/R1_Bedroom/ToyBox/ShiftCore
+    doneWhen:
+    - when: 19
+      objects:
+      - Player
       scene: Greybox
       needed: 1
     room: Bedroom
@@ -40,7 +50,7 @@ MonoBehaviour:
     doneWhen:
     - when: 17
       objects:
-      - Room/Bedroom/GunSnatch/BedDartGun
+      - Environment/Zones/R1_Bedroom/GunSnatch/BedDartGun
       scene: Greybox
       needed: 1
     room: Bedroom
@@ -50,7 +60,7 @@ MonoBehaviour:
     doneWhen:
     - when: 18
       objects:
-      - Room/Bedroom/BedroomGate
+      - Environment/Zones/R1_Bedroom/Furniture/BedroomGate
       scene: Greybox
       needed: 1
     room: Bedroom
@@ -60,22 +70,22 @@ MonoBehaviour:
     doneWhen:
     - when: 1
       objects:
-      - Room/Bedroom/ShelfSwitch
+      - Environment/Zones/R1_Bedroom/Furniture/ShelfSwitch
       scene: Greybox
       needed: 1
     room: Bedroom
   - id: through-door
     text: Go through the little door
-    target: Room/Bedroom/Goal
+    target: Environment/Zones/R1_Bedroom/Goal
     doneWhen:
     - when: 8
       objects:
-      - Room/Bedroom/Goal
+      - Environment/Zones/R1_Bedroom/Goal
       scene: Greybox
       needed: 1
     - when: 3
       objects:
-      - Room/Course/R3_SkirtingRun/CP_start
+      - Environment/Zones/R2_FlatzoneHallway/CP_start
       scene: Greybox
       needed: 1
     room: Bedroom
@@ -85,7 +95,7 @@ MonoBehaviour:
     doneWhen:
     - when: 3
       objects:
-      - Room/Course/R3_SkirtingRun/CP_tall
+      - Environment/Zones/R2_FlatzoneHallway/CP_tall
       scene: Greybox
       needed: 1
     room: Hallway
@@ -95,7 +105,7 @@ MonoBehaviour:
     doneWhen:
     - when: 7
       objects:
-      - Room/Course/R4_Playroom/CoreA_Grow
+      - Environment/Zones/R3_Playroom/CoreA_Grow
       scene: Greybox
       needed: 1
     room: Playroom
@@ -105,7 +115,7 @@ MonoBehaviour:
     doneWhen:
     - when: 5
       objects:
-      - Room/Course/R4_Playroom/Safe
+      - Environment/Zones/R3_Playroom/Safe
       scene: Greybox
       needed: 1
     room: Playroom
@@ -115,58 +125,57 @@ MonoBehaviour:
     doneWhen:
     - when: 7
       objects:
-      - Room/Course/R4_Playroom/CoreB_Shrink
+      - Environment/Zones/R3_Playroom/CoreB_Shrink
       scene: Greybox
       needed: 1
     room: Playroom
   - id: wardrobe
     text: Go into the hole under the wardrobe
-    target: Room/Course/R4_Playroom/WardrobeHole
+    target: Environment/Zones/R3_Playroom/WardrobeHole
     doneWhen:
     - when: 8
       objects:
-      - Room/Course/R4_Playroom/WardrobeHole
+      - Environment/Zones/R3_Playroom/WardrobeHole
       scene: Greybox
       needed: 1
     - when: 3
       objects:
-      - Room/Course/R5_Wardrobe/CP_start
+      - Environment/Zones/R3_Playroom/Playroom Wardrobe/CP_start
       scene: Greybox
       needed: 1
     room: Playroom
   - id: core-c
     text: 'Grow: the core at the top'
-    target: Room/Course/R5_Wardrobe/CoreC_Grow
+    target: Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
     doneWhen:
     - when: 7
       objects:
-      - Room/Course/R5_Wardrobe/CoreC_Grow
+      - Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
       scene: Greybox
       needed: 1
     - when: 8
       objects:
-      - Room/Course/R5_Wardrobe/TopPortal
+      - Environment/Zones/R3_Playroom/Playroom Wardrobe/TopPortal
       scene: Greybox
       needed: 1
     room: Wardrobe
   - id: sill
     text: Out the window
-    target: Room/Course/R6_Window/Window
+    target: Environment/Zones/R3_Playroom/PlayroomWindow/Window
     doneWhen:
     - when: 3
       objects:
-      - Room/Course/R6_Window/Backyard (D-0239)/CP_landing
+      - Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/CP_landing
       scene: Greybox
       needed: 1
     room: Window
   - id: back-fence
     text: Through the back fence
-    target: Room/Course/R6_Window/Backyard (D-0239)/Boundaries/Back Wall/Gate/Gate
-      Panel
+    target: Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/Goal
     doneWhen:
     - when: 4
       objects:
-      - Room/Course/R6_Window/Backyard (D-0239)/Goal
+      - Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/Goal
       scene: Greybox
       needed: 1
     room: Garden
@@ -177,12 +186,12 @@ MonoBehaviour:
     doneWhen:
     - when: 13
       objects:
-      - Room/Bedroom/DarkBedroom
+      - Environment/Zones/R1_Bedroom/Furniture/DarkBedroom
       scene: Greybox
       needed: 1
     - when: 14
       objects:
-      - Room/Bedroom/NightLamp
+      - Environment/Zones/R1_Bedroom/Furniture/NightLamp
       scene: Greybox
       needed: 1
   - id: monsters
@@ -191,15 +200,15 @@ MonoBehaviour:
     doneWhen:
     - when: 11
       objects:
-      - Room/Bedroom/BedMonsters/Slime_1
-      - Room/Bedroom/BedMonsters/TurtleShell_2
-      - Room/Bedroom/BedMonsters/Slime_3
-      - Room/Bedroom/BedMonsters/BlueSlime_4
+      - Environment/Zones/R1_Bedroom/Furniture/BedMonsters/Slime_1
+      - Environment/Zones/R1_Bedroom/Furniture/BedMonsters/TurtleShell_2
+      - Environment/Zones/R1_Bedroom/Furniture/BedMonsters/Slime_3
+      - Environment/Zones/R1_Bedroom/Furniture/BedMonsters/BlueSlime_4
       scene: Greybox
       needed: 0
     - when: 18
       objects:
-      - Room/Bedroom/BedroomGate
+      - Environment/Zones/R1_Bedroom/Furniture/BedroomGate
       scene: Greybox
       needed: 1
   - id: claw-champ
@@ -212,9 +221,9 @@ MonoBehaviour:
     doneWhen:
     - when: 11
       objects:
-      - Room/Course/R3_SkirtingRun/Skittle_1
-      - Room/Course/R3_SkirtingRun/Skittle_2
-      - Room/Course/R3_SkirtingRun/Skittle_3
+      - Environment/Zones/R2_FlatzoneHallway/Skittle_1
+      - Environment/Zones/R2_FlatzoneHallway/Skittle_2
+      - Environment/Zones/R2_FlatzoneHallway/Skittle_3
       scene: Greybox
       needed: 0
   - id: shift-letters
@@ -232,10 +241,10 @@ MonoBehaviour:
     doneWhen:
     - when: 11
       objects:
-      - Room/Course/R4_Playroom/ArmyBeat/Soldier_NE
-      - Room/Course/R4_Playroom/ArmyBeat/Soldier_NW
-      - Room/Course/R4_Playroom/ArmyBeat/Soldier_W
-      - Room/Course/R4_Playroom/ArmyBeat/Soldier_Core
+      - Environment/Zones/R3_Playroom/ArmyBeat/Soldier_NE
+      - Environment/Zones/R3_Playroom/ArmyBeat/Soldier_NW
+      - Environment/Zones/R3_Playroom/ArmyBeat/Soldier_W
+      - Environment/Zones/R3_Playroom/ArmyBeat/Soldier_Core
       scene: Greybox
       needed: 0
   - id: tan-splinter
@@ -244,7 +253,7 @@ MonoBehaviour:
     doneWhen:
     - when: 10
       objects:
-      - Room/Course/Downstairs/TanSplinter
+      - Environment/Zones/Downstairs/TanSplinter
       scene: Greybox
       needed: 1
   - id: rings
@@ -253,9 +262,9 @@ MonoBehaviour:
     doneWhen:
     - when: 12
       objects:
-      - Room/Course/R4_Playroom/GlideBoosters/Ring_1
-      - Room/Course/R4_Playroom/GlideBoosters/Ring_2
-      - Room/Course/R4_Playroom/GlideBoosters/Ring_3
+      - Environment/Zones/R3_Playroom/GlideBoosters/Ring_1
+      - Environment/Zones/R3_Playroom/GlideBoosters/Ring_2
+      - Environment/Zones/R3_Playroom/GlideBoosters/Ring_3
       scene: Greybox
       needed: 0
   - id: raceway
@@ -280,7 +289,7 @@ MonoBehaviour:
     doneWhen:
     - when: 0
       objects:
-      - Room/Course/R5_Wardrobe/CoreC_Grow
+      - Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
       scene: Greybox
       needed: 1
   - id: sill
@@ -289,12 +298,16 @@ MonoBehaviour:
     doneWhen:
     - when: 3
       objects:
-      - Room/Course/R6_Window/Backyard (D-0239)/CP_landing
+      - Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/CP_landing
       scene: Greybox
       needed: 1
   - id: lost-toy
     title: Lost in the garden
     room: Garden
+    doneWhen: []
+  - id: bedside-books
+    title: Bedside Book Run
+    room: Bedroom
     doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
@@ -330,11 +343,11 @@ MonoBehaviour:
     size: {x: 650, y: 130, z: 390}
   - id: garden
     title: THE GARDEN
-    line: Find a way through the back wall
+    line: Find the gate in the back fence
     colour: {r: 0.58431375, g: 0.8352941, b: 0.69803923, a: 1}
     onGround: 1
-    centre: {x: 480, y: 79.5, z: 262.5}
-    size: {x: 400, y: 160, z: 470}
+    centre: {x: 480, y: -80.3, z: 316}
+    size: {x: 400, y: 160, z: 488}
   refusalsPoint: 1
   emptyPointFormat: No charge. The nearest core is {0}.
   corePlaces:
@@ -418,6 +431,7 @@ MonoBehaviour:
   chartBackHint: 'Esc / B: back'
   unknownWord: ???
   hideUnvisitedNames: 0
+  chartCurrentOnly: 1
   chartSlabWords: Sticker Chart
   chartSlabUp: 0.4
   slotStarsFormat: '{0} / {1} stars'

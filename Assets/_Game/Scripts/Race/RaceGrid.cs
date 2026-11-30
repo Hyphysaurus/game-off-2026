@@ -27,6 +27,7 @@ namespace ShiftJam
         [SerializeField, Tooltip("Each car's name on the results card, same order.")] private string[] names = new string[0];
         [SerializeField, Tooltip("The player's name on the results card.")] private string playerName = "YOU";
         [SerializeField, Tooltip("Loose things under this are stood back up at every start (cones, tyres, the block wall).")] private Transform putBack;
+        [SerializeField, Min(0f), Tooltip("Only offer a race this close to a grid slot, in grid-local units. Zero allows a start from anywhere in the scene.")] private float startWithin;
 
         /// <summary>The grid of the scene that is open, or null: the HUD offers a race when there is one.</summary>
         public static RaceGrid Current { get; private set; }
@@ -82,7 +83,7 @@ namespace ShiftJam
         private void OnDestroy() { if (_madeChime != null) Destroy(_madeChime); }
 
         /// <summary>A race can be sent off now: the player sits in a drivable car, the road and the line are there, at
-        /// least one rival can start, and no race with a field is being counted down or run.</summary>
+        /// least one rival can start, the optional grid reach is satisfied, and no field is being counted down or run.</summary>
         public bool CanStart
         {
             get
@@ -91,7 +92,7 @@ namespace ShiftJam
                 if (RaceField.Now == RaceField.Stage.Countdown || RaceField.Now == RaceField.Stage.Racing) return false;
                 if (path == null || !path.Ready || finish == null || !finish.isActiveAndEnabled) return false;
                 ArcadeCar mine = PlayersCar();
-                if (mine == null || mine.Wrecked || mine.Parked) return false;
+                if (mine == null || mine.Wrecked || mine.Parked || !NearStart(mine)) return false;
                 for (int i = 0; i < cars.Length && i < slots.Length; i++)
                     if (Usable(i) && cars[i] != mine) return true;
                 return false;
@@ -158,6 +159,16 @@ namespace ShiftJam
         public void ResetState() => EndField();
 
         private ArcadeCar PlayersCar() => Driving.Vehicle != null ? Driving.Vehicle.GetComponent<ArcadeCar>() : null;
+
+        private bool NearStart(ArcadeCar car)
+        {
+            if (startWithin <= 0f) return true;
+            Vector3 local = transform.InverseTransformPoint(car.transform.position);
+            float reachSquared = startWithin * startWithin;
+            foreach (Transform slot in slots)
+                if (slot != null && (transform.InverseTransformPoint(slot.position) - local).sqrMagnitude <= reachSquared) return true;
+            return false;
+        }
 
         private bool Usable(int i) => cars[i] != null && slots[i] != null && cars[i].gameObject.activeInHierarchy && !cars[i].Parked;
 

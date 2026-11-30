@@ -75,6 +75,8 @@ namespace ShiftJam
         [SerializeField, Tooltip("Only a toy is held, and not in the middle of a shift.")] private bool toyOnly = true;
 
         [Header("Who it takes (D-0212)")]
+        [SerializeField, Tooltip("Optional side course: require walking through its entrance even on the first visit. Existing main-route zones keep their original behavior.")]
+        private bool requireEntrance;
         [SerializeField, Tooltip("Once this save slot has gone through the stretch and out of its exit (done), the zone takes only a player who walks in through its entrance gate (the rift); walking in beside it, or coming back from the far end, stays 3D. OFF: anyone who walks in across the way-in side is taken, done or not (the first run's rule, always).")] private bool optionalOnceDone = true;
         [SerializeField, Min(0.1f), Tooltip("A body that moves further than this in one frame (own units: toy units at toy size) was put there (a respawn, a portal, the console), not walked in: such a move never takes it. A sprint is 11 a second, so even a quarter-second hitch moves under 3.")] private float walkedMost = 6f;
 
@@ -323,7 +325,7 @@ namespace ShiftJam
             float most = walkedMost * Mathf.Max(0.01f, scale);
             if ((to - from).sqrMagnitude > most * most) return false;
             if (!Contains(to) || Contains(from) || !BesideWayIn(from)) return false;
-            return !done || !optionalOnceDone || invited;
+            return requireEntrance ? invited : !done || !optionalOnceDone || invited;
         }
 
         /// <summary>True when <paramref name="point"/> (the world) lies past the box's way-in side and within its other

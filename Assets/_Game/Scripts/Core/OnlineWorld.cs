@@ -22,10 +22,10 @@ namespace ShiftJam
         /// <summary>Arrival spots of the house, in spawn order (the first is everyone's landing).</summary>
         private static readonly string[] Spawns =
         {
-            "Room/Course/R4_Playroom/Entry",
-            "Room/Course/R4_Playroom/WardrobeFront",
-            "Room/Course/R3_SkirtingRun/FromPlayroom",
-            "Room/Course/R3_SkirtingRun/Start",
+            "Environment/Zones/R3_Playroom/Entry",
+            "Environment/Zones/R3_Playroom/WardrobeFront",
+            "Environment/Zones/R2_FlatzoneHallway/FromPlayroom",
+            "Environment/Zones/R2_FlatzoneHallway/Start",
         };
 
         /// <summary>True while this scene runs with the online sandbox rules.</summary>

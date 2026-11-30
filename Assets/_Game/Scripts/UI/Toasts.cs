@@ -78,8 +78,10 @@ namespace ShiftJam
         /// <summary>Shown the first time only, once per save slot (a first-time tip).</summary>
         public static void Once(string id, string text, ToastKind kind = ToastKind.Tip, string title = null)
         {
+            if (Application.isBatchMode) return;
             if (!FirstTime(id)) return;
-            Show(text, kind, title);
+            if (kind == ToastKind.Say) Show(text, kind, title);
+            else ToastHud.Get().Add(text, kind, title, essential: true);
         }
 
         /// <summary><see cref="Once"/> for a message about one player.</summary>

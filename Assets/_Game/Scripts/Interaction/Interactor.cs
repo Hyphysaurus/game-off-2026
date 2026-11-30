@@ -5,8 +5,8 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// Looks for the nearest IInteractable within reach in front of the player and uses it on Interact.
-    /// Reach scales with the Shifter: a toy-sized player reaches toy-sized distances.
+    /// Finds an IInteractable within reach and uses it on Interact. Toy size chooses the nearest in front of the body;
+    /// life size gives a little extra reach and favours what the camera faces. Reach scales with the Shifter.
     /// </summary>
     public sealed class Interactor : MonoBehaviour
     {
@@ -17,11 +17,17 @@ namespace ShiftJam
         [SerializeField, Tooltip("How far in front of the feet the search reaches, at kid size.")] private float reach = 1.6f;
         [SerializeField, Tooltip("Height of the search centre above the feet, at kid size.")] private float height = 0.9f;
         [SerializeField] private LayerMask mask = ~0;
+        [SerializeField, Range(1f, 1.5f), Tooltip("Extra reach at life size, so small floor and shelf objects do not need an exact standing spot.")] private float kidReach = 1.2f;
 
         // 24 filled up beside the desk (its keyboard is 20 keys) and core B went unseen (D-0081); on the desk top a kid's search
         // holds 72 and core B came 67th, past 64 (walk check 20 Nov, D-0093)
-        private readonly Collider[] _hits = new Collider[128];
+        private Collider[] _hits = new Collider[128];
+        private RaycastHit[] _sightHits = new RaycastHit[32];
         private readonly List<IInteractable> _parts = new List<IInteractable>();   // one thing's parts, reused (no new array a hit)
+        private Camera _view;
+        private IInteractable _pendingTarget;
+        private float _pendingSince;
+        private bool _targetStillValid;
 
         public Shifter Shifter => shifter;
         public IInteractable Target { get; private set; }
@@ -34,6 +40,8 @@ namespace ShiftJam
             if (carrier == null) carrier = GetComponent<Carrier>();
             if (grab == null) grab = GetComponent<ThirdPersonGrab>();
             if (grab == null) grab = gameObject.AddComponent<ThirdPersonGrab>();   // every player gets the grab
+            if (GetComponent<InteractionOutline>() == null) gameObject.AddComponent<InteractionOutline>();
+            if (GetComponent<PickupGuide>() == null) gameObject.AddComponent<PickupGuide>();
         }
 
         private void OnEnable() { input.Interact += OnInteract; }
@@ -50,6 +58,12 @@ namespace ShiftJam
         private void Update()
         {
             IInteractable best = FindInReach();
+            if (!ReferenceEquals(best, Target) && best != null && _targetStillValid)
+            {
+                if (!ReferenceEquals(best, _pendingTarget)) { _pendingTarget = best; _pendingSince = Time.unscaledTime; }
+                if (Time.unscaledTime - _pendingSince < 0.12f) return;
+            }
+            else _pendingTarget = null;
             if (!ReferenceEquals(best, Target))
             {
                 Target = best;
@@ -64,14 +78,32 @@ namespace ShiftJam
         /// </summary>
         public IInteractable FindInReach()
         {
+            _targetStillValid = false;
             float scale = shifter != null ? shifter.Scale : 1f;
-            float radius = reach * scale * 0.5f;
-            Vector3 centre = transform.position + Vector3.up * (height * scale) + transform.forward * radius;
+            bool kid = shifter != null && shifter.Size == ShiftSize.Kid;
+            if (_view == null) _view = PlayerSlot.ViewFor(this);
+            float radius = reach * scale * 0.5f * (kid ? kidReach : 1f);
+            Vector3 forward = transform.forward;
+            // At life size the camera can see a little switch beside the player's feet while the body still faces
+            // elsewhere. Looking toward it should be enough; toy-size platforming keeps its original reach.
+            if (kid && _view != null)
+            {
+                Vector3 facing = Vector3.ProjectOnPlane(_view.transform.forward, Vector3.up);
+                if (facing.sqrMagnitude > 0.01f) forward = facing.normalized;
+            }
+            Vector3 centre = transform.position + Vector3.up * (height * scale) + forward * radius;
             // The search runs from the chest sphere down to just over the feet: a ruler or a torch lying flat on the floor
             // was below a kid's sphere (its bottom is 3.5 above the feet at kid size) and could never be picked up (walk
             // check 19 Nov, D-0081). The nearest to the chest still wins, so nothing at chest height loses to the floor.
-            Vector3 low = transform.position + Vector3.up * Mathf.Min(height * scale, radius * 0.8f) + transform.forward * radius;   // its bottom just under the floor
+            Vector3 low = transform.position + Vector3.up * Mathf.Min(height * scale, radius * 0.8f) + forward * radius;   // its bottom just under the floor
             int count = Physics.OverlapCapsuleNonAlloc(low, centre, radius, _hits, mask, QueryTriggerInteraction.Collide);
+            // A life-size search can cover a whole keyboard or rack. Grow once when needed instead of silently
+            // losing whichever interactable PhysX happened to return after the first 128 colliders.
+            while (count == _hits.Length && _hits.Length < 2048)
+            {
+                Array.Resize(ref _hits, _hits.Length * 2);
+                count = Physics.OverlapCapsuleNonAlloc(low, centre, radius, _hits, mask, QueryTriggerInteraction.Collide);
+            }
 
             IInteractable best = null;
             float bestDistance = float.MaxValue;
@@ -89,16 +121,59 @@ namespace ShiftJam
                 IInteractable candidate = null;
                 _hits[i].GetComponentsInParent(false, _parts);
                 foreach (var part in _parts)
+                {
+                    if (part is Behaviour behaviour && !behaviour.isActiveAndEnabled) continue;
                     if (!string.IsNullOrEmpty(part.PromptFor(this))) { candidate = part; break; }
+                }
                 if (candidate == null) continue;   // nothing to say = not a target
                 var hit = _hits[i];
                 bool exact = hit is BoxCollider || hit is SphereCollider || hit is CapsuleCollider || (hit is MeshCollider mc && mc.convex);
+                if (ReferenceEquals(candidate, Target) && !(candidate is IHintOnly) && (!kid || Visible(candidate, hit, exact))) _targetStillValid = true;
                 float distance = ((exact ? hit.ClosestPoint(centre) : hit.bounds.ClosestPoint(centre)) - centre).sqrMagnitude;
+                if (kid)
+                {
+                    distance /= Mathf.Max(0.0001f, radius * radius);
+                    if (_view != null)
+                    {
+                        Vector3 screen = _view.WorldToViewportPoint(hit.bounds.center);
+                        Vector2 fromAim = new Vector2((screen.x - 0.5f) * _view.aspect, screen.y - 0.5f);
+                        distance += screen.z > 0f ? Mathf.Min(4f, fromAim.sqrMagnitude * 2f) : 8f;
+                    }
+                    // A small preference for the existing choice prevents flickering between adjacent pickups.
+                    if (ReferenceEquals(candidate, Target)) distance -= 0.12f;
+                }
                 if (candidate is IHintOnly) { if (distance < bestHintDistance) { bestHintDistance = distance; bestHint = candidate; } }
-                else if (distance < bestDistance) { bestDistance = distance; best = candidate; }
+                else if (distance < bestDistance && (!kid || Visible(candidate, hit, exact))) { bestDistance = distance; best = candidate; }
             }
             if (best == null) best = bestHint;
             return best;
+        }
+
+        /// <summary>A larger life-size reach must not choose a switch through a wall or furniture. Ignore our own
+        /// body, the target's own solid shell and invisible trigger volumes on the way to its nearest surface.</summary>
+        private bool Visible(IInteractable candidate, Collider hit, bool exact)
+        {
+            if (_view == null || !(candidate is Component part)) return true;
+            Vector3 origin = _view.transform.position;
+            Vector3 end = exact ? hit.ClosestPoint(origin) : hit.bounds.ClosestPoint(origin);
+            Vector3 delta = end - origin;
+            float distance = delta.magnitude;
+            if (distance < 0.001f) return true;
+            int count = Physics.RaycastNonAlloc(origin, delta / distance, _sightHits, distance,
+                Layers.Seen(Physics.DefaultRaycastLayers), QueryTriggerInteraction.Ignore);
+            while (count == _sightHits.Length && _sightHits.Length < 256)
+            {
+                Array.Resize(ref _sightHits, _sightHits.Length * 2);
+                count = Physics.RaycastNonAlloc(origin, delta / distance, _sightHits, distance,
+                    Layers.Seen(Physics.DefaultRaycastLayers), QueryTriggerInteraction.Ignore);
+            }
+            for (int i = 0; i < count; i++)
+            {
+                Transform blocker = _sightHits[i].collider.transform;
+                if (blocker.IsChildOf(transform) || blocker.IsChildOf(part.transform)) continue;
+                if (_sightHits[i].distance < distance - 0.01f) return false;
+            }
+            return true;
         }
 
         /// <summary>The player's third-person grab, or null.</summary>

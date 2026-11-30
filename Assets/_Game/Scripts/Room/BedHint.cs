@@ -24,6 +24,8 @@ namespace ShiftJam
             _nextLook = Time.unscaledTime + LookEvery;
             ShiftMomentsSettings s = ShiftMomentsSettings.Load();
             if (!s.bedHintOn) return;
+            if (Opening.Playing || StarGot.Playing || GunSnatch.CameraBusy || ToastHud.Busy || ShiftMoments.Realizing ||
+                TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen || Time.timeScale <= 0f) return;
             if (_player == null && !FindMine()) return;
             if (SaveGame.Seen(SaveGame.Slot, Id)) { _done = true; return; }
             if (_player.Size != ShiftSize.Kid || _player.Shifting) return;

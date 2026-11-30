@@ -17,7 +17,7 @@ namespace ShiftJam
     public sealed class StarGotCard : MonoBehaviour
     {
         private const int Sorting = 58;          // over the HUDs (35..45), under the toasts (60) and the key help (60)
-        private const float Pad = 40f;           // room inside the panel round the words (canvas pixels at 1080 high)
+        private const float Pad = 16f;           // room inside the panel round the words (canvas pixels at 1080 high)
         private const float LineGap = 12f;
         private const int TitleSize = PixelKit.Huge, CountSize = PixelKit.Big;
 
@@ -29,7 +29,7 @@ namespace ShiftJam
 
         private CanvasGroup _group;
         private RectTransform _card, _word;
-        private float _pop = 0.3f;
+        private float _pop = 0.3f, _fit = 1f;
 
         /// <summary>A new card (hidden until <see cref="Tick"/> pops it) under <paramref name="parent"/>. Needs the pixel kit
         /// (PixelKit.On); null without it.</summary>
@@ -79,6 +79,15 @@ namespace ShiftJam
             float high = Pad * 2f + wordHigh + (title.Length > 0 ? LineGap + TitleSize * 1.25f : 0f) + (count.Length > 0 ? LineGap + CountSize * 1.25f : 0f);
             high = Mathf.Ceil(high);
             _card.sizeDelta = new Vector2(wide, high);
+            // A fixed caption never chases a rotating model or disappears behind it.
+            Canvas.ForceUpdateCanvases();
+            var canvasRect = (RectTransform)transform;
+            float canvasWidth = Mathf.Max(1f, canvasRect.rect.width);
+            float canvasHeight = Mathf.Max(1f, canvasRect.rect.height);
+            _fit = Mathf.Min(1f, (canvasWidth - Pad * 2f) / wide, (canvasHeight - Pad * 2f) / high);
+            _fit = Mathf.Max(0.01f, _fit);
+            float limit = Mathf.Max(0f, (canvasHeight - high * _fit) * 0.5f - Pad);
+            _card.anchoredPosition = new Vector2(0f, Mathf.Round(Mathf.Clamp(rise, -limit, limit)));
 
             // The word: the outline ring, the rim ring, then the four bands.
             float y = high * 0.5f - Pad - wordHigh * 0.5f;
@@ -168,24 +177,24 @@ namespace ShiftJam
             return rt;
         }
 
-        /// <summary>The pop, <paramref name="seconds"/> after it starts (below 0: hidden): out past its size and back, with a
-        /// small turn settling. Once settled it sits still at whole pixels (a pixel font blurs while it moves).</summary>
+        /// <summary>The pop, <paramref name="seconds"/> after it starts (below 0: hidden): a gentle fade and settle without rotation. Once settled it sits still at whole pixels (a pixel font blurs while it moves).</summary>
         public void Tick(float seconds)
         {
             if (_card == null) return;
             if (seconds < 0f) { _card.localScale = Vector3.zero; return; }
             float k = Mathf.Clamp01(seconds / _pop);
-            float s = k < 0.6f ? Mathf.Lerp(0f, 1.18f, Ease(k / 0.6f)) : Mathf.Lerp(1.18f, 1f, Ease((k - 0.6f) / 0.4f));
+            float s = Mathf.Lerp(0.96f, 1f, Ease(k)) * _fit;
+            _group.alpha = Ease(k);
             _card.localScale = new Vector3(s, s, 1f);
-            _card.localRotation = Quaternion.Euler(0f, 0f, (1f - Ease(k)) * -8f);
+            _card.localRotation = Quaternion.identity;
         }
 
-        /// <summary>The way out, <paramref name="share"/> 0..1: a little bigger as it fades.</summary>
+        /// <summary>The way out, <paramref name="share"/> 0..1: fades without moving the words.</summary>
         public void Out(float share)
         {
             share = Mathf.Clamp01(share);
             if (_group != null) _group.alpha = 1f - share;
-            if (_card != null) _card.localScale = Vector3.one * (1f + 0.12f * Ease(share));
+            if (_card != null) _card.localScale = new Vector3(_fit, _fit, 1f);
         }
 
         private static float Ease(float k) { k = Mathf.Clamp01(k); return k * k * (3f - 2f * k); }

@@ -123,6 +123,7 @@ namespace ShiftJam
                 {
                     var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                     if (prefab == null) continue;
+                    if (prefab.TryGetComponent(out WeaponPickup pickup) && pickup.Weapon != null && !pickup.Weapon.AvailableInGame) continue;
                     string rel = path.Substring(Pieces.Length + 1, path.Length - Pieces.Length - 1 - ".prefab".Length);
                     list.Add(new Found { id = "Pieces/" + rel, name = Pretty(Path.GetFileNameWithoutExtension(path)), path = path, category = c, prefab = prefab });
                 }

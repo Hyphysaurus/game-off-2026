@@ -5051,3 +5051,55 @@
     playroom, along the hallway's south side, the corner west of the downstairs): brick and roof, no colliders.
   - Built by the grounds maker (commit 8bb0185); the front door and pet flap (staged in `connect`) stay parked.
     **NOT PLAYED.**
+- **D-0284 (30 Nov 2026, 03:1x) The house shell keeps clear of what runs through the house.** His 02:45 play drove the
+  Stairway Run (5:54 to 6:48) and his words after: "the raceway has some areas that collide without clear visibility
+  (notably up the stairway) and ... a few segments with brick walls (although I can drive through them)".
+  - **Cause:** shell faces stood across the track. The skirts under the upper rooms (D-0279) cross the tunnel where it
+    runs under the bedroom and the hallway (the bedroom's east edge at x 130, the hallway's north and south edges at
+    z -140 and -160...): brick faces with no collider inside the tunnel. D-0281 added two more of mine: the roof hood's
+    west face at x 462, across the top of the stairs (it hid the mouse hole and the turn behind it, and its roof shaded
+    the stair top), and the veranda's west fascia at x 135, across the tunnel inside the slab.
+  - **The rule** (`HouseShellSettings` > Kept Clear; `HouseShellBuilder.Clearing`): every piece under Keep Clear (the
+    Stairway Run's `Track`) gets a box, Clear Side 1.5 wider and Clear Height 9 taller (the tunnel's inside and its
+    roof); a wall or a roof of the shell that would cross a box is laid in the pieces left round it (HouseTiles.Subtract).
+    Skirts, covers, the tall end's skins and the roofs all go through it. In Greybox: 66 pieces boxed, 12 faces cut round them
+    (319 skirt faces and 115 roof tiles now).
+  - **Data:** the roof hood starts at x 486 (behind the mouse hole's own wall), no longer over the stair top; the
+    veranda's Back is South and West (its west end meets the bedroom's overhang: no fascia), and the fascia already in
+    the scene was taken out.
+  - Landed headless (the editor was closed after his play): commit 115055b. **NOT PLAYED.**
+- **D-0285 (30 Nov 2026, 03:1x) The house wears its own grade.** His "im noticing a difference in the lighting as well, it
+  doesnt appear to be as processed as before.. how come?"
+  - **How come:** the house's light is what it was before Gaia (House.asset matches Greybox at ec2e35f: same trilight
+    ambient, intensity and reflections), under the project's default look (cfb6c20, 21 Nov: neutral tonemapping, bloom
+    0.35, +12 saturation, a warm filter, vignette 0.18). Gaia's setup (29 Nov 13:01) put one global volume over the whole
+    scene with a much heavier grade (bloom 5, ACES, +0.25 exposure, white balance +10, saturation 0, no vignette) next to
+    its sky, clouds and fog. For a day that grade lay over the house too. The atmosphere zones (D-0278) fade that volume
+    out indoors, as its sky and fog must not be there, and the grade went with it.
+  - **The fix:** a place's grade is its own data: `AtmosphereProfile` > Grade (a VolumeProfile). The zones' maker hangs
+    it on a global volume "Grade: House" (priority over the garden's volumes) listed by every House zone, so the
+    director fades it with the house's share. `Data/Atmosphere/House_Grade.asset` is made once from the garden volume's
+    post-processing (the render pipeline's own overrides only: Bloom, ColorAdjustments, Tonemapping, Vignette,
+    WhiteBalance), so indoors looks as it did under Gaia's volume, and outdoors is unchanged. Tune the house there;
+    empty the slot for the 21 Nov look.
+  - **NOT PLAYED.**
+- **D-0286 (30 Nov 2026, 03:1x) A way back up the hallway's flat zone.** His "FLAT ZONE SHOULD ALLLOW A WAY BACK UIP ITS
+  INITIAL ROUTE TO CLIMB UP AND TRY TO GET ALL shift LETTRERS". In the 02:45 play he rode the ropes twice, dropped to the
+  floor, walked back west at 5:37 and met the books' east face: 12.1 high, a toy jumps 2, and the ropes' low ends hung 6
+  over the floor on purpose. The letters H, I and F (y 10.9 along the ropes) and S (over the book steps) could not be
+  tried again.
+  - **The change:** the first rope, Rope_HallBooks (x 25, tied at the ceiling, y 14), is 11 long instead of 8: its low end
+    hangs 3 over the floor at the foot of the books, inside a jumping toy's catch (hands 3.4 up plus Catch Reach 1). Catch
+    it, climb (Shift), and the rope row and the book top are back in reach. `RopePieces.HallRopeLengths` { 11, 8, 8, 5 }
+    and the rope in the scene set to match (the maker was not re-run: it moves the ropes to the scene's top level).
+    A grab still settles at Hang Hold, so walking off the books onto it plays as before. **NOT PLAYED.**
+- **D-0287 (30 Nov 2026, 03:1x) The pickup card in the pixel look; a loose flashlight glows in its own colours.**
+  - His "need to fix the card appearance" (the "PAPER PLANE / Pick up to glide" box): `Interaction/PickupGuide.cs` built
+    a plain dark box with both lines in one pale yellow size, outside the HUD's pixel look (D-0243). With PixelKit on
+    it is now the tip card: the cyan frame, the name in bold cream capitals, the hint under it in lilac, the frame fitted
+    to the words, a cyan notch pointing down at the thing. The plain box stays for the look off.
+  - His "why is our flashlight gold?": `Interaction/PickupCue.cs` gave every part of a loose flashlight one flat gold
+    glow (0.24, 0.19, 0.09) so it can be found in the dark; on the metal body (metallic 0.89) that glow was all that
+    showed. Now each part glows faintly in its own colours (its texture as the glow, 0.28 strong); a part that glows
+    already (the lens) is left alone; the paper plane keeps its paper floor.
+  - **NOT PLAYED.**

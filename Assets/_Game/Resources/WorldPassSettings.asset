@@ -44,7 +44,7 @@ MonoBehaviour:
   - label: Playroom_FoamFinger
     piece: FoamFingerPickup
     at: {x: 522, y: 0, z: -78}
-    search: 6
+    search: 60
     scale: 14
     facing: 200
     kid: 1

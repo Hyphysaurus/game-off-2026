@@ -5423,4 +5423,5 @@
 - All of it: `Debug/WorldPassLander.cs` (Shift Jam > World Pass > Land (D-0307..D-0312); batch
   `-executeMethod ShiftJam.WorldPassLander.Land`), everything under "World Pass (D-0307)" at Greybox's top, replaced
   whole each run. Compiled outside Unity both ways (editor and built game): 0 errors. **NOT LANDED, NOT PLAYED.**
-  - Landed 30 Nov 14:3x in batch (113 s, exit 0, scene saved, no trailing zeros). NOT landed: Playroom_FoamFinger (no clear ground at (522, 0, -78)) and the fog patch "Tunnel east leg" (no floor under (85, -26, -180)). Scene backup: Dev/_backups/shiftjam-worldpass-2026-11-30.
+  - Landed 30 Nov 14:0x in batch (113 s, exit 0, scene saved, no trailing zeros). NOT landed: Playroom_FoamFinger (no clear ground at (522, 0, -78)) and the fog patch "Tunnel east leg" (no floor under (85, -26, -180)). Scene backup: Dev/_backups/shiftjam-worldpass-2026-11-30.
+  - 30 Nov 14:1x, his "fold the rest in": the lander run again with the Foam Finger's search 6 -> 60 (landed at (511.9, 0, -73.1), by the army fort) and the fog "Tunnel east leg" moved to the flat stretch before the climb ((41, -26, -180), 40 x 10). All 6 stands and 9 fog patches now. The Stairway Run's 6 crests (0.20-0.32 over the chord) stay: a collider can only fill a dip, so a crest needs its track pieces rebuilt (after the jam).

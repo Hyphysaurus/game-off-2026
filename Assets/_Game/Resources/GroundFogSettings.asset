@@ -59,8 +59,8 @@ MonoBehaviour:
   - name: Tunnel east leg
     anchor: 
     anchorShare: 0.85
-    centre: {x: 85, y: -26, z: -180}
-    size: {x: 100, y: 10}
+    centre: {x: 41, y: -26, z: -180}
+    size: {x: 40, y: 10}
     fixedFloor: 0
     height: 1.6
     density: 0.8

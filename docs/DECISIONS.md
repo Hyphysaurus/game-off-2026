@@ -5103,3 +5103,29 @@
     showed. Now each part glows faintly in its own colours (its texture as the glow, 0.28 strong); a part that glows
     already (the lens) is left alone; the paper plane keeps its paper floor.
   - **NOT PLAYED.**
+- **D-0288 (30 Nov 2026, 08:2x) Porch pots sized to fit, clear of the posts; the veranda faces north again.** His "they're
+  just scene decoration, I moved them since they were clipping into the pillars" (he had dragged the four pots 390–530
+  units off the porches, out onto the lawn). The cause: the pack's "flower pots" (`TSP_Exterior_Flower_Pot_01A/B`) are
+  low square planters (mesh 1.8 x 0.76 x 1.8); sized by Height 30–38 they came out ~85 across, ~100–126 turned at a
+  random angle, on porches 62 and 75 deep, a fixed 27 in from the corners.
+  - **The change** (`Debug/Grounds/GroundsPorch.cs`, `Data/GaiaYardSettings.cs`): pots sized by Porch Pot Width (40; 0 =
+    by Height), turned square to the porch (a random quarter turn), then measured and stood in from the front and side
+    edges by post width + 1 + their own half-width + Porch Pot Clearance (4), never into the house wall. `PotSpot` /
+    `PotRadius` are public for one-off moves.
+  - **Found on the way:** since D-0284 the veranda's back is South | West, and the facing was compared as one side, so
+    the veranda read as facing west (both its pots fell on one spot; its bench would have on a re-run). `Outward` now
+    reads the flags, the house side first.
+  - **In the scene** (one batch, Land Grounds not re-run): the four pots resized and moved, nothing else: Bedroom Porch
+    (-99, 169) and (99, 169), Veranda (171, 88) and (509, 88), all at deck height, at least 13.9 from the nearest post.
+    His far-out spots are gone (his word: decoration only). **NOT PLAYED.** Other pot looks in the library if he prefers
+    round pots: `TSP_Plant_Pot_01A..03B` (same Toon Suburban pack).
+- **D-0289 (30 Nov 2026, 08:2x) The garden step finishes on arrival.** His 02:45 play: he reached the garden as the kid
+  (the playroom sill, without the wardrobe) and the card kept saying "Go into the hole under the wardrobe" until the
+  window Goal; the log shows "zone 'window' visited", "arrival card 'garden'", then the 45 s nudge on 'wardrobe'.
+  'sill' ("Out the window") finished only on claiming CP_landing, which his route missed.
+  - **The change:** a new rule kind at the END of `ObjectiveEvent`, **Zone Entered** (objects = zone ids from the set's
+    Zones), heard in `Objectives.TrackZones` when the player comes into a zone; the latest matching step first, as for
+    the others. `ObjectiveSet.asset`: step 'sill' and star 'sill' ("Out in the garden") also finish on Zone Entered
+    'garden' (Greybox); the CP_landing rule stays. The objectives maker reports the zone ids it checks.
+  - **Checked:** compiles; the asset has both rules. Batch runs do not count objectives (Live is off), so it is **NOT
+    PLAYED**: drop or glide into the garden any way and the card should read "Climb back up to the bedroom window".

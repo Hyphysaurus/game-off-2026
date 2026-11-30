@@ -176,6 +176,15 @@ namespace ShiftJam
                     log.AppendLine($"  {(r > 0 ? "or " : "")}{rule.when} in {where}: heard in code ({Heard(rule.when)}); {InBuild(rule.scene)}.");
                     continue;
                 }
+                if (rule.when == ObjectiveEvent.ZoneEntered)
+                {
+                    ChartZone[] zones = ObjectiveSet.Load().zones ?? new ChartZone[0];
+                    log.AppendLine($"  {(r > 0 ? "or " : "")}ZoneEntered in {where}: heard in code (Objectives.TrackZones):");
+                    if (objects.Length == 0) log.AppendLine("    NO ZONE listed: it can never fire.");
+                    foreach (string zoneId in objects)
+                        log.AppendLine(System.Array.Exists(zones, z => z != null && z.id == zoneId?.Trim()) ? $"    zone '{zoneId}': on the set's Zones" : $"    zone '{zoneId}': NOT on the set's Zones: it can never fire");
+                    continue;
+                }
                 bool here = string.IsNullOrEmpty(rule.scene) || rule.scene == scene.name;
                 bool hook = ObjectiveSet.IsHook(rule.when);
                 int need = rule.needed <= 0 ? objects.Length : Mathf.Min(rule.needed, objects.Length);

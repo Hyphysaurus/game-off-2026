@@ -65,6 +65,8 @@ namespace ShiftJam
         [Min(1f)] public float porchRailHeight = 45f;
         [Tooltip("A bench against a porch's back.")] public Piece porchBench = new Piece { height = new Vector2(48f, 48f) };
         [Tooltip("Flower pots by a porch's front corners.")] public Piece porchPot = new Piece { height = new Vector2(30f, 38f) };
+        [Tooltip("A pot's width across (its widest side), which sizes it instead of Height: the pack's flower pots are low square planters (1.8 wide, 0.76 high), so sized by height they came out ~85 across and stood into the posts (30 Nov). 0: by Height.")] [Min(0f)] public float porchPotWidth = 40f;
+        [Tooltip("Gap kept between a pot's widest point and the posts (and the porch's open edges): each pot is measured once placed and moved in by its own size plus this.")] [Min(0f)] public float porchPotClearance = 4f;
         [Tooltip("Plain colours (URP Lit, made once in Art/Garden/Materials): a deck's boards, a porch ceiling's pale blue, the fascia's white.")] public Color porchDeck = new Color(0.6f, 0.43f, 0.29f), porchCeiling = new Color(0.74f, 0.87f, 0.9f), porchFascia = new Color(0.95f, 0.94f, 0.9f);
 
         [Header("Look")]

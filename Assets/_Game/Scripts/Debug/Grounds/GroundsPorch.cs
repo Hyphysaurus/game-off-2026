@@ -219,7 +219,7 @@ namespace ShiftJam
         private static string Dress(GroundsKit k, Transform parent, GroundsLayout.Porch p, Rect f, float floor)
         {
             Sides back = p.back;
-            Vector2 outward = back == Sides.South ? Vector2.up : back == Sides.North ? Vector2.down : back == Sides.West ? Vector2.right : Vector2.left;
+            Vector2 outward = Outward(back);
             // The pack's bench seats face its +x (its back leans to -x): turned so +x points out of the porch.
             float yaw = outward == Vector2.up ? -90f : outward == Vector2.down ? 90f : outward == Vector2.right ? 0f : 180f;
             bool alongX = outward.y != 0f;
@@ -228,14 +228,52 @@ namespace ShiftJam
                 : new Vector2((outward.x > 0f ? f.xMin : f.xMax) + outward.x * 22f, Mathf.Lerp(f.yMin, f.yMax, 0.33f));
             GameObject bench = k.Put(k.kit.porchBench, parent, benchAt.x, benchAt.y, 0f, yaw, 0f, floor);
             int pots = 0;
-            float inset = k.kit.porchPostWidth + 16f;
-            Vector2 front = alongX ? new Vector2(0f, outward.y > 0f ? f.yMax - inset : f.yMin + inset) : new Vector2(outward.x > 0f ? f.xMax - inset : f.xMin + inset, 0f);
-            foreach (float t in new[] { 0f, 1f })
+            foreach (int corner in new[] { 0, 1 })
             {
-                Vector2 at = alongX ? new Vector2(Mathf.Lerp(f.xMin + inset, f.xMax - inset, t), front.y) : new Vector2(front.x, Mathf.Lerp(f.yMin + inset, f.yMax - inset, t));
-                if (k.Put(k.kit.porchPot, parent, at.x, at.y, 0f, k.Range(0f, 360f), 0f, floor) != null) pots++;
+                // Placed first, then measured and moved: how far in it stands depends on its own size (30 Nov: a fixed
+                // inset stood the wider pots into the corner posts). Turned square to the porch (a quarter turn picked
+                // at random): a square planter turned 45 degrees stands half as wide again.
+                float potYaw = Mathf.Min(3f, Mathf.Floor(k.Range(0f, 4f))) * 90f;
+                GameObject g = k.Put(k.kit.porchPot, parent, f.center.x, f.center.y, 0f, potYaw, k.kit.porchPotWidth, floor);
+                if (g == null) continue;
+                Vector2 at = PotSpot(p, k.kit.porchPostWidth, PotRadius(g), k.kit.porchPotClearance, corner);
+                k.Seat(g, at.x, at.y, 0f, floor);
+                pots++;
             }
             return $", {(bench != null ? "a bench" : "no bench (kit > Porch Bench is empty)")}, {pots} pot(s)";
+        }
+
+        /// <summary>The way a porch faces, away from its back: the house side (south or north) counts first, so a porch
+        /// whose back is two sides (the veranda: South and West, its west end against the bedroom's overhang) still faces
+        /// north. 30 Nov: compared as one side only, South | West read as East and the veranda's pots and bench faced west.</summary>
+        private static Vector2 Outward(Sides back) =>
+            (back & Sides.South) != 0 ? Vector2.up : (back & Sides.North) != 0 ? Vector2.down : (back & Sides.West) != 0 ? Vector2.right : Vector2.left;
+
+        /// <summary>Half a pot's widest side across the ground (flowers and leaves included).</summary>
+        public static float PotRadius(GameObject pot)
+        {
+            Bounds b = GroundsKit.BoundsOf(pot);
+            return Mathf.Max(b.extents.x, b.extents.z);
+        }
+
+        /// <summary>Where a porch's pot stands (corner 0: the low end of its front, 1: the high end): in from the front
+        /// edge and the side edge by the posts' depth (they stand Post Width + 1 in), its own radius and the clearance, so
+        /// it clears every post whatever its size. On a porch too shallow for that it stays clear of the house wall at
+        /// its back first (halfway back at the least).</summary>
+        public static Vector2 PotSpot(GroundsLayout.Porch p, float postWidth, float radius, float clearance, int corner)
+        {
+            Rect f = Footprint(p);
+            Sides back = p.back;
+            Vector2 outward = Outward(back);
+            bool alongX = outward.y != 0f;
+            float inset = postWidth + 1f + radius + clearance;
+            float depth = alongX ? f.height : f.width, length = alongX ? f.width : f.height;
+            float fromFront = Mathf.Min(inset, Mathf.Max(depth - radius - clearance, depth * 0.5f));
+            float fromSide = Mathf.Min(inset, length * 0.5f);
+            float along = corner == 0 ? (alongX ? f.xMin : f.yMin) + fromSide : (alongX ? f.xMax : f.yMax) - fromSide;
+            return alongX
+                ? new Vector2(along, outward.y > 0f ? f.yMax - fromFront : f.yMin + fromFront)
+                : new Vector2(outward.x > 0f ? f.xMax - fromFront : f.xMin + fromFront, along);
         }
 
         private static Material Roof(GroundsKit k)

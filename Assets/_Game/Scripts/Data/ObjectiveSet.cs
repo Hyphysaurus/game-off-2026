@@ -56,6 +56,10 @@ namespace ShiftJam
         GateOpened,
         /// <summary>The local player completed a growth, including a carried shift.</summary>
         PlayerGrew,
+        /// <summary>In code: this PC's player came into a chart zone (Objectives.TrackZones, D-0224). The objects are zone
+        /// ids from the set's Zones (garden, window), not scene paths. 30 Nov: a step whose place can be reached more than
+        /// one way (the garden: a glide, a drop, a jump) finishes on arrival, not only at one checkpoint.</summary>
+        ZoneEntered,
     }
 
     /// <summary>One way a step or star is done (D-0220): an event, the objects it must name, the scene it happens in.</summary>

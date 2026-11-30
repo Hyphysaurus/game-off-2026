@@ -168,6 +168,11 @@ MonoBehaviour:
       - Environment/Zones/R0_Outside/Garden Gameplay/CP_landing
       scene: Greybox
       needed: 1
+    - when: 20
+      objects:
+      - garden
+      scene: Greybox
+      needed: 1
     room: Window
   - id: window-home
     text: Climb back up to the bedroom window
@@ -299,6 +304,11 @@ MonoBehaviour:
     - when: 3
       objects:
       - Environment/Zones/R0_Outside/Garden Gameplay/CP_landing
+      scene: Greybox
+      needed: 1
+    - when: 20
+      objects:
+      - garden
       scene: Greybox
       needed: 1
   - id: lost-toy

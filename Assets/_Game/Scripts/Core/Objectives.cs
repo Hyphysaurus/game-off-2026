@@ -529,6 +529,33 @@ namespace ShiftJam
                 Debug.Log("Objectives: zone '" + _set.zones[found].id + "' visited");
             }
             ZoneEntered?.Invoke(found);
+            HeardZone(_set.zones[found].id, scene.name);
+        }
+
+        /// <summary>The player came into zone <paramref name="zoneId"/>: every step and star with a Zone Entered rule
+        /// naming that id (in that scene, or any) is done; the latest step first, as Heard does.</summary>
+        private static void HeardZone(string zoneId, string sceneName)
+        {
+            if (string.IsNullOrEmpty(zoneId)) return;
+            for (int i = _stepRules.Length - 1; i >= 0; i--)
+            {
+                if (_stepDone[i] || !MatchesZone(_stepRules[i], zoneId, sceneName)) continue;
+                MarkStep(_set.steps[i].id);
+                break;
+            }
+            for (int i = 0; i < _starRules.Length; i++)
+                if (!_starHeld[i] && MatchesZone(_starRules[i], zoneId, sceneName)) AwardStar(_set.stars[i].id);
+        }
+
+        private static bool MatchesZone(Compiled[] rules, string zoneId, string sceneName)
+        {
+            foreach (Compiled c in rules)
+            {
+                if (c.when != ObjectiveEvent.ZoneEntered || (c.scene.Length > 0 && c.scene != sceneName)) continue;
+                foreach (string[] path in c.paths)
+                    if (path.Length == 1 && path[0] == zoneId) return true;
+            }
+            return false;
         }
 
         /// <summary>A new scene: its whole-scene zone, whether it has zone boxes, and the zone it starts in.</summary>

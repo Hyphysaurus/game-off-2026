@@ -15,6 +15,7 @@ namespace ShiftJam
     /// rooms' outer edges (from the ground floor's roof, or from the ground where nothing is below, up to the room's floor)
     /// and a roof on each room at its ceiling's height. One-sided meshes facing outward, no colliders, world-scaled texture
     /// so the brick matches the walls. Made again from nothing each run under the house root's "House Shell (D-0279)".
+    /// The house is read through HouseTiles, the same reader the nets under the overhangs (D-0282) use.
     /// Menu: Shift Jam > House > Land House Shell (D-0279); marked changed, not saved.
     /// </summary>
     public static class HouseShellBuilder
@@ -22,8 +23,6 @@ namespace ShiftJam
         private const string Tag = "[HouseShell]";
         private const string RootName = "House Shell (D-0279)";
         private const string MaterialFolder = "Assets/_Game/Data/House";
-
-        private struct Tile { public Rect rect; public float bottom; }
 
         [MenuItem("Shift Jam/House/Land House Shell (D-0279)")]
         public static void LandMenu() => Debug.Log(Land(SceneManager.GetActiveScene()));
@@ -43,39 +42,17 @@ namespace ShiftJam
             Transform old = house.Find(RootName);
             if (old != null) Object.DestroyImmediate(old.gameObject);
 
-            var upper = new List<Tile>();
-            var groundFloors = new List<Rect>();
-            float groundTop = float.MinValue;
+            HouseTiles tiles = HouseTiles.Read(house, s);
             var roofQuads = new List<Vector3[]>();
-            foreach (Transform room in house)
-            {
-                if (System.Array.IndexOf(s.notRooms, room.name) >= 0) continue;
-                bool isGround = room.name == s.groundFloor, roofed = System.Array.IndexOf(s.noRoof, room.name) < 0;
-                int floors = 0, ceilings = 0;
-                foreach (Renderer rd in room.GetComponentsInChildren<Renderer>(false))
-                {
-                    if (rd is ParticleSystemRenderer) continue;
-                    Bounds bb = rd.bounds;
-                    var rect = Rect.MinMaxRect(bb.min.x, bb.min.z, bb.max.x, bb.max.z);
-                    if (rd.name.StartsWith("Floor"))
-                    {
-                        floors++;
-                        if (isGround) groundFloors.Add(rect); else upper.Add(new Tile { rect = rect, bottom = bb.min.y });
-                    }
-                    else if (rd.name.StartsWith("Ceiling"))
-                    {
-                        ceilings++;
-                        if (isGround) groundTop = Mathf.Max(groundTop, bb.max.y);
-                        if (roofed) roofQuads.Add(Flat(rect, bb.max.y + s.roofLift));
-                    }
-                }
-                b.AppendLine($"{Tag} {room.name}: {floors} floor tiles, {ceilings} ceiling tiles{(roofed ? "" : " (no roof: its own tall parts)")}.");
-            }
-            if (groundFloors.Count == 0) return b + $"{Tag} NOT landed: no floor tiles in the ground floor room \"{s.groundFloor}\".";
+            foreach (HouseTiles.Tile c in tiles.ceilings) if (tiles.Roofed(c.room)) roofQuads.Add(Flat(c.rect, c.top + s.roofLift));
+            foreach (HouseTiles.RoomCount c in tiles.rooms)
+                b.AppendLine($"{Tag} {c.name}: {c.floors} floor tiles, {c.ceilings} ceiling tiles{(c.roofed ? "" : " (no roof: its own tall parts)")}.");
+            if (tiles.groundFloors.Count == 0) return b + $"{Tag} NOT landed: no floor tiles in the ground floor room \"{s.groundFloor}\".";
+            float groundTop = tiles.groundTop;
 
             var skirtQuads = new List<Vector3[]>();
             float step = Mathf.Max(1f, s.skirtStep);
-            foreach (Tile t in upper)
+            foreach (HouseTiles.Tile t in tiles.upper)
                 foreach (Edge e in Edges(t.rect))
                 {
                     float length = Vector2.Distance(e.a, e.b);
@@ -84,8 +61,8 @@ namespace ShiftJam
                     {
                         Vector2 p0 = Vector2.Lerp(e.a, e.b, i / (float)pieces), p1 = Vector2.Lerp(e.a, e.b, (i + 1) / (float)pieces);
                         Vector2 mid = (p0 + p1) * 0.5f;
-                        if (FloorAt(upper, mid + e.outward * 1f, t.bottom)) continue;   // another floor beside it: inside the house
-                        float baseY = Inside(groundFloors, mid - e.outward * 0.5f) ? groundTop : ground;
+                        if (tiles.UpperFloorAt(mid + e.outward * 1f, t.bottom)) continue;   // another floor beside it: inside the house
+                        float baseY = tiles.OverGround(mid - e.outward * 0.5f) ? groundTop : ground;
                         if (baseY >= t.bottom - 0.01f) continue;
                         skirtQuads.Add(Wall(p0, p1, baseY, t.bottom, e.outward));
                     }
@@ -96,21 +73,8 @@ namespace ShiftJam
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
             Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false);
             EditorSceneManager.MarkSceneDirty(scene);
-            b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
+            b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
             return b.ToString();
-        }
-
-        /// <summary>An upper floor tile at about that height holds this point.</summary>
-        private static bool FloorAt(List<Tile> tiles, Vector2 p, float bottom)
-        {
-            foreach (Tile u in tiles) if (Mathf.Abs(u.bottom - bottom) < 8f && u.rect.Contains(p)) return true;
-            return false;
-        }
-
-        private static bool Inside(List<Rect> rects, Vector2 p)
-        {
-            foreach (Rect r in rects) if (r.Contains(p)) return true;
-            return false;
         }
 
         private struct Edge { public Vector2 a, b, outward; }

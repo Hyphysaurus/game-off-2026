@@ -69,7 +69,7 @@ namespace ShiftJam
             if (houseRoot != null)
                 foreach (Transform room in houseRoot)
                 {
-                    if (System.Array.IndexOf(shell.notRooms, room.name) >= 0 || room.name.StartsWith("House Shell")) continue;
+                    if (!HouseTiles.IsRoom(room, shell)) continue;   // the outside, the rides and the makers' own roots
                     bool any = false; Bounds all = default;
                     foreach (Renderer r in room.GetComponentsInChildren<Renderer>(false))
                     {

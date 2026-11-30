@@ -19,7 +19,8 @@ namespace ShiftJam
     /// The gameplay pieces of the garden (the window's opening, the sill checkpoint, the spare plane, the landing / pond /
     /// fence checkpoints, the Goal, the garden's arrival box) live under R0_Outside/Garden Gameplay and are never remade:
     /// this only moves them to the layout's places (each keeping its height above the ground). Then it brings the house
-    /// shell, the house and garden atmospheres and the mountain backdrop up to date, as each depends on the ground.
+    /// shell, the nets under its overhangs (D-0282), the house and garden atmospheres and the mountain backdrop up to
+    /// date, as each depends on the ground.
     /// </summary>
     public static class GroundsBuilder
     {
@@ -82,6 +83,7 @@ namespace ShiftJam
             AssetDatabase.SaveAssets();
             EditorSceneManager.MarkSceneDirty(scene);
             b.Append(HouseShellBuilder.Land(scene));
+            b.Append(HouseNetsBuilder.Land(scene));
             b.Append(AtmosphereWiring.Land(scene));
             b.Append(BackdropBuilder.Land(scene));
             return b.ToString();
@@ -97,7 +99,7 @@ namespace ShiftJam
             if (houseRoot == null) return rects;
             foreach (Transform room in houseRoot)
             {
-                if (System.Array.IndexOf(shell.notRooms, room.name) >= 0 || room.name.StartsWith("House Shell")) continue;
+                if (!HouseTiles.IsRoom(room, shell)) continue;   // the outside, the rides and the makers' own roots
                 bool any = false; Bounds all = default;
                 foreach (Renderer r in room.GetComponentsInChildren<Renderer>(false))
                 {

@@ -27,7 +27,9 @@ namespace ShiftJam
     /// put inside (a respawn, a portal, the console: a move longer than Walked Most in a frame). Once taken, a player
     /// stays the zone's until its body leaves the box or it goes out through the exit: a respawn that lands inside keeps
     /// it; first person, Build Mode, a car, or (Toy Only) the wrong size or a shift let it go only while they last, and
-    /// it is taken back once it fits again. A pause holds everything as it is. Whether the body is in the box is tested
+    /// it is taken back once it fits again. A toy that walks in IN first person (as the rule above allows) is put in third
+    /// person and taken, and gets first person back when the zone lets it go (D-0212 update, 30 Nov). A pause holds
+    /// everything as it is. Whether the body is in the box is tested
     /// every frame (no trigger events).
     /// DONE (per save slot, in SaveGame's seen list: "flat:FlatZone_Hall:done" for the hallway, so Continue and a
     /// respawn keep it and New Game clears it) is set when a held player goes out through the exit; walking out of the
@@ -132,6 +134,7 @@ namespace ShiftJam
             public Vector3 drawAt; // the grip point it set this frame (only that one is taken back)
             public float drawYaw;  // the way it faces while drawn in
             public bool gaveUp;    // blocked with no spot on the lane: the old way until it is on the lane or taken again
+            public bool firstPersonAfter;   // it walked in in first person: the zone put it in third person to take it, and gives first person back when it lets go
         }
 
         /// <summary>One thing the cutaway hides, and how: its own shadow setting (read at the moment of the cut) is put back.</summary>
@@ -365,8 +368,10 @@ namespace ShiftJam
                 else if (!r.admitted && r.hasLast && WouldTake(r.last, middle, _done, now <= r.invitedUntil, r.motor.Scale)) r.admitted = true;
                 r.last = middle; r.hasLast = true;
                 bool fits = r.admitted && Fits(r);
+                if (!fits && r.admitted && !r.inside) HandOutOfFirstPerson(r);   // taken next frame, in third person
                 if (fits && !r.inside) Take(r);
                 else if (!fits && r.inside) Release(r, true);
+                if (r.firstPersonAfter && !r.inside && !r.admitted) GiveFirstPersonBack(r);
                 if (r.inside) { any = true; Keep(r); OntoLane(r); }
                 // Let go: the wall stays cut until this camera is back off the rail's side (it is outside the wall for
                 // most of the swing back). A camera that is switched off (first person, a menu) is not waited for.
@@ -417,6 +422,30 @@ namespace ShiftJam
             if (GameMode.Current != GameMode.Mode.Play) return false;     // first person is a free look: no rail, no hold
             if (toyOnly && r.shifter != null && (r.shifter.Size != ShiftSize.Toy || r.shifter.Shifting)) return false;
             return true;
+        }
+
+        /// <summary>A player that walked in as the take rule allows but is in first person (D-0212's known edge, his 29 Nov
+        /// play: first person went through the hallway in 3D) is put in third person, so the zone takes it next frame like
+        /// any other. Only this rider's own first person, and only when the rest fits (toy size, not shifting): a kid that
+        /// walks in keeps its view.</summary>
+        private void HandOutOfFirstPerson(Rider r)
+        {
+            if (GameMode.Current != GameMode.Mode.FirstPerson || r.motor == null) return;
+            FirstPersonMode fp = FirstPersonMode.Active;
+            if (fp == null || !ReferenceEquals(fp.gameObject, r.motor.gameObject)) return;
+            if (toyOnly && r.shifter != null && (r.shifter.Size != ShiftSize.Toy || r.shifter.Shifting)) return;
+            r.firstPersonAfter = true;
+            GameMode.Set(GameMode.Mode.Play);
+        }
+
+        /// <summary>The zone has let go of a player it took out of first person (it walked out, or went out through the
+        /// exit): first person comes back. Only from Play (a car seat, Build Mode or a menu that came in between keeps its
+        /// own mode), and only while the zone holds no one else: the mode is the whole game's, and first person lets every
+        /// held player go (OnModeChanged), so a party member still on the lane keeps its side view.</summary>
+        private void GiveFirstPersonBack(Rider r)
+        {
+            r.firstPersonAfter = false;
+            if (GameMode.Current == GameMode.Mode.Play && r.motor != null && r.motor.isActiveAndEnabled && !AnyInside) GameMode.Set(GameMode.Mode.FirstPerson);
         }
 
         /// <summary>The body's middle (the capsule's own, so a crouch counts).</summary>

@@ -17,6 +17,7 @@ MonoBehaviour:
   bermHeight: 35
   hillHeight: 140
   lawnBumps: 0.8
+  edgeLift: 20
   heightmapResolution: 513
   textureTile: 90
   layers:

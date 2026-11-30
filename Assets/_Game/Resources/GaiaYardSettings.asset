@@ -14,9 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GaiaYardSettings
   ground: {fileID: 15600000, guid: e814472de46218b46849a5e70e206cd5, type: 2}
   groundY: -160.3
-  yardX: {x: 280, y: 680}
-  yardZ: {x: 72, y: 560}
-  margin: 200
   bermHeight: 35
   hillHeight: 140
   lawnBumps: 0.8
@@ -27,14 +24,8 @@ MonoBehaviour:
   - {fileID: 8574412962073106934, guid: f257ebdd20f8c4340973addd8b26afab, type: 2}
   - {fileID: 8574412962073106934, guid: 273555fa4cab85c4e9ef06b93af5c5eb, type: 2}
   - {fileID: 8574412962073106934, guid: ebc6ae34b2f2bcf4f9da1eb47a85e30d, type: 2}
-  landing: {x: 480, y: 160}
-  pond: {x: 365, y: 330}
-  pondRadius: 50
-  pondDepth: 12
-  picnic: {x: 590, y: 240}
-  clothesFrom: {x: 520, y: 455}
-  clothesTo: {x: 650, y: 455}
-  gateWidth: 70
+  - {fileID: 8574412962073106934, guid: d8de2f02f4d63664fbaf185c094e9946, type: 2}
+  - {fileID: 8574412962073106934, guid: 2cda78494c73d5e48897311d48334f4e, type: 2}
   trees:
     prefabs:
     - {fileID: 1238538692241297931, guid: dc4b49ba209f63341969726f37f99ed9, type: 3}
@@ -123,14 +114,47 @@ MonoBehaviour:
     prefabs:
     - {fileID: 2572049316255357064, guid: 5062d117c845e2d4cb71b7d2c03cef9c, type: 3}
     height: {x: 95, y: 95}
-  treeCount: 16
-  bushCount: 26
-  grassCount: 220
-  flowerCount: 60
-  reedCount: 18
-  lilyCount: 9
-  rockCount: 12
-  seed: 275
+  shed:
+    prefabs:
+    - {fileID: 1308322946319926945, guid: c621598dd113faf4682bc12a7c592b42, type: 3}
+    - {fileID: 1101635980321345974, guid: f502dd7c74e40674d94c867e51019e3a, type: 3}
+    height: {x: 125, y: 125}
+  swing:
+    prefabs:
+    - {fileID: 6464637959405741244, guid: 7c8076ecf0fdd0c4fb045bc2e885eccd, type: 3}
+    height: {x: 110, y: 110}
+  trampoline:
+    prefabs:
+    - {fileID: 656866990942909795, guid: daa895efa871dbe4193671b54ddff877, type: 3}
+    height: {x: 140, y: 140}
+  bedFlowers:
+    prefabs:
+    - {fileID: 3385293883237682374, guid: 5fea0b580f7f71c409ea295a9b8ab19b, type: 3}
+    - {fileID: 7991569545315756561, guid: 3e4aacacd5379384581cbbcee62311a5, type: 3}
+    - {fileID: 7224812390758565487, guid: ae68da086d1652c41b55d125f9381b77, type: 3}
+    - {fileID: 8233320376483315617, guid: d96b445a92da6fc4595f23ed67fdc422, type: 3}
+    - {fileID: 3058524053371603356, guid: e70f8aad3bf9c9c49bff2a36e3f210b4, type: 3}
+    - {fileID: 9220462421769726860, guid: af7b94239f6cf0d4bbfbd1afecc5d1e7, type: 3}
+    - {fileID: 7659101101940238839, guid: dd1246c02e67e7c41a7ecdf15ed4a7bc, type: 3}
+    - {fileID: 1212775430056635258, guid: d6f4e48b3e6d6884aa1465808366f43d, type: 3}
+    - {fileID: 6413627532423060845, guid: 938d2d17f90ae5c449523f048a7c9f10, type: 3}
+    - {fileID: 8904530796702226354, guid: 3e79980a80867e34db4d5f157e3d2b92, type: 3}
+    height: {x: 14, y: 22}
+  bedBushes:
+    prefabs:
+    - {fileID: 3443626255250016760, guid: df8e5e284fd16154f8312093c6310f81, type: 3}
+    - {fileID: 2149771049449920610, guid: 595f5eca079c9334e9c248680a3348cb, type: 3}
+    - {fileID: 6490491346398155316, guid: b1a5f6a42b3361645beb9457d27f8024, type: 3}
+    - {fileID: 5522324907791894135, guid: 5672c3f15c8e9bb4c9401ca32e4143c4, type: 3}
+    height: {x: 30, y: 45}
+  wheelbarrow:
+    prefabs:
+    - {fileID: 6772394680683186540, guid: 4cbcb77ea297f334bada7b8e4f667534, type: 3}
+    height: {x: 32, y: 32}
+  shovel:
+    prefabs:
+    - {fileID: 819540904005975586, guid: f0b410a8b6c69bc4cbf9332e92e3e52a, type: 3}
+    height: {x: 52, y: 52}
   blanket: {r: 0.82, g: 0.22, b: 0.2, a: 1}
   rope: {r: 0.92, g: 0.9, b: 0.84, a: 1}
   laundry:

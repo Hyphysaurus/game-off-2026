@@ -11,15 +11,17 @@ using UnityEngine.SceneManagement;
 namespace ShiftJam
 {
     /// <summary>
-    /// The house and the garden as two places (D-0278). Menu: Shift Jam > Atmosphere > Land House And Garden (D-0278), on
-    /// the open Greybox; marked changed, not saved (Ctrl+S keeps it). <see cref="Land"/> returns the report.
+    /// The house and the garden as places (D-0278; D-0280: the garden is the world, the house's rooms are boxes in it).
+    /// Menu: Shift Jam > Atmosphere > Land House And Garden (D-0278), on the open Greybox; marked changed, not saved.
+    /// <see cref="Land"/> returns the report.
     /// - Profiles under Data/Atmosphere, made once and never written again (change them by hand after): House = the house
     ///   as it was before Gaia (no fog, its dim warm ambient, the default sky, a view of 1000); Garden = the scene's sky,
     ///   ambient and fog as Gaia set them when this first ran, with the fog thinned so the mountains show and a view of 6000.
-    /// - Zones under the scene's "Atmosphere (D-0278)" (made again each run): House, Everywhere, priority 0, with the
-    ///   house's own sun (every directional light that is not the scene's Sun) switched on as before Gaia; Garden, the box
-    ///   over the yard and its hills (from GaiaYardSettings: it follows the yard when the yard grows), priority 10, with the
-    ///   scene's Sun (Gaia's) and the global volumes beside it.
+    /// - Zones under the scene's "Atmosphere (D-0278)" (made again each run): Garden, Everywhere, priority 0, with the
+    ///   scene's Sun (Gaia's) and the global volumes beside it; one House box over each room of the house (the rooms are
+    ///   the house shell's: HouseShellSettings > House Root, less Not Rooms), priority 10, with the house's own sun (every
+    ///   directional light that is not the scene's Sun) switched on as before Gaia. Inside any room it is the house; out
+    ///   in the garden, all round the house, it is the garden.
     /// - The scene's own lighting values are set to House's, so the editor shows the house as the game starts it.
     /// </summary>
     public static class AtmosphereWiring
@@ -27,8 +29,7 @@ namespace ShiftJam
         private const string Tag = "[Atmosphere]";
         private const string Folder = "Assets/_Game/Data/Atmosphere";
         private const string RootName = "Atmosphere (D-0278)";
-        private const string HouseRoot = "Environment/Zones", OutsideRoot = "Environment/Zones/R0_Outside";
-        private const float GardenPad = 20f, GardenBeyondGate = 130f;   // the box past the fence's sides, and past the back gate (its pen and Goal)
+        private const float RoomPad = 2f;
 
         [MenuItem("Shift Jam/Atmosphere/Land House And Garden (D-0278)")]
         public static void LandMenu() => Debug.Log(Land(SceneManager.GetActiveScene()));
@@ -36,8 +37,8 @@ namespace ShiftJam
         public static string Land(Scene scene)
         {
             var b = new StringBuilder();
-            var yard = AssetDatabase.LoadAssetAtPath<GaiaYardSettings>(GaiaYardSettings.AssetPath);
-            if (yard == null) return $"{Tag} NOT landed: no {GaiaYardSettings.AssetPath} (land the backyard first).";
+            var shell = AssetDatabase.LoadAssetAtPath<HouseShellSettings>(HouseShellSettings.AssetPath);
+            if (shell == null) return $"{Tag} NOT landed: no {HouseShellSettings.AssetPath} (it says which children of the house are its rooms).";
             Light sun = RenderSettings.sun;
             AtmosphereProfile house = HouseProfile(b), garden = GardenProfile(b);
 
@@ -46,7 +47,6 @@ namespace ShiftJam
             var holder = new GameObject(RootName);
             SceneManager.MoveGameObjectToScene(holder, scene);
 
-            // The house's own sun: every directional light that is not the scene's Sun, switched on as it was before Gaia.
             var houseLights = new List<Light>();
             var globalVolumes = new List<Volume>();
             foreach (GameObject root in scene.GetRootGameObjects())
@@ -62,39 +62,32 @@ namespace ShiftJam
                         if (v.isGlobal && v.transform.parent == sun.transform.parent) globalVolumes.Add(v);
             }
 
-            AtmosphereZone houseZone = Zone(holder.transform, "House", house, 0, true, Vector3.zero, Vector3.zero, houseLights.ToArray(), new Volume[0]);
-            // The garden: the fenced yard and a little more, from just past the house's furthest part over the yard (the
-            // back wall, the Stairway tunnel that pokes out of it), so no room of the house is ever lit as the garden.
-            float houseNorth = HouseNorthEdge(scene, yard.yardX.x - GardenPad, yard.yardX.y + GardenPad);
-            var min = new Vector3(yard.yardX.x - GardenPad, yard.groundY - 200f, Mathf.Max(yard.yardZ.x, houseNorth + 2f));
-            var max = new Vector3(yard.yardX.y + GardenPad, yard.groundY + 3000f, yard.yardZ.y + GardenBeyondGate);
-            b.AppendLine($"{Tag} the house reaches z {houseNorth:F0} over the yard: the garden starts at z {min.z:F0}.");
-            AtmosphereZone gardenZone = Zone(holder.transform, "Garden", garden, 10, false, (min + max) * 0.5f, max - min,
+            AtmosphereZone gardenZone = Zone(holder.transform, "Garden", garden, 0, true, Vector3.zero, Vector3.zero,
                 sun != null ? new[] { sun } : new Light[0], globalVolumes.ToArray());
-            b.AppendLine($"{Tag} zones: House (everywhere, priority 0, lights: {Names(houseZone.lights)}); Garden (x {min.x:F0}..{max.x:F0}, z {min.z:F0}..{max.z:F0}, priority 10, lights: {Names(gardenZone.lights)}, volumes: {gardenZone.volumes.Length}).");
+            var rooms = new List<string>();
+            Transform houseRoot = Objectives.Resolve(scene, shell.houseRoot);
+            if (houseRoot != null)
+                foreach (Transform room in houseRoot)
+                {
+                    if (System.Array.IndexOf(shell.notRooms, room.name) >= 0 || room.name.StartsWith("House Shell")) continue;
+                    bool any = false; Bounds all = default;
+                    foreach (Renderer r in room.GetComponentsInChildren<Renderer>(false))
+                    {
+                        if (r is ParticleSystemRenderer) continue;
+                        if (!any) { all = r.bounds; any = true; } else all.Encapsulate(r.bounds);
+                    }
+                    if (!any) continue;
+                    all.Expand(RoomPad * 2f);
+                    Zone(holder.transform, "House: " + room.name, house, 10, false, all.center, all.size, houseLights.ToArray(), new Volume[0]);
+                    rooms.Add(room.name);
+                }
+            b.AppendLine($"{Tag} zones: Garden everywhere (priority 0; lights {Names(gardenZone.lights)}, volumes {gardenZone.volumes.Length}); House boxes over {string.Join(", ", rooms)} (priority 10; lights {Names(houseLights.ToArray())}).");
             if (sun == null) b.AppendLine($"{Tag} WARNING the scene has no Sun (Lighting > Environment > Sun Source): the garden has no sun of its own.");
 
-            // The editor shows what the game starts with: the house.
             Write(house);
             b.AppendLine($"{Tag} the scene's lighting values are House's now (fog {RenderSettings.fog}, ambient {RenderSettings.ambientMode}).");
             EditorSceneManager.MarkSceneDirty(scene);
             return b.ToString();
-        }
-
-        /// <summary>The furthest the house's parts reach north (z) between <paramref name="x0"/> and <paramref name="x1"/>.</summary>
-        private static float HouseNorthEdge(Scene scene, float x0, float x1)
-        {
-            float edge = float.MinValue;
-            Transform house = Objectives.Resolve(scene, HouseRoot), outside = Objectives.Resolve(scene, OutsideRoot);
-            if (house == null) return edge;
-            foreach (Renderer r in house.GetComponentsInChildren<Renderer>(false))
-            {
-                if (r is ParticleSystemRenderer || (outside != null && r.transform.IsChildOf(outside))) continue;
-                Bounds bb = r.bounds;
-                if (bb.max.x < x0 || bb.min.x > x1) continue;
-                edge = Mathf.Max(edge, bb.max.z);
-            }
-            return edge;
         }
 
         private static AtmosphereZone Zone(Transform parent, string name, AtmosphereProfile profile, int priority, bool everywhere, Vector3 centre, Vector3 size, Light[] lights, Volume[] volumes)

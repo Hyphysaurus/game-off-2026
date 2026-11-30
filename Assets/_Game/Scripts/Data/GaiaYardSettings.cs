@@ -4,12 +4,12 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// The Gaia backyard (D-0275): the garden behind the house on the Gaia terrain, with a small pond, a picnic area and a
-    /// clothesline area. Every number and prefab the maker uses lives here (Shift Jam > House > Land Gaia Backyard makes
-    /// it again from nothing on each run). World units: the house is about 50 a metre, the toy stands about 2, the kid 63.
-    /// Prefab lists start filled by the maker from the SICS packs on disk (Toon Fantasy Nature, Toon Suburban Pack, Toon
-    /// Adventure Island cloths) when empty; swap any list and run the maker again. Sizes are target HEIGHTS in world units:
-    /// each piece is scaled to its height whatever the pack's own units.
+    /// The garden's kit and ground (D-0275, D-0280): what each kind of piece is (prefab lists, target sizes), the ground's
+    /// look (its layers, its lawn bumps, the berms and hills past the fence) and the yard terrain it is laid on. WHERE
+    /// things go is GroundsLayout. Prefab lists start filled by the grounds maker from the SICS packs on disk (Toon Fantasy
+    /// Nature, Toon Suburban Pack, Toon Nature Assets, ithappy) when empty; swap any list and run Shift Jam > House > Land
+    /// Grounds (D-0280). Sizes are target HEIGHTS in world units (about 50 a metre): each piece is scaled to its height
+    /// whatever the pack's own units.
     /// </summary>
     [CreateAssetMenu(menuName = "Shift Jam/Gaia Yard Settings", fileName = "GaiaYardSettings")]
     public sealed class GaiaYardSettings : ScriptableObject
@@ -26,23 +26,11 @@ namespace ShiftJam
         [Header("Ground")]
         [Tooltip("The yard's own terrain data (recorded by the maker): the yard terrain is the one wearing it (D-0277). The mountain backdrop reads its edges.")] public TerrainData ground;
         [Tooltip("The lawn's height: the living-room floor meets it at the house's back wall (D-0274).")] public float groundY = -160.3f;
-        [Tooltip("The yard inside the fence: x from..to, z from (the house's back wall)..to (the back fence).")] public Vector2 yardX = new Vector2(280f, 680f);
-        public Vector2 yardZ = new Vector2(60f, 560f);
-        [Tooltip("Terrain past the fence on the sides and back (berms, then hills).")] public float margin = 200f;
-        [Tooltip("Height of the berm just past the fence, and of the far hills.")] public float bermHeight = 35f, hillHeight = 140f;
-        [Tooltip("Gentle lawn bumps inside the yard (kept flat round the areas and the paths).")] public float lawnBumps = 0.8f;
-        [Tooltip("Heightmap samples a side (power of two plus one).")] public int heightmapResolution = 513;
+        [Tooltip("Height of the berm just past the fence, and of the hills past it.")] public float bermHeight = 35f, hillHeight = 140f;
+        [Tooltip("Gentle lawn bumps (kept flat round the house, the features, the paths and the fence).")] public float lawnBumps = 0.8f;
+        [Tooltip("Heightmap samples a side (power of two plus one).")] public int heightmapResolution = 1025;
         [Tooltip("Size in world units of one repeat of the ground textures.")] public float textureTile = 90f;
-        public TerrainLayer[] layers = new TerrainLayer[0];   // 0 grass, 1 grass variation, 2 path dirt, 3 pond bank earth
-
-        [Header("Areas (x, z centres)")]
-        public Vector2 landing = new Vector2(480f, 160f);
-        public Vector2 pond = new Vector2(365f, 330f);
-        [Tooltip("Water radius; the bowl is dug a little wider.")] public float pondRadius = 50f;
-        public float pondDepth = 12f;
-        public Vector2 picnic = new Vector2(590f, 240f);
-        [Tooltip("The two clothesline poles.")] public Vector2 clothesFrom = new Vector2(520f, 455f), clothesTo = new Vector2(650f, 455f);
-        [Tooltip("Width of the open gate in the back fence; the Goal stands just past it.")] public float gateWidth = 70f;
+        [Tooltip("0 grass, 1 grass variation, 2 path dirt, 3 pond bank earth, 4 playground sand, 5 flower bed soil. Copies of the packs' layers (made on the first run).")] public TerrainLayer[] layers = new TerrainLayer[0];
 
         [Header("Pieces")]
         public Piece trees = new Piece { height = new Vector2(320f, 480f) };
@@ -61,13 +49,18 @@ namespace ShiftJam
         public Piece bench = new Piece { height = new Vector2(24f, 24f) };
         public Piece grill = new Piece { height = new Vector2(48f, 48f) };
         public Piece clothesPole = new Piece { height = new Vector2(95f, 95f) };
+        [Tooltip("The garden shed (about 2.5 m).")] public Piece shed = new Piece { height = new Vector2(125f, 125f) };
+        [Tooltip("The playground's swing set.")] public Piece swing = new Piece { height = new Vector2(110f, 110f) };
+        [Tooltip("The playground's trampoline: its WIDTH in world units (a trampoline is wide and low).")] public Piece trampoline = new Piece { height = new Vector2(140f, 140f) };
+        [Tooltip("The flower beds' flowers (a mix of every kind in the list).")] public Piece bedFlowers = new Piece { height = new Vector2(14f, 22f) };
+        [Tooltip("The bushes along the back of each flower bed.")] public Piece bedBushes = new Piece { height = new Vector2(30f, 45f) };
+        [Tooltip("Tools by the shed.")] public Piece wheelbarrow = new Piece { height = new Vector2(32f, 32f) };
+        public Piece shovel = new Piece { height = new Vector2(52f, 52f) };
 
-        [Header("Counts and look")]
-        public int treeCount = 16, bushCount = 26, grassCount = 220, flowerCount = 60, reedCount = 18, lilyCount = 9, rockCount = 12;
-        public int seed = 275;
-        [Tooltip("Picnic blanket colour (a flat cloth beside the table).")] public Color blanket = new Color(0.82f, 0.22f, 0.2f);
+        [Header("Look")]
+        [Tooltip("Picnic blanket colour (a flat cloth beside the picnic row).")] public Color blanket = new Color(0.82f, 0.22f, 0.2f);
         public Color rope = new Color(0.92f, 0.9f, 0.84f);
-        [Tooltip("The laundry on the line: one colour a piece, hung in this order.")] public Color[] laundry = { new Color(0.97f, 0.96f, 0.92f), new Color(0.55f, 0.75f, 0.95f), new Color(0.98f, 0.82f, 0.35f), new Color(0.95f, 0.6f, 0.68f), new Color(0.6f, 0.85f, 0.7f) };
+        [Tooltip("The laundry on a line: one colour a piece, in turn.")] public Color[] laundry = { new Color(0.97f, 0.96f, 0.92f), new Color(0.55f, 0.75f, 0.95f), new Color(0.98f, 0.82f, 0.35f), new Color(0.95f, 0.6f, 0.68f), new Color(0.6f, 0.85f, 0.7f) };
         [Tooltip("Laundry width and drop ranges in world units (a towel is about 25 wide).")] public Vector2 laundryWidth = new Vector2(16f, 26f), laundryDrop = new Vector2(20f, 32f);
         [Tooltip("The pack's grass draws white in a plain Lit copy (its colour lives in its shader): this tints the grass copies.")] public Color grassTint = new Color(0.48f, 0.7f, 0.32f);
         [Tooltip("Smoothness of the URP Lit copies of the pack materials.")] public float swapSmoothness = 0.15f;

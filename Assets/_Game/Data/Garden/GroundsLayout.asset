@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b909f6bc9f80340a649635695a97b2, type: 3}
+  m_Name: GroundsLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GroundsLayout
+  outsideRoot: Environment/Zones/R0_Outside
+  plotMin: {x: -344, y: -1246}
+  plotMax: {x: 1186, y: 709}
+  margin: 220
+  houseClearance: 10
+  gate: {x: 1186, y: 288}
+  gateWidth: 80
+  landing: {x: 480, y: 135}
+  checkpoints:
+  - {x: 900, y: 160}
+  - {x: 1110, y: 288}
+  ponds:
+  - name: Pond
+    outline:
+    - {x: 222, y: 320}
+    - {x: 217, y: 395}
+    - {x: 242, y: 433}
+    - {x: 309, y: 411}
+    - {x: 370, y: 406}
+    - {x: 452, y: 417}
+    - {x: 513, y: 449}
+    - {x: 604, y: 503}
+    - {x: 676, y: 514}
+    - {x: 758, y: 503}
+    - {x: 808, y: 460}
+    - {x: 849, y: 384}
+    - {x: 844, y: 320}
+    - {x: 798, y: 276}
+    - {x: 747, y: 266}
+    - {x: 706, y: 298}
+    - {x: 666, y: 352}
+    - {x: 625, y: 379}
+    - {x: 574, y: 363}
+    - {x: 523, y: 298}
+    - {x: 492, y: 233}
+    - {x: 462, y: 190}
+    - {x: 421, y: 179}
+    - {x: 390, y: 201}
+    - {x: 380, y: 244}
+    - {x: 360, y: 287}
+    - {x: 309, y: 298}
+    depth: 10
+    bank: 14
+    lilies: 16
+    reeds: 40
+    rocks: 20
+    log: 1
+  picnicRows:
+  - from: {x: 360, y: -587}
+    to: {x: 599, y: -587}
+    tables: 4
+    tableTurn: 90
+    umbrellas: 1
+  clotheslines:
+  - from: {x: 298, y: -708}
+    to: {x: 650, y: -708}
+    laundry: 6
+  - from: {x: 293, y: -741}
+    to: {x: 645, y: -741}
+    laundry: 6
+  playgrounds:
+  - min: {x: -23, y: -636}
+    max: {x: 248, y: -474}
+    swing: 1
+    trampoline: 1
+  flowerBeds:
+  - min: {x: 705, y: -506}
+    max: {x: 860, y: -101}
+    flowers: 40
+    bushes: 9
+  sheds:
+  - at: {x: -112, y: 363}
+    facing: 150
+    tools: 1
+  paths:
+  - points:
+    - {x: 480, y: 135}
+    - {x: 900, y: 160}
+    - {x: 1100, y: 288}
+    - {x: 1186, y: 288}
+    width: 26
+    stones: 1
+  - points:
+    - {x: 900, y: 160}
+    - {x: 920, y: -560}
+    - {x: 700, y: -660}
+    - {x: 300, y: -660}
+    - {x: -80, y: -700}
+    - {x: -230, y: -400}
+    - {x: -230, y: 250}
+    - {x: -112, y: 290}
+    - {x: 150, y: 200}
+    - {x: 480, y: 135}
+    width: 22
+    stones: 0
+  treeSpacing: 160
+  bushSpacing: 70
+  grassPer100: 1.4
+  flowersPer100: 0.35
+  seed: 280

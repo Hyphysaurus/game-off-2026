@@ -165,17 +165,17 @@ MonoBehaviour:
     doneWhen:
     - when: 3
       objects:
-      - Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/CP_landing
+      - Environment/Zones/R0_Outside/Garden Gameplay/CP_landing
       scene: Greybox
       needed: 1
     room: Window
   - id: back-fence
     text: Through the back fence
-    target: Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/Goal
+    target: Environment/Zones/R0_Outside/Garden Gameplay/Goal
     doneWhen:
     - when: 4
       objects:
-      - Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/Goal
+      - Environment/Zones/R0_Outside/Garden Gameplay/Goal
       scene: Greybox
       needed: 1
     room: Garden
@@ -298,7 +298,7 @@ MonoBehaviour:
     doneWhen:
     - when: 3
       objects:
-      - Environment/Zones/R0_Outside/Backyard (Gaia)/Gameplay/CP_landing
+      - Environment/Zones/R0_Outside/Garden Gameplay/CP_landing
       scene: Greybox
       needed: 1
   - id: lost-toy
@@ -343,11 +343,11 @@ MonoBehaviour:
     size: {x: 650, y: 130, z: 390}
   - id: garden
     title: THE GARDEN
-    line: Find the gate in the back fence
+    line: Find the gate out of the garden
     colour: {r: 0.58431375, g: 0.8352941, b: 0.69803923, a: 1}
     onGround: 1
-    centre: {x: 480, y: -80.3, z: 316}
-    size: {x: 400, y: 160, z: 488}
+    centre: {x: 421, y: -80.3, z: -268.5}
+    size: {x: 1530, y: 160, z: 1955}
   refusalsPoint: 1
   emptyPointFormat: No charge. The nearest core is {0}.
   corePlaces:

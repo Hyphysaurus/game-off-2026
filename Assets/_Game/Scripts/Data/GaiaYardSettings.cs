@@ -24,6 +24,7 @@ namespace ShiftJam
         }
 
         [Header("Ground")]
+        [Tooltip("The yard's own terrain data (recorded by the maker): the yard terrain is the one wearing it (D-0277). The mountain backdrop reads its edges.")] public TerrainData ground;
         [Tooltip("The lawn's height: the living-room floor meets it at the house's back wall (D-0274).")] public float groundY = -160.3f;
         [Tooltip("The yard inside the fence: x from..to, z from (the house's back wall)..to (the back fence).")] public Vector2 yardX = new Vector2(280f, 680f);
         public Vector2 yardZ = new Vector2(60f, 560f);

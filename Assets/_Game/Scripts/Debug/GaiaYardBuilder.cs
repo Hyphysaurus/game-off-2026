@@ -80,8 +80,7 @@ namespace ShiftJam
             _rng = new Random(_s.seed);
             Transform outside = ShiftJam.Objectives.Resolve(scene, OutsidePath);
             if (outside == null) return $"{Tag} NOT landed: no {OutsidePath} in {scene.path}.";
-            _terrain = Object.FindObjectsByType<Terrain>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(t => t.gameObject.scene == scene);
-            if (_terrain == null) return $"{Tag} NOT landed: no Terrain in the scene (the Gaia terrain under Gaia Terrains).";
+            _terrain = YardTerrain(scene, outside);
 
             Transform old = outside.Find(RootName);
             if (old != null) Object.DestroyImmediate(old.gameObject);
@@ -113,6 +112,25 @@ namespace ShiftJam
 
         private static float GateX => (_s.yardX.x + _s.yardX.y) * 0.5f;
 
+        /// <summary>The yard's own terrain (D-0277: found by the terrain data it wears, never as "the first terrain"): the one
+        /// wearing Settings > Ground; before that was recorded, the one wearing the yard's data file; with neither, a new
+        /// terrain under the outside zone.</summary>
+        private static Terrain YardTerrain(Scene scene, Transform outside)
+        {
+            string path = TerrainPath + "/GaiaBackyard.asset";
+            TerrainData data = _s.ground != null ? _s.ground : AssetDatabase.LoadAssetAtPath<TerrainData>(path);
+            Terrain found = BackdropBuilder.Wearing(scene, data);
+            if (found != null) return found;
+            Directory.CreateDirectory(TerrainPath);
+            if (data == null) { data = new TerrainData(); AssetDatabase.CreateAsset(data, path); }
+            GameObject go = Terrain.CreateTerrainGameObject(data);
+            go.name = "Yard Ground (D-0275)";
+            SceneManager.MoveGameObjectToScene(go, scene);
+            go.transform.SetParent(outside, true);
+            _log.AppendLine($"{Tag} GROUND: made the yard's own terrain under {OutsidePath}.");
+            return go.GetComponent<Terrain>();
+        }
+
         private static void Ground()
         {
             Directory.CreateDirectory(TerrainPath);
@@ -136,6 +154,7 @@ namespace ShiftJam
             Layers(td, x0, z0, x1, z1);
             EditorUtility.SetDirty(td);
             AssetDatabase.SaveAssetIfDirty(td);
+            if (_s.ground != td) { _s.ground = td; EditorUtility.SetDirty(_s); }   // the yard terrain is found by this from now on
 
             string was = _terrain.terrainData != null ? AssetDatabase.GetAssetPath(_terrain.terrainData) : "none";
             _terrain.terrainData = td;

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7707f483a4c187e418d283b1c7eec43a, type: 3}
   m_Name: GaiaYardSettings
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GaiaYardSettings
+  ground: {fileID: 15600000, guid: e814472de46218b46849a5e70e206cd5, type: 2}
   groundY: -160.3
   yardX: {x: 280, y: 680}
   yardZ: {x: 72, y: 560}

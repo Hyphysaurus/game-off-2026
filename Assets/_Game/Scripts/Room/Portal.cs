@@ -41,7 +41,7 @@ namespace ShiftJam
             motor.Warp(target.position, facing);
             Respawn respawn = shifter.GetComponent<Respawn>();
             if (respawn != null) respawn.SetPoint(target.position, facing);
-            ShoulderCamera cam = Camera.main != null ? Camera.main.GetComponent<ShoulderCamera>() : null;
+            ShoulderCamera cam = PlayerSlot.RigFor(motor);   // the camera of the player who went through (D-0276)
             if (cam != null) cam.Warp(target.eulerAngles.y);
             onUsed?.Invoke();
         }

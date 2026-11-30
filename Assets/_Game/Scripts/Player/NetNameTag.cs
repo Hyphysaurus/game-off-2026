@@ -8,7 +8,7 @@ namespace ShiftJam
     /// <summary>
     /// Who is who online (D-0117), on the NetPlayer: over every other player's head their name (their PC's user name,
     /// sent once by them), in their colour (one of four, by join order), and a small health bar under it read from
-    /// NetHealth. It faces this PC's camera and grows with the player (a kid's tag is high and big). Not over our own head.
+    /// NetHealth. It faces the view on this PC's screen (D-0276) and grows with the player (a kid's tag is high and big). Not over our own head.
     /// In a team match (D-0182) the name wears the team's colour, and an ENEMY's tag shows only while this PC's player has
     /// a clear line to them: a tag floats above its player's head, higher than the field's walls, and would give away
     /// anyone standing behind one.
@@ -81,7 +81,7 @@ namespace ShiftJam
         private void LateUpdate()
         {
             if (_tag == null) return;
-            var cam = Camera.main;
+            var cam = GameView.Current;
             if (cam != null) _tag.transform.rotation = Quaternion.LookRotation(_tag.transform.position - cam.transform.position, Vector3.up);
             if (Time.unscaledTime < _nextText) return;
             _nextText = Time.unscaledTime + 0.15f;

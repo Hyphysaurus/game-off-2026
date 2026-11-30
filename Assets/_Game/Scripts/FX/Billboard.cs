@@ -20,7 +20,7 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            Camera cam = Camera.main;
+            Camera cam = GameView.Current;   // the view on the screen (D-0276)
             if (cam == null) return;
             _angle += spin * Time.deltaTime;
             // Face the camera: the quad's +Z looks away from the viewer, so look along the camera's forward.

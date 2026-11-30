@@ -129,12 +129,21 @@ namespace ShiftJam
                 r.Lateral = lateral; r.Height = _settings.rescueLift * s; r.Forward = forward; r.Speed = speed;
                 r.Rescues++;
                 r.LastTrouble = trouble;
-                if (r.IsPlayer && Camera.main != null && Camera.main.TryGetComponent(out ShoulderCamera cam))
+                ShoulderCamera cam = r.IsPlayer ? DriverRig(r.Car) : null;   // the driver's own camera (D-0276)
+                if (cam != null)
                     cam.Warp(Quaternion.LookRotation(forward, up).eulerAngles.y);   // the view jumps with the car, as through a portal
                 RaceField.TellRescued(r);
                 return true;
             }
             return false;
+        }
+
+        /// <summary>The camera rig of the player in <paramref name="car"/>'s seat, asked the way the seat asks (D-0276:
+        /// PlayerSlot.RigFor, so in a party that driver's own, whatever is on the screen).</summary>
+        private static ShoulderCamera DriverRig(ArcadeCar car)
+        {
+            CarSeat seat = car.GetComponent<CarSeat>();
+            return PlayerSlot.RigFor(seat != null ? seat.Driver : null);
         }
 
         /// <summary>No other car of the race is on the spot, and none is coming down that lane fast enough to be there

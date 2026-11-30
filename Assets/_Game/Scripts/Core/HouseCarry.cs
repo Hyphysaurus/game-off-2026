@@ -88,7 +88,7 @@ namespace ShiftJam
                 Quaternion facing = Quaternion.Euler(0f, at.eulerAngles.y, 0f);
                 motor.Warp(at.position + Vector3.up * 0.05f, facing);
                 if (player.TryGetComponent(out Respawn respawn)) respawn.SetPoint(at.position + Vector3.up * 0.05f, facing);
-                ShoulderCamera cam = Camera.main != null ? Camera.main.GetComponent<ShoulderCamera>() : null;
+                ShoulderCamera cam = PlayerSlot.RigFor(motor);   // the arriving player's own camera (D-0276)
                 if (cam != null) cam.Warp(at.eulerAngles.y);
             }
             if (player.TryGetComponent(out ShiftCharge charge)) charge.SetCharges(_charges);

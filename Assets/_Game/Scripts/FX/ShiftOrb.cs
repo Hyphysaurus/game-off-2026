@@ -115,7 +115,7 @@ namespace ShiftJam
             if (_hum != null && _hum.isPlaying) _hum.Stop();
         }
 
-        /// <summary>Who the orb stirs for, and how big they are (1 = the toy; the kid is 35). Without one it watches the main camera.</summary>
+        /// <summary>Who the orb stirs for, and how big they are (1 = the toy; the kid is 35). Without one it watches the camera on the screen (D-0276).</summary>
         public void SetViewer(Transform viewer, float size = 1f)
         {
             _viewer = viewer;
@@ -213,7 +213,7 @@ namespace ShiftJam
             Transform who = _viewer;
             if (who == null)
             {
-                Camera cam = Camera.main;
+                Camera cam = GameView.Current;   // the view on the screen (D-0276)
                 if (cam == null) return 0f;
                 who = cam.transform;
             }

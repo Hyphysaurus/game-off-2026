@@ -62,8 +62,9 @@ namespace ShiftJam
 
         private IEnumerator Run()
         {
-            _cam = Camera.main; if (_cam == null) yield break;
             var player = GameObject.Find("Player"); _input = player != null ? player.GetComponent<PlayerInput>() : null;
+            ShoulderCamera rig = PlayerSlot.RigFor(player != null ? player.transform : null);   // that player's own rig, seat 1's when none follows it (D-0276)
+            _cam = rig != null ? rig.View : null; if (_cam == null) yield break;
             if (_input != null) _input.enabled = false;
             Bars();
             if (music != null)

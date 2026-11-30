@@ -113,7 +113,7 @@ namespace ShiftJam
             string folder = Path.Combine(ProjectRoot, "Builds", "Footage", DateTime.Now.ToString("yyyy-MM-dd"), name + "-preview");
             Directory.CreateDirectory(folder);
             foreach (string old in Directory.GetFiles(folder, "*.jpg")) File.Delete(old);
-            Camera main = Camera.main;
+            Camera main = GameCamera();   // the camera of the rig that follows the player (D-0276)
             var notes = new StringBuilder();
             var rows = new List<List<string>>();
             int made = 0;
@@ -138,6 +138,17 @@ namespace ShiftJam
             }
             string sheet = rows.Count > 0 ? Sheet(rows, Path.Combine(folder, "contact.jpg"), PreviewWidth / 2, PreviewHeight / 2) : "none";
             return $"Footage: {made} preview stills of {name} in {folder} (the contact sheet: {sheet}). Out of play nothing moves and the bedroom is lit: check the framing, not the light.{notes}";
+        }
+
+        /// <summary>The open scene's game camera, whose look the stills take (D-0276): the camera of the rig that follows
+        /// the player's body (the body with a PlayerMotor), switched on or off. Found by who it follows, never as the first
+        /// camera found or by a tag. Null when the scene has none: the stills keep a new camera's look.</summary>
+        private static Camera GameCamera()
+        {
+            foreach (GameObject root in SceneManager.GetActiveScene().GetRootGameObjects())
+                foreach (ShoulderCamera rig in root.GetComponentsInChildren<ShoulderCamera>(true))
+                    if (rig.Target != null && rig.Target.GetComponent<PlayerMotor>() != null) return rig.View;
+            return null;
         }
 
         /// <summary>One still of the open scene from <paramref name="at"/>, looking at <paramref name="lookAt"/>, through a camera

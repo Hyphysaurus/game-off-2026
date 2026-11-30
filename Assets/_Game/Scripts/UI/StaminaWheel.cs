@@ -192,7 +192,7 @@ namespace ShiftJam
         {
             Vector2 half = _area.rect.size * 0.5f;
             Vector2 at = _s.firstPersonOffset;
-            Camera cam = Camera.main;
+            Camera cam = PlayerSlot.ViewFor(_stamina);   // this player's own view; in a party, its own part of the screen (D-0276)
             if (GameMode.Current != GameMode.Mode.FirstPerson && cam != null)
             {
                 float up = _body != null ? _body.center.y + _body.height * (_s.bodyShare - 0.5f) : 1.5f * _s.bodyShare;

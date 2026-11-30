@@ -69,8 +69,9 @@ namespace ShiftJam
             _wake = player.GetComponent<WakeUp>();
             _input = player.GetComponent<PlayerInput>();
             _anim = player.GetComponentInChildren<Animator>();
-            _rig = FindFirstObjectByType<ShoulderCamera>();
-            _cam = _rig != null ? _rig.transform : Camera.main != null ? Camera.main.transform : null;
+            _rig = PlayerSlot.RigFor(player.transform);   // this player's own rig, not the first in the scene (D-0276)
+            Camera view = _rig != null ? _rig.View : PlayerSlot.ViewFor(player.transform);
+            _cam = view != null ? view.transform : null;
             if (_input != null) _input.enabled = false;
             if (_rig != null) _rig.enabled = false;
 
@@ -88,7 +89,7 @@ namespace ShiftJam
             BuildLight();
             if (_s.dustMotes > 0) BuildDust();
             _look = Quaternion.LookRotation(Vector3.Lerp(Chest(), _top, _s.lookUp) - LowShot());
-            PlaceCamera(0f);
+            if (_cam != null) PlaceCamera(0f);   // no view switched on: nothing to place (D-0276)
         }
 
         /// <summary>The toy box the player lies in: the BoxBurst whose renderers' bounds hold the player's feet (or the

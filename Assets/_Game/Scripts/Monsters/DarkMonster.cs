@@ -409,7 +409,7 @@ namespace ShiftJam
         private void LateUpdate()
         {
             if (halo == null || !halo.enabled) return;
-            Camera cam = Camera.main;
+            Camera cam = GameView.Current;   // the view on the screen (D-0276)
             if (cam == null) return;
             Transform view = cam.transform;
             Vector3 middle = Middle;

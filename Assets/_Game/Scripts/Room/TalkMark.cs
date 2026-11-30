@@ -78,7 +78,7 @@ namespace ShiftJam
             float bob = Mathf.Sin(Time.time * set.stepMarkBobsPerSecond * Mathf.PI * 2f + _phase) * 0.5f + 0.5f;
             Vector3 at = over.position;
             at.y = headTop + tall * (set.stepMarkGap + set.stepMarkBob * bob) + height * 0.5f;
-            Camera cam = Camera.main;
+            Camera cam = GameView.Current;   // the view on the screen (D-0276)
             Quaternion facing = cam != null ? Quaternion.LookRotation(cam.transform.forward, cam.transform.up) : transform.rotation;
             transform.SetPositionAndRotation(at, facing);
         }

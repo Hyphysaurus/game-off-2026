@@ -54,7 +54,7 @@ namespace ShiftJam
         private void Start()
         {
             var motor = FindFirstObjectByType<PlayerMotor>();
-            var rig = FindFirstObjectByType<ShoulderCamera>();
+            var rig = PlayerSlot.RigFor(motor);   // the rig that follows that body, else seat 1's (ShoulderCamera.Primary) (D-0276)
             if (motor == null || rig == null) { Debug.LogWarning("PartyJoin: no player or camera in the scene."); enabled = false; return; }
             if (!motor.TryGetComponent(out _first)) _first = motor.gameObject.AddComponent<PlayerSlot>();
             _first.Seat(0, rig, motor.GetComponent<PlayerInput>());

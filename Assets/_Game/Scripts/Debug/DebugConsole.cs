@@ -94,7 +94,8 @@ namespace ShiftJam
         private void Fly(Keyboard k)
         {
             float s = (_shifter != null ? _shifter.Scale : 1f) * (k.leftShiftKey.isPressed ? 40f : 12f) * Time.unscaledDeltaTime;
-            var cam = Camera.main != null ? Camera.main.transform : _player.transform;
+            Camera view = PlayerSlot.ViewFor(_player.transform);   // the player's own view (D-0276)
+            var cam = view != null ? view.transform : _player.transform;
             Vector3 f = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized, r = Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized, d = Vector3.zero;
             if (k.wKey.isPressed) d += f; if (k.sKey.isPressed) d -= f; if (k.dKey.isPressed) d += r; if (k.aKey.isPressed) d -= r;
             if (k.spaceKey.isPressed) d += Vector3.up; if (k.leftCtrlKey.isPressed || k.cKey.isPressed) d -= Vector3.up;

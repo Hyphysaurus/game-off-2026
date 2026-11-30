@@ -87,7 +87,7 @@ namespace ShiftJam
         private void SetUpOwn()
         {
             name = "Player";
-            var rig = FindFirstObjectByType<ShoulderCamera>();
+            var rig = PlayerSlot.RigFor(this);   // the rig that follows this player, else the scene's own (seat 1's); no search (D-0276)
             if (rig != null) rig.Bind(transform, GetComponent<PlayerInput>());
             if (TryGetComponent(out PlayerMotor motor) && rig != null) motor.UseCamera(rig.transform);
             MoveToSpawn();
@@ -206,10 +206,11 @@ namespace ShiftJam
             return true;
         }
 
-        /// <summary>The scene's camera turned at once to face <paramref name="facing"/>, as a portal does after its warp.</summary>
-        private static void TurnView(Quaternion facing)
+        /// <summary>This player's own camera turned at once to face <paramref name="facing"/>, as a portal does after its warp
+        /// (D-0276: the rig that follows this player, not the main camera; it turns even while another view is on the screen).</summary>
+        private void TurnView(Quaternion facing)
         {
-            ShoulderCamera cam = Camera.main != null ? Camera.main.GetComponent<ShoulderCamera>() : null;
+            ShoulderCamera cam = PlayerSlot.RigFor(this);
             if (cam != null) cam.Warp(facing.eulerAngles.y);
         }
 

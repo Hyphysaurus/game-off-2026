@@ -153,8 +153,9 @@ namespace ShiftJam
         private static bool CanPause(bool forFoldout = false)
         {
             if ((GameMode.Current != GameMode.Mode.Play && !(forFoldout && GameMode.Current == GameMode.Mode.FirstPerson)) || TitleMenu.IsOpen || Opening.Playing || KeyHelp.IsOpen || DebugConsole.IsOpen) return false;
-            if (Time.timeScale <= 0f || GameObject.Find("Player") == null) return false;
-            var cam = FindFirstObjectByType<ShoulderCamera>();
+            var player = GameObject.Find("Player");
+            if (Time.timeScale <= 0f || player == null) return false;
+            var cam = PlayerSlot.RigFor(player.transform);   // that player's own rig (D-0276)
             return cam == null || !cam.MenuHeld;   // the garage menu keeps Start for driving out
         }
 
@@ -166,7 +167,7 @@ namespace ShiftJam
             _audioWasPaused = AudioListener.pause;
             var player = GameObject.Find("Player");
             _input = player != null ? player.GetComponent<PlayerInput>() : null;
-            _camera = FindFirstObjectByType<ShoulderCamera>();
+            _camera = PlayerSlot.RigFor(player != null ? player.transform : null);   // that player's own rig (D-0276)
             _inputWasOn = _input != null && _input.enabled;
             _cameraWasOn = _camera != null && _camera.enabled;
             if (_input != null) _input.enabled = false;
@@ -275,7 +276,7 @@ namespace ShiftJam
         /// Options). False when there is none to have: the old menu shows.</summary>
         private bool HaveModel()
         {
-            Camera game = _camera != null ? _camera.View : Camera.main;
+            Camera game = _camera != null ? _camera.View : PlayerSlot.ViewFor(_input);   // no rig: the view that player sees (D-0276)
             if (_model != null && _model.Under != game) { Destroy(_model.gameObject); _model = null; _modelOptions = null; }   // the game camera changed (a party's): a new one on it
             if (_model != null) return game != null && game.rect.width >= 0.999f && game.rect.height >= 0.999f;
             if (_modelFailed || game == null || !game.isActiveAndEnabled) return false;

@@ -164,7 +164,7 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            Camera view = Camera.main;
+            Camera view = GameView.Current;   // the view on the screen (D-0276)
             Inside = view != null && Contains(view.transform.position);
             float was = _dark;
             if (_release > 0f) _dark = Mathf.MoveTowards(_dark, 0f, Time.deltaTime / _release);
@@ -199,11 +199,22 @@ namespace ShiftJam
             }
         }
 
-        /// <summary>The scene's ambient at the darkest zone's share (kept the first time any goes dark, put back when none is).</summary>
+        /// <summary>Who darkens the scene's ambient, as the AtmosphereDirector knows it (D-0278).</summary>
+        private static readonly object AmbientOwner = new object();
+
+        /// <summary>The scene's ambient at the darkest zone's share (kept the first time any goes dark, put back when none is).
+        /// D-0278: where the scene's atmosphere is run by the AtmosphereDirector, the share goes to it instead (the places'
+        /// ambient times this share), so the two never write over each other.</summary>
         private static void ApplyAmbient()
         {
             float share = 1f;
             foreach (DarkZone z in Zones) share = Mathf.Min(share, Mathf.Lerp(1f, z.AmbientFloor, Mathf.SmoothStep(0f, 1f, z._dark)));
+            if (AtmosphereDirector.Active)
+            {
+                if (share >= 1f) AtmosphereDirector.ClearAmbientShare(AmbientOwner);
+                else AtmosphereDirector.SetAmbientShare(AmbientOwner, share);
+                return;
+            }
             if (share >= 1f)
             {
                 if (!_saved) return;

@@ -37,8 +37,8 @@ namespace ShiftJam
             if (course.path != CoursePath) { Debug.LogError("PartyBuilder: open Greybox first."); return; }
             if (course.isDirty && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             GameObject player = GameObject.Find("Player");
-            var rig = Object.FindFirstObjectByType<ShoulderCamera>();
-            if (player == null || rig == null) { Debug.LogError("PartyBuilder: Greybox has no Player or no ShoulderCamera."); return; }
+            var rig = player != null ? RigFollowing(course, player.transform) : null;
+            if (player == null || rig == null) { Debug.LogError("PartyBuilder: Greybox has no Player or no ShoulderCamera following it."); return; }
 
             Ensure(NetDir); Ensure(CameraDir);
             var cc = player.GetComponent<CharacterController>();
@@ -52,6 +52,16 @@ namespace ShiftJam
             MakeStadium(body);
             EditorSceneManager.OpenScene(CoursePath, OpenSceneMode.Single);
             Debug.Log($"PartyBuilder: NetPlayer, HubCamera and {NetSession.PartyScene} built (toy body {body:0.##} units). Greybox reopened.");
+        }
+
+        /// <summary>The camera rig in <paramref name="scene"/> that follows <paramref name="player"/>: its Target is that body
+        /// or holds it (D-0276: picked by who it follows, never the first camera found). Null when none does.</summary>
+        private static ShoulderCamera RigFollowing(Scene scene, Transform player)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (ShoulderCamera rig in root.GetComponentsInChildren<ShoulderCamera>())
+                    if (rig.Target != null && (player == rig.Target || player.IsChildOf(rig.Target))) return rig;
+            return null;
         }
 
         /// <summary>Batch (D-0121): the editor need not be open. Opens Greybox, rebuilds the NetPlayer and the Stadium, builds

@@ -170,7 +170,11 @@ namespace ShiftJam
                 Set(hud, "ammo", belt);
                 PaintBuilder.Check(weapons.Length > 0 && weapons[0] is BlasterWeapon && paintBall != null, $"the player starts with {weapons.Length} of {CcStartWeapons.Length} blasters and paint loaded");
             }
-            var view = Camera.main;
+            // The game's camera: the one on the rig that follows the player (D-0276), never the first camera found or a tag.
+            Camera view = null;
+            if (player != null)
+                foreach (var rig in Object.FindObjectsByType<ShoulderCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    if (rig.Target != null && player.transform.IsChildOf(rig.Target)) { view = rig.View; break; }
             if (view != null) view.GetUniversalAdditionalCameraData().renderPostProcessing = true;   // the grade is a post effect
 
             EditorSceneManager.MarkSceneDirty(scene);

@@ -109,7 +109,7 @@ namespace ShiftJam
 
             Vector3 at = solid ? _body.bounds.center : over.position;
             at.y = headTop + tall * _s.markGap + height * 0.5f;
-            Camera cam = Camera.main;
+            Camera cam = GameView.Current;   // the view on the screen (D-0276)
             Quaternion facing = cam != null ? Quaternion.LookRotation(cam.transform.forward, cam.transform.up) : transform.rotation;
             transform.SetPositionAndRotation(at, facing);
         }

@@ -141,7 +141,7 @@ namespace ShiftJam
             var holder = new GameObject("Footage Camera");
             holder.transform.SetParent(transform, false);
             eye = holder.AddComponent<Camera>();
-            Dress(eye, Camera.main, clip.near);
+            Dress(eye, PlayerSlot.ViewFor(player != null ? player.transform : null), clip.near);   // the player's own camera, whatever view is on the screen (D-0276)
             eye.enabled = false;
             // No multisampling: SMAA smooths the edges, as on the game's camera.
             picture = new RenderTexture(clip.width, clip.height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 1 };
@@ -319,13 +319,13 @@ namespace ShiftJam
             if (move == FootageClip.Game)
             {
                 // The game's own camera, as the player sees it: its spot, its turn, its view and its planes.
-                Camera main = Camera.main;
-                if (main == null) return;
-                eye.transform.SetPositionAndRotation(main.transform.position, main.transform.rotation);
-                eye.fieldOfView = main.fieldOfView;
-                eye.nearClipPlane = main.nearClipPlane;
-                eye.farClipPlane = main.farClipPlane;
-                eye.cullingMask = main.cullingMask;
+                Camera view = PlayerSlot.ViewFor(player != null ? player.transform : null);   // the player's own camera (D-0276)
+                if (view == null) return;
+                eye.transform.SetPositionAndRotation(view.transform.position, view.transform.rotation);
+                eye.fieldOfView = view.fieldOfView;
+                eye.nearClipPlane = view.nearClipPlane;
+                eye.farClipPlane = view.farClipPlane;
+                eye.cullingMask = view.cullingMask;
                 return;
             }
             eye.fieldOfView = shot.fov > 0f ? shot.fov : clip.fov;

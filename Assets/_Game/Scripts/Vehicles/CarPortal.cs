@@ -118,7 +118,8 @@ namespace ShiftJam
             if (!car.Teleport(to, rot, velocity)) return;
             Ready[id] = Time.time + cooldown;
 
-            if (car.Driven && Camera.main != null && Camera.main.TryGetComponent(out ShoulderCamera cam))
+            ShoulderCamera cam = car.Driven ? DriverRig(ct) : null;   // the driver's own camera (D-0276)
+            if (cam != null)
                 cam.Warp(cam.Yaw + Mathf.DeltaAngle(inRot.eulerAngles.y + (backwards ? 180f : 0f), outRot.eulerAngles.y));
             Flash();
             exit.Flash();
@@ -130,6 +131,20 @@ namespace ShiftJam
         private float Depth() => _trigger is BoxCollider box ? box.size.z * Mathf.Abs(transform.lossyScale.z) : 2f;
         /// <summary>The trigger's width across the portal, world units.</summary>
         private float Width() => _trigger is BoxCollider box ? box.size.x * Mathf.Abs(transform.lossyScale.x) : 4f;
+
+        /// <summary>The camera rig of the player driving <paramref name="car"/> (D-0276). A seat puts its driver inside the
+        /// car, so it is the awake rig whose player rides in it: in a party, that driver's own. Null when no player is in
+        /// it (a rival drives). Found by who the rig follows, not by a search of the scene.</summary>
+        private static ShoulderCamera DriverRig(Transform car)
+        {
+            IReadOnlyList<ShoulderCamera> rigs = ShoulderCamera.All;
+            for (int i = 0; i < rigs.Count; i++)
+            {
+                ShoulderCamera rig = rigs[i];
+                if (rig != null && rig.Target != null && rig.Target.IsChildOf(car)) return rig;
+            }
+            return null;
+        }
 
         private void Flash()
         {

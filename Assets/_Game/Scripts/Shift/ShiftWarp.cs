@@ -24,7 +24,7 @@ namespace ShiftJam
         [SerializeField, Tooltip("The ShiftWarp material the Full Screen Pass feature draws with.")] private Material material;
         [SerializeField, Tooltip("The Full Screen Pass Renderer Feature on the renderer. Switched on only while the warp plays.")] private ScriptableRendererFeature feature;
         [SerializeField, Tooltip("Found on this object if empty.")] private Shifter shifter;
-        [SerializeField, Tooltip("Found on the main camera if empty.")] private ShoulderCamera shoulderCamera;
+        [SerializeField, Tooltip("This player's own camera rig if empty (D-0276).")] private ShoulderCamera shoulderCamera;
         [SerializeField, Tooltip("Shift progress (0..1) to warp progress (0..1). Steeper early = the tear opens fast. A warp on its own clock (a Flat Zone's swing) runs through the same curve.")]
         private AnimationCurve progress = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
         [SerializeField, Tooltip("Degrees of field of view added at the peak of the shift; negative zooms in.")] private float fovPunch = -14f;
@@ -44,7 +44,7 @@ namespace ShiftJam
         private void Awake()
         {
             if (shifter == null) shifter = GetComponent<Shifter>();
-            if (shoulderCamera == null && Camera.main != null) shoulderCamera = Camera.main.GetComponent<ShoulderCamera>();
+            if (shoulderCamera == null) shoulderCamera = PlayerSlot.RigFor(this);
         }
 
         private void OnEnable()
@@ -113,6 +113,7 @@ namespace ShiftJam
             if (shifter == null || !shifter.Shifting) { Clear(); return; }
             float value = progress.Evaluate(shifter.Progress);
             material.SetFloat(ProgressId, value);
+            if (shoulderCamera == null) shoulderCamera = PlayerSlot.RigFor(this);   // asked again: the rig may wake after this (D-0276)
             if (shoulderCamera != null) shoulderCamera.FovOffset = fovPunch * Mathf.Sin(Mathf.PI * value);
         }
 

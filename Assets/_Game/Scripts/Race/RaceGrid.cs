@@ -146,7 +146,8 @@ namespace ShiftJam
             LineUp(player);
             mine.ForceBrake = true;
             if (mine.TryGetComponent(out _seat)) _seat.KeepDriverInWreck = true;
-            if (Camera.main != null && Camera.main.TryGetComponent(out ShoulderCamera cam)) cam.Warp(slots[mySlot].eulerAngles.y);
+            ShoulderCamera cam = PlayerSlot.RigFor(_seat != null ? _seat.Driver : null);   // the driver's own camera (D-0276)
+            if (cam != null) cam.Warp(slots[mySlot].eulerAngles.y);
             if (putBack != null)
                 foreach (var loose in putBack.GetComponentsInChildren<IResettable>()) loose.ResetState();
 

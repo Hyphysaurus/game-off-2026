@@ -8,9 +8,9 @@ namespace ShiftJam
     /// Owner of GameMode.Build (the Workshop's Two Point Museum / Planet Zoo style editor). F3 toggles it; Escape steps
     /// back (close window → cancel placing → clear selection → leave). While on, the player is paused (input, motor,
     /// shoulder camera and size key off; physics keeps running so placed props settle), the cursor is free, and the
-    /// main camera is driven by BuildCamera. Leaving gives everything back as it was. The car the player sits in can't be
-    /// selected; an undo, a load, Start empty or Play-as that needs it puts the player out of it first. While the debug
-    /// console is open, Build Mode ignores the keyboard and the mouse.
+    /// player's own camera (its rig's, D-0276) is driven by BuildCamera. Leaving gives everything back as it was. The
+    /// car the player sits in can't be selected; an undo, a load, Start empty or Play-as that needs it puts the player
+    /// out of it first. While the debug console is open, Build Mode ignores the keyboard and the mouse.
     /// Put one on any object in a scene with a Player. The work is split: BuildWorld (spawning, layouts), BuildPlacer
     /// (ghost), BuildSelection (editing), BuildHistory (undo), BuildUI (screen).
     /// </summary>
@@ -18,7 +18,7 @@ namespace ShiftJam
     {
         [SerializeField, Tooltip("Optional. Loaded from Resources/BuildCatalog when empty.")]
         private BuildCatalog catalog;
-        [SerializeField, Tooltip("Optional. Added to the main camera when empty.")]
+        [SerializeField, Tooltip("Optional. Added to the player's own camera (its rig's) when empty (D-0276).")]
         private BuildCamera buildCamera;
         [SerializeField, Tooltip("Every child of these (with a renderer and a collider) becomes editable, so the room's own props can be moved too.")]
         private Transform[] buildableRoots = new Transform[0];
@@ -60,10 +60,18 @@ namespace ShiftJam
                 _shifter = playerGo.GetComponent<Shifter>();
                 _capsule = playerGo.GetComponent<CharacterController>();
             }
-            _shoulder = FindFirstObjectByType<ShoulderCamera>();
+            if (catalog == null) catalog = BuildCatalog.Load();
+            if (catalog == null) Debug.LogWarning("BuildMode: no Resources/BuildCatalog yet. Run Shift Jam > Workshop > Build Catalog in the editor.");
+        }
+
+        private void Start()
+        {
+            // The player's own rig and its camera (D-0276): the rig that follows the player, not a search of the scene or
+            // a tag. Asked here, not in Awake: every rig in the scene has woken by now.
+            _shoulder = PlayerSlot.RigFor(_player);
             if (buildCamera == null)
             {
-                var cam = _shoulder != null ? _shoulder.GetComponent<UnityEngine.Camera>() : UnityEngine.Camera.main;
+                var cam = _shoulder != null ? _shoulder.GetComponent<UnityEngine.Camera>() : PlayerSlot.ViewFor(_player);
                 if (cam != null)
                 {
                     buildCamera = cam.GetComponent<BuildCamera>();
@@ -71,12 +79,6 @@ namespace ShiftJam
                 }
             }
             if (buildCamera != null) buildCamera.enabled = false;
-            if (catalog == null) catalog = BuildCatalog.Load();
-            if (catalog == null) Debug.LogWarning("BuildMode: no Resources/BuildCatalog yet. Run Shift Jam > Workshop > Build Catalog in the editor.");
-        }
-
-        private void Start()
-        {
             if (buildCamera == null) { Debug.LogError("BuildMode: no camera to drive. Build Mode is off in this scene."); enabled = false; return; }
             MarkRoots();
             World = new BuildWorld(catalog, _player);

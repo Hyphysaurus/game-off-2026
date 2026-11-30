@@ -63,7 +63,7 @@ namespace ShiftJam
         {
             // After the camera has moved: turn the flat ring to face it, rolled by this burst's random angle.
             if (_left <= 0f) return;
-            Camera cam = Camera.main;
+            Camera cam = GameView.Current;   // the view on the screen (D-0276)
             if (cam == null) return;
             transform.rotation = Quaternion.LookRotation(cam.transform.forward, cam.transform.up) * Quaternion.Euler(0f, 0f, _roll);
         }

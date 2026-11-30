@@ -67,7 +67,7 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            var cam = Camera.main;
+            var cam = GameView.Current;   // the view on the screen (D-0276)
             for (int i = 0; i < _pops.Count; i++)
             {
                 var pop = _pops[i];

@@ -241,7 +241,7 @@ namespace ShiftJam
         private static void Shake(CarDamageFxSettings s, Vector3 centre, float worldK)
         {
             if (s.wreckShake <= 0f) return;
-            Camera cam = Camera.main;
+            Camera cam = GameView.Current;   // the view on the screen and its rig (D-0276); none behind the title
             if (cam == null || !cam.TryGetComponent(out ShoulderCamera view)) return;
             float reach = Mathf.Max(0.01f, s.wreckShakeRange * CarDamageFx.PackCarLength * worldK);
             float near = 1f - Mathf.Clamp01(Vector3.Distance(cam.transform.position, centre) / reach);

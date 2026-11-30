@@ -254,7 +254,7 @@ namespace ShiftJam
 
         private bool ClearReveal()
         {
-            Camera view = Camera.main;
+            Camera view = MomentView();
             if (view == null || prop == null) return false;
             // Both ends of the visible action must be clear before taking control. Turning/zooming cannot
             // repair a shot through the starting cardboard; wait for the player to approach around it.
@@ -432,15 +432,24 @@ namespace ShiftJam
         /// <summary>The player holds still while the view is turned (the one switch CauseCamera uses).</summary>
         private void HoldKeys()
         {
-            GameObject player = GameObject.Find("Player");
+            // The keys of the player the moment waits for (D-0276); the body named Player only when it has none.
+            GameObject player = _waitingPlayer != null ? _waitingPlayer.gameObject : GameObject.Find("Player");
             _input = player != null ? player.GetComponent<PlayerInput>() : null;
             _tookInput = _input != null && _input.enabled;
             if (_tookInput) _input.enabled = false;
         }
 
+        /// <summary>The camera the moment turns (D-0276): the camera of the player it waits for (the rig that follows that
+        /// player), never the first one in the scene; seat 1's when there is no such rig.</summary>
+        private Camera MomentView()
+        {
+            ShoulderCamera rig = PlayerSlot.RigFor(_waitingPlayer);
+            return rig != null ? rig.View : null;
+        }
+
         private void StartView()
         {
-            _cam = Camera.main;
+            _cam = MomentView();
             Vector3 gun = prop != null ? prop.position : mouth;
             _frameAt = (gun + mouth) * 0.5f + Vector3.up * 0.5f;
             _frameSize = Vector3.Distance(gun, mouth) + 2f * _s.frameMargin;
@@ -455,7 +464,7 @@ namespace ShiftJam
         private void View()
         {
             if (_viewAt < 0f) return;
-            if (_cam == null) { _cam = Camera.main; if (_cam == null) return; }
+            if (_cam == null) { _cam = MomentView(); if (_cam == null) return; }
             float now = Time.time;
             float w = Smooth((now - _viewAt) / _s.turnInSeconds);
             if (_viewOutAt >= 0f && now >= _viewOutAt)

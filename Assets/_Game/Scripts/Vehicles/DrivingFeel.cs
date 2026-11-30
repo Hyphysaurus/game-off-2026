@@ -99,6 +99,7 @@ namespace ShiftJam
                 && _car.Occupied && !_car.Wrecked && !_car.Parked;
             if (_live)
             {
+                if (_camera == null) _camera = DriverRig();   // the rig found on getting in, asked again if it has gone (D-0276)
                 float top = _car.ChaseTopSpeed;
                 state.Live = true;
                 state.Speed = top > 1e-3f ? _car.ChaseVelocity.magnitude / top : 0f;
@@ -140,12 +141,21 @@ namespace ShiftJam
             if (_trails != null) _trails.Bind(_car);
             if (_cues != null) _cues.Bind(_car);
             if (_car == null) return;
-            _camera = FindFirstObjectByType<ShoulderCamera>();   // once per getting in, as the seat does
+            _camera = DriverRig();   // once per getting in, as the seat does
             _car.BoostStarted += OnBoostStarted;
             _car.Landed += OnLanded;
             _car.Crashed += OnCrashed;
             _car.DriftLevelChanged += OnDriftLevel;
             _car.RanOver += OnRanOver;
+        }
+
+        /// <summary>The driver's own camera rig (D-0276), asked the way the seat asks: PlayerSlot.RigFor the player in the
+        /// car's seat, so in a party each driver's own, whatever is on the screen. Null when there is no car.</summary>
+        private ShoulderCamera DriverRig()
+        {
+            if (_car == null) return null;
+            CarSeat seat = _car.GetComponent<CarSeat>();
+            return PlayerSlot.RigFor(seat != null ? seat.Driver : null);
         }
 
         // The car raises these from its physics step; they only set a few numbers, the parts play them out in Update.

@@ -197,7 +197,7 @@ namespace ShiftJam
                 es.AddComponent<EventSystem>();
                 es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
             }
-            _camera = FindFirstObjectByType<ShoulderCamera>();
+            _camera = PlayerSlot.RigFor(_input);   // the driver's own camera, as the seat asks for it (D-0276)
             if (_camera != null) _camera.SetMenuHold(true);   // the mouse is the menu's; the camera keeps following the car
             else { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
 

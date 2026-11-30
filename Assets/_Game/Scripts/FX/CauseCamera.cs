@@ -64,7 +64,9 @@ namespace ShiftJam
             if ((GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) || PauseMenu.IsOpen || TitleMenu.IsOpen) return;
             var reveal = FindFirstObjectByType<RoomReveal>();
             if (reveal != null && reveal.Running) return;
-            _cam = Camera.main;
+            ShoulderCamera rig = ShoulderCamera.Primary;   // seat 1's own camera (D-0276): a switch or a core does not say who set it off
+            _cam = rig != null ? rig.View : null;
+            _heldRig = rig;
             if (_cam == null) return;
 
             var renderers = thing.GetComponentsInChildren<Renderer>();
@@ -77,13 +79,16 @@ namespace ShiftJam
             StartCoroutine(Run());
         }
 
+        private ShoulderCamera _heldRig;   // the rig Show turned: its body's keys are held
+
         private IEnumerator Run()
         {
             _busy = true;
             // A frame later: the press that caused this is still being handled, and its input must not be switched off mid-call.
             yield return null;
-            var player = GameObject.Find("Player");
-            _input = player != null ? player.GetComponent<PlayerInput>() : null;
+            // The keys of the body that rig follows (D-0276): the camera turned and the keys held are one player's.
+            Transform body = _heldRig != null ? _heldRig.Target : null;
+            _input = body != null ? body.GetComponent<PlayerInput>() : null;
             if (_input != null) _input.enabled = false;
             _t = 0f;
             float total = TurnIn + Hold + TurnOut;

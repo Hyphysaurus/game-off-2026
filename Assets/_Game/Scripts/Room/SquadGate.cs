@@ -8,6 +8,9 @@ namespace ShiftJam
     /// A squad holds a way out (D-0103, the Tan Splinter's kitchen): once every soldier in it has been knocked down at
     /// least once (they get up again, as soldiers do; one fall each is enough) its doors open and the player hears it on
     /// the HUD. Soldiers are found under this object if none are given.
+    /// D-0303: a soldier popped for good (ToyPop) has fallen; one the save slot says is gone for good counts as fallen when
+    /// the scene starts (it cannot fall again), silently, and if every soldier is, the doors are open (the rout itself was
+    /// heard when it happened).
     /// </summary>
     public sealed class SquadGate : MonoBehaviour
     {
@@ -39,6 +42,16 @@ namespace ShiftJam
                 hp.Died += on;
                 _hooks.Add((hp, on));
             }
+        }
+
+        private void Start()
+        {
+            if (_open || soldiers == null) return;
+            foreach (var s in soldiers) if (s != null && ToySoldier.SavedGone(s)) _fallen.Add(s);
+            if (_fallen.Count == 0) return;
+            foreach (var x in soldiers) if (x != null && !_fallen.Contains(x)) return;
+            _open = true;
+            foreach (var d in doors) if (d != null) d.Open();
         }
 
         private void OnDisable()

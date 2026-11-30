@@ -92,6 +92,11 @@ namespace ShiftJam
         [Tooltip("How far in front of the monster's body the dragged gun rides (toy units).")]
         [Min(0f)] public float gripGap = 0.4f;
 
+        [Tooltip("D-0305 (his play: the lamp stunned the monsters and he fought one before the snatch had shown them): the reveal comes first. Until the snatch has played, the snatch's monsters (BedMonsters) are held back unseen at their spots and the star lamp does not sweep; the monster that takes the gun is the first one seen. Off: they are out from the start, as before.")]
+        public bool holdMonstersBack = true;
+        [Min(0f), Tooltip("D-0305: seconds after the snatch ends before the other monsters come out (a puff and a pop each, under the bed). The snatcher is out at once.")]
+        public float othersOutAfter = 3f;
+
         [Header("The gun snatch: the view (as the camera turns to a switch's door)")]
         [Tooltip("Seconds the view takes to turn to the gun. The monster starts its run once the turn is done.")]
         [Min(0.05f)] public float turnInSeconds = 0.45f;

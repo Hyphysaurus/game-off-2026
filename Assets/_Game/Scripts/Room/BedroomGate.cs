@@ -37,6 +37,9 @@ namespace ShiftJam
     /// - Saved per save slot (Settings > Save Key in SaveGame's seen list): Continue finds the room open. New Game, another
     ///   slot and the console's "bedroom reset" (it forgets the key) shut it and start the count again.
     /// Online (a party is a sandbox) it is always open, as every door is. Nothing is networked.
+    /// D-0303: a monster popped for good (ToyPop) is counted as it pops; one the save slot says is gone for good is counted
+    /// when the slot is read (it cannot be knocked out again). <see cref="Wants"/> tells a popped monster whether the gate
+    /// still needs it back (shut, and not yet counted: a knockout that was not a dart's).
     /// OFF SWITCHES: BedroomGateSettings > On (open), or untick this component (open).
     /// </summary>
     [DisallowMultipleComponent]
@@ -54,8 +57,25 @@ namespace ShiftJam
         /// <summary>The gate opened on this PC: every monster was knocked out once (not on a Continue that finds it open).</summary>
         public static event Action<BedroomGate> Opened;
 
+        private static readonly List<BedroomGate> Live = new List<BedroomGate>();   // D-0303: the gates switched on now
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ForgetStatics() => Opened = null;   // Objectives puts its listener back on at BeforeSceneLoad
+        private static void ForgetStatics() { Opened = null; Live.Clear(); }   // Objectives puts its listener back on at BeforeSceneLoad
+
+        /// <summary>D-0303: does a shut gate still need <paramref name="monster"/> knocked out (it is one of its monsters and
+        /// has not been counted)? A popped monster that is still needed builds itself back.</summary>
+        public static bool Wants(DarkMonster monster)
+        {
+            if (monster == null) return false;
+            for (int g = 0; g < Live.Count; g++)
+            {
+                BedroomGate gate = Live[g];
+                if (gate == null || gate.IsOpen) continue;
+                int i = Array.IndexOf(gate._monsters, monster);
+                if (i >= 0 && !gate._knocked[i]) return true;
+            }
+            return false;
+        }
 
         private BedroomGateSettings _s;
         private DarkMonster[] _monsters = Array.Empty<DarkMonster>();
@@ -86,6 +106,7 @@ namespace ShiftJam
             GameEvents.OpeningEnded += OnNewGame;
             SaveGame.Changed += Read;
             _bound = true;
+            if (!Live.Contains(this)) Live.Add(this);
         }
 
         private void OnDisable()
@@ -97,6 +118,7 @@ namespace ShiftJam
             SaveGame.Changed -= Read;
             _bound = false;
             _pending = null;
+            Live.Remove(this);
         }
 
         private void Start()
@@ -131,6 +153,20 @@ namespace ShiftJam
             if (slot != _readSlot || (_cleared && !cleared)) ClearCount();
             _readSlot = slot;
             _cleared = cleared;
+            CountSavedGone();
+        }
+
+        /// <summary>D-0303: every monster the slot says is gone for good counts as knocked out (silently: it was counted, with
+        /// its toast, when it popped). The last one opens the gate, as a knockout would.</summary>
+        private void CountSavedGone()
+        {
+            if (!_found || IsOpen) return;
+            for (int i = 0; i < _monsters.Length; i++)
+            {
+                if (_knocked[i] || !DarkMonster.SavedGone(_monsters[i])) continue;
+                _knocked[i] = true; _count++;
+            }
+            if (_monsters.Length > 0 && _count >= _monsters.Length) Open();
         }
 
         /// <summary>New Game's opening ended (the scene is not loaded again): the count starts again.</summary>

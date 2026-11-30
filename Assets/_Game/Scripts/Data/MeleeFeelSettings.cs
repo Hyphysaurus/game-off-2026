@@ -54,6 +54,48 @@ namespace ShiftJam
         [Tooltip("A punch or kick finisher that knocks a monster out launches it: forward and up, times the strike's own shove (Knockback that reads > Launch On). Zero = it drops where it stood.")]
         public Vector2 finisherLaunch = new Vector2(1.4f, 1f);
 
+        [Header("D-0304 the swing's shape: anticipation, snap, a combo of three")]
+        [Tooltip("D-0304 (his \"melee combat still feels very stiff\"): the weapon rears back past its windup pose and settles (anticipation), snaps through the swing (fast at the start, easing into the follow-through), and a chain alternates its swings: forehand, backhand, then the finisher overhead with a longer wind-up. Off: every swing the same smooth arc, as D-0258.")]
+        public bool swingShapeOn = true;
+        [Range(0f, 0.6f), Tooltip("How far past its windup pose the weapon rears before it settles there: 0.18 peaks about a tenth of the pose past it, 0.4 about a quarter. 0 = no overshoot.")]
+        public float windupOvershoot = 0.18f;
+        [Tooltip("A chain alternates forehand and backhand (the backhand is the swing mirrored), and its finisher comes down overhead.")]
+        public bool comboPoses = true;
+        [Min(0.5f), Tooltip("The overhead finisher's wind-up: the weapon's own windup lift, times this (higher over the head).")]
+        public float overheadLift = 1.4f;
+        [Min(0.5f), Tooltip("The overhead finisher's follow-through: the weapon's own follow-through drop, times this.")]
+        public float overheadDrop = 1.25f;
+        [Min(1f), Tooltip("The finisher's wind-up lasts this many times the weapon's own (the big one is telegraphed).")]
+        public float finisherWindup = 1.35f;
+
+        [Header("D-0304 footwork: a step into the swing, moving cuts the recovery")]
+        [Tooltip("A swing steps the player forward as it strikes (only on the ground). Off: the feet stay put.")]
+        public bool lungeOn = true;
+        [Min(0f), Tooltip("The step's push, own units a second at toy size (it fades with the player's usual slow-down, like a shove).")]
+        public float lungeSpeed = 5f;
+        [Min(0f), Tooltip("The finisher's and a charged swing's step, times Lunge Speed.")]
+        public float finisherLunge = 1.5f;
+        [Range(0f, 1f), Tooltip("Something to hit already in reach as the strike starts: the step is only this share (no running into it).")]
+        public float lungeInReach = 0.25f;
+        [Tooltip("Moving cuts a swing's recovery short once the hit is out (from Move Cancel From of the recovery), so the player is never stuck finishing a swing. A press kept for the next swing wins.")]
+        public bool moveCancelOn = true;
+        [Range(0f, 1f), Tooltip("How far through the recovery moving may cut it.")]
+        public float moveCancelFrom = 0.25f;
+        [Range(0.05f, 1f), Tooltip("How hard the move stick or keys must be pushed to cut it.")]
+        public float moveCancelInput = 0.35f;
+
+        [Header("D-0304 hit-stop by the hit")]
+        [Min(0f), Tooltip("Each thing hit after the first adds this much hit-stop, seconds.")]
+        public float stopPerExtraHit = 0.015f;
+        [Min(0f), Tooltip("A hit that knocks something out adds this much, seconds.")]
+        public float knockoutStop = 0.03f;
+        [Min(0f), Tooltip("The most hit-stop any hit has, seconds.")]
+        public float mostStop = 0.24f;
+        [Range(0f, 0.5f), Tooltip("A melee hit squashes what it hits (a soldier, a target) by this share, when it has no squash of its own (the monsters have their own). 0 = none.")]
+        public float victimSquash = 0.14f;
+        [Min(0.05f), Tooltip("Seconds that squash takes to spring back.")]
+        public float victimSquashSeconds = 0.25f;
+
         [Header("Roll cancel")]
         [Tooltip("The dodge roll may cut a punch, kick or swing short once it has landed (in its recovery). Pressed earlier, the roll is remembered and starts as soon as the hit is out. Off: a punch or kick cannot be rolled out of, and a swing keeps going through a roll, as before.")]
         public bool rollCancelOn = true;

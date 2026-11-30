@@ -23,6 +23,12 @@ namespace ShiftJam
     /// Gate (D-0241). OFF SWITCHES: Snatch On (no moment), Toy Only (anyone takes it), or untick this (the guns stay as the
     /// maker leaves the scene: the gun under the bed, glinting, anyone takes it; the prop hidden).
     /// Runs after the camera rigs (order 1001, just after CauseCamera): its turn of the view is the last word in a frame.
+    /// D-0305 (his play, 30 Nov: the star lamp stunned four monsters at 1:28, he fought one at 2:54, and only at 3:08 did the
+    /// snatch play "What the heck... a monster?!"): THE REVEAL COMES FIRST. Until the moment has played, every monster of
+    /// the snatch's group (the snatcher's holder, BedMonsters) is held back unseen at its spot (DarkMonster asks
+    /// <see cref="HoldsBack"/>), and the star lamp does not sweep (<see cref="HoldsLamp"/>). The snatcher is the first one
+    /// seen (the moment takes it); the others come out Others Out After seconds after the moment ends. The 12 s quiet
+    /// play, the approach and the sightline check are as before. Off: Settings > Hold Monsters Back.
     /// </summary>
     [DefaultExecutionOrder(1001)]
     [DisallowMultipleComponent]
@@ -72,6 +78,9 @@ namespace ShiftJam
         private float _nextRevealCheck;
         private Shifter _waitingPlayer;
         private static GunSnatch _local;
+        private Transform _group;               // D-0305: the snatch's monsters' holder (the snatcher's parent)
+        private DarkMonster _lastSnatcher;      // D-0305: out first; the others wait Others Out After
+        private float _othersAt = float.NegativeInfinity;
         public static bool CameraBusy => _local != null && _local.Playing;
         public bool Waiting => _phase == Phase.Out && _beginAt >= 0f;
 
@@ -89,6 +98,27 @@ namespace ShiftJam
         private float _fovNow, _fovSpeed;
         private static readonly RaycastHit[] ViewHits = new RaycastHit[16];
 
+        /// <summary>D-0305: true while the snatch has still to play in this slot (the gun out by the bed, or the moment under
+        /// way) and the reveal is to come first (Settings > Hold Monsters Back, Snatch On, offline).</summary>
+        private bool Pending => isActiveAndEnabled && _s != null && _s.holdMonstersBack && _s.snatchOn && !NetSession.InParty && prop != null && _phase != Phase.Under;
+
+        /// <summary>D-0305: is <paramref name="monster"/> held back unseen now? Every monster of the snatch's group until the
+        /// moment has played, and the others (not the snatcher) for Others Out After seconds more.</summary>
+        public static bool HoldsBack(DarkMonster monster)
+        {
+            GunSnatch g = _local;
+            if (g == null || monster == null || !g.InGroup(monster)) return false;
+            if (g.Pending) return true;
+            return Time.time < g._othersAt && monster != g._lastSnatcher;
+        }
+
+        /// <summary>D-0305: the star lamp may not sweep yet (the snatch has still to play).</summary>
+        public static bool HoldsLamp => _local != null && _local.Pending;
+
+        /// <summary>D-0305: one of the snatch's monsters: under the snatcher's holder, or (no snatcher set) any that answers
+        /// to a star lamp (the bedroom's).</summary>
+        private bool InGroup(DarkMonster monster) => _group != null ? monster.transform.IsChildOf(_group) : monster.Lamp != null;
+
         /// <summary>True while the moment plays (the maker's report and the console can ask).</summary>
         public bool Playing => _phase == Phase.Moment;
         /// <summary>True once the gun waits under the bed.</summary>
@@ -98,6 +128,7 @@ namespace ShiftJam
         {
             _local = this;
             _s = BedroomGateSettings.Load();
+            _group = snatcher != null ? snatcher.transform.parent : null;
             if (prop != null)
             {
                 _propParent = prop.parent; _propAt = prop.localPosition; _propTurn = prop.localRotation;
@@ -286,6 +317,7 @@ namespace ShiftJam
                 return;
             }
             _phase = Phase.Moment;
+            _lastSnatcher = _monster;   // D-0305: the first one seen
             Mark();   // after Moment (Read leaves a moment alone): the slot remembers it now, so a quit mid-way finds the gun under the bed
             Playtest.PlayLog.Tell("gun snatch: " + _monster.name + " runs out for the dart gun");
             HoldKeys();
@@ -391,6 +423,7 @@ namespace ShiftJam
             _run = null;
             if (_monster != null) _monster.GiveBack();   // it walks home on its own from here
             _monster = null;
+            _othersAt = Time.time + (_s != null ? _s.othersOutAfter : 0f);   // D-0305: the others come out a little later
             Playtest.PlayLog.Tell("gun snatch: the dart gun waits under the bed");
             Show(Phase.Under);
         }

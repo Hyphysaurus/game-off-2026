@@ -99,6 +99,11 @@ namespace ShiftJam
             return collider.GetComponentInParent<Damageable>();
         }
 
+        /// <summary>D-0304: true when it squashes on its own when hit (Squash above 0).</summary>
+        public bool Squashes => squash > 0f;
+        /// <summary>D-0304: the part that squashes (Squash Part, else the first child; null when it has neither).</summary>
+        public Transform SquashPart => squashPart != null ? squashPart : transform.childCount > 0 ? transform.GetChild(0) : null;
+
         /// <summary>Ignore hits for a while (after a respawn or a wreck ejection).</summary>
         public void Protect(float seconds) => _safeUntil = Mathf.Max(_safeUntil, Time.time + seconds);
 

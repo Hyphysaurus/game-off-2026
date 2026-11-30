@@ -53,6 +53,15 @@ namespace ShiftJam
     /// SWITCH: MonsterSettings > Juice > Feel Juice On.
     /// Online: nothing is networked. Each PC's monsters react to that PC's own player (the one named Player, as the rest of
     /// the house finds it) and to any beam its own PC shows. MonsterSettings > Online off keeps them still toys online.
+    /// D-0303 (his "break them up and disappear when knocked out, like toys popping"): knocked out, it squashes and POPS
+    /// (ToyBreak: pieces of its own body fly, bounce and shrink away, a puff, a pop, a blink of hit-stop; a launched one
+    /// pops where it lands). Then it is GONE FOR GOOD (ToyPop > Monsters Stay Gone), remembered per save slot (Continue
+    /// finds it gone, the bedroom gate counts it; a New Game or the console's "bedroom reset" brings it back), unless a
+    /// rule still needs it: a bedroom monster knocked out by anything but a dart while the gate is shut builds itself back
+    /// at its spot after Down Seconds (it grows back in with the Gets Up puff). OFF SWITCH: ToyPop > On or > Monsters.
+    /// D-0305 (his "the reveal must come first"): before the gun snatch has played, the snatch's monsters are HELD BACK
+    /// (GunSnatch.HoldsBack): unseen, not solid, not thinking, at their spots; the snatcher is shown when the moment takes
+    /// it, the others come out (a puff and a pop under the bed) a little after it.
     /// Numbers, colours and each kind's Animator state names: Resources/MonsterSettings. OFF SWITCH: MonsterSettings > On.
     /// </summary>
     [DisallowMultipleComponent]
@@ -124,6 +133,12 @@ namespace ShiftJam
         private bool _bumped, _held;
         private float _bumpReady, _squeakReady;
 
+        // D-0303: the pop and staying gone. D-0305: held back until the gun snatch has played.
+        private ToyBreak _break;
+        private bool _gone, _rebuild, _heldBack;
+        private float _heldAt;
+        private string _goneKey;
+
         // What it knows of the player (looked at every Look Every seconds) and of the light.
         private PlayerMotor _player;
         private Shifter _shifter;
@@ -187,7 +202,13 @@ namespace ShiftJam
         public static int ReviveAll()
         {
             int n = 0;
-            for (int i = 0; i < Roamers.Count; i++) if (Roamers[i] != null) { Roamers[i].ResetState(); n++; }
+            for (int i = 0; i < Roamers.Count; i++)
+                if (Roamers[i] != null)
+                {
+                    SaveGame.Forget(SaveGame.Slot, Roamers[i].GoneKey);   // D-0303: "bedroom reset" brings a popped one back for good
+                    Roamers[i].ResetState();
+                    n++;
+                }
             _allDownTold = false;
             return n;
         }
@@ -197,6 +218,30 @@ namespace ShiftJam
         /// <summary>The cave monster in play at <paramref name="index"/> (0 to RoamCount - 1), or null (the star lamp's
         /// sweep and the gun snatch walk them with it: no list is made).</summary>
         public static DarkMonster RoamAt(int index) => index >= 0 && index < Roamers.Count ? Roamers[index] : null;
+
+        /// <summary>D-0303: popped and gone for good (it lies Down, unseen, until a New Game or "bedroom reset").</summary>
+        public bool Gone => _gone;
+        /// <summary>D-0305: held back unseen until the gun snatch has played.</summary>
+        public bool HeldBack => _heldBack;
+
+        /// <summary>D-0303: the save slot's name for this monster gone for good: its scene and its place in the scene.</summary>
+        public string GoneKey => _goneKey ?? (_goneKey = "gone:" + gameObject.scene.name + "/" + PathOf(transform));
+
+        /// <summary>D-0303: true when the active save slot says <paramref name="monster"/> was popped for good (ToyPop >
+        /// Remember Per Save). The bedroom gate counts such a monster as knocked out.</summary>
+        public static bool SavedGone(DarkMonster monster)
+        {
+            if (monster == null || monster.mode != Mode.Roam || NetSession.InParty) return false;
+            ToyPopSettings p = ToyPopSettings.Load();
+            return p.on && p.monsters && p.monstersStayGone && p.rememberPerSave && SaveGame.Seen(SaveGame.Slot, monster.GoneKey);
+        }
+
+        private static string PathOf(Transform t)
+        {
+            var b = new System.Text.StringBuilder(t.name);
+            for (Transform p = t.parent; p != null; p = p.parent) b.Insert(0, p.name + "/");
+            return b.ToString();
+        }
 
         /// <summary>The middle of its body (where a light must land on it).</summary>
         public Vector3 BodyMiddle => Middle;
@@ -211,6 +256,7 @@ namespace ShiftJam
         {
             if (mode != Mode.Roam || !isActiveAndEnabled || _s == null) return false;
             if (_state == State.None || _state == State.Frozen || _state == State.Down || _state == State.Borrowed || _state == State.Dizzy) return false;
+            if (_heldBack) return false;   // D-0305: not out yet
             if (animator != null) animator.speed = 1f;
             _held = false;
             StartDizzy(Time.time);
@@ -224,6 +270,7 @@ namespace ShiftJam
         {
             if (mode != Mode.Roam || !isActiveAndEnabled || _s == null) return false;
             if (_state == State.Down || _state == State.Frozen || _state == State.Borrowed) return false;
+            if (_heldBack) Release(false);   // D-0305: the snatcher is the first one seen
             if (animator != null) { if (!animator.enabled) { animator.enabled = true; _shown = Clip.None; } animator.speed = 1f; }
             _held = false;
             EndTip();
@@ -336,6 +383,7 @@ namespace ShiftJam
                 _bound = false;
             }
             if (_state == State.Borrowed) { EndBorrow(); _state = State.None; }   // D-0241: switched off mid-moment
+            if (_heldBack) Release(false);   // D-0305: switched off while held back: seen and solid again
             _health.DamageScale = 1f;
             if (animator != null) { if (!animator.enabled) animator.enabled = true; animator.speed = 1f; }
             _shown = Clip.None; _held = false;
@@ -352,6 +400,12 @@ namespace ShiftJam
         {
             if (_state == State.Borrowed) EndBorrow();   // D-0241: a reset takes it back from a moment (the moment sees it and stops)
             _theEnd = false;
+            // D-0303: a monster the save says is gone for good stays gone (F9, the Colour Corner's reset, a Continue); New
+            // Game clears the slot and "bedroom reset" forgets the key first, so those bring it back.
+            if (mode == Mode.Roam && SavedGone(this)) { GoneFromSave(); return; }
+            if (_heldBack) Release(false);   // D-0305: held back again on the next frame if the snatch is still to play
+            _gone = _rebuild = false;
+            if (_break != null) _break.Restore(false);
             if (animator != null) { if (!animator.enabled) animator.enabled = true; animator.speed = 1f; }
             _shown = Clip.None; _held = false;
             EndTip();
@@ -372,12 +426,70 @@ namespace ShiftJam
             _allDownTold = false;
         }
 
+        /// <summary>D-0303: a save that says it is gone for good finds it gone (after every Awake: the slot is read here).</summary>
+        private void Start()
+        {
+            if (mode == Mode.Roam && SavedGone(this)) GoneFromSave();
+        }
+
+        /// <summary>D-0303: gone for good from the save: lying Down unseen at its spot, nothing told (it was counted when it
+        /// popped).</summary>
+        private void GoneFromSave()
+        {
+            if (_heldBack) Release(false);
+            if (_juice != null) _juice.Clear();
+            if (_mark != null) _mark.Hide();
+            EndTip();
+            if (_cc != null && _cc.enabled) { _cc.enabled = false; transform.SetPositionAndRotation(_home, _homeTurn); }
+            _state = State.Down; _downAt = Time.time;
+            _gone = true; _rebuild = false;
+            ShowGlints(false);
+            SetMood(Mood.None);
+            if (_break == null) _break = ToyBreak.Of(this);
+            _break.HideNow();
+        }
+
+        /// <summary>D-0305: held back until the gun snatch has played: at its spot, unseen (its eyes and glow too), not
+        /// solid, not hit, not thinking.</summary>
+        private void HoldBack()
+        {
+            if (_heldBack) return;
+            _heldBack = true; _heldAt = Time.time;
+            if (_juice != null) _juice.Clear();
+            if (_mark != null) _mark.Hide();
+            EndTip();
+            StandAtHome();
+            if (_cc != null) _cc.enabled = false;
+            _health.DamageScale = 0f;
+            ShowGlints(false);
+            SetMood(Mood.None);
+            _beam = _seesToy = _kidNear = false; _beamFor = 0f; _toy = null;
+            _state = State.None;   // it wakes afresh once it is let out
+            if (_break == null) _break = ToyBreak.Of(this);
+            _break.HideNow();
+        }
+
+        /// <summary>D-0305: let out (the snatch has played, or the moment takes it). <paramref name="puff"/>: it comes out
+        /// with its Gets Up puff and pop (heard under the bed).</summary>
+        private void Release(bool puff)
+        {
+            if (!_heldBack) return;
+            _heldBack = false;
+            if (_break != null) _break.Restore(false);
+            if (_cc != null && !_cc.enabled) _cc.enabled = true;
+            _health.DamageScale = 1f;
+            if (puff && _juice != null) _juice.Play(MonsterJuice.Moment.GetsUp);
+        }
+
         private void Update()
         {
             float dt = Time.deltaTime;
             if (dt <= 0f || _s == null) return;
             if (_state == State.Down) { TickDown(); ApplyClip(); return; }
             if (_state == State.Borrowed) { Glints(); ApplyClip(); return; }   // D-0241: a moment runs it
+            // D-0305: the reveal comes first: unseen and still until the gun snatch has played.
+            if (mode == Mode.Roam && GunSnatch.HoldsBack(this)) { HoldBack(); return; }
+            if (_heldBack) Release(Time.time - _heldAt > 1f);
 
             // The wall switch (or switched off): an ordinary toy. Decided here, after every Start: the lights read the save there.
             // D-0241: a cave monster with Never Calm ignores the lights and the starlight; only the game's end stills it.
@@ -955,6 +1067,13 @@ namespace ShiftJam
             // D-0248: its Knock Down player (blink, bigger squash, more goo, the splat; for this PC's player's own hit the
             // camera's shake and the longer hit-stop; its dizzy stars go at once); without it, the D-0228 squeak.
             if (_juice == null || !_juice.KnockedDown(hit, PlayerRoot)) PlayCue(_s.downSqueak, _s.downPitch);
+            // D-0303: it squashes and pops (a launched one where it lands); OnPopped decides whether it stays gone.
+            _gone = _rebuild = false;
+            if (PopsOn)
+            {
+                if (_break == null) _break = ToyBreak.Of(this);
+                _break.Begin(hit, BodyTall, Flying, OnPopped);
+            }
             GameEvents.RaiseMonsterDown(this);
             int roam = Roamers.Count;
             if (!_allDownTold && roam > 0 && DownCount >= roam)
@@ -964,13 +1083,46 @@ namespace ShiftJam
             }
         }
 
-        /// <summary>Lies there (Stay Down: for the rest of the visit; else Down Seconds, then gets up at its spot).</summary>
+        /// <summary>Lies there (Stay Down: for the rest of the visit; else Down Seconds, then gets up at its spot). D-0303,
+        /// popped: gone for good, or (a rule still needs it, or Stay Gone is off) built back at its spot after Down Seconds.</summary>
         private void TickDown()
         {
-            if (_s.stayDown || Time.time - _downAt < _s.downSeconds) return;
+            bool popped = _break != null && (_break.Breaking || _break.Popped);
+            if (_gone || (_break != null && _break.Breaking)) return;
+            if (popped ? !_rebuild : _s.stayDown) return;
+            if (Time.time - _downAt < _s.downSeconds) return;
             StandAtHome();
             ToIdle(Time.time);
+            if (popped) _break.Restore(true, _juice == null);   // D-0303: it grows back in where it stands (its Gets Up puff below)
+            _rebuild = false;
             if (_juice != null) _juice.Play(MonsterJuice.Moment.GetsUp);   // D-0248: its Gets Up player (a puff where it stands, a pop, its sound)
+        }
+
+        /// <summary>D-0303: this monster pops when knocked out (ToyPop > On and > Monsters, offline, a cave monster).</summary>
+        private bool PopsOn
+        {
+            get
+            {
+                if (mode != Mode.Roam || NetSession.InParty || NetSession.Online) return false;
+                ToyPopSettings p = ToyPopSettings.Load();
+                return p.on && p.monsters;
+            }
+        }
+
+        /// <summary>D-0303: a launched monster pops where it lands (MeleeLaunch).</summary>
+        private bool Flying() => TryGetComponent(out MeleeLaunch launch) && launch.Flying;
+
+        /// <summary>D-0303: it has popped. Gone for good unless a rule still needs it (the bedroom gate counts only a dart's
+        /// knockout) or Stay Gone is off; gone for good is written to the save slot (Remember Per Save).</summary>
+        private void OnPopped()
+        {
+            if (_state != State.Down) return;   // reset or got up meanwhile
+            ToyPopSettings p = ToyPopSettings.Load();
+            bool needed = BedroomGate.Wants(this);
+            _gone = p.monstersStayGone && !needed;
+            _rebuild = !_gone && (needed || !_s.stayDown);
+            if (_gone && p.rememberPerSave && !NetSession.InParty) SaveGame.MarkSeen(SaveGame.Slot, GoneKey);
+            Playtest.PlayLog.Tell("toy pop: " + name + (_gone ? " pops, gone for good" : _rebuild ? " pops, builds itself back in " + Mathf.Max(0f, _s.downSeconds - (Time.time - _downAt)).ToString("0.0") + " s" + (needed ? " (the bedroom gate still needs a dart's knockout)" : "") : " pops, gone for this visit"));
         }
 
         private void StandAtHome()

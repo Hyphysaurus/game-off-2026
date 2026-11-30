@@ -21,6 +21,7 @@ namespace ShiftJam
     ///   the move, which holds still for it (only the attacker: online that is safe). A knockout then slows the whole game
     ///   for a moment (Feel's time scale, offline only, never in a party, never over a menu or another slow-down).
     /// - A heavy swing's release stretches the body (Feel's squash and stretch).
+    /// - D-0304: the hit-stop grows a little with each extra thing hit and with a knockout (Most Stop caps it).
     /// The Feel players are built here from code (as GlideJuice and LightReaction do): nothing to place in a scene. Feel's
     /// camera feedbacks are not used, on purpose (D-0252): FeelCameraShake hears every Feel shake, so in a party one
     /// player's hit would shake every view. The monsters' own D-0248 juice (their blink, squash, goo, hit-stop) still plays
@@ -203,6 +204,9 @@ namespace ShiftJam
             }
 
             float stop = kind == MeleeClass.HomeRun ? _s.homeRunStop : kind == MeleeClass.Finisher ? _s.finisherStop : kind == MeleeClass.Heavy ? _s.heavyStop : _s.jabStop;
+            // D-0304: more things hit and a knockout hold it a little longer (never past Most Stop).
+            stop += Mathf.Max(0, hits.Count - 1) * _s.stopPerExtraHit + (hits.Knockout ? _s.knockoutStop : 0f);
+            if (_s.mostStop > 0f) stop = Mathf.Min(stop, _s.mostStop);
             if (hits.Knockout && _s.knockoutSlowOn && _s.knockoutSlowSeconds > 0f && _s.knockoutSlowScale < 1f && mine) _slowAt = Time.unscaledTime + stop;
             return stop;
         }

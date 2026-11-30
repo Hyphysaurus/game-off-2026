@@ -5299,3 +5299,68 @@
   - Written in `%TEMP%\shiftjam-stage\ui-polish` while his editor was open, compiled outside Unity both ways (editor and
     built game): 0 errors. `Debug/UiPolishLander.cs` (Shift Jam > UI > Make UI Polish Settings, or -executeMethod
     ShiftJam.UiPolishLander.Land) only makes Resources/UiPolish; no scene, prefab or material is changed. **NOT PLAYED.**
+- **D-0303 (30 Nov 2026, 13:5x) Knocked-out monsters and toy soldiers pop like toys.** His words: break them up "with
+  Fraggo (or a Fraggo-like shatter if their meshes are skinned) and disappear when knocked out, like toys popping". The
+  monsters and the funny soldiers are skinned, so Fraggo's editor-time cuts (D-0101) cannot be used: the pose they fall in
+  is baked at the knock-out (BakeMesh; a plain mesh as it is) and its triangles shared out between seed points spread over
+  the body (farthest-point seeds, each triangle to its nearest): the pieces are patches of its own surface in its own
+  materials. A part whose mesh is not readable in a build breaks into small blocks in its own material instead. The moment:
+  the existing knock-down (MonsterJuice's blink, squash, goo, 0.08 s hit-stop; KnockDown's burst and thud), then a 0.14 s
+  squash flat and wide, then the pop: about 9 pieces flying out (2.2 to 4.2 body heights a second, upward bias, spin), a
+  bounce material, 0.9 s on the floor, 0.35 s shrink away; a puff in its own colour; one of GameBurp's POP Brust takes
+  (the D-0246 GetsUp set) at +-12% pitch; a 0.05 s freeze through Feel's MMTimeManager (offline, never over a menu or
+  another slow-down). A launched monster (D-0258) pops where it lands. Pieces are on Ignore Raycast and never touch this
+  PC's player. Who pops: DarkMonster (cave and hallway, offline), ToySoldier (in the house scene only, offline, never on a
+  team or as an online copy), MischiefSoldier (the Colour Corner's; it always grows back, it is the corner's game). Every
+  event that counts is told before the pop, as before (MonsterDown, Fell, KnockedDown, Damageable's On Died: the gate,
+  the squad, the steps, the stars and the play log counters hear the same things). Files: FX/ToyPop.cs (ToyBreak, ToyPop,
+  ToyPopPiece), Data/ToyPopSettings.cs (Resources/ToyPop), DarkMonster, ToySoldier, MischiefSoldier, Debug/
+  CombatJuiceLander.cs (Shift Jam > Combat > Land Combat Juice: makes Resources/ToyPop, fills the three pop takes). OFF
+  SWITCHES: ToyPop > On, > Monsters, > Soldiers, > Colour Corner Soldiers. Unsure: BakeMesh's scale (useScale true with
+  a scale-1 matrix, as MonstersBuilder does); piece size and burst are by eye from numbers, never seen. **NOT PLAYED.**
+
+- **D-0304 (30 Nov 2026, 13:5x) Melee that is less stiff: anticipation, snap, a three-swing combo, a step in, cut by
+  moving.** His words: "melee combat still feels very stiff". D-0258 already had hit-stop by class, the 0.3 s press buffer
+  and chain, finishers, the aim pull, trails, the camera push and tilt toward the hit, the roll cancel, the bat's charge.
+  Added (MeleeFeelSettings, each with its switch, Feel On still the master): the weapon rears back about a tenth past its
+  windup pose and settles (Penner's back ease, Windup Overshoot 0.18), then snaps through (fast out of the windup, easing
+  into the follow-through); a chain goes forehand, backhand (the poses mirrored), then the finisher overhead (lift x1.4,
+  drop x1.25) with a wind-up 1.35x longer; a step into the strike as it starts (the motor's Knock, 5 toy units a second,
+  x1.5 for a finisher or a charge, a quarter when something hittable is already in the swing's sphere, on the ground
+  only); moving (stick or keys past 0.35) cuts the recovery once a quarter of it has passed, unless a press is kept for
+  the next swing; the hit-stop grows 0.015 s for each extra thing hit and 0.03 s on a knockout, capped at 0.24 s; a
+  soldier or target hit by melee squashes 0.14 when its Damageable has no squash of its own (monsters keep their Feel
+  squash; a knockout's is the knock-down's). The weapon system is not rewritten: MeleeWeapon's own timings and poses are
+  the base, a copy online plays the plain swing. Files: Combat/MeleeWeapon.cs, Data/MeleeFeelSettings.cs, Player/
+  MeleeJuice.cs, Combat/MeleeFeel.cs, Combat/Damageable.cs (Squashes, SquashPart). The pillow's and bat's hand fit is
+  still D-0258's guess; the backhand pose is the forehand mirrored and may clip the body on some weapons. **NOT PLAYED.**
+
+- **D-0305 (30 Nov 2026, 13:5x) The reveal comes first: no monster and no lamp sweep before the gun snatch.** His play
+  (play-20261130-125908): the star lamp swept and stunned four monsters at 1:28.8 just after his first growth, he was
+  spotted and fought Slime_1 at 2:54 (as a toy, before he had the gun), and only at 3:08.7 did the snatch run and at 3:11.7
+  "What the heck... a monster?!" play. Now, while the snatch has still to play in the slot, every monster of its group
+  (the snatcher's holder, BedMonsters) is HELD BACK: at its spot, unseen (body, eyes, glow), not solid, not hit, not
+  thinking; the star lamp still wakes (its stars, the starlight, its star and its save) but never sweeps, and a light on
+  it is let go so the first light after the snatch starts the first sweep. The snatcher is shown as the moment takes it,
+  so it is the first monster seen and the first one he can fight; the others come out 3 s after the moment ends (Others
+  Out After), each with its Gets Up puff and pop under the bed. Kept as they were: the 12 s quiet-play delay, the 55
+  approach, the five-a-second sightline check (D-0259, D-0268, FIRST_LOOP_FOLLOWUP), the no-moment fallbacks (no measured
+  way, no monster: the gun goes under the bed and everything comes out). Continue after the snatch, online, Snatch On off:
+  nothing held. Files: Monsters/GunSnatch.cs (HoldsBack, HoldsLamp), Room/StarLamp.cs, Monsters/DarkMonster.cs, Data/
+  BedroomGateSettings.cs (Hold Monsters Back, Others Out After). OFF SWITCH: BedroomGateSettings > Hold Monsters Back.
+  **NOT PLAYED.**
+
+- **D-0306 (30 Nov 2026, 13:5x) A popped monster or soldier stays gone for good, per save, unless a rule needs it
+  back.** The hallway monsters respawned (D-0241's "they should always respawn and attack", Stay Down off) and the
+  soldiers got up after 4 s. Picked (his brief: "prefer gone for good per save unless a rule needs them back, and make that
+  a setting"): ToyPop > Monsters Stay Gone and > Soldiers Stay Gone (on), > Remember Per Save (on): a popped one writes
+  "gone:<scene>/<path>" to the slot's seen list; Continue finds it gone (lying Down, unseen); F9 and the Colour Corner's
+  reset leave it gone; New Game (the slot cleared) and the console's "bedroom reset" (forgets the keys) bring every one
+  back. The rules that need them: the bedroom gate counts only a dart's knockout, so a bedroom monster knocked out by
+  anything else while the gate is shut pops and grows back at its spot after MonsterSettings > Down Seconds
+  (BedroomGate.Wants); a gate reading the slot counts the gone ones as knocked out (it opens if all are); the Tan
+  Splinter's squad counts a gone soldier as fallen when the scene starts and opens its doors if all are (the rout's star
+  was already heard when it happened); the Colour Corner's soldiers always grow back; the gold stars and steps fire on the
+  knock-down itself, before the pop. Stay Gone off: monsters grow back after Down Seconds, soldiers after their Down Time.
+  Files: Room/BedroomGate.cs, Room/SquadGate.cs, DarkMonster, ToySoldier. Note: GameEvents.MonstersAllDown can now fire
+  once every roamer in the scene is gone (they stay Down); only the play log listens. **NOT PLAYED.**

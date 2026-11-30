@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66141b5bb0cefd44cb3cfea3fc32de5f, type: 3}
+  m_Name: ToyPop
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ToyPopSettings
+  on: 1
+  monsters: 1
+  soldiers: 1
+  colourCornerSoldiers: 1
+  monstersStayGone: 1
+  soldiersStayGone: 1
+  rememberPerSave: 1
+  squashSeconds: 0.14
+  squashAmount: 0.32
+  dizzyExtra: 0
+  hitStop: 0.05
+  pieces: 9
+  burst: {x: 2.2, y: 4.2}
+  carryKnock: 0.12
+  upward: 0.7
+  spin: 14
+  bounce: 0.55
+  pieceLife: 0.9
+  fadeSeconds: 0.35
+  leastPieceSize: 0.12
+  mostPieces: 90
+  puffBits: 14
+  puffColour: {r: 1, g: 0.95, b: 0.85, a: 1}
+  puffSpeed: 2.5
+  puffSize: 0.08
+  puffSeconds: 0.45
+  popSounds:
+  - {fileID: 8300000, guid: 9f66bda33cecca644acdce708f0829c6, type: 3}
+  - {fileID: 8300000, guid: d9ae00ff413632a45ad1dac1aaab28b9, type: 3}
+  - {fileID: 8300000, guid: 8b61b6c785658d644af7c2ab6a2ce8d6, type: 3}
+  popVolume: 0.65
+  popPitchSpread: 0.12
+  popReach: 60
+  growSeconds: 0.35
+  growFrom: 0.25

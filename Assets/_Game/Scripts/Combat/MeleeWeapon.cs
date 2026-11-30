@@ -16,6 +16,11 @@ namespace ShiftJam
     /// rears back, shakes and glows, sparkles at its tip, the pad hums; let go, it swings at once from the top, harder and
     /// further the longer it was held, and a full charge is a home run (the big hit-stop, the camera kick, the launch).
     /// A roll may cut the recovery or a charge short (PlayerMoves; Committed says when it may not).
+    /// D-0304 (his "melee combat still feels very stiff"; MeleeFeelSettings, each part its own switch): the weapon rears
+    /// back past its windup pose and settles (anticipation), then snaps through (fast out of the windup, easing into the
+    /// follow-through); a chain goes forehand, backhand, then the finisher overhead with a longer wind-up; the player
+    /// steps into the strike (a push forward on the ground, small when something is already in reach); and moving cuts the
+    /// recovery short once the hit is out (a press kept for the next swing wins).
     /// </summary>
     public sealed class MeleeWeapon : Weapon
     {
@@ -81,16 +86,23 @@ namespace ShiftJam
         private MaterialPropertyBlock _block;
         private bool _glowing;
         private ParticleSystem _sparkle, _ready;
+        // D-0304
+        private float _wu;          // this swing's windup, seconds (the finisher's is longer)
+        private int _step;          // 0 forehand, 1 backhand, 2 overhead
+        private bool _lunged;
+        private PlayerMotor _motor;
+        private PlayerInput _input;
 
-        private float Total => windup + active + recovery;
+        private float Total => _wu + active + recovery;
         public override bool Busy => _t >= 0f || _charging;
         /// <summary>D-0258: the swing's windup and active window, when the hit is not yet out (a roll is kept for after).</summary>
-        public bool Committed => !_charging && _t >= 0f && _t < windup + active;
+        public bool Committed => !_charging && _t >= 0f && _t < _wu + active;
         /// <summary>D-0258: Fire is being held to charge.</summary>
         public bool Charging => _charging;
         public override string HowTo => !string.IsNullOrEmpty(base.HowTo) || chargeSeconds <= 0f ? base.HowTo : "Hold <b>Fire</b> to charge, let go to swing";
 
         private bool FeelOn => _feel != null && _feel.feelOn;
+        private bool ShapeOn => FeelOn && _feel.swingShapeOn;   // D-0304
         private MeleeJuice Juice => _juice != null ? _juice : (_juice = Holder != null ? MeleeJuice.Of(Holder) : null);
 
         /// <summary>Raised as a swing starts (online: NetCombat has the other PCs play it on this player's copy, D-0130).</summary>
@@ -100,6 +112,7 @@ namespace ShiftJam
         {
             base.Awake();
             _feel = MeleeFeelSettings.Load();
+            _wu = windup;
             _tip = transform.Find("Muzzle");
             if (_tip == null) _tip = transform;
         }
@@ -140,10 +153,14 @@ namespace ShiftJam
         /// windup it was held at. <paramref name="power"/>: the charge, 0..1.</summary>
         private void Swing(float power, bool fromTop)
         {
-            _t = fromTop ? windup : 0f;
             _power = Mathf.Clamp01(power);
             _struck.Clear();
             _finisher = FeelOn && chargeSeconds <= 0f && _feel.finisherEvery > 1 && _chain % _feel.finisherEvery == 0;
+            // D-0304: the finisher winds up longer; a chain alternates forehand and backhand, its finisher overhead.
+            _wu = !fromTop && _finisher && ShapeOn ? windup * Mathf.Max(1f, _feel.finisherWindup) : windup;
+            _step = ShapeOn && _feel.comboPoses && chargeSeconds <= 0f ? (_finisher ? 2 : (_chain - 1) % 2) : 0;
+            _lunged = false;
+            _t = fromTop ? _wu : 0f;
             _aimed = false;
             // A charge let go: the body turns to where the camera looks now (it was turned at the press, and the view may
             // have moved while it charged), as a press turns it (WeaponHolder).
@@ -192,6 +209,7 @@ namespace ShiftJam
         public void SwingLook()
         {
             _t = 0f;
+            _wu = windup; _step = 0;   // D-0304: a copy plays the plain swing
             _struck.Clear();
             if (Holder != null) Holder.PlayClip(swingClip, WhooshPitch());
         }
@@ -227,9 +245,12 @@ namespace ShiftJam
                 }
                 if (_t < 0f) return Quaternion.identity;
                 Vector3 e;
-                if (_t < windup) e = Vector3.Lerp(Vector3.zero, windupPose, Smooth(_t / windup));
-                else if (_t < windup + active) e = Vector3.Lerp(windupPose, followPose, Smooth((_t - windup) / Mathf.Max(0.001f, active)));
-                else e = Vector3.Lerp(followPose, Vector3.zero, Smooth((_t - windup - active) / Mathf.Max(0.001f, recovery)));
+                Vector3 wind = WindPose, follow = FollowPose;
+                bool shape = ShapeOn;
+                float wu = Mathf.Max(0.001f, _wu);
+                if (_t < _wu) e = Vector3.LerpUnclamped(Vector3.zero, wind, shape ? Back(_t / wu, _feel.windupOvershoot) : Smooth(_t / wu));
+                else if (_t < _wu + active) e = Vector3.Lerp(wind, follow, shape ? Snap((_t - _wu) / Mathf.Max(0.001f, active)) : Smooth((_t - _wu) / Mathf.Max(0.001f, active)));
+                else e = Vector3.Lerp(follow, Vector3.zero, Smooth((_t - _wu - active) / Mathf.Max(0.001f, recovery)));
                 return Quaternion.Euler(e);
             }
         }
@@ -238,6 +259,32 @@ namespace ShiftJam
 
         private static float Smooth(float x) { x = Mathf.Clamp01(x); return x * x * (3f - 2f * x); }
 
+        /// <summary>D-0304: Penner's back ease: past 1 near the end, then settling on 1 (the rear-back of a wind-up).
+        /// <paramref name="over"/> 0.18 peaks about a tenth past.</summary>
+        private static float Back(float x, float over)
+        {
+            x = Mathf.Clamp01(x);
+            float c = Mathf.Max(0f, over) * 9f;   // 0.18 gives Penner's own 1.62
+            float u = x - 1f;
+            return 1f + (c + 1f) * u * u * u + c * u * u;
+        }
+
+        /// <summary>D-0304: fast at the start, easing into the end (the strike snaps out of the wind-up).</summary>
+        private static float Snap(float x) { x = 1f - Mathf.Clamp01(x); return 1f - x * x * x; }
+
+        /// <summary>D-0304: this swing's wind-up pose: the weapon's own (forehand), mirrored (backhand), or lifted straight
+        /// over the head (the finisher).</summary>
+        private Vector3 WindPose =>
+            _step == 1 ? new Vector3(windupPose.x, -windupPose.y, -windupPose.z)
+            : _step == 2 ? new Vector3(-Mathf.Abs(windupPose.x) * _feel.overheadLift, 0f, windupPose.z)
+            : windupPose;
+
+        /// <summary>D-0304: this swing's follow-through pose (as Wind Pose).</summary>
+        private Vector3 FollowPose =>
+            _step == 1 ? new Vector3(followPose.x, -followPose.y, -followPose.z)
+            : _step == 2 ? new Vector3(Mathf.Abs(followPose.x) * _feel.overheadDrop, 0f, followPose.z)
+            : followPose;
+
         private void Update()
         {
             if (Holder == null) return;
@@ -245,9 +292,10 @@ namespace ShiftJam
             if (_t < 0f) return;
             if ((_frozenReal ? Time.unscaledTime : Time.time) < _frozenUntil) return;   // hit-stop
             _t += Time.deltaTime;
-            if (_t >= windup && _t <= windup + active) Strike();
+            if (_t >= _wu && !_lunged) { _lunged = true; Lunge(); }   // D-0304: the step goes with the strike
+            if (_t >= _wu && _t <= _wu + active) Strike();
             // D-0258: a press kept from this swing swings again from the recovery.
-            if (FeelOn && _feel.bufferSeconds > 0f && Time.time - _queuedAt <= _feel.bufferSeconds && _t >= windup + active + recovery * _feel.swingChainFrom)
+            if (FeelOn && _feel.bufferSeconds > 0f && Time.time - _queuedAt <= _feel.bufferSeconds && _t >= _wu + active + recovery * _feel.swingChainFrom)
             {
                 _queuedAt = -10f;
                 if (_juice != null) _juice.Trail(_tip, false);
@@ -255,11 +303,59 @@ namespace ShiftJam
                 Press(true);
                 return;
             }
+            // D-0304: moving cuts the recovery short once the hit is out (a press kept for the next swing waits for it above).
+            bool kept = FeelOn && _feel.bufferSeconds > 0f && Time.time - _queuedAt <= _feel.bufferSeconds;
+            if (!kept && FeelOn && _feel.moveCancelOn && _t >= _wu + active + recovery * _feel.moveCancelFrom && Moving())
+            {
+                _t = -1f;
+                if (_juice != null) _juice.Trail(_tip, false);
+                return;
+            }
             if (_t >= Total)
             {
                 _t = -1f;
                 if (_juice != null) _juice.Trail(_tip, false);
             }
+        }
+
+        /// <summary>D-0304: the step into the strike: a push forward along the swing (on the ground only), bigger for a
+        /// finisher or a charged swing, small when something to hit is already in reach.</summary>
+        private void Lunge()
+        {
+            if (!FeelOn || !_feel.lungeOn || _feel.lungeSpeed <= 0f) return;
+            if (_motor == null) _motor = Holder.GetComponentInParent<PlayerMotor>();
+            if (_motor == null || !_motor.isActiveAndEnabled || !_motor.Grounded) return;
+            Vector3 forward = _aimed ? _forward : Holder.AttackForward;
+            Vector3 flat = Vector3.ProjectOnPlane(forward, Vector3.up);
+            if (flat.sqrMagnitude < 1e-6f) return;
+            flat.Normalize();
+            float scale = Scale;
+            float speed = _feel.lungeSpeed * scale * (_finisher || _power > 0f ? _feel.finisherLunge : 1f);
+            if (SomethingInReach(Holder.AttackOrigin + forward * (reach * scale), hitRadius * scale)) speed *= _feel.lungeInReach;
+            if (speed > 0f) _motor.Knock(flat * speed);
+        }
+
+        /// <summary>D-0304: something with health (not the holder) inside the swing's sphere now.</summary>
+        private bool SomethingInReach(Vector3 centre, float radius)
+        {
+            int count = Physics.OverlapSphereNonAlloc(centre, radius, _overlap, hitMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider c = _overlap[i];
+                if (Holder.IsSelf(c.transform) || c.transform.IsChildOf(transform)) continue;
+                Damageable d = Damageable.Find(c);
+                if (d != null && !d.Dead) return true;
+            }
+            return false;
+        }
+
+        /// <summary>D-0304: the holder's player is pushing the move keys or stick past Move Cancel Input.</summary>
+        private bool Moving()
+        {
+            if (_input == null) _input = Holder.GetComponentInParent<PlayerInput>();
+            if (_input == null || !_input.isActiveAndEnabled) return false;
+            float least = _feel.moveCancelInput;
+            return _input.Move.sqrMagnitude >= least * least;
         }
 
         /// <summary>A charge under way: it builds while Fire is held (the bat rears back, shakes, glows, sparkles, the pad

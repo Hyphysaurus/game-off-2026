@@ -41,7 +41,8 @@ namespace ShiftJam
     /// - a monster dizzy in a light takes MeleeFeelSettings > Dazed Damage times the damage (light first);
     /// - a knockout is told back (it was standing before the hit and is down after it);
     /// - a monster knocked out by a hit that launches flies off along it, tumbling (MeleeLaunch);
-    /// - a loose thing that was shoved also spins (Tumble), so the hit reads.
+    /// - a loose thing that was shoved also spins (Tumble), so the hit reads;
+    /// - D-0304: a soldier or target it hits squashes (Victim Squash) when it has no squash of its own.
     /// With Feel On off it is the plain hit and shove the moves always dealt.
     /// </summary>
     public static class MeleeStrike
@@ -62,6 +63,10 @@ namespace ShiftJam
             {
                 if (knockout && monster != null && monster.Down && s.launchOn && launch.sqrMagnitude > 1e-6f) MeleeLaunch.Fly(monster, launch, source);
                 else Spin(health.GetComponentInParent<Rigidbody>(), shove, tumble);
+                // D-0304: what it hits squashes (a soldier, a target), unless it squashes on its own or is a monster (its
+                // own Feel squash) or was knocked out (the knock-down's bigger squash and the pop take over).
+                if (!knockout && monster == null && s.victimSquash > 0f && !health.Squashes && health.GetComponentInParent<DarkMonster>() == null)
+                    Squash.Hit(health.SquashPart, s.victimSquash, s.victimSquashSeconds);
             }
             if (hits != null) hits.Add(point, shove, knockout, dazed);
             return true;

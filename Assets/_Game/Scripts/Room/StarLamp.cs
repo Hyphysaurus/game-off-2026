@@ -24,6 +24,9 @@ namespace ShiftJam
     /// UNDER THE BED (D-0247, his idea: stun them by shining the light on the lamp): the gate's maker can move it under the
     /// bed, its stars' light kept short at rest so it never shines up through the bed; during a sweep the side stars reach
     /// Sweep Range (their shadows are on then, so the bed still stops the light), and the stun reaches as far as they do.
+    /// THE REVEAL FIRST (D-0305): while the gun snatch has still to play (GunSnatch.HoldsLamp) the lamp wakes as before
+    /// (its stars, the starlight, its star and its save) but never sweeps: a light on it then is heard and let go, and the
+    /// next light after the snatch starts the first sweep.
     /// OFF SWITCH: untick this script and the lamp stays as placed (its lights as the maker left them: off).
     /// </summary>
     public sealed class StarLamp : MonoBehaviour
@@ -146,7 +149,17 @@ namespace ShiftJam
         private void OnLit()
         {
             if (!Woken) Wake();
-            else StartSweep(true);
+            else if (!StartSweep(true)) Ready();
+        }
+
+        /// <summary>D-0305: a light that could not start a sweep yet (the snatch still to play) is let go: the target empties
+        /// and listens again, so the next light starts one. Nothing while a sweep or its rest is under way (the rest's end
+        /// does this itself).</summary>
+        private void Ready()
+        {
+            if (!sweepOn || !Woken || _sweeping || _resting || target == null) return;
+            target.Clear();
+            target.enabled = true;
         }
 
         private void Start() => Read();
@@ -167,7 +180,7 @@ namespace ShiftJam
             if (!string.IsNullOrEmpty(key)) SaveGame.MarkSeen(SaveGame.Slot, key);   // after Woken: MarkSeen raises Changed, and Read must find it awake
             UiAudio.Play(wakeSound);
             onWoken?.Invoke();
-            StartSweep(false);   // D-0241: the first sweep comes with the wake (its sound is the wake's)
+            if (!StartSweep(false)) Ready();   // D-0241: the first sweep comes with the wake (its sound is the wake's); D-0305: not before the snatch
         }
 
         /// <summary>D-0241: starts a stun sweep now (a light filled its LightTarget). False while asleep, sweeping or resting,
@@ -175,6 +188,7 @@ namespace ShiftJam
         public bool StartSweep(bool withSound)
         {
             if (!sweepOn || !Woken || _sweeping || _resting) return false;
+            if (GunSnatch.HoldsLamp) return false;   // D-0305: the reveal comes first
             _sweeping = true;
             _sweepUntil = Time.time + sweepSeconds;
             _nextCheck = Time.time;

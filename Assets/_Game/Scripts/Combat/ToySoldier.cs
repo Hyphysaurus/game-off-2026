@@ -29,6 +29,12 @@ namespace ShiftJam
     /// mapped (BotGround), it asks the brain each frame where to go and face, and the brain fires through Fire. Its
     /// senses, its body and everything a shot does stay here. Without a brain, or at any other time, it runs exactly
     /// the code it always did.
+    /// D-0303 (his "break up and disappear when knocked out, like toys popping"): in the house, offline and outside a team
+    /// match, a knocked-out soldier squashes and POPS (ToyBreak: pieces of its own body fly, bounce and shrink away, a puff,
+    /// a pop, a blink of hit-stop) and is GONE FOR GOOD (ToyPop > Soldiers Stay Gone), remembered per save slot (Continue
+    /// finds it gone and its squad counts it; New Game brings it back; F9 and the Colour Corner's reset leave it gone). Its
+    /// fall is still told first (Fell, KnockedDown, its Damageable's events: the squad, the steps and the stars hear it as
+    /// before). With Stay Gone off it builds itself back at its post after Down Time. OFF SWITCH: ToyPop > On or > Soldiers.
     /// </summary>
     [RequireComponent(typeof(CharacterController), typeof(Damageable))]
     public sealed class ToySoldier : MonoBehaviour, IResettable, IBuildMoved
@@ -156,6 +162,9 @@ namespace ShiftJam
         private NetPlayer _other;      // online host (D-0131): another player it is after; null = this PC's own player
         private NetPlayer _shotBy;     // online host: the other player who shot it last; null = this PC's own player
         private bool _mirror;          // online, not the host: a copy that only shows the host's soldier
+        private ToyBreak _break;       // D-0303: its pop
+        private bool _gone;            // D-0303: popped for good
+        private string _goneKey;
         private bool _netPose;         // a copy has heard where the host's soldier stands
         private Vector3 _netPos;
         private float _netYaw;
@@ -508,7 +517,79 @@ namespace ShiftJam
         private float SightReach => Alerted ? Mathf.Max(SightRange * Scale, _alertReach) : SightRange * Scale;
         private float FireReach => Alerted ? Mathf.Max(FireRange * Scale, _alertReach) : FireRange * Scale;
 
-        public void ResetState() => StandAtPost(false);
+        public void ResetState()
+        {
+            if (SavedGone(this)) { GoneFromSave(); return; }   // D-0303: a soldier popped for good stays gone (F9, a reset)
+            StandAtPost(false);
+        }
+
+        /// <summary>D-0303: popped and gone for good.</summary>
+        public bool Gone => _gone;
+
+        /// <summary>D-0303: the save slot's name for this soldier gone for good: its scene and its place in the scene.</summary>
+        public string GoneKey
+        {
+            get
+            {
+                if (_goneKey != null) return _goneKey;
+                var b = new System.Text.StringBuilder(name);
+                for (Transform p = transform.parent; p != null; p = p.parent) b.Insert(0, p.name + "/");
+                return _goneKey = "gone:" + gameObject.scene.name + "/" + b;
+            }
+        }
+
+        /// <summary>D-0303: true when the active save slot says <paramref name="soldier"/> was popped for good (ToyPop >
+        /// Remember Per Save). Its squad counts it as fallen.</summary>
+        public static bool SavedGone(ToySoldier soldier)
+        {
+            if (soldier == null || !soldier.MayPop) return false;
+            ToyPopSettings p = ToyPopSettings.Load();
+            return p.soldiersStayGone && p.rememberPerSave && SaveGame.Seen(SaveGame.Slot, soldier.GoneKey);
+        }
+
+        /// <summary>D-0303: it pops when knocked out: ToyPop > On and > Soldiers, in the house, offline, never a copy, never
+        /// on a team (a match's bots fall and get up as they always did).</summary>
+        private bool MayPop
+        {
+            get
+            {
+                if (_mirror || _team != TeamMatch.NoTeam || NetSession.InParty || NetSession.Online) return false;
+                if (gameObject.scene.name != ObjectiveSet.House) return false;
+                ToyPopSettings p = ToyPopSettings.Load();
+                return p.on && p.soldiers;
+            }
+        }
+
+        /// <summary>D-0303: a save that says it is gone for good finds it gone (after every Awake: the slot is read here).</summary>
+        private void Start()
+        {
+            if (SavedGone(this)) GoneFromSave();
+        }
+
+        /// <summary>D-0303: gone for good from the save: down at its post, unseen, nothing told but the lying (Fell(true)).</summary>
+        private void GoneFromSave()
+        {
+            bool was = _state == State.Down && _gone;
+            _cc.enabled = false;
+            transform.SetPositionAndRotation(_post, _postRot);
+            EndFlinch(); EndDazzle();
+            _blindUntil = float.NegativeInfinity; _wasBlind = false;
+            _state = State.Down; _downAt = Time.time; _sees = false; _seenFor = 0f;
+            _gone = true;
+            if (_break == null) _break = ToyBreak.Of(this);
+            _break.HideNow();
+            if (!was) Fell?.Invoke(true);   // a living body lies down without showing the fall
+        }
+
+        /// <summary>D-0303: it has popped: gone for good (written to the save slot), or built back after Down Time.</summary>
+        private void OnPopped()
+        {
+            if (_state != State.Down) return;   // reset or got up meanwhile
+            ToyPopSettings p = ToyPopSettings.Load();
+            _gone = p.soldiersStayGone;
+            if (_gone && p.rememberPerSave) SaveGame.MarkSeen(SaveGame.Slot, GoneKey);
+            Playtest.PlayLog.Tell("toy pop: " + name + (_gone ? " pops, gone for good" : " pops, builds itself back at its post"));
+        }
 
         /// <summary>Whole and standing at its post. <paramref name="getUp"/>: it got up after lying its Down Time (Rose,
         /// D-0187).</summary>
@@ -518,6 +599,8 @@ namespace ShiftJam
             transform.SetPositionAndRotation(_post, _postRot);
             _cc.enabled = !_away;   // put away for a match (D-0182): it stays untouchable
             _health.ResetState();
+            _gone = false;
+            if (_break != null) _break.Restore(getUp);   // D-0303: built back after Down Time grows in with a puff; a reset is simply there
             _blindUntil = float.NegativeInfinity; _wasBlind = false; EndDazzle();   // a reset clears a blinding (D-0149)
             EndFlinch();
             if (visual != null) visual.localRotation = _visualRest;
@@ -549,6 +632,14 @@ namespace ShiftJam
             CoopWorld.SoldierDown(this, hit.Point);         // online host: it falls on every PC (D-0131)
             KnockedDown?.Invoke(this);                      // a bot's fall is a point in a team match (D-0182, TeamMatch)
             Fell?.Invoke(false);                            // a living body plays its fall (D-0187)
+            // D-0303: it squashes and pops; OnPopped decides whether it stays gone.
+            _gone = false;
+            if (MayPop)
+            {
+                if (_break == null) _break = ToyBreak.Of(this);
+                float tall = (ShownHeight > 0f ? ShownHeight : _cc.height) * Scale;
+                _break.Begin(hit, tall, null, OnPopped);
+            }
         }
 
         private void Update()
@@ -559,7 +650,9 @@ namespace ShiftJam
             if (GameMode.Current == GameMode.Mode.Build) { EndFlinch(); return; }   // held still while the room is edited, or a drag jitters
             if (_state == State.Down)
             {
+                if (_gone) return;   // D-0303: popped for good
                 Topple();
+                if (_break != null && _break.Breaking) return;   // D-0303: still squashing: it pops first
                 if (Time.time - _downAt >= downTime) { StandAtPost(true); GameEvents.RaiseSoldierUp(this); CoopWorld.SoldierUp(this); }
                 return;
             }

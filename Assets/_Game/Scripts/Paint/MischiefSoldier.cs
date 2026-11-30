@@ -10,6 +10,9 @@ namespace ShiftJam
     /// started. When the corner is done it gives up; the reset puts it back at its post. Speeds and distances are for a
     /// soldier at scale 1 and scale with its transform.
     /// Ported from the Godot test room's mischief_bot.gd (whose body was the dummy); the numbers are in PaintSettings.
+    /// D-0303: knocked down, it squashes and POPS like the house's soldiers (ToyBreak), and after its down seconds it grows
+    /// back where it fell with a puff (it is the Colour Corner's game: it always comes back). OFF SWITCH: ToyPop > On or >
+    /// Colour Corner Soldiers (it tips over as before).
     /// </summary>
     [RequireComponent(typeof(CharacterController), typeof(Damageable))]
     public sealed class MischiefSoldier : MonoBehaviour, IResettable
@@ -30,6 +33,7 @@ namespace ShiftJam
         private Quaternion _homeTurn, _visualRest;
         private float _clock, _side = 1f, _stuckFor, _vertical, _pausedUntil, _downAt;
         private bool _stopped;
+        private ToyBreak _break;   // D-0303
 
         /// <summary>The thing it is walking to or rubbing; null when it has none.</summary>
         public Colourable Target => _target;
@@ -68,6 +72,7 @@ namespace ShiftJam
             _cc.enabled = true;
             _health.ResetState();
             if (visual != null) visual.localRotation = _visualRest;
+            if (_break != null) _break.Restore(false);   // D-0303: whole again at once
             _mood = Mood.Choosing; _target = null; _stopped = false;
             _vertical = 0f; _stuckFor = 0f; _pausedUntil = 0f; _lastSpot = _home;
         }
@@ -79,6 +84,12 @@ namespace ShiftJam
             _mood = Mood.Down; _downAt = Time.time;
             _cc.enabled = false;   // lying down it stops nothing
             KnockDown.Show(transform, hit, visual, true);   // a burst of bits, a bigger squash and the thud
+            ToyPopSettings pop = ToyPopSettings.Load();
+            if (pop.on && pop.colourCornerSoldiers && !NetSession.InParty)   // D-0303: it pops, and comes back after its down seconds
+            {
+                if (_break == null) _break = ToyBreak.Of(this);
+                _break.Begin(hit, _cc.height * Scale, null, null);
+            }
         }
 
         private void Update()
@@ -128,9 +139,10 @@ namespace ShiftJam
                 float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(lying / Mathf.Max(_settings.toppleSeconds, 1e-3f)));
                 visual.localRotation = Quaternion.Slerp(_visualRest, Quaternion.Euler(-90f, 0f, 0f) * _visualRest, t);
             }
-            if (lying < _settings.downSeconds) return;
+            if (lying < _settings.downSeconds || (_break != null && _break.Breaking)) return;
             _health.ResetState();
             if (visual != null) visual.localRotation = _visualRest;
+            if (_break != null) _break.Restore(true);   // D-0303: it grows back where it fell, with a puff and a pop
             _cc.enabled = true;
             _vertical = 0f;
             _mood = Mood.Choosing;

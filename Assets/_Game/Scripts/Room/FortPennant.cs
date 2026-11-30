@@ -9,8 +9,6 @@ namespace ShiftJam
     public sealed class FortPennant : MonoBehaviour
     {
         private const string ScenePath = "Assets/_Game/Scenes/Greybox.unity";
-        private const string RoomRoot = "Room";
-        private const string FortPath = "Course/Downstairs/BlanketFort";
         private const string CrownName = "Blanket crown";
         private const string Place = "Downstairs";
         private const string LitShaderName = "Universal Render Pipeline/Lit";
@@ -54,10 +52,8 @@ namespace ShiftJam
         private static void BindScene(Scene scene)
         {
             if (!scene.isLoaded || scene.path != ScenePath) return;
-            foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (Transform fort in new[] { FortPillowLanding.FindFort(scene) })
             {
-                if (root.name != RoomRoot) continue;
-                Transform fort = root.transform.Find(FortPath);
                 if (fort == null || fort.Find(PennantName) != null) continue;
                 Transform crown = fort.Find(CrownName);
                 if (crown == null || !crown.TryGetComponent(out MeshCollider roof) || roof.isTrigger) continue;

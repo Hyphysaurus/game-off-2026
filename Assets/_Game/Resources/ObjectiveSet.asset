@@ -286,7 +286,7 @@ MonoBehaviour:
     doneWhen:
     - when: 16
       objects: []
-      scene: ColourCorner
+      scene: Greybox
       needed: 1
   - id: top-shelf
     title: Shine on the top shelf

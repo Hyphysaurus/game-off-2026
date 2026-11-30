@@ -59,6 +59,15 @@ namespace ShiftJam
 
         public void Next() => Select(Index + 1);
 
+        /// <summary>Replaces the kinds while playing (D-0292: the blanket fort's Colour Corner hands a house player its
+        /// paint) and loads <paramref name="load"/>.</summary>
+        public void SetKinds(Kind[] newKinds, int load)
+        {
+            kinds = newKinds != null && newKinds.Length > 0 ? newKinds : new[] { new Kind() };
+            Index = Mathf.Clamp(load, 0, kinds.Length - 1);
+            Changed?.Invoke(this);
+        }
+
         private float _padDownAt = float.NegativeInfinity;
 
         private void Update()

@@ -5143,3 +5143,35 @@
   - **On the Options page** (the title's and the pause menu's): a Credits slab, a copy of the Saves page's Back, right of
     Back; Back moved left on the prefab's Made Controls (x 0 -> -0.27). Checked headless: both 276 px wide, 48 apart,
     12 below Body. **NOT PLAYED** (nothing of it can be seen without Play).
+- **D-0291 (30 Nov 2026, 09:0x) The kid's stomp (borrowed from DK Bananza: being big feels powerful).** His "lets go
+  with as many of these as possible ... fold the easiest ones in first" after the Nintendo-style review.
+  - `Player/KidStomp.cs` (put on every player body with a motor and a Shifter when a scene loads; no prefab change) +
+    `Data/StompSettings.cs` (Resources/StompSettings; code defaults without it). A KID landing from a real drop
+    (Least Drop 3.5 of its own heights from the jump's or fall's highest point; a plain jump is 2) hits everything with
+    health round its feet (radius 1.6 x its scale, 120 at the feet down to 35% at the edge: the breakable toys break,
+    soldiers and monsters are knocked), tosses light loose things (under 20 mass), shakes the camera, thuds. Never
+    the toy, a glide's landing, players, online. **NOT PLAYED.**
+  - Also: `FortPillowLanding` / `FortPennant` looked for `Room/Course/Downstairs/BlanketFort`, gone since the 29 Nov
+    zones refactor: the cushions' bounce and the pennant had stopped. They find `Environment/Zones/Downstairs/BlanketFort`
+    first now.
+  - Checked for the star "get" moment (Odyssey): every star goes through `Objectives.AwardStar` -> `StarGot.Celebrate`
+    (D-0263), so every star that can fire celebrates. The objectives report: every rule's objects resolve. Three stars
+    have no data rule ("Claw champ", "Lost in the garden", "Bedside Book Run"): awarded in code (ObjectiveHook,
+    BedsideBookRun), not checked further.
+- **D-0292 (30 Nov 2026, 09:1x) The Colour Corner under the blanket fort, gated by a zone, not a door.** His "for color
+  corner, dont gate it behind a door, simply gate it behind a zone gate but it should feel like its a part of the
+  living room".
+  - `Debug/CourseBuilder.FortColour.cs` (Shift Jam > House > Land Fort Colour Corner (D-0292)): the corner room's 27
+    grey toys (CcProps, turned so its near side is the fort's mouth, south; opened out 1.4x to fill the fort) round
+    the fort's reading rug, the rug itself grey too; each toy moved toward the middle until it touches none of the
+    fort's own colliders (their real shapes), else left out (the Castle: too wide between the stool legs). The
+    corner's mats are left out (the stools stand where they would lie). Its 3 mischief soldiers, the supply crate, a
+    dart pistol stand at the mouth, two warm lamps. Remade on every run under `BlanketFort/Colour Corner (D-0292)`.
+  - `Paint/ColourCornerZone.cs`: the fort's inside (70 x 57 x 86). This PC's player walks in: the corner's readout
+    shows, Enter plays again (ColourCorner.Armed), its blasters load PAINT (an AmmoBelt is put beside the WeaponHolder
+    with Darts + Paint when it has none: `AmmoBelt.SetKinds`; T changes); out: darts again, readout hidden. The grade
+    is a local Volume on the zone (blend 6), so only the fort goes grey. `BlasterWeapon` looks for a belt again while
+    it has none (one added while playing was missed).
+  - The playroom's door to the ColourCorner scene is switched off; the scene stays (the title's Playground opens it).
+    Star "Bring the colour back" now counts in Greybox. Stills: `%TEMP%\shiftjam-stage\fort-top2.png`, `fort-mouth.png`.
+    **NOT PLAYED.**

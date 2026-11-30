@@ -21,6 +21,8 @@ namespace ShiftJam
         private int _shownPercent = -1, _shownSecond = -1;
         private bool _shownFinished;
         private string _shownAmmo;
+        private bool _shown = true;      // D-0292: Show(false) before or after Awake, either way
+        private GameObject _canvas;
 
         private void Awake()
         {
@@ -33,6 +35,8 @@ namespace ShiftJam
             BuildUiKit.Panel(box, new Color(0f, 0f, 0f, 0.45f)).raycastTarget = false;
             _text = BuildUiKit.Label(box, "", fontSize);
             _text.richText = true;
+            _canvas = canvasGo;
+            canvasGo.SetActive(_shown);
         }
 
         private void Update()
@@ -48,6 +52,12 @@ namespace ShiftJam
                 _text.text = $"Colour {percent}%   {Clock(corner.Seconds)}" +
                              (string.IsNullOrEmpty(loaded) ? "" : $"\n<size=70%><color={KeyColour}>T</color>  {loaded}</size>");
         }
+
+        /// <summary>Shows or hides the readout (D-0292: the blanket fort's corner shows it only while the player is inside).</summary>
+        /// <summary>The belt whose loaded kind the readout names (D-0292: the fort's corner hands it over when the player walks in).</summary>
+        public AmmoBelt Ammo { set { ammo = value; _shownAmmo = null; _shownPercent = -1; } }
+
+        public void Show(bool on) { _shown = on; if (_canvas != null) _canvas.SetActive(on); }
 
         private static string Clock(float seconds) => $"{(int)seconds / 60}:{(int)seconds % 60:00}";
     }

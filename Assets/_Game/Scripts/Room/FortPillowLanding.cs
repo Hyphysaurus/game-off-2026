@@ -9,8 +9,9 @@ namespace ShiftJam
     internal sealed class FortPillowLanding : MonoBehaviour
     {
         private const string ScenePath = "Assets/_Game/Scenes/Greybox.unity";
-        private const string RoomRoot = "Room";
-        private const string FortPath = "Course/Downstairs/BlanketFort";
+        // 30 Nov: the zones refactor (29 Nov) moved the fort from Room/Course/Downstairs to Environment/Zones/Downstairs;
+        // the old path found nothing, so the cushions and the pennant had stopped. The new place first, the old as a fallback.
+        private static readonly string[] FortPaths = { "Environment/Zones/Downstairs/BlanketFort", "Room/Course/Downstairs/BlanketFort" };
         private const float BindInterval = 1f;
         private const float FullImpactSpeed = 16f;
         private const float LightSquash = 0.035f;
@@ -42,13 +43,18 @@ namespace ShiftJam
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => BindScene(scene);
 
+        /// <summary>The blanket fort in <paramref name="scene"/>, or null.</summary>
+        internal static Transform FindFort(Scene scene)
+        {
+            foreach (string path in FortPaths) { Transform fort = Objectives.Resolve(scene, path); if (fort != null) return fort; }
+            return null;
+        }
+
         private static void BindScene(Scene scene)
         {
             if (!scene.isLoaded || scene.path != ScenePath) return;
-            foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (Transform fort in new[] { FindFort(scene) })
             {
-                if (root.name != RoomRoot) continue;
-                Transform fort = root.transform.Find(FortPath);
                 if (fort != null && !fort.TryGetComponent(out FortPillowLanding _))
                     fort.gameObject.AddComponent<FortPillowLanding>();
             }

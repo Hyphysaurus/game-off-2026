@@ -40,6 +40,9 @@ namespace ShiftJam
         public System.Collections.Generic.IReadOnlyList<Colourable> Things => things;
         /// <summary>The share, the clock's state or the end changed.</summary>
         public event Action<ColourCorner> Changed;
+        /// <summary>Takes Enter (play again) only while armed: always in its own room; in the blanket fort (D-0292) only
+        /// while the player is inside (ColourCornerZone).</summary>
+        public bool Armed { get; set; } = true;
 
         private void Awake()
         {
@@ -65,7 +68,7 @@ namespace ShiftJam
         private void Update()
         {
             if (_started && !Finished) Seconds += Time.deltaTime;
-            if (!Finished || Time.timeScale <= 0f) return;
+            if (!Finished || !Armed || Time.timeScale <= 0f) return;
             var keys = Keyboard.current;
             if (keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)) Restart();
         }

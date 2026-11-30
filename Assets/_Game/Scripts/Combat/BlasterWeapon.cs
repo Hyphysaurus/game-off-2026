@@ -95,7 +95,7 @@ namespace ShiftJam
                 return false;
             }
             // What leaves the barrel: the holder's chosen ammo (AmmoBelt: darts, paint...), else this blaster's own.
-            if (_beltOf != Holder) { _beltOf = Holder; Holder.TryGetComponent(out _belt); }
+            if (_beltOf != Holder || _belt == null) { _beltOf = Holder; Holder.TryGetComponent(out _belt); }   // looked for again while there is none: the fort's corner adds one while playing (D-0292)
             Projectile shot = _belt != null ? _belt.Shot(projectile) : projectile;
             if (shot == null) return false;
             _nextFire = Time.time + interval;

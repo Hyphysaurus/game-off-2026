@@ -30,6 +30,9 @@ namespace ShiftJam
         [Tooltip("The sky material. Empty: the sky stays whatever it is.")] public Material skybox;
         [Range(0f, 1f)] public float reflectionIntensity = 0.2f;
 
+        [Header("Grade (D-0285)")]
+        [Tooltip("The post-processing this place wears (tonemapping, bloom, colour, vignette). The zones' maker hangs it on a global volume whose weight is this place's share, over the project's default look. Empty: the default look only, plus whatever the place's own volumes bring.")] public VolumeProfile grade;
+
         [Header("View")]
         [Tooltip("How far the camera on the screen draws here (its far clip), in world units.")] [Min(10f)] public float viewDistance = 1000f;
     }

@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace ShiftJam
 {
-    /// <summary>Readability for loose flashlights and paper planes. Material copies are runtime-only and restored in hand.</summary>
+    /// <summary>Readability for loose flashlights and paper planes. Material copies are runtime-only and restored in hand.
+    /// A loose flashlight glows faintly in its own colours (its texture as the glow, Own Colour Glow strong); a part that
+    /// already glows (the lens) keeps its own. His 30 Nov "why is our flashlight gold?": one flat gold glow over every part
+    /// was all that showed on the metal body in the dark bedroom. The paper plane keeps its paper floor.</summary>
     [DisallowMultipleComponent]
     public sealed class PickupCue : MonoBehaviour
     {
@@ -16,6 +19,10 @@ namespace ShiftJam
         private bool _lit;
         private LightGlow[] _glows;
         private static readonly Color PaperEmission = new Color(0.5f, 0.47f, 0.36f);
+        /// <summary>How strongly a loose flashlight shows its own colours in the dark (its texture times this, as glow).</summary>
+        private const float OwnColourGlow = 0.28f;
+        /// <summary>A part brighter than this glows already (the lens): it is left as it is.</summary>
+        private const float AlreadyGlows = 0.05f;
         public Transform Visual { get; private set; }
         public bool IsPlane => _plane != null;
 
@@ -79,8 +86,15 @@ namespace ShiftJam
                     var copy = new Material(material) { name = material.name + " (pickup cue)", hideFlags = HideFlags.DontSave };
                     copy.EnableKeyword("_EMISSION");
                     Color emission = material.GetColor("_EmissionColor");
-                    Color minimum = IsPlane ? PaperEmission : new Color(0.24f, 0.19f, 0.09f);
-                    copy.SetColor("_EmissionColor", new Color(Mathf.Max(emission.r, minimum.r), Mathf.Max(emission.g, minimum.g), Mathf.Max(emission.b, minimum.b)));
+                    if (IsPlane)
+                        copy.SetColor("_EmissionColor", new Color(Mathf.Max(emission.r, PaperEmission.r), Mathf.Max(emission.g, PaperEmission.g), Mathf.Max(emission.b, PaperEmission.b)));
+                    else if (emission.maxColorComponent < AlreadyGlows)
+                    {
+                        Texture own = material.HasProperty("_BaseMap") ? material.GetTexture("_BaseMap") : null;
+                        if (copy.HasProperty("_EmissionMap")) copy.SetTexture("_EmissionMap", own);
+                        Color tint = material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor") : Color.white;
+                        copy.SetColor("_EmissionColor", new Color(tint.r * OwnColourGlow, tint.g * OwnColourGlow, tint.b * OwnColourGlow, 1f));
+                    }
                     lit[i] = copy;
                 }
                 _surfaces.Add(new Surface { renderer = renderer, original = original, lit = lit });

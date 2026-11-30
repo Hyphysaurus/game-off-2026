@@ -46,7 +46,11 @@ namespace ShiftJam
         // jump's top, plus Catch Reach 1 = 4.4), and a slow walk off the books still meets rope and not air. The last
         // is 5, the length a grab settles at (Hang Hold): the toy hangs at its very end and cannot slide lower, which
         // is what keeps its longest let-go short (LastFlingMost).
-        private static readonly float[] HallRopeLengths = { 8f, 8f, 8f, 5f };
+        // The first is 11 (D-0286, his 30 Nov "FLAT ZONE SHOULD ALLOW A WAY BACK UP ITS INITIAL ROUTE"): its low end hangs 3
+        // over the floor at the foot of the books' east face, so a toy that dropped off the ropes jumps, catches it (hands
+        // 3.4 up plus Catch Reach 1) and climbs back up to the ropes and the book top for the letters it missed. A grab still
+        // settles at Hang Hold, so walking off the books onto it plays as before.
+        private static readonly float[] HallRopeLengths = { 11f, 8f, 8f, 5f };
         // The first rope hangs this far past the edge (his play: 1.0 was "too close to the books"). E no longer reaches
         // it from the top (E reaches 1.85): walking or running off the end is the way on. The hands lead the feet by
         // 0.36 and catch 1.0 short of the rope, so the catch comes 2.24 past the edge: 0.32 s out at a walk (7), the

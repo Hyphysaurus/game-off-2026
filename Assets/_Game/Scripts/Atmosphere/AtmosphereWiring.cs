@@ -22,6 +22,9 @@ namespace ShiftJam
     ///   the house shell's: HouseShellSettings > House Root, less Not Rooms), priority 10, with the house's own sun (every
     ///   directional light that is not the scene's Sun) switched on as before Gaia. Inside any room it is the house; out
     ///   in the garden, all round the house, it is the garden.
+    /// - Grades (D-0285): a place's post-processing (AtmosphereProfile > Grade) rides a global volume "Grade: House" under
+    ///   the same root, listed by that place's zones, so the director fades it with them. The house's is made once from the
+    ///   garden's volume (Gaia's tonemapping, bloom, colour and white balance, without its sky, clouds and fog).
     /// - The scene's own lighting values are set to House's, so the editor shows the house as the game starts it.
     /// </summary>
     public static class AtmosphereWiring
@@ -64,6 +67,8 @@ namespace ShiftJam
 
             AtmosphereZone gardenZone = Zone(holder.transform, "Garden", garden, 0, true, Vector3.zero, Vector3.zero,
                 sun != null ? new[] { sun } : new Light[0], globalVolumes.ToArray());
+            Volume houseGrade = Grade(holder.transform, house, "House", globalVolumes, b);
+            Volume[] houseVolumes = houseGrade != null ? new[] { houseGrade } : new Volume[0];
             var rooms = new List<string>();
             Transform houseRoot = Objectives.Resolve(scene, shell.houseRoot);
             if (houseRoot != null)
@@ -78,7 +83,7 @@ namespace ShiftJam
                     }
                     if (!any) continue;
                     all.Expand(RoomPad * 2f);
-                    Zone(holder.transform, "House: " + room.name, house, 10, false, all.center, all.size, houseLights.ToArray(), new Volume[0]);
+                    Zone(holder.transform, "House: " + room.name, house, 10, false, all.center, all.size, houseLights.ToArray(), houseVolumes);
                     rooms.Add(room.name);
                 }
             b.AppendLine($"{Tag} zones: Garden everywhere (priority 0; lights {Names(gardenZone.lights)}, volumes {gardenZone.volumes.Length}); House boxes over {string.Join(", ", rooms)} (priority 10; lights {Names(houseLights.ToArray())}).");
@@ -88,6 +93,68 @@ namespace ShiftJam
             b.AppendLine($"{Tag} the scene's lighting values are House's now (fog {RenderSettings.fog}, ambient {RenderSettings.ambientMode}).");
             EditorSceneManager.MarkSceneDirty(scene);
             return b.ToString();
+        }
+
+        /// <summary>The global volume that carries a place's grade (AtmosphereProfile > Grade), its weight that place's share
+        /// (the director scales it with the zones that list it). A place with no grade yet gets one made once from the
+        /// post-processing of <paramref name="from"/> (the garden's volumes): what Gaia's volume laid over the whole scene,
+        /// less its sky, clouds and fog. His 30 Nov "it doesn't appear to be as processed as before": the garden's volume
+        /// fades out indoors with its sky, and its tonemapping and bloom went with it. Null when there is nothing to wear.</summary>
+        private static Volume Grade(Transform holder, AtmosphereProfile place, string name, List<Volume> from, StringBuilder b)
+        {
+            if (place.grade == null)
+            {
+                place.grade = MadeGrade(name, from, b);
+                if (place.grade != null) { EditorUtility.SetDirty(place); AssetDatabase.SaveAssetIfDirty(place); }
+            }
+            if (place.grade == null) { b.AppendLine($"{Tag} grade: {name} has none (and no volume to copy one from): the default look only."); return null; }
+            float over = 0f;
+            foreach (Volume v in from) over = Mathf.Max(over, v.priority);
+            var go = new GameObject("Grade: " + name);
+            go.transform.SetParent(holder, false);
+            var volume = go.AddComponent<Volume>();
+            volume.isGlobal = true; volume.priority = over + 1f; volume.weight = 1f; volume.sharedProfile = place.grade;
+            var worn = new List<string>();
+            foreach (VolumeComponent c in place.grade.components) if (c != null && c.active) worn.Add(c.GetType().Name);
+            b.AppendLine($"{Tag} grade: {name} wears {AssetDatabase.GetAssetPath(place.grade)} ({string.Join(", ", worn)}) on \"{go.name}\" (priority {volume.priority}); its weight is the {name.ToLower()}'s share.");
+            return volume;
+        }
+
+        /// <summary>A grade asset for a place, made once: the render pipeline's own post-processing overrides found on the
+        /// given volumes (the first that has each kind), copied. Sky, cloud and fog overrides of other packages stay behind.</summary>
+        private static VolumeProfile MadeGrade(string name, List<Volume> from, StringBuilder b)
+        {
+            string path = $"{Folder}/{name}_Grade.asset";
+            var grade = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+            if (grade != null) return grade;
+            var copies = new List<VolumeComponent>();
+            var kinds = new HashSet<System.Type>();
+            foreach (Volume v in from)
+            {
+                if (v == null || v.sharedProfile == null) continue;
+                foreach (VolumeComponent c in v.sharedProfile.components)
+                {
+                    if (c == null || !c.active || !(c is IPostProcessComponent) || c.GetType().Namespace != typeof(UnityEngine.Rendering.Universal.Bloom).Namespace) continue;
+                    if (!kinds.Add(c.GetType())) continue;
+                    copies.Add(c);
+                }
+            }
+            if (copies.Count == 0) return null;
+            Directory.CreateDirectory(Folder);
+            grade = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(grade, path);
+            foreach (VolumeComponent c in copies)
+            {
+                VolumeComponent copy = Object.Instantiate(c);
+                copy.name = c.GetType().Name;
+                copy.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy;
+                AssetDatabase.AddObjectToAsset(copy, grade);
+                grade.components.Add(copy);
+            }
+            EditorUtility.SetDirty(grade);
+            AssetDatabase.SaveAssets();
+            b.AppendLine($"{Tag} made {path} from the garden's post-processing ({copies.Count} overrides): tune the house's look there.");
+            return grade;
         }
 
         private static AtmosphereZone Zone(Transform parent, string name, AtmosphereProfile profile, int priority, bool everywhere, Vector3 centre, Vector3 size, Light[] lights, Volume[] volumes)

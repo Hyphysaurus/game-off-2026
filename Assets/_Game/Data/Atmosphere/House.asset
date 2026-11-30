@@ -25,4 +25,5 @@ MonoBehaviour:
   ambientIntensity: 1
   skybox: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   reflectionIntensity: 0.2
+  grade: {fileID: 11400000, guid: 21dd469c3fac0e647b1e5fcd357fa4cb, type: 2}
   viewDistance: 1000

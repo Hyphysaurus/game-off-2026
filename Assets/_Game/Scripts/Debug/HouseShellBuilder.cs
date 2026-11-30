@@ -17,7 +17,8 @@ namespace ShiftJam
     /// so the brick matches the walls. Made again from nothing each run under the house root's "House Shell (D-0279)".
     /// The house is read through HouseTiles, the same reader the nets under the overhangs (D-0282) use. Since D-0281 it
     /// also skins the walls built to be seen from inside only (the hallway's tall end) and lays the covers over what pokes
-    /// out of the house (the Stairway Run's tunnel), from HouseShellSettings > Bare Parts And Covers.
+    /// out of the house (the Stairway Run's tunnel), from HouseShellSettings > Bare Parts And Covers. Since D-0284 no
+    /// face is laid across what runs through the house (HouseShellSettings > Kept Clear: the Stairway Run's track).
     /// Menu: Shift Jam > House > Land House Shell (D-0279); marked changed, not saved.
     /// </summary>
     public static class HouseShellBuilder
@@ -45,8 +46,9 @@ namespace ShiftJam
             if (old != null) Object.DestroyImmediate(old.gameObject);
 
             HouseTiles tiles = HouseTiles.Read(house, s);
+            var clear = new Clearing(scene, s);
             var roofQuads = new List<Vector3[]>();
-            foreach (HouseTiles.Tile c in tiles.ceilings) if (tiles.Roofed(c.room)) roofQuads.Add(Flat(c.rect, c.top + s.roofLift));
+            foreach (HouseTiles.Tile c in tiles.ceilings) if (tiles.Roofed(c.room)) clear.Flats(roofQuads, c.rect, c.top + s.roofLift);
             foreach (HouseTiles.RoomCount c in tiles.rooms)
                 b.AppendLine($"{Tag} {c.name}: {c.floors} floor tiles, {c.ceilings} ceiling tiles{(c.roofed ? "" : " (no roof: its own tall parts)")}.");
             if (tiles.groundFloors.Count == 0) return b + $"{Tag} NOT landed: no floor tiles in the ground floor room \"{s.groundFloor}\".";
@@ -66,12 +68,12 @@ namespace ShiftJam
                         if (tiles.UpperFloorAt(mid + e.outward * 1f, t.bottom)) continue;   // another floor beside it: inside the house
                         float baseY = tiles.OverGround(mid - e.outward * 0.5f) ? groundTop : ground;
                         if (baseY >= t.bottom - 0.01f) continue;
-                        skirtQuads.Add(Wall(p0, p1, baseY, t.bottom, e.outward));
+                        clear.Walls(skirtQuads, p0, p1, baseY, t.bottom, e.outward);
                     }
                 }
 
-            int bare = Bare(house, s, skirtQuads, roofQuads, out int bareRoofs);
-            int coverFaces = Covers(s, skirtQuads, roofQuads);
+            int bare = Bare(house, s, clear, skirtQuads, roofQuads, out int bareRoofs);
+            int coverFaces = Covers(s, clear, skirtQuads, roofQuads);
 
             var holder = new GameObject(RootName).transform;
             holder.SetParent(house, false);
@@ -79,6 +81,7 @@ namespace ShiftJam
             Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false);
             EditorSceneManager.MarkSceneDirty(scene);
             b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
+            b.AppendLine($"{Tag} kept clear (D-0284): {clear.Boxes} piece(s) under {string.Join(", ", s.keepClear)}; {clear.Cut} face(s) cut round them{(clear.Missing.Length > 0 ? "; NOT found: " + clear.Missing : "")}.");
             b.AppendLine($"{Tag} bare parts (D-0281): {bare} wall face(s) in brick ({string.Join(", ", s.bareWalls)}...), {bareRoofs} roof(s) ({string.Join(", ", s.bareRoofs)}...); {s.covers.Length} cover(s), {coverFaces} brick face(s) and their roofs.");
             return b.ToString();
         }
@@ -87,7 +90,7 @@ namespace ShiftJam
 
         /// <summary>Brick on the outer face of every wall made to be seen from inside only (Bare Walls: the hallway's tall
         /// end), the face away from the middle of all of them; a roof over every Bare Roofs ceiling.</summary>
-        private static int Bare(Transform house, HouseShellSettings s, List<Vector3[]> skirts, List<Vector3[]> roofs, out int roofCount)
+        private static int Bare(Transform house, HouseShellSettings s, Clearing clear, List<Vector3[]> skirts, List<Vector3[]> roofs, out int roofCount)
         {
             roofCount = 0;
             var walls = new List<Bounds>();
@@ -99,7 +102,7 @@ namespace ShiftJam
                     if (rd is ParticleSystemRenderer) continue;
                     Bounds bb = rd.bounds;
                     if (Named(rd.name, s.bareWalls)) walls.Add(bb);
-                    else if (Named(rd.name, s.bareRoofs)) { roofs.Add(Flat(Rect.MinMaxRect(bb.min.x, bb.min.z, bb.max.x, bb.max.z), bb.max.y + s.roofLift)); roofCount++; }
+                    else if (Named(rd.name, s.bareRoofs)) { clear.Flats(roofs, Rect.MinMaxRect(bb.min.x, bb.min.z, bb.max.x, bb.max.z), bb.max.y + s.roofLift); roofCount++; }
                 }
             }
             if (walls.Count == 0) return 0;
@@ -110,12 +113,12 @@ namespace ShiftJam
                 if (w.size.x <= w.size.z)
                 {
                     float sign = w.center.x >= all.center.x ? 1f : -1f, x = (sign > 0f ? w.max.x : w.min.x) + sign * FaceLift;
-                    skirts.Add(Wall(new Vector2(x, w.min.z), new Vector2(x, w.max.z), w.min.y, w.max.y, new Vector2(sign, 0f)));
+                    clear.Walls(skirts, new Vector2(x, w.min.z), new Vector2(x, w.max.z), w.min.y, w.max.y, new Vector2(sign, 0f));
                 }
                 else
                 {
                     float sign = w.center.z >= all.center.z ? 1f : -1f, z = (sign > 0f ? w.max.z : w.min.z) + sign * FaceLift;
-                    skirts.Add(Wall(new Vector2(w.min.x, z), new Vector2(w.max.x, z), w.min.y, w.max.y, new Vector2(0f, sign)));
+                    clear.Walls(skirts, new Vector2(w.min.x, z), new Vector2(w.max.x, z), w.min.y, w.max.y, new Vector2(0f, sign));
                 }
             }
             return walls.Count;
@@ -123,19 +126,98 @@ namespace ShiftJam
 
         /// <summary>The covers: brick on each side that is not open, a roof on top. No bottom: they stand on a roof or
         /// the ground.</summary>
-        private static int Covers(HouseShellSettings s, List<Vector3[]> skirts, List<Vector3[]> roofs)
+        private static int Covers(HouseShellSettings s, Clearing clear, List<Vector3[]> skirts, List<Vector3[]> roofs)
         {
             int faces = 0;
             foreach (HouseShellSettings.Cover c in s.covers)
             {
                 Vector2 a = Vector2.Min(c.min, c.max), d = Vector2.Max(c.min, c.max);
-                if ((c.open & GroundsLayout.Sides.North) == 0) { skirts.Add(Wall(new Vector2(a.x, d.y), new Vector2(d.x, d.y), c.bottom, c.top, Vector2.up)); faces++; }
-                if ((c.open & GroundsLayout.Sides.South) == 0) { skirts.Add(Wall(new Vector2(a.x, a.y), new Vector2(d.x, a.y), c.bottom, c.top, Vector2.down)); faces++; }
-                if ((c.open & GroundsLayout.Sides.East) == 0) { skirts.Add(Wall(new Vector2(d.x, a.y), new Vector2(d.x, d.y), c.bottom, c.top, Vector2.right)); faces++; }
-                if ((c.open & GroundsLayout.Sides.West) == 0) { skirts.Add(Wall(new Vector2(a.x, a.y), new Vector2(a.x, d.y), c.bottom, c.top, Vector2.left)); faces++; }
-                roofs.Add(Flat(Rect.MinMaxRect(a.x, a.y, d.x, d.y), c.top));
+                if ((c.open & GroundsLayout.Sides.North) == 0) { clear.Walls(skirts, new Vector2(a.x, d.y), new Vector2(d.x, d.y), c.bottom, c.top, Vector2.up); faces++; }
+                if ((c.open & GroundsLayout.Sides.South) == 0) { clear.Walls(skirts, new Vector2(a.x, a.y), new Vector2(d.x, a.y), c.bottom, c.top, Vector2.down); faces++; }
+                if ((c.open & GroundsLayout.Sides.East) == 0) { clear.Walls(skirts, new Vector2(d.x, a.y), new Vector2(d.x, d.y), c.bottom, c.top, Vector2.right); faces++; }
+                if ((c.open & GroundsLayout.Sides.West) == 0) { clear.Walls(skirts, new Vector2(a.x, a.y), new Vector2(a.x, d.y), c.bottom, c.top, Vector2.left); faces++; }
+                clear.Flats(roofs, Rect.MinMaxRect(a.x, a.y, d.x, d.y), c.top);
             }
             return faces;
+        }
+
+        /// <summary>What must stay clear of the shell (D-0284): a box round each piece under HouseShellSettings > Keep Clear
+        /// (Clear Side wider, Clear Height taller). A wall or a flat that would cross a box is laid in the pieces left round
+        /// it, so the tunnel's inside never shows a face of the shell.</summary>
+        private sealed class Clearing
+        {
+            private readonly List<Bounds> _boxes = new List<Bounds>();
+            private readonly List<string> _missing = new List<string>();
+            private const float Sliver = 0.05f;
+            public int Cut { get; private set; }
+            public int Boxes => _boxes.Count;
+            public string Missing => string.Join(", ", _missing);
+
+            public Clearing(Scene scene, HouseShellSettings s)
+            {
+                if (s.keepClear == null) return;
+                foreach (string path in s.keepClear)
+                {
+                    Transform root = string.IsNullOrEmpty(path) ? null : Objectives.Resolve(scene, path);
+                    if (root == null) { _missing.Add(path); continue; }
+                    foreach (Transform piece in root)
+                    {
+                        if (!piece.gameObject.activeInHierarchy) continue;
+                        bool any = false; Bounds all = default;
+                        foreach (Renderer r in piece.GetComponentsInChildren<Renderer>(false))
+                        {
+                            if (r is ParticleSystemRenderer) continue;
+                            if (!any) { all = r.bounds; any = true; } else all.Encapsulate(r.bounds);
+                        }
+                        if (!any) continue;
+                        all.SetMinMax(new Vector3(all.min.x - s.clearSide, all.min.y, all.min.z - s.clearSide), new Vector3(all.max.x + s.clearSide, all.max.y + s.clearHeight, all.max.z + s.clearSide));
+                        _boxes.Add(all);
+                    }
+                }
+            }
+
+            /// <summary>A wall from p0 to p1 (x, z), y0 to y1, less whatever of it would cross a box.</summary>
+            public void Walls(List<Vector3[]> into, Vector2 p0, Vector2 p1, float y0, float y1, Vector2 outward)
+            {
+                bool alongX = Mathf.Abs(p1.x - p0.x) >= Mathf.Abs(p1.y - p0.y);
+                float line = alongX ? p0.y : p0.x;   // the wall's plane: its z when it runs along x, else its x
+                float s0 = alongX ? Mathf.Min(p0.x, p1.x) : Mathf.Min(p0.y, p1.y), s1 = alongX ? Mathf.Max(p0.x, p1.x) : Mathf.Max(p0.y, p1.y);
+                var parts = new List<Rect> { Rect.MinMaxRect(s0, Mathf.Min(y0, y1), s1, Mathf.Max(y0, y1)) };   // x = along the wall, y = height
+                bool cut = false;
+                foreach (Bounds box in _boxes)
+                {
+                    float n0 = alongX ? box.min.z : box.min.x, n1 = alongX ? box.max.z : box.max.x;
+                    if (line < n0 || line > n1) continue;
+                    Rect hole = alongX ? Rect.MinMaxRect(box.min.x, box.min.y, box.max.x, box.max.y) : Rect.MinMaxRect(box.min.z, box.min.y, box.max.z, box.max.y);
+                    var next = new List<Rect>();
+                    foreach (Rect part in parts) { if (part.Overlaps(hole)) cut = true; next.AddRange(HouseTiles.Subtract(part, hole)); }
+                    parts = next;
+                }
+                if (cut) Cut++;
+                foreach (Rect part in parts)
+                {
+                    if (part.width < Sliver || part.height < Sliver) continue;
+                    Vector2 a = alongX ? new Vector2(part.xMin, line) : new Vector2(line, part.xMin), d = alongX ? new Vector2(part.xMax, line) : new Vector2(line, part.xMax);
+                    into.Add(Wall(a, d, part.yMin, part.yMax, outward));
+                }
+            }
+
+            /// <summary>A flat (a roof) over <paramref name="r"/> at height y, less whatever of it lies inside a box.</summary>
+            public void Flats(List<Vector3[]> into, Rect r, float y)
+            {
+                var parts = new List<Rect> { r };
+                bool cut = false;
+                foreach (Bounds box in _boxes)
+                {
+                    if (y < box.min.y || y > box.max.y) continue;
+                    Rect hole = Rect.MinMaxRect(box.min.x, box.min.z, box.max.x, box.max.z);
+                    var next = new List<Rect>();
+                    foreach (Rect part in parts) { if (part.Overlaps(hole)) cut = true; next.AddRange(HouseTiles.Subtract(part, hole)); }
+                    parts = next;
+                }
+                if (cut) Cut++;
+                foreach (Rect part in parts) if (part.width >= Sliver && part.height >= Sliver) into.Add(Flat(part, y));
+            }
         }
 
         private static bool Named(string name, string[] starts)

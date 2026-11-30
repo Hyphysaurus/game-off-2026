@@ -43,6 +43,10 @@ namespace ShiftJam
             [Tooltip("Sides with no face: against the house, or carried on by the next cover.")] public GroundsLayout.Sides open;
         }
 
+        [Header("Kept clear (D-0284)")]
+        [Tooltip("What runs through the house (scene paths): no face of the shell is drawn across any piece under these. The Stairway Run's track: a skirt or a cover across it showed inside the tunnel as a brick wall the car drove through, and hid the road ahead (his 30 Nov play).")] public string[] keepClear = { "Environment/Zones/Downstairs/StairwayRun (D-0265)/Track" };
+        [Tooltip("Each piece is kept clear this far over its top (the tunnel's inside and its roof) and this far to its sides.")] public float clearHeight = 9f, clearSide = 1.5f;
+
         [Header("Nets under the overhangs (D-0282)")]
         [Tooltip("Under every upper room's floor where no ground floor room stands below, a trigger that puts a player who falls in back at its checkpoint: a gap in an upper floor (the hallway's hop) is a fall, not a way out to the garden. Off: Land Under-Floor Nets takes them away.")] public bool nets = true;
         [Tooltip("How far under the floor's underside a net starts, so the fall shows for a moment first. Keep it well inside the hallway's hop shaft (its walls end 12 under the floor): a toy that opens its glider at once must meet the net before it can glide out under the walls.")] public float netGap = 5f;

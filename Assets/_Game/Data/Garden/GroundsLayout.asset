@@ -128,7 +128,7 @@ MonoBehaviour:
     underside: -31
     top: -6
     floorOnTop: 0
-    back: 2
+    back: 10
     posts: 1
     postSpacing: 85
     deck: 2

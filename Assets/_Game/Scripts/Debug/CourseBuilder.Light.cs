@@ -38,7 +38,7 @@ namespace ShiftJam
         // R5 the wardrobe: dark; the night lamp 10 over shelf 2 (a warm pool there, a glimmer on the floor 90 below) and
         // the player's ember.
         static readonly Color NightLampWarm = new Color(1f, 0.7f, 0.42f); const float NightLampIntensity = 200f, NightLampRange = 120f;
-        static readonly Color EmberWarm = new Color(1f, 0.74f, 0.45f); const float EmberIntensity = 0.8f, EmberRange = 6f, EmberUp = 1.3f;
+        static readonly Color EmberWarm = new Color(1f, 0.74f, 0.45f); const float EmberIntensity = 0.8f, EmberRange = 6f, EmberUp = 2.6f;
         const float TorchBeamIntensity = 3000f;   // about 0.3 on core C, 95 along the beam
         // R6 the window: the garden in sun (the sun 280 from the window: about 0.75 there, more on the garden).
         static readonly Color GardenSun = new Color(1f, 0.93f, 0.78f); const float GardenIntensity = 60000f;

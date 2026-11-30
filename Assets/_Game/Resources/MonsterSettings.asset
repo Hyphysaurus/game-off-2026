@@ -104,19 +104,19 @@ MonoBehaviour:
   haloReach: 2.5
   haloSpread: 3
   squeak:
-    clip: {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+    clip: {fileID: 8300000, guid: ebe5ced26fc0f974b9dea74e0d3009ea, type: 3}
     volume: 0.55
     pitchSpread: 0.15
   spotSqueak:
-    clip: {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+    clip: {fileID: 8300000, guid: a090290ea146d0848b33161f845621c2, type: 3}
     volume: 0.6
     pitchSpread: 0.1
   spotPitch: 1.35
   downSqueak:
-    clip: {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+    clip: {fileID: 8300000, guid: 4e12f5eaab29d3948958f99b35cab95e, type: 3}
     volume: 0.7
     pitchSpread: 0.05
-  downPitch: 0.75
+  downPitch: 1
   bump:
     clip: {fileID: 8300000, guid: ad75df6220de31542bd531cd86e47e20, type: 3}
     volume: 0.55
@@ -124,127 +124,9 @@ MonoBehaviour:
   soundNear: 2
   soundFar: 30
   juice:
-    juiceOn: 1
-    flashOn: 1
-    flashSeconds: 0.08
-    flashColour: {r: 1, g: 1, b: 1, a: 1}
-    flashBright: 8
-    flashGlow: 1.5
-    jiggleOn: 1
-    jiggle: 0.18
-    jiggleSeconds: 0.3
-    slideOn: 1
+    feelJuiceOn: 1
     slideDistance: 1.5
     slideSeconds: 0.15
-    gooOn: 1
-    gooDrops: 10
-    gooDownTimes: 2
-    gooSpeed: 5
-    gooSize: 0.07
-    gooFall: 18
-    gooSeconds: 0.45
-    gooColours:
-    - kind: Slime
-      colour: {r: 1, g: 0.42, b: 0.52, a: 1}
-    - kind: TurtleShell
-      colour: {r: 0.36, g: 0.56, b: 1, a: 1}
-    - kind: BlueSlime
-      colour: {r: 0.36, g: 0.76, b: 1, a: 1}
-    gooOther: {r: 0.6, g: 1, b: 0.5, a: 1}
-    hitStopOn: 1
-    hitStopSeconds: 0.04
-    downStopSeconds: 0.08
-    popOn: 1
-    pop: 0.35
-    popSeconds: 0.4
-    kickOn: 1
-    kickShake: 0.35
-    kickSeconds: 0.2
-    kickDegrees: 1.5
-    starsOn: 1
-    stars: 4
-    starSize: 0.16
-    starRing: 0.35
-    starGap: 0.12
-    starSpin: 0.8
-    starMaterial: {fileID: 0}
-    wobbleOn: 1
-    wobble: 9
-    wobbleSpeed: 1.2
-    bumpShakeOn: 1
-    bumpShake: 0.22
-    bumpShakeSeconds: 0.25
-    bumpDegrees: 1
-    edgeOn: 1
-    edgeColour: {r: 1, g: 0.44705883, b: 0.8, a: 1}
-    edgeAlpha: 0.5
-    edgeSeconds: 0.25
-    edgeWidth: 0.12
-    comeBackOn: 1
-    puffColour: {r: 0.86, g: 0.8, b: 1, a: 1}
-    puffBits: 14
-    puffSpeed: 2.5
-    puffSize: 0.14
-    puffSeconds: 0.55
-    comeBackPop: 0.25
-    comeBackPopSeconds: 0.4
-    soundsOn: 1
-    spotted:
-      takes:
-      - {fileID: 8300000, guid: c3b13ed38d2164b4ba1d7b89ba8fc4f1, type: 3}
-      - {fileID: 8300000, guid: 18f111462ebe80c4f8bbb5ee577f095d, type: 3}
-      - {fileID: 8300000, guid: 7f94993f99299db478b0e393f2a3e9d4, type: 3}
-      volume: 0.35
-      pitch: 1
-      pitchSpread: 0.08
-    windup:
-      takes:
-      - {fileID: 8300000, guid: 02a747410aca4d940aa4436ae9b6d18d, type: 3}
-      - {fileID: 8300000, guid: 685de37fee62efd4981aa301f2aa5726, type: 3}
-      - {fileID: 8300000, guid: fc528688fecc4b3499ddd8ad032b2b8a, type: 3}
-      volume: 0.6
-      pitch: 1
-      pitchSpread: 0.08
-    bumpLands:
-      takes:
-      - {fileID: 8300000, guid: 651bbacbeb4b53840a4aca1998c5fc46, type: 3}
-      - {fileID: 8300000, guid: 50cf96d335096b04d96ca50f7b1c8073, type: 3}
-      - {fileID: 8300000, guid: 6c4ffa0162044194fad7e00a40780f21, type: 3}
-      volume: 0.4
-      pitch: 1
-      pitchSpread: 0.08
-    hit:
-      takes:
-      - {fileID: 8300000, guid: d0bad385353b4cb418eb568b4de7c74b, type: 3}
-      - {fileID: 8300000, guid: bf2192ceee9d88a4b929bb6227be084f, type: 3}
-      - {fileID: 8300000, guid: b4f5ed6ff7ef65e47bd4d8f092892267, type: 3}
-      volume: 0.45
-      pitch: 1
-      pitchSpread: 0.08
-    knockout:
-      takes:
-      - {fileID: 8300000, guid: bfc11e4812f45d449bbb9908562d03be, type: 3}
-      - {fileID: 8300000, guid: 4a8484622ea2b5e4896e11926fcc8e3e, type: 3}
-      - {fileID: 8300000, guid: a50b52a70d7577d42bfaac9fea44250e, type: 3}
-      volume: 0.6
-      pitch: 0.92
-      pitchSpread: 0.08
-    dizzy:
-      takes:
-      - {fileID: 8300000, guid: 5ddb2fb75541eca41b27e1ea5e8211e0, type: 3}
-      - {fileID: 8300000, guid: e90fb15b88643774ebf6470dbff51a9e, type: 3}
-      - {fileID: 8300000, guid: c634cdf874439a14a86dd2af0c5e0aa7, type: 3}
-      volume: 0.35
-      pitch: 1
-      pitchSpread: 0.08
-    getsUp:
-      takes:
-      - {fileID: 8300000, guid: 9f66bda33cecca644acdce708f0829c6, type: 3}
-      - {fileID: 8300000, guid: d9ae00ff413632a45ad1dac1aaab28b9, type: 3}
-      - {fileID: 8300000, guid: 8b61b6c785658d644af7c2ab6a2ce8d6, type: 3}
-      volume: 0.35
-      pitch: 1
-      pitchSpread: 0.08
   laneHalfWidth: 2.5
   flashlightClear: 3
   caveSpots:

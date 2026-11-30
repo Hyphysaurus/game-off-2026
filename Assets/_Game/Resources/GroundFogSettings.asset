@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GroundFogSettings
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GroundFogSettings
   on: 1
-  colour: {r: 0.46, g: 0.52, b: 0.66, a: 1}
+  colour: {r: 0.56, g: 0.53, b: 0.62, a: 1}
   opacity: 0.16
   puffsPer1000: 5
   mostPuffs: 40

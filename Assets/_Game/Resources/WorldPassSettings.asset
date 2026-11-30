@@ -113,7 +113,7 @@ MonoBehaviour:
     search: 40
     headroom: 75
     where: in the middle of the living room
-  pedestalColour: {r: 0.32, g: 0.85, b: 1, a: 1}
+  pedestalColour: {r: 1, g: 0.78, b: 0.5, a: 1}
   pedestalRadius: 0.9
   pedestalHeight: 0.12
   glintColour: {r: 1, g: 0.86, b: 0.45, a: 1}

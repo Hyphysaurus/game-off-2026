@@ -207,6 +207,10 @@ namespace ShiftJam
         /// <summary>The set in use (the asset, or its defaults).</summary>
         public static ObjectiveSet Set { get { Ensure(); return _set; } }
 
+        /// <summary>The id of the zone this PC's player is in now (TrackZones), or null (no zone yet, or a scene with
+        /// none). D-0314: CourseAudio picks the area's track and bed by it.</summary>
+        public static string ZoneNow => _zone >= 0 && _set != null && _set.zones != null && _zone < _set.zones.Length && _set.zones[_zone] != null ? _set.zones[_zone].id : null;
+
         /// <summary>True if a main step happens in the scene called <paramref name="sceneName"/> (the house): its HUD
         /// shows the goal and the step; any other scene shows only the star counter.</summary>
         public static bool StepsIn(string sceneName) { Ensure(); return sceneName != null && StepScenes.Contains(sceneName); }

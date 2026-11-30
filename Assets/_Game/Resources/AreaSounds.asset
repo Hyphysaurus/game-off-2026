@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 795b2eddfc007e346b3f626bb369ab50, type: 3}
+  m_Name: AreaSounds
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.AreaSoundSettings
+  on: 1
+  ambienceFade: 1.5
+  resumeTracks: 1
+  areas:
+  - zone: bedroom
+    music: {fileID: 8300000, guid: a2074b6fe4d032149853d0d3dbca4c94, type: 3}
+    musicVolume: 0.3
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: hallway
+    music: {fileID: 8300000, guid: ee626f8facb669a498453fcc1f68e9b5, type: 3}
+    musicVolume: 0.3
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: downstairs
+    music: {fileID: 8300000, guid: 141ceffbddae9b04db51032748bc62cf, type: 3}
+    musicVolume: 0.28
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: playroom
+    music: {fileID: 8300000, guid: dce3b50c6abf49543a71109d2fe1dcfe, type: 3}
+    musicVolume: 0.28
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: wardrobe
+    music: {fileID: 8300000, guid: 2154be2ee16d46441aba532d9242e47a, type: 3}
+    musicVolume: 0.28
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: garden
+    music: {fileID: 8300000, guid: bfa99cd32e446df43b7dbb9c28b83ca8, type: 3}
+    musicVolume: 0.32
+    ambience: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
+    ambienceVolume: 0.3
+    sprinkles:
+    - {fileID: 8300000, guid: ce068ba47b414c94aaa071aafd6d692e, type: 3}
+    - {fileID: 8300000, guid: 223d5b77c8e1f8d4fbef2d5405f05610, type: 3}
+    - {fileID: 8300000, guid: 67ccf13d54b65374181fd0643ad68d77, type: 3}
+    - {fileID: 8300000, guid: c72d90901e735124397876dba1331547, type: 3}
+    - {fileID: 8300000, guid: 03dad8e9ad8ecd943a4f23db525430ec, type: 3}
+    sprinkleVolume: 0.25
+    sprinkleGap: {x: 6, y: 14}

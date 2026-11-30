@@ -23,7 +23,7 @@ MonoBehaviour:
   windowOn: 1
   windowBurst: {fileID: 1893625770618092492, guid: d984c714a0278d948abb245a9ceeec78, type: 3}
   windowBurstSize: 12
-  windowCue: {fileID: 8300000, guid: a89b22ac66495db498c51a0c28aaad0a, type: 3}
+  windowCue: {fileID: 8300000, guid: 3fd8605b8eae96046a6ba6e7cb96d549, type: 3}
   windowCueVolume: 1
   windowReach: 600
   windowKickDegrees: 7

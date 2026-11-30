@@ -5425,3 +5425,22 @@
   whole each run. Compiled outside Unity both ways (editor and built game): 0 errors. **NOT LANDED, NOT PLAYED.**
   - Landed 30 Nov 14:0x in batch (113 s, exit 0, scene saved, no trailing zeros). NOT landed: Playroom_FoamFinger (no clear ground at (522, 0, -78)) and the fog patch "Tunnel east leg" (no floor under (85, -26, -180)). Scene backup: Dev/_backups/shiftjam-worldpass-2026-11-30.
   - 30 Nov 14:1x, his "fold the rest in": the lander run again with the Foam Finger's search 6 -> 60 (landed at (511.9, 0, -73.1), by the army fort) and the fog "Tunnel east leg" moved to the flat stretch before the climb ((41, -26, -180), 40 x 10). All 6 stands and 9 fog patches now. The Stairway Run's 6 crests (0.20-0.32 over the chord) stay: a collider can only fill a dip, so a crest needs its track pieces rebuilt (after the jam).
+- **D-0314 (30 Nov 2026, 14:3x) Each area its own track and bed.** His "do a soft visual and sound polish" + "proceed". One track
+  (Calm_Adventure) and one room hum played everywhere, the garden too. `Data/AreaSoundSettings.cs` (`Resources/AreaSounds`):
+  per zone a track, a bed and sprinkles; `CourseAudio` picks the track by `Objectives.ZoneNow` (new) before the scene's own
+  (title and opening first, as before), crossfades as before and takes a track up again where it was left
+  (`resumeTracks`); the bed fades across (`ambienceFade` 1.5 s); sprinkles play at a random 6-14 s gap, none while held.
+  Picks (ithappy Playroom music): bedroom Toy_Box, hallway Quiet_Walk, living room Treasure_Hunt_Time, playroom Happy_Day,
+  wardrobe Short_Journey, garden A_Secret_Garden_Of_Light_v1 with Gaia's wind loop and five sparrow/mixed bird takes.
+  Quiet_Walk and Short_Journey set to Streaming like the others (they were Decompress On Load). **NOT PLAYED.**
+- **D-0315 (30 Nov 2026, 14:3x) Sounds of their own.** The monsters' squeak, spot and knock-down were one take
+  (Toy_Squeak_Single_v1) at three pitches: now Toy_Squeak_Single_v2, Toy_Squeak_v1, Balloon_Deflation_Squeak_v1 (down
+  pitch 0.75 -> 1, the balloon is low already). The window's cue (Unlock_02, shared with the course) is now
+  Castle_Gate_v2, used nowhere else. **NOT PLAYED.**
+- **D-0316 (30 Nov 2026, 14:3x) The player's face no longer blows out.** The recording showed the toy's face white-orange in
+  the dark rooms: its Ember point light (range 6, 0.8) sat inside the head (1.3 up). Moved over the head (2.6 up) on
+  Player.prefab, both players in Greybox and `CourseBuilder.Light` (EmberUp). Also: the ground fog a touch warmer
+  (0.56, 0.53, 0.62), the weapon stands' pedestals warm gold like the coins and glints (were cyan). Not changed: the cyan
+  wash at video 0:48 was the garden's reveal firing in the bedroom (fixed by D-0297), not the shift warp.
+  `Debug/SoftPolishLander.cs` lands all three (re-run safe). **NOT PLAYED.**
+

@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 56531998365415101}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.3, z: 0}
+  m_LocalPosition: {x: 0, y: 2.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -893,6 +893,7 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 4294967295
+  kidReach: 1.2
 --- !u!114 &4757763938327337772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -935,6 +936,7 @@ MonoBehaviour:
   cutOut: 0.12
   cutIn: 0.25
   loadSave: 1
+  stairwayDrop: {fileID: 0}
 --- !u!114 &2668795615377877902
 MonoBehaviour:
   m_ObjectHideFlags: 0

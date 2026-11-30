@@ -39,6 +39,13 @@ namespace ShiftJam
             public bool held;   // paused in place under a reveal's swell
         }
         private Track _now, _going;   // the track playing or coming in; the one fading out
+
+        // D-0314: each area's own track and bed (AreaSoundSettings)
+        private readonly System.Collections.Generic.Dictionary<AudioClip, float> _resume = new System.Collections.Generic.Dictionary<AudioClip, float>();
+        private AudioSource _sprinkle;
+        private float _sprinkleAt = -1f;      // when the next sprinkle plays; below 0 = none waiting
+        private float _bedLevel = 1f;         // the bed's fade: 1 full, 0 silent (while it changes clip)
+        private string _sprinkleZone;
         private int _swells;          // room reveals whose own music is sounding now
         private float _dip = 1f;      // 1 = the music at its level, 0 = dipped to silence under a swell
 
@@ -67,6 +74,49 @@ namespace ShiftJam
             _now = new Track { source = Source("Music A", true) };
             _going = new Track { source = Source("Music B", true) };
             _ambience = Source("Ambience", true);
+            _sprinkle = Source("Sprinkle", false);
+        }
+
+        /// <summary>D-0314: the area the player is in now (its track, bed and sprinkles), or null.</summary>
+        private static AreaSoundSettings.Area AreaNow() => AreaSoundSettings.Load().For(Objectives.ZoneNow);
+
+        /// <summary>D-0314: the bed fades across to the area's own (or the house's) when the area changes.</summary>
+        private void Bed(float dt, AreaSoundSettings.Area area)
+        {
+            AudioClip want = area != null && area.ambience != null ? area.ambience : sounds.ambience;
+            float volume = area != null && area.ambience != null ? area.ambienceVolume : sounds.ambienceVolume;
+            float fade = Mathf.Max(0.01f, AreaSoundSettings.Load().ambienceFade);
+            if (want != _ambience.clip)
+            {
+                _bedLevel = Mathf.MoveTowards(_bedLevel, 0f, dt / fade);
+                if (_bedLevel <= 0f || _ambience.clip == null || !_ambience.isPlaying)
+                {
+                    _ambience.Stop();
+                    _ambience.clip = want;
+                    if (want != null && volume > 0f) _ambience.Play();
+                }
+            }
+            else _bedLevel = Mathf.MoveTowards(_bedLevel, 1f, dt / fade);
+            _ambience.volume = volume * Smooth(_bedLevel);
+        }
+
+        /// <summary>D-0314: now and then one of the area's sprinkles (birds), at a random time in its Sprinkle Gap; none
+        /// while the game is held (title, pause).</summary>
+        private void Sprinkles(AreaSoundSettings.Area area)
+        {
+            string zone = area != null ? area.zone : null;
+            if (zone != _sprinkleZone) { _sprinkleZone = zone; _sprinkleAt = -1f; }
+            if (area == null || area.sprinkles == null || area.sprinkles.Length == 0 || area.sprinkleVolume <= 0f) return;
+            float now = Time.unscaledTime;
+            if (_sprinkleAt < 0f) { _sprinkleAt = now + Random.Range(area.sprinkleGap.x, Mathf.Max(area.sprinkleGap.x, area.sprinkleGap.y)); return; }
+            if (now < _sprinkleAt || Time.timeScale <= 0f || TitleMenu.IsOpen) return;
+            AudioClip c = area.sprinkles[Random.Range(0, area.sprinkles.Length)];
+            if (c != null)
+            {
+                _sprinkle.pitch = 1f + Random.Range(-0.06f, 0.06f);
+                _sprinkle.PlayOneShot(c, area.sprinkleVolume);
+            }
+            _sprinkleAt = now + Random.Range(area.sprinkleGap.x, Mathf.Max(area.sprinkleGap.x, area.sprinkleGap.y));
         }
 
         private void Start()
@@ -188,6 +238,10 @@ namespace ShiftJam
             _duck = Mathf.MoveTowards(_duck, Time.unscaledTime < _duckUntil ? _duckLevel : 1f, dt / DuckFade);
             dip *= _duck;
 
+            AreaSoundSettings.Area areaNow = AreaNow();   // D-0314
+            Bed(dt, areaNow);
+            Sprinkles(areaNow);
+
             if (_now.clip != null)
             {
                 _now.level = Mathf.MoveTowards(_now.level, 1f, Step(dt, sounds.musicIn));
@@ -207,6 +261,7 @@ namespace ShiftJam
         {
             if (TitleMenu.IsOpen) { clip = sounds.titleMusic; volume = sounds.titleMusicVolume; }
             else if (Opening.Playing) { clip = null; volume = 0f; }   // New Game: the title's goes, the scene's waits out the opening
+            else if (AreaNow() is { } area && area.music != null && area.musicVolume > 0f) { clip = area.music; volume = area.musicVolume; }   // D-0314
             else if (music != null) { clip = music; volume = musicVolume; }
             else { clip = sounds.music; volume = sounds.musicVolume; }
             if (volume <= 0f) clip = null;
@@ -216,8 +271,10 @@ namespace ShiftJam
         /// the other player. A track still going when a third comes is cut.</summary>
         private void Change(AudioClip clip)
         {
+            bool resume = AreaSoundSettings.Load().resumeTracks;
             if (_now.clip != null)
             {
+                if (resume) _resume[_now.clip] = _now.source.time;   // D-0314: taken up again from here on the way back
                 if (_going.clip != null) Free(_going);
                 (_now, _going) = (_going, _now);
             }
@@ -226,6 +283,7 @@ namespace ShiftJam
             if (clip == null) return;
             _now.source.clip = clip;
             _now.source.volume = 0f;
+            if (resume && _resume.TryGetValue(clip, out float at) && at < clip.length - 1f) _now.source.time = at;
             _now.source.Play();
         }
 

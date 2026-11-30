@@ -59,6 +59,8 @@ namespace ShiftJam
         private readonly float[] _pokeAt = new float[MostPokes];
         private readonly Vector3[] _pokeWay = new Vector3[MostPokes];
         private int _pokes;
+        private float _gustAt = -1f;       // game time the window's gust started; below 0 = no gust
+        private Vector3 _gustWay;          // world, flat: from the window into the room
 
         /// <summary>Which kind of cloth it is.</summary>
         public ClothSettings.ClothKind Kind => kind;
@@ -92,6 +94,7 @@ namespace ShiftJam
         {
             if (!Live.Contains(this)) Live.Add(this);
             Projectile.Fired += OnFired;
+            WindowLatch.Opened += OnWindowOpened;
             _seen = -1;
         }
 
@@ -101,6 +104,8 @@ namespace ShiftJam
             Waiting.Remove(this);
             _queued = false;
             Projectile.Fired -= OnFired;
+            WindowLatch.Opened -= OnWindowOpened;
+            _gustAt = -1f;
             _pokes = 0;
         }
 
@@ -111,6 +116,7 @@ namespace ShiftJam
             Tick();
             if (_seen != ClothSettings.Changes) Fit();
             if (_pokes > 0) Pokes();
+            if (_gustAt >= 0f) Gust();
         }
 
         // ------------------------------------------------------------------------------------------------ fitting
@@ -422,6 +428,48 @@ namespace ShiftJam
             flat = Quaternion.AngleAxis(p.turn, Vector3.up) * flat.normalized;
             float tilt = p.tilt * Mathf.Deg2Rad;
             return (flat * Mathf.Cos(tilt) + Vector3.up * Mathf.Sin(tilt)).normalized;
+        }
+
+        // ------------------------------------------------------------------------------------------------ the window's gust
+
+        /// <summary>A window swung open (WindowLatch, D-0281): a cloth within Gust Reach of its latch takes a gust blowing
+        /// from the latch toward the cloth (from outside into the room), D-0296.</summary>
+        private void OnWindowOpened(WindowLatch latch)
+        {
+            if (!_ready || latch == null) return;
+            ClothSettings s = ClothSettings.Load();
+            if (!s.windowGust || s.gustStrength <= 0f) return;
+            Vector3 way = transform.position - latch.transform.position;
+            if (way.sqrMagnitude > s.gustReach * s.gustReach) return;
+            way.y = 0f;
+            if (way.sqrMagnitude < 1e-6f) way = transform.forward;
+            way.y = 0f;
+            if (way.sqrMagnitude < 1e-6f) return;
+            _gustWay = way.normalized;
+            _gustAt = Time.time;
+            if ((_breeze == null || !_breeze.gameObject.activeSelf) && _cloth != null)   // a place with no breeze has no wind zone: one push instead
+            {
+                _cloth.AddForce(_gustWay, s.For(kind).shotPoke, MC.ClothForceMode.VelocityAdd);
+                _gustAt = -1f;
+            }
+        }
+
+        /// <summary>The gust under way: the cloth's wind zone turned to the gust's way and swelled by up to Gust Strength,
+        /// rising and falling over Gust Seconds; then the place's own breeze again.</summary>
+        private void Gust()
+        {
+            ClothSettings s = ClothSettings.Load();
+            float t = (Time.time - _gustAt) / Mathf.Max(0.1f, s.gustSeconds);
+            ClothSettings.Place p = s.Find(place);
+            if (t >= 1f || _breeze == null || !_breeze.gameObject.activeSelf || p == null)
+            {
+                _gustAt = -1f;
+                if (p != null) Breeze(p);
+                return;
+            }
+            float swell = Mathf.Sin(Mathf.PI * Mathf.Sqrt(Mathf.Clamp01(t)));   // up fast, dying away slowly
+            _breeze.main = p.breeze + s.gustStrength * swell;
+            _breeze.transform.rotation = Quaternion.LookRotation(_gustWay, Vector3.up);
         }
 
         // ------------------------------------------------------------------------------------------------ the pokes

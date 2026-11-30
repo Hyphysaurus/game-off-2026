@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccaa258694b00a489107d803fb23c75, type: 3}
+  m_Name: MomentJuiceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MomentJuiceSettings
+  on: 1
+  bounceOn: 1
+  puffSize: 0.3
+  kickDegrees: 5
+  kickSeconds: 0.45
+  kickKidOnly: 1
+  bounceCue: {fileID: 8300000, guid: 4d31b73decbb5e644a8b44acd2611375, type: 3}
+  bounceCueVolume: 0.8
+  windowOn: 1
+  windowBurst: {fileID: 8030794207359816494, guid: 76e3758121c954798920ab8fa5f76256, type: 3}
+  windowBurstSize: 12
+  windowCue: {fileID: 8300000, guid: a89b22ac66495db498c51a0c28aaad0a, type: 3}
+  windowCueVolume: 1
+  windowReach: 600
+  windowKickDegrees: 7
+  windowKickSeconds: 0.8
+  windowShake: 0.2
+  windowShakeSeconds: 0.35

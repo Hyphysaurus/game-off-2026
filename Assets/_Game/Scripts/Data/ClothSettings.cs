@@ -166,6 +166,16 @@ namespace ShiftJam
         [Min(1), Tooltip("How many cloths start building in one frame as the scene starts (each build runs on worker threads; its start reads the model on the main thread).")]
         public int buildsPerFrame = 1;
 
+        [Header("An opening window gusts the cloth (D-0296)")]
+        [Tooltip("A window that swings open from outside (WindowLatch: the bedroom window at the end) sends a gust into the room: cloths near it blow away from the window for a moment, then their own breeze comes back. Off = no gust.")]
+        public bool windowGust = true;
+        [Min(0f), Tooltip("Cloths whose middle is within this of the window's latch, in our units, get the gust (the bedroom's curtain hangs about 70 from the balcony's latch box).")]
+        public float gustReach = 200f;
+        [Range(0f, 30f), Tooltip("The gust's top strength, added to the place's own breeze (the same metres a second as Breeze: the bedroom's is 0.6). It swells and dies away over Gust Seconds.")]
+        public float gustStrength = 8f;
+        [Min(0.1f), Tooltip("Seconds the gust lasts, rising and falling.")]
+        public float gustSeconds = 1.6f;
+
         /// <summary>The places the maker knows, with their first numbers.</summary>
         public static Place[] DefaultPlaces() => new[]
         {

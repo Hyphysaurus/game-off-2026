@@ -35,6 +35,15 @@ namespace ShiftJam
         private static FirstPersonSettings _firstPerson;
         private Collider _trigger;
 
+        /// <summary>Raised whenever a pad throws a player (the pad, the player, true when it was the first-person body).
+        /// MomentJuice (D-0296) adds the puff, the camera's kick and a sound for a pad with none of its own.</summary>
+        public static event System.Action<LaunchPad, Shifter, bool> Launched;
+
+        /// <summary>True for a pillow's side bounce (a hop onto it, not a throw up).</summary>
+        public bool Side => side;
+        /// <summary>True when the pad plays something of its own on a launch (its On Launch has a listener: a sound).</summary>
+        public bool HasOwnCue => onLaunch != null && onLaunch.GetPersistentEventCount() > 0;
+
         private void Reset() { GetComponent<Collider>().isTrigger = true; }
         private void Awake() { if (visual == null) visual = transform; _trigger = GetComponent<Collider>(); }
 
@@ -63,6 +72,7 @@ namespace ShiftJam
                 _squashUntil = Time.time + squashTime;
             }
             onLaunch?.Invoke();
+            Launched?.Invoke(this, shifter, body != null);
         }
 
         /// <summary>The same throw for the first-person body, under its own gravity.</summary>

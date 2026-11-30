@@ -5217,3 +5217,21 @@
     🔴 Those packs are git-ignored: the patch lives on this PC only; a re-import undoes it. Originals:
     `Dev\_backups\shiftjam-shaders-2026-11-30`.
   - Also learned: itch already has **v20** (27 Nov, build #2522274); the STATUS Versions log only listed v19.
+- **D-0296 (30 Nov 2026, 11:xx) The window's gust and the throws' juice (Magica Cloth, Feel-free juice, Polygon Arsenal).**
+  His ask: "brainstorm and assess points in the game where we can optimize with asset and toolpacks"; his "proceed" on
+  my picks (1) Magica curtains at the ending's window and (2) juice on the trampoline and the window.
+  - The bedroom window already had a Magica curtain (`Curtain_Window`, place Bedroom, D-0233), so (1) became a gust:
+    `ClothDresser` listens to `WindowLatch.Opened`; a cloth within `ClothSettings > Gust Reach` (200) of the latch has
+    its wind zone turned from the latch into the room and swelled by up to Gust Strength (8, on the place's 0.6) over
+    Gust Seconds (1.6), then its own breeze again. A place with no breeze gets one push (its kind's Shot Poke) instead.
+  - `FX/MomentJuice.cs` (made by itself after the first scene loads; numbers on `Resources/MomentJuiceSettings`, the
+    code's defaults without the asset): a pad's throw (`LaunchPad.Launched`, new; not a pillow's side hop) puffs the
+    glider's dust ring at the feet, kicks the thrown kid's view 5 degrees, and plays the twang at a pad with no sound
+    of its own (the garden trampoline; `LaunchPad.HasOwnCue`); the window opening plays Polygon Arsenal's Energy Nova
+    Yellow Impact (size 12) and Case Portman's Unlock_02 at the window and kicks (7) and shakes (0.2) every view within
+    600. Cues play at the ear (spatial blend 0), as the glider's and the race's do.
+  - Not done, on purpose: a squash/stretch on the rider (it could meet the glider's landing squash on the same model,
+    a glide onto the trampoline, and leave the model the wrong size). Lattice squash after the jam.
+  - Shift Jam > FX > Make Moment Juice Settings (D-0296) makes the asset with the three picks (a pick he set is kept).
+  - Written in `%TEMP%\shiftjam-stage\juice` while his editor was open (he was away), compiled outside Unity both ways
+    (editor and built game): 0 errors. Landed the same hour in his open editor at his word ("land it while im in wow"): Unity compiled clean, the asset made. **NOT PLAYED.**

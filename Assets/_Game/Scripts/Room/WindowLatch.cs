@@ -26,6 +26,9 @@ namespace ShiftJam
         /// <summary>Raised as any latch starts to open (the play log).</summary>
         public static event Action<WindowLatch> Opened;
 
+        /// <summary>What swings (the window, its frame and glass); null when not set.</summary>
+        public Transform Window => window;
+
         /// <summary>True once it has started to open.</summary>
         public bool IsOpen { get; private set; }
 

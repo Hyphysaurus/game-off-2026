@@ -5188,3 +5188,13 @@
     skipped (inside a toy, or over the hallway's sprint gap on purpose). Model: Battle Stadium's coin (ithappy).
     Literal-point trails are first guesses: tune by eye in the trails asset, then Land Coins again. **NOT PLAYED.**
   - Also: `Resources/StompSettings.asset` made (D-0291) with GameBurp's "IMPACT Thump Thud 04".
+- **D-0294 (30 Nov 2026, 09:4x) First looks on arrival (borrowed from Ocarina of Time's entrance shots).**
+  - `Room/ZoneReveal.cs`: plays the RoomReveal on its object the first time this PC's player comes into its zone
+    (Objectives.ZoneEntered), once the moment is free (on the ground, not gliding; no title, pause, opening, star,
+    snatch camera, credits, end card or other reveal); gives up after 20 s until the next visit. Once per save slot
+    (the reveal's own id).
+  - `Debug/ZoneRevealBuilder.cs` (Shift Jam > House > Land Zone Reveals (D-0294)): the living room (3.5 s: from the
+    stairs to the blanket fort, then a peek under it at the Colour Corner) and the garden (4 s: the house, its balcony
+    and the trampoline, closer on the trampoline, up to the bedroom window). Keys checked by stills
+    (`%TEMP%\shiftjam-stage\rev-sheet.png`, `rev-garden-sheet.png`). No hallway reveal: its first run is a Flat Zone
+    that takes the camera. Any key skips after 1 s (RoomReveal). **NOT PLAYED.**

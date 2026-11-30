@@ -142,3 +142,11 @@ The jam entry (submit 30 Nov) is a snapshot of this, not the end of it. One buil
   - Look test renders (25 Nov): the Polyart monsters match the ithappy toys; the Free Dragons and boars do not. Party Monster
     Duo and Dog Knight stayed in a T-pose in the preview (check their animators before use); the red Soul Eater did not
     show. Skip for enemies: Battle Royale Duo, RPG Hero, Tiny Hero Duo, Sci-Fi Warrior, the Wizards.
+
+## After the jam (30 Nov 2026, from the Nintendo-style review; his "including some that are after the jam")
+- Toy possession / riding at toy size (Odyssey's capture as inspiration; the cars are the start): a toy you take over keeps its own moves.
+- Digging into couch cushions and blanket piles (DK Bananza's terrain as inspiration).
+- Lock-on for dart combat (Ocarina of Time's targeting as inspiration).
+- Each room as a "kingdom" with its own star list on the Sticker Chart (the chart zones hold most of it).
+- A hallway first look that works with its Flat Zone (D-0294 left it out).
+- The Castle back in the fort's Colour Corner (D-0292: too wide between the stool legs) at a smaller scale.

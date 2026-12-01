@@ -103,6 +103,11 @@ namespace ShiftJam
                 tso.FindProperty("fillSeconds").floatValue = 1.2f;
                 tso.FindProperty("drainSeconds").floatValue = 0f;
                 tso.FindProperty("repeatable").boolValue = false;
+                // D-0381: the beam is looked for at the lamp's middle, not its foot (a point on the floor was always behind the floor)
+                var aim = new GameObject("Light point").transform;
+                aim.SetParent(go.transform, false);
+                aim.localPosition = Vector3.up * LampTall * 0.55f;
+                tso.FindProperty("point").objectReferenceValue = aim;
                 tso.ApplyModifiedPropertiesWithoutUndo();
                 var nl = go.AddComponent<NestLight>();
                 nl.Setup(nest, l, orb, lit, chickPrefab == null);
@@ -171,21 +176,22 @@ namespace ShiftJam
             // D-0379, his "that ball should be fully inflated and not clipping in the floor under the bed": the lost toys
             // under the bed (D-0326) sat with their middles on the floor; each now rests its bottom on the floor
             GameObject lost = GameObject.Find("Under the bed (D-0326)");
+            // D-0381, his "just remove it from under there": the basketball is too big for under the bed
+            Transform ball = lost != null ? lost.transform.Find("Basketball_Ball_01") : null;
+            if (ball != null) { Undo.DestroyObjectImmediate(ball.gameObject); log.AppendLine($"{Tag} the basketball taken out from under the bed"); }
             if (lost != null)
                 foreach (Transform toy in lost.transform)
                 {
                     Renderer[] rs = toy.GetComponentsInChildren<Renderer>();
                     if (rs.Length == 0) continue;
                     Bounds tb = rs[0].bounds; foreach (Renderer r in rs) tb.Encapsulate(r.bounds);
-                    // the floor under it: down from just inside its top, past its own parts
-                    float under = float.NaN;
-                    foreach (RaycastHit h in Physics.RaycastAll(new Vector3(tb.center.x, tb.max.y - 0.1f, tb.center.z), Vector3.down, tb.size.y + 10f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
-                        if (!h.collider.transform.IsChildOf(toy)) { under = h.point.y; break; }
-                    if (float.IsNaN(under) || tb.min.y >= under - 0.05f) continue;
+                    // the cave's floor (the night-lights stand on it too); a ray found other toys' parts and lifted one onto them
+                    float under = floor;
+                    if (Mathf.Abs(tb.min.y - under) < 0.05f) continue;
                     Undo.RecordObject(toy, "rest on the floor");
                     toy.position += Vector3.up * (under - tb.min.y);
                     EditorUtility.SetDirty(toy);
-                    log.AppendLine($"{Tag} '{toy.name}' lifted {under - tb.min.y:F1} to rest on the floor (y {under:F1})");
+                    log.AppendLine($"{Tag} '{toy.name}' moved {under - tb.min.y:F1} to rest on the floor (y {under:F1})");
                 }
 
             // D-0376: a coin trail from the cave's mouth past each night-light in turn (the way through the challenge)

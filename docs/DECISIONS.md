@@ -5907,4 +5907,14 @@
   light inside and a little sway (NestLight: Spins off, Lit Tint). The orb stays as the fallback. The lost toys under the
   bed (D-0326) sat with their middles at floor height: each now rests on the floor under it (Ball_01 +8.3, the
   basketball +7.5). **NOT PLAYED.**
+- **D-0380 (1 Dec 2026) The updraft fans stand on their bases.** His "that fan is still in a weird orientation.. the
+  bottom portion of that is the base seems to be missing?". D-0333 had laid the desk fan on its back and hidden its stand.
+  `Debug/FanStandLander.cs`: the whole fan shown again and upright, only its head (Fan_Cap_01) tilted a quarter turn so the
+  blades face the ceiling, the blades over the wind column; the piece prefab and all three Greybox fans. Rendered: reads
+  as a fan blowing up. **NOT PLAYED.**
+- **D-0381 (1 Dec 2026) The night-lights answer the flashlight; the basketball is gone from under the bed.** His "the
+  night lights arent responding to the light" and "the basketball upper half is clipping into the bed... just remove it".
+  The night-lights' LightTarget looked for the beam at the lamp's foot, on the floor, so the floor always stood between:
+  now a "Light point" child at the lamp's middle. The basketball is taken out (MonsterNestLander, and BedroomPlusLander no
+  longer places it); Ball_01 rests on the cave floor (y 0; a floor ray had found another toy's parts). **NOT PLAYED.**
 

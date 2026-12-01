@@ -253,7 +253,7 @@ namespace ShiftJam
             _pivot.localScale = Vector3.one;
             SaveGame.MarkSeen(SaveGame.Slot, KeyPrefix + _id);   // raises SaveGame.Changed: every coin reads the slot again
             Burst(at, s);
-            Sound(s);
+            Sound(s, _gem);
             Picked?.Invoke();
         }
 
@@ -425,12 +425,12 @@ namespace ShiftJam
         // ------------------------------------------------------------------ the pop
 
         /// <summary>A coin's sound: Pickup Sound a little higher for each coin of a quick streak, else the UI's fallback.</summary>
-        private static void Sound(CollectibleSettings s)
+        private static void Sound(CollectibleSettings s, bool gem = false)
         {
             float now = Time.unscaledTime;
             _streak = now - _lastPickup <= s.streakGap ? Mathf.Min(_streak + 1, s.streakMax) : 0;
             _lastPickup = now;
-            CourseSounds.Cue cue = s.pickupSound;
+            CourseSounds.Cue cue = gem && s.gemSound.clip != null ? s.gemSound : s.pickupSound;   // D-0364: the blue gem its own
             if (cue.clip == null || cue.volume <= 0f) { UiAudio.Play(s.fallbackSound); return; }
             if (_audio == null)
             {
@@ -452,7 +452,7 @@ namespace ShiftJam
         {
             CollectibleSettings s = CollectibleSettings.Load();
             BurstAt(at, s, worldSize);
-            Sound(s);
+            Sound(s);   // a bonus coin is a coin
             Picked?.Invoke();
         }
 

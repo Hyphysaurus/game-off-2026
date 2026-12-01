@@ -64,6 +64,8 @@ namespace ShiftJam
         [Header("Sound")]
         [Tooltip("Played on each coin. Empty = Fallback Sound (one of the UI's sounds).")]
         public CourseSounds.Cue pickupSound = new CourseSounds.Cue(null, 0.6f, 0.02f);
+        [Tooltip("D-0364, his \"blue and yellow coins, each should have their own unique\" sound: played on each life-size gem (the blue). Empty = Pickup Sound.")]
+        public CourseSounds.Cue gemSound = new CourseSounds.Cue(null, 0.55f, 0.02f);
         [Tooltip("The UI sound used when Pickup Sound has no clip.")]
         public UiAudio.Kind fallbackSound = UiAudio.Kind.Select;
         [Min(0f), Tooltip("Coins picked up within this many seconds of each other count as a streak: each one plays a little higher.")]

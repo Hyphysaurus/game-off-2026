@@ -30,8 +30,12 @@ MonoBehaviour:
   flySeconds: 0.22
   flyShrink: 0.6
   pickupSound:
-    clip: {fileID: 8300000, guid: 5d432c82f4b9e70439d7ce7df63ca033, type: 3}
+    clip: {fileID: 8300000, guid: e5716a6e90ae4fa5a441d90c27027d2b, type: 3}
     volume: 0.6
+    pitchSpread: 0.02
+  gemSound:
+    clip: {fileID: 8300000, guid: 6eb042ea6be742b4855a75ce910385db, type: 3}
+    volume: 0.55
     pitchSpread: 0.02
   fallbackSound: 4
   streakGap: 0.6

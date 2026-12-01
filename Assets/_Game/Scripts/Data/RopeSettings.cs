@@ -103,6 +103,32 @@ namespace ShiftJam
         [Tooltip("...for this long, and a free rope stops being worked out until someone takes it.")]
         public float restSeconds = 1.5f;
 
+        [Header("The body on the rope (D-0349)")]
+        [Range(0f, 1f), Tooltip("How far the body leans along the rope's angle (0 = always upright, 1 = straight down the rope).")]
+        public float bodyFollow = 0.85f;
+        [Min(0f), Tooltip("How stiffly the lean chases the rope's angle. Lower = the body lags and swings past more.")]
+        public float bodyStiffness = 55f;
+        [Min(0f), Tooltip("How quickly the lean's overshoot dies away.")]
+        public float bodyDamping = 7f;
+        [Min(0f), Tooltip("Most lean, degrees.")]
+        public float bodyMostLean = 60f;
+        [Min(0f), Tooltip("Degrees the legs trail behind the swing per degree a second it turns.")]
+        public float legTrail = 0.12f;
+        [Min(0f), Tooltip("Degrees the legs swing forward (knees up) when the stick pushes where the body faces: the pump.")]
+        public float legPump = 35f;
+        [Min(0f), Tooltip("Degrees the knees bend while pumping.")]
+        public float kneePump = 55f;
+        [Min(0f), Tooltip("Most the legs swing either way, degrees.")]
+        public float legMost = 50f;
+        [Min(0f), Tooltip("A slow dangle of the legs while hanging still, degrees.")]
+        public float legDangle = 6f;
+        [Min(0f), Tooltip("The grab's swing-up: the legs are thrown forward by the speed coming in, degrees a second per unit of speed.")]
+        public float grabKick = 40f;
+        [Min(0f), Tooltip("Hand-over-hand speed while climbing, passes a second.")]
+        public float climbHandsRate = 2.4f;
+        [Min(0f), Tooltip("Degrees each knee lifts in turn while climbing.")]
+        public float climbKnee = 40f;
+
         [Header("Words (his to change)")]
         [Tooltip("Title of the tip shown the first time.")]
         public string keysTitle = "On a rope";

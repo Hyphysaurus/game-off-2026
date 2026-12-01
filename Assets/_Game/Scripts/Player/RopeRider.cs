@@ -88,6 +88,13 @@ namespace ShiftJam
         public float HeldAlong => _radius;
         /// <summary>The swing's speed, world units a second (after a let-go: the speed it was let go at).</summary>
         public Vector3 Velocity => _velocity;
+        /// <summary>D-0349: from where the rope is tied to the hands (unit); the body leans along it (RopeBody).</summary>
+        public Vector3 Line => _dir;
+        /// <summary>D-0349: climbing (Sprint) or sliding (Crouch) this frame; the hands and legs show it (RopeBody).</summary>
+        public bool Climbing { get; private set; }
+        public bool Sliding { get; private set; }
+        /// <summary>D-0349: the stick's push this frame, in the world (flat; length up to 1).</summary>
+        public Vector3 Push { get; private set; }
         /// <summary>When the rope was last taken hold of (Time.time).</summary>
         public float GrabbedTime { get; private set; }
         /// <summary>Why the last ride ended: "jump", "shift", "hit", "hands", "mode", "parked", "warp", "line",
@@ -109,6 +116,7 @@ namespace ShiftJam
             TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _stance);
             TryGetComponent(out _animation); TryGetComponent(out _body); TryGetComponent(out _carrier);
             if (settings == null) settings = RopeSettings.Load();
+            if (!TryGetComponent(out RopeBody _)) gameObject.AddComponent<RopeBody>();   // D-0349: the body's swing (no prefab change)
             // The fingers, read here, before the Animator has posed the hands: the open hand is what they close from.
             // (The body in use is chosen before anything else wakes, PlayerBody at -300, and holds for the scene.)
             Animator body = _body != null && _body.Animator != null ? _body.Animator : GetComponentInChildren<Animator>();
@@ -364,6 +372,8 @@ namespace ShiftJam
             // go once.
             if (!_input.Sprint) _sprintStale = false;
             float hang = HangHold(length, least, s);
+            Climbing = _input.Sprint && !_sprintStale && _radius > least + 1e-3f;
+            Sliding = !Climbing && _input.CrouchHeld && _radius < length - 1e-3f;
             if (_input.Sprint && !_sprintStale) { _radius -= settings.climbSpeed * s * dt; _letDown = false; }
             else if (_input.CrouchHeld) _radius += settings.slideSpeed * s * dt;
             else if (_letDown) _radius = Mathf.MoveTowards(_radius, hang, settings.slideSpeed * s * dt);
@@ -373,6 +383,7 @@ namespace ShiftJam
             // 5. Facing: where the stick pushes, held when it is let go. Not the travel (the body would spin at each end
             // of the swing) and not the camera (looking round would swing the body round the rope).
             Vector3 stick = StickWorld();
+            Push = Vector3.ClampMagnitude(new Vector3(stick.x, 0f, stick.z), 1f);
             if (stick.magnitude > FacingStick)
                 _yaw = Mathf.MoveTowardsAngle(_yaw, Mathf.Atan2(stick.x, stick.z) * Mathf.Rad2Deg, settings.turnSpeed * dt);
 
@@ -503,7 +514,12 @@ namespace ShiftJam
             if (!Riding && Time.time - _handsOffAt >= settings.handsFade) return false;
             Vector3 up = Riding ? -_dir : _handsUp;
             float side = Riding && Current != null ? Current.Thickness : _handsSide;
-            HandMarks(HandPoint, up, transform.right, transform.forward, settings.handsApart * 0.5f * Scale, side, out right, out left);
+            float half = settings.handsApart * 0.5f * Scale;
+            // D-0349: climbing, the hands go hand over hand (the upper one passes the lower and back); sliding, they
+            // come together, loose on the rope
+            if (Riding && Climbing) half *= Mathf.Cos(Time.time * settings.climbHandsRate * Mathf.PI);
+            else if (Riding && Sliding) half *= 0.25f;
+            HandMarks(HandPoint, up, transform.right, transform.forward, half, side, out right, out left);
             return true;
         }
 

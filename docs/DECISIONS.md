@@ -5670,4 +5670,14 @@
   (x 168): box 166..232 over the course, lane east, camera on the room (seat) side, entrance rift at x 165.5 just past the
   bounce's landing at 152, exit at 230 past the star at 228.5. Done headless: the two lines in Greybox.unity edited
   directly (the editor open); `CouchRunLander` turns it the same way on a re-run. **NOT PLAYED.**
+- **D-0349 (30 Nov 2026, BRANCH arsenal) The body swings on the rope.** His "the body of the character remains pretty limp
+  when on each rope". The hang is one still pose (Rope_Hang) and the body stayed upright while the rope swung. New
+  `Player/RopeBody.cs` (added by RopeRider at Awake, no prefab change), on top of any clip: the body leans along the rope's
+  angle on a spring (lags, swings past at the ends), turned about the hands in Update so the animator's hand IK keeps them
+  on the rope; after the animator the legs trail the swing, pump forward knees-up when the stick pushes the way the body
+  faces, kick up from a grab's incoming speed, dangle at rest, go knee over knee climbing, hang straight sliding. The hands
+  go hand over hand climbing and close up sliding (RopeRider.CarryGoals). Numbers on Resources/Rope > The body on the rope.
+  Code, not new clips: headless (his editor open), and it stays under any pose made later in Animation Workbench (an
+  editor tool, its .anim output is ours to commit; MagicBlend is git-ignored paid runtime, not taken on). **NOT PLAYED,
+  not seen**: no render possible headless; signs of the lean and legs worked out on paper.
 

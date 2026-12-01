@@ -1,0 +1,40 @@
+{
+  "title": "SHIFTBOX reel, 1 Dec 2026: the female character",
+  "scene": "Assets/_Game/Scenes/Greybox.unity",
+  "fps": 30, "width": 1920, "height": 1080, "fov": 50, "near": 0.05, "warmup": 1, "overlays": [],
+  "shots": [
+    {
+      "name": "She shifts beside the bed",
+      "notes": "Filmed with the Body option on Female (set before the take, put back after). Kid size, then the shift down to toy size, as reddit-gameplay's first shot.",
+      "move": "game", "seconds": 5, "before": 1, "noOverlays": true,
+      "steps": [
+        {"does": "place", "setup": true, "at": {"x": 25, "y": 0.3, "z": 60}, "yaw": 180, "pitch": 12},
+        {"does": "shift", "setup": true, "size": "kid"},
+        {"does": "shift", "after": 0.8, "size": "toy"}
+      ]
+    },
+    {
+      "name": "She grows on the lawn",
+      "notes": "Outside on the back lawn (terrain y -160.4), facing the house; toy size, then the shift up to kid size.",
+      "move": "game", "seconds": 6, "before": 1.5, "noOverlays": true,
+      "steps": [
+        {"does": "drop", "setup": true},
+        {"does": "place", "setup": true, "at": {"x": 100, "y": -159.5, "z": 300}, "yaw": 180, "pitch": 6},
+        {"does": "shift", "setup": true, "size": "toy"},
+        {"does": "shift", "after": 1.5, "size": "kid"}
+      ]
+    },
+    {
+      "name": "She glides over the couch",
+      "notes": "Toy size, put in the air west of the couch facing east, the paper plane opened: over the seat toward the backrest course.",
+      "move": "follow", "target": "Player", "seconds": 6, "before": 0.5, "fov": 52, "noOverlays": true,
+      "offset": {"x": -6, "y": 2, "z": -8}, "lift": 1, "lag": 0.15,
+      "steps": [
+        {"does": "use", "setup": true, "target": "Environment/Zones/R3_Playroom/Glider_Desk"},
+        {"does": "shift", "setup": true, "size": "toy"},
+        {"does": "place", "setup": true, "at": {"x": 118, "y": -88, "z": -160}, "yaw": 90, "pitch": 8},
+        {"does": "glide", "setup": true}
+      ]
+    }
+  ]
+}

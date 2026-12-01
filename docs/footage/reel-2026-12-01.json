@@ -1,0 +1,165 @@
+{
+  "title": "SHIFTBOX reel, 1 Dec 2026: outdoors, the couch run, the fort",
+  "scene": "Assets/_Game/Scenes/Greybox.unity",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "fov": 50,
+  "near": 0.05,
+  "warmup": 1,
+  "overlays": [],
+  "shots": [
+    {
+      "name": "The house from the garden",
+      "notes": "Outdoors (Grounds D-0280): from the back lawn (garden floor about y -140) toward the house's north side and the bedroom porch (z 130 to 205), drifting east along it.",
+      "move": "line",
+      "seconds": 7.0,
+      "noOverlays": true,
+      "fov": 55,
+      "from": {
+        "at": {
+          "x": -60.0,
+          "y": -95.0,
+          "z": 430.0
+        },
+        "look": {
+          "x": 60.0,
+          "y": -90.0,
+          "z": 140.0
+        }
+      },
+      "to": {
+        "at": {
+          "x": 260.0,
+          "y": -100.0,
+          "z": 400.0
+        },
+        "look": {
+          "x": 240.0,
+          "y": -95.0,
+          "z": 140.0
+        }
+      }
+    },
+    {
+      "name": "The garden",
+      "notes": "As greybox.json: from outside the end window north over the lawn, the reed maze, the hedges and the pond. D-0384: starts past the sill (z 90): the window sill filled the first frames.",
+      "move": "line",
+      "seconds": 7.0,
+      "noOverlays": true,
+      "fov": 55,
+      "from": {
+        "at": {
+          "x": 480.0,
+          "y": 44.0,
+          "z": 90.0
+        },
+        "look": {
+          "x": 480.0,
+          "y": 32.0,
+          "z": 180.0
+        }
+      },
+      "to": {
+        "at": {
+          "x": 480.0,
+          "y": 40.0,
+          "z": 420.0
+        },
+        "look": {
+          "x": 480.0,
+          "y": 30.0,
+          "z": 500.0
+        }
+      }
+    },
+    {
+      "name": "Paper plane down to the couch",
+      "notes": "D-0338: from the sprint gap (x 68..74 in the hallway floor) the glide line down to the couch; the toy put in the gap's shaft facing east and gliding.",
+      "move": "follow",
+      "target": "Player",
+      "seconds": 6.0,
+      "before": 0.1,
+      "fov": 58,
+      "noOverlays": true,
+      "offset": {
+        "x": -14,
+        "y": 6,
+        "z": -12
+      },
+      "lift": 1,
+      "lag": 0.25,
+      "steps": [
+        {
+          "does": "drop",
+          "setup": true
+        },
+        {
+          "does": "place",
+          "setup": true,
+          "at": {
+            "x": 71,
+            "y": -30,
+            "z": -150
+          },
+          "yaw": 90,
+          "pitch": 5
+        },
+        {
+          "does": "glide",
+          "setup": true
+        }
+      ]
+    },
+    {
+      "name": "The couch run",
+      "notes": "D-0340: the flat course along the couch's backrest (lane at y -113, z -142, x 150..230), seen from in front of the couch, sliding along it. Higher and nearer, looking down onto the backrest course.",
+      "move": "line",
+      "seconds": 7.0,
+      "noOverlays": true,
+      "fov": 50,
+      "from": {
+        "at": {
+          "x": 135.0,
+          "y": -80.0,
+          "z": -188.0
+        },
+        "look": {
+          "x": 155.0,
+          "y": -112.0,
+          "z": -142.0
+        }
+      },
+      "to": {
+        "at": {
+          "x": 225.0,
+          "y": -80.0,
+          "z": -188.0
+        },
+        "look": {
+          "x": 228.0,
+          "y": -112.0,
+          "z": -142.0
+        }
+      }
+    },
+    {
+      "name": "The blanket fort",
+      "notes": "D-0371: the cloth blanket over the chairs (crown x 330..399, z -224..-146, top y -103.5), a slow orbit.",
+      "move": "orbit",
+      "seconds": 7.0,
+      "before": 1.5,
+      "noOverlays": true,
+      "around": {
+        "x": 365.0,
+        "y": -130.0,
+        "z": -185.0
+      },
+      "radius": 95,
+      "height": 22,
+      "fromBearing": 200,
+      "toBearing": 250,
+      "fov": 48
+    }
+  ]
+}

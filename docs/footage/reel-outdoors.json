@@ -1,0 +1,113 @@
+{
+  "title": "SHIFTBOX reel, 1 Dec 2026: the outdoor shots, the toy outside",
+  "scene": "Assets/_Game/Scenes/Greybox.unity",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "fov": 50,
+  "near": 0.05,
+  "warmup": 1,
+  "overlays": [],
+  "shots": [
+    {
+      "name": "The house from the garden",
+      "notes": "Outdoors (Grounds D-0280): from the back lawn (garden floor about y -140) toward the house's north side and the bedroom porch (z 130 to 205), drifting east along it. D-0384: the toy is put outside first (unfilmed), so the Dark Zones (which dim by where the GAME camera is) leave the garden in daylight.",
+      "move": "line",
+      "seconds": 7.0,
+      "noOverlays": true,
+      "fov": 55,
+      "from": {
+        "at": {
+          "x": -60.0,
+          "y": -95.0,
+          "z": 430.0
+        },
+        "look": {
+          "x": 60.0,
+          "y": -90.0,
+          "z": 140.0
+        }
+      },
+      "to": {
+        "at": {
+          "x": 260.0,
+          "y": -100.0,
+          "z": 400.0
+        },
+        "look": {
+          "x": 240.0,
+          "y": -95.0,
+          "z": 140.0
+        }
+      },
+      "before": 1.5,
+      "steps": [
+        {
+          "does": "drop",
+          "setup": true
+        },
+        {
+          "does": "place",
+          "setup": true,
+          "at": {
+            "x": 100,
+            "y": -159.5,
+            "z": 300
+          },
+          "yaw": 180,
+          "pitch": 5
+        }
+      ]
+    },
+    {
+      "name": "The garden",
+      "notes": "As greybox.json: from outside the end window north over the lawn, the reed maze, the hedges and the pond. D-0384: starts past the sill (z 90): the window sill filled the first frames. D-0384: the toy is put outside first (unfilmed), so the Dark Zones (which dim by where the GAME camera is) leave the garden in daylight.",
+      "move": "line",
+      "seconds": 7.0,
+      "noOverlays": true,
+      "fov": 55,
+      "from": {
+        "at": {
+          "x": 480.0,
+          "y": 44.0,
+          "z": 90.0
+        },
+        "look": {
+          "x": 480.0,
+          "y": 32.0,
+          "z": 180.0
+        }
+      },
+      "to": {
+        "at": {
+          "x": 480.0,
+          "y": 40.0,
+          "z": 420.0
+        },
+        "look": {
+          "x": 480.0,
+          "y": 30.0,
+          "z": 500.0
+        }
+      },
+      "before": 1.5,
+      "steps": [
+        {
+          "does": "drop",
+          "setup": true
+        },
+        {
+          "does": "place",
+          "setup": true,
+          "at": {
+            "x": 300,
+            "y": -159.5,
+            "z": 300
+          },
+          "yaw": 180,
+          "pitch": 5
+        }
+      ]
+    }
+  ]
+}

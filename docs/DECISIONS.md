@@ -5883,4 +5883,9 @@
   "Shaking the toy box awake..." placeholder) until 20 frames in a row run under 60 ms (at least 0.8 s, at most 30 s), then
   fades. The freeze shows the card, not a stopped half-built frame. KeyHelp: wall kick and glide lines, L for the
   flashlight, the shift line says growing is refused in toy-sized places. **NOT SEEN.**
+- **D-0376 (1 Dec 2026) A coin trail through the night-lights.** His "set up the proper coin trails": the 18 trails cover
+  the bedroom, hallway run, playroom, fort, couch dive/seat/run, claw top and garden; the new gap was the under-bed
+  challenge. MonsterNestLander adds trail nest_lights (from the cave's mouth past each night-light, nearest first; 7 coins,
+  3 skipped where a toy stands) and rebuilds the coins. Its lamp probe now skips the lamp itself (a re-run had lifted it
+  onto its own top). **NOT PLAYED.**
 

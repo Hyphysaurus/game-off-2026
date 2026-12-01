@@ -113,7 +113,12 @@ namespace ShiftJam
 
             // the star lamp: out from under the bed, onto its top
             StarLamp lamp = Object.FindFirstObjectByType<StarLamp>(FindObjectsInactive.Include);
-            if (lamp != null && Physics.Raycast(new Vector3(c.x, c.y + 300f, c.z), Vector3.down, out RaycastHit top, 400f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && top.point.y > c.y + size.y * 0.5f)
+            // the bed's top under the cave's middle, never the lamp itself (a re-run finds it already standing there)
+            RaycastHit top = default; bool found = false;
+            if (lamp != null)
+                foreach (RaycastHit h in Physics.RaycastAll(new Vector3(c.x, c.y + 300f, c.z), Vector3.down, 400f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
+                    if (!h.collider.transform.IsChildOf(lamp.transform)) { top = h; found = true; break; }
+            if (lamp != null && found && top.point.y > c.y + size.y * 0.5f)
             {
                 Undo.RecordObject(lamp.transform, "lamp");
                 lamp.transform.position = top.point;
@@ -137,6 +142,24 @@ namespace ShiftJam
                     EditorUtility.SetDirty(set);
                     log.AppendLine($"{Tag} the knock-out step now reads: Light the three night-lights under the bed");
                 }
+            }
+
+            // D-0376: a coin trail from the cave's mouth past each night-light in turn (the way through the challenge)
+            var trailsAsset = AssetDatabase.LoadAssetAtPath<CollectibleTrails>(CollectibleTrails.AssetPath);
+            if (trailsAsset != null)
+            {
+                Vector3 mouthIn = new Vector3(c.x, floor, c.z) - away * Mathf.Min(half, 40f);
+                var order = lights.Select(l => l.transform.position).OrderBy(p => (p - mouthIn).sqrMagnitude).ToList();
+                var pts = new System.Collections.Generic.List<string> { $"{mouthIn.x:F1},{floor:F1},{mouthIn.z:F1}" };
+                foreach (Vector3 p in order) pts.Add($"{p.x:F1},{floor:F1},{p.z:F1}");
+                var list = (trailsAsset.trails ?? new CollectibleTrails.Trail[0]).Where(t => t == null || t.name != "nest_lights").ToList();
+                list.Add(new CollectibleTrails.Trail { name = "nest_lights", zone = "R1_Bedroom", waypoints = pts.ToArray(), perSegment = 3, lift = 1.2f, size = 1.2f });
+                trailsAsset.trails = list.ToArray();
+                EditorUtility.SetDirty(trailsAsset);
+                AssetDatabase.SaveAssets();
+                string report = CollectibleBuilder.Land(scene);
+                foreach (string l in (report ?? "").Split('\n')) if (l.Contains("nest_lights")) log.AppendLine($"{Tag}   {l.Trim()}");
+                log.AppendLine($"{Tag} coin trail nest_lights: {string.Join(" > ", pts)}");
             }
 
             EditorSceneManager.MarkSceneDirty(scene);

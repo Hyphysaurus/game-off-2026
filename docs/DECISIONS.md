@@ -5626,4 +5626,17 @@
   top). Piece + 3 fans in Greybox. Also: the star toast shows the star's title with "Star {0} of {1}" (ObjectiveSet
   starToast, starToastTitle on), his "i do wanna see the title and number of each star on its toast BUT dont have it block
   the screen" (the small top toast). **NOT PLAYED.**
+- **D-0344..D-0345 (30 Nov 2026, 22:xx, BRANCH arsenal) A grenade launcher and a machine gun at the Colour Corner, with a
+  first look.** His "the grenade launcher can be introduced during the color corner, which should have a small cinematic
+  when in its immediate proximity" + "next to the grenade launcher should be the machine gun, both can be options for the
+  paint corner". `Combat/LauncherShell.cs` (a Projectile: where it lands, or when its time runs out in the air, the game's
+  Grenade is put there and `Grenade.BurstAt` sets it off at once, sized to the shooter). `Room/RevealTrigger.cs` (a
+  RoomReveal played on stepping near, once per slot). `Debug/ArsenalLander.cs` made, from the dart guns: LauncherShell
+  (FoamDart copy, script swapped, speed 26, drop 14, the pack's Launchershell_GL1 look), GrenadeLauncher (Dart Shotgun
+  copy wearing GL2, 6 in the drum, 0.85 s a pull, recoil 3.2), MachineGun (Dart SMG copy wearing MG2, automatic 0.085 s,
+  60 in the belt), their stands (pickup copies wearing the same models); in Greybox both stands on pedestals just inside
+  the blanket fort's mouth ((358 / 372, -160, -222.9)) and a 3-key, 3 s camera move ('reveal:arsenal') when the player
+  steps within 20. In the Colour Corner the ammo belt loads paint, so both guns paint there. Checked by renders.
+  **NOT PLAYED.** Next (his): a core vacuumed out of the fort by monsters, the area's colour drains, the prompt to paint
+  it back; ragdolls in the launcher's blasts; tiers; the rooftops.
 

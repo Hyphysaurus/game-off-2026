@@ -111,6 +111,16 @@ namespace ShiftJam
             _flight.Launch(velocity, spin, _size, thrower, throwerAlt);
         }
 
+        /// <summary>D-0344: a launcher's shell landed here: this grenade, placed where it landed, goes off at once, sized to
+        /// whoever fired it (as a throw sizes it) and counted as theirs.</summary>
+        public void BurstAt(Transform shooter, float shooterScale)
+        {
+            _thrower = shooter;
+            _size = SizeFor(shooterScale);
+            transform.localScale = _baseScale * _size;
+            GoOff();
+        }
+
         private void FixedUpdate()
         {
             if (_gone) return;

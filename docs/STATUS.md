@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 30 Nov 2026 20:xx — Late evening batch landed in his editor (D-0329..D-0340). NOT PLAYED. main 12 ahead of origin
+- Body pick stage, red menu crosshair, stars ride along, RELOADING fits, fans on their backs, garden never inside a room's floor plan, Stairway rivals (3 cars, one star "Stairway race" for first), couch dive / bounce / couch run flat zone. 21 stars. List: `docs/PLAYTEST_2026-11-30.md` "Late evening".
+- Not committed: `Art/Bedroom/AmmoGlint.mat` (_EMISSION turned on by something in play; not ours).
+- Asked, after the jam: tiered weapon upgrades (pack tiers; grenade launcher models AR4/6/7), paper plane reveal (suggestions given), Dart Line progression, window hub.
+
 ## 30 Nov 2026 18:4x — His 17:25 play stopped on a bug: fixed (D-0323). Then D-0324..D-0328 landed in his open editor. NOT PLAYED
 - D-0323 garden only under open sky (the hallway drop showed GARDEN); D-0324 character fill light; D-0325 "Who are you?" body pick at the first New Game; D-0326 under-bed fog/dust/glow/toys/coins + bedside rift seen from the room; D-0327 claw machine summit (fan, lid, star, coins); D-0328 lamp ride (moving book, star). 19 stars on main. Commits ea1d15f..8a3cecc, local (main 9 ahead of origin).
 - His test: `docs/PLAYTEST_2026-11-30.md` last section. Branch build-up (star gates) unchanged.

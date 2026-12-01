@@ -5661,4 +5661,13 @@
   then the card PAINT IT BACK (ObjectiveSet > Arrivals, colour-heist). After: the grey colouring test as before.
   Sounds: an angry call, a power-up charge, a pop burst, a whoosh (in-project packs). `Debug/ColourHeistLander.cs`.
   Checked by renders of every key (core, thieves on their ring). **NOT PLAYED.**
+- **D-0348 (30 Nov 2026, BRANCH arsenal) The couch run's flat zone turned half round: it faced the wrong way.** His "COUCH
+  FLAT SECTION IS STILL HAVING ISSUES" (after D-0342's move did not fix "i cant go through the rift"). Root cause, read from
+  the scene: the zone is a copy of the bedside run's, whose Lane faces +z, so its camera stood on the wall side behind the
+  couch and its lane ran WEST (Along = up x -normal = -x): box x 104..170, rail 168 to 106, entrance rift at the east end,
+  exit at 106 (off the couch, which ends at 128). The D-0340 course was laid EAST of x 168 (177..229). So the course lay
+  outside the zone and the rifts led nowhere useful. Fixed: FlatZone_CouchRun turned 180 degrees about its rail point
+  (x 168): box 166..232 over the course, lane east, camera on the room (seat) side, entrance rift at x 165.5 just past the
+  bounce's landing at 152, exit at 230 past the star at 228.5. Done headless: the two lines in Greybox.unity edited
+  directly (the editor open); `CouchRunLander` turns it the same way on a re-run. **NOT PLAYED.**
 

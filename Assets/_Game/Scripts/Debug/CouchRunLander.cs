@@ -84,8 +84,11 @@ namespace ShiftJam
             {
                 GameObject zone = Object.Instantiate(source.gameObject, run);
                 zone.name = "FlatZone_CouchRun";
-                Vector3 shift = new Vector3(LaneX, Top, LaneZ) - source.position;
-                zone.transform.position = source.position + shift;
+                zone.transform.position = new Vector3(LaneX, Top, LaneZ);
+                // D-0348: turned half round. The bedside's lane runs west (its camera on the wall side, Lane facing +z), and
+                // the couch course runs east from LaneX with the camera on the room's side: unturned, the zone's box, rail
+                // and rifts lay west of the course (x 104..170 against a course at 177..229), so the run could not be entered.
+                zone.transform.rotation = Quaternion.Euler(0f, 180f, 0f) * source.rotation;
                 // the bedside's own course and letters stay at the bedside
                 foreach (Transform t in zone.transform.Cast<Transform>().Where(t => t.name == "Books and bridges" || t.name.StartsWith("Letter_")).ToList())
                     Object.DestroyImmediate(t.gameObject);

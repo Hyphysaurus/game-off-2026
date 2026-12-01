@@ -31,6 +31,10 @@ namespace ShiftJam
         [SerializeField, Tooltip("Dim every light whose reach touches the box, wherever it stands (on), or only the lights inside it (off).")] private bool reachingIn = true;
         [SerializeField, Tooltip("Dim the sun (directional lights) too.")] private bool dimSun = true;
         [SerializeField, Tooltip("Extra lights to dim that are not found by themselves.")] private Light[] alsoDim;
+        [SerializeField, Tooltip("D-0355: a dark veil on the box's sides, seen from outside only, so the place looks dark before you are in it (the dimming works from inside: from outside the room's light still falls in). For a hole or a cave (under the bed), not for a lane.")] private bool veil;
+        [SerializeField, Range(0f, 1f), Tooltip("How dark the veil is at the floor (it thins a little toward its top).")] private float veilDarkness = 0.88f;
+        [SerializeField, Min(0f), Tooltip("How far inside the box's sides the veil hangs, world units (behind a sheet that hangs over the edge).")] private float veilInset = 1.5f;
+        private MeshRenderer _veil;
 
         private readonly List<Light> _lights = new List<Light>();
         private float _dark;          // 0 lit .. 1 dark, eased
@@ -86,6 +90,39 @@ namespace ShiftJam
                 if (!keep.Contains(l) && Dims(l)) Take(l);
             if (alsoDim != null) foreach (Light l in alsoDim) if (l != null && !_lights.Contains(l)) Take(l);
             if (_dark > 0f) Apply();
+            if (veil) MakeVeil();
+        }
+
+        /// <summary>D-0355: the four sides of the box, inset, as one mesh of black that thins toward the top (vertex colours on
+        /// Sprites/Default: always in a build, see-through, unlit). Two-sided, so it is switched off while the camera is
+        /// inside (LateUpdate): from in there the way out looks as it is.</summary>
+        private void MakeVeil()
+        {
+            Vector3 h = size * 0.5f - new Vector3(veilInset, 0f, veilInset);
+            h.x = Mathf.Max(0.1f, h.x); h.z = Mathf.Max(0.1f, h.z);
+            Vector3 c = centre;
+            Vector3[] corners = { c + new Vector3(-h.x, 0f, -h.z), c + new Vector3(h.x, 0f, -h.z), c + new Vector3(h.x, 0f, h.z), c + new Vector3(-h.x, 0f, h.z) };
+            var verts = new List<Vector3>(); var cols = new List<Color>(); var tris = new List<int>();
+            Color low = new Color(0f, 0f, 0f, veilDarkness), high = new Color(0f, 0f, 0f, veilDarkness * 0.85f);
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 a = corners[i], b = corners[(i + 1) % 4];
+                int at = verts.Count;
+                verts.Add(a + Vector3.down * h.y); verts.Add(b + Vector3.down * h.y); verts.Add(b + Vector3.up * h.y); verts.Add(a + Vector3.up * h.y);
+                cols.Add(low); cols.Add(low); cols.Add(high); cols.Add(high);
+                tris.AddRange(new[] { at, at + 2, at + 1, at, at + 3, at + 2 });
+            }
+            var mesh = new Mesh { name = "Dark veil" };
+            mesh.SetVertices(verts); mesh.SetColors(cols); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
+            var go = new GameObject("Dark veil (D-0355)") { layer = 2 };
+            go.transform.SetParent(transform, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            _veil = go.AddComponent<MeshRenderer>();
+            _veil.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            _veil.receiveShadows = false;
+            Shader shader = Shader.Find("Sprites/Default");
+            if (shader == null) { Destroy(go); _veil = null; return; }
+            _veil.sharedMaterial = new Material(shader) { name = "Dark veil", renderQueue = 3100 };   // over the fog and motes behind it
         }
 
         private void Take(Light l)
@@ -166,6 +203,7 @@ namespace ShiftJam
         {
             Camera view = GameView.Current;   // the view on the screen (D-0276)
             Inside = view != null && Contains(view.transform.position);
+            if (_veil != null && _veil.enabled == Inside) _veil.enabled = !Inside;   // D-0355: the veil is for looking in
             float was = _dark;
             if (_release > 0f) _dark = Mathf.MoveTowards(_dark, 0f, Time.deltaTime / _release);
             else _dark = Mathf.MoveTowards(_dark, Inside ? 1f : 0f, Time.deltaTime / fade);

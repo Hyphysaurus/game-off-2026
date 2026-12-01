@@ -69,8 +69,14 @@ namespace ShiftJam
             unfolding = false;
         }
 
+        /// <summary>D-0355: the map's frame while it is on the screen (null when it is not), so the coin counter keeps clear of it.</summary>
+        public static RectTransform Shown { get; private set; }
+
         private void SetVisible(bool visible)
         {
+            RectTransform r = visible && frame != null ? frame.transform as RectTransform : null;
+            if (visible && r == null && map != null) r = map.transform as RectTransform;
+            if (visible) Shown = r; else if (Shown != null && (Shown == (frame != null ? frame.transform : null) || Shown == (map != null ? map.transform : null))) Shown = null;
             if (map != null && map.activeSelf != visible) map.SetActive(visible);
             if (frame != null && frame.activeSelf != visible) frame.SetActive(visible);
         }

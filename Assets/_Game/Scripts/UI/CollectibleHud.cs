@@ -80,6 +80,7 @@ namespace ShiftJam
             float target = show ? 1f : 0f;
             _group.alpha = Mathf.MoveTowards(_group.alpha, target, Time.unscaledDeltaTime * FadeSpeed);
             if (_group.alpha <= 0f) return;
+            KeepClearOfMap();
 
             // D-0341: toy coins {0}/{1}, the purse {2}, life-size gems {3}/{4}; the kind this size cannot take is dimmed ({5}, {6})
             int got = Collectible.CoinsGot, total = Collectible.CoinsTotal, purse = CoinWallet.Amount;
@@ -104,6 +105,43 @@ namespace ShiftJam
         }
 
         // ---------- building ----------
+
+        private Vector2 _chipHome;
+        private bool _homeKept;
+        private static readonly Vector3[] Corners = new Vector3[4];
+
+        /// <summary>D-0355, his "our collectible tracker overlaps with the map": both sit in the top right corner. While the
+        /// house map is on the screen the chip moves down to just under it (when they share the corner's width), and goes
+        /// home when the map does.</summary>
+        private void KeepClearOfMap()
+        {
+            if (_chip == null) return;
+            if (!_homeKept) { _chipHome = _chip.anchoredPosition; _homeKept = true; }
+            float y = _chipHome.y;
+            RectTransform map = HouseMapHud.Shown;
+            Canvas mine = _chip.GetComponentInParent<Canvas>();
+            if (map != null && map.gameObject.activeInHierarchy && mine != null)
+            {
+                Canvas theirs = map.GetComponentInParent<Canvas>();
+                Camera cam = theirs != null && theirs.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? theirs.rootCanvas.worldCamera : null;
+                map.GetWorldCorners(Corners);
+                float bottom = float.MaxValue, left = float.MaxValue;
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector2 p = RectTransformUtility.WorldToScreenPoint(cam, Corners[i]);
+                    bottom = Mathf.Min(bottom, p.y); left = Mathf.Min(left, p.x);
+                }
+                float scale = Mathf.Max(0.01f, mine.rootCanvas.scaleFactor);
+                float chipLeft = Screen.width + (_chipHome.x - _chip.sizeDelta.x) * scale;   // the chip hangs from the top right
+                if (left < Screen.width - 1f && chipLeft < Screen.width && bottom < Screen.height && left < Screen.width + _chipHome.x * scale)
+                {
+                    const float Gap = 8f;
+                    float under = (bottom - Screen.height) / scale - Gap;
+                    y = Mathf.Min(_chipHome.y, under);
+                }
+            }
+            if (!Mathf.Approximately(_chip.anchoredPosition.y, y)) _chip.anchoredPosition = new Vector2(_chipHome.x, y);
+        }
 
         private void Build()
         {

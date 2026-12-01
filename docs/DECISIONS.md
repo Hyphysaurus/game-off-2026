@@ -5743,4 +5743,14 @@
   backrest enters FlatZone_CouchRun (D-0348 confirmed), the paper flip (10 % depth at its thinnest), a rope ride (lean
   34 degrees, legs 42, Space lets go, upright after), the wall kick (6.3 into the wall became 5.2 away and 4.9 up), the
   tiers asset (5 families, every model), a tier II pistol wears Pistol3, 3 star gates. Not measured: how any of it looks.
+- **D-0355 (1 Dec 2026) Under the bed looks dark from outside; the coin counter keeps clear of the map; lost toys off the
+  sheet.** His "under the bed, from outside, should look very dark" (a screenshot: the floor, fog and slats under the bed
+  read as lit), "our collectible tracker overlaps with the map", "basketball strangely clipping through the bed sheet".
+  UnderBedDark (a DarkZone) dims the lamps and ambient only once the camera is inside; from outside the room's light still
+  falls in. `DarkZone` gained a Veil (on for UnderBedDark only): the box's four sides, 1.5 in from its edges, black
+  0.88 at the floor thinning to 0.75 at the top (vertex colours on Sprites/Default, always in a build), switched off while
+  the camera is inside. `HouseMapHud.Shown` gives the map frame's rect; `CollectibleHud` drops its chip to just under it
+  while both share the top right corner and goes home after. The lost toys under the bed moved in from the edges: the
+  basketball (76, -48) to (84, -38), the ball and the paper block (124, +/-44) to (118, +/-38); BedroomPlusLander matches.
+  Headless: the scene's lines edited directly. **NOT PLAYED.**
 

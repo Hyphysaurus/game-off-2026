@@ -76,10 +76,10 @@ namespace ShiftJam
 
             (string piece, Vector2 at, float turn)[] lost =
             {
-                ("Toys/Ball_01", new Vector2(124f, 44f), 0f),
+                ("Toys/Ball_01", new Vector2(118f, 38f), 0f),
                 ("Wooden_Toys/Wooden_Car_01", new Vector2(116f, 30f), 35f),
-                ("Stationery/Paper_Block_01", new Vector2(124f, -44f), 70f),
-                ("Toys/Basketball_Ball_01", new Vector2(76f, -48f), 0f),
+                ("Stationery/Paper_Block_01", new Vector2(118f, -38f), 70f),
+                ("Toys/Basketball_Ball_01", new Vector2(84f, -38f), 0f),   // D-0355: in from the sheet (it clipped through at 76, -48)
             };
             foreach (var l in lost)
             {

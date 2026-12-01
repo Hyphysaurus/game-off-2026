@@ -1,4 +1,4 @@
-# Shift Jam: ship the next version to the private itch.io playtest page in one go (D-0127).
+# Shift Jam: ship the next version to the itch.io page (hyphysaurus.itch.io/shiftbox, public since 1 Dec 2026) in one go (D-0127).
 #
 #   Close Unity first (it builds without the editor), then right-click this file -> Run with PowerShell.
 #   Or in Windows Terminal, in the project folder:
@@ -12,7 +12,7 @@
 #   1. Build   Unity, headless and at low priority, rebuilds the online pieces (PartyBuilder) and builds the next
 #              version into Builds\Windows\ShiftJam_vN, a folder holding the game only (BuildTools).
 #   2. Check   the game plays every scene headless (-smoketest) and must log no errors.
-#   3. Upload  butler (C:\butler, logged in once) pushes the folder to hyphysaurus/shift-jam-playtest:windows as
+#   3. Upload  butler (C:\butler, logged in once) pushes the folder to hyphysaurus/shiftbox:windows as
 #              version N; friends' itch apps then download only the files that changed.
 #   4. Live    it waits until itch has processed the build, when the itch apps can update to it.
 # Logs go to Builds\Windows\logs (Unity's log, the build report, the check's log); ship-log.txt there gets a line a run.
@@ -26,7 +26,7 @@ param(
 )
 
 $butler  = 'C:\butler\butler.exe'
-$target  = 'hyphysaurus/shift-jam-playtest:windows'
+$target  = 'hyphysaurus/shiftbox:windows'
 $channel = 'windows'
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # docs\tools -> the project folder
 $builds  = Join-Path $project 'Builds\Windows'

@@ -11,7 +11,7 @@ flat side-on run along the hallway, the living room's couch course and blanket f
 Raceway and the Colour Corner, and the garden outside. There are 24 stars to find, coin trails, rope swings, a
 paper-plane glider and two characters to play. Online, up to four players share the house or fight in the Stadium.
 
-**Play it:** ✍ **[itch.io link when the page is up]** (Windows).
+**Play it:** [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox) (Windows).
 
 ## Controls
 

@@ -41,7 +41,9 @@ namespace ShiftJam
         private Vector2 _lastMouse;
 
         /// <summary>True when the choice has not been made on this PC and there is more than one body to choose.</summary>
-        public static bool NeedsChoice => !PlayerPrefs.HasKey(ChosenKey) && PlayerBody.Count > 1;
+        // D-0353, his "i noticed the character selector wasn't on": asked at EVERY New Game now (it was the first one on
+        // this PC only, so after one pick it never showed again), the body worn last pointed at first
+        public static bool NeedsChoice => PlayerBody.Count > 1;
 
         /// <summary>True while the picker is up.</summary>
         public static bool IsOpen => _open != null;

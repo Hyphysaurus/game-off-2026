@@ -5713,4 +5713,10 @@
   down, or up buying), the look rows only at tier I, the turning copy shows the tier's build. Not done: a top-tier
   signature (the rifle's III = AR4 underbarrel launcher as an alt-fire), the launcher and machine gun (not in the parts
   list). **NOT PLAYED.**
+- **D-0353 (30 Nov 2026) The body picker at every New Game.** His "i noticed the character selector wasn't on": it showed
+  at the first New Game on a PC only (opt.bodyChosen), so after one pick it never came back. `BodyPicker.NeedsChoice` is
+  now any New Game with more than one body; it opens on the body worn last. Picking another body reloads the scene into
+  the New Game (TitleMenu's pending key), which does not pass the picker again. **NOT PLAYED.**
+- **30 Nov 2026 his call: everything on `arsenal` goes into the jam build** ("we want to fill all of this into before the
+  jam"): main fast-forwarded to arsenal (D-0344..D-0353).
 

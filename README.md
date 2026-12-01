@@ -4,6 +4,8 @@ An entry for [GitHub Game Off 2026](https://itch.io/jam/game-off-2026), theme **
 
 You play a toy figure that can shift between toy size and kid size.
 
+**Play it:** [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox) (Windows).
+
 ## Controls
 
 Keyboard and mouse, or a gamepad. In the game, **H** (pad: View) shows every key.
@@ -34,6 +36,11 @@ The main keys (the in-game list, H, is complete and shows the gamepad's too):
 | F12 | Save a bug note with a screenshot |
 | Esc | Pause (options: look speed, invert Y, volume, fullscreen) |
 | H | All keys |
+
+## Made by
+
+**Hyphysaurus**: design, direction and playtesting. The code was written with Claude Code (Anthropic), an AI coding
+tool, under his direction and review.
 
 Made in Unity 6 (6000.3, URP).
 

@@ -75,6 +75,8 @@ namespace ShiftJam
         public string snatchLine = "Hey! My dart gun!";
         [Tooltip("Uninterrupted, grounded play seconds after the first growth before the monster may interrupt. Menus, dialogue, shift teaching and celebrations do not count.")]
         [Min(0f)] public float startDelay = 12f;
+        [Min(0f), Tooltip("D-0362: a player this near the gun (world units) sets the snatch off at once: no Start Delay, no waiting for a toast to clear, and (after Force After seconds with the view blocked) not even a clear view. Nobody is ever left standing at a gun that cannot be taken.")] public float grabRadius = 22f;
+        [Min(0f), Tooltip("D-0362: seconds at the gun with the view blocked before the moment plays anyway.")] public float forceAfter = 1.2f;
         [Min(1f), Tooltip("After the settling time, approach within this distance of the bed entrance to see the snatch. Exploring elsewhere never steals the camera.")]
         public float approachRadius = 55f;
         [Tooltip("The moment plays only when the player is within this many toy units of the gun (the bedroom), so an old save that grows elsewhere never turns the view across the house.")]

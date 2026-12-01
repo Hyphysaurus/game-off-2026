@@ -11,6 +11,8 @@ namespace ShiftJam
 
         [SerializeField, Tooltip("Text shown next to the regular Interact binding.")]
         private string prompt = DefaultPrompt;
+        [SerializeField, Tooltip("D-0361: the card's title when the map is taken (as the paper plane's).")] private string gotTitle = "Got the house map!";
+        [SerializeField, TextArea, Tooltip("D-0361: the card's line: where the map shows, how to see the whole house.")] private string gotLine = "It rides in the top corner while you play. <b>Esc</b> unfolds the whole house.";
         [SerializeField, Tooltip("Child containing the paper and its print. The pickup root stays active to listen for slot changes.")]
         private GameObject display;
 
@@ -34,6 +36,9 @@ namespace ShiftJam
         {
             if (!CanCollect(who)) return;
             HouseMapState.Collect();
+            // D-0361, his "House Map needs its own card like the paper plane has it": the same Got card, on the taker's screen
+            if (who.TryGetComponent(out ShiftCharge charge)) charge.ShowHint(gotLine, ToastKind.Got, gotTitle);
+            else Toasts.ShowFor(who, gotLine, ToastKind.Got, gotTitle);
             RefreshAvailability();
         }
 

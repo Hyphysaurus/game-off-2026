@@ -5790,4 +5790,14 @@
   reticle shows there). BodyPicker's camera alone gets post-processing and its own volume on the stage's layer: bokeh depth
   of field focused on the bodies (6.2 away, 85 mm, f/1.6), a deep soft vignette (0.52), and 16 soft unlit lights far
   behind the stage that the bokeh opens into round discs. Made with the stage, gone with it. **NOT SEEN.**
+- **D-0361 (1 Dec 2026) The house map gets its own Got card.** His "House Map needs its own card like the paper plane has
+  it, so do any other interactable items": HouseMapPickup shows "Got the house map!" with where it shows and how to unfold
+  the house, through the same hint line as the plane. Checked the rest: guns, ammo, flashlight, plane already have cards;
+  car pickups (nitro/repair/shield, taken over and over) stay quiet on purpose. Monster bump damage 15 -> 8 (his "lower
+  monster bump"). No menu crosshair over "Who are you?" (his "hide the reticle").
+- **D-0362 (1 Dec 2026) Reaching the dart gun always sets the snatch off.** His "i can get to the gun and not pick it up...
+  we need to be very crafty about this here". His 08:47 play: grew at 3:02, stood at the gun; the snatch waited for 12 s of
+  settled play AND no toast on screen (the refusals and the plane's card kept one up), and only played at 3:57. Now a player
+  within Grab Radius (22) of the gun sets it off at once (no start delay, toasts or not), and a blocked view there holds it
+  only Force After (1.2 s) before the moment plays anyway. The quiet approach elsewhere is as before. **NOT PLAYED.**
 

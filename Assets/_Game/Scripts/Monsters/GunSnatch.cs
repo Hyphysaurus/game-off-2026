@@ -236,13 +236,19 @@ namespace ShiftJam
                         if (_player != null && prop != null && Vector3.Distance(_player.transform.position, prop.position) <= _s.watchRadius)
                         { _waitingPlayer = _player; _settledPlay = 0f; _beginAt = Time.time; }
                     }
-                    if (Waiting && ReadyForMoment())
+                    // D-0362, his "i can get to the gun and not pick it up... we need to be very crafty about this here": a
+                    // player AT the gun sets it off at once (no start delay, toasts or not), and a blocked view stops it
+                    // only for Force After seconds; elsewhere the quiet approach is as before
+                    bool close = Waiting && prop != null && _waitingPlayer != null && Vector3.Distance(_waitingPlayer.transform.position, prop.position) <= _s.grabRadius;
+                    if (!close) _blockedAtGun = 0f;
+                    if (Waiting && ReadyForMoment(close))
                     {
                         _settledPlay += Mathf.Min(Time.deltaTime, 0.1f);
-                        if (_settledPlay >= _s.startDelay && NearBed() && Time.unscaledTime >= _nextRevealCheck)
+                        if ((_settledPlay >= _s.startDelay || close) && (close || NearBed()) && Time.unscaledTime >= _nextRevealCheck)
                         {
                             _nextRevealCheck = Time.unscaledTime + 0.2f;
-                            if (ClearReveal()) TryBegin();
+                            if (ClearReveal()) TryBegin(close);
+                            else if (close && (_blockedAtGun += 0.2f) >= _s.forceAfter) { Playtest.PlayLog.Tell("gun snatch: the view is blocked at the gun, the moment plays anyway"); TryBegin(true, true); }
                         }
                     }
                     break;
@@ -263,11 +269,14 @@ namespace ShiftJam
 
         // ------------------------------------------------------------------------------------------------ the moment
 
-        private bool ReadyForMoment()
+        private float _blockedAtGun;   // D-0362: seconds at the gun with the view blocked
+
+        /// <summary>Nothing else holds the screen. <paramref name="atGun"/> (D-0362): a toast on screen does not wait it.</summary>
+        private bool ReadyForMoment(bool atGun = false)
         {
             if (_waitingPlayer == null || _waitingPlayer.Shifting || Opening.Playing || StarGot.Playing ||
                 TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen ||
-                GameFlow.ShowingCard || Time.timeScale <= 0f || ToastHud.Busy || ShiftMoments.Realizing) return false;
+                GameFlow.ShowingCard || Time.timeScale <= 0f || (ToastHud.Busy && !atGun) || ShiftMoments.Realizing) return false;
             if (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return false;
             var controls = _waitingPlayer.GetComponent<PlayerInput>();
             var motor = _waitingPlayer.GetComponent<PlayerMotor>();
@@ -295,9 +304,9 @@ namespace ShiftJam
 
         /// <summary>Starts the moment once nothing else holds the screen; with no monster to send, the gun is simply under
         /// the bed.</summary>
-        private void TryBegin()
+        private void TryBegin(bool atGun = false, bool blindOk = false)
         {
-            if (!ReadyForMoment() || !NearBed() || !ClearReveal()) return;
+            if (!ReadyForMoment(atGun) || (!atGun && !NearBed()) || (!blindOk && !ClearReveal())) return;
             if (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return;
             _beginAt = -1f;
             if (runOut == null || runOut.Length == 0 || dragBack == null || dragBack.Length == 0)

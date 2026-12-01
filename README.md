@@ -1,12 +1,15 @@
-# Shift (working title)
+# SHIFTBOX
 
 An entry for [GitHub Game Off 2026](https://itch.io/jam/game-off-2026), theme **Shift**.
 
 ✍ **[HIS PITCH: one or two lines in your words]**
 
 You play a toy figure that can shift between toy size and kid size. Every room is played at both sizes: at toy size
-the floor is the level, at kid size the furniture is. The course runs from a cardboard toy box through the bedroom, a
-run along the skirting board, the playroom and the wardrobe to the window.
+the floor is the level, at kid size the furniture is. You wake in a cardboard toy box and find your way through one
+house: the dark bedroom (a flashlight, monsters under the bed and the night-lights that put their nest to sleep), a
+flat side-on run along the hallway, the living room's couch course and blanket fort, the playroom with its toy-car
+Raceway and the Colour Corner, and the garden outside. There are 24 stars to find, coin trails, rope swings, a
+paper-plane glider and two characters to play. Online, up to four players share the house or fight in the Stadium.
 
 **Play it:** ✍ **[itch.io link when the page is up]** (Windows).
 
@@ -20,11 +23,12 @@ The main keys (the in-game list, H, is complete and shows the gamepad's too):
 | --- | --- |
 | WASD / arrows | Move |
 | Mouse | Look |
-| Space (hold for higher) | Jump |
+| Space (hold for higher) | Jump; in the air by a wall: wall kick; in the air with the paper plane: glide |
 | Left Shift | Run |
 | C (hold) | Crouch |
 | E | Use, pick up, get in a car, shift at a core |
-| F | Shift anywhere (uses the charge; cores refill it) |
+| F | Shift size (uses the charge; cores refill it; no growing in toy-sized places) |
+| L | Flashlight on / off |
 | Left click | Fire, use what you hold, throw; punch with empty hands |
 | Right click | Aim a drawn weapon; kick with empty hands |
 | R | Reload |
@@ -34,7 +38,8 @@ The main keys (the in-game list, H, is complete and shows the gamepad's too):
 | Z | Drop the weapon |
 | Left Ctrl / Q (hold) | Dodge roll / block |
 | V | First person on / off |
-| Tab (hold) | Online: scores |
+| Tab (hold) | Sticker Chart; online: scores |
+| M | The house map, once found |
 | F12 | Save a bug note with a screenshot |
 | Esc | Pause (options: look speed, invert Y, volume, fullscreen) |
 | H | All keys |

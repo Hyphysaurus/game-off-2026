@@ -1,3 +1,52 @@
+# itch.io page: PASTE BLOCK for the jam entry (1 Dec 2026, v22)
+
+Make the page: itch.io > Dashboard > Create new project. Then in this order:
+- **Title:** SHIFTBOX
+- **Project URL:** shiftbox (so the page is hyphysaurus.itch.io/shiftbox)
+- **Short description / tagline:** ✍ yours (a stand-in if you want one now: "A toy that shifts between toy size and kid size, loose in a house.")
+- **Classification:** Games. **Kind of project:** Downloadable.
+- **Release status:** Prototype (or In development).
+- **Pricing:** No payments (free).
+- **Uploads:** leave empty and tick nothing; the build is pushed with butler once the page exists (it then shows as a Windows download).
+- **Genre:** Platformer. **Tags:** game-off-2026, 3d, toys, size-shifting, platformer, co-op, multiplayer, unity
+- **AI disclosure:** Yes, generative AI was used: tick **Code**, **Text & Dialog** and **Graphics** (Graphics because a few pieces were made by scripts an AI wrote: the B, O, X of the title, the menu's 3D slabs, the shift orb, the rifts; see "Made with AI" further down for the exact list). Read itch's own wording as you tick.
+- **Custom noun / community:** as you like. **Visibility:** Draft until the build is up, then **Public**.
+- **Cover image:** 630 x 500 (a frame of the reel works). **Screenshots:** 3 to 5. **Trailer:** the reel, if you upload it to YouTube.
+
+**Description (paste; the first line is yours to write):**
+
+✍ [YOUR PITCH: a line or two in your words]
+
+You are a toy who can shift between toy size and kid size. Small, the floor is the level and a sock is a wall; big, the furniture is the level and the toy soldiers are underfoot.
+
+Wake up in a cardboard toy box and find your way through one house:
+- The dark bedroom: a flashlight, monsters under the bed, and three night-lights that put their nest to sleep
+- A flat, side-on run along the hallway, collecting S-H-I-F-T
+- The living room: rope swings, a paper-plane glide down to the couch course, and a blanket fort
+- The playroom: the toy-car Raceway (drifts, nitro, three laps against rivals) and the Colour Corner (paint a grey room back to colour)
+- The garden outside
+
+24 stars to find, coin trails, a sticker chart, and two characters to play.
+
+With friends (online, up to 4): host a party or join with a code. Play the house together or fight it out in the Stadium, a dart arena with power-ups.
+
+Controls (keyboard and mouse, or a gamepad; H in the game shows every key):
+- WASD move, mouse look, Space jump (hold for higher), Left Shift run
+- E use and pick up; F shift size (cores refill the charge); L flashlight
+- Left click fire or use; right click aim; R reload; G grenade
+- 1 to 4 inventory; X put away; Z drop; Left Ctrl dodge roll; Q block; V first person
+- Tab the sticker chart; M the house map; Esc pause
+
+Made for GitHub Game Off 2026 (theme: SHIFT) in Unity 6. Source: https://github.com/Hyphysaurus/game-off-2026
+
+Made with AI: the code was written with Claude Code (Anthropic), an AI coding tool, directed, playtested and reviewed by ✍ [name]. Most menu, hint and prompt text was written by the same tool. A few small pieces were made by scripts an AI wrote (the shift orb and portal ring models, the menu's 3D slabs, the rifts, and the B, O and X of the pixel title, matched to the hand-drawn SHIFT letters). No AI image, sound or 3D generator was used; every other model, character, animation, the music and the sound come from the licensed packs in the credits.
+
+Credits: see the Credits section further down this file (paste it under the description).
+
+**After the page exists:** tell Claude the URL; the v22 build is pushed to it (butler, channel windows). Then set Visibility to Public and, on https://itch.io/jam/game-off-2026, press "Submit your project" and pick SHIFTBOX. Deadline 13:37 PST.
+
+---
+
 # itch.io page draft (Game Off 2026)
 
 Facts only, as of 21 Nov 2026 (v16 live on the playtest page; v17 = this pass). ✍ marks what is his to write or

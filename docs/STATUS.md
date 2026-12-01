@@ -1,4 +1,8 @@
 # STATUS — Shift Jam
+## 30 Nov 2026 18:4x — His 17:25 play stopped on a bug: fixed (D-0323). Then D-0324..D-0328 landed in his open editor. NOT PLAYED
+- D-0323 garden only under open sky (the hallway drop showed GARDEN); D-0324 character fill light; D-0325 "Who are you?" body pick at the first New Game; D-0326 under-bed fog/dust/glow/toys/coins + bedside rift seen from the room; D-0327 claw machine summit (fan, lid, star, coins); D-0328 lamp ride (moving book, star). 19 stars on main. Commits ea1d15f..8a3cecc, local (main 9 ahead of origin).
+- His test: `docs/PLAYTEST_2026-11-30.md` last section. Branch build-up (star gates) unchanged.
+
 ## 30 Nov 2026 16:xx — CHECKPOINT: build-up on main (D-0314..D-0321), star gates on branch build-up (D-0322). NOT PLAYED
 - **main** (local 2 ahead of origin 9ac2f6b: d2b653a, 54a3206 + this): soft polish (area music/beds, monster + window sounds, Ember over the head; pushed), then D-0317 coin purse + coins from broken toys + claw costs 10, D-0318 light pushes monsters, D-0319 Stairway Run timer + 'stairway-sprint' star (17 stars), D-0320 prize perks (COIN MAGNET / LANTERN), D-0321 updraft fan north of the balcony.
 - **branch build-up** (22658f5, local only): D-0322 star gates (kitchen 6 stars, front hall 10) + 2 stars behind them. Merge only after he plays it.

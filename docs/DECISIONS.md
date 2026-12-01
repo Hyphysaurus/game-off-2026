@@ -5822,4 +5822,15 @@
 - **D-0367 (1 Dec 2026) A closed rift carries nobody.** His "hallway seems to have some invisible portals that spawn me at
   the start of the flat zone": the exit rift closes behind the player (D-0343) but its link back (D-0212) still warped
   anyone walking into it toward the entrance. Now only an open (seen) rift links back. **All NOT PLAYED.**
+- **D-0368 (1 Dec 2026) Teaching beats, as parts.** His "we are missing key components about TEACHING our players how to
+  play ... gently, and way before" and "dont make it monolithic ... modular components, avoid hardcoding ... prioritize our
+  assets ... feel and juice". `Teach/`: TeachBeat (an asset: id, Tip or Toy voice, title, words with key caps, delay, size
+  rule; shown once per slot through the game's own toasts or the toy's Say line), TeachTrigger (the shared wait: a beat
+  whose moment comes during a menu or cutscene waits for a clear screen, up to its patience), and the moments, each a small
+  component: TeachAfterOpening, TeachAfterMoving, TeachNearby (on a thing, in the player's own units, needs sight),
+  TeachOnEvent (step done, star, Nth weapon, glide, rope, monster spotted, shift refused). `Debug/TeachLander.cs` makes the
+  first 7 beats in Data/Teach (move/look, jump/run, E to use on the flashlight, Tab for what next, the Sticker Chart after a
+  star, gun keys on the second gun, the toy's line at the first monster) and places their moments; a beat asset is made
+  only when missing, so his words are kept. Shifting itself is already taught (ShiftMoments). All words PLACEHOLDERS.
+  Scene part waits for his editor. **NOT PLAYED.**
 

@@ -5443,4 +5443,26 @@
   (0.56, 0.53, 0.62), the weapon stands' pedestals warm gold like the coins and glints (were cyan). Not changed: the cyan
   wash at video 0:48 was the garden's reveal firing in the bedroom (fixed by D-0297), not the shift warp.
   `Debug/SoftPolishLander.cs` lands all three (re-run safe). **NOT PLAYED.**
+- **D-0317 (30 Nov 2026, 15:xx) A coin purse: broken toys give coins, the claw machine costs coins.** His "lets brainstorm on
+  building up what exists" + "proceed with all of these". `Room/CoinWallet.cs`: the purse = trail coins collected + bonus
+  coins - spent, all on the slot's seen list ("bonus:<scene>/<toy path>:<n>", "spent:<n>x<coins>"; `SaveGame.CountSeen` /
+  `SumSeen`), so New Game and other slots keep their own. `Room/BonusCoin.cs`: a toy broken the first time on a slot
+  (`Breakable.OnDied`) bursts Coins Per Break (3) coins sized to it, which bounce for Bonus Hang Seconds then fly to the
+  player and pop as trail coins do (`Collectible.BuildLoose` / `PopLoose`); a toy that builds back gives nothing more.
+  The HUD chip shows the purse (`counterFormat` "{2}"). `ClawGame`: a round costs Coins Per Try (10), the prompt says
+  so, a short purse gets the refusal toast and sound (offline; online stays free). **NOT PLAYED.**
+- **D-0318 (30 Nov 2026, 15:xx) Light pushes monsters back.** With Light Stuns on, a cave monster in a beam backs away
+  from it facing the light (`MonsterSettings` Beam Pushes, Beam Push Share 0.7 of its creep speed) until the beam makes
+  it dizzy. **NOT PLAYED.**
+- **D-0319 (30 Nov 2026, 15:xx) The Stairway Run against the clock.** `Room/StairwayTimer.cs` with a start line round
+  OnRamp_0 and a finish line round OffRamp_65: a one-lap RaceState race (the driving HUD's time and FINISH); under
+  36 s the star 'stairway-sprint' "Stairway sprint" (Downstairs; 17 stars now), else a toast with the time and target.
+  Leaving the car drops the run. **NOT PLAYED** (the 36 s is a guess from his 40 s run before the boosts).
+- **D-0320 (30 Nov 2026, 15:xx) Prizes on show give perks.** `Room/PrizePerks.cs`: the Chest Monster on the claw prize
+  shelf = COIN MAGNET (coins pulled from 2x as far), the Star Fish = LANTERN (the Ember light 2.2x range, 1.4x
+  brighter); the pad's label names the perk. **NOT PLAYED.**
+- **D-0321 (30 Nov 2026, 15:xx) An updraft fan to the balcony.** The D-0104 UpdraftFan on the lawn north of the balcony
+  (-90, -160, 222), its column up to y 30: a toy's own way up to the window (the trampoline is kid-only). A second fan
+  under the playroom sill was dropped: the lawn there is past the veranda, too far to glide back. `Debug/BuildUpLander.cs`
+  lands D-0317's counter, D-0319 and D-0321 (re-run safe). **NOT PLAYED.**
 

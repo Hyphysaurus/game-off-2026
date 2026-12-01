@@ -97,6 +97,36 @@ namespace ShiftJam
             }
         }
 
+        /// <summary>D-0317: how many of this slot's seen entries start with <paramref name="prefix"/>.</summary>
+        public static int CountSeen(int slot, string prefix)
+        {
+            string entries = PlayerPrefs.GetString(SeenKey(slot), "");
+            int n = 0;
+            for (int start = 0; start < entries.Length;)
+            {
+                int end = entries.IndexOf(SeenSeparator[0], start);
+                if (end < 0) end = entries.Length;
+                if (end - start >= prefix.Length && string.CompareOrdinal(entries, start, prefix, 0, prefix.Length) == 0) n++;
+                start = end + 1;
+            }
+            return n;
+        }
+
+        /// <summary>D-0317: the sum of the numbers after the last 'x' of this slot's seen entries that start with
+        /// <paramref name="prefix"/> ("spent:3x10" counts 10).</summary>
+        public static int SumSeen(int slot, string prefix)
+        {
+            var ids = new HashSet<string>();
+            CopySeenIds(slot, prefix, ids);
+            int sum = 0;
+            foreach (string id in ids)
+            {
+                int x = id.LastIndexOf('x');
+                if (x >= 0 && int.TryParse(id.Substring(x + 1), out int v)) sum += v;
+            }
+            return sum;
+        }
+
         /// <summary>Records a seen entry in this slot once.</summary>
         public static void MarkSeen(int slot, string id)
         {

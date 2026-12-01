@@ -752,6 +752,18 @@ namespace ShiftJam
                     else if (_kidNear) StartFlee(_kidAt);
                 }
                 else if (_state == State.Hide && (beamScares || _kidNear)) _scareFrom = beamScares ? _beamFrom : _kidAt;
+                // D-0318: in the light it gives ground, facing the beam, until the beam makes it dizzy
+                if (_beam && _s.lightStuns && _s.beamPushes && !scared && _state != State.Strike && _state != State.Windup)
+                {
+                    Vector3 away = Level(here - _beamFrom);
+                    if (away.sqrMagnitude > 1e-4f)
+                    {
+                        face = -away;
+                        SetClip(Clip.Walk);
+                        speed = _s.creepSpeed * _s.beamPushShare * Pace;
+                        return away.normalized * speed;
+                    }
+                }
             }
 
             switch (_state)

@@ -348,8 +348,13 @@ namespace ShiftJam
             foreach (Slot slot in slots) Unseat(slot);
         }
 
+        /// <summary>D-0320: the names of the prizes on show now (their root objects), for PrizePerks.</summary>
+        public static readonly System.Collections.Generic.List<string> OnShow = new System.Collections.Generic.List<string>();
+
         private void RefreshLabels(bool available)
         {
+            OnShow.Clear();
+            if (available) foreach (Slot sl in slots) if (sl.body != null) OnShow.Add(sl.body.name);
             if (sign != null)
             {
                 string text = available ? Instructions : IdleTitle;
@@ -359,7 +364,8 @@ namespace ShiftJam
             {
                 Slot slot = slots[index];
                 if (slot.label == null) continue;
-                string text = !available ? Numbers[index] : slot.body != null ? FilledLabels[index] : EmptyLabels[index];
+                string perk = slot.body != null ? PrizePerks.PerkOf(slot.body.name) : null;   // D-0320
+                string text = !available ? Numbers[index] : slot.body != null ? (perk != null ? Numbers[index] + "  /  " + perk : FilledLabels[index]) : EmptyLabels[index];
                 if (slot.label.text != text) slot.label.text = text;
             }
         }

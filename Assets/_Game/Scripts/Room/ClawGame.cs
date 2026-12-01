@@ -268,7 +268,8 @@ namespace ShiftJam
             if (size == null || size.Size != ShiftSize.Kid || size.Shifting) return "";
             if (!InFront(who.transform.position)) return "";
             if (heldShutBy != null && _lock != null && _lock.Holds(this, out string shut) && !string.IsNullOrEmpty(shut)) return shut;   // D-0241
-            return AnyLeft ? _s.playPrompt : _s.emptyPrompt;
+            if (!AnyLeft) return _s.emptyPrompt;
+            return _s.coinsPerTry > 0 && !string.IsNullOrEmpty(_s.costPrompt) ? string.Format(_s.costPrompt, _s.coinsPerTry) : _s.playPrompt;   // D-0317
         }
 
         /// <summary>Only notes who pressed. WHY: this is called from inside the player's own input callback, and a round
@@ -367,6 +368,13 @@ namespace ShiftJam
             }
             Camera cam = PlayerSlot.ViewFor(who);
             if (cam == null) return;
+            // D-0317: a round costs coins from the purse (offline; online plays free as before)
+            if (_s.coinsPerTry > 0 && !NetSession.InParty && !CoinWallet.TrySpend(_s.coinsPerTry))
+            {
+                Toasts.ShowFor(who, string.Format(_s.shortToast, _s.coinsPerTry, CoinWallet.Amount), ToastKind.Refused);
+                UiAudio.Play(UiAudio.Kind.Denied);
+                return;
+            }
             Begin(who, input, cam);
         }
 

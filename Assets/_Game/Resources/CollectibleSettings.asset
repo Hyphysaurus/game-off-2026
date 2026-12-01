@@ -19,6 +19,10 @@ MonoBehaviour:
   bobShare: 0.12
   bobSeconds: 1.6
   waveStep: 0.12
+  toneDown: 1
+  coinTint: {r: 1, g: 0.8, b: 0.45, a: 1}
+  coinGlow: 0.2
+  coinShine: 0.3
   toyMagnet: 3
   toyPickup: 0.6
   kidMagnet: 40
@@ -38,4 +42,10 @@ MonoBehaviour:
   burstGravityPerSize: 0.08
   hudAlways: 1
   hudShowSeconds: 4
-  counterFormat: '{0} / {1}'
+  counterFormat: '{2}'
+  breakCoins: 1
+  coinsPerBreak: 3
+  bonusShare: 0.25
+  bonusMinSize: 0.4
+  bonusMaxSize: 12
+  bonusHangSeconds: 0.6

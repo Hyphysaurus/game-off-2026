@@ -40,6 +40,9 @@ namespace ShiftJam
         [Tooltip("Beside the E key when every prize has been won.")] public string emptyPrompt = "Empty";
         [Tooltip("The toast when E is pressed at an empty machine.")] public string emptyToast = "No prizes left in the claw machine.";
         [Tooltip("The panel's heading while playing.")] public string hudTitle = "CLAW MACHINE";
+        [Tooltip("D-0317: coins a round costs (taken from the purse as it starts). 0 = free.")] [Min(0)] public int coinsPerTry = 10;
+        [Tooltip("D-0317: beside the E key with the cost: {0} the cost.")] public string costPrompt = "Play ({0} coins)";
+        [Tooltip("D-0317: the toast when the purse is short: {0} the cost, {1} the coins in the purse.")] public string shortToast = "A try costs {0} coins. You have {1}.";
         [Tooltip("The panel's line of keys while playing. <color=...> tints a word.")]
         public string hudKeys = "<color=#8FE3FF>Move</color> steer  <color=#8FE3FF>E/Space</color> drop  <color=#8FE3FF>Esc</color> give up  <color=#7F8C99>(pad: stick, A/Y, B)</color>";
         [Tooltip("The panel's time left. {0} = whole seconds left.")] public string hudTimeFormat = "{0}";

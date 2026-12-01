@@ -82,6 +82,7 @@ namespace ShiftJam
             Vector3 from = hit.Point == Vector3.zero ? transform.position - Vector3.up : hit.Point;
             BreakApart(from, hit.Knock);
             CoopWorld.Broke(this, from, hit.Knock);   // online host: it breaks on every PC (D-0131)
+            BonusCoin.FromBreak(this);                 // D-0317: coins out of a toy broken the first time on this slot
             var s = BreakSettings.Load();
             if (s != null && WaitOf(s) > 0f) _comeBack = StartCoroutine(ComeBack(s));
         }

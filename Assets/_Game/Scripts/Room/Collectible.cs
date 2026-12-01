@@ -183,7 +183,7 @@ namespace ShiftJam
 
             float reach = Reach(_pivot.position) - size * 0.5f;
             if (reach <= Mathf.Lerp(s.toyPickup, s.kidPickup, _sizeShare)) Collect(s);
-            else if (reach <= Mathf.Lerp(s.toyMagnet, s.kidMagnet, _sizeShare)) { _flying = true; _flyT = 0f; _flyFrom = _pivot.position; }
+            else if (reach <= Mathf.Lerp(s.toyMagnet, s.kidMagnet, _sizeShare) * PrizePerks.MagnetFactor) { _flying = true; _flyT = 0f; _flyFrom = _pivot.position; }   // D-0320: the chest monster on show pulls coins from further
         }
 
         /// <summary>Pulled in: it speeds up toward the player, shrinking a little and spinning faster, then pops.</summary>
@@ -406,7 +406,40 @@ namespace ShiftJam
         }
 
         /// <summary>A small puff of gold sparks at <paramref name="at"/>, sized to this coin.</summary>
-        private void Burst(Vector3 at, CollectibleSettings s)
+        private void Burst(Vector3 at, CollectibleSettings s) => BurstAt(at, s, size);
+
+        /// <summary>D-0317: a bonus coin (BonusCoin) arriving: the same pop, sound and HUD swell as a coin of the trails.</summary>
+        internal static void PopLoose(Vector3 at, float worldSize)
+        {
+            CollectibleSettings s = CollectibleSettings.Load();
+            BurstAt(at, s, worldSize);
+            Sound(s);
+            Picked?.Invoke();
+        }
+
+        /// <summary>D-0317: a coin's model under <paramref name="pivot"/>, as a coin of the trails wears it.</summary>
+        internal static void BuildLoose(Transform pivot, float worldSize, int layer)
+        {
+            CollectibleSettings s = CollectibleSettings.Load();
+            GameObject model = s.model != null ? Instantiate(s.model, pivot) : GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            if (s.model == null) { model.transform.SetParent(pivot, false); model.transform.localScale = new Vector3(1f, 0.08f, 1f); }
+            model.name = "Model";
+            foreach (MonoBehaviour mb in model.GetComponentsInChildren<MonoBehaviour>(true)) { mb.enabled = false; Destroy(mb); }
+            foreach (Collider c in model.GetComponentsInChildren<Collider>(true)) { c.enabled = false; Destroy(c); }
+            foreach (Transform t in model.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+            if (s.model != null && s.toneDown) ToneDown(model, s);
+            Transform mt = model.transform;
+            if (!Measure(mt, out Bounds b)) return;
+            if (s.autoStand && b.size.y < b.size.x && b.size.y < b.size.z) mt.localRotation = Quaternion.Euler(90f, 0f, 0f) * mt.localRotation;
+            mt.localRotation = Quaternion.Euler(s.modelTurn) * mt.localRotation;
+            Measure(mt, out b);
+            float big = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+            if (big > 1e-5f) mt.localScale *= worldSize / big;
+            Measure(mt, out b);
+            mt.position += pivot.position - b.center;
+        }
+
+        private static void BurstAt(Vector3 at, CollectibleSettings s, float size)
         {
             if (s.burstCount <= 0) return;
             if (_burst == null) MakeBurst();

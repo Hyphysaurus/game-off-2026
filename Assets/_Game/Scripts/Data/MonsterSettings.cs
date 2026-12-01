@@ -128,6 +128,10 @@ namespace ShiftJam
         public bool neverCalm = true;
         [Tooltip("D-0241, his \"we can stun them with the light\": on, a flashlight's beam no longer sends a cave monster running to hide: Dizzy After seconds of beam make it DIZZY (one hit knocks it down), and again Dizzy After seconds after it comes round if the beam is still on it. A kid near still sends it running. Off: D-0228's flinch, flee and hide, then dizzy.")]
         public bool lightStuns = true;
+        [Tooltip("D-0318: with Light Stuns on, a cave monster in a beam backs away from it, step by step, facing the light, until the beam makes it dizzy. Off = it stands its ground until dizzy.")]
+        public bool beamPushes = true;
+        [Min(0f), Tooltip("D-0318: how fast it backs away, as a share of its creep speed.")]
+        public float beamPushShare = 0.7f;
 
         [Header("The light rule (D-0228)")]
         [Range(0.1f, 1f), Tooltip("In the star lamp's starlight they are SLEEPY (awake, slower): every speed is this share of its own. Only the wall switch's full lights freeze them.")]

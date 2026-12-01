@@ -86,8 +86,18 @@ namespace ShiftJam
         public bool hudAlways = true;
         [Min(0.5f), Tooltip("Unticked Hud Always: seconds the counter stays after a coin.")]
         public float hudShowSeconds = 4f;
-        [Tooltip("The counter's words: {0} the coins collected, {1} all the coins in the scene.")]
+        [Tooltip("The counter's words: {0} the coins collected, {1} all the coins in the scene, {2} the coins in the purse (collected + bonus - spent, D-0317).")]
         public string counterFormat = "{0} / {1}";
+
+        [Header("Coins from broken toys (D-0317)")]
+        [Tooltip("A toy broken for the first time on a save slot gives coins: they burst out, then fly to the player. Off = none.")]
+        public bool breakCoins = true;
+        [Min(0)] public int coinsPerBreak = 3;
+        [Min(0.01f), Tooltip("A bonus coin's size as a share of the broken toy's own size (its drawn box), kept between Min and Max world size.")]
+        public float bonusShare = 0.25f;
+        public float bonusMinSize = 0.4f, bonusMaxSize = 12f;
+        [Min(0.05f), Tooltip("Seconds a bonus coin bounces where it burst before it flies to the player.")]
+        public float bonusHangSeconds = 0.6f;
 
         private static CollectibleSettings _loaded;
 

@@ -30,7 +30,7 @@ namespace ShiftJam
         private RectTransform _chip, _textRt;
         private TextMeshProUGUI _text;
         private bool _pixel;
-        private int _shownGot = -1, _shownTotal = -1;
+        private int _shownGot = -1, _shownTotal = -1, _shownPurse = -1;
         private string _shownFormat;
         private float _popAt = -10f, _showUntil = -10f;
 
@@ -81,11 +81,11 @@ namespace ShiftJam
             _group.alpha = Mathf.MoveTowards(_group.alpha, target, Time.unscaledDeltaTime * FadeSpeed);
             if (_group.alpha <= 0f) return;
 
-            int got = Collectible.CollectedCount, total = Collectible.Count;
-            if (got != _shownGot || total != _shownTotal || s.counterFormat != _shownFormat)
+            int got = Collectible.CollectedCount, total = Collectible.Count, purse = CoinWallet.Amount;
+            if (got != _shownGot || total != _shownTotal || purse != _shownPurse || s.counterFormat != _shownFormat)
             {
-                _shownGot = got; _shownTotal = total; _shownFormat = s.counterFormat;
-                _text.text = Objectives.Format(s.counterFormat, got, total);
+                _shownGot = got; _shownTotal = total; _shownPurse = purse; _shownFormat = s.counterFormat;
+                _text.text = Objectives.Format(s.counterFormat.Replace("{2}", CoinWallet.Amount.ToString()), got, total);   // D-0317: {2} the purse
                 Layout();
             }
 

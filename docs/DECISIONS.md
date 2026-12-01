@@ -5852,4 +5852,10 @@
   crown (x 330.7..399.3, y -103.5, z -223.7..-146.3), hems (x 305.3 / 424.7, y -149.5) and 4 chairs, and hid the old pieces'
   looks (their colliders stay: the fort is as solid as before). Teaching beats landed (D-0368): 7 beats in Data/Teach,
   their moments in "Teaching (D-0368)", E-to-use on every flashlight. **NOT PLAYED, NOT SEEN** (cloth builds only in play).
+- **D-0372 (1 Dec 2026) The grenade launcher fires paint explosions in the Colour Corner.** His "grenade launcher paintball
+  should have massive paint explosions on land". PaintBall gained an optional Blast (0 radius = a plain ball): every grey
+  toy within the radius takes paint (Blast Paint at the middle, 40% at the edge), splats thrown out over the surfaces round
+  it in the paint's colours, three bursts and a ring of drops, a pop and a short hit-stop (Feel); the ball flies 3x big.
+  BlasterWeapon gained Paint Shot: fired instead of the belt's paintball while paint is loaded. `Debug/PaintBlastLander.cs`
+  made Prefabs/Combat/PaintBlast (radius 12, 16 splats, POP Brust 08) and set it on the GrenadeLauncher. **NOT PLAYED.**
 

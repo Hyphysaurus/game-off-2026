@@ -94,6 +94,7 @@ MonoBehaviour:
     reserveStart: 12
     reserveMax: 24
     reloadSeconds: 2.6
+  paintShot: {fileID: 5772788636315741287, guid: a321d111d8bdaea45b2242f4065d0c9f, type: 3}
 --- !u!65 &8760050280400495802
 BoxCollider:
   m_ObjectHideFlags: 0

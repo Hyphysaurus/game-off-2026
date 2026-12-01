@@ -54,6 +54,9 @@ namespace ShiftJam
         /// <summary>The rounds in this gun and in reserve for it. They stay with the gun when it is put away or dropped.</summary>
         public Magazine Magazine { get { magazine.Fill(); return magazine; } }   // filled the first time anyone looks
 
+        [SerializeField, Tooltip("D-0372: fired instead of the belt's paintball while paint is loaded (the grenade launcher's paint blast). None = the belt's own.")]
+        private Projectile paintShot;
+
         private float _tierPower = 1f, _tierRate = 1f;
         /// <summary>D-0352: a tier's damage and rate, as shares of this gun's own (WeaponTier).</summary>
         public void SetTier(float power, float rate) { _tierPower = Mathf.Max(0.1f, power); _tierRate = Mathf.Max(0.1f, rate); }
@@ -101,6 +104,8 @@ namespace ShiftJam
             // What leaves the barrel: the holder's chosen ammo (AmmoBelt: darts, paint...), else this blaster's own.
             if (_beltOf != Holder || _belt == null) { _beltOf = Holder; Holder.TryGetComponent(out _belt); }   // looked for again while there is none: the fort's corner adds one while playing (D-0292)
             Projectile shot = _belt != null ? _belt.Shot(projectile) : projectile;
+            // D-0372: a gun with a paint shot of its own fires that while the belt has paint loaded (the launcher's blast)
+            if (paintShot != null && shot != projectile && shot is PaintBall) shot = paintShot;
             if (shot == null) return false;
             _nextFire = Time.time + interval / _tierRate;
             float scale = Scale;

@@ -5724,4 +5724,14 @@
   side, or already inside, never set it off. Now: near the mouth, OR inside the corner's zone, OR within 30 of the core
   (flat). Every state goes to the play log ("colour heist: waiting / starts (how) / over / not this time (why)"), so a
   miss can be read from docs/PLAYLOG detail. A slot that already saw it stays grey (a New Game brings it back).
+- **D-0322 (30 Nov 2026, 16:xx, BRANCH build-up) Star gates: the living room's baby gates open with gold stars.** From the
+  build-up brainstorm ("stars unlock the house", Mario 64's star doors), his "proceed what you can while im still afk".
+  Kept OFF main (the jam build): it changes what the house holds. `Room/StarGate.cs`: a gate sinks into the floor once the
+  slot holds Stars Needed (a plaque "N STARS" on both faces; walking into it says how many it wants and how many you
+  have; a toast and the win sound when it opens; a slot that already has enough finds it open). Gate_Kitchen opens at 6
+  (the kitchen and dining room, x 485..), Gate_EntryS + Gate_EntryE at 10 (the front-door hall, x 30..140, z -60..);
+  behind each a copy of the way-back star: 'kitchen-raid' "Kitchen raid" at (600, -158.4, -150), 'front-hall' "The
+  front hall" at (85, -158.4, 0) (19 stars on the branch). Not done: the window opening from inside (it would end the
+  game at its sill: the ending needs his redesign first), the back gate (nothing past it yet). `Debug/StarGatesLander.cs`.
+  **NOT PLAYED.** Merge into main only after he plays it.
 

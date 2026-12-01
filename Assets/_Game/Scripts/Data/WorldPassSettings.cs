@@ -97,6 +97,12 @@ namespace ShiftJam
         public bool smoothSeams = true;
         [Min(0.5f)] public float fairReach = 5f;
         [Min(0f), Tooltip("Seams whose dip is under this are left alone.")] public float fairMinDip = 0.03f;
+        [Header("Crests (D-0389): where a climb levels out and the car hops")]
+        [Tooltip("An invisible smooth ribbon is laid over each run of crests (Shift Jam > Polish > Land Post-Jam Patch).")] public bool smoothCrests = true;
+        [Min(1f), Tooltip("How far the road's line is averaged to round a crest, world units: longer = rounder and a little higher.")] public float crestWindow = 9f;
+        [Min(1f), Tooltip("How far before and after a run of crests the ribbon rises from the road and settles back onto it.")] public float crestRunIn = 10f;
+        [Min(0.1f), Tooltip("World units between the ribbon's cross lines.")] public float crestStep = 0.5f;
+        [Min(0f), Tooltip("How far the ribbon clears the road's own crest.")] public float crestMargin = 0.03f;
         [Tooltip("A boost arrow every this far along the tunnel's long straights.")] [Min(20f)] public float tunnelBoostEvery = 120f;
         [Tooltip("A pair of light strips on the tunnel's walls every this far.")] [Min(4f)] public float stripEvery = 10f;
         public Color[] stripColours = { new Color(1f, 0.45f, 0.75f), new Color(0.35f, 0.9f, 1f), new Color(1f, 0.85f, 0.35f) };

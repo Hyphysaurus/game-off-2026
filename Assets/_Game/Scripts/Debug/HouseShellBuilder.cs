@@ -78,7 +78,7 @@ namespace ShiftJam
             var holder = new GameObject(RootName).transform;
             holder.SetParent(house, false);
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
-            Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false);
+            Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false, s.roofsSolid);
             EditorSceneManager.MarkSceneDirty(scene);
             b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
             b.AppendLine($"{Tag} kept clear (D-0284): {clear.Boxes} piece(s) under {string.Join(", ", s.keepClear)}; {clear.Cut} face(s) cut round them{(clear.Missing.Length > 0 ? "; NOT found: " + clear.Missing : "")}.");
@@ -260,7 +260,7 @@ namespace ShiftJam
             return Vector3.Dot(n, normal) >= 0f ? new[] { a, b, c, d } : new[] { a, d, c, b };
         }
 
-        private static void Part(Transform parent, string name, List<Vector3[]> quads, Material material, float tile, bool vertical)
+        private static void Part(Transform parent, string name, List<Vector3[]> quads, Material material, float tile, bool vertical, bool solid = false)
         {
             if (quads.Count == 0) return;
             var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
@@ -293,6 +293,7 @@ namespace ShiftJam
             var mr = go.AddComponent<MeshRenderer>();
             mr.sharedMaterial = material;
             mr.shadowCastingMode = ShadowCastingMode.TwoSided;   // one-sided faces still cast whole shadows
+            if (solid) go.AddComponent<MeshCollider>().sharedMesh = go.GetComponent<MeshFilter>().sharedMesh;   // D-0389: the roofs can be stood on
         }
 
         // ------------------------------------------------------------------ data

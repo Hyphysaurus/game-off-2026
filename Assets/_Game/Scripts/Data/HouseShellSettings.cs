@@ -28,6 +28,7 @@ namespace ShiftJam
         [Tooltip("Skirts are laid in pieces this long, each deciding on its own whether the ground floor's roof or the ground is under it.")] public float skirtStep = 16f;
         [Tooltip("The roofs' colour when the maker makes their material.")] public Color roofColour = new Color(0.33f, 0.35f, 0.4f);
         [Tooltip("How far a roof stands above its room's highest wall, so it never flickers with the wall tops.")] public float roofLift = 0.6f;
+        [Tooltip("D-0389: the roofs are solid (a mesh collider on the Roofs part). Off: drawn only, as before, and a player on the roof falls in wherever the room below has no solid ceiling (his fall into the kitchen).")] public bool roofsSolid = true;
 
         [Header("Bare parts and covers (D-0281)")]
         [Tooltip("Name starts of walls built to be seen from inside only (the hallway's tall end): each gets brick on its outer face, the one away from the middle of all of them.")] public string[] bareWalls = { "TallWall" };

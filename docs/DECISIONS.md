@@ -5968,4 +5968,23 @@
   -105.5 -> -107.8; platform_002 x 213: -107 -> -109.3), heights judged from his screenshot, not a measured jump. Asked
   and NOT done (after the jam): crouch under / double jump / a bounce pad on the couch run, and a second flat zone with
   ropes in the bedroom, at right angles to the book run. **NOT PLAYED.**
+- **D-0389 (1 Dec 2026, after the close) The first fixes for a v26: solid roofs, the track's crests, the book run off the
+  gate.** Game Off's FAQ: "Once voting begins, please avoid changing the game, except for critical bug fixes. If you do
+  make fixes, leave a note explaining what changed." His play of v25: the night-lights light now, the couch run is
+  climbable ("pretty fun using the ropes"); then three asks. `Debug/PostJamPatchLander.cs` (headless, re-run safe):
+  - **"turning into the center area of the house, drops me in to the kitchen area":** the house shell's roofs (D-0279) were
+    drawn only. Probed on a grid of 8: 4,571 of 5,051 roof spots had nothing solid within 6 under them. House Shell / Roofs
+    now carries a mesh collider (HouseShellSettings > Roofs Solid, on; the builder adds it on its next run too). Its faces
+    look outward, so from inside a room nothing changes.
+  - **"the raceway isnt fully smoothed out on the upstairs run":** D-0311's six crests (it could only fill dips). Each run
+    of crests now lies under one invisible ribbon: the road's line averaged over Crest Window 9, lifted just clear of the
+    crest, rising from and settling onto the road over Run In 10, running on over the neighbouring straight pieces
+    (WorldPassSettings > Crests). Measured per 0.5 of road: the stairs' top (Stairs_19..TunnelIn_23, 39.4 long, at most
+    0.39 over the road) sharpest bend 9.1 -> 1.3 degrees; the tunnel's climb out (TunnelUp_58..TunnelEnd_61, 45.1 long,
+    0.22 over) 5.5 -> 0.5 degrees. Measured, not driven.
+  - **"i dont like that the SHIFT letters are tied to that gate":** BedsideBookRun > Wait For Bedroom Gate (off): the
+    bedside run's rifts and letters are there from the start. The nest's line is "The light got them all!" again. A design
+    change, not a bug (his call to ship it in voting). The claw machine still waits for the gate (not asked).
+  Not built, not uploaded, **NOT PLAYED.** Still his asks for after voting: the ledge grab (2D and 3D), a double jump, the
+  second flat zone with ropes in the bedroom.
 

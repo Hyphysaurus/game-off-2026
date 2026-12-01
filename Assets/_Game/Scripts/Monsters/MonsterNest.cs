@@ -27,7 +27,7 @@ namespace ShiftJam
         [SerializeField, TextArea, Tooltip("Said the first time a monster comes back out of it. PLACEHOLDER words.")]
         private string backLine = "They keep coming back! There has to be a way to stop them... those little lights?";
         [SerializeField, TextArea, Tooltip("Said as it falls asleep. PLACEHOLDER words.")]
-        private string sleepLine = "The light got them all! And the book run by the window is open now!";
+        private string sleepLine = "The light got them all!";
         [SerializeField] private AudioClip sleepClip;
 
         private bool _asleep, _toldBack;

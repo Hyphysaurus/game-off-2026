@@ -206,7 +206,7 @@ namespace ShiftJam
 
             // D-0383: the nest's sleep line says what it opened
             var nso = new SerializedObject(nest);
-            nso.FindProperty("sleepLine").stringValue = "The light got them all! And the book run by the window is open now!";
+            nso.FindProperty("sleepLine").stringValue = "The light got them all!";   // D-0389: the book run no longer waits for the nest
             nso.ApplyModifiedPropertiesWithoutUndo();
 
             // D-0376: a coin trail from the cave's mouth past each night-light in turn (the way through the challenge)

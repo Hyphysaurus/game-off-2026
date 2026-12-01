@@ -11,6 +11,7 @@ namespace ShiftJam
         [SerializeField] private FlatZone zone;
         [SerializeField] private GameObject[] entrances;
         [SerializeField] private BedroomGate bedroom;
+        [SerializeField, Tooltip("D-0389, his \"i dont like that the SHIFT letters are tied to that gate\": off = the rifts are open from the start. On: they wait for the bedroom's monster gate, as before.")] private bool waitForBedroomGate;
         [SerializeField] private string starId = "bedside-books";
         private float _next;
         private bool _open;
@@ -55,13 +56,13 @@ namespace ShiftJam
             if (bedroom == null)
                 foreach (var gate in FindObjectsByType<BedroomGate>(FindObjectsSortMode.None))
                     if (gate.gameObject.scene == gameObject.scene) { bedroom = gate; break; }
-            if (bedroom == null) Debug.LogWarning("Bedside Book Run needs the bedroom monster gate; rifts remain closed.", this);
+            if (bedroom == null && waitForBedroomGate) Debug.LogWarning("Bedside Book Run waits for the bedroom monster gate and found none; rifts remain closed.", this);
         }
         private void Update()
         {
             if (Time.unscaledTime < _next) return;
             _next = Time.unscaledTime + 0.25f;
-            bool ready = bedroom != null && bedroom.IsOpen;
+            bool ready = !waitForBedroomGate || (bedroom != null && bedroom.IsOpen);
             if (!ready) { if (_open) SetOpen(false); return; }
             if (Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing || ToastHud.Busy ||
                 TitleMenu.IsOpen || PauseMenu.IsOpen || Time.timeScale <= 0f) return;

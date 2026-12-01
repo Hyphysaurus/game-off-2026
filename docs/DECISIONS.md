@@ -5480,4 +5480,12 @@
   warm white; its URP rendering layer mask is bit 2 only ("Character Fill", named in TagManager) and the player's
   renderers get that bit, so it lights the character and nothing else. **NOT PLAYED** (look by eye; the numbers are on
   the component).
+- **D-0325 (30 Nov 2026, 18:1x) "Who are you?" at the first New Game.** His "at VERY first start, lets allow players to
+  choose between male or female". The bodies existed (PlayerBodySettings: Male, Female; Options > Body, "from the next
+  load"). `UI/BodyPicker.cs`: an overlay over the title (pixel font, two cards with the settings' names, left/right or
+  A/D or stick, Enter/Space/pad A or a click), shown once per PC (PlayerPrefs `opt.bodyChosen`) before the first New Game.
+  `TitleMenu.NewGame` asks it first; picking the body being worn starts at once, the other one is kept in
+  PlayerOptions.Body and the scene loads again (bodies are put on as a scene loads; swapping live would leave the
+  glider and the animation holding the old Animator), then the New Game carries on by itself
+  (`title.pendingNewGame`). Options can still change it later. **NOT PLAYED.**
 

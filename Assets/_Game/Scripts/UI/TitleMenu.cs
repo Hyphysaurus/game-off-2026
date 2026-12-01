@@ -103,6 +103,15 @@ namespace ShiftJam
             Open();
             // D-0230: while the title builds itself the menu waits (no slabs, hint or buttons); FirstPage brings it up.
             if (_buildIn != null) { _root.SetActive(false); if (_driver != null) _driver.enabled = false; }
+            // D-0325: a New Game that reloaded the scene for its body carries on here
+            int pending = PlayerPrefs.GetInt(PendingNewGameKey, 0);
+            if (pending > 0)
+            {
+                PlayerPrefs.DeleteKey(PendingNewGameKey);
+                PlayerPrefs.Save();
+                SaveGame.Slot = pending - 1;
+                StartNewGame();
+            }
         }
 
         /// <summary>The player held still under the title (as Open does), before the menu itself is up.</summary>
@@ -178,7 +187,34 @@ namespace ShiftJam
         }
 
         private void Continue() { if (_respawn.LoadSlot(SaveGame.Slot)) Close(); }
-        private void NewGame() { SaveGame.Clear(SaveGame.Slot); _respawn.ToStart(); Close(); Opening.Play(_respawn.gameObject); }   // the toy wakes in the box (D-0097)
+        private void NewGame()
+        {
+            // D-0325: the very first New Game on this PC asks who the player is first
+            if (BodyPicker.NeedsChoice)
+            {
+                if (_driver != null) _driver.enabled = false;
+                BodyPicker.Show(Chosen);
+                return;
+            }
+            StartNewGame();
+        }
+
+        /// <summary>D-0325: the body was picked. The one being worn: the game starts now. The other: kept, and the scene
+        /// loads again (the bodies are put on as a scene loads), then this New Game carries on by itself (Start).</summary>
+        private void Chosen(int body)
+        {
+            PlayerOptions.Body = body;
+            PlayerBody worn = _respawn != null ? _respawn.GetComponent<PlayerBody>() : null;
+            if (worn == null || worn.Index == body) { if (_driver != null) _driver.enabled = true; StartNewGame(); return; }
+            PlayerPrefs.SetInt(PendingNewGameKey, SaveGame.Slot + 1);
+            PlayerPrefs.Save();
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        private const string PendingNewGameKey = "title.pendingNewGame";   // D-0325: slot + 1 of a New Game waiting for its reload
+
+        private void StartNewGame() { SaveGame.Clear(SaveGame.Slot); _respawn.ToStart(); Close(); Opening.Play(_respawn.gameObject); }   // the toy wakes in the box (D-0097)
         private void PickSlot(int i) { SaveGame.Slot = i; Refresh(); }
         private void Quit()
         {

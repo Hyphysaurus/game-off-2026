@@ -509,6 +509,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 0
+    outdoors: 1
   - id: downstairs
     title: Downstairs
     room: Downstairs

@@ -23,6 +23,8 @@ namespace ShiftJam
         public bool wholeScene;
         [Tooltip("Visited from the start of every game (the bedroom: the toy wakes there), and the zone the house starts in.")]
         public bool fromStart;
+        [Tooltip("D-0323: out of doors (the garden). Its box wraps the whole plot, the house too, so it only counts where the sky is open over the player: never between the house's floors, in the Stairway Run's tunnel or under a roof.")]
+        public bool outdoors;
     }
 
     /// <summary>

@@ -78,6 +78,7 @@ namespace ShiftJam
                 if (b.scene != sceneHandle || b.owner == null || !b.bounds.Contains(point)) continue;
                 if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
                 if (b.zone < 0) continue;
+                if (zones[b.zone].outdoors && !OpenSky(point)) continue;   // D-0323: indoors, whatever its box says
                 Vector3 s = b.bounds.size;
                 float size = s.x * s.y * s.z;
                 if (size < bestSize) { bestSize = size; best = b.zone; }
@@ -95,6 +96,10 @@ namespace ShiftJam
             float scale = s != null ? Mathf.Max(1e-3f, s.Scale) : 1f;
             return player.position + Vector3.up * (BodyHeight * 0.5f * scale);
         }
+
+        /// <summary>D-0323: nothing solid over <paramref name="point"/> (no floor, ceiling or roof above it): out of doors.</summary>
+        public static bool OpenSky(Vector3 point) =>
+            !Physics.Raycast(point, Vector3.up, 3000f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
 
         /// <summary>The toy's height at scale 1 (its walking capsule), in our units.</summary>
         public const float BodyHeight = 1.8f;

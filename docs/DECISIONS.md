@@ -5465,4 +5465,12 @@
   (-90, -160, 222), its column up to y 30: a toy's own way up to the window (the trampoline is kid-only). A second fan
   under the playroom sill was dropped: the lawn there is past the veranda, too far to glide back. `Debug/BuildUpLander.cs`
   lands D-0317's counter, D-0319 and D-0321 (re-run safe). **NOT PLAYED.**
+- **D-0323 (30 Nov 2026, 17:5x) The garden counts only under open sky.** His 17:25 play: the drop from the hallway's
+  sprint gap into the living room showed "GARDEN / Climb back up to the bedroom window" (Editor.log: zone 'hallway' then
+  'garden'). The garden's box wraps the whole plot under y 0, the air between the house's floors too, and D-0297's
+  one-body-height margin cannot cover a 160 drop. `ChartZone.outdoors` (ObjectiveSet > Zones: garden ticked):
+  `ZoneBox.ZoneAt` skips an outdoors zone's box unless `ZoneBox.OpenSky` (nothing solid above, a ray up) - never between
+  floors, in the Stairway Run's tunnel, under the veranda's roof. Arrival cards ask the same, so "THE GARDEN" waits for
+  the sky too. Checked in his editor against the scene's colliders: sky closed over the drop (70, -80, -150), open on the
+  lawn (600, -150, 400). **NOT PLAYED.**
 

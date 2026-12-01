@@ -74,6 +74,11 @@ namespace ShiftJam
         private System.Func<int, string> _rowLabel, _rowValue;   // made once per opening, not once per change
         private bool _tookInput;             // this bench switched the user's input off
         private bool _holding;               // this bench holds the user's body in place
+        private WeaponTiers _tiers;          // D-0352: the tiers list, and this gun's family in it (null: no tier row)
+        private WeaponTiers.Family _family;
+        private int TierRows => _family != null ? 1 : 0;
+        // the look rows show at the first tier only: a higher tier is the pack's ready-made build, the parts do not fit it
+        private bool LooksShown => _family == null || WeaponTier.Picked(_family.id) == 0;
 
         /// <summary>The words beside the E key. Nothing while the bench is in use or in Build Mode. A kid sees it too
         /// and is told why not on the press. No lookups here: the Interactor asks every frame.</summary>
@@ -160,8 +165,8 @@ namespace ShiftJam
             _shifter = who.Shifter;
             _mode = GameMode.Current;
             _lookAtOpen = build.Look;
-            _rowLabel = build.RowLabel;
-            _rowValue = build.RowValue;
+            _rowLabel = RowLabel;   // D-0352: the tier row first, then the look's rows
+            _rowValue = RowValue;
             holder.CancelReload();
 
             // The copy: the pack's ready-made build of this gun, side on, turning about its own middle.
@@ -170,9 +175,26 @@ namespace ShiftJam
             _turn.SetParent(point, false);
             _turn.localPosition = Vector3.zero;
             _turn.localRotation = Quaternion.Euler(0f, 90f, 0f);
-            if (_gun.display != null)
+            _family = WeaponTier.FamilyOf(_weapon, out _tiers);   // D-0352
+            ShowCopy();
+            _turn.localScale = Vector3.one * displayScale;
+            OpenRest(who, point);
+        }
+
+        /// <summary>The copy above the bench: the pack's ready-made build of the tier carried (the first tier wears the
+        /// look being made). Made again on a tier change.</summary>
+        private void ShowCopy()
+        {
+            if (_turn == null) return;
+            for (int i = _turn.childCount - 1; i >= 0; i--) Destroy(_turn.GetChild(i).gameObject);
+            _show = null;
+            int tier = _family != null ? WeaponTier.Picked(_family.id) : 0;
+            GameObject source = tier > 0 && _family.tiers[tier - 1].model != null ? _family.tiers[tier - 1].model : _gun.display;
+            if (source != null)
             {
-                GameObject copy = Instantiate(_gun.display, _turn);
+                Vector3 keep = _turn.localScale;
+                _turn.localScale = Vector3.one;
+                GameObject copy = Instantiate(source, _turn);
                 copy.name = _gun.id;   // the parts list knows a gun by the name of its model
                 copy.transform.localPosition = Vector3.zero;
                 copy.transform.localRotation = Quaternion.identity;
@@ -183,11 +205,17 @@ namespace ShiftJam
                 SightLook sights = SightLook.Load();
                 if (sights != null) sights.Apply(copy.transform, _weapon.Reticle);
                 copy.transform.localPosition = -Middle(_turn, copy.transform);
-                _show = WeaponBuild.For(copy.transform);
-                if (_show != null) _show.Apply(_build.Look);
+                if (tier == 0)
+                {
+                    _show = WeaponBuild.For(copy.transform);
+                    if (_show != null) _show.Apply(_build.Look);
+                }
+                _turn.localScale = keep;
             }
-            _turn.localScale = Vector3.one * displayScale;
+        }
 
+        private void OpenRest(Interactor who, Transform point)
+        {
             // Hands off. This one switch stops every key and button of the player (they all come through PlayerInput);
             // it is the switch the pause menu uses.
             _tookInput = _input != null && _input.enabled;
@@ -230,6 +258,8 @@ namespace ShiftJam
         private void OnStep(int row, int direction)
         {
             if (!_open || _build == null || _gun == null) return;
+            if (row < TierRows) { StepTier(direction); return; }
+            row -= TierRows;
             _build.Step(row, direction);
             string look = _build.Look;
             if (_show != null) _show.Apply(look);
@@ -239,7 +269,53 @@ namespace ShiftJam
 
         private void Refresh()
         {
-            if (_screen != null && _build != null) _screen.SetRows(_build.RowCount, _rowLabel, _rowValue);
+            if (_screen != null && _build != null) _screen.SetRows(TierRows + (LooksShown ? _build.RowCount : 0), _rowLabel, _rowValue);
+        }
+
+        private string RowLabel(int row)
+        {
+            if (row < TierRows) return _tiers.rowLabel;
+            return _build != null ? _build.RowLabel(row - TierRows) : "";
+        }
+
+        private string RowValue(int row)
+        {
+            if (row >= TierRows) return _build != null ? _build.RowValue(row - TierRows) : "";
+            int tier = WeaponTier.Picked(_family.id);
+            string now = tier == 0 ? _tiers.firstLabel : _family.tiers[tier - 1].label;
+            string text = now + "  <size=70%><color=#7F8C99>" + (tier + 1) + "/" + (_family.tiers.Length + 1) + "</color></size>";
+            if (tier < _family.tiers.Length && !WeaponTier.Owned(_family.id, tier + 1))
+            {
+                WeaponTiers.Tier next = _family.tiers[tier];
+                text += "  <size=70%><color=#FFD166>" + next.label + " " + _tiers.costLabel.Replace("{0}", next.cost.ToString()) + "</color></size>";
+            }
+            return text;
+        }
+
+        /// <summary>D-0352: a step on the tier row: down to an owned tier, or up (bought first if it is not owned: the
+        /// coins come out of the purse at once). Every gun of the family carried takes the new tier, the copy is made again.</summary>
+        private void StepTier(int direction)
+        {
+            int now = WeaponTier.Picked(_family.id);
+            int next = Mathf.Clamp(now + (direction < 0 ? -1 : 1), 0, _family.tiers.Length);
+            if (next == now) { UiAudio.Play(UiAudio.Kind.Denied); return; }
+            if (!WeaponTier.Owned(_family.id, next))
+            {
+                WeaponTiers.Tier t = _family.tiers[next - 1];
+                if (!WeaponTier.Buy(_family.id, next, t.cost))
+                {
+                    Toasts.ShowFor(_user, _tiers.shortText.Replace("{0}", t.cost.ToString()).Replace("{1}", CoinWallet.Amount.ToString()), ToastKind.Refused);
+                    UiAudio.Play(UiAudio.Kind.Denied);
+                    return;
+                }
+                Toasts.ShowFor(_user, Fill(_tiers.boughtText, _weapon != null ? _weapon.DisplayName : "").Replace("{1}", t.label), ToastKind.Got);
+            }
+            WeaponTier.Pick(_family.id, next);
+            if (_holder != null)
+                foreach (Weapon carried in _holder.GetComponentsInChildren<Weapon>(true))
+                    if (WeaponTier.FamilyOf(carried, out _) == _family) WeaponTier.Apply(carried, _family, next);
+            ShowCopy();
+            Refresh();
         }
 
         /// <summary>False as soon as the player can no longer be standing at the bench with that gun.</summary>
@@ -290,6 +366,7 @@ namespace ShiftJam
             _input = null; _motor = null; _moves = null; _shifter = null; _rig = null;
             _turn = null; _screen = null; _rowLabel = null; _rowValue = null;
             _tookInput = false; _holding = false; _lookAtOpen = "";
+            _tiers = null; _family = null;
         }
 
         /// <summary>The middle of everything drawn under <paramref name="root"/>, in <paramref name="space"/>'s own

@@ -326,6 +326,7 @@ namespace ShiftJam
             // the shadow pass below so a charm is covered by it. Only a holder with keys (a player's own): another
             // player's copy is shown as it comes (ShowPuppet never passes here). Nothing saved = the gun is not touched.
             if (input != null) WeaponBuild.PutSavedLookOn(weapon);
+            if (input != null) WeaponTier.Apply(weapon);   // D-0352: the tier carried (its model drawn as the gun is, below)
             SetViewModel(weapon, FirstPerson);
             _weapons.Add(weapon);
             _current = _weapons.Count - 1;

@@ -2,7 +2,9 @@
 ## 30 Nov 2026 19:28 — Branch `arsenal` (D-0344..D-0351), his editor on it. NOT PLAYED. main untouched at 4331d81 (unpushed)
 - arsenal: grenade launcher + machine gun at the Colour Corner (D-0344/45), blast ragdolls (D-0346), colour heist cutscene + PAINT IT BACK (D-0347, sounds 2D), couch run flat zone turned 180 (D-0348: it faced the wrong way, the real "can't get through the rift" cause), rope body swing (D-0349), wall kick (D-0350), Flat Zone paper flip + squash (D-0351). D-0349..51 landed headless as script files only: his editor compiles them; .meta files for RopeBody/WallKick/FlatBody appear then and need committing.
 - 🔴 JAM: D-0348's couch fix must be cherry-picked to main (main has the same broken zone). Then play main, push (his word), ship v22, submit by 13:37 PST 1 Dec.
-- Open: weapon tiers (A/B/C asked; A recommended), rooftops, double jump as a later unlock, side-on jump clip in Animation Workbench.
+- D-0352 weapon tiers (A) landed headless: TIER row at the Armory bench. .meta files for WeaponTier/TierMark appear on his next import.
+- MagicBlend (KINEMATION): needs its rig asset built in the editor; to do when the editor is free (bridge or batch).
+- Open: rooftops, double jump as a later unlock, side-on jump clip in Animation Workbench.
 
 ## 30 Nov 2026 20:xx — Late evening batch landed in his editor (D-0329..D-0340). NOT PLAYED. main 12 ahead of origin
 - Body pick stage, red menu crosshair, stars ride along, RELOADING fits, fans on their backs, garden never inside a room's floor plan, Stairway rivals (3 cars, one star "Stairway race" for first), couch dive / bounce / couch run flat zone. 21 stars. List: `docs/PLAYTEST_2026-11-30.md` "Late evening".

@@ -53,6 +53,10 @@ namespace ShiftJam
 
         /// <summary>The rounds in this gun and in reserve for it. They stay with the gun when it is put away or dropped.</summary>
         public Magazine Magazine { get { magazine.Fill(); return magazine; } }   // filled the first time anyone looks
+
+        private float _tierPower = 1f, _tierRate = 1f;
+        /// <summary>D-0352: a tier's damage and rate, as shares of this gun's own (WeaponTier).</summary>
+        public void SetTier(float power, float rate) { _tierPower = Mathf.Max(0.1f, power); _tierRate = Mathf.Max(0.1f, rate); }
         /// <summary>The magazine on this gun's model, for the reload.</summary>
         public MagazinePart MagazinePart => _part ??= new MagazinePart(transform);
 
@@ -98,7 +102,7 @@ namespace ShiftJam
             if (_beltOf != Holder || _belt == null) { _beltOf = Holder; Holder.TryGetComponent(out _belt); }   // looked for again while there is none: the fort's corner adds one while playing (D-0292)
             Projectile shot = _belt != null ? _belt.Shot(projectile) : projectile;
             if (shot == null) return false;
-            _nextFire = Time.time + interval;
+            _nextFire = Time.time + interval / _tierRate;
             float scale = Scale;
 
             Vector3 look = Holder.AimForward;
@@ -149,10 +153,10 @@ namespace ShiftJam
             for (int p = 0; p < pellets; p++)
             {
                 Vector3 way = Spread(dir);
-                if (!instant) Projectile.Fire(shot, from, way, damage, knockback, scale, Holder.transform, Holder.FirstPersonBodyRoot, shotSpeed);
+                if (!instant) Projectile.Fire(shot, from, way, damage * _tierPower, knockback, scale, Holder.transform, Holder.FirstPersonBodyRoot, shotSpeed);
                 else if (Meets(from, way, range * scale, out RaycastHit met))
-                    Projectile.FireAt(shot, gunEnd, from, met, damage, knockback, scale, Holder.transform, Holder.FirstPersonBodyRoot, flight, _shared.flightMostSeconds);
-                else Projectile.Fire(shot, from, way, damage, knockback, scale, Holder.transform, Holder.FirstPersonBodyRoot, shot.SpeedScaleFor(flight), true);
+                    Projectile.FireAt(shot, gunEnd, from, met, damage * _tierPower, knockback, scale, Holder.transform, Holder.FirstPersonBodyRoot, flight, _shared.flightMostSeconds);
+                else Projectile.Fire(shot, from, way, damage * _tierPower, knockback, scale, Holder.transform, Holder.FirstPersonBodyRoot, shot.SpeedScaleFor(flight), true);
             }
             Magazine.Spend();   // one round a shot, however many pellets
 

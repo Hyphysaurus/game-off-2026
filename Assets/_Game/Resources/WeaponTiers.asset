@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a66bfd646d77437b9afb035f490eb8ec, type: 3}
+  m_Name: WeaponTiers
+  m_EditorClassIdentifier: 
+  families:
+  - id: Pistol1
+    tiers:
+    - label: II
+      model: {fileID: 45051062246481348, guid: 2b06c142c63044a189a70f52a5aba867, type: 3}
+      cost: 25
+      power: 1.3
+      rate: 1.1
+      magazine: 1.25
+      reload: 0.9
+    - label: III
+      model: {fileID: 2356613999581807960, guid: 8f750ef772ef43c485ed29aa66df589e, type: 3}
+      cost: 60
+      power: 1.6
+      rate: 1.2
+      magazine: 1.5
+      reload: 0.8
+  - id: SMG1
+    tiers:
+    - label: II
+      model: {fileID: 7140914866113733248, guid: 6c6e101f0fe647879e3cd0510e97fb69, type: 3}
+      cost: 25
+      power: 1.3
+      rate: 1.1
+      magazine: 1.25
+      reload: 0.9
+    - label: III
+      model: {fileID: 2864894482980258442, guid: 0f160cd03b64449bb2c2d8cf51b2da56, type: 3}
+      cost: 60
+      power: 1.6
+      rate: 1.2
+      magazine: 1.5
+      reload: 0.8
+  - id: Shotgun1
+    tiers:
+    - label: II
+      model: {fileID: 597790193545974447, guid: 20a8e3dd5971487fa00cef1ffa951c2d, type: 3}
+      cost: 25
+      power: 1.3
+      rate: 1.1
+      magazine: 1.25
+      reload: 0.9
+    - label: III
+      model: {fileID: 9030631430646070831, guid: b89f9b6b0cbf4f2e9831bcfde81b0633, type: 3}
+      cost: 60
+      power: 1.6
+      rate: 1.2
+      magazine: 1.5
+      reload: 0.8
+  - id: AR1
+    tiers:
+    - label: II
+      model: {fileID: 5815545682428819536, guid: bb5b4a1888cc40c6bad02af89a65287e, type: 3}
+      cost: 25
+      power: 1.3
+      rate: 1.1
+      magazine: 1.25
+      reload: 0.9
+    - label: III
+      model: {fileID: 8912542730945125797, guid: a74b91bd95e4455fb5b1a9623d2f5a8a, type: 3}
+      cost: 60
+      power: 1.6
+      rate: 1.2
+      magazine: 1.5
+      reload: 0.8
+  - id: SR1
+    tiers:
+    - label: II
+      model: {fileID: 6704366597386403427, guid: a22956946ec943f395e2fff053f52fe8, type: 3}
+      cost: 25
+      power: 1.3
+      rate: 1.1
+      magazine: 1.25
+      reload: 0.9
+    - label: III
+      model: {fileID: 4380433417665603779, guid: 2157a1cf371246b09703a725e6ddce2a, type: 3}
+      cost: 60
+      power: 1.6
+      rate: 1.2
+      magazine: 1.5
+      reload: 0.8
+  rowLabel: TIER
+  firstLabel: I
+  costLabel: '{0} coins'
+  shortText: That tier costs {0} coins. You have {1}.
+  boughtText: '{0} tier {1}!'

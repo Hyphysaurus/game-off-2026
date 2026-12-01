@@ -5700,4 +5700,17 @@
   model's scale (the shift scales the root), given back on the way out. PlayerMotor gained InFlat and LaneAlong. A new
   side-on jump clip is still open: made in Animation Workbench (editor, not headless) it would play under this unchanged.
   Written without his clip of the awkwardness. **NOT PLAYED, not seen.**
+- **D-0352 (30 Nov 2026, BRANCH arsenal) Weapon tiers, choice A.** His "go with A for now": tier I is the gun the bench
+  dresses (skins, parts); tiers II and III are the pack's ready-made builds of the same family, bought with coins at the
+  Armory bench (a TIER row above the look rows), stronger, saved per save slot. Resources/WeaponTiers (`Data/WeaponTiers.cs`;
+  the asset written by hand, headless: its references are the pack presets' own GUIDs and root ids): Pistol1 > Pistol3 >
+  Pistol5, SMG1 > SMG3 > SMG5, Shotgun1 > Shotgun3 > Shotgun5, AR1 > AR3 > AR4, SR1 > SR3 > SR5; II 25 coins (damage x1.3,
+  rate x1.1, magazine x1.25, reload x0.9), III 60 coins (x1.6, x1.2, x1.5, x0.8). `Armory/WeaponTier.cs` (owned in the
+  slot's seen list "tier:<family>:<n>", the pick in PlayerPrefs per slot) and `Armory/TierMark.cs` (on a tiered gun: the
+  first model kept hidden so going back down shows it with its look; the tier model posed and sized on it, drawn like it;
+  the muzzle moved to the new barrel's end; the numbers as shares of the first tier's via `BlasterWeapon.SetTier` and the
+  magazine). WeaponHolder puts the picked tier on each gun as it comes to hand (after its look). The bench: TIER row (A/D
+  down, or up buying), the look rows only at tier I, the turning copy shows the tier's build. Not done: a top-tier
+  signature (the rifle's III = AR4 underbarrel launcher as an alt-fire), the launcher and machine gun (not in the parts
+  list). **NOT PLAYED.**
 

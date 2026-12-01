@@ -34,6 +34,10 @@ namespace ShiftJam
         public bool shiftOnline = false;
         [Tooltip("What a refused shift says online.")]
         public string notOnlineWords = "No shifting online yet";
+        [Tooltip("D-0366, his \"pressing F also shifts me, even in the hallway and in places i shouldnt be able to shift\": growing is refused in these rooms (ObjectiveSet > Zones ids) and anywhere a Flat Zone holds the toy. Shrinking is always allowed, so nobody is stuck big.")]
+        public string[] noGrowZones = { "hallway" };
+        [Tooltip("D-0366: said when growing is refused in a toy-sized place. PLACEHOLDER words, his to rewrite.")]
+        public string noGrowWords = "Too small a place to grow here";
 
         /// <summary>Shifting is held back now: in an online party with Shift Online off.</summary>
         public bool HeldOnline => !shiftOnline && NetSession.InParty;

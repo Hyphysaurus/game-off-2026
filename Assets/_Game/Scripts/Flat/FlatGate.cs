@@ -131,6 +131,9 @@ namespace ShiftJam
             if (!entered) return;
             if (zone.Clear(who)) { Play(); return; }   // a held player goes out: always, resting or not
             if (link == null || Time.time < _readyAt) return;
+            // D-0367, his "hallway seems to have some invisible portals that spawn me at the start of the flat zone": a rift
+            // that has closed behind the player (D-0343) carries nobody back: only one you can see is a way through
+            if (_openTarget < 0.5f || _open < 0.5f) return;
             Vector3 toLink = link.transform.position - transform.position; toLink.y = 0f;
             if (!Moving(who, body, toLink) || !zone.CarryBack(who, link)) return;
             float rest = zone.Settings.linkCooldown;

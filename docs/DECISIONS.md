@@ -5809,4 +5809,17 @@
   Sparkle 01" (both GameBurp 2000 SFX, the pack the old beep came from; copied into _Imports/ShiftJamMix with metas
   written so the settings point at them headless). CollectibleSettings > Gem Sound (empty = Pickup Sound). Chosen by name,
   not heard: his ears decide.
+- **D-0365 (1 Dec 2026) The trapdoor hints at itself.** His "maybe add a super bright inviting glow under the trap door or
+  an npc that says huh i wonder whats down there? might need something to glide... as a hint": while shut, warm sparks
+  rise from the doors' seam and a soft light pulses over them; the first time the toy stands on them (once per slot) it
+  says "Huh... these boards are hollow. I wonder what's down there? Might need something to glide..." (placeholder). The
+  hallway sprint sign now reads "These boards creak... / Find all five letters and see what gives" (placeholder). His
+  question "mandatory to fall through?": not for the jam (the exit rift leads to the tall end, the main path).
+- **D-0366 (1 Dec 2026) No growing in toy-sized places.** His "pressing F also shifts me, even in the hallway and in
+  places i shouldnt be able to shift ... a major bug": F (the carried shift, D-0045) worked anywhere but the wardrobe (the
+  only NoShiftZone). Growing is now refused while a Flat Zone holds the toy and in the rooms on Shift Settings > No Grow
+  Zones ("hallway"); shrinking always works. Words: No Grow Words (placeholder). Every F shift goes to the play log.
+- **D-0367 (1 Dec 2026) A closed rift carries nobody.** His "hallway seems to have some invisible portals that spawn me at
+  the start of the flat zone": the exit rift closes behind the player (D-0343) but its link back (D-0212) still warped
+  anyone walking into it toward the entrance. Now only an open (seen) rift links back. **All NOT PLAYED.**
 

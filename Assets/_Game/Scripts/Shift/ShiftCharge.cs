@@ -131,6 +131,7 @@ namespace ShiftJam
                 : to == ShiftSize.Kid && TeamMatch.Running ? TeamMatch.NoGrowing   // toy size only in a team match (D-0182)
                 : Charges <= 0 && !Free ? Empty
                 : NoShiftZone.Covering(transform.position) is { } zone ? zone.Message
+                : to == ShiftSize.Kid && ToySizedHere() ? (settings != null && !string.IsNullOrWhiteSpace(settings.noGrowWords) ? settings.noGrowWords : NoRoom)
                 : to == ShiftSize.Kid && !(inAir ? RoomToGrowInAir() : RoomToGrow()) ? NoRoom
                 : null;
             if (refused != null)
@@ -143,7 +144,22 @@ namespace ShiftJam
             }
             if (!Free) Charges--;
             _shifter.ShiftTo(to, inAir);
+            Playtest.PlayLog.Tell("shift by F to " + to + " at " + transform.position);
             if (_hud != null) _hud.Refresh();
+        }
+
+        /// <summary>D-0366: a toy-sized place: a Flat Zone holds this player, or the room it stands in is on Shift Settings >
+        /// No Grow Zones (the hallway). Growing there is refused; shrinking never is.</summary>
+        private bool ToySizedHere()
+        {
+            if (FlatZone.Current != null && FlatZone.Current.Holds(_shifter)) return true;
+            if (settings == null || settings.noGrowZones == null || settings.noGrowZones.Length == 0 || !Objectives.Live) return false;
+            ChartZone[] zones = Objectives.Set != null ? Objectives.Set.zones : null;
+            if (zones == null) return false;
+            int row = ZoneBox.ZoneAt(ZoneBox.PointOf(transform), gameObject.scene.handle, zones);
+            if (row < 0 || zones[row] == null) return false;
+            foreach (string id in settings.noGrowZones) if (!string.IsNullOrEmpty(id) && id == zones[row].id) return true;
+            return false;
         }
 
         /// <summary>

@@ -5753,4 +5753,8 @@
   while both share the top right corner and goes home after. The lost toys under the bed moved in from the edges: the
   basketball (76, -48) to (84, -38), the ball and the paper block (124, +/-44) to (118, +/-38); BedroomPlusLander matches.
   Headless: the scene's lines edited directly. **NOT PLAYED.**
+- **D-0356 (1 Dec 2026) Monster bumps hurt.** His "getting hit by monsters doesnt actually reduce my health": by design
+  (D-0228/D-0248) a monster's landed bump was a push only. Now it also takes MonsterSettings > Bump Damage (15 of the
+  toy's 100) through the player's own Damageable (PlayerHurt.Health), so the hurt reaction, the guard after a hit and the
+  knock-out at zero are the player's own. 0 = the old push only. **NOT PLAYED.**
 

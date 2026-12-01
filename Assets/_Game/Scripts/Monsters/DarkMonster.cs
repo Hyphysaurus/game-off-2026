@@ -17,7 +17,7 @@ namespace ShiftJam
     ///   near the flashlight; it may cross the way from the cave's mouth to the flashlight, but never stands, waits,
     ///   wanders or hides in it). In reach it winds up (its attack clip held a moment: the tell, time to step away), then
     ///   bumps: the toy is pushed away and a little up if still in reach (Knockback: the motor's Knock, or the first-person
-    ///   body), no damage, no charge lost; it backs off and waits its cooldown. All the monsters together bump no more
+    ///   body) and (D-0356) Bump Damage off its health; it backs off and waits its cooldown. All the monsters together bump no more
     ///   than Bumps At Most in any Bump Window seconds.
     /// - A flashlight's beam on its middle (LightQuery): it flinches (a squeak), runs toward the back of the cave and
     ///   cowers there while lit, home Return After seconds after the light has gone. A second of beam on it (added up)
@@ -991,7 +991,9 @@ namespace ShiftJam
             return recent < Mathf.Clamp(_s.bumpsAtMost, 1, Bumps.Length);
         }
 
-        /// <summary>The swing lands: the toy, if still in reach, is pushed away and a little up. A push, never a hurt.</summary>
+        /// <summary>The swing lands: the toy, if still in reach, is pushed away and a little up, and (D-0356, his "getting hit
+        /// by monsters doesnt actually reduce my health") takes Bump Damage through its own health, so the hurt, the short
+        /// guard after a hit and the knock-out at zero are the player's own.</summary>
         private void Push()
         {
             if (_toy == null) return;
@@ -1002,6 +1004,12 @@ namespace ShiftJam
             away = away.sqrMagnitude > 1e-6f ? away.normalized : Level(transform.forward).normalized;
             float size = PlayerScale;
             if (!Knockback.Apply(_toy.gameObject, away * (_s.bumpPush * size) + Vector3.up * (_s.bumpLift * size), Middle)) return;
+            if (_s.bumpDamage > 0f)
+            {
+                PlayerHurt hurt = _toy.GetComponentInParent<PlayerHurt>();
+                if (hurt == null) { GameObject p = GameObject.Find("Player"); if (p != null) hurt = p.GetComponent<PlayerHurt>(); }   // the first-person body
+                if (hurt != null && hurt.Health != null) hurt.Health.Hit(new DamageInfo(_s.bumpDamage, Vector3.zero, Middle, transform));
+            }
             // D-0248: its Bump Lands player (the boing, this PC's camera's shake, the pink flash at the screen's edges: the
             // toy it bumps is always this PC's player); without it, the D-0228 bounce.
             Say(MonsterJuice.Moment.BumpLands, _s.bump, 1f);

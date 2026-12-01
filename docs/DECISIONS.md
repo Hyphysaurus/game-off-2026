@@ -5800,4 +5800,13 @@
   settled play AND no toast on screen (the refusals and the plane's card kept one up), and only played at 3:57. Now a player
   within Grab Radius (22) of the gun sets it off at once (no start delay, toasts or not), and a blocked view there holds it
   only Force After (1.2 s) before the moment plays anyway. The quiet approach elsewhere is as before. **NOT PLAYED.**
+- **D-0363 (1 Dec 2026) The pause menu's Sticker Chart is the whole chart again.** His "we had another larger view that
+  displayed the total star that hinted there were more ... think of the way mario odyssey presents moon collection":
+  Current Only (D-0268) now applies to the Tab peek only; the pause page shows every zone, its stars got and missing (their
+  names as the hints, ??? for zones not visited) and the total. Map pins per star: after the jam.
+- **D-0364 (1 Dec 2026) Coins and gems each have their own sound.** His "find another sound for blue and yellow coins, each
+  should have their own unique": yellow toy coins "COINS Collect Chime 01", blue life-size gems "SUCCESS CHIME Ascending
+  Sparkle 01" (both GameBurp 2000 SFX, the pack the old beep came from; copied into _Imports/ShiftJamMix with metas
+  written so the settings point at them headless). CollectibleSettings > Gem Sound (empty = Pickup Sound). Chosen by name,
+  not heard: his ears decide.
 

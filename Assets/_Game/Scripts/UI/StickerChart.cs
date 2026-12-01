@@ -237,7 +237,7 @@ namespace ShiftJam
             _total.text = Objectives.Format(set.counterFormat, Objectives.StarCount, Objectives.StarTotal);
             PlaceTotalIcon();
             // D-0268 Current Only: the root goal and the step to do now; no stars, no other zones, no done or later steps.
-            bool currentOnly = set.chartCurrentOnly;
+            bool currentOnly = set.chartCurrentOnly && !_page;   // D-0363: the Tab peek is the quick view; the pause menu's page is the whole chart (every zone, its stars got and missing, the total)
             _total.gameObject.SetActive(!currentOnly);
             _totalIcon.gameObject.SetActive(!currentOnly);
             string unknown = string.IsNullOrEmpty(set.unknownWord) ? "???" : set.unknownWord;

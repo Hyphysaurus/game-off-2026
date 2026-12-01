@@ -65,6 +65,7 @@ namespace ShiftJam
         private float[] _drainDelay = new float[0];
         private float _coreLightBase;
         private bool _arrived, _pulled, _gulped, _fled;
+        private AudioSource _voice;   // the heist's own sound: flat (2D), so a camera far across the fort hears it whole
 
         private void Awake()
         {
@@ -239,10 +240,10 @@ namespace ShiftJam
             // the sounds, once each as the clock passes them
             if (splats != null)
             {
-                if (!_arrived && t >= enter.x) { _arrived = true; splats.Play(arriveClip, mouth != null ? mouth.position : home); }
-                if (!_pulled && t >= pull.x && t < gulp.x) { _pulled = true; splats.Play(pullClip, home); }
-                if (!_gulped && t >= gulp.y && t < flee.y) { _gulped = true; splats.Play(gulpClip, lead); splats.Puff(lead + Vector3.up * _thiefScale[0].y, Vector3.up, Color.white, 18, 6f * _coreScale.y, 0.25f, 4f, 0.6f); }
-                if (!_fled && t >= flee.x && t < flee.y) { _fled = true; splats.Play(fleeClip, lead); }
+                if (!_arrived && t >= enter.x) { _arrived = true; Say(arriveClip); }
+                if (!_pulled && t >= pull.x && t < gulp.x) { _pulled = true; Say(pullClip); }
+                if (!_gulped && t >= gulp.y && t < flee.y) { _gulped = true; Say(gulpClip); splats.Puff(lead + Vector3.up * _thiefScale[0].y, Vector3.up, Color.white, 18, 6f * _coreScale.y, 0.25f, 4f, 0.6f); }
+                if (!_fled && t >= flee.x && t < flee.y) { _fled = true; Say(fleeClip); }
             }
             _last = t;
             if (!shot.Running) End();
@@ -257,6 +258,19 @@ namespace ShiftJam
             ShowThieves(false);
             corner.Hold(false);
             if (_player != null) ObjectiveHelpers.Arrive(arrivalId, _player);
+        }
+
+        /// <summary>One of the heist's sounds, flat and whole (it is the cutscene's, not a place's).</summary>
+        private void Say(AudioClip clip)
+        {
+            if (clip == null) return;
+            if (_voice == null)
+            {
+                _voice = gameObject.AddComponent<AudioSource>();
+                _voice.playOnAwake = false;
+                _voice.spatialBlend = 0f;
+            }
+            _voice.PlayOneShot(clip, 1f);
         }
 
         private Vector3 Ring(int i)

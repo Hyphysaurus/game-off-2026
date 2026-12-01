@@ -149,6 +149,13 @@ namespace ShiftJam
         /// boom, but hurts and shoves nothing: that is the thrower's PC's to do.</summary>
         public bool LookOnly { get; set; }
 
+        /// <summary>D-0346: true while a blast's hits are being dealt (so a knock-out knows it came from a blast), with the
+        /// blast's middle, its shove (speed at the middle) and its reach.</summary>
+        public static bool Blasting { get; private set; }
+        public static Vector3 BlastAt { get; private set; }
+        public static float BlastPush { get; private set; }
+        public static float BlastReach { get; private set; }
+
         public void GoOff()
         {
             if (_gone) return;
@@ -179,6 +186,8 @@ namespace ShiftJam
                 if (!Parts.TryGetValue(health, out Part best) || near > best.share) Parts[health] = new Part { share = near, at = at };
             }
             int hits = 0; bool finished = false;
+            // D-0346: while its hits land, a knock-out can ask where the blast was (ToyRagdoll flings the body from here)
+            Blasting = true; BlastAt = middle; BlastPush = push * _size; BlastReach = reach;
             foreach (KeyValuePair<Damageable, Part> hit in Parts)
             {
                 if (hit.Value.share <= 0f || hit.Key == null) continue;
@@ -186,6 +195,7 @@ namespace ShiftJam
                 hits++;
                 if (hit.Key.Dead) finished = true;
             }
+            Blasting = false;
             Parts.Clear(); Loose.Clear();
 
             // What it shows and sounds like: the bright bits, the smoke, the boom, a short flash of light.

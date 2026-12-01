@@ -21,6 +21,16 @@ namespace ShiftJam
         [Tooltip("The toy soldiers (ToySoldier: the tan soldiers, the playroom's army) pop. Never in a team match, never online.")] public bool soldiers = true;
         [Tooltip("The Colour Corner's soldiers (MischiefSoldier) pop too. They always build themselves back (they are the corner's game).")] public bool colourCornerSoldiers = true;
 
+        [Header("Flung by a blast (D-0346)")]
+        [Tooltip("A knock-out by a grenade's blast (thrown or launched) goes floppy first: the body's bones get a ragdoll, it is flung from the blast, tumbles and lands, and pops where it settles. Off: it pops at once, as for darts.")]
+        public bool blastRagdoll = true;
+        [Min(0.2f), Tooltip("The longest a flung body flies and tumbles before it pops anyway, seconds.")]
+        public float ragdollMostSeconds = 2.5f;
+        [Min(0f), Tooltip("Shortest time flung before it may pop once it has stopped, seconds.")]
+        public float ragdollLeastSeconds = 0.8f;
+        [Min(0f), Tooltip("How hard the blast flings it, times the blast's own shove.")]
+        public float ragdollFling = 1.2f;
+
         [Header("Staying gone (D-0306)")]
         [Tooltip("A popped monster stays gone for good, unless a rule still needs it (the bedroom gate counts only a dart's knockout: a monster knocked out another way, while the gate is shut, builds itself back after its Down Seconds). Off: monsters build themselves back after MonsterSettings > Down Seconds, as the hallway's always did.")]
         public bool monstersStayGone = true;

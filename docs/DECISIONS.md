@@ -5639,4 +5639,13 @@
   steps within 20. In the Colour Corner the ammo belt loads paint, so both guns paint there. Checked by renders.
   **NOT PLAYED.** Next (his): a core vacuumed out of the fort by monsters, the area's colour drains, the prompt to paint
   it back; ragdolls in the launcher's blasts; tiers; the rooftops.
+- **D-0346 (30 Nov 2026, BRANCH arsenal) Soldiers knocked out by a blast go floppy before they pop.** His "physics
+  ragdoll fun ... first explore on grenade launcher". `Grenade` marks while its hits land (Blasting, BlastAt, BlastPush,
+  BlastReach); `ToyBreak.Begin` sees a blast knock-out of a toy with no flight of its own (the tan soldiers, the Colour
+  Corner's mischief soldiers; monsters keep their own launch) and hands it to the new `FX/ToyRagdoll.cs`: a humanoid
+  skeleton gets a body, capsule and CharacterJoint per main bone; a body with none (every soldier in Greybox today: no
+  Animator) tumbles whole on one rigid body and a box. Flung from the blast and up with a spin, it pops where it settles
+  (at least 0.8 s, at most 2.5 s). At the pop (body hidden) the ragdoll comes off and the toy is left exactly as a plain
+  pop leaves it, so every owner's get-up runs unchanged. Numbers: Resources/ToyPop > Flung by a blast (on/off, most/least
+  seconds, fling). **NOT PLAYED.**
 

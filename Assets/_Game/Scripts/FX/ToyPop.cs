@@ -68,6 +68,13 @@ namespace ShiftJam
             _knock = hit.Knock;
             _height = Mathf.Max(0.01f, height);
             _wait = wait;
+            // D-0346: a blast's knock-out flies floppy first and pops where it settles. Only a toy with no flight of its own
+            // (the soldiers): a monster's own launch (its wait) already throws it, and two throws would fight.
+            if (_s.blastRagdoll && Grenade.Blasting && wait == null)
+            {
+                ToyRagdoll rag = ToyRagdoll.Of(this);
+                if (rag.Go(Grenade.BlastAt, Grenade.BlastPush * _s.ragdollFling, _s)) _wait = () => rag.Flying;
+            }
             _popped = popped;
             _phase = Phase.Waiting;
             _at = Time.time;
@@ -77,6 +84,7 @@ namespace ShiftJam
         /// <summary>Hidden at once with no pieces or sound (a save that says it is gone for good).</summary>
         public void HideNow()
         {
+            if (TryGetComponent(out ToyRagdoll rag)) rag.Undo();   // D-0346
             if (_phase == Phase.Squashing || _phase == Phase.Growing) PutScaleBack();
             HideBody();
             _phase = Phase.Popped;
@@ -89,6 +97,7 @@ namespace ShiftJam
         /// get-up puff of its own); else it is simply there, at its own size.</summary>
         public void Restore(bool grow, bool puff = true)
         {
+            if (TryGetComponent(out ToyRagdoll rag)) rag.Undo();   // D-0346: its own bones back before it shows
             bool wasHidden = _phase == Phase.Popped;
             if (_phase == Phase.Squashing || _phase == Phase.Growing) PutScaleBack();
             ShowBody();
@@ -162,6 +171,9 @@ namespace ShiftJam
             Action told = _popped;
             _popped = null; _wait = null;
             told?.Invoke();
+            // D-0346: the body is hidden now, so the ragdoll comes off unseen: the toy is left exactly as a pop without one
+            // leaves it, and its owner's get-up sets its own collider as before
+            if (TryGetComponent(out ToyRagdoll rag)) rag.Undo();
         }
 
         private void Puff(Vector3 at) => Puff(at, BodyColour());

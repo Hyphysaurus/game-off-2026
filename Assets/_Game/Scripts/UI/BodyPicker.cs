@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,23 +8,37 @@ using UnityEngine.UI;
 namespace ShiftJam
 {
     /// <summary>
-    /// "Who are you?" (D-0325, his "at VERY first start, lets allow players to choose between male or female"): shown
-    /// once, at the first New Game of this PC (no choice kept yet), before the opening. The bodies are PlayerBodySettings'
-    /// (their names as written there); left / right (A / D, arrows, stick, d-pad) moves, Enter / Space / pad A or a click
-    /// picks. The pick goes to PlayerOptions.Body (Options can change it later) and is kept as made, so it is not asked
-    /// again. Its own overlay over the title, in the pixel look; runs on unscaled time (the title holds time at 0).
+    /// "Who are you?" (D-0325, reworked D-0329 at his "instead of MALE OR FEMALE, simply add the image of the character,
+    /// make them look alive like in Mario 64, hovering over one triggers their idle animation or an emote"). Shown once, at
+    /// the first New Game of this PC, before the opening: the player's own bodies (PlayerBodySettings, copies of the
+    /// player's Body_ children) stand side by side on a small lit stage far below the house, idling (the house
+    /// characters' controller, PlayerBodySettings > Picker Controller). The one pointed at (the mouse over it, or left /
+    /// right, A / D, stick, d-pad) steps forward into a brighter light and waves; the other looks round. Enter / Space /
+    /// pad A or a click picks: one last wave, then the choice goes to PlayerOptions.Body (Options can change it later) and
+    /// is kept, so it is not asked again. No words on the cards: the bodies are the choice. Unscaled time throughout (the
+    /// title holds time at 0); the stage is its own camera over everything, on the UI layer only.
     /// </summary>
     public sealed class BodyPicker : MonoBehaviour
     {
         private const string ChosenKey = "opt.bodyChosen";
         private const string Title = "Who are you?";
+        private const int StageLayer = 5;                       // UI: nothing in the house is on it
+        private static readonly Vector3 StageAt = new Vector3(0f, -9000f, 0f);
+        private const float Apart = 1.6f;                       // between the bodies, toy units (a body is 1.8 tall)
+        private const float PickHold = 0.9f;                    // seconds the last wave plays before the game starts
+        private static readonly int WaveId = Animator.StringToHash("Wave");
+        private static readonly int LookId = Animator.StringToHash("LookAround");
 
         private static BodyPicker _open;
         private Action<int> _picked;
-        private TextMeshProUGUI[] _cards;
-        private Image[] _plates;
-        private int _at, _count;
-        private float _openedAt;
+        private readonly List<Transform> _bodies = new List<Transform>();
+        private readonly List<Animator> _animators = new List<Animator>();
+        private readonly List<Light> _spots = new List<Light>();
+        private Camera _cam;
+        private GameObject _stage;
+        private int _at = -1, _count;
+        private float _openedAt, _pickAt = -1f;
+        private Vector2 _lastMouse;
 
         /// <summary>True when the choice has not been made on this PC and there is more than one body to choose.</summary>
         public static bool NeedsChoice => !PlayerPrefs.HasKey(ChosenKey) && PlayerBody.Count > 1;
@@ -35,7 +50,7 @@ namespace ShiftJam
         public static void Show(Action<int> picked)
         {
             if (_open != null) return;
-            var go = new GameObject("Body Picker (D-0325)");
+            var go = new GameObject("Body Picker (D-0329)");
             _open = go.AddComponent<BodyPicker>();
             _open._picked = picked;
             _open.Build();
@@ -43,91 +58,170 @@ namespace ShiftJam
 
         private void Build()
         {
-            _count = Mathf.Max(1, PlayerBody.Count);
-            _at = Mathf.Clamp(PlayerOptions.Body, 0, _count - 1);
             _openedAt = Time.unscaledTime;
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 900;
-            var scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
-            gameObject.AddComponent<GraphicRaycaster>();
+            PlayerBodySettings settings = PlayerBodySettings.Load();
+            GameObject player = GameObject.Find("Player");
+            _count = settings != null ? settings.bodies.Length : 0;
 
-            Image shade = Panel("Shade", transform, Vector2.zero, Vector2.zero, new Color(0.05f, 0.03f, 0.1f, 0.82f));
-            var sr = shade.rectTransform; sr.anchorMin = Vector2.zero; sr.anchorMax = Vector2.one; sr.offsetMin = sr.offsetMax = Vector2.zero;
+            // the stage: a floor, a camera, a soft fill and one spot per body
+            _stage = new GameObject("Picker Stage");
+            _stage.transform.position = StageAt;
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            Destroy(floor.GetComponent<Collider>());
+            floor.transform.SetParent(_stage.transform, false);
+            floor.transform.localScale = new Vector3(Apart * _count + 2f, 0.05f, 3f);
+            floor.transform.localPosition = Vector3.down * 0.05f;
+            var fm = floor.GetComponent<Renderer>().material;
+            if (fm.HasProperty("_BaseColor")) fm.SetColor("_BaseColor", new Color(0.22f, 0.1f, 0.36f));
+            var camGo = new GameObject("Picker Camera");
+            camGo.transform.SetParent(_stage.transform, false);
+            _cam = camGo.AddComponent<Camera>();
+            _cam.clearFlags = CameraClearFlags.SolidColor;
+            _cam.backgroundColor = new Color(0.06f, 0.03f, 0.11f);
+            _cam.cullingMask = 1 << StageLayer;
+            _cam.depth = 100f;
+            _cam.fieldOfView = 30f;
+            _cam.nearClipPlane = 0.05f; _cam.farClipPlane = 50f;
+            camGo.transform.localPosition = new Vector3(0f, 1.25f, -6.2f);
+            camGo.transform.localRotation = Quaternion.Euler(4f, 0f, 0f);
+            var fill = new GameObject("Fill").AddComponent<Light>();
+            fill.transform.SetParent(_stage.transform, false);
+            fill.type = LightType.Point; fill.range = 14f; fill.intensity = 1.4f; fill.color = new Color(1f, 0.9f, 0.85f);
+            fill.transform.localPosition = new Vector3(0f, 2.5f, -3f);
+            fill.cullingMask = 1 << StageLayer;
 
-            Words("Title", transform, new Vector2(0f, 200f), new Vector2(1200f, 120f), 84f, Title, new Color(1f, 0.86f, 0.45f));
-            _cards = new TextMeshProUGUI[_count];
-            _plates = new Image[_count];
-            float gap = 460f, x0 = -gap * (_count - 1) * 0.5f;
+            float x0 = -Apart * (_count - 1) * 0.5f;
             for (int i = 0; i < _count; i++)
             {
-                int index = i;
-                Image plate = Panel("Card " + i, transform, new Vector2(x0 + gap * i, -40f), new Vector2(380f, 220f), new Color(0.24f, 0.1f, 0.42f, 1f));
-                var button = plate.gameObject.AddComponent<Button>();
-                button.onClick.AddListener(() => Pick(index));
-                _plates[i] = plate;
-                _cards[i] = Words("Name", plate.transform, Vector2.zero, new Vector2(360f, 200f), 64f, PlayerBody.NameOf(i), Color.white);
+                Transform source = player != null ? player.transform.Find(settings.bodies[i].child) : null;
+                if (source == null) { _bodies.Add(null); _animators.Add(null); _spots.Add(null); continue; }
+                GameObject copy = Instantiate(source.gameObject, _stage.transform, false);
+                copy.name = "Body " + i;
+                copy.SetActive(true);
+                foreach (MonoBehaviour mb in copy.GetComponentsInChildren<MonoBehaviour>(true)) mb.enabled = false;
+                foreach (Collider c in copy.GetComponentsInChildren<Collider>(true)) c.enabled = false;
+                foreach (Transform t in copy.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = StageLayer;
+                copy.transform.localPosition = new Vector3(x0 + Apart * i, 0f, 0f);
+                copy.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);   // facing the camera
+                Animator a = copy.GetComponentInChildren<Animator>(true);
+                if (a != null)
+                {
+                    if (settings.pickerController != null) a.runtimeAnimatorController = settings.pickerController;
+                    a.updateMode = AnimatorUpdateMode.UnscaledTime;
+                    a.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    a.applyRootMotion = false;
+                    a.enabled = true;
+                }
+                var spot = new GameObject("Spot " + i).AddComponent<Light>();
+                spot.transform.SetParent(_stage.transform, false);
+                spot.type = LightType.Spot; spot.spotAngle = 40f; spot.range = 8f; spot.color = new Color(1f, 0.85f, 0.6f);
+                spot.transform.localPosition = new Vector3(x0 + Apart * i, 4f, -1.2f);
+                spot.transform.LookAt(spot.transform.position + new Vector3(0f, -4f, 1.2f));
+                spot.cullingMask = 1 << StageLayer;
+                _bodies.Add(copy.transform); _animators.Add(a); _spots.Add(spot);
             }
-            Words("Hint", transform, new Vector2(0f, -260f), new Vector2(1400f, 60f), 32f, "← → choose     Enter / A pick", new Color(0.8f, 0.8f, 0.9f));
-            Show();
+
+            // the words: only the question and a small hint
+            var canvasGo = new GameObject("Picker Words");
+            canvasGo.transform.SetParent(transform, false);
+            var canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 900;
+            var scaler = canvasGo.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920f, 1080f); scaler.matchWidthOrHeight = 0.5f;
+            Words(canvasGo.transform, new Vector2(0f, 420f), new Vector2(1200f, 120f), 84f, Title, new Color(1f, 0.86f, 0.45f));
+            Words(canvasGo.transform, new Vector2(0f, -470f), new Vector2(1400f, 60f), 30f, "← →     Enter / A", new Color(0.8f, 0.8f, 0.9f, 0.8f));
+
+            Point(Mathf.Clamp(PlayerOptions.Body, 0, Mathf.Max(0, _count - 1)));
+            if (Mouse.current != null) _lastMouse = Mouse.current.position.ReadValue();
         }
 
         private void Update()
         {
-            if (Time.unscaledTime - _openedAt < 0.25f) return;   // the press that opened it does not pick
-            Keyboard k = Keyboard.current;
-            Gamepad p = Gamepad.current;
+            float now = Time.unscaledTime;
+            for (int i = 0; i < _count; i++)
+            {
+                if (_bodies[i] == null) continue;
+                bool on = i == _at;
+                // the one pointed at steps forward and grows a touch; the light follows
+                Vector3 want = new Vector3(_bodies[i].localPosition.x, 0f, on ? -0.35f : 0f);
+                _bodies[i].localPosition = Vector3.Lerp(_bodies[i].localPosition, want, 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
+                float s = on ? 1.06f : 1f;
+                _bodies[i].localScale = Vector3.Lerp(_bodies[i].localScale, Vector3.one * s, 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
+                if (_spots[i] != null) _spots[i].intensity = Mathf.Lerp(_spots[i].intensity, on ? 6f : 1.2f, 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime));
+            }
+            if (_pickAt >= 0f) { if (now >= _pickAt) Finish(); return; }
+            if (now - _openedAt < 0.25f) return;   // the press that opened it does not pick
+
+            Keyboard k = Keyboard.current; Gamepad p = Gamepad.current; Mouse m = Mouse.current;
             bool left = (k != null && (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)) || (p != null && (p.dpad.left.wasPressedThisFrame || p.leftStick.left.wasPressedThisFrame));
             bool right = (k != null && (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame)) || (p != null && (p.dpad.right.wasPressedThisFrame || p.leftStick.right.wasPressedThisFrame));
             bool pick = (k != null && (k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)) || (p != null && p.buttonSouth.wasPressedThisFrame);
-            if (left) { _at = (_at - 1 + _count) % _count; UiAudio.Play(UiAudio.Kind.Move); Show(); }
-            if (right) { _at = (_at + 1) % _count; UiAudio.Play(UiAudio.Kind.Move); Show(); }
-            if (pick) Pick(_at);
-            // the chosen card breathes
-            float s = 1.06f + 0.03f * Mathf.Sin(Time.unscaledTime * 5f);
-            for (int i = 0; i < _count; i++) _plates[i].transform.localScale = Vector3.one * (i == _at ? s : 0.94f);
+            if (left) Point((_at - 1 + _count) % _count);
+            if (right) Point((_at + 1) % _count);
+            if (m != null)
+            {
+                Vector2 mp = m.position.ReadValue();
+                if ((mp - _lastMouse).sqrMagnitude > 4f) { _lastMouse = mp; int under = Under(mp); if (under >= 0) Point(under); }
+                if (m.leftButton.wasPressedThisFrame && Under(mp) >= 0) { Point(Under(mp)); pick = true; }
+            }
+            if (pick && _at >= 0) Pick();
         }
 
-        private void Show()
+        /// <summary>The body whose screen column holds <paramref name="screen"/>, or -1.</summary>
+        private int Under(Vector2 screen)
         {
+            if (_cam == null) return -1;
+            int best = -1; float bestGap = float.MaxValue;
             for (int i = 0; i < _count; i++)
             {
-                bool on = i == _at;
-                _plates[i].color = on ? new Color(0.98f, 0.36f, 0.66f, 1f) : new Color(0.24f, 0.1f, 0.42f, 1f);
-                _cards[i].color = on ? Color.white : new Color(0.75f, 0.7f, 0.85f);
+                if (_bodies[i] == null) continue;
+                Vector3 sp = _cam.WorldToScreenPoint(_bodies[i].position + Vector3.up * 0.9f);
+                float gap = Mathf.Abs(sp.x - screen.x);
+                if (gap < bestGap && gap < Screen.width * 0.18f) { best = i; bestGap = gap; }
+            }
+            return best;
+        }
+
+        private void Point(int i)
+        {
+            if (i == _at || i < 0 || i >= _count) return;
+            _at = i;
+            UiAudio.Play(UiAudio.Kind.Move);
+            for (int b = 0; b < _count; b++)
+            {
+                Animator a = _animators[b];
+                if (a == null || a.runtimeAnimatorController == null) continue;
+                a.ResetTrigger(WaveId); a.ResetTrigger(LookId);
+                a.SetTrigger(b == _at ? WaveId : LookId);
             }
         }
 
-        private void Pick(int index)
+        private void Pick()
+        {
+            UiAudio.Play(UiAudio.Kind.Confirm);
+            Animator a = _animators[_at];
+            if (a != null && a.runtimeAnimatorController != null) { a.ResetTrigger(LookId); a.SetTrigger(WaveId); }
+            _pickAt = Time.unscaledTime + PickHold;
+        }
+
+        private void Finish()
         {
             if (_open != this) return;
             PlayerPrefs.SetInt(ChosenKey, 1);
             PlayerPrefs.Save();
-            UiAudio.Play(UiAudio.Kind.Confirm);
             _open = null;
             Action<int> picked = _picked;
+            int chosen = _at;
+            if (_stage != null) Destroy(_stage);
             Destroy(gameObject);
-            picked?.Invoke(index);
+            picked?.Invoke(chosen);
         }
 
-        private static Image Panel(string name, Transform parent, Vector2 at, Vector2 size, Color colour)
-        {
-            var go = new GameObject(name, typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            var rt = (RectTransform)go.transform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = at; rt.sizeDelta = size;
-            var img = go.AddComponent<Image>();
-            img.color = colour;
-            return img;
-        }
+        private void OnDestroy() { if (_stage != null) Destroy(_stage); if (_open == this) _open = null; }
 
-        private static TextMeshProUGUI Words(string name, Transform parent, Vector2 at, Vector2 size, float fontSize, string text, Color colour)
+        private static void Words(Transform parent, Vector2 at, Vector2 size, float fontSize, string text, Color colour)
         {
-            var go = new GameObject(name, typeof(RectTransform));
+            var go = new GameObject("Words", typeof(RectTransform));
             go.transform.SetParent(parent, false);
             var rt = (RectTransform)go.transform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
@@ -136,9 +230,7 @@ namespace ShiftJam
             TMP_FontAsset font = PixelKit.Regular;
             if (font != null) t.font = font;
             t.text = text; t.fontSize = fontSize; t.color = colour;
-            t.alignment = TextAlignmentOptions.Center;
-            t.raycastTarget = false;
-            return t;
+            t.alignment = TextAlignmentOptions.Center; t.raycastTarget = false;
         }
     }
 }

@@ -56,6 +56,8 @@ namespace ShiftJam
         [Header("Master (D-0263)")]
         [Tooltip("OFF SWITCH: unticked, a gold star shows the plain SHINY! toast (D-0262) and nothing else.")]
         public bool celebrateOn = true;
+        [Tooltip("D-0331, his \"instead of interrupting play, whenever we collect a star, it appears above us as we progress through the world, we still see a quick toast that doesnt obscure much of the screen and hear an emote of joy\": on, play goes on: no slow-down, no camera swing, no cheer pose, no big card, the keys stay the player's; the star rises over the head and rides along for Hold Seconds, flares and bursts; the kid's joy voice and the chime play, and the small SHINY! toast with the star sound shows. Off: the D-0263 moment (everything below).")]
+        public bool keepPlaying = true;
 
         [Header("Timing (real seconds, a pause does not count)")]
         [Min(0.5f), Tooltip("From the star to the start of the way back (camera, card and star going).")] public float holdSeconds = 3.4f;

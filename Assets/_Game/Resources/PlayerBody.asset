@@ -61,5 +61,6 @@ MonoBehaviour:
     fidget: 9.375
     punchContact: 0.55833334
     kickContact: 0.4
+  pickerController: {fileID: 9100000, guid: a6a87e87742dd4143abcf86713ea779a, type: 2}
   maxPlayback: 1.6
   bodyHeight: 1.8489019

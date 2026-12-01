@@ -94,7 +94,7 @@ namespace ShiftJam
             // ---------------------------------------------------------------- D-0327 the claw machine summit
             var summit = new GameObject("Claw summit (D-0327)").transform; summit.SetParent(root, false);
             var fanPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(FanPiece);
-            if (fanPrefab != null && Ground(new Vector3(-60f, 20f, 95f), 40f, out RaycastHit fh))
+            if (fanPrefab != null && Ground(new Vector3(-46f, 20f, 95f), 40f, out RaycastHit fh))
             {
                 var fan = (GameObject)PrefabUtility.InstantiatePrefab(fanPrefab, summit);
                 fan.name = "Fan to the claw machine's top";

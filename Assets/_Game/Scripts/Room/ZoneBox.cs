@@ -78,7 +78,7 @@ namespace ShiftJam
                 if (b.scene != sceneHandle || b.owner == null || !b.bounds.Contains(point)) continue;
                 if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
                 if (b.zone < 0) continue;
-                if (zones[b.zone].outdoors && !OpenSky(point)) continue;   // D-0323: indoors, whatever its box says
+                if (zones[b.zone].outdoors && (!OpenSky(point) || UnderARoom(point, sceneHandle, zones))) continue;   // D-0323, D-0334: indoors, whatever its box says
                 Vector3 s = b.bounds.size;
                 float size = s.x * s.y * s.z;
                 if (size < bestSize) { bestSize = size; best = b.zone; }
@@ -95,6 +95,24 @@ namespace ShiftJam
             Shifter s = player.GetComponentInParent<Shifter>();
             float scale = s != null ? Mathf.Max(1e-3f, s.Scale) : 1f;
             return player.position + Vector3.up * (BodyHeight * 0.5f * scale);
+        }
+
+        /// <summary>D-0334: <paramref name="point"/> is over or under one of the house's rooms: inside the floor plan (across,
+        /// ignoring height) of a box whose zone is not out of doors. The house's shell and its covers have no colliders
+        /// (D-0279), so the sky test alone saw sky over the Stairway Run's last climb (beside the hallway, under a cover) and
+        /// the garden's star fired there; that climb is inside the living room's floor plan.</summary>
+        public static bool UnderARoom(Vector3 point, int sceneHandle, ChartZone[] zones)
+        {
+            for (int i = 0; i < Boxes.Count; i++)
+            {
+                Box b = Boxes[i];
+                if (b.scene != sceneHandle || b.owner == null) continue;
+                if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
+                if (b.zone < 0 || zones[b.zone].outdoors) continue;
+                Bounds r = b.bounds;
+                if (point.x >= r.min.x && point.x <= r.max.x && point.z >= r.min.z && point.z <= r.max.z) return true;
+            }
+            return false;
         }
 
         /// <summary>D-0323: nothing solid over <paramref name="point"/> (no floor, ceiling or roof above it): out of doors.</summary>

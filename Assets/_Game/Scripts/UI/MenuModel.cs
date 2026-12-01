@@ -670,6 +670,8 @@ namespace ShiftJam
 
         /// <summary>The game camera it is drawn over (null before it is on a screen).</summary>
         public Camera Under => _under;
+        /// <summary>The camera the menu is seen through (null before it is staged). D-0330: the gun's crosshair is drawn on it.</summary>
+        public Camera View => _view;
 
         /// <summary>What a control reads: a line, and a smaller second line under it (null for none).</summary>
         public void SetWords(string control, string line, string second = null)

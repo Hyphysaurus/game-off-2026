@@ -329,6 +329,16 @@ namespace ShiftJam
                 _count = AddLine("Count", _s.countSize, true);
                 if (_thrower != null) _grenades = AddLine("Grenades", _thrower.Settings.countSize, false);
             }
+            // D-0332, his "reloading text doesnt fit in its box": the count's line shrinks to its box (RELOADING is longer
+            // than "12 / 48" and the box narrowed in D-0301), never under 40% of its size, on one line.
+            if (_count != null)
+            {
+                float full = _count.fontSize;
+                _count.textWrappingMode = TextWrappingModes.NoWrap;
+                _count.enableAutoSizing = true;
+                _count.fontSizeMax = full;
+                _count.fontSizeMin = full * 0.4f;
+            }
 
             // The crosshair: a white dot in a dark square, in the middle of the screen.
             var centre = new Vector2(0.5f, 0.5f);

@@ -53,6 +53,7 @@ namespace ShiftJam
         private bool _shotPosed;                         // the rig's pose at the start is taken (first LateUpdate)
         private Vector3 _shotStartPos;
         private Quaternion _shotStartRot = Quaternion.identity;
+        private bool _ride;   // D-0331: play goes on (Keep Playing)
         private Slow _slow;
         private float _slowSet = 1f, _fixedWas = 0.02f;
 
@@ -122,26 +123,27 @@ namespace ShiftJam
             bool onFoot = motor != null && motor.isActiveAndEnabled && !firstPerson && rig != null && rig.isActiveAndEnabled
                           && rig.Rail == null && !rig.LeavingRail && !rig.Chasing && !rig.MenuHeld;
 
+            _ride = s.keepPlaying;   // D-0331: play goes on, the star rides along over the head
             _input = player.GetComponent<PlayerInput>();
-            _tookInput = _input != null && _input.enabled;
+            _tookInput = !_ride && _input != null && _input.enabled;
             if (_tookInput) _input.enabled = false;
 
-            StartSlow();
-            CourseAudio.Duck(s.musicDuck, s.holdSeconds + s.outSeconds);
+            if (!_ride) StartSlow();
+            CourseAudio.Duck(s.musicDuck, _ride ? 1.2f : s.holdSeconds + s.outSeconds);   // D-0331: a short dip under the joy voice
 
             // The cheer: on foot, empty hands (a weapon or a carried thing has the arms on their own layers).
             _anim = player.GetComponent<PlayerAnimation>();
             var holder = player.GetComponent<WeaponHolder>();
             var carrier = player.GetComponent<Carrier>();
             bool handsFree = !(holder != null && holder.Armed) && !(carrier != null && (carrier.Held != null || carrier.ToolUp));
-            if (s.cheerOn && onFoot && handsFree && _anim != null && _anim.Has(Cheer))
+            if (!_ride && s.cheerOn && onFoot && handsFree && _anim != null && _anim.Has(Cheer))
             {
                 float speed = Mathf.Max(0.05f, s.cheerSpeed);
                 _anim.Play(Cheer, speed, s.cheerFrom / speed);   // the offset is in played seconds (PlayerAnimation.Play)
                 _cheering = true;
             }
 
-            _shot = s.cameraOn && onFoot;
+            _shot = !_ride && s.cameraOn && onFoot;
             if (_shot) FindShot();
 
             MakeStar(s, starLook);
@@ -152,7 +154,7 @@ namespace ShiftJam
             int bodyIndex = body != null ? body.Index : 0;
             if (s.voices != null && s.voices.Length > 0) _voice = s.voices[Mathf.Clamp(bodyIndex, 0, s.voices.Length - 1)];
 
-            if (s.cardOn)
+            if (!_ride && s.cardOn)
             {
                 Words(toastWords, count, total, countFormat, out string word, out string countLine);
                 _card = StarGotCard.Make(transform, _palette, word, title, countLine, s.wordSize, s.cardRise, s.cardPop);
@@ -184,13 +186,13 @@ namespace ShiftJam
             _t += dt;
 
             if (_slow != Slow.None && _t >= _s.slowSeconds) EndSlow();
-            if (_outAt < 0f && (_t >= _s.holdSeconds || (!paused && _t >= _s.skipAfter && AnyPress()))) _outAt = _t;
+            if (_outAt < 0f && (_t >= _s.holdSeconds || (!_ride && !paused && _t >= _s.skipAfter && AnyPress()))) _outAt = _t;
 
             if (!_carded && _t >= _s.cardAt)
             {
                 _carded = true;
-                if (_s.fanfare != null) Play(_s.fanfare, _s.fanfareVolume);
-                else UiAudio.Play(UiAudio.Kind.Win);   // no asset yet: the star's old sound, so it is never silent
+                // D-0331: riding along, the toast plays the star sound (Objectives), so no fanfare over it
+                if (!_ride) { if (_s.fanfare != null) Play(_s.fanfare, _s.fanfareVolume); else UiAudio.Play(UiAudio.Kind.Win); }
                 Play(_voice, _s.voiceVolume);
             }
             if (_card != null)

@@ -36,6 +36,8 @@ namespace ShiftJam
         }
 
         public Body[] bodies = Array.Empty<Body>();
+        [Tooltip("D-0329: the animation the bodies play on the \"Who are you?\" stage at the first New Game (the house characters' controller: Idle, and Wave / LookAround triggers).")]
+        public RuntimeAnimatorController pickerController;
 
         [Header("Legs")]
         [Tooltip("Fastest the run clip is ever played. Sprint asks for more than this (the course's speeds are faster than the clip's stride): the legs stop here and the feet slide for the rest. Between the clip's own speed and sprint the playback rises evenly to this number.")]

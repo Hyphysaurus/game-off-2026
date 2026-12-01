@@ -5501,4 +5501,37 @@
   The bedside run's entrance sheet faces along its lane (seen edge-on from the room); two copies turned a quarter each
   way now face the room. 19 stars on main. **NOT PLAYED.** (Branch build-up adds kitchen-raid / front-hall: merging it
   needs ObjectiveSet's stars joined by hand.)
+- **D-0329 (30 Nov 2026, 19:xx) The body pick is the bodies themselves, alive.** His "instead of MALE OR FEMALE, simply add
+  the image of the character, make them look alive like in Mario 64, hovering over one triggers their idle animation or
+  an emote". `UI/BodyPicker.cs` rebuilt: a small stage far below the house (y -9000, its own camera on the UI layer over
+  everything, a fill light and a spot per body) with copies of the player's Body_ children side by side facing the
+  camera, playing the house characters' controller (`PlayerBodySettings.pickerController` = Animation/HouseCharacter,
+  set by `Debug/BodyPickerLander.cs`): Idle; the one pointed at (mouse over its column, arrows, A/D, stick, d-pad) steps
+  forward into a brighter spot and Waves, the other LooksAround; a pick waves once more, then the game goes on (0.9 s).
+  No names on screen; "Who are you?" stays. **NOT PLAYED.**
+- **D-0330 (30 Nov 2026, 19:xx) A red crosshair on the gun menus.** His "for our gun menu interface, add an obvious red
+  crosshair that denotes where our selector is aimed". `UI/MenuCrosshair.cs` (made by MenuDarts): a red ring, four ticks
+  and a dot with a dark edge, drawn once in code, on its own overlay at the gun's aim (MenuModel.PlanePoint(Aim) through
+  the new `MenuModel.View`); bigger and brighter over a choosable slab, kicks with a shot, hidden with no gun or menu.
+  **NOT PLAYED.**
+- **D-0331 (30 Nov 2026, 19:xx) Stars ride along; play never stops.** His "instead of interrupting play, whenever we
+  collect a star, it appears above us as we progress through the world, we still see a quick toast that doesnt obscure
+  much of the screen and hear an emote of joy". `StarGotSettings.keepPlaying` (on): StarGot takes no keys, no slow-down,
+  no camera swing, no cheer pose, no big card; the star rises over the head and rides along for Hold Seconds, flares and
+  bursts; the kid's joy voice and the chime play, the music dips 1.2 s; the small SHINY! toast and the star sound show
+  (Objectives' own fallback, so no double fanfare). Off = the D-0263 moment. **NOT PLAYED.**
+- **D-0332 (30 Nov 2026, 19:xx) RELOADING fits its box.** His "reloading text doesnt fit in its box": the corner box
+  narrowed in D-0301; the count line now auto-sizes (40%..100% of its size, one line). **NOT PLAYED.**
+- **D-0333 (30 Nov 2026, 19:xx) Updraft fans lie on their backs.** His "i dont want to see fans oriented like this
+  anymore" (a desk fan standing up, blowing sideways, while its wind lifts up). `Debug/FanOrientLander.cs` measured the
+  blades ('Fan_Cap_01_Propeller', the flattest large part) and turned the piece's Fan to (270, 90, 0): blades flat,
+  facing up, over the base, set on its feet at the piece's middle; the 3 fans in Greybox follow; the bedroom summit fan
+  moved to x -46, clear of the claw machine (BedroomPlusLander matched). The blades spin round the column's up, right for
+  a fan on its back. **NOT PLAYED.**
+- **D-0334 (30 Nov 2026, 19:xx) The garden never counts inside a room's floor plan.** His "out of the garden star is
+  triggering at the top of the hallway after the race up": Editor.log, zone 'garden' then star 'sill' just before
+  'hall-wayback'. The Stairway Run's last climb (x 62..146, z -180) runs beside the hallway under the shell's covers,
+  which have no colliders (D-0279). `ZoneBox.UnderARoom`: an outdoors zone's box is skipped when the point is inside the
+  floor plan (across, any height) of an indoor zone's box; with D-0323's open sky. The race keeps its own star
+  ('stairway-sprint'); 'sill' is only the garden's. **NOT PLAYED.**
 

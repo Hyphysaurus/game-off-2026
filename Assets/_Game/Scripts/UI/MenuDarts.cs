@@ -433,8 +433,13 @@ namespace ShiftJam
             turn = Quaternion.LookRotation(way, Vector3.Slerp(across, _model.Up, deep));
         }
 
+        private MenuCrosshair _crosshair;   // D-0330
+
         private void LateUpdate()
         {
+            // D-0330: the red crosshair where the gun points (only while the menu shows and a gun is held)
+            if (_crosshair == null) _crosshair = MenuCrosshair.Make(transform);
+            _crosshair.Follow(HasGun && _model.Showing ? _model.View : null, HasGun ? _model.PlanePoint(Aim) : Vector3.zero, AimOn != null, _kick);
             if (!HasGun || !_model.Showing) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             Gun gun = guns[Index];

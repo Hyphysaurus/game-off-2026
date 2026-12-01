@@ -391,6 +391,13 @@ MonoBehaviour:
     onGround: 1
     centre: {x: 421, y: -80.3, z: -268.5}
     size: {x: 1530, y: 160, z: 1955}
+  - id: colour-heist
+    title: PAINT IT BACK
+    line: The monsters stole the colour. Grab a gun and paint the fort back
+    colour: {r: 1, g: 0.55, b: 0.75, a: 1}
+    onGround: 0
+    centre: {x: 365, y: -132.04726, z: -219.09464}
+    size: {x: 149.4242, y: 97.17447, z: 175.58926}
   refusalsPoint: 1
   emptyPointFormat: No charge. The nearest core is {0}.
   corePlaces:

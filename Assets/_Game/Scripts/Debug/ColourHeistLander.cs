@@ -52,7 +52,7 @@ namespace ShiftJam
             Bounds fb = Box(fort);
             Vector3 centre = rug != null ? Box(rug).center : fb.center;
             float floor = rug != null ? Box(rug).max.y : fb.min.y;
-            Vector3 home = new Vector3(centre.x, floor + 9f, centre.z);
+            Vector3 home = new Vector3(centre.x, floor + 15f, centre.z);   // over the toys round the rug's middle
 
             // the core
             var coreGo = (GameObject)PrefabUtility.InstantiatePrefab(diamond, root);
@@ -60,7 +60,7 @@ namespace ShiftJam
             foreach (Collider c in coreGo.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
             Bounds db = Box(coreGo.transform);
             float tall = Mathf.Max(1e-3f, db.size.y);
-            coreGo.transform.localScale *= 5f / tall;
+            coreGo.transform.localScale *= 7f / tall;
             db = Box(coreGo.transform);
             coreGo.transform.position += home - db.center;
             var lightGo = new GameObject("Core glow");
@@ -87,7 +87,7 @@ namespace ShiftJam
                 t.name = "Thief " + (i + 1);
                 Strip(t);
                 t.transform.position = mouth.position;
-                t.transform.localScale = slime.transform.lossyScale * (i == 0 ? 1.3f : 1f);
+                t.transform.localScale = slime.transform.lossyScale * (i == 0 ? 3.2f : 2.6f);   // as tall as the toys round them, read from across the fort
                 thieves[i] = t.transform;
                 t.SetActive(false);   // shown only during the heist
             }
@@ -96,10 +96,12 @@ namespace ShiftJam
             var shotGo = new GameObject("Reveal_Heist (D-0347)");
             shotGo.transform.SetParent(root, false);
             Vector3 guns = new Vector3(365f, floor, -222.9f);
+            // the thieves gather on the open floor on the mouth side (Ring Radius 16): every key looks from that side
+            Vector3 gather = new Vector3(home.x, floor, home.z - 16f);
             Key(shotGo.transform, "Key 1 outside", mouth.position + new Vector3(0f, 14f, -40f), home);
-            Key(shotGo.transform, "Key 2 the mouth", mouth.position + new Vector3(-10f, 4f, 8f), home);
-            Key(shotGo.transform, "Key 3 the core", home + new Vector3(13f, -2f, -10f), home - Vector3.up * 2f);
-            Key(shotGo.transform, "Key 4 the drain", home + new Vector3(-22f, 18f, -28f), home - Vector3.up * 6f);
+            Key(shotGo.transform, "Key 2 the mouth", mouth.position + new Vector3(-6f, 12f, 6f), Vector3.Lerp(gather, home, 0.5f));
+            Key(shotGo.transform, "Key 3 the pull", gather + new Vector3(12f, 9f, -12f), Vector3.Lerp(gather, home, 0.6f));
+            Key(shotGo.transform, "Key 4 the drain", home + new Vector3(0f, 26f, -44f), home - Vector3.up * 12f);
             Key(shotGo.transform, "Key 5 the guns", guns + new Vector3(4f, 3f, -7f), guns + Vector3.up * 1.4f);
             var shot = shotGo.AddComponent<RoomReveal>();
             var so = new SerializedObject(shot);
@@ -116,6 +118,10 @@ namespace ShiftJam
                 Clip("Assets/_Imports/GameBurp/TECH CHARGER Power Up 01.wav"),
                 Clip("Assets/_Imports/MonsterSfx/GetsUp/POP Brust 01.wav"),
                 Clip("Assets/_Imports/GameBurp/SWIPE Whoosh Double 02.wav"));
+            var hso = new SerializedObject(heist);
+            hso.FindProperty("ringRadius").floatValue = 16f;
+            hso.FindProperty("hopHeight").floatValue = 0.9f;
+            hso.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(heist);
             log.AppendLine($"{Tag} core at {home} (5 tall), 3 thieves from '{slime.name}', mouth {mouth.position}, near {near.position}, camera move 5 keys 7.5 s");
 

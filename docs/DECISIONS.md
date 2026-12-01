@@ -5648,4 +5648,17 @@
   (at least 0.8 s, at most 2.5 s). At the pop (body hidden) the ragdoll comes off and the toy is left exactly as a plain
   pop leaves it, so every owner's get-up runs unchanged. Numbers: Resources/ToyPop > Flung by a blast (on/off, most/least
   seconds, fling). **NOT PLAYED.**
+- **D-0347 (30 Nov 2026, BRANCH arsenal) The colour heist: the Colour Corner's core is stolen, its colour drains,
+  PAINT IT BACK.** His "a cinematic might show a core ESCAPING or being VACUMMED OUT by enemies or monsters at which
+  point ALL COLOR of that area is removed! then player is prompted to recolor". `Room/ColourHeist.cs`: before the heist
+  (per save slot, offline) the fort's toys stand in full colour, the fort's grey Volume is off, a big glowing gem (the
+  colour core) floats over the rug and the mischief soldiers idle (`ColourCorner.Hold`/`Waiting`: no finish, no clock).
+  Coming within 30 of a point 12 out from the fort's mouth plays a 7.5 s camera move (RoomReveal id
+  heist:colourcorner, its new `Clock` drives every beat so a skip lands on the end): three slime thieves (looks-only
+  copies of Slime_3, 2.6-3.2x) hop in and gather 16 out from the core; they pull: the core shakes and stretches toward
+  the lead, colour streams from every toy into it, the colour drains nearest-first and the grey Volume comes up; the lead
+  gulps the core; they hop out and vanish; the last key frames the gun stands (so the arsenal's own move is marked seen);
+  then the card PAINT IT BACK (ObjectiveSet > Arrivals, colour-heist). After: the grey colouring test as before.
+  Sounds: an angry call, a power-up charge, a pop burst, a whoosh (in-project packs). `Debug/ColourHeistLander.cs`.
+  Checked by renders of every key (core, thieves on their ring). **NOT PLAYED.**
 

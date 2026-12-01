@@ -5952,4 +5952,12 @@
   book run unlocked (BedsideBookRun reads the gate) holds; a nest monster is never saved gone while the nest is awake
   (OnPopped returns first), so the gate cannot open early. One gap closed: a monster already down (or held back) when the
   nest fell asleep was gone for that play only; Vaporize now writes its gone mark (RememberGone). **NOT PLAYED.**
+- **D-0387 (1 Dec 2026, 13:15) v23, eighteen minutes before the close.** His play of the v22 build: "i cant get past this
+  block in the couch" and "the night lights not illuminating... they remain dark". Unity closed, no time to test: two edits
+  to numbers in Greybox's YAML (backup `_backups/shiftjam-worldpass-2026-11-30/Greybox.before-v23.unity`). The couch run's
+  first hurdle (Battle Stadium wall_001 at x 177) sunk 2.7 into the backrest (y -113 -> -115.7): a low step. The three
+  night-lights' LightTargets fill in 0.4 s (was 1.2) to Any beam (was Faster Focused); their glow lights 6 / reach 30 (was
+  3 / 18). Why they stayed dark in v22 is NOT known (the same code lit all three in his 11:38 editor play; Player.log
+  clean). His asks left for after the jam: crouch under the hurdle, a double jump, or a bounce pad there. v23 LIVE 13:19
+  (build #2565799, 5 scenes 0 errors). **NOT PLAYED.**
 

@@ -4,7 +4,8 @@
 - **Played by him today, in pieces:** New Game, the bedroom, the nest (he saw the night-lights go dark again: fixed D-0385, NOT re-played), the book run's approach. **NOT PLAYED at all:** D-0385/86, the standing fans, the trapdoor's seamless doors, the loading card, glide/drive with the flashlight, the Reddit captions' wording.
 - **Ship steps left (his):** edit the existing page hyphysaurus.itch.io/shift-jam-playtest (title SHIFTBOX, description from docs/ITCH_PAGE.md top or D:\\Videos\\Shift Jam\\demo-2026-12-01\\itch\\description.txt, cover + screenshots from that folder), set it Public, submit on the jam page before 13:37 PST. His call (1 Dec): the existing restricted page is the jam page, no new one.
 - **12:46: the page is PUBLIC at https://hyphysaurus.itch.io/shiftbox** (his rename of shift-jam-playtest; the old address redirects; ship.ps1 targets hyphysaurus/shiftbox now). Left: HE submits it on the jam page.
-- **Versions:** v22 = 1 Dec 2026 12:04 (D-0386, f9a0a9c + docs); v20 = 27 Nov; v21 never went up (check failed on Gaia's ScreenShotter).
+- **13:19: v23 LIVE** (build #2565799): the couch hurdle lowered, night-lights quicker and brighter (D-0387). SUBMITTED to Game Off 2026 at ~13:06 (itch.io/jam/game-off-2026/rate/5417863).
+- **Versions:** v23 = 1 Dec 2026 13:19 (D-0387); v22 = 1 Dec 2026 12:04 (D-0386, f9a0a9c + docs); v20 = 27 Nov; v21 never went up (check failed on Gaia's ScreenShotter).
 - The itch playtest page (password) still has v20. The public repo rule is met (pushed 11:46).
 - Reel: D:\Videos\Shift Jam\demo-2026-12-01 (reel.mp4, reddit-16x9.mp4, reddit-4x5.mp4). Shot lists in docs/footage (reel-*.json).
 - Known, left: mid-play hitches of 1 to 4 s in the editor (unknown in a build); re-running the Grounds builder brings the bedroom wall flicker back (D-0382); Gaia's WindManager marks Greybox changed after a compile (harmless: reload before any lander).

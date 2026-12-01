@@ -6009,7 +6009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8688356919099415085, guid: bce4c6c916312dc46aa630b286772093, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -113
+      value: -115.7
       objectReference: {fileID: 0}
     - target: {fileID: 8688356919099415085, guid: bce4c6c916312dc46aa630b286772093, type: 3}
       propertyPath: m_LocalPosition.z
@@ -29032,8 +29032,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba868adc96a2fbf4dba7b053d95ef755, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.LightTarget
-  fillSeconds: 1.2
-  focus: 1
+  fillSeconds: 0.4
+  focus: 0
   focusSpeed: 3
   inHandOnly: 0
   drainSeconds: 0
@@ -216243,8 +216243,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.82, b: 0.5, a: 1}
-  m_Intensity: 3
-  m_Range: 18
+  m_Intensity: 6
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -237386,8 +237386,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.82, b: 0.5, a: 1}
-  m_Intensity: 3
-  m_Range: 18
+  m_Intensity: 6
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -298004,8 +298004,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.82, b: 0.5, a: 1}
-  m_Intensity: 3
-  m_Range: 18
+  m_Intensity: 6
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -394673,8 +394673,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba868adc96a2fbf4dba7b053d95ef755, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.LightTarget
-  fillSeconds: 1.2
-  focus: 1
+  fillSeconds: 0.4
+  focus: 0
   focusSpeed: 3
   inHandOnly: 0
   drainSeconds: 0
@@ -455105,8 +455105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba868adc96a2fbf4dba7b053d95ef755, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.LightTarget
-  fillSeconds: 1.2
-  focus: 1
+  fillSeconds: 0.4
+  focus: 0
   focusSpeed: 3
   inHandOnly: 0
   drainSeconds: 0

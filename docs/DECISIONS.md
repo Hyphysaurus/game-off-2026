@@ -5945,4 +5945,11 @@
   light fills once, so it could never be lit again (his log: light 1 lit "1 of 3", light 3 lit, still "1 of 3"). Read now
   does nothing unless the nest's own state is new (first read, another slot, asleep / awake changed). This was the cause of
   D-0382's "reacting slightly but not turning on" too. **NOT PLAYED.**
+- **D-0386 (1 Dec 2026) Gating audit before the ship.** His "make sure that we have no gating or progress glitches like
+  that". All 15 SaveGame.Changed listeners read: only MonsterNest reset play in progress (D-0385); the others act only when
+  their own mark changes (BedroomGate, GunSnatch D-0259, StarLamp, RoomLights, FlatZone, FlatLetter, Glider, ClawGame,
+  Collectible, ColourHeist, Trapdoor, the house map). The chain night-lights > nest asleep > BedroomGate.OpenByNest >
+  book run unlocked (BedsideBookRun reads the gate) holds; a nest monster is never saved gone while the nest is awake
+  (OnPopped returns first), so the gate cannot open early. One gap closed: a monster already down (or held back) when the
+  nest fell asleep was gone for that play only; Vaporize now writes its gone mark (RememberGone). **NOT PLAYED.**
 

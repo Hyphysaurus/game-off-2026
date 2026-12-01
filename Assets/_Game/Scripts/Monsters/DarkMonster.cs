@@ -1173,9 +1173,17 @@ namespace ShiftJam
         public void Vaporize()
         {
             if (_gone) return;
-            if (_state == State.Down) { _nestBack = null; _rebuild = false; _gone = true; if (_break != null && !_break.Breaking && !_break.Popped) _break.HideNow(); return; }
-            if (_heldBack) { _gone = true; gameObject.SetActive(false); return; }
+            if (_state == State.Down) { _nestBack = null; _rebuild = false; _gone = true; RememberGone(); if (_break != null && !_break.Breaking && !_break.Popped) _break.HideNow(); return; }
+            if (_heldBack) { _gone = true; RememberGone(); gameObject.SetActive(false); return; }
             if (_health != null) _health.Hit(new DamageInfo(_health.MaxHealth * 10f + 1000f, Vector3.up * 2f, Middle, null));
+        }
+
+        /// <summary>D-0386: gone for good is written to the save here too (a monster already down, or held back, when its nest
+        /// fell asleep was gone for this play only, and came back on the next load of the slot).</summary>
+        private void RememberGone()
+        {
+            ToyPopSettings p = ToyPopSettings.Load();
+            if (p != null && p.monstersStayGone && p.rememberPerSave && !NetSession.InParty) SaveGame.MarkSeen(SaveGame.Slot, GoneKey);
         }
 
         private void StandAtHome()

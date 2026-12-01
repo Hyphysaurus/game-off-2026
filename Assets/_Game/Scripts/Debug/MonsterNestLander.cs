@@ -35,6 +35,8 @@ namespace ShiftJam
             BedroomGate gate = Object.FindFirstObjectByType<BedroomGate>(FindObjectsInactive.Include);
             GunSnatch snatch = Object.FindFirstObjectByType<GunSnatch>(FindObjectsInactive.Include);
             var orbPrefab = Resources.Load<GameObject>("FX/ShiftOrbVisual");
+            var chickPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ChickLamp);
+            if (chickPrefab == null) log.AppendLine($"{Tag} no {ChickLamp}: the night-lights wear the orb");
             if (cave == null || broodRoot == null || orbPrefab == null) { Debug.LogWarning($"{Tag} NOT: cave {cave != null}, brood {broodRoot != null}, orb {orbPrefab != null}"); return; }
 
             var so = new SerializedObject(cave);
@@ -87,12 +89,15 @@ namespace ShiftJam
             {
                 var go = new GameObject("Night-light " + (i + 1));
                 go.transform.SetParent(root, false);
-                go.transform.position = Clear(spots[i]) + Vector3.up * 2.6f;
-                var orb = Orb(orbPrefab, go.transform, 2.6f);
+                // D-0379, his "its not clear what the night lights are.. we need something different than the cores": a real
+                // night lamp (ithappy's chick in its egg, Chess pack), standing on the floor, dark until the flashlight wakes it
+                go.transform.position = Clear(spots[i]);
+                var orb = Lamp(chickPrefab, go.transform, LampTall) ?? Orb(orbPrefab, go.transform, 2.6f);
                 var l = new GameObject("Glow").AddComponent<Light>();
                 l.transform.SetParent(go.transform, false);
+                l.transform.localPosition = Vector3.up * LampTall * 0.55f;
                 l.type = LightType.Point; l.range = 18f; l.intensity = 3f; l.color = new Color(1f, 0.82f, 0.5f); l.shadows = LightShadows.None;
-                var col = go.AddComponent<SphereCollider>(); col.radius = 1.4f;
+                var col = go.AddComponent<SphereCollider>(); col.radius = LampTall * 0.5f; col.center = Vector3.up * LampTall * 0.5f;
                 var target = go.AddComponent<LightTarget>();
                 var tso = new SerializedObject(target);
                 tso.FindProperty("fillSeconds").floatValue = 1.2f;
@@ -100,7 +105,7 @@ namespace ShiftJam
                 tso.FindProperty("repeatable").boolValue = false;
                 tso.ApplyModifiedPropertiesWithoutUndo();
                 var nl = go.AddComponent<NestLight>();
-                nl.Setup(nest, l, orb, lit);
+                nl.Setup(nest, l, orb, lit, chickPrefab == null);
                 UnityEventTools.AddVoidPersistentListener(target.OnFilled, nl.Fill);
                 lights[i] = nl;
                 log.AppendLine($"{Tag} night-light {i + 1} at {go.transform.position}");
@@ -163,6 +168,26 @@ namespace ShiftJam
                 }
             }
 
+            // D-0379, his "that ball should be fully inflated and not clipping in the floor under the bed": the lost toys
+            // under the bed (D-0326) sat with their middles on the floor; each now rests its bottom on the floor
+            GameObject lost = GameObject.Find("Under the bed (D-0326)");
+            if (lost != null)
+                foreach (Transform toy in lost.transform)
+                {
+                    Renderer[] rs = toy.GetComponentsInChildren<Renderer>();
+                    if (rs.Length == 0) continue;
+                    Bounds tb = rs[0].bounds; foreach (Renderer r in rs) tb.Encapsulate(r.bounds);
+                    // the floor under it: down from just inside its top, past its own parts
+                    float under = float.NaN;
+                    foreach (RaycastHit h in Physics.RaycastAll(new Vector3(tb.center.x, tb.max.y - 0.1f, tb.center.z), Vector3.down, tb.size.y + 10f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
+                        if (!h.collider.transform.IsChildOf(toy)) { under = h.point.y; break; }
+                    if (float.IsNaN(under) || tb.min.y >= under - 0.05f) continue;
+                    Undo.RecordObject(toy, "rest on the floor");
+                    toy.position += Vector3.up * (under - tb.min.y);
+                    EditorUtility.SetDirty(toy);
+                    log.AppendLine($"{Tag} '{toy.name}' lifted {under - tb.min.y:F1} to rest on the floor (y {under:F1})");
+                }
+
             // D-0376: a coin trail from the cave's mouth past each night-light in turn (the way through the challenge)
             var trailsAsset = AssetDatabase.LoadAssetAtPath<CollectibleTrails>(CollectibleTrails.AssetPath);
             if (trailsAsset != null)
@@ -197,6 +222,30 @@ namespace ShiftJam
                 if (!Physics.CheckSphere(p + Vector3.up * 2.6f, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return p;
             }
             return at;
+        }
+
+        private const string ChickLamp = "Assets/ithappy/Chess_Pack_Free/Prefabs/Props/Night_Lamp_01.prefab";
+        private const float LampTall = 5f;
+
+        /// <summary>D-0379: a prop lamp this tall, its bottom on the parent's spot, colliders off (the night-light's own sphere
+        /// is what the flashlight fills). Null with no prefab.</summary>
+        private static Transform Lamp(GameObject prefab, Transform parent, float tall)
+        {
+            if (prefab == null) return null;
+            var lamp = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            foreach (Collider col in lamp.GetComponentsInChildren<Collider>(true)) col.enabled = false;
+            foreach (Light l in lamp.GetComponentsInChildren<Light>(true)) l.enabled = false;
+            lamp.transform.localPosition = Vector3.zero;
+            lamp.transform.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+            Bounds b = default; bool any = false;
+            foreach (Renderer r in lamp.GetComponentsInChildren<Renderer>()) { if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds); }
+            if (!any || b.size.y < 1e-3f) return lamp.transform;
+            lamp.transform.localScale *= tall / b.size.y;
+            b = default; any = false;
+            foreach (Renderer r in lamp.GetComponentsInChildren<Renderer>()) { if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds); }
+            lamp.transform.position += Vector3.up * (parent.position.y - b.min.y);
+            lamp.name = "Lamp";
+            return lamp.transform;
         }
 
         /// <summary>The cores' orb, asleep and stripped to its looks (no hum, no bolts, no billboard), this tall.</summary>

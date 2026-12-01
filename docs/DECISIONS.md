@@ -5900,4 +5900,11 @@
   folding; a car seat pockets it on getting in (no more "Put down what you're carrying first" for a tool) and hands it
   back on getting out. A plank (two-handed) is still refused at the car. Shifting has no hands rule in code (only "not
   mid-move"): if it still refuses with the light in hand, the play log's refusal line says why. **NOT PLAYED.**
+- **D-0379 (1 Dec 2026) The night-lights are night lamps; the lost toys rest on the floor.** His "its not clear what the
+  night lights are.. we need something different than the cores" and "that ball should be fully inflated and not
+  clipping in the floor under the bed". Each night-light now wears ithappy's chick-in-an-egg night lamp (Chess pack,
+  Night_Lamp_01), 5 tall on the floor: dark grey until the flashlight wakes it, then its own colours brightened, a warm
+  light inside and a little sway (NestLight: Spins off, Lit Tint). The orb stays as the fallback. The lost toys under the
+  bed (D-0326) sat with their middles at floor height: each now rests on the floor under it (Ball_01 +8.3, the
+  basketball +7.5). **NOT PLAYED.**
 

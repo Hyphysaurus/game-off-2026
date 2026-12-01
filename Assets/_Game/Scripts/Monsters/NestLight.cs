@@ -3,7 +3,7 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// D-0373: a night-light under the bed: the cores' own orb look, small, dark until the flashlight fills its LightTarget
+    /// D-0373: a night-light under the bed (D-0379: ithappy's chick-in-an-egg night lamp, not the cores' orb), small, dark until the flashlight fills its LightTarget
     /// (wired to <see cref="Fill"/>); then it bursts on (its light, its glow, a pop) and tells its nest. Lit, it stays lit.
     /// The nest shows them lit for a slot that has put it to sleep.
     /// </summary>
@@ -13,9 +13,12 @@ namespace ShiftJam
         [SerializeField] private Light glow;
         [SerializeField] private Transform orb;
         [SerializeField] private AudioClip litClip;
+        [SerializeField, Tooltip("D-0379: the orb look turned; the chick night-light sways instead.")] private bool spins = true;
+        [SerializeField, Tooltip("Lit, its colours are brightened this much (a lamp glowing from inside).")] private Color litTint = new Color(1.5f, 1.3f, 1f, 1f);
         private Renderer[] _renderers;
         private MaterialPropertyBlock _block;
         private Vector3 _orbScale = Vector3.one;
+        private Quaternion _orbTurn = Quaternion.identity;
         private float _litAt = -1f;
         private float _glowBase = 2f;
 
@@ -25,7 +28,7 @@ namespace ShiftJam
         {
             _renderers = orb != null ? orb.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
             _block = new MaterialPropertyBlock();
-            if (orb != null) _orbScale = orb.localScale;
+            if (orb != null) { _orbScale = orb.localScale; _orbTurn = orb.localRotation; }
             if (glow != null) _glowBase = glow.intensity;
             Show(Lit);   // the nest may have shown it lit already (a slot that put it to sleep)
         }
@@ -54,8 +57,14 @@ namespace ShiftJam
             foreach (Renderer r in _renderers)
             {
                 if (r == null) continue;
-                if (lit) { r.SetPropertyBlock(null); continue; }
                 r.GetPropertyBlock(_block);
+                if (lit)
+                {
+                    _block.SetColor("_BaseColor", litTint);
+                    _block.SetColor("_Color", litTint);
+                    r.SetPropertyBlock(_block);
+                    continue;
+                }
                 _block.SetColor("_BaseColor", new Color(0.22f, 0.2f, 0.28f, 1f));
                 _block.SetColor("_Color", new Color(0.22f, 0.2f, 0.28f, 1f));
                 _block.SetColor("_EmissionColor", Color.black);
@@ -73,11 +82,12 @@ namespace ShiftJam
                 orb.localScale = _orbScale * (1f + 0.06f * Mathf.Sin(t * 3f) + 0.5f * pop);
                 if (glow != null) glow.intensity = _glowBase * (0.85f + 0.15f * Mathf.Sin(t * 3f));
             }
-            orb.Rotate(Vector3.up, (Lit ? 40f : 8f) * Time.deltaTime, Space.World);
+            if (spins) orb.Rotate(Vector3.up, (Lit ? 40f : 8f) * Time.deltaTime, Space.World);
+            else if (Lit) orb.localRotation = _orbTurn * Quaternion.Euler(0f, 0f, 4f * Mathf.Sin(t * 2.2f));   // a happy little sway
         }
 
 #if UNITY_EDITOR
-        public void Setup(MonsterNest n, Light l, Transform o, AudioClip c) { nest = n; glow = l; orb = o; litClip = c; }
+        public void Setup(MonsterNest n, Light l, Transform o, AudioClip c, bool spin = true) { nest = n; glow = l; orb = o; litClip = c; spins = spin; }
 #endif
     }
 }

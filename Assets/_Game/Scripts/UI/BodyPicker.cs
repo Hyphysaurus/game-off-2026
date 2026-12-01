@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 namespace ShiftJam
@@ -86,6 +88,7 @@ namespace ShiftJam
             _cam.nearClipPlane = 0.05f; _cam.farClipPlane = 50f;
             camGo.transform.localPosition = new Vector3(0f, 1.25f, -6.2f);
             camGo.transform.localRotation = Quaternion.Euler(4f, 0f, 0f);
+            Soften(camGo);
             var fill = new GameObject("Fill").AddComponent<Light>();
             fill.transform.SetParent(_stage.transform, false);
             fill.type = LightType.Point; fill.range = 14f; fill.intensity = 1.4f; fill.color = new Color(1f, 0.9f, 0.85f);
@@ -219,7 +222,60 @@ namespace ShiftJam
             picked?.Invoke(chosen);
         }
 
-        private void OnDestroy() { if (_stage != null) Destroy(_stage); if (_open == this) _open = null; }
+        private void OnDestroy() { if (_stage != null) Destroy(_stage); if (_profile != null) Destroy(_profile); if (_open == this) _open = null; }
+
+        private VolumeProfile _profile;
+
+        /// <summary>D-0360, his "blur out the camera with a bokeh or vignette effect even more on that screen, we are
+        /// selecting a character, not shooting at them here": this camera alone gets post-processing and its own volume
+        /// (on the stage's layer, so no other camera sees it): a bokeh depth of field focused on the bodies, a deep soft
+        /// vignette, and a few soft lights far behind the stage that the bokeh opens into round discs (unlit, the sprite
+        /// shader every build has). Made with the stage, gone with it.</summary>
+        private void Soften(GameObject camGo)
+        {
+            var data = _cam.GetUniversalAdditionalCameraData();
+            data.renderPostProcessing = true;
+            data.volumeLayerMask = 1 << StageLayer;
+            data.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
+
+            _profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            var dof = _profile.Add<DepthOfField>(true);
+            dof.mode.Override(DepthOfFieldMode.Bokeh);
+            dof.focusDistance.Override(6.2f);
+            dof.focalLength.Override(85f);
+            dof.aperture.Override(1.6f);
+            var vignette = _profile.Add<Vignette>(true);
+            vignette.color.Override(new Color(0.04f, 0.01f, 0.08f));
+            vignette.intensity.Override(0.52f);
+            vignette.smoothness.Override(0.55f);
+            var volumeGo = new GameObject("Picker Look (D-0360)") { layer = StageLayer };
+            volumeGo.transform.SetParent(_stage.transform, false);
+            var volume = volumeGo.AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 200f;
+            volume.sharedProfile = _profile;
+
+            // soft lights far behind: the bokeh makes discs of them
+            Shader unlit = Shader.Find("Sprites/Default");
+            if (unlit == null) return;
+            Color[] tints = { new Color(1f, 0.78f, 0.4f, 0.85f), new Color(0.75f, 0.55f, 1f, 0.8f), new Color(1f, 0.55f, 0.75f, 0.8f), new Color(0.55f, 0.8f, 1f, 0.75f) };
+            var rng = new System.Random(7);
+            float wide = Apart * Mathf.Max(2, _count) + 6f;
+            for (int i = 0; i < 16; i++)
+            {
+                var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                Destroy(orb.GetComponent<Collider>());
+                orb.name = "Bokeh light";
+                orb.layer = StageLayer;
+                orb.transform.SetParent(_stage.transform, false);
+                float z = 7f + (float)rng.NextDouble() * 12f;
+                orb.transform.localPosition = new Vector3(((float)rng.NextDouble() - 0.5f) * wide * (1f + z / 10f), 0.4f + (float)rng.NextDouble() * (2.5f + z * 0.2f), z);
+                orb.transform.localScale = Vector3.one * (0.12f + (float)rng.NextDouble() * 0.22f);
+                var r = orb.GetComponent<Renderer>();
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.material = new Material(unlit) { color = tints[i % tints.Length] };
+            }
+        }
 
         private static void Words(Transform parent, Vector2 at, Vector2 size, float fontSize, string text, Color colour)
         {

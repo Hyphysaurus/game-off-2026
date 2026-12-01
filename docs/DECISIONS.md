@@ -5785,4 +5785,9 @@
   fireplace's mantel (y -110, 50 over the floor, ~65 from the drop), in view as the toy falls: too high to climb to,
   a sharp glide may just make it, a kid reaches it later. `Debug/TrapdoorLander.cs` (measures the gap, the mantel's open
   part by the fireplace's drawn shape). Checked by renders (doors shut, open; the star from the fall and close). **NOT PLAYED.**
+- **D-0360 (1 Dec 2026) The body picker is soft-focus, not a target range.** His "blur out the camera with a bokeh or
+  vignette effect even more on that screen, we are selecting a character, not shooting at them here" (and he liked that no
+  reticle shows there). BodyPicker's camera alone gets post-processing and its own volume on the stage's layer: bokeh depth
+  of field focused on the bodies (6.2 away, 85 mm, f/1.6), a deep soft vignette (0.52), and 16 soft unlit lights far
+  behind the stage that the bokeh opens into round discs. Made with the stage, gone with it. **NOT SEEN.**
 

@@ -215,3 +215,22 @@ MonoBehaviour:
     lift: 1.2
     size: 1.2
     loop: 0
+  - name: nest_to_bookrun
+    zone: R1_Bedroom
+    waypoints:
+    - 65.7,0.0,-23.5
+    - 21.1,0.0,49.2
+    - -17.6,0.0,115.8
+    perSegment: 6
+    lift: 1.2
+    size: 1.2
+    loop: 0
+  - name: lamp_ride
+    zone: R1_Bedroom
+    waypoints:
+    - -66.00,75.50,80.00
+    - -62.00,75.50,80.00
+    perSegment: 2
+    lift: 1.2
+    size: 1.2
+    loop: 0

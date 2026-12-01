@@ -5929,4 +5929,9 @@
   - The flicker: the bedroom porch's roof plates (Grounds D-0280) started at z 130, the bedroom wall's inner face: their
     front edge (the brown band at toy eye height) fought the wall. Pulled back to the wall's outside face (z 135.05) in
     Greybox. **Re-running the Grounds builder brings it back** (GroundsPorch's slab knows no wall thickness). **NOT PLAYED.**
+- **D-0383 (1 Dec 2026) After the nest: the way on.** His "do all three" (the QoL scan's A, B, C). MonsterNestLander:
+  (A) coin trail nest_to_bookrun, 12 coins from the cave's mouth across the bedroom to the bedside book run's rift;
+  (B) the nest's sleep line "The light got them all! And the book run by the window is open now!" (placeholder, his to
+  rewrite); (C) three coins on the lamp ride book's top, parented to it so they ride (D-0328's floating book now reads as a
+  ride; Land Coins alone leaves them where the book rests). **NOT PLAYED.**
 

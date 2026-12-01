@@ -204,6 +204,11 @@ namespace ShiftJam
                     log.AppendLine($"{Tag} '{toy.name}' moved {under - tb.min.y:F1} to rest on the floor (y {under:F1})");
                 }
 
+            // D-0383: the nest's sleep line says what it opened
+            var nso = new SerializedObject(nest);
+            nso.FindProperty("sleepLine").stringValue = "The light got them all! And the book run by the window is open now!";
+            nso.ApplyModifiedPropertiesWithoutUndo();
+
             // D-0376: a coin trail from the cave's mouth past each night-light in turn (the way through the challenge)
             var trailsAsset = AssetDatabase.LoadAssetAtPath<CollectibleTrails>(CollectibleTrails.AssetPath);
             if (trailsAsset != null)
@@ -214,11 +219,45 @@ namespace ShiftJam
                 foreach (Vector3 p in order) pts.Add($"{p.x:F1},{floor:F1},{p.z:F1}");
                 var list = (trailsAsset.trails ?? new CollectibleTrails.Trail[0]).Where(t => t == null || t.name != "nest_lights").ToList();
                 list.Add(new CollectibleTrails.Trail { name = "nest_lights", zone = "R1_Bedroom", waypoints = pts.ToArray(), perSegment = 3, lift = 1.2f, size = 1.2f });
+                // D-0383 (his "do all three" of the QoL list): (A) coins from the cave's mouth across the room to the
+                // bedside book run's rift, the next thing the sleeping nest opens; (C) coins along the lamp ride book's path,
+                // so the floating book reads as a ride. Their names are kept, so a re-run makes them again in place.
+                list = list.Where(t => t == null || (t.name != "nest_to_bookrun" && t.name != "lamp_ride")).ToList();
+                GameObject runGate = GameObject.Find("FlatZone_BedsideBooks/Entrance");
+                if (runGate != null)
+                {
+                    Vector3 g0 = runGate.transform.position, m0 = new Vector3(mouth.x, floor, mouth.z) - away * 6f;
+                    Vector3 mid = Vector3.Lerp(m0, g0, 0.5f);
+                    list.Add(new CollectibleTrails.Trail { name = "nest_to_bookrun", zone = "R1_Bedroom",
+                        waypoints = new[] { $"{m0.x:F1},{floor:F1},{m0.z:F1}", $"{mid.x:F1},{floor:F1},{mid.z:F1}", $"{g0.x + 6f:F1},{floor:F1},{g0.z - 6f:F1}" },
+                        perSegment = 6, lift = 1.2f, size = 1.2f });
+                    log.AppendLine($"{Tag} coin trail nest_to_bookrun: {m0} > {mid} > the book run's rift at {g0}");
+                }
+                else log.AppendLine($"{Tag} NOT: no FlatZone_BedsideBooks/Entrance for the trail to the book run");
+                Transform rideBook = GameObject.Find("Bedroom Plus (D-0326)/Lamp ride (D-0328)/Lamp ride book")?.transform;
+                Bounds rideBox = default;
+                if (rideBook != null)
+                {
+                    // three coins on the ride book's top (made where it rests now, then given to the book below so they ride)
+                    Renderer[] rr = rideBook.GetComponentsInChildren<Renderer>();
+                    rideBox = rr[0].bounds; foreach (Renderer r in rr) rideBox.Encapsulate(r.bounds);
+                    float topY = rideBox.max.y - 0.5f;
+                    list.Add(new CollectibleTrails.Trail { name = "lamp_ride", zone = "R1_Bedroom",
+                        waypoints = new[] { $"{rideBox.min.x + 1.2f:F2},{topY:F2},{rideBox.center.z:F2}", $"{rideBox.max.x - 1.2f:F2},{topY:F2},{rideBox.center.z:F2}" },
+                        perSegment = 2, lift = 1.2f, size = 1.2f });
+                }
                 trailsAsset.trails = list.ToArray();
                 EditorUtility.SetDirty(trailsAsset);
                 AssetDatabase.SaveAssets();
                 string report = CollectibleBuilder.Land(scene);
-                foreach (string l in (report ?? "").Split('\n')) if (l.Contains("nest_lights")) log.AppendLine($"{Tag}   {l.Trim()}");
+                foreach (string l in (report ?? "").Split('\n')) if (l.Contains("nest_lights") || l.Contains("nest_to_bookrun") || l.Contains("lamp_ride")) log.AppendLine($"{Tag}   {l.Trim()}");
+                if (rideBook != null)
+                {
+                    int rode = 0;
+                    foreach (Transform coin in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                        if (coin.name.StartsWith("Coin lamp_ride")) { coin.SetParent(rideBook, true); rode++; }
+                    log.AppendLine($"{Tag} {rode} coins ride on the lamp ride book (Land Coins alone leaves them where it rests)");
+                }
                 log.AppendLine($"{Tag} coin trail nest_lights: {string.Join(" > ", pts)}");
             }
 

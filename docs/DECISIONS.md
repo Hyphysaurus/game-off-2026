@@ -5680,4 +5680,14 @@
   Code, not new clips: headless (his editor open), and it stays under any pose made later in Animation Workbench (an
   editor tool, its .anim output is ours to commit; MagicBlend is git-ignored paid runtime, not taken on). **NOT PLAYED,
   not seen**: no render possible headless; signs of the lean and legs worked out on paper.
+- **D-0350 (30 Nov 2026, BRANCH arsenal) The wall kick (double jump left for a later unlock).** His "should we add in a
+  double jump or jump off walls like Mario type of mechanic ... suggestions?" then "PROCEED WITH ALL". Wall kick now: it
+  adds skill without shortening the gaps already tuned to the single jump (couch run, stairway sprint, rifts, stars); a
+  double jump would shorten them all, so it waits as a progression unlock with its own level pass. `Player/WallKick.cs`
+  (added by PlayerMotor at Awake): remembers the last near-upright face the capsule brushed (0.15 s grace) or sweeps the
+  capsule a little way round the body at the press; PlayerMotor asks it first on a Jump press in the air (new `WallJump`
+  hook, before the glider's `AirJump`), not while gliding, on a line or jump-locked, not before 0.12 s of air. `Kick` =
+  the rope's fling (its sideways speed its own till landing) counted as a jump (arc pose, Jumped event), kept to the lane
+  in a Flat Zone. Chains between walls; the same wall again before landing (within 60 degrees) does not kick. Numbers on
+  MovementSettings > Wall kick (height 1.1, out 6, steer 6, drag 0.4). **NOT PLAYED.**
 

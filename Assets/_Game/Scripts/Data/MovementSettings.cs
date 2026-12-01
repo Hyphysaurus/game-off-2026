@@ -33,6 +33,26 @@ namespace ShiftJam
         [Range(0f, 1f), Tooltip("Releasing Jump while still rising multiplies the upward speed by this: 1 = every jump is full height, 0.5 = a tap is a short hop.")]
         public float jumpCutMultiplier = 0.5f;
 
+        [Header("Wall kick (D-0350)")]
+        [Tooltip("Jump in the air beside a wall kicks off it, away and up.")]
+        public bool wallKick = true;
+        [Tooltip("How high the kick lifts, as a jump's height does (kid-size metres).")]
+        public float wallKickHeight = 1.1f;
+        [Tooltip("Speed away from the wall, metres a second at kid size.")]
+        public float wallKickOut = 6f;
+        [Tooltip("How long after brushing a wall a press still kicks off it, seconds.")]
+        public float wallKickGrace = 0.15f;
+        [Tooltip("How far a wall may be from the body for the press to find it, as a share of the body's radius.")]
+        public float wallKickReach = 0.6f;
+        [Tooltip("How much the stick may bend the kick's flight (metres a second per second at kid size).")]
+        public float wallKickSteer = 6f;
+        [Tooltip("How fast the kick's sideways speed wears off, per second.")]
+        public float wallKickDrag = 0.4f;
+        [Tooltip("Least air time before a kick, seconds (a jump straight off the floor into a wall is a jump, not a kick).")]
+        public float wallKickLeastAir = 0.12f;
+        [Range(0f, 180f), Tooltip("A second kick before landing must leave a wall facing at least this many degrees away from the last (no climbing one wall by kicking it over and over).")]
+        public float wallKickTurn = 60f;
+
         [Header("Animation")]
         [Tooltip("Seconds the Animator keeps Grounded true after the capsule loses the floor, unless a jump started. Hides the one-frame ground flicker on steps and slopes.")]
         public float groundedGrace = 0.1f;

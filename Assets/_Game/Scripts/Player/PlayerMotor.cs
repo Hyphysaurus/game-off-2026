@@ -73,6 +73,13 @@ namespace ShiftJam
         /// <summary>Asked on a Jump press in the air (past the coyote time) and on every press while gliding. True: the press
         /// opened or folded the glider and is no jump. The Glider sets it.</summary>
         public Func<bool> AirJump { get; set; }
+        /// <summary>D-0350: asked first on a Jump press in the air (before the glider): true = the press kicked off a wall
+        /// (WallKick) and is no jump and no glide.</summary>
+        public Func<bool> WallJump { get; set; }
+        /// <summary>D-0350: the movement numbers in use (the wall kick reads its own from them).</summary>
+        public MovementSettings Settings => settings;
+        /// <summary>Seconds since the feet were last on the ground.</summary>
+        public float AirTime => Grounded ? 0f : Time.time - _lastGroundedTime;
         /// <summary>Whether a fresh Jump press can go to the glider rather than a coyote jump.</summary>
         internal bool PastCoyoteTime => !Grounded && Time.time - _lastGroundedTime > settings.coyoteTime;
         /// <summary>The input this motor listens to, so the deploy cue follows this player's controls.</summary>
@@ -278,6 +285,17 @@ namespace ShiftJam
             _flingDrag = Mathf.Max(0f, drag);
         }
 
+        /// <summary>D-0350, a wall kick: a fling (its sideways speed its own until it lands) that counts as a jump: the air
+        /// pose runs the jump's arc, and whatever listens for a jump (its sound, its puff) hears it. Letting Jump go does
+        /// not cut it short.</summary>
+        public void Kick(Vector3 velocity, float steer, float drag)
+        {
+            Fling(FlatWish(velocity), steer, drag);
+            _jumping = true;
+            _jumpCut = true;
+            Jumped?.Invoke();
+        }
+
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
@@ -286,6 +304,7 @@ namespace ShiftJam
             if (shifter == null) shifter = GetComponent<Shifter>();
             if (cameraTransform == null) { Camera view = PlayerSlot.ViewFor(this); if (view != null) cameraTransform = view.transform; }   // a party player's own camera (D-0110)
             if (animator != null) animator.applyRootMotion = false;
+            if (!TryGetComponent(out WallKick _)) gameObject.AddComponent<WallKick>();   // D-0350 (no prefab change)
             if (settings != null && settings.propGravity > 0f) Physics.gravity = Vector3.down * settings.propGravity;
             _lastScale = Scale;
         }
@@ -318,6 +337,8 @@ namespace ShiftJam
         {
             // On a line whose owner takes Jump (a rope lets go on it, D-0170): no jump is remembered and the glider is not asked.
             if (Pull.HasValue && PullOwnsJump) { _jumpPressedTime = -10f; return; }
+            // D-0350: in the air beside a wall (not gliding, not on a line), the press kicks off it.
+            if (!Grounded && !Pull.HasValue && Glide == null && !JumpLocked && WallJump != null && WallJump()) { _jumpPressedTime = -10f; return; }
             // In the air past the coyote time, or while gliding, the press may be the glider's (it opens or folds it): no jump then.
             if ((PastCoyoteTime || Glide != null) && AirJump != null && AirJump()) { _jumpPressedTime = -10f; return; }
             _jumpPressedTime = Time.time;

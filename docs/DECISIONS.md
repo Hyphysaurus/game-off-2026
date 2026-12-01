@@ -5734,4 +5734,13 @@
   front hall" at (85, -158.4, 0) (19 stars on the branch). Not done: the window opening from inside (it would end the
   game at its sill: the ending needs his redesign first), the back gate (nothing past it yet). `Debug/StarGatesLander.cs`.
   **NOT PLAYED.** Merge into main only after he plays it.
+- **30 Nov 2026 22:2x: star gates (D-0322) landed on main** by Land Star Gates, headless (his editor closed): Gate_Kitchen
+  opens at 6 stars (star 'kitchen-raid' at x 600), Gate_EntryS + Gate_EntryE at 10 (star 'front-hall' at x 85, z 0).
+  Then a scripted headless player run (a temporary probe, removed after; his PlayerPrefs exported before and restored
+  byte for byte after): 23 checks, 0 failing: the body picker's flag, RopeBody / WallKick / FlatBody on the player, the
+  heist (held before, starts at the mouth, 8.6 s, grey after, remembered), E takes the launcher at its stand, blast
+  knock-outs go floppy, fly and pop (3 of 3; HallSoldier, 120 health, survives one grenade at 38), walking east on the
+  backrest enters FlatZone_CouchRun (D-0348 confirmed), the paper flip (10 % depth at its thinnest), a rope ride (lean
+  34 degrees, legs 42, Space lets go, upright after), the wall kick (6.3 into the wall became 5.2 away and 4.9 up), the
+  tiers asset (5 families, every model), a tier II pistol wears Pistol3, 3 star gates. Not measured: how any of it looks.
 

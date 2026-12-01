@@ -74,10 +74,22 @@ namespace ShiftJam
             Tint();
         }
 
-        private void OnEnable() { if (zone != null && role == Role.Entrance) zone.Entered += Play; }
+        // D-0343, his "maybe the rifts should disappear when u go through it": the rift you came through closes behind you
+        // (the way in once you are inside, the way out once you are out) and opens again for the trip back.
+        private const float CloseSeconds = 0.35f, ReopenAfter = 1f, OpenSeconds = 0.5f;
+        private readonly List<(Transform part, Vector3 scale)> _parts = new List<(Transform, Vector3)>();
+        private float _open = 1f, _openTarget = 1f, _reopenAt = -1f;
+
+        private void OnEnable()
+        {
+            if (zone == null) return;
+            if (role == Role.Entrance) zone.Entered += Play;
+            zone.Entered += OnZoneEntered;
+            zone.Exited += OnZoneExited;
+        }
         private void OnDisable()
         {
-            if (zone != null) zone.Entered -= Play;
+            if (zone != null) { zone.Entered -= Play; zone.Entered -= OnZoneEntered; zone.Exited -= OnZoneExited; }
             if (_flashing) { _flashing = false; Calm(); }
         }
 
@@ -172,6 +184,33 @@ namespace ShiftJam
                 r.SetPropertyBlock(_block);
             }
             if (flashLight != null) flashLight.intensity = lightIntensity * k;
+        }
+
+        /// <summary>D-0343: inside, the way in closes; out again, it reopens a moment later. The way out does the opposite.</summary>
+        private void OnZoneEntered() { if (role == Role.Entrance) Close(); else Reopen(0f); }
+        private void OnZoneExited() { if (role == Role.Exit) Close(); else Reopen(ReopenAfter); }
+
+        private void Close() { Parts(); _openTarget = 0f; _reopenAt = -1f; }
+        private void Reopen(float after) { Parts(); _reopenAt = Time.time + after; }
+
+        /// <summary>The drawn parts (every child with a renderer), with their own sizes, read once.</summary>
+        private void Parts()
+        {
+            if (_parts.Count > 0) return;
+            foreach (Transform t in transform)
+                if (t.GetComponentInChildren<Renderer>(true) != null) _parts.Add((t, t.localScale));
+        }
+
+        /// <summary>D-0343: the rift shrinking shut (a little pop over its size first) or growing open again.</summary>
+        private void LateUpdate()
+        {
+            if (_reopenAt >= 0f && Time.time >= _reopenAt) { _openTarget = 1f; _reopenAt = -1f; }
+            if (Mathf.Approximately(_open, _openTarget) || _parts.Count == 0) return;
+            float step = Time.deltaTime / (_openTarget < _open ? CloseSeconds : OpenSeconds);
+            _open = Mathf.MoveTowards(_open, _openTarget, step);
+            // closing: swells to 1.15 at first, then shrinks to nothing; opening: grows back with a small overshoot
+            float shown = _openTarget < 0.5f ? Mathf.Sin(_open * Mathf.PI * 0.5f) * (1f + 0.15f * Mathf.Sin(_open * Mathf.PI)) : 1f - Mathf.Pow(1f - _open, 3f) + 0.08f * Mathf.Sin(_open * Mathf.PI);
+            foreach (var (part, scale) in _parts) if (part != null) part.localScale = scale * Mathf.Max(0f, shown);
         }
 
         /// <summary>Back to calm: the drawing's own colours, the light off.</summary>

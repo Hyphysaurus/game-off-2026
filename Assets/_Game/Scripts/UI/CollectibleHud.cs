@@ -30,7 +30,7 @@ namespace ShiftJam
         private RectTransform _chip, _textRt;
         private TextMeshProUGUI _text;
         private bool _pixel;
-        private int _shownGot = -1, _shownTotal = -1, _shownPurse = -1;
+        private int _shownGot = -1, _shownTotal = -1, _shownPurse = -1, _shownState = -1;
         private string _shownFormat;
         private float _popAt = -10f, _showUntil = -10f;
 
@@ -81,11 +81,17 @@ namespace ShiftJam
             _group.alpha = Mathf.MoveTowards(_group.alpha, target, Time.unscaledDeltaTime * FadeSpeed);
             if (_group.alpha <= 0f) return;
 
-            int got = Collectible.CollectedCount, total = Collectible.Count, purse = CoinWallet.Amount;
-            if (got != _shownGot || total != _shownTotal || purse != _shownPurse || s.counterFormat != _shownFormat)
+            // D-0341: toy coins {0}/{1}, the purse {2}, life-size gems {3}/{4}; the kind this size cannot take is dimmed ({5}, {6})
+            int got = Collectible.CoinsGot, total = Collectible.CoinsTotal, purse = CoinWallet.Amount;
+            int gems = Collectible.GemsGot, gemTotal = Collectible.GemsTotal;
+            bool kid = Collectible.PlayerSizeShare >= 0.5f;
+            int state = got * 31 + gems * 7 + (kid ? 1 : 0) + gemTotal * 131;
+            if (got != _shownGot || total != _shownTotal || purse != _shownPurse || state != _shownState || s.counterFormat != _shownFormat)
             {
-                _shownGot = got; _shownTotal = total; _shownPurse = purse; _shownFormat = s.counterFormat;
-                _text.text = Objectives.Format(s.counterFormat.Replace("{2}", CoinWallet.Amount.ToString()), got, total);   // D-0317: {2} the purse
+                _shownGot = got; _shownTotal = total; _shownPurse = purse; _shownState = state; _shownFormat = s.counterFormat;
+                string words = s.counterFormat.Replace("{2}", purse.ToString()).Replace("{3}", gems.ToString()).Replace("{4}", gemTotal.ToString())
+                    .Replace("{5}", kid ? "<alpha=#66>" : "<alpha=#FF>").Replace("{6}", kid ? "<alpha=#FF>" : "<alpha=#66>");
+                _text.text = Objectives.Format(words, got, total);
                 Layout();
             }
 

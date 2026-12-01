@@ -29,7 +29,7 @@ namespace ShiftJam
         private const string RootName = "Couch Run (D-0338)";
         private const string TrailPrefix = "bp_couch";
         private const string Stadium = "Assets/_Imports/ithappy/Battle_Stadium/Prefabs/";
-        private const float Top = -113f, Seat = -133f, LaneZ = -142f, LaneX = 150f;   // the backrest's top, the seat, the lane
+        private const float Top = -113f, Seat = -133f, LaneZ = -142f, LaneX = 168f;   // the backrest's top, the seat, the lane (D-0342: the run starts at x 165, so the bounce at x 152 lands the toy before its entrance)
 
         [MenuItem("Shift Jam/Build Up/Land Couch Run (D-0338..D-0340)")]
         public static void Land()
@@ -58,7 +58,7 @@ namespace ShiftJam
 
             // ---------------------------------------------------------------- D-0339 up the backrest
             var bounce = Child(root, "Seat bounce (D-0339)");
-            GameObject pad = Place(Stadium + "Inflatable/platform_002.prefab", bounce, new Vector3(160f, Seat, -149f), 7f, log);
+            GameObject pad = Place(Stadium + "Inflatable/platform_002.prefab", bounce, new Vector3(152f, Seat, -149f), 7f, log);
             if (pad != null)
             {
                 Bounds pb = Box(pad.transform);

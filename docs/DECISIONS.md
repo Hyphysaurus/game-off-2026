@@ -5604,3 +5604,26 @@
   is the gentlest (pace 0.93, 0.95) and starts 6 ahead, so there is someone to catch at once; GREEN (0.97) is the one
   to beat. Every number on `Resources/StairwayRivals`. **NOT PLAYED.**
   - Landed 30 Nov 20:xx in his open editor: 66 pieces, road half width 4.17 (two abreast fits), race path 788 points, 0 off the road; grid: pole at (190, -158.5, -102), YELLOW / PINK 6 ahead, GREEN 12; star retitled "Stairway race". **NOT PLAYED.**
+- **D-0341 (30 Nov 2026, 21:xx) Toy coins and life-size gems: two collections.** His "we should have SEPARATE breadcrumbs for
+  LIFE SIZE MODE and TOY MODE. so that you cant just collect them all at once" + his picks (blue gem; worth 5). A trail
+  whose pieces are Life Size From (4) or bigger is gems (the kid's 8 and 12 trails: bedroom_kid, playroom_kid, the four
+  garden trails), the rest toy coins. `Collectible`: a gem is collected only at kid size, a coin only at toy size, neither
+  mid-shift; the other size's pieces stay still, at Ghost Scale (0.7), without glow. Gems wear Battle Stadium's
+  diamond_001 (`CollectibleSettings.gemModel`) tinted Gem Tint (0.35, 0.75, 1) with a glow. HUD chip: coins found/total,
+  then gems found/total in blue, the kind this size cannot take dimmed (`counterFormat` "{5}{0}/{1}  <color=#6FD0FF>{6}{3}/{4}</color>").
+  Purse: coins + gems x Gem Value (5) + bonus - spent. `Debug/GemsLander.cs`. Off switch: Split By Size. **NOT PLAYED.**
+- **D-0342 (30 Nov 2026, 21:xx) The couch run starts where you land.** His "i cant go through the rift": the run takes a
+  player only through its entrance, moving along it, and the bounce dropped the toy past the entrance with no way round.
+  The run moved 18 east (lane x 168: entrance 165, exit 230) and the bounce to x 152, west of the entrance. **NOT PLAYED.**
+- **D-0343 (30 Nov 2026, 21:xx) Rifts close behind you.** His "maybe the rifts should dissapear when u go through it":
+  `FlatGate` listens to its zone: the way in shrinks shut (a little swell first, 0.35 s) once you are held, and opens again
+  1 s after you leave; the way out shuts once you are out and opens again when you next enter. Only the drawing shrinks; the
+  trigger stays. **NOT PLAYED.**
+- **D-0333 follow-up (30 Nov 2026, 21:xx) The fan is only its head, flat on the floor.** His "fan orientation still needs
+  fixing": a render showed the tipped desk fan's base standing on its edge beside the head, held out on its neck.
+  FanOrientLander now shows only the head (the blades and their cap; the base and neck renderers and colliders off), set on
+  the floor facing up, centred over the column (checked by a render: the motor pod on its round end, the blades flat on
+  top). Piece + 3 fans in Greybox. Also: the star toast shows the star's title with "Star {0} of {1}" (ObjectiveSet
+  starToast, starToastTitle on), his "i do wanna see the title and number of each star on its toast BUT dont have it block
+  the screen" (the small top toast). **NOT PLAYED.**
+

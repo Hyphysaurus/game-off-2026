@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ObjectiveSet
   on: 1
   goal: Figure out what happened
-  starToast: SHINY!
-  starToastTitle: 0
+  starToast: Star {0} of {1}
+  starToastTitle: 1
   counterFormat: '{0} / {1}'
   endCardFormat: '{0} of {1} gold stars'
   starSound: 8

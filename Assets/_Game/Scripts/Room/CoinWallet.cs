@@ -16,7 +16,7 @@ namespace ShiftJam
         /// <summary>Coins spent on this slot.</summary>
         public static int Spent => SaveGame.SumSeen(SaveGame.Slot, SpentPrefix);
         /// <summary>The purse now: collected + bonus - spent (never below 0).</summary>
-        public static int Amount => System.Math.Max(0, Collectible.CollectedCount + Bonus - Spent);
+        public static int Amount => System.Math.Max(0, Collectible.CoinsGot + Collectible.GemsGot * CollectibleSettings.Load().gemValue + Bonus - Spent);   // D-0341: a gem is worth Gem Value
 
         /// <summary>Takes <paramref name="coins"/> from the purse when it holds that many; false (nothing taken) else.</summary>
         public static bool TrySpend(int coins)

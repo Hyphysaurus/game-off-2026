@@ -89,6 +89,22 @@ namespace ShiftJam
         [Tooltip("The counter's words: {0} the coins collected, {1} all the coins in the scene, {2} the coins in the purse (collected + bonus - spent, D-0317).")]
         public string counterFormat = "{0} / {1}";
 
+        [Header("Toy coins and life-size gems (D-0341)")]
+        [Tooltip("His \"we should have SEPARATE breadcrumbs for LIFE SIZE MODE and TOY MODE\": on, a trail at Life Size From or bigger is GEMS, collected only at kid size; smaller trails are COINS, collected only at toy size (mid-shift, neither). The other size's pieces show still, smaller and without their glow. Off: one kind, any size collects.")]
+        public bool splitBySize = true;
+        [Min(0.1f), Tooltip("A trail whose pieces are at least this big (world units) is a life-size gem trail (the kid's trails are 8 and 12, the toy's 1.2 and 1.5).")]
+        public float lifeSizeFrom = 4f;
+        [Tooltip("The gem's model (Battle Stadium's diamond). Empty: the coin's model, turned to stand on a corner.")]
+        public GameObject gemModel;
+        [Tooltip("The gem's colour.")]
+        public Color gemTint = new Color(0.35f, 0.75f, 1f, 1f);
+        [Min(0f), Tooltip("How much a gem glows (its colour times this).")]
+        public float gemGlow = 0.6f;
+        [Min(0), Tooltip("What one gem is worth in the purse (the claw machine's tries cost coins).")]
+        public int gemValue = 5;
+        [Range(0.2f, 1f), Tooltip("The other size's pieces shrink to this share of their size (they stay where they are, still, without glow).")]
+        public float ghostScale = 0.7f;
+
         [Header("Coins from broken toys (D-0317)")]
         [Tooltip("A toy broken for the first time on a save slot gives coins: they burst out, then fly to the player. Off = none.")]
         public bool breakCoins = true;

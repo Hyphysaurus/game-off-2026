@@ -198,8 +198,8 @@ MonoBehaviour:
   - name: bp_couch_run
     zone: Downstairs
     waypoints:
-    - 152,-112,-142
-    - 212,-112,-142
+    - 170,-112,-142
+    - 230,-112,-142
     perSegment: 12
     lift: 1.2
     size: 1.2

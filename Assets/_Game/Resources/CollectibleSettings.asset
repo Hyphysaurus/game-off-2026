@@ -42,7 +42,14 @@ MonoBehaviour:
   burstGravityPerSize: 0.08
   hudAlways: 1
   hudShowSeconds: 4
-  counterFormat: '{2}'
+  counterFormat: '{5}{0}/{1}  <color=#6FD0FF>{6}{3}/{4}</color>'
+  splitBySize: 1
+  lifeSizeFrom: 4
+  gemModel: {fileID: 4314047030730730727, guid: bbd85c9de9962d643a684dc49108c916, type: 3}
+  gemTint: {r: 0.35, g: 0.75, b: 1, a: 1}
+  gemGlow: 0.6
+  gemValue: 5
+  ghostScale: 0.7
   breakCoins: 1
   coinsPerBreak: 3
   bonusShare: 0.25

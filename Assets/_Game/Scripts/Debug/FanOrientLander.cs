@@ -34,6 +34,7 @@ namespace ShiftJam
             if (fan == null) { Debug.LogWarning("[FanOrient] NOT: no Fan in the piece"); PrefabUtility.UnloadPrefabContents(root); return; }
             Lay(fan, root.transform, log);
             Quaternion rot = fan.localRotation; Vector3 pos = fan.localPosition;
+            var shown = new System.Collections.Generic.HashSet<string>(fan.GetComponentsInChildren<Renderer>(true).Where(r => r.enabled).Select(r => r.name));
             PrefabUtility.SaveAsPrefabAsset(root, Piece);
             PrefabUtility.UnloadPrefabContents(root);
 
@@ -45,6 +46,8 @@ namespace ShiftJam
                 Transform f = pieceRoot != null ? pieceRoot.Find("Fan") : null;
                 if (f == null) continue;
                 f.localRotation = rot; f.localPosition = pos;
+                Renderer[] mine = f.GetComponentsInChildren<Renderer>(true);
+                foreach (Renderer r in mine) r.enabled = shown.Contains(r.name);
                 EditorUtility.SetDirty(f);
                 n++;
             }
@@ -85,6 +88,17 @@ namespace ShiftJam
                 if (score < bestScore) { bestScore = score; bestTurn = fan.localRotation; }
             }
             fan.localRotation = bestTurn;
+            // D-0333 follow-up (his "fan orientation still needs fixing"; the render showed the desk fan's base standing on its
+            // edge beside the head, held out on its neck): only the head is shown, set flat on the floor facing up. The base
+            // and neck (every renderer that is not the blades or the blades' cap) are hidden; their colliders too.
+            Renderer cap = rs.Where(r => r != blades && r.name.Contains("Cap")).OrderByDescending(r => r.bounds.size.magnitude).FirstOrDefault();
+            foreach (Renderer r in rs)
+            {
+                bool head = r == blades || r == cap;
+                r.enabled = head;
+                foreach (Collider c in r.GetComponents<Collider>()) c.enabled = head;
+            }
+            rs = rs.Where(r => r.enabled).ToArray();
             Bounds w = Whole(rs);
             Vector3 floor = piece.position;
             fan.position += new Vector3(floor.x - w.center.x, floor.y - w.min.y, floor.z - w.center.z);

@@ -60,9 +60,14 @@ namespace ShiftJam
         private static readonly int MainTexId = Shader.PropertyToID("_MainTex");
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
         private const string SparkMaterial = "FX/BoxDust";   // the dust puff's see-through material (as DriftCues)
 
         private string _id;
+        private bool _gem;                // D-0341: a life-size gem (only the kid collects it); else a toy coin
+        private bool _ghost;              // D-0341: shown as out of reach at this size (still, smaller, no glow)
+        private Renderer[] _looks;
+        private MaterialPropertyBlock _block;
         private Transform _pivot;    // spins and bobs; holds the model
         private bool _collected, _flying;
         private float _flyT, _phase;
@@ -73,6 +78,15 @@ namespace ShiftJam
 
         /// <summary>Coins in the loaded scenes.</summary>
         public static int Count => All.Count;
+
+        /// <summary>D-0341: toy coins and life-size gems, each kind's collected and total in the loaded scenes.</summary>
+        public static int CoinsGot { get { int n = 0; foreach (Collectible c in All) if (!c._gem && c._collected) n++; return n; } }
+        public static int CoinsTotal { get { int n = 0; foreach (Collectible c in All) if (!c._gem) n++; return n; } }
+        public static int GemsGot { get { int n = 0; foreach (Collectible c in All) if (c._gem && c._collected) n++; return n; } }
+        public static int GemsTotal { get { int n = 0; foreach (Collectible c in All) if (c._gem) n++; return n; } }
+
+        /// <summary>D-0341: 0 at toy size, 1 at kid size, in between mid-shift (the HUD dims the kind it cannot take).</summary>
+        public static float PlayerSizeShare => _sizeShare;
 
         /// <summary>Of those, the ones collected on this save slot.</summary>
         public static int CollectedCount
@@ -114,7 +128,26 @@ namespace ShiftJam
             _pivot = new GameObject("Pivot").transform;
             _pivot.gameObject.layer = gameObject.layer;
             _pivot.SetParent(transform, false);
+            _gem = s.splitBySize && size >= s.lifeSizeFrom;   // D-0341
             BuildModel(s);
+            _looks = _pivot.GetComponentsInChildren<Renderer>(true);
+            if (_gem) Tint(s, false);
+        }
+
+        /// <summary>D-0341: a gem wears its blue; a ghost (the other size's piece) loses its glow.</summary>
+        private void Tint(CollectibleSettings s, bool ghost)
+        {
+            if (_looks == null) return;
+            if (_block == null) _block = new MaterialPropertyBlock();
+            foreach (Renderer r in _looks)
+            {
+                if (r == null || r is ParticleSystemRenderer) continue;
+                r.GetPropertyBlock(_block);
+                if (_gem) { _block.SetColor(BaseColorId, s.gemTint); _block.SetColor(ColorId, s.gemTint); }
+                _block.SetColor(EmissionId, ghost ? Color.black : (_gem ? s.gemTint * s.gemGlow : Color.black));
+                if (!ghost && !_gem) { r.SetPropertyBlock(null); continue; }   // a coin in reach: its own toned look
+                r.SetPropertyBlock(_block);
+            }
         }
 
         private void OnEnable()
@@ -177,9 +210,14 @@ namespace ShiftJam
 
             // Idle: spin, and bob a little, each coin a step behind the one before it.
             float t = Time.time + _phase;
+            // D-0341: the other size's piece stays where it is, still and smaller, without its glow
+            bool reachable = !s.splitBySize || (_gem ? _sizeShare >= 0.99f : _sizeShare <= 0.01f);
+            bool ghost = s.splitBySize && (_gem ? _sizeShare < 0.5f : _sizeShare >= 0.5f);
+            if (ghost != _ghost) { _ghost = ghost; Tint(s, ghost); _pivot.localScale = Vector3.one * (ghost ? s.ghostScale : 1f); }
+            if (ghost) { _pivot.position = transform.position; return; }
             _pivot.localRotation = Quaternion.Euler(0f, t * s.spinDegrees, 0f);
             _pivot.position = transform.position + Vector3.up * (Mathf.Sin(t * Mathf.PI * 2f / s.bobSeconds) * s.bobShare * size);
-            if (!_canCollect || !_havePlayer) return;
+            if (!_canCollect || !_havePlayer || !reachable) return;
 
             float reach = Reach(_pivot.position) - size * 0.5f;
             if (reach <= Mathf.Lerp(s.toyPickup, s.kidPickup, _sizeShare)) Collect(s);
@@ -297,7 +335,8 @@ namespace ShiftJam
         private void BuildModel(CollectibleSettings s)
         {
             GameObject model;
-            if (s.model != null) model = Instantiate(s.model, _pivot);
+            GameObject source = _gem && s.gemModel != null ? s.gemModel : s.model;   // D-0341
+            if (source != null) model = Instantiate(source, _pivot);
             else
             {
                 if (!_warnedNoModel) { Debug.LogWarning("COINS CollectibleSettings has no Model: plain gold discs stand in. Run Shift Jam > Collectibles > Land Coins."); _warnedNoModel = true; }
@@ -316,7 +355,7 @@ namespace ShiftJam
             foreach (MonoBehaviour mb in model.GetComponentsInChildren<MonoBehaviour>(true)) { mb.enabled = false; Destroy(mb); }
             foreach (Collider c in model.GetComponentsInChildren<Collider>(true)) { c.enabled = false; Destroy(c); }
             foreach (Transform t in model.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = gameObject.layer;
-            if (s.model != null && s.toneDown) ToneDown(model, s);
+            if (source != null && !_gem && s.toneDown) ToneDown(model, s);
 
             Transform mt = model.transform;
             if (!Measure(mt, out Bounds b)) return;

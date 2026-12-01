@@ -73719,9 +73719,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.Lettering
   font: {fileID: 11400000, guid: 0b933f78b4e42544f820b51c5927e3ee, type: 2}
   material: {fileID: 2100000, guid: bfd6cd6bd2d4fa94787059cc4e76b28d, type: 2}
-  words: 'Too far to jump?
+  words: 'These boards creak...
 
-    Hold Shift to run, then jump'
+    Find all five letters and see what gives'
   width: 6.2999997
   height: 2.5500002
   depth: 0.12

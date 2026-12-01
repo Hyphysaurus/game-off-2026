@@ -91,7 +91,7 @@ namespace ShiftJam
             SinkTopBooks(r3.Find("UpStairs"), box.transform);   // no book top on the box's top (D-0100)
             float boxEnd = B(box).max.x;
             Log.AppendLine($"hallway: book stairs from {HallStairs} onto the {boxTop:F1} box, box ends at x {boxEnd:F1}{(boxEnd > 42f ? "  (OVER 42: the flat run before the sprint gap is short)" : "")}");
-            TapeSign("Sign1_Sprint", r3, new Vector3(HallSprint0 - 12f, 3.2f, zn - 0.15f), Vector3.back, "Too far to jump?\nHold <b>Shift</b> to run, then jump", 7f, 3f);
+            TapeSign("Sign1_Sprint", r3, new Vector3(HallSprint0 - 12f, 3.2f, zn - 0.15f), Vector3.back, "These boards creak...\nFind all five letters and see what gives", 7f, 3f);
             Checkpoint("CP_beforeSprint", r3, new Vector3(HallSprint0 - 6f, 2f, z), new Vector3(6f, 4f, w));
             Checkpoint("CP_afterSprint", r3, new Vector3(HallSprint1 + 6f, 2f, z), new Vector3(6f, 4f, w));
 

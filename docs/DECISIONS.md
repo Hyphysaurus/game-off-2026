@@ -5960,4 +5960,12 @@
   3 / 18). Why they stayed dark in v22 is NOT known (the same code lit all three in his 11:38 editor play; Player.log
   clean). His asks left for after the jam: crouch under the hurdle, a double jump, or a bounce pad there. v23 LIVE 13:19
   (build #2565799, 5 scenes 0 errors). **NOT PLAYED.**
+- **D-0388 (1 Dec 2026, 13:25..13:30) v24 and v25, the last minutes.** His play of v23: "we still have a giant ball
+  underneath here in bed, remove immediately" and, on the couch run, "lower these slightly or allow a double jump".
+  Greybox's YAML again (Unity closed, nothing tested). v24: Ball_01 under the bed moved to y -5000 (a prefab instance:
+  out of play, nothing else touched); LIVE 13:29 (build #2565868, 5 scenes 0 errors). v25: the couch run's steps, bridge
+  and landing lowered together (platform_001 x 184: -110 -> -112.2; platform_001 x 190: -107 -> -110; bridge_001 x 199:
+  -105.5 -> -107.8; platform_002 x 213: -107 -> -109.3), heights judged from his screenshot, not a measured jump. Asked
+  and NOT done (after the jam): crouch under / double jump / a bounce pad on the couch run, and a second flat zone with
+  ropes in the bedroom, at right angles to the book run. **NOT PLAYED.**
 

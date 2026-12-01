@@ -5934,4 +5934,15 @@
   (B) the nest's sleep line "The light got them all! And the book run by the window is open now!" (placeholder, his to
   rewrite); (C) three coins on the lamp ride book's top, parented to it so they ride (D-0328's floating book now reads as a
   ride; Land Coins alone leaves them where the book rests). **NOT PLAYED.**
+- **D-0384 (1 Dec 2026) A new reel, and Reddit cuts.** His "film a new demo reel, featuring new sections of the house such as
+  the outdoors and the couch run", "show some scenes featuring the other female character too", "make this reddit
+  forward". Shot lists docs/footage/reel-2026-12-01.json, reel-outdoors.json (the toy put outside first: the Dark Zones dim
+  by where the GAME camera is, the first outdoor take was near black) and reel-female.json (Body option on Female for the
+  take, put back). Cut with the best of the 26-29 Nov takes: D:\Videos\Shift Jam\demo-2026-12-01 (reel.mp4 68.5 s;
+  reddit-16x9.mp4 and reddit-4x5.mp4, 33 s, captions burned in, the shift first). Silent. Caption words: placeholders.
+- **D-0385 (1 Dec 2026) Lit night-lights stay lit.** His "the night lamps need to stay lit once lit up". MonsterNest.Read
+  ran on every SaveGame.Changed (any coin, star or tip) and showed every night-light dark while the nest was awake; a
+  light fills once, so it could never be lit again (his log: light 1 lit "1 of 3", light 3 lit, still "1 of 3"). Read now
+  does nothing unless the nest's own state is new (first read, another slot, asleep / awake changed). This was the cause of
+  D-0382's "reacting slightly but not turning on" too. **NOT PLAYED.**
 

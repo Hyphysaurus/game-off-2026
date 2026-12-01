@@ -58,9 +58,19 @@ namespace ShiftJam
         private void OnEnable() { if (!Live.Contains(this)) Live.Add(this); SaveGame.Changed += Read; Read(); }
         private void OnDisable() { Live.Remove(this); SaveGame.Changed -= Read; }
 
+        private bool _read, _readSaved;
+        private int _readSlot;
+
+        /// <summary>Its save mark read again. D-0385, his "the night lamps need to stay lit once lit up": SaveGame.Changed
+        /// is raised by every save mark (a coin, a star, a tip), and each one put the lit night-lights out again (his log:
+        /// light 1 lit, "1 of 3"; light 3 lit, still "1 of 3"), and a light fills only once. Now nothing is reset unless the
+        /// nest's own state is new: the first read, another save slot, or asleep / awake changed.</summary>
         private void Read()
         {
             bool saved = !string.IsNullOrEmpty(key) && SaveGame.Seen(SaveGame.Slot, key);
+            int slot = (int)SaveGame.Slot;
+            if (_read && slot == _readSlot && saved == _readSaved) return;
+            _read = true; _readSlot = slot; _readSaved = saved;
             _asleep = saved;
             _shrinkAt = -1f;
             if (look != null) { look.gameObject.SetActive(!saved); look.localScale = _lookScale; }

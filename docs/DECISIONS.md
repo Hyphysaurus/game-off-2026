@@ -5873,4 +5873,8 @@
   night-lights at (111, 2.6, -28), (76.5, 2.6, 21), (76.7, 2.6, -20.6), the brood Slime_1 / TurtleShell_2 / Slime_3 /
   BlueSlime_4, the star lamp moved onto the bed's top (98.8, 21.6, 0), the knock-out step reads "Light the three
   night-lights under the bed" (placeholder). **NOT PLAYED.**
+- **D-0374 (1 Dec 2026) More slimes in the hallway run; the trapdoor without a seam.** His "we should have some monster
+  slimes to defeat up there" and "trap door still looks kind of obvious": two more copies of the run's own Flat_Slime at x
+  105 and 185 (`Debug/HallSlimesLander.cs`); the trapdoor's doors overlap the floor's edges by 0.35 (no seam line). The
+  stray "unsaved" Greybox after a compile is a side effect, not his edits (his word): reloaded before landing. **NOT PLAYED.**
 

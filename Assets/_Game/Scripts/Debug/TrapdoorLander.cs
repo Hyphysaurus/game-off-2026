@@ -51,7 +51,7 @@ namespace ShiftJam
                 if (hole) gx1 = x;
             }
             if (float.IsNaN(gx0)) { Debug.LogWarning($"{Tag} NOT: no gap found at the lane between x 60 and 84"); return; }
-            gx0 -= 0.05f; gx1 += 0.05f;
+            gx0 -= 0.35f; gx1 += 0.35f;   // D-0374: the doors overlap the floor's edges, no seam line shows
             float mid = (gx0 + gx1) * 0.5f;
             float gz0 = LaneZ, gz1 = LaneZ;
             for (float z = LaneZ; z >= LaneZ - 30f; z -= 0.1f) { if (Hole(mid, z)) gz0 = z; else break; }

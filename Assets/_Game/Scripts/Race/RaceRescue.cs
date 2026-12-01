@@ -109,7 +109,10 @@ namespace ShiftJam
             {
                 RaceLoop line = RaceField.Line;
                 Transform gate = line != null ? line.LastPassed : null;
-                distance = (gate != null ? path.Nearest(gate.position) : path.LineDistance) + _settings.rescueAhead * s;
+                // a race with no line of laps and gates (the Stairway Run's rivals, D-0335: one way, no short cut to
+                // guard against): back where it had got to on the road, not back at the start
+                if (line == null) distance = r.Distance;
+                else distance = (gate != null ? path.Nearest(gate.position) : path.LineDistance) + _settings.rescueAhead * s;
             }
             path.Sample(distance, out Vector3 road, out Vector3 up, out Vector3 forward);
             Vector3 right = Vector3.Cross(up, forward);

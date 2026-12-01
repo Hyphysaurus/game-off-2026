@@ -5546,4 +5546,61 @@
   ceiling -97, Always Cut cleared; its books and letters taken out); course: wall_001 hurdle, two platform_001 steps,
   bridge_001, two ropes (copies of Rope_Hall2/3), platform_002 landing, a lift (the bedside shuttle copy, 7 up every 2.2
   s), box_001; 13 coins; star 'couch-run' by its exit. 21 stars on main. **NOT PLAYED.**
+- **D-0335 (30 Nov 2026, 18:xx) Rivals on the Stairway Run.** His "the race up should have a competitor racer in a widened
+  track or at least a few competitors". Three rival cars (YELLOW CyberCar05, PINK CyberCar01, GREEN CyberCar09; names,
+  pieces and characters on `Resources/StairwayRivals`) wait on a start grid on the living-room straight, just ahead of
+  the parked bottom car: two abreast at 6 ahead, one at 12. They drive the Raceway's way (`RivalDriver`, `RivalLane`,
+  the Raceway's `Resources/Rivals` for everything but the rubber band and the rail margin) along a `RacePath` baked
+  from the track's own 66 pieces (straights read from their mesh, the 45 degree corners along `TrackBender.Bend` at the
+  Expressway's radius 35, 24 of run-out on the hallway floor past the finish so a finished rival never aims back at the
+  start). Their seats are switched off (not for taking).
+  - **Not widened.** The track is the Expressway's piece at x2.5; the Expressway builder's own note says that lane is
+    "about four cars wide" (a Cyber car is 2.1 wide). The lander measures the road (`TrackBender.Measure`) and logs it;
+    two abreast needs a road half of 3.4 or more, else the rivals line up in single file. New wider pieces would have
+    to be re-laid through the stairs' sticky climb and the tunnel (D-0282's band, D-0284's clear boxes): not cheap,
+    not safe, not needed.
+  - **Never blocking the player:** the rivals pass through the player's car (Physics.IgnoreCollision on whatever car
+    he drives, `Ghost Player`, on by default), and still steer round it (`RivalLane`). Rivals bump each other for real.
+    The rail margin is 1.6 here (the Raceway's 2.5 would leave no room on this narrower road).
+  - Found on the way: `StairwayClimbed` (the tunnel-top trigger that unlocks the top car) counted ANY driven car, so a
+    rival coming out first would have unlocked it. Now only the car this PC's player drives counts (`RaceTouch.IsDriven`).
+  - Rivals take boost arrows and repair hearts like the player (as on the Raceway).
+  - Built by `Debug/StairwayRivalsLander.cs` (Shift Jam > House > Land Stairway Rivals (D-0335); batch
+    `-executeMethod ShiftJam.StairwayRivalsLander.Land`), everything under StairwayRun (D-0265)/Stairway Rivals (D-0335),
+    replaced whole each run. **NOT LANDED, NOT PLAYED.**
 
+- **D-0336 (30 Nov 2026, 18:xx) The race up, and its one star.** `Race/StairwayRivals.cs`.
+  - **The start:** a standing start at the line (the bottom car's nose, a chequered strip across the road). The
+    player's car standing on the grid (from the track's start to 3 past the line, slower than Arm Speed 4 for 0.4 s;
+    getting into the parked car counts) arms the race: every car lined up (the player on the pole; a car already there,
+    the bottom car when he came down in the top one, is moved back a place), held, 3-2-1, and at GO the clock and the
+    field start together. A rolling "cross the line" start (D-0319's) could not have a countdown, and the parked car
+    sits 10 past D-0319's start box (round OnRamp_0) facing up the track: the time trial could only be started by
+    reversing onto the ramp (found on the way; still true with the rivals off).
+  - **The HUD:** nothing new in `DrivingHud`. The race runs through `RaceField` and `RaceState` like the Raceway's, so the
+    existing `RaceHud` shows the place (2/4), the 3-2-1 and GO!, the time, the "STUCK? HOLD R" recovery and the results
+    card. `RaceRescue` now puts the player back where he had got to when a race has no lap line (it used to send him to
+    the start); the Raceway (always a line) is unchanged. A spare `RaceRescue` on the root is used only if the
+    Raceway's is not awake.
+  - **The star:** ONE star for the run, the same id `stairway-sprint`, renamed "Stairway race" on ObjectiveSet (only
+    over the old "Stairway sprint"). With the rivals on: home FIRST earns it (`Star For First`; the 36 s rule is dropped:
+    it was a guess, and with a rubber band the place is the real test; first-or-under-time would hand the star to a
+    loser). `StairwayTimer` stands down while the rivals are on (`StairwayRivals.TakesOver`), so nothing else can award
+    it. With the rivals off (`StairwayRivalSettings` > On) the rival cars are hidden and the run is D-0319's time
+    trial again. Home later: a toast "2nd place, 38.4 s. Back to the start line for another go!"; the rivals stop where
+    they finish and go back on the grid once he is 45 from them and their slots; standing on the grid again races again.
+    Leaving the car, Build Mode, F9 or another race calls it off ("Race off..." toast).
+  - **Other stars checked:** 'raceway' needs RaceWon in scene "Raceway" (the Raceway's line sets that); this race reports
+    "Greybox", as D-0319's timer did: no star. 'sill' ("Out in the garden": CP_landing or zone 'garden'): nothing here
+    claims a checkpoint (`Checkpoint` takes the player on foot only), touches zone code, or moves a car off the track
+    (the rescue puts cars back on the RacePath, inside the house).
+  - Same as D-0319 before it: any RaceState finish lets the Raceway podium fire its rockets (far away, unseen).
+  - **NOT PLAYED.**
+
+- **D-0337 (30 Nov 2026, 18:xx) The race's feel.** Countdown 3-2-1 on race_gate (pitch 0.9), GO on race_start; home first
+  race_finish, else race_lap; a high race_gate blip each time the player moves UP a place. The rivals' engines are the
+  car's own (ArcadeCar plays its engine while it has a driver; silent once they stop). Rubber band of its own: full
+  pull at 60 along the road, a rival ahead eases 18%, one behind pushes 10% (the Raceway: 150, 10%, 6%). The front row
+  is the gentlest (pace 0.93, 0.95) and starts 6 ahead, so there is someone to catch at once; GREEN (0.97) is the one
+  to beat. Every number on `Resources/StairwayRivals`. **NOT PLAYED.**
+  - Landed 30 Nov 20:xx in his open editor: 66 pieces, road half width 4.17 (two abreast fits), race path 788 points, 0 off the road; grid: pole at (190, -158.5, -102), YELLOW / PINK 6 ahead, GREEN 12; star retitled "Stairway race". **NOT PLAYED.**

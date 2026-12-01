@@ -8,6 +8,9 @@ namespace ShiftJam
     /// and the total); crossing the finish line (Finish box) ends it. Under Target Seconds: the gold star Star Id
     /// (awarded in code, as the bedside books' is) and a toast with the time; over it: a toast with the time and the
     /// target. Leaving the car, or another race starting, drops the run. Placed by Shift Jam > Build Up > Land (D-0317..).
+    /// D-0336: while the Stairway Run has its rivals (StairwayRivals.TakesOver: placed and switched on), this stands down
+    /// and the race with rivals runs the run and awards the same star (one star for the run). With the rivals off
+    /// (StairwayRivalSettings > On) this is the time trial again.
     /// </summary>
     public sealed class StairwayTimer : MonoBehaviour
     {
@@ -31,6 +34,11 @@ namespace ShiftJam
         private void Update()
         {
             if (start == null || finish == null || NetSession.InParty) return;
+            if (StairwayRivals.TakesOver)
+            {
+                if (_mine) { _mine = false; if (RaceState.Running && RaceField.Now == RaceField.Stage.None) RaceState.Stop(); }   // switched over mid-run
+                return;
+            }
             Transform car = Driving.Vehicle;
             if (_mine)
             {

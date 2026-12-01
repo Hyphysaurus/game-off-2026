@@ -333,7 +333,7 @@ MonoBehaviour:
     room: Hallway
     doneWhen: []
   - id: stairway-sprint
-    title: Stairway sprint
+    title: Stairway race
     room: Downstairs
     doneWhen: []
   - id: claw-summit

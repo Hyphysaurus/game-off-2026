@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a6c0568784df384492cf4cf374a1dd4, type: 3}
+  m_Name: StairwayRivals
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StairwayRivalSettings
+  on: 1
+  pieces:
+  - CyberCar05
+  - CyberCar01
+  - CyberCar09
+  names:
+  - YELLOW
+  - PINK
+  - GREEN
+  rivals:
+  - pace: 0.93
+    cornerPace: 0.95
+    lane: -0.5
+    nitroFrom: 0.45
+  - pace: 0.95
+    cornerPace: 0.97
+    lane: 0.5
+    nitroFrom: 0.35
+  - pace: 0.97
+    cornerPace: 1
+    lane: 0
+    nitroFrom: 0.3
+  wallMargin: 1.6
+  rubberBand: 1
+  rubberDistance: 60
+  rubberEase: 0.18
+  rubberPush: 0.1
+  ghostPlayer: 1
+  armSpeed: 4
+  armSeconds: 0.4
+  lineUpSeconds: 0.8
+  counts: 3
+  countSeconds: 0.9
+  countClip: {fileID: 8300000, guid: 3fa5bc99a5161c94e9e6285177c4f46b, type: 3}
+  goClip: {fileID: 8300000, guid: eae6ee55898f3b34db05a6e3e451d45a, type: 3}
+  winClip: {fileID: 8300000, guid: f4650137877a019459370100533cd239, type: 3}
+  loseClip: {fileID: 8300000, guid: 2925643c075a07f40836580372f1eb27, type: 3}
+  passClip: {fileID: 8300000, guid: 3fa5bc99a5161c94e9e6285177c4f46b, type: 3}
+  volume: 0.7
+  countPitch: 0.9
+  goPitch: 1.15
+  passPitch: 1.6
+  passVolume: 0.35
+  starForFirst: 1
+  targetSeconds: 36
+  resultsSeconds: 7
+  homeDistance: 45
+  starTitle: Stairway race
+  winWords: 1st up the stairs! {0:0.0} s
+  loseWords: '{0} place, {1:0.0} s. Back to the start line for another go!'
+  abandonWords: Race off. Back to the start line to race again

@@ -15486,6 +15486,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4903115723774911960, guid: 5852d4d5bc9c9f343895bade28234593, type: 3}
   m_PrefabInstance: {fileID: 81744756}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &81764697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 81764698}
+  m_Layer: 0
+  m_Name: StartLine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &81764698
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81764697}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 190, y: -158.5024, z: -99.50001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 556930513}
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &81840134
 GameObject:
   m_ObjectHideFlags: 0
@@ -29156,6 +29188,7 @@ GameObject:
   m_Component:
   - component: {fileID: 138829003}
   - component: {fileID: 138829004}
+  - component: {fileID: 138829005}
   m_Layer: 0
   m_Name: StarLight
   m_TagString: Untagged
@@ -29243,6 +29276,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &138829005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138829002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &139302387
 GameObject:
   m_ObjectHideFlags: 0
@@ -81746,6 +81808,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3634490096045016288, guid: 7a100c7d7d8dc3b47a440976638bc55c, type: 3}
   m_PrefabInstance: {fileID: 361977775}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &362953264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 362953265}
+  m_Layer: 0
+  m_Name: Slot1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &362953265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362953264}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 188.3, y: -158.51239, z: -96}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &364234077
 GameObject:
   m_ObjectHideFlags: 0
@@ -110661,6 +110754,7 @@ GameObject:
   m_Component:
   - component: {fileID: 454469626}
   - component: {fileID: 454469627}
+  - component: {fileID: 454469628}
   m_Layer: 0
   m_Name: StarLight
   m_TagString: Untagged
@@ -110748,6 +110842,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &454469628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454469625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &454510184
 GameObject:
   m_ObjectHideFlags: 0
@@ -114086,6 +114209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 474859657}
   - component: {fileID: 474859658}
+  - component: {fileID: 474859659}
   m_Layer: 0
   m_Name: Glint
   m_TagString: Untagged
@@ -114173,6 +114297,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &474859659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474859656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &475067025
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -116160,6 +116313,7 @@ GameObject:
   m_Component:
   - component: {fileID: 488520995}
   - component: {fileID: 488520996}
+  - component: {fileID: 488520997}
   m_Layer: 0
   m_Name: Glint
   m_TagString: Untagged
@@ -116247,6 +116401,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &488520997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488520994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &488626737
 GameObject:
   m_ObjectHideFlags: 0
@@ -127625,6 +127808,38 @@ MonoBehaviour:
   trail: hallway_run
   index: 17
   size: 1.5
+--- !u!1 &556930512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 556930513}
+  m_Layer: 0
+  m_Name: Turn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &556930513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556930512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7402907604021537645}
+  m_Father: {fileID: 81764698}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &556956279
 GameObject:
   m_ObjectHideFlags: 0
@@ -141343,6 +141558,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5386681439893192499, guid: ba25351719974f7478500c06196de010, type: 3}
   m_PrefabInstance: {fileID: 602471691}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &604977140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 604977141}
+  m_Layer: 0
+  m_Name: Slot2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &604977141
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604977140}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 191.7, y: -158.51239, z: -96}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &605765204
 GameObject:
   m_ObjectHideFlags: 0
@@ -143555,6 +143801,91 @@ MonoBehaviour:
   onDied:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &618525401
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 618525402}
+  - component: {fileID: 618525404}
+  - component: {fileID: 618525403}
+  m_Layer: 0
+  m_Name: Stairway Rivals (D-0335)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &618525402
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618525401}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1022294741}
+  - {fileID: 949564494}
+  - {fileID: 1702109057}
+  - {fileID: 1812890805}
+  - {fileID: 362953265}
+  - {fileID: 604977141}
+  - {fileID: 1113154897}
+  - {fileID: 81764698}
+  - {fileID: 1679839766}
+  m_Father: {fileID: 1259689527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &618525403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618525401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbc205d2a4183f242bb3c1b876b78706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StairwayRivals
+  path: {fileID: 1022294742}
+  rivals:
+  - {fileID: 1464750281}
+  - {fileID: 1853187151}
+  - {fileID: 1848487252}
+  slots:
+  - {fileID: 362953265}
+  - {fileID: 604977141}
+  - {fileID: 1113154897}
+  names:
+  - YELLOW
+  - PINK
+  - GREEN
+  pole: {fileID: 949564494}
+  poleBack: {fileID: 1702109057}
+  finishAt: 1550.5137
+  spareRescue: {fileID: 618525404}
+  starId: stairway-sprint
+  playerName: YOU
+--- !u!114 &618525404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618525401}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a31a0d923fdacc4aa3c40932f5a13e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.RaceRescue
 --- !u!1 &619468878
 GameObject:
   m_ObjectHideFlags: 0
@@ -148297,6 +148628,7 @@ GameObject:
   m_Component:
   - component: {fileID: 648711227}
   - component: {fileID: 648711226}
+  - component: {fileID: 648711228}
   m_Layer: 0
   m_Name: CornerLamp
   m_TagString: Untagged
@@ -148384,6 +148716,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 89526872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &648711228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648711225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &649501543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162990,6 +163351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 693427257}
   - component: {fileID: 693427258}
+  - component: {fileID: 693427259}
   m_Layer: 0
   m_Name: Glint
   m_TagString: Untagged
@@ -163077,6 +163439,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &693427259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693427256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &693740687
 GameObject:
   m_ObjectHideFlags: 0
@@ -226958,6 +227349,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5414429, y: 0.8, z: 10}
   m_Center: {x: -1.9393616, y: 0.4, z: -5}
+--- !u!1 &949564493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 949564494}
+  m_Layer: 0
+  m_Name: Pole
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &949564494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949564493}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 190, y: -158.51239, z: -102}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &950004843
 GameObject:
   m_ObjectHideFlags: 0
@@ -239836,6 +240258,3208 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1022294740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1022294741}
+  - component: {fileID: 1022294742}
+  m_Layer: 0
+  m_Name: RacePath
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1022294741
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022294740}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1022294742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022294740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ceeab1ee82f40b45931208edead5540, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.RacePath
+  points:
+  - {x: 190, y: -159.99, z: -118}
+  - {x: 190, y: -159.50398, z: -116.05928}
+  - {x: 190, y: -159.01794, z: -114.11856}
+  - {x: 190, y: -158.5324, z: -112.17779}
+  - {x: 190, y: -158.5324, z: -110.17713}
+  - {x: 190, y: -158.5324, z: -108.17648}
+  - {x: 190, y: -158.5324, z: -106.17583}
+  - {x: 190, y: -158.5324, z: -104.17517}
+  - {x: 190, y: -158.5324, z: -102.17452}
+  - {x: 190, y: -158.5324, z: -100.173874}
+  - {x: 190, y: -158.5324, z: -98.17322}
+  - {x: 190, y: -158.5324, z: -96.17256}
+  - {x: 190, y: -158.5324, z: -94.17191}
+  - {x: 190, y: -158.5324, z: -92.17126}
+  - {x: 189.99985, y: -158.5324, z: -90.17061}
+  - {x: 189.93884, y: -158.5324, z: -88.17114}
+  - {x: 189.76581, y: -158.5324, z: -86.17843}
+  - {x: 189.48158, y: -158.5324, z: -84.19851}
+  - {x: 189.08685, y: -158.5324, z: -82.23745}
+  - {x: 188.57405, y: -158.5324, z: -80.30391}
+  - {x: 187.95395, y: -158.5324, z: -78.40225}
+  - {x: 187.22845, y: -158.5324, z: -76.53824}
+  - {x: 186.39915, y: -158.5324, z: -74.71784}
+  - {x: 185.46153, y: -158.5324, z: -72.95082}
+  - {x: 184.42664, y: -158.5324, z: -71.23915}
+  - {x: 183.29759, y: -158.5324, z: -69.588036}
+  - {x: 182.07698, y: -158.5324, z: -68.00321}
+  - {x: 180.76334, y: -158.5324, z: -66.49465}
+  - {x: 179.37975, y: -158.5324, z: -65.04976}
+  - {x: 178.02744, y: -158.5324, z: -63.57593}
+  - {x: 176.76082, y: -158.5324, z: -62.027634}
+  - {x: 175.58919, y: -158.5324, z: -60.406315}
+  - {x: 174.51015, y: -158.5324, z: -58.72213}
+  - {x: 173.527, y: -158.5324, z: -56.98019}
+  - {x: 172.64462, y: -158.5324, z: -55.184925}
+  - {x: 171.87088, y: -158.5324, z: -53.340286}
+  - {x: 171.20157, y: -158.5324, z: -51.45539}
+  - {x: 170.63872, y: -158.5324, z: -49.535965}
+  - {x: 170.1866, y: -158.5324, z: -47.587345}
+  - {x: 169.851, y: -158.5324, z: -45.61537}
+  - {x: 169.62624, y: -158.5324, z: -43.62785}
+  - {x: 169.51299, y: -158.5324, z: -41.630806}
+  - {x: 169.49747, y: -158.5324, z: -39.630276}
+  - {x: 169.49747, y: -158.5324, z: -37.629623}
+  - {x: 169.49747, y: -158.5324, z: -35.628963}
+  - {x: 169.49747, y: -158.5324, z: -33.62831}
+  - {x: 169.49747, y: -158.5324, z: -31.627659}
+  - {x: 169.49747, y: -158.5324, z: -29.627008}
+  - {x: 169.49747, y: -158.5324, z: -27.626348}
+  - {x: 169.49747, y: -158.5324, z: -25.62569}
+  - {x: 169.49747, y: -158.5324, z: -23.625038}
+  - {x: 169.49747, y: -158.5324, z: -21.624378}
+  - {x: 169.49747, y: -158.5324, z: -19.623726}
+  - {x: 169.49747, y: -158.5324, z: -17.623068}
+  - {x: 169.49747, y: -158.5324, z: -15.622416}
+  - {x: 169.49747, y: -158.5324, z: -13.621756}
+  - {x: 169.49747, y: -158.5324, z: -11.621097}
+  - {x: 169.49747, y: -158.5324, z: -9.620445}
+  - {x: 169.49747, y: -158.5324, z: -7.619786}
+  - {x: 169.49747, y: -158.5324, z: -5.619134}
+  - {x: 169.5278, y: -158.5324, z: -3.618919}
+  - {x: 169.6616, y: -158.5324, z: -1.6230224}
+  - {x: 169.9145, y: -158.5324, z: 0.36127558}
+  - {x: 170.27797, y: -158.5324, z: 2.3281662}
+  - {x: 170.7509, y: -158.5324, z: 4.2716923}
+  - {x: 171.33398, y: -158.5324, z: 6.185211}
+  - {x: 172.02995, y: -158.5324, z: 8.060576}
+  - {x: 172.82968, y: -158.5324, z: 9.893926}
+  - {x: 173.73073, y: -158.5324, z: 11.679729}
+  - {x: 174.73267, y: -158.5324, z: 13.411099}
+  - {x: 175.83551, y: -158.5324, z: 15.079938}
+  - {x: 177.02988, y: -158.5324, z: 16.684374}
+  - {x: 178.31218, y: -158.5324, z: 18.219547}
+  - {x: 179.68076, y: -158.5324, z: 19.678497}
+  - {x: 181.13307, y: -158.5324, z: 21.05401}
+  - {x: 182.65997, y: -158.5324, z: 22.346058}
+  - {x: 184.25679, y: -158.5324, z: 23.550713}
+  - {x: 185.92065, y: -158.5324, z: 24.661186}
+  - {x: 187.64688, y: -158.5324, z: 25.671793}
+  - {x: 189.42685, y: -158.5324, z: 26.584215}
+  - {x: 191.25511, y: -158.5324, z: 27.395674}
+  - {x: 193.12749, y: -158.5324, z: 28.09976}
+  - {x: 195.03781, y: -158.5324, z: 28.692894}
+  - {x: 196.97824, y: -158.5324, z: 29.178228}
+  - {x: 198.94287, y: -158.5324, z: 29.554281}
+  - {x: 200.92615, y: -158.5324, z: 29.815275}
+  - {x: 202.92119, y: -158.5324, z: 29.96008}
+  - {x: 204.92117, y: -158.5324, z: 29.999998}
+  - {x: 206.92183, y: -158.5324, z: 29.999998}
+  - {x: 208.92249, y: -158.5324, z: 29.999998}
+  - {x: 210.92313, y: -158.5324, z: 29.999998}
+  - {x: 212.92378, y: -158.5324, z: 29.999998}
+  - {x: 214.92444, y: -158.5324, z: 29.999998}
+  - {x: 216.9251, y: -158.5324, z: 29.999996}
+  - {x: 218.92574, y: -158.5324, z: 29.999996}
+  - {x: 220.92639, y: -158.5324, z: 29.999996}
+  - {x: 222.92705, y: -158.5324, z: 29.999996}
+  - {x: 224.9277, y: -158.5324, z: 29.999996}
+  - {x: 226.92836, y: -158.5324, z: 29.999996}
+  - {x: 228.929, y: -158.5324, z: 29.999996}
+  - {x: 230.92966, y: -158.5324, z: 29.999996}
+  - {x: 232.93031, y: -158.5324, z: 29.999996}
+  - {x: 234.93097, y: -158.5324, z: 29.999996}
+  - {x: 236.93161, y: -158.5324, z: 29.999996}
+  - {x: 238.93227, y: -158.5324, z: 29.999994}
+  - {x: 240.93292, y: -158.5324, z: 29.999994}
+  - {x: 242.93358, y: -158.5324, z: 29.999994}
+  - {x: 244.93423, y: -158.5324, z: 29.999994}
+  - {x: 246.93488, y: -158.5324, z: 29.999994}
+  - {x: 248.93553, y: -158.5324, z: 29.999992}
+  - {x: 250.9088, y: -158.23682, z: 29.999992}
+  - {x: 252.87541, y: -157.86925, z: 29.999992}
+  - {x: 254.84201, y: -157.5017, z: 29.999992}
+  - {x: 256.8086, y: -157.13412, z: 29.999992}
+  - {x: 258.69385, y: -156.48059, z: 29.999992}
+  - {x: 260.55945, y: -155.75798, z: 29.999992}
+  - {x: 262.42505, y: -155.03537, z: 29.99999}
+  - {x: 264.29065, y: -154.31277, z: 29.999989}
+  - {x: 266.0235, y: -153.32356, z: 29.999989}
+  - {x: 267.7246, y: -152.27052, z: 29.999989}
+  - {x: 269.4257, y: -151.21745, z: 29.999989}
+  - {x: 271.12677, y: -150.1644, z: 29.999987}
+  - {x: 272.82785, y: -149.11134, z: 29.999987}
+  - {x: 274.52893, y: -148.0583, z: 29.999987}
+  - {x: 276.23, y: -147.00525, z: 29.999987}
+  - {x: 277.9311, y: -145.9522, z: 29.999987}
+  - {x: 279.63217, y: -144.89914, z: 29.999987}
+  - {x: 281.33325, y: -143.8461, z: 29.999987}
+  - {x: 283.03436, y: -142.79305, z: 29.999987}
+  - {x: 284.7354, y: -141.73999, z: 29.999985}
+  - {x: 286.43652, y: -140.68692, z: 29.999985}
+  - {x: 288.1376, y: -139.63388, z: 29.999985}
+  - {x: 289.8387, y: -138.58083, z: 29.999983}
+  - {x: 291.53976, y: -137.52777, z: 29.999983}
+  - {x: 293.24084, y: -136.47473, z: 29.999983}
+  - {x: 294.94196, y: -135.42166, z: 29.999983}
+  - {x: 296.64304, y: -134.36862, z: 29.99998}
+  - {x: 298.34412, y: -133.31555, z: 29.99998}
+  - {x: 300.0452, y: -132.26251, z: 29.99998}
+  - {x: 301.74628, y: -131.20947, z: 29.99998}
+  - {x: 303.44736, y: -130.1564, z: 29.99998}
+  - {x: 305.14844, y: -129.10335, z: 29.99998}
+  - {x: 306.84952, y: -128.05031, z: 29.99998}
+  - {x: 308.55063, y: -126.99725, z: 29.999979}
+  - {x: 310.25168, y: -125.944214, z: 29.999979}
+  - {x: 311.9528, y: -124.89114, z: 29.999979}
+  - {x: 313.65387, y: -123.8381, z: 29.999979}
+  - {x: 315.35495, y: -122.78505, z: 29.999977}
+  - {x: 317.05603, y: -121.73199, z: 29.999977}
+  - {x: 318.7571, y: -120.67893, z: 29.999977}
+  - {x: 320.45822, y: -119.62588, z: 29.999977}
+  - {x: 322.1593, y: -118.57284, z: 29.999975}
+  - {x: 323.86035, y: -117.51978, z: 29.999975}
+  - {x: 325.56146, y: -116.46672, z: 29.999975}
+  - {x: 327.26254, y: -115.41368, z: 29.999975}
+  - {x: 328.96362, y: -114.36062, z: 29.999975}
+  - {x: 330.6647, y: -113.30757, z: 29.999975}
+  - {x: 332.36578, y: -112.254524, z: 29.999975}
+  - {x: 334.0669, y: -111.20146, z: 29.999973}
+  - {x: 335.76794, y: -110.14842, z: 29.999973}
+  - {x: 337.46902, y: -109.095375, z: 29.999973}
+  - {x: 339.17014, y: -108.042305, z: 29.999973}
+  - {x: 340.87122, y: -106.98926, z: 29.999971}
+  - {x: 342.5723, y: -105.936195, z: 29.999971}
+  - {x: 344.27338, y: -104.88315, z: 29.999971}
+  - {x: 345.97446, y: -103.8301, z: 29.99997}
+  - {x: 347.67554, y: -102.77704, z: 29.99997}
+  - {x: 349.37662, y: -101.724, z: 29.99997}
+  - {x: 351.07773, y: -100.67093, z: 29.99997}
+  - {x: 352.7788, y: -99.61789, z: 29.99997}
+  - {x: 354.47986, y: -98.56484, z: 29.99997}
+  - {x: 356.18097, y: -97.51179, z: 29.99997}
+  - {x: 357.88205, y: -96.45873, z: 29.99997}
+  - {x: 359.58313, y: -95.40567, z: 29.999968}
+  - {x: 361.2842, y: -94.35262, z: 29.999968}
+  - {x: 362.9853, y: -93.29959, z: 29.999968}
+  - {x: 364.6864, y: -92.24651, z: 29.999966}
+  - {x: 366.38745, y: -91.19346, z: 29.999966}
+  - {x: 368.08856, y: -90.14041, z: 29.999966}
+  - {x: 369.78964, y: -89.087364, z: 29.999966}
+  - {x: 371.49072, y: -88.03432, z: 29.999964}
+  - {x: 373.1918, y: -86.98125, z: 29.999964}
+  - {x: 374.89288, y: -85.92821, z: 29.999964}
+  - {x: 376.59396, y: -84.87516, z: 29.999964}
+  - {x: 378.29507, y: -83.822105, z: 29.999964}
+  - {x: 379.99612, y: -82.76905, z: 29.999964}
+  - {x: 381.69724, y: -81.71599, z: 29.999964}
+  - {x: 383.39832, y: -80.66295, z: 29.999964}
+  - {x: 385.0994, y: -79.6099, z: 29.999962}
+  - {x: 386.80048, y: -78.55684, z: 29.999962}
+  - {x: 388.50156, y: -77.50379, z: 29.999962}
+  - {x: 390.20267, y: -76.45073, z: 29.99996}
+  - {x: 391.90372, y: -75.397675, z: 29.99996}
+  - {x: 393.6048, y: -74.34463, z: 29.99996}
+  - {x: 395.3059, y: -73.291565, z: 29.99996}
+  - {x: 397.007, y: -72.238525, z: 29.999958}
+  - {x: 398.70807, y: -71.18546, z: 29.999958}
+  - {x: 400.40915, y: -70.13241, z: 29.999958}
+  - {x: 402.11023, y: -69.07936, z: 29.999958}
+  - {x: 403.81134, y: -68.026306, z: 29.999958}
+  - {x: 405.5124, y: -66.97327, z: 29.999958}
+  - {x: 407.2135, y: -65.9202, z: 29.999958}
+  - {x: 408.91458, y: -64.86716, z: 29.999956}
+  - {x: 410.61566, y: -63.814106, z: 29.999956}
+  - {x: 412.31674, y: -62.761047, z: 29.999956}
+  - {x: 414.01782, y: -61.707996, z: 29.999956}
+  - {x: 415.7189, y: -60.654957, z: 29.999954}
+  - {x: 417.41998, y: -59.601894, z: 29.999954}
+  - {x: 419.12106, y: -58.548843, z: 29.999954}
+  - {x: 420.82217, y: -57.495777, z: 29.999954}
+  - {x: 422.52325, y: -56.442738, z: 29.999952}
+  - {x: 424.2243, y: -55.389694, z: 29.999952}
+  - {x: 425.9254, y: -54.336628, z: 29.999952}
+  - {x: 427.6265, y: -53.28359, z: 29.999952}
+  - {x: 429.32758, y: -52.23052, z: 29.999952}
+  - {x: 431.02866, y: -51.177475, z: 29.999952}
+  - {x: 432.72974, y: -50.124428, z: 29.999952}
+  - {x: 434.43085, y: -49.071365, z: 29.99995}
+  - {x: 436.1319, y: -48.018314, z: 29.99995}
+  - {x: 437.833, y: -46.965263, z: 29.99995}
+  - {x: 439.5341, y: -45.912212, z: 29.999949}
+  - {x: 441.23517, y: -44.85916, z: 29.999949}
+  - {x: 442.93625, y: -43.806114, z: 29.999949}
+  - {x: 444.63733, y: -42.753063, z: 29.999949}
+  - {x: 446.33844, y: -41.699993, z: 29.999947}
+  - {x: 448.03952, y: -40.646946, z: 29.999947}
+  - {x: 449.74057, y: -39.59391, z: 29.999947}
+  - {x: 451.44168, y: -38.54084, z: 29.999947}
+  - {x: 453.14276, y: -37.487797, z: 29.999947}
+  - {x: 454.84384, y: -36.434746, z: 29.999947}
+  - {x: 456.54492, y: -35.38169, z: 29.999947}
+  - {x: 458.246, y: -34.328648, z: 29.999947}
+  - {x: 459.9471, y: -33.275578, z: 29.999945}
+  - {x: 461.64816, y: -32.222527, z: 29.999945}
+  - {x: 463.34924, y: -31.169489, z: 29.999945}
+  - {x: 465.0883, y: -30.19261, z: 29.999945}
+  - {x: 466.9539, y: -29.470005, z: 29.999945}
+  - {x: 468.81952, y: -28.747377, z: 29.999943}
+  - {x: 470.68512, y: -28.024773, z: 29.999943}
+  - {x: 472.57413, y: -27.384495, z: 29.999943}
+  - {x: 474.54074, y: -27.016937, z: 29.999943}
+  - {x: 476.5073, y: -26.649384, z: 29.99994}
+  - {x: 478.4739, y: -26.281822, z: 29.99994}
+  - {x: 480.44843, y: -25.999966, z: 29.99994}
+  - {x: 482.44907, y: -25.999966, z: 29.99994}
+  - {x: 484.44974, y: -25.999966, z: 29.999943}
+  - {x: 486.45038, y: -25.999966, z: 29.999943}
+  - {x: 488.45102, y: -25.999966, z: 29.99994}
+  - {x: 490.45157, y: -25.999966, z: 30.015512}
+  - {x: 492.44858, y: -25.999966, z: 30.128952}
+  - {x: 494.4361, y: -25.999966, z: 30.35391}
+  - {x: 496.40805, y: -25.999966, z: 30.68971}
+  - {x: 498.35663, y: -25.999966, z: 31.141928}
+  - {x: 500.276, y: -25.999966, z: 31.704962}
+  - {x: 502.1608, y: -25.999966, z: 32.374454}
+  - {x: 504.0054, y: -25.999966, z: 33.148396}
+  - {x: 505.8006, y: -25.999966, z: 34.03085}
+  - {x: 507.54245, y: -25.999966, z: 35.01419}
+  - {x: 509.2265, y: -25.999966, z: 36.093365}
+  - {x: 510.84772, y: -25.999966, z: 37.265167}
+  - {x: 512.39594, y: -25.999966, z: 38.531864}
+  - {x: 513.8696, y: -25.999966, z: 39.884293}
+  - {x: 515.2653, y: -25.999966, z: 41.31706}
+  - {x: 516.57886, y: -25.999966, z: 42.825768}
+  - {x: 517.7994, y: -25.999966, z: 44.410652}
+  - {x: 518.9282, y: -25.999966, z: 46.061844}
+  - {x: 519.96295, y: -25.999966, z: 47.773624}
+  - {x: 520.9004, y: -25.999966, z: 49.54075}
+  - {x: 521.7296, y: -25.999966, z: 51.361134}
+  - {x: 522.45496, y: -25.999966, z: 53.225227}
+  - {x: 523.0749, y: -25.999966, z: 55.126965}
+  - {x: 523.58746, y: -25.999966, z: 57.0605}
+  - {x: 523.98206, y: -25.999966, z: 59.021595}
+  - {x: 524.2661, y: -25.999966, z: 61.001553}
+  - {x: 524.43896, y: -25.999966, z: 62.9943}
+  - {x: 524.4999, y: -25.999966, z: 64.99371}
+  - {x: 524.4396, y: -25.999966, z: 66.9932}
+  - {x: 524.2676, y: -25.999966, z: 68.98602}
+  - {x: 523.9844, y: -25.999966, z: 70.966034}
+  - {x: 523.5901, y: -25.999966, z: 72.92721}
+  - {x: 523.07825, y: -25.999966, z: 74.861}
+  - {x: 522.45917, y: -25.999966, z: 76.762924}
+  - {x: 521.73456, y: -25.999966, z: 78.62732}
+  - {x: 520.90576, y: -25.999966, z: 80.44793}
+  - {x: 519.96906, y: -25.999966, z: 82.21537}
+  - {x: 518.935, y: -25.999966, z: 83.927574}
+  - {x: 517.8068, y: -25.999966, z: 85.57927}
+  - {x: 516.58655, y: -25.999966, z: 87.164406}
+  - {x: 515.2737, y: -25.999966, z: 88.67359}
+  - {x: 513.87854, y: -25.999966, z: 90.10692}
+  - {x: 512.4054, y: -25.999966, z: 91.46}
+  - {x: 510.85745, y: -25.999966, z: 92.72697}
+  - {x: 509.23672, y: -25.999966, z: 93.89942}
+  - {x: 507.55307, y: -25.999966, z: 94.97931}
+  - {x: 505.81168, y: -25.999966, z: 95.96333}
+  - {x: 504.01663, y: -25.999966, z: 96.84616}
+  - {x: 502.17236, y: -25.999966, z: 97.62084}
+  - {x: 500.2878, y: -25.999966, z: 98.29111}
+  - {x: 498.3687, y: -25.999966, z: 98.85491}
+  - {x: 496.42017, y: -25.999966, z: 99.30754}
+  - {x: 494.4484, y: -25.999966, z: 99.644135}
+  - {x: 492.46103, y: -25.999966, z: 99.869896}
+  - {x: 490.46402, y: -25.999966, z: 99.98416}
+  - {x: 488.46347, y: -25.999966, z: 99.99994}
+  - {x: 486.4629, y: -25.999966, z: 99.99994}
+  - {x: 484.46225, y: -25.999966, z: 99.99994}
+  - {x: 482.46158, y: -25.999966, z: 99.99994}
+  - {x: 480.461, y: -25.999966, z: 99.99994}
+  - {x: 478.46036, y: -25.999966, z: 99.99994}
+  - {x: 476.4597, y: -25.999966, z: 99.99994}
+  - {x: 474.45905, y: -25.999966, z: 99.99993}
+  - {x: 472.4584, y: -25.999966, z: 99.99993}
+  - {x: 470.45776, y: -25.999966, z: 99.99993}
+  - {x: 468.4571, y: -25.999966, z: 99.99993}
+  - {x: 466.4565, y: -25.999966, z: 99.99993}
+  - {x: 464.45587, y: -25.999966, z: 99.99993}
+  - {x: 462.4552, y: -25.999966, z: 99.99993}
+  - {x: 460.45462, y: -25.999966, z: 99.99994}
+  - {x: 458.45398, y: -25.999966, z: 99.99994}
+  - {x: 456.4533, y: -25.999966, z: 99.99994}
+  - {x: 454.45273, y: -25.999966, z: 99.99994}
+  - {x: 452.4521, y: -25.999966, z: 99.99994}
+  - {x: 450.45142, y: -25.999966, z: 99.99994}
+  - {x: 448.45078, y: -25.999966, z: 99.99994}
+  - {x: 446.4502, y: -25.999966, z: 99.99994}
+  - {x: 444.4495, y: -25.999966, z: 99.99993}
+  - {x: 442.44882, y: -25.999966, z: 99.99993}
+  - {x: 440.44824, y: -25.999966, z: 99.99993}
+  - {x: 438.4476, y: -25.999966, z: 99.99993}
+  - {x: 436.44693, y: -25.999966, z: 99.99993}
+  - {x: 434.44635, y: -25.999966, z: 99.99993}
+  - {x: 432.4457, y: -25.999966, z: 99.99993}
+  - {x: 430.44504, y: -25.999966, z: 99.99994}
+  - {x: 428.4444, y: -25.999966, z: 99.99994}
+  - {x: 426.44382, y: -25.999966, z: 99.99994}
+  - {x: 424.44315, y: -25.999966, z: 99.99994}
+  - {x: 422.4425, y: -25.999966, z: 99.99994}
+  - {x: 420.44193, y: -25.999966, z: 99.99994}
+  - {x: 418.44125, y: -25.999966, z: 99.99994}
+  - {x: 416.4406, y: -25.999966, z: 99.99993}
+  - {x: 414.43997, y: -25.999966, z: 99.99993}
+  - {x: 412.43933, y: -25.999966, z: 99.99993}
+  - {x: 410.43866, y: -25.999966, z: 99.99993}
+  - {x: 408.43808, y: -25.999966, z: 99.99993}
+  - {x: 406.43744, y: -25.999966, z: 99.99993}
+  - {x: 404.43677, y: -25.999966, z: 99.99993}
+  - {x: 402.43613, y: -25.999966, z: 99.99994}
+  - {x: 400.43555, y: -25.999966, z: 99.99994}
+  - {x: 398.43488, y: -25.999966, z: 99.99994}
+  - {x: 396.43423, y: -25.999966, z: 99.99994}
+  - {x: 394.43365, y: -25.999966, z: 99.99994}
+  - {x: 392.43298, y: -25.999966, z: 99.99994}
+  - {x: 390.43234, y: -25.999966, z: 99.99994}
+  - {x: 388.43176, y: -25.999966, z: 99.99994}
+  - {x: 386.43106, y: -25.999966, z: 99.99993}
+  - {x: 384.4304, y: -25.999966, z: 99.99993}
+  - {x: 382.42975, y: -25.999966, z: 99.99993}
+  - {x: 380.42917, y: -25.999966, z: 99.99993}
+  - {x: 378.4285, y: -25.999966, z: 99.99993}
+  - {x: 376.42786, y: -25.999966, z: 99.99993}
+  - {x: 374.42728, y: -25.999966, z: 99.99993}
+  - {x: 372.4266, y: -25.999966, z: 99.99994}
+  - {x: 370.42596, y: -25.999966, z: 99.99994}
+  - {x: 368.42538, y: -25.999966, z: 99.99994}
+  - {x: 366.4247, y: -25.999966, z: 99.99994}
+  - {x: 364.42407, y: -25.999966, z: 99.99994}
+  - {x: 362.4235, y: -25.999966, z: 99.99994}
+  - {x: 360.42282, y: -25.999966, z: 99.99994}
+  - {x: 358.42218, y: -25.999966, z: 99.99993}
+  - {x: 356.42148, y: -25.999966, z: 99.99993}
+  - {x: 354.4209, y: -25.999966, z: 99.99993}
+  - {x: 352.42023, y: -25.999966, z: 99.99993}
+  - {x: 350.4196, y: -25.999966, z: 99.99993}
+  - {x: 348.419, y: -25.999966, z: 99.99993}
+  - {x: 346.41833, y: -25.999966, z: 99.99993}
+  - {x: 344.4177, y: -25.999966, z: 99.99994}
+  - {x: 342.4171, y: -25.999966, z: 99.99994}
+  - {x: 340.41644, y: -25.999966, z: 99.99994}
+  - {x: 338.4158, y: -25.999966, z: 99.99994}
+  - {x: 336.41516, y: -25.999966, z: 99.99994}
+  - {x: 334.41455, y: -25.999966, z: 99.99994}
+  - {x: 332.4139, y: -25.999966, z: 99.99994}
+  - {x: 330.41327, y: -25.999966, z: 99.99994}
+  - {x: 328.41263, y: -25.999966, z: 99.99993}
+  - {x: 326.41196, y: -25.999966, z: 99.99993}
+  - {x: 324.41132, y: -25.999966, z: 99.99993}
+  - {x: 322.41074, y: -25.999966, z: 99.99993}
+  - {x: 320.41006, y: -25.999966, z: 99.99993}
+  - {x: 318.40942, y: -25.999966, z: 99.99993}
+  - {x: 316.40884, y: -25.999966, z: 99.99993}
+  - {x: 314.40817, y: -25.999966, z: 99.99994}
+  - {x: 312.40753, y: -25.999966, z: 99.99994}
+  - {x: 310.4069, y: -25.999966, z: 99.99994}
+  - {x: 308.40628, y: -25.999966, z: 99.99994}
+  - {x: 306.40564, y: -25.999966, z: 99.99994}
+  - {x: 304.405, y: -25.999966, z: 99.99994}
+  - {x: 302.4044, y: -25.999966, z: 99.99994}
+  - {x: 300.40375, y: -25.999966, z: 99.99993}
+  - {x: 298.40305, y: -25.999966, z: 99.99993}
+  - {x: 296.40247, y: -25.999966, z: 99.99993}
+  - {x: 294.4018, y: -25.999966, z: 99.99993}
+  - {x: 292.40115, y: -25.999966, z: 99.99993}
+  - {x: 290.4005, y: -25.999966, z: 99.99993}
+  - {x: 288.3999, y: -25.999966, z: 99.99993}
+  - {x: 286.39926, y: -25.999966, z: 99.99994}
+  - {x: 284.39862, y: -25.999966, z: 99.99994}
+  - {x: 282.398, y: -25.999966, z: 99.99994}
+  - {x: 280.39737, y: -25.999966, z: 99.99994}
+  - {x: 278.39673, y: -25.999966, z: 99.99994}
+  - {x: 276.39612, y: -25.999966, z: 99.99994}
+  - {x: 274.39548, y: -25.999966, z: 99.99994}
+  - {x: 272.39484, y: -25.999966, z: 99.99994}
+  - {x: 270.3942, y: -25.999966, z: 99.99993}
+  - {x: 268.39352, y: -25.999966, z: 99.99993}
+  - {x: 266.39288, y: -25.999966, z: 99.99993}
+  - {x: 264.39224, y: -25.999966, z: 99.99993}
+  - {x: 262.39163, y: -25.999966, z: 99.99993}
+  - {x: 260.391, y: -25.999966, z: 99.99993}
+  - {x: 258.39035, y: -25.999966, z: 99.99993}
+  - {x: 256.38974, y: -25.999966, z: 99.99994}
+  - {x: 254.38904, y: -25.999966, z: 99.99994}
+  - {x: 252.38835, y: -25.999966, z: 99.99994}
+  - {x: 250.38771, y: -25.999966, z: 99.99994}
+  - {x: 248.38702, y: -25.999966, z: 99.99994}
+  - {x: 246.38634, y: -25.999966, z: 99.99994}
+  - {x: 244.38564, y: -25.999966, z: 99.99994}
+  - {x: 242.38501, y: -25.999966, z: 99.99993}
+  - {x: 240.38432, y: -25.999966, z: 99.99993}
+  - {x: 238.38364, y: -25.999966, z: 99.99993}
+  - {x: 236.383, y: -25.999966, z: 99.99993}
+  - {x: 234.38231, y: -25.999966, z: 99.99993}
+  - {x: 232.38162, y: -25.999966, z: 99.99993}
+  - {x: 230.38098, y: -25.999966, z: 99.99993}
+  - {x: 228.3803, y: -25.999966, z: 99.99994}
+  - {x: 226.37961, y: -25.999966, z: 99.99994}
+  - {x: 224.37897, y: -25.999966, z: 99.99994}
+  - {x: 222.37828, y: -25.999966, z: 99.99994}
+  - {x: 220.3776, y: -25.999966, z: 99.99994}
+  - {x: 218.37689, y: -25.999966, z: 99.99994}
+  - {x: 216.37627, y: -25.999966, z: 99.99994}
+  - {x: 214.37558, y: -25.999966, z: 99.99994}
+  - {x: 212.3749, y: -25.999966, z: 99.99993}
+  - {x: 210.37425, y: -25.999966, z: 99.99993}
+  - {x: 208.37357, y: -25.999966, z: 99.99993}
+  - {x: 206.37288, y: -25.999966, z: 99.99993}
+  - {x: 204.37224, y: -25.999966, z: 99.99993}
+  - {x: 202.37155, y: -25.999966, z: 99.99993}
+  - {x: 200.37086, y: -25.999966, z: 99.99993}
+  - {x: 198.37016, y: -25.999966, z: 99.99994}
+  - {x: 196.36954, y: -25.999966, z: 99.99994}
+  - {x: 194.36885, y: -25.999966, z: 99.99994}
+  - {x: 192.36815, y: -25.999966, z: 99.99994}
+  - {x: 190.36752, y: -25.999966, z: 99.99994}
+  - {x: 188.36684, y: -25.999966, z: 99.99994}
+  - {x: 186.36613, y: -25.999966, z: 99.99994}
+  - {x: 184.36551, y: -25.999966, z: 99.99993}
+  - {x: 182.36482, y: -25.999966, z: 99.99993}
+  - {x: 180.36414, y: -25.999966, z: 99.99993}
+  - {x: 178.3635, y: -25.999966, z: 99.99993}
+  - {x: 176.36281, y: -25.999966, z: 99.99993}
+  - {x: 174.3621, y: -25.999966, z: 99.99993}
+  - {x: 172.36142, y: -25.999966, z: 99.99993}
+  - {x: 170.36078, y: -25.999966, z: 99.99994}
+  - {x: 168.36009, y: -25.999966, z: 99.99994}
+  - {x: 166.3594, y: -25.999966, z: 99.99994}
+  - {x: 164.35876, y: -25.999966, z: 99.99994}
+  - {x: 162.35808, y: -25.999966, z: 99.99994}
+  - {x: 160.35739, y: -25.999966, z: 99.99994}
+  - {x: 158.35675, y: -25.999966, z: 99.99994}
+  - {x: 156.35606, y: -25.999966, z: 99.99993}
+  - {x: 154.35538, y: -25.999966, z: 99.99993}
+  - {x: 152.35475, y: -25.999966, z: 99.99993}
+  - {x: 150.35405, y: -25.999966, z: 99.99993}
+  - {x: 148.35336, y: -25.999966, z: 99.99993}
+  - {x: 146.35268, y: -25.999966, z: 99.99993}
+  - {x: 144.35204, y: -25.999966, z: 99.99993}
+  - {x: 142.35135, y: -25.999966, z: 99.99994}
+  - {x: 140.35066, y: -25.999966, z: 99.99994}
+  - {x: 138.35002, y: -25.999966, z: 99.99994}
+  - {x: 136.34933, y: -25.999966, z: 99.99994}
+  - {x: 134.34865, y: -25.999966, z: 99.99994}
+  - {x: 132.348, y: -25.999966, z: 99.99994}
+  - {x: 130.34732, y: -25.999966, z: 99.99994}
+  - {x: 128.34663, y: -25.999966, z: 99.99994}
+  - {x: 126.34594, y: -25.999966, z: 99.99993}
+  - {x: 124.345314, y: -25.999966, z: 99.99993}
+  - {x: 122.34462, y: -25.999966, z: 99.99993}
+  - {x: 120.34393, y: -25.999966, z: 99.99993}
+  - {x: 118.3433, y: -25.999966, z: 99.99993}
+  - {x: 116.342606, y: -25.999966, z: 99.99993}
+  - {x: 114.34192, y: -25.999966, z: 99.99993}
+  - {x: 112.341286, y: -25.999966, z: 99.99994}
+  - {x: 110.34059, y: -25.999966, z: 99.99994}
+  - {x: 108.339905, y: -25.999966, z: 99.99994}
+  - {x: 106.33927, y: -25.999966, z: 99.99994}
+  - {x: 104.338585, y: -25.999966, z: 99.99994}
+  - {x: 102.33789, y: -25.999966, z: 99.99994}
+  - {x: 100.3372, y: -25.999966, z: 99.99994}
+  - {x: 98.33657, y: -25.999966, z: 99.99993}
+  - {x: 96.33588, y: -25.999966, z: 99.99993}
+  - {x: 94.33519, y: -25.999966, z: 99.99993}
+  - {x: 92.33456, y: -25.999966, z: 99.99993}
+  - {x: 90.33386, y: -25.999966, z: 99.99993}
+  - {x: 88.33317, y: -25.999966, z: 99.99993}
+  - {x: 86.33254, y: -25.999966, z: 99.99993}
+  - {x: 84.33185, y: -25.999966, z: 99.99994}
+  - {x: 82.33116, y: -25.999966, z: 99.99994}
+  - {x: 80.33047, y: -25.999966, z: 99.99994}
+  - {x: 78.329834, y: -25.999966, z: 99.99994}
+  - {x: 76.32915, y: -25.999966, z: 99.99994}
+  - {x: 74.32845, y: -25.999966, z: 99.99994}
+  - {x: 72.32782, y: -25.999966, z: 99.99994}
+  - {x: 70.32717, y: -25.999966, z: 99.99994}
+  - {x: 68.32667, y: -25.999966, z: 99.99993}
+  - {x: 66.326035, y: -25.999966, z: 99.99993}
+  - {x: 64.32552, y: -25.999966, z: 99.99993}
+  - {x: 62.325016, y: -25.999966, z: 99.99993}
+  - {x: 60.324387, y: -25.999966, z: 99.99993}
+  - {x: 58.32388, y: -25.999966, z: 99.99993}
+  - {x: 56.323368, y: -25.999966, z: 99.99993}
+  - {x: 54.32276, y: -25.999966, z: 99.98885}
+  - {x: 52.324787, y: -25.999966, z: 99.89334}
+  - {x: 50.33517, y: -25.999966, z: 99.6862}
+  - {x: 48.361076, y: -25.999966, z: 99.361855}
+  - {x: 46.409153, y: -25.999966, z: 98.92453}
+  - {x: 44.48469, y: -25.999966, z: 98.378685}
+  - {x: 42.593777, y: -25.999966, z: 97.72604}
+  - {x: 40.74494, y: -25.999966, z: 96.96242}
+  - {x: 38.942806, y: -25.999966, z: 96.09407}
+  - {x: 37.192215, y: -25.999966, z: 95.12637}
+  - {x: 35.498478, y: -25.999966, z: 94.06225}
+  - {x: 33.870876, y: -25.999966, z: 92.898994}
+  - {x: 32.312508, y: -25.999966, z: 91.64493}
+  - {x: 30.826788, y: -25.999966, z: 90.3057}
+  - {x: 29.418146, y: -25.999966, z: 88.885315}
+  - {x: 28.096935, y: -25.999966, z: 87.383255}
+  - {x: 26.86335, y: -25.999966, z: 85.808716}
+  - {x: 25.719707, y: -25.999966, z: 84.16756}
+  - {x: 24.669613, y: -25.999966, z: 82.46493}
+  - {x: 23.723585, y: -25.999966, z: 80.70231}
+  - {x: 22.878836, y: -25.999966, z: 78.889015}
+  - {x: 22.136894, y: -25.999966, z: 77.03144}
+  - {x: 21.49997, y: -25.999966, z: 75.135124}
+  - {x: 20.97842, y: -25.999966, z: 73.203735}
+  - {x: 20.56661, y: -25.999966, z: 71.2463}
+  - {x: 20.264938, y: -25.999966, z: 69.26891}
+  - {x: 20.07433, y: -25.999966, z: 67.27757}
+  - {x: 20.004513, y: -25.999966, z: 65.278435}
+  - {x: 19.999956, y: -25.999966, z: 63.277756}
+  - {x: 19.999958, y: -25.999966, z: 61.277145}
+  - {x: 19.999958, y: -25.999966, z: 59.27654}
+  - {x: 19.999958, y: -25.999966, z: 57.275806}
+  - {x: 19.999958, y: -25.999966, z: 55.275196}
+  - {x: 19.99996, y: -25.999966, z: 53.274586}
+  - {x: 19.99996, y: -25.999966, z: 51.273853}
+  - {x: 19.99996, y: -25.999966, z: 49.273243}
+  - {x: 19.99996, y: -25.999966, z: 47.272636}
+  - {x: 19.999962, y: -25.999966, z: 45.271904}
+  - {x: 19.999962, y: -25.999966, z: 43.271294}
+  - {x: 19.999962, y: -25.999966, z: 41.270683}
+  - {x: 19.999962, y: -25.999966, z: 39.269955}
+  - {x: 19.999964, y: -25.999966, z: 37.269344}
+  - {x: 19.999964, y: -25.999966, z: 35.268734}
+  - {x: 19.999964, y: -25.999966, z: 33.268}
+  - {x: 19.999966, y: -25.999966, z: 31.267393}
+  - {x: 19.999966, y: -25.999966, z: 29.266783}
+  - {x: 19.999966, y: -25.999966, z: 27.26605}
+  - {x: 19.999966, y: -25.999966, z: 25.265442}
+  - {x: 19.999968, y: -25.999966, z: 23.264832}
+  - {x: 19.999968, y: -25.999966, z: 21.264101}
+  - {x: 19.999968, y: -25.999966, z: 19.26349}
+  - {x: 19.999968, y: -25.999966, z: 17.262758}
+  - {x: 19.99997, y: -25.999966, z: 15.262149}
+  - {x: 19.99997, y: -25.999966, z: 13.261539}
+  - {x: 19.99997, y: -25.999966, z: 11.260808}
+  - {x: 19.99997, y: -25.999966, z: 9.260199}
+  - {x: 19.999971, y: -25.999966, z: 7.259589}
+  - {x: 19.999971, y: -25.999966, z: 5.2588577}
+  - {x: 19.999971, y: -25.999966, z: 3.2582479}
+  - {x: 19.999973, y: -25.999966, z: 1.2576382}
+  - {x: 19.999973, y: -25.999966, z: -0.7430934}
+  - {x: 19.999973, y: -25.999966, z: -2.7437031}
+  - {x: 19.999973, y: -25.999966, z: -4.744313}
+  - {x: 19.999975, y: -25.999966, z: -6.745044}
+  - {x: 19.999975, y: -25.999966, z: -8.745653}
+  - {x: 19.999975, y: -25.999966, z: -10.7462635}
+  - {x: 19.999975, y: -25.999966, z: -12.746996}
+  - {x: 19.999977, y: -25.999966, z: -14.747605}
+  - {x: 19.999977, y: -25.999966, z: -16.748215}
+  - {x: 19.999977, y: -25.999966, z: -18.748945}
+  - {x: 19.999977, y: -25.999966, z: -20.749556}
+  - {x: 19.999979, y: -25.999966, z: -22.750164}
+  - {x: 19.999979, y: -25.999966, z: -24.750896}
+  - {x: 19.999979, y: -25.999966, z: -26.751507}
+  - {x: 19.99998, y: -25.999966, z: -28.752237}
+  - {x: 19.99998, y: -25.999966, z: -30.752848}
+  - {x: 19.99998, y: -25.999966, z: -32.753456}
+  - {x: 19.99998, y: -25.999966, z: -34.75419}
+  - {x: 19.999983, y: -25.999966, z: -36.7548}
+  - {x: 19.999983, y: -25.999966, z: -38.75541}
+  - {x: 19.999983, y: -25.999966, z: -40.75614}
+  - {x: 19.999983, y: -25.999966, z: -42.75675}
+  - {x: 19.999985, y: -25.999966, z: -44.75736}
+  - {x: 19.999985, y: -25.999966, z: -46.75809}
+  - {x: 19.999985, y: -25.999966, z: -48.7587}
+  - {x: 19.999985, y: -25.999966, z: -50.759308}
+  - {x: 19.999987, y: -25.999966, z: -52.76004}
+  - {x: 19.999987, y: -25.999966, z: -54.760647}
+  - {x: 19.999987, y: -25.999966, z: -56.761257}
+  - {x: 19.999989, y: -25.999966, z: -58.76199}
+  - {x: 19.999989, y: -25.999966, z: -60.762596}
+  - {x: 19.999989, y: -25.999966, z: -62.763206}
+  - {x: 19.999989, y: -25.999966, z: -64.76394}
+  - {x: 19.99999, y: -25.999966, z: -66.76455}
+  - {x: 19.99999, y: -25.999966, z: -68.76516}
+  - {x: 19.99999, y: -25.999966, z: -70.76589}
+  - {x: 19.99999, y: -25.999966, z: -72.7665}
+  - {x: 19.999992, y: -25.999966, z: -74.767235}
+  - {x: 19.999992, y: -25.999966, z: -76.76784}
+  - {x: 19.999992, y: -25.999966, z: -78.76845}
+  - {x: 19.999992, y: -25.999966, z: -80.76918}
+  - {x: 19.999994, y: -25.999966, z: -82.76979}
+  - {x: 19.999994, y: -25.999966, z: -84.7704}
+  - {x: 19.999994, y: -25.999966, z: -86.77113}
+  - {x: 19.999996, y: -25.999966, z: -88.77174}
+  - {x: 19.999996, y: -25.999966, z: -90.772354}
+  - {x: 19.999996, y: -25.999966, z: -92.77309}
+  - {x: 19.999996, y: -25.999966, z: -94.77369}
+  - {x: 19.999998, y: -25.999966, z: -96.7743}
+  - {x: 19.999998, y: -25.999966, z: -98.77503}
+  - {x: 19.999998, y: -25.999966, z: -100.77564}
+  - {x: 19.999998, y: -25.999966, z: -102.77625}
+  - {x: 20, y: -25.999966, z: -104.776985}
+  - {x: 20, y: -25.999966, z: -106.777596}
+  - {x: 20, y: -25.999966, z: -108.7782}
+  - {x: 20, y: -25.999966, z: -110.77893}
+  - {x: 20.000002, y: -25.999966, z: -112.77954}
+  - {x: 20.000002, y: -25.999966, z: -114.78015}
+  - {x: 20.000002, y: -25.999966, z: -116.78088}
+  - {x: 20.000004, y: -25.999966, z: -118.781494}
+  - {x: 20.000004, y: -25.999966, z: -120.782104}
+  - {x: 20.000004, y: -25.999966, z: -122.78284}
+  - {x: 20.000004, y: -25.999966, z: -124.78344}
+  - {x: 20.000006, y: -25.999966, z: -126.78417}
+  - {x: 20.000006, y: -25.999966, z: -128.78479}
+  - {x: 20.000006, y: -25.999966, z: -130.7854}
+  - {x: 20.000006, y: -25.999966, z: -132.78612}
+  - {x: 20.000008, y: -25.999966, z: -134.78673}
+  - {x: 20.000008, y: -25.999966, z: -136.78734}
+  - {x: 20.000008, y: -25.999966, z: -138.78807}
+  - {x: 20.000008, y: -25.999966, z: -140.78868}
+  - {x: 20.00001, y: -25.999966, z: -142.78929}
+  - {x: 20.00001, y: -25.999966, z: -144.79002}
+  - {x: 20.050413, y: -25.999966, z: -146.78967}
+  - {x: 20.209145, y: -25.999966, z: -148.78351}
+  - {x: 20.479208, y: -25.999966, z: -150.7657}
+  - {x: 20.866924, y: -25.999966, z: -152.72821}
+  - {x: 21.365808, y: -25.999966, z: -154.66518}
+  - {x: 21.972282, y: -25.999966, z: -156.57127}
+  - {x: 22.684479, y: -25.999966, z: -158.44061}
+  - {x: 23.50727, y: -25.999966, z: -160.264}
+  - {x: 24.432236, y: -25.999966, z: -162.03773}
+  - {x: 25.454895, y: -25.999966, z: -163.75682}
+  - {x: 26.572197, y: -25.999966, z: -165.41612}
+  - {x: 27.787176, y: -25.999966, z: -167.00534}
+  - {x: 29.089956, y: -25.999966, z: -168.5232}
+  - {x: 30.475584, y: -25.999966, z: -169.9658}
+  - {x: 31.939856, y: -25.999966, z: -171.32875}
+  - {x: 33.48367, y: -25.999966, z: -172.60092}
+  - {x: 35.096626, y: -25.999966, z: -173.78413}
+  - {x: 36.77303, y: -25.999966, z: -174.87514}
+  - {x: 38.508083, y: -25.999966, z: -175.87079}
+  - {x: 40.30027, y: -25.999966, z: -176.75961}
+  - {x: 42.13925, y: -25.999966, z: -177.54645}
+  - {x: 44.019398, y: -25.999966, z: -178.2292}
+  - {x: 45.93513, y: -25.999966, z: -178.8056}
+  - {x: 47.88202, y: -25.999966, z: -179.26486}
+  - {x: 49.851498, y: -25.999966, z: -179.61449}
+  - {x: 51.837547, y: -25.999966, z: -179.85344}
+  - {x: 53.833878, y: -25.999966, z: -179.9802}
+  - {x: 55.828583, y: -25.903122, z: -179.99997}
+  - {x: 57.815727, y: -25.670856, z: -179.99997}
+  - {x: 59.802753, y: -25.438608, z: -179.99997}
+  - {x: 61.789776, y: -25.206358, z: -179.99997}
+  - {x: 63.760044, y: -24.878273, z: -179.99997}
+  - {x: 65.706726, y: -24.4169, z: -179.99997}
+  - {x: 67.65341, y: -23.955526, z: -179.99997}
+  - {x: 69.60021, y: -23.494127, z: -179.99997}
+  - {x: 71.51894, y: -22.939247, z: -179.99997}
+  - {x: 73.3991, y: -22.254927, z: -179.99997}
+  - {x: 75.27914, y: -21.570646, z: -179.99997}
+  - {x: 77.15919, y: -20.886366, z: -179.99997}
+  - {x: 79.03934, y: -20.202045, z: -179.99997}
+  - {x: 80.91939, y: -19.517765, z: -179.99997}
+  - {x: 82.79942, y: -18.833487, z: -179.99997}
+  - {x: 84.67958, y: -18.149164, z: -179.99997}
+  - {x: 86.55963, y: -17.464886, z: -179.99997}
+  - {x: 88.439674, y: -16.780605, z: -179.99997}
+  - {x: 90.31983, y: -16.096285, z: -179.99997}
+  - {x: 92.199875, y: -15.412004, z: -179.99997}
+  - {x: 94.07991, y: -14.727725, z: -179.99997}
+  - {x: 95.960075, y: -14.043403, z: -179.99997}
+  - {x: 97.84011, y: -13.359123, z: -179.99997}
+  - {x: 99.72015, y: -12.674844, z: -179.99997}
+  - {x: 101.60031, y: -11.990521, z: -179.99997}
+  - {x: 103.480354, y: -11.306242, z: -179.99997}
+  - {x: 105.3604, y: -10.621963, z: -179.99997}
+  - {x: 107.240555, y: -9.937641, z: -179.99997}
+  - {x: 109.120605, y: -9.253361, z: -179.99997}
+  - {x: 111.00064, y: -8.569082, z: -179.99997}
+  - {x: 112.880806, y: -7.8847604, z: -179.99997}
+  - {x: 114.76084, y: -7.200481, z: -179.99997}
+  - {x: 116.641, y: -6.516159, z: -179.99997}
+  - {x: 118.52104, y: -5.8318796, z: -179.99997}
+  - {x: 120.401085, y: -5.1475997, z: -179.99997}
+  - {x: 122.28124, y: -4.463278, z: -179.99997}
+  - {x: 124.161285, y: -3.7789981, z: -179.99997}
+  - {x: 126.04133, y: -3.0947182, z: -179.99997}
+  - {x: 127.921486, y: -2.4103966, z: -179.99997}
+  - {x: 129.80153, y: -1.726117, z: -179.99997}
+  - {x: 131.70825, y: -1.1311747, z: -179.99997}
+  - {x: 133.655, y: -0.6697882, z: -179.99997}
+  - {x: 135.60162, y: -0.2084297, z: -179.99997}
+  - {x: 137.54825, y: 0.25292873, z: -179.99997}
+  - {x: 139.51123, y: 0.6222187, z: -179.99997}
+  - {x: 141.49825, y: 0.8544683, z: -179.99997}
+  - {x: 143.48528, y: 1.086718, z: -179.99997}
+  - {x: 145.47243, y: 1.3189816, z: -179.99997}
+  - {x: 147.46495, y: 1.4576031, z: -179.99997}
+  - {x: 149.46548, y: 1.4576031, z: -179.99997}
+  - {x: 151.46611, y: 1.4576031, z: -179.99997}
+  - {x: 153.46661, y: 1.4576031, z: -179.99997}
+  - {x: 155.46724, y: 1.4576031, z: -179.99997}
+  - {x: 157.46786, y: 1.4576031, z: -179.99997}
+  - {x: 159.46835, y: 1.4576031, z: -179.99997}
+  - {x: 161.46907, y: 1.4576031, z: -179.99995}
+  - {x: 163.4696, y: 1.4576031, z: -179.99995}
+  - {x: 165.47011, y: 1.4576031, z: -179.99995}
+  - {x: 167.47073, y: 1.4576031, z: -179.99995}
+  - {x: 169.47134, y: 1.4576031, z: -179.99995}
+  - {x: 171.47185, y: 1.4576031, z: -179.99995}
+  - {x: 173.47247, y: 1.4576031, z: -179.99995}
+  - {x: 175.47307, y: 1.4576031, z: -179.99995}
+  - {x: 177.4736, y: 1.4576031, z: -179.99995}
+  - {x: 179.47421, y: 1.4576031, z: -179.99995}
+  - {x: 181.47472, y: 1.4576031, z: -179.99995}
+  - {x: 183.47534, y: 1.4576031, z: -179.99995}
+  - {x: 185.47597, y: 1.4576031, z: -179.99995}
+  - {x: 187.47647, y: 1.4576031, z: -179.99995}
+  - {x: 189.47708, y: 1.4576031, z: -179.99994}
+  - {x: 191.4777, y: 1.4576031, z: -179.99994}
+  - {x: 193.47821, y: 1.4576031, z: -179.99994}
+  - {x: 195.47871, y: 1.4576031, z: -179.99994}
+  - {x: 197.47946, y: 1.4576031, z: -179.99994}
+  - {x: 199.47997, y: 1.4576031, z: -179.99994}
+  - {x: 201.48047, y: 1.4576031, z: -179.99994}
+  - {x: 203.4812, y: 1.4576031, z: -179.99994}
+  - {x: 205.4817, y: 1.4576031, z: -179.99994}
+  - {x: 207.48233, y: 1.4576031, z: -179.99994}
+  - {x: 209.48283, y: 1.4576031, z: -179.99994}
+  - {x: 211.48346, y: 1.4576031, z: -179.99994}
+  - {x: 213.48409, y: 1.4576031, z: -179.99994}
+  - {x: 215.48459, y: 1.4576031, z: -179.99994}
+  - {x: 217.4852, y: 1.4576031, z: -179.99992}
+  - {x: 219.48582, y: 1.4576031, z: -179.99992}
+  - {x: 221.48633, y: 1.4576031, z: -179.99992}
+  - {x: 223.48683, y: 1.4576031, z: -179.99992}
+  - {x: 225.48758, y: 1.4576031, z: -179.99992}
+  - {x: 227.48808, y: 1.4576031, z: -179.99992}
+  - {x: 229.48859, y: 1.4576031, z: -179.99992}
+  - {x: 231.48926, y: 1.4576031, z: -179.99992}
+  - {x: 233.48987, y: 1.4576031, z: -179.99992}
+  - {x: 235.49048, y: 1.4576031, z: -179.99992}
+  - {x: 237.43231, y: 0.9772084, z: -179.99992}
+  - {x: 239.37373, y: 0.49454597, z: -179.99992}
+  - {x: 241.31517, y: 0.011883621, z: -179.99992}
+  - {x: 243.31567, y: 0.009998798, z: -179.99992}
+  - {x: 245.31628, y: 0.009998798, z: -179.99992}
+  - {x: 247.3169, y: 0.009998798, z: -179.99992}
+  - {x: 249.31763, y: 0.009998798, z: -179.99992}
+  - {x: 251.31824, y: 0.009998798, z: -179.99992}
+  - {x: 253.31897, y: 0.009998798, z: -179.99992}
+  - {x: 255.31958, y: 0.009998798, z: -179.99992}
+  - {x: 257.3202, y: 0.009998798, z: -179.99992}
+  - {x: 259.32092, y: 0.009998798, z: -179.99992}
+  - {x: 261.32153, y: 0.009998798, z: -179.99992}
+  - {x: 263.32214, y: 0.009998798, z: -179.99992}
+  - {x: 265.32275, y: 0.009998798, z: -179.99992}
+  ups:
+  - {x: 0, y: 0.9700425, z: -0.24293518}
+  - {x: 0, y: 0.9700425, z: -0.24293518}
+  - {x: 0, y: 0.9700425, z: -0.24293518}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0.11026819, y: 0.99390185, z: 0.0000000178873}
+  - {x: -0.18371962, y: 0.9829787, z: 0.000000029802322}
+  - {x: -0.18371964, y: 0.9829787, z: 0.000000029802322}
+  - {x: -0.18371962, y: 0.9829787, z: 0.000000029802322}
+  - {x: -0.28465515, y: 0.95862997, z: 0.000000055158495}
+  - {x: -0.36118495, y: 0.93249416, z: 0.000000074505806}
+  - {x: -0.36118495, y: 0.93249416, z: 0.000000074505806}
+  - {x: -0.36118498, y: 0.9324942, z: 0.00000007450582}
+  - {x: -0.4564114, y: 0.8897689, z: 0.00000008327336}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.8502651, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.850265, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.8502651, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.000000089406974}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.8502651, z: 0.00000008940696}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.8502651, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940696}
+  - {x: -0.5263547, y: 0.85026515, z: 0.000000089406974}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.8502651, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940696}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.5263547, y: 0.85026515, z: 0.00000008940697}
+  - {x: -0.36118498, y: 0.9324942, z: 0.00000007450581}
+  - {x: -0.36118498, y: 0.9324942, z: 0.00000007450581}
+  - {x: -0.36118498, y: 0.93249416, z: 0.000000074505806}
+  - {x: -0.36118498, y: 0.9324942, z: 0.00000007450581}
+  - {x: -0.18371962, y: 0.9829787, z: 0.000000029802322}
+  - {x: -0.18371962, y: 0.9829787, z: 0.000000029802322}
+  - {x: -0.18371964, y: 0.9829787, z: 0.000000029802326}
+  - {x: -0.18371962, y: 0.9829787, z: 0.000000029802322}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.23061585, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.23061585, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.23061585, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.23061587, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.93969256, z: -0.000000119209275}
+  - {x: -0.34202018, y: 0.9396926, z: -0.0000001192093}
+  - {x: -0.34202012, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.34202015, y: 0.9396926, z: -0.00000011920929}
+  - {x: -0.23061587, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.23061585, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.23061585, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.23061588, y: 0.9730449, z: -0.00000008195639}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.11609293, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: -0.11609292, y: 0.99323833, z: -0.000000033527613}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0.23901515, y: 0.9710158, z: 0.00000008119132}
+  - {x: 0.2412674, y: 0.9704587, z: 0.000000081956394}
+  - {x: 0.2412674, y: 0.9704587, z: 0.00000008195639}
+  - {x: 0.2412674, y: 0.9704587, z: 0.00000008195639}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 1, z: 0}
+  halfWidths:
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  - 4.1716003
+  speeds:
+  - 60
+  - 31.436024
+  - 35.146545
+  - 35.146545
+  - 35.146008
+  - 35.163616
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 45.596176
+  - 35.53874
+  - 30.10997
+  - 26.359816
+  - 25.14975
+  - 25.156706
+  - 25.141975
+  - 24.953245
+  - 25.156538
+  - 25.156374
+  - 25.131506
+  - 24.963625
+  - 25.5489
+  - 30.110842
+  - 45.790367
+  - 60
+  - 35.043724
+  - 26.844517
+  - 25.110462
+  - 24.984213
+  - 25.156641
+  - 25.156471
+  - 25.099756
+  - 24.99486
+  - 25.156622
+  - 25.156658
+  - 25.47504
+  - 28.104784
+  - 32.684452
+  - 39.989483
+  - 56.380844
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 51.86627
+  - 37.690323
+  - 31.392689
+  - 27.466927
+  - 25.332617
+  - 24.987724
+  - 25.15638
+  - 25.156475
+  - 25.096994
+  - 24.997925
+  - 25.15644
+  - 25.15652
+  - 25.086178
+  - 25.00827
+  - 25.15659
+  - 25.156393
+  - 25.075783
+  - 25.018723
+  - 25.156296
+  - 25.156595
+  - 25.065212
+  - 25.02914
+  - 25.156548
+  - 25.156574
+  - 25.054771
+  - 25.039452
+  - 25.311024
+  - 27.106422
+  - 30.857458
+  - 37.098133
+  - 49.85311
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 57.03114
+  - 57.03208
+  - 57.030704
+  - 42.43872
+  - 52.1564
+  - 57.026985
+  - 57.02714
+  - 42.421024
+  - 52.186417
+  - 57.02599
+  - 57.027
+  - 57.025906
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 40.35505
+  - 40.35525
+  - 40.353817
+  - 36.3595
+  - 30.337217
+  - 40.35492
+  - 40.354153
+  - 36.33996
+  - 30.348337
+  - 40.35463
+  - 40.35422
+  - 40.354424
+  - 46.082718
+  - 56.333523
+  - 39.972298
+  - 32.674824
+  - 28.101458
+  - 25.471888
+  - 25.156363
+  - 25.156609
+  - 24.996878
+  - 25.097567
+  - 25.15661
+  - 25.15674
+  - 24.986021
+  - 25.108887
+  - 25.156057
+  - 25.156988
+  - 24.975704
+  - 25.11918
+  - 25.155712
+  - 25.15685
+  - 24.966078
+  - 25.130154
+  - 25.156868
+  - 25.156109
+  - 24.954725
+  - 25.139622
+  - 25.156391
+  - 25.151838
+  - 24.950207
+  - 25.152311
+  - 25.15639
+  - 25.140337
+  - 24.953678
+  - 25.157537
+  - 25.15494
+  - 25.131433
+  - 24.96509
+  - 25.156555
+  - 25.15616
+  - 25.120361
+  - 24.973366
+  - 25.156618
+  - 25.157001
+  - 25.109184
+  - 24.98582
+  - 25.156881
+  - 25.156828
+  - 25.099022
+  - 24.9953
+  - 25.156628
+  - 25.156654
+  - 25.088543
+  - 25.005772
+  - 25.156672
+  - 25.156693
+  - 25.457888
+  - 28.08895
+  - 32.635532
+  - 39.90007
+  - 56.130043
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 41.66435
+  - 33.25386
+  - 28.583797
+  - 25.785696
+  - 25.155773
+  - 25.007835
+  - 25.085627
+  - 25.156054
+  - 25.155964
+  - 24.997885
+  - 25.096165
+  - 25.156012
+  - 25.155907
+  - 24.98762
+  - 25.106363
+  - 25.156082
+  - 25.156239
+  - 24.97729
+  - 25.11676
+  - 25.155954
+  - 25.155888
+  - 24.967007
+  - 25.12692
+  - 25.15581
+  - 25.155888
+  - 24.95705
+  - 26.243595
+  - 29.469435
+  - 34.488884
+  - 43.440327
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 47.60996
+  - 36.4673
+  - 30.385162
+  - 26.727852
+  - 25.232533
+  - 25.15616
+  - 24.985216
+  - 25.109114
+  - 25.156042
+  - 25.155905
+  - 24.974838
+  - 25.119007
+  - 25.156088
+  - 25.155935
+  - 24.96489
+  - 25.129545
+  - 25.156322
+  - 25.15566
+  - 24.954916
+  - 25.139826
+  - 25.156061
+  - 25.151337
+  - 24.949303
+  - 25.14999
+  - 25.156715
+  - 25.14044
+  - 25.256908
+  - 27.884262
+  - 32.020203
+  - 38.78905
+  - 53.31343
+  - 57.10215
+  - 60
+  - 60
+  - 60
+  - 57.122807
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 50.801273
+  - 50.80135
+  - 50.80134
+  - 42.905087
+  - 40.171276
+  - 50.80135
+  - 50.80122
+  - 42.886734
+  - 40.186493
+  - 50.801205
+  - 50.801384
+  - 50.80141
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 35.347374
+  - 35.26307
+  - 35.263206
+  - 60
+  - 60
+  - 49.992916
+  - 49.873657
+  - 49.873848
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  spacing: 2.0006528
+  lineDistance: 18.679745
 --- !u!1 &1022523453
 GameObject:
   m_ObjectHideFlags: 0
@@ -252771,6 +256395,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1086118644}
   - component: {fileID: 1086118645}
+  - component: {fileID: 1086118646}
   m_Layer: 0
   m_Name: Glint
   m_TagString: Untagged
@@ -252858,6 +256483,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1086118646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086118643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1086880700
 GameObject:
   m_ObjectHideFlags: 0
@@ -273242,6 +276896,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7328759759584156428, guid: c500900ee2d205f489921d5f9adede2c, type: 3}
   m_PrefabInstance: {fileID: 1112883080}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1113154896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1113154897}
+  m_Layer: 0
+  m_Name: Slot3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1113154897
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113154896}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.009488167, z: -0, w: 0.999955}
+  m_LocalPosition: {x: 189.99464, y: -158.51239, z: -90.00011}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1113657717
 GameObject:
   m_ObjectHideFlags: 0
@@ -282927,6 +286612,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1162737832}
   - component: {fileID: 1162737831}
+  - component: {fileID: 1162737833}
   m_Layer: 0
   m_Name: CornerFill
   m_TagString: Untagged
@@ -283014,6 +286700,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 89526872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1162737833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162737830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1162929524
 GameObject:
   m_ObjectHideFlags: 0
@@ -310684,6 +314399,7 @@ Transform:
   - {fileID: 37133674}
   - {fileID: 1637683003}
   - {fileID: 2091476478}
+  - {fileID: 618525402}
   m_Father: {fileID: 595308673}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1259896623
@@ -352531,6 +356247,83 @@ MonoBehaviour:
   m_FadeFactor: 1
   version: 1
   m_DecalLayerMask: 1
+--- !u!1001 &1464750279
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1812890805}
+    m_Modifications:
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 188.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -158.51239
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -96
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2088038588776682165, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_Name
+      value: Rival_YELLOW
+      objectReference: {fileID: 0}
+    - target: {fileID: 4847516859365706033, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+--- !u!4 &1464750280 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1951522052676433927, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+  m_PrefabInstance: {fileID: 1464750279}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1464750281 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4460753403848608951, guid: cf0aea8cadeb4894d818fe055a011467, type: 3}
+  m_PrefabInstance: {fileID: 1464750279}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb85b7547cddf894c935593784102ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ArcadeCar
 --- !u!1 &1465981196
 GameObject:
   m_ObjectHideFlags: 0
@@ -407393,6 +411186,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1679088023}
   m_Mesh: {fileID: -7710850839759199581, guid: 51e590a3185c469495bf8235af34a246, type: 3}
+--- !u!1 &1679839765
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1679839766}
+  m_Layer: 0
+  m_Name: FinishLine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1679839766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679839765}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.043047756, y: 0.7057952, z: -0.043047696, w: 0.7057953}
+  m_LocalPosition: {x: 241.3302, y: 0.040996827, z: -179.99992}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1743004807}
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1679913140
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -412036,6 +415861,37 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1702109056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1702109057}
+  m_Layer: 0
+  m_Name: PoleBack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1702109057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702109056}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 190, y: -158.51239, z: -108.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1702127815
 GameObject:
   m_ObjectHideFlags: 0
@@ -419334,6 +423190,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1742859316}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1743004806
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1743004807}
+  m_Layer: 0
+  m_Name: Turn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1743004807
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743004806}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7057469290744762103}
+  m_Father: {fileID: 1679839766}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1743369663
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -422350,7 +426238,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1759007282}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.39748612, z: -0, w: 0.9176082}
+  m_LocalRotation: {x: -0, y: 0.49551213, z: -0, w: 0.868601}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -422503,7 +426391,7 @@ WindZone:
   m_Enabled: 1
   m_Mode: 0
   m_Radius: 20
-  m_WindMain: 0.027619
+  m_WindMain: 0.033496816
   m_WindTurbulence: 0.35
   m_WindPulseMagnitude: 0.2
   m_WindPulseFrequency: 0.05
@@ -436288,6 +440176,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 870801350361238748, guid: faa1aa9a8a83b2341a63bd0c1532fd46, type: 3}
   m_PrefabInstance: {fileID: 1812345765}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1812890804
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1812890805}
+  m_Layer: 0
+  m_Name: Cars
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1812890805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812890804}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1464750280}
+  - {fileID: 1853187150}
+  - {fileID: 1848487251}
+  m_Father: {fileID: 618525402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1813039941
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -447353,6 +451275,83 @@ MonoBehaviour:
   minSize: 5
   maxSize: 14
   bob: 0.15
+--- !u!1001 &1848487250
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1812890805}
+    m_Modifications:
+    - target: {fileID: 638796188744012395, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 189.99464
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -158.51239
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -90.00011
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.999955
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.009488167
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9123180967548214489, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+      propertyPath: m_Name
+      value: Rival_GREEN
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+--- !u!4 &1848487251 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1513201396788981006, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+  m_PrefabInstance: {fileID: 1848487250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1848487252 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5164377795922898029, guid: f7516c2d1d77a76498bf8826333e9c86, type: 3}
+  m_PrefabInstance: {fileID: 1848487250}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb85b7547cddf894c935593784102ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ArcadeCar
 --- !u!1 &1849820002
 GameObject:
   m_ObjectHideFlags: 0
@@ -448039,6 +452038,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2149771049450210370, guid: 595f5eca079c9334e9c248680a3348cb, type: 3}
   m_PrefabInstance: {fileID: 1851875855}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1853187149
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1812890805}
+    m_Modifications:
+    - target: {fileID: 1883357543440570887, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_Name
+      value: Rival_PINK
+      objectReference: {fileID: 0}
+    - target: {fileID: 2472208704205775538, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 191.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -158.51239
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -96
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 62294c7684222264abc1e7427b722519, type: 3}
+--- !u!4 &1853187150 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5288095397303472884, guid: 62294c7684222264abc1e7427b722519, type: 3}
+  m_PrefabInstance: {fileID: 1853187149}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1853187151 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6729124641206043325, guid: 62294c7684222264abc1e7427b722519, type: 3}
+  m_PrefabInstance: {fileID: 1853187149}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb85b7547cddf894c935593784102ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ArcadeCar
 --- !u!1 &1854328905
 GameObject:
   m_ObjectHideFlags: 0
@@ -525218,6 +529294,14 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!33 &5842209589620303048
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7924006109320163799}
+  m_Mesh: {fileID: -4653764457889895069, guid: a2072e3d26308dc49bd614de75856c34, type: 3}
 --- !u!4 &6190468765149056432
 Transform:
   m_ObjectHideFlags: 0
@@ -525233,6 +529317,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1329926204}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &6223677236229095762
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7690734471080940621}
+  m_Mesh: {fileID: -4653764457889895069, guid: a2072e3d26308dc49bd614de75856c34, type: 3}
 --- !u!23 &6258098327814072730
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -525331,6 +529423,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!4 &7057469290744762103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7690734471080940621}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.5189162e-17, z: 0}
+  m_LocalScale: {x: 0.20568512, y: 0.20568512, z: 0.20568512}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1743004807}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7081678547509789205
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -525354,6 +529461,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1438558653956406880}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &7402907604021537645
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7924006109320163799}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.5189162e-17, z: 0}
+  m_LocalScale: {x: 0.20568512, y: 0.20568512, z: 0.20568512}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 556930513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7690734471080940621
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7057469290744762103}
+  - component: {fileID: 6223677236229095762}
+  - component: {fileID: 8194869280082113944}
+  m_Layer: 0
+  m_Name: finish_001
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &7924006109320163799
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7402907604021537645}
+  - component: {fileID: 5842209589620303048}
+  - component: {fileID: 8572397256825769986}
+  m_Layer: 0
+  m_Name: finish_001
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!33 &8159902453333106000
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -525362,6 +529520,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5609733843469551695}
   m_Mesh: {fileID: -6990902372053380706, guid: ad954024c1284044bafa164cfa3b6d0b, type: 3}
+--- !u!23 &8194869280082113944
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7690734471080940621}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: c04da3fe466afa14ca4efc2c565b0eb3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!4 &8234167452542447713
 Transform:
   m_ObjectHideFlags: 0
@@ -525377,6 +529584,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1438558653956406880}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &8572397256825769986
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7924006109320163799}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: c04da3fe466afa14ca4efc2c565b0eb3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!23 &9160241306154557081
 MeshRenderer:
   m_ObjectHideFlags: 0

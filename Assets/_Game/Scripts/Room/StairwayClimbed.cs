@@ -6,6 +6,7 @@ namespace ShiftJam
     /// D-0265: the trigger at the top end of the Stairway Run's tunnel. A player (on foot or driving) passing through it
     /// toward the hallway marks the run up done for the save slot (StairwaySettings > Climbed Key), which unlocks the top
     /// car (<see cref="StairwayCarLock"/>). Going the other way (down into the tunnel from the hallway) does not count.
+    /// A car counts only when it is the one this PC's player drives (D-0335: the rivals drive through here too).
     /// </summary>
     [RequireComponent(typeof(Collider))]
     public sealed class StairwayClimbed : MonoBehaviour
@@ -21,7 +22,8 @@ namespace ShiftJam
             if (NetSession.Online || SaveGame.Seen(SaveGame.Slot, s.climbedKey)) return;
             Vector3 v; Component who;
             var car = BoostableTouch.Find(other, out Rigidbody body);
-            if (car != null && body != null && car.Driven) { v = body.linearVelocity; who = body; }
+            // the player's own car only (D-0335: a rival of the Stairway Run coming out first is not the player's climb)
+            if (car != null && body != null && car.Driven) { if (!RaceTouch.IsDriven(other)) return; v = body.linearVelocity; who = body; }
             else
             {
                 var shifter = PlayerTouch.Find(other, out _);

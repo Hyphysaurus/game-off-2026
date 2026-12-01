@@ -22,6 +22,7 @@ namespace ShiftJam
 
         private ArcadeCar _car;
         private Transform _driver, _driverParent;
+        private Carryable _pocketed;
         private PlayerInput _input;
         private PlayerMotor _motor;
         private CharacterController _cc;
@@ -82,7 +83,7 @@ namespace ShiftJam
             if (_car.Wrecked) return "Wrecked";
             if (TooBig(who)) return "Shift to toy size to drive";
             var carrier = who.GetComponent<Carrier>();
-            if (carrier != null && carrier.Held != null) return "Put down what you're carrying first";
+            if (carrier != null && !carrier.CanPocket) return "Put down what you're carrying first";   // a plank; a tool goes in its slot (D-0378)
             return "Drive";
         }
 
@@ -91,7 +92,7 @@ namespace ShiftJam
             if (!isActiveAndEnabled || _car == null || Occupied || _car.Occupied || who == null || TakenOnline
                 || _car.Wrecked || TooBig(who) || GameMode.Current != GameMode.Mode.Play) return false;
             var carrier = who.GetComponent<Carrier>();
-            return carrier == null || carrier.Held == null;
+            return carrier == null || carrier.CanPocket;
         }
 
         public void Interact(Interactor who)
@@ -104,7 +105,8 @@ namespace ShiftJam
             if (!isActiveAndEnabled) return;
             if (Occupied || _car.Occupied || who == null || _car.Wrecked || TooBig(who) || GameMode.Current != GameMode.Mode.Play || TakenOnline) return;
             var carrier = who.GetComponent<Carrier>();
-            if (carrier != null && carrier.Held != null) { GameEvents.RaiseUseRefused(who, "Put down what you're carrying first"); Toasts.ShowFor(who, "Put down what you're carrying first"); return; }
+            if (carrier != null && !carrier.CanPocket) { GameEvents.RaiseUseRefused(who, "Put down what you're carrying first"); Toasts.ShowFor(who, "Put down what you're carrying first"); return; }
+            _pocketed = carrier != null ? carrier.Pocket() : null;   // D-0378: the tool in hand rides in its slot, back in the hand on the way out
             _driver = who.transform;
             _driverParent = _driver.parent;
             _input = who.GetComponent<PlayerInput>();
@@ -194,6 +196,8 @@ namespace ShiftJam
         private void Clear()
         {
             if (Driving.Vehicle == transform) Driving.Set(null);
+            if (_pocketed != null && _driver != null && _driver.TryGetComponent(out Carrier hands)) hands.TakeBack(_pocketed);
+            _pocketed = null;
             _driver = null; _input = null; _motor = null; _cc = null; _anim = null; _shifter = null;
             _wantsOut = false; _car.ForceBrake = false;
         }

@@ -5894,4 +5894,10 @@
   scales its brightness with reach squared (17..32 -> 121..1052), so the stars land as bright as under the bed. The D-0374
   slimes had been placed by a floor ray that found the floor's underside (one fell to the floor below): now at the run's
   own slime's height. **NOT SEEN.**
+- **D-0378 (1 Dec 2026) A tool in hand never stops a glide or a drive.** His "we should be able to launch our paper planes
+  or jump into a car or change states even with objects in hand, such as the flashlight". Carrier.Pocket puts the
+  one-handed tool in hand into its slot and TakeBack returns it: the glider pockets it on opening and hands it back on
+  folding; a car seat pockets it on getting in (no more "Put down what you're carrying first" for a tool) and hands it
+  back on getting out. A plank (two-handed) is still refused at the car. Shifting has no hands rule in code (only "not
+  mid-move"): if it still refuses with the light in hand, the play log's refusal line says why. **NOT PLAYED.**
 

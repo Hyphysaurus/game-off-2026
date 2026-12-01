@@ -20,6 +20,7 @@ namespace ShiftJam
         private const int NoSlot = -1;
 
         private GlideSettings _settings;
+        private Carryable _pocketed;   // D-0378: the tool put away for the glide, back in the hand when it ends
         private PlayerMotor _motor; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation;
         private bool _free, _partyPlayer, _slotOwned;
         private int _restoredSlot = NoSlot;
@@ -155,6 +156,7 @@ namespace ShiftJam
         {
             Gliding = true;
             OpenedAt = transform.position; OpenedTime = Time.time;
+            if (TryGetComponent(out Carrier hands)) _pocketed = hands.Pocket();   // both hands on the plane (D-0378)
             _motor.Glide = _settings;
             EnsureRig();
             if (_rig != null) _rig.gameObject.SetActive(true);
@@ -197,6 +199,8 @@ namespace ShiftJam
             if (!Gliding) return;
             Gliding = false;
             LastFold = why;
+            if (_pocketed != null && TryGetComponent(out Carrier hands)) hands.TakeBack(_pocketed);
+            _pocketed = null;
             if (_motor != null) _motor.Glide = null;
             if (_rig != null) _rig.gameObject.SetActive(false);
             if (_animation != null) _animation.Ride(false);

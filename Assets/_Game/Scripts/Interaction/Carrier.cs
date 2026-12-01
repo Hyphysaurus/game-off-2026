@@ -158,6 +158,29 @@ namespace ShiftJam
             thing.gameObject.SetActive(false);
         }
 
+        /// <summary>D-0378, his "we should be able to launch our paper planes or jump into a car ... even with objects in
+        /// hand, such as the flashlight": a one-handed tool in hand is no reason to refuse. True when the hands are empty or
+        /// hold a tool that can go into its slot for a while (not a plank).</summary>
+        public bool CanPocket => Held == null || (InBar(Held) && _phase != Phase.Lowering);
+
+        /// <summary>Puts the one-handed tool in hand into its slot for a glide or a drive (D-0378) and returns it, so the
+        /// caller can hand it back after (TakeBack). Null when nothing was put away.</summary>
+        public Carryable Pocket()
+        {
+            if (Held == null || !CanPocket) return null;
+            Carryable thing = Held;
+            Stow();
+            return thing;
+        }
+
+        /// <summary>The tool Pocket put away, back in the hand (D-0378), if the hands are still free and it is still in its
+        /// slot (not dropped or lost meanwhile).</summary>
+        public void TakeBack(Carryable thing)
+        {
+            if (thing == null || Held != null || thing.gameObject.activeSelf || _inventory == null || !isActiveAndEnabled) return;
+            TakeOut(thing);
+        }
+
         /// <summary>A bar tool carried in through a door (D-0145): sized to the hand, out of the physics and straight into its
         /// slot, put away (not in the hand). False if it is not a bar tool or there is no bar.</summary>
         public bool Store(Carryable thing)

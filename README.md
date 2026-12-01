@@ -2,16 +2,7 @@
 
 An entry for [GitHub Game Off 2026](https://itch.io/jam/game-off-2026), theme **Shift**.
 
-✍ **[HIS PITCH: one or two lines in your words]**
-
-You play a toy figure that can shift between toy size and kid size. Every room is played at both sizes: at toy size
-the floor is the level, at kid size the furniture is. You wake in a cardboard toy box and find your way through one
-house: the dark bedroom (a flashlight, monsters under the bed and the night-lights that put their nest to sleep), a
-flat side-on run along the hallway, the living room's couch course and blanket fort, the playroom with its toy-car
-Raceway and the Colour Corner, and the garden outside. There are 24 stars to find, coin trails, rope swings, a
-paper-plane glider and two characters to play. Online, up to four players share the house or fight in the Stadium.
-
-**Play it:** [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox) (Windows).
+You play a toy figure that can shift between toy size and kid size.
 
 ## Controls
 
@@ -43,16 +34,6 @@ The main keys (the in-game list, H, is complete and shows the gamepad's too):
 | F12 | Save a bug note with a screenshot |
 | Esc | Pause (options: look speed, invert Y, volume, fullscreen) |
 | H | All keys |
-
-## How it was made
-
-✍ **[HIS NAME / CREDIT LINE]** designed the game: the idea, the rooms and puzzles, the feel, and the call on what
-shipped. The title lettering and the portal and orb drawings are his. The code was written with Claude Code
-(Anthropic), an AI coding tool he directed and reviewed, and is disclosed as such. Most of the on-screen text (menus,
-hints, prompts, labels) was written by the same tool ✍ **[name any you wrote or rewrote]**. A few small pieces were
-made by scripts that tool wrote, not by an image, sound or 3D generator: the shift orb, the portal ring and the nitro
-star models, a spark particle texture and the arms-carry pose ✍ **[drop any you replace]**. Every other model,
-character, animation and sound comes from the licensed packs below.
 
 Made in Unity 6 (6000.3, URP).
 

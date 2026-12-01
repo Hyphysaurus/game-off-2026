@@ -121,9 +121,12 @@ namespace ShiftJam
             Line(sb, Kb("Move"), "Move", Pad("Move"));
             Line(sb, Kb("Look"), "Look around", Pad("Look"));
             Line(sb, Kb("Jump"), "Jump (hold for higher)", Pad("Jump"));
+            Line(sb, Kb("Jump") + " in the air, by a wall", "Wall kick: off the wall, away and up", Pad("Jump"));   // D-0350
+            Line(sb, Kb("Jump") + " in the air", "Glide on the paper plane, once you have it", Pad("Jump"));
             Line(sb, Kb("Sprint"), "Run", Pad("Sprint"));
             Line(sb, Kb("Interact"), "Use, pick up, get in, shift at a core", Pad("Interact"));
-            Line(sb, Kb("Shift"), "Shift anywhere: uses the charge, cores refill it", Pad("Shift"));
+            Line(sb, Kb("Shift"), "Shift size with a charge (cores refill it); no growing in toy-sized places", Pad("Shift"));   // D-0366
+            Line(sb, "L", "Flashlight on / off (light wakes cores and scares monsters)");
             Line(sb, Kb("Attack"), "Fire, use what you hold; punch with empty hands", Pad("Attack"));
             Line(sb, Kb("Aim"), "Aim a drawn weapon; kick with empty hands", Pad("Aim"));
             Line(sb, Kb("Crouch"), "Crouch (hold)", Pad("Crouch"));

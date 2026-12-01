@@ -5877,4 +5877,10 @@
   slimes to defeat up there" and "trap door still looks kind of obvious": two more copies of the run's own Flat_Slime at x
   105 and 185 (`Debug/HallSlimesLander.cs`); the trapdoor's doors overlap the floor's edges by 0.35 (no seam line). The
   stray "unsaved" Greybox after a compile is a side effect, not his edits (his word): reloaded before landing. **NOT PLAYED.**
+- **D-0375 (1 Dec 2026) A loading card over the load freeze; the key sheet knows the new moves.** His "loading cards or
+  diegetic loading scenes" and "polish the actual controls display page". `UI/LoadingCard.cs`: made before the first scene
+  and kept; on every scene load the game's pixel card covers the screen (SHIFTBOX in pink, the live mini shift orb turning,
+  "Shaking the toy box awake..." placeholder) until 20 frames in a row run under 60 ms (at least 0.8 s, at most 30 s), then
+  fades. The freeze shows the card, not a stopped half-built frame. KeyHelp: wall kick and glide lines, L for the
+  flashlight, the shift line says growing is refused in toy-sized places. **NOT SEEN.**
 

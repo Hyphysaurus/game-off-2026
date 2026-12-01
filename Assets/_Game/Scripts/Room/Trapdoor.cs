@@ -22,6 +22,16 @@ namespace ShiftJam
         [SerializeField] private AudioClip creak;
         [SerializeField, Range(0f, 1f)] private float creakVolume = 0.9f;
         [SerializeField, Tooltip("A toy on a rope this near the opening (flat, world units) lets go as the doors drop.")] private float letGoReach = 6f;
+        [Header("The hint (D-0365)")]
+        [SerializeField, Tooltip("While shut: warm sparks rise through the doors' seam and a soft light pulses under them.")] private bool glow = true;
+        [SerializeField] private Color glowColour = new Color(1f, 0.82f, 0.45f);
+        [SerializeField, TextArea, Tooltip("Said once per save slot the first time the toy stands on the shut doors. PLACEHOLDER words, his to rewrite.")]
+        private string standLine = "Huh... these boards are hollow. I wonder what's down there? Might need something to glide...";
+        private const string SaidKey = "trapdoor:said";
+        private Light _glowLight;
+        private ParticleSystem _sparks;
+        private Bounds _doorBox;
+        private float _nudgeAt;
 
         private Quaternion[] _shut;
         private bool _open, _relook;
@@ -33,6 +43,76 @@ namespace ShiftJam
             GetComponent<BoxCollider>().isTrigger = true;   // the drop under the doors: who passes it lands softly
             _shut = new Quaternion[doors.Length];
             for (int i = 0; i < doors.Length; i++) if (doors[i] != null) _shut[i] = doors[i].localRotation;
+            MeasureDoors();
+            if (glow) MakeGlow();
+        }
+
+        private void MeasureDoors()
+        {
+            bool any = false;
+            foreach (Transform d in doors)
+                if (d != null) foreach (Renderer r in d.GetComponentsInChildren<Renderer>(true)) { if (!any) { _doorBox = r.bounds; any = true; } else _doorBox.Encapsulate(r.bounds); }
+            if (!any) _doorBox = new Bounds(transform.TransformPoint(GetComponent<BoxCollider>().center), Vector3.one);
+        }
+
+        /// <summary>D-0365, his "maybe add a super bright inviting glow under the trap door": a soft warm light just over the
+        /// boards and sparks drifting up out of their seam (seen side-on in the flat run), only while shut.</summary>
+        private void MakeGlow()
+        {
+            Vector3 seam = new Vector3(_doorBox.center.x, _doorBox.max.y, _doorBox.center.z);
+            var lightGo = new GameObject("Trapdoor glow");
+            lightGo.transform.SetParent(transform, false);
+            lightGo.transform.position = seam + Vector3.up * 0.6f;
+            _glowLight = lightGo.AddComponent<Light>();
+            _glowLight.type = LightType.Point; _glowLight.range = 9f; _glowLight.intensity = 2.2f; _glowLight.color = glowColour; _glowLight.shadows = LightShadows.None;
+
+            var sparkGo = new GameObject("Trapdoor sparks");
+            sparkGo.transform.SetParent(transform, false);
+            sparkGo.transform.position = seam;
+            _sparks = sparkGo.AddComponent<ParticleSystem>();
+            _sparks.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = _sparks.main;
+            main.loop = true; main.playOnAwake = false;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(1.2f, 2.2f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.6f, 1.4f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.18f);
+            main.startColor = new ParticleSystem.MinMaxGradient(glowColour, new Color(1f, 0.95f, 0.7f));
+            main.maxParticles = 80;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var emission = _sparks.emission; emission.rateOverTime = 22f;
+            var shape = _sparks.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(Mathf.Max(0.3f, _doorBox.size.x * 0.25f), 0.05f, Mathf.Max(1f, _doorBox.size.z * 0.9f));
+            shape.rotation = new Vector3(-90f, 0f, 0f);
+            var col = _sparks.colorOverLifetime; col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) }, new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var r = sparkGo.GetComponent<ParticleSystemRenderer>();
+            Shader sh = Shader.Find("Sprites/Default");
+            if (sh != null) r.sharedMaterial = new Material(sh) { name = "Trapdoor sparks" };
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+
+        private void ShowGlow(bool on)
+        {
+            if (_glowLight != null && _glowLight.enabled != on) _glowLight.enabled = on;
+            if (_glowLight != null && on) _glowLight.intensity = 2.2f * (0.8f + 0.2f * Mathf.Sin(Time.time * 2.4f));
+            if (_sparks != null) { if (on && !_sparks.isPlaying) _sparks.Play(); else if (!on && _sparks.isPlaying) _sparks.Stop(true, ParticleSystemStopBehavior.StopEmitting); }
+        }
+
+        /// <summary>The toy stands on the shut doors: its line, once per slot.</summary>
+        private void Nudge()
+        {
+            if (_open || string.IsNullOrWhiteSpace(standLine) || SaveGame.Seen(SaveGame.Slot, SaidKey)) return;
+            GameObject player = GameObject.Find("Player");
+            if (player == null) return;
+            Vector3 p = player.transform.position;
+            if (p.x < _doorBox.min.x - 0.5f || p.x > _doorBox.max.x + 0.5f || p.z < _doorBox.min.z || p.z > _doorBox.max.z) return;
+            if (p.y < _doorBox.max.y - 0.5f || p.y > _doorBox.max.y + 2.5f) return;
+            SaveGame.MarkSeen(SaveGame.Slot, SaidKey);
+            Toasts.Say(standLine, SayStyle.Default);
+            Playtest.PlayLog.Tell("trapdoor: the toy wonders what is under the boards");
         }
 
         private void OnEnable() { SaveGame.Changed += Relook; Set(Earned(), true); }
@@ -83,6 +163,8 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
+            ShowGlow(glow && !_open);
+            if (!_open && Time.time >= _nudgeAt) { _nudgeAt = Time.time + 0.25f; Nudge(); }
             if (_relook) { _relook = false; bool e = Earned(); if (e != _open) Set(e, true); }
             float t = Time.time - _openedAt;
             if (_open && t >= 0f && t <= openSeconds + 0.1f)

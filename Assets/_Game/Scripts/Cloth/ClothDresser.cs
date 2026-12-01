@@ -41,6 +41,8 @@ namespace ShiftJam
         private static readonly List<ClothDresser> Live = new List<ClothDresser>();
         private static readonly List<ClothDresser> Waiting = new List<ClothDresser>();
         private static readonly List<MC.ColliderComponent> Pushers = new List<MC.ColliderComponent>();
+        /// <summary>D-0371: the players' pushing capsules, for other cloths (the fort's blanket) to take too.</summary>
+        public static IReadOnlyList<MC.ColliderComponent> PushersNow => Pushers;
         private static readonly RaycastHit[] Hits = new RaycastHit[16];
         private static readonly System.Predicate<MC.ColliderComponent> Gone = c => c == null;
         private static int _tickFrame = -1;

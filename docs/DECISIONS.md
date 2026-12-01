@@ -5840,4 +5840,16 @@
   a small orthographic camera into a 128 px picture: LIT (its glow and light, breathing and turning) and SPENT (grey, no
   glow, light out, still). PixelStatus.Orbs shows one picture per charge in place of the flat icon (the warning flash
   tints it); StatusHudSettings > Live Orbs (on), Live Orb Scale 1.6. **NOT SEEN.**
+- **D-0370 (1 Dec 2026) The Colour Corner finishes at 97%.** His "color corner stuck at 99 percent?": Done Share was 0.999
+  and the readout floors, so one toy a little grey (or a soldier's smudge) held it at "99%" with no way to find it. Now
+  0.97, and finishing fills every toy to full.
+- **D-0371 (1 Dec 2026) The fort's blanket is Magica cloth.** His "can we add magica cloth to the blanket on the blanket
+  fort ... sways and drapes realistically" then "the full build". The blanket was three carpet pieces of 80 points.
+  `Cloth/BlanketCloth.cs` builds one sheet at start (64 x 34 points) in the blanket's shape (flat over the chairs, slanting
+  to the old folds' hems), the carpet's material on both faces, as Magica MeshCloth the project's way (ClothDresser: built
+  at Units Per Metre 60, Manual marks): held over the four chair tops and along the crown's side edges, free elsewhere, the
+  players' pushing capsules (new ClothDresser.PushersNow) and an indoor draught. `Debug/BlanketClothLander.cs` measured the
+  crown (x 330.7..399.3, y -103.5, z -223.7..-146.3), hems (x 305.3 / 424.7, y -149.5) and 4 chairs, and hid the old pieces'
+  looks (their colliders stay: the fort is as solid as before). Teaching beats landed (D-0368): 7 beats in Data/Teach,
+  their moments in "Teaching (D-0368)", E-to-use on every flashlight. **NOT PLAYED, NOT SEEN** (cloth builds only in play).
 

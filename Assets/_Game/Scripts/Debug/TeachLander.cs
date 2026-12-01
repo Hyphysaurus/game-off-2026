@@ -47,16 +47,16 @@ namespace ShiftJam
             Add(root, guns, TeachOnEvent.Moment.WeaponTaken, 2);
             Add(root, monster, TeachOnEvent.Moment.MonsterSpotted, 1);
 
-            // E to use: on the flashlight (the first thing to take), its old moment replaced
-            Flashlight lamp = Object.FindObjectsByType<Flashlight>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
-            if (lamp != null)
+            // E to use: on every flashlight (the beat shows once per slot, at whichever is met first)
+            int lamps = 0;
+            foreach (Flashlight lamp in Object.FindObjectsByType<Flashlight>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 foreach (TeachNearby n in lamp.GetComponents<TeachNearby>()) Object.DestroyImmediate(n);
                 lamp.gameObject.AddComponent<TeachNearby>().SetBeat(use);
                 EditorUtility.SetDirty(lamp.gameObject);
-                log.AppendLine($"{Tag} E-to-use on the flashlight '{lamp.name}'");
+                lamps++;
             }
-            else log.AppendLine($"{Tag} NOT: no flashlight for the E beat");
+            log.AppendLine(lamps > 0 ? $"{Tag} E-to-use on {lamps} flashlight(s)" : $"{Tag} NOT: no flashlight for the E beat");
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);

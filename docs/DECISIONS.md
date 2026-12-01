@@ -5534,4 +5534,16 @@
   which have no colliders (D-0279). `ZoneBox.UnderARoom`: an outdoors zone's box is skipped when the point is inside the
   floor plan (across, any height) of an indoor zone's box; with D-0323's open sky. The race keeps its own star
   ('stairway-sprint'); 'sill' is only the garden's. **NOT PLAYED.**
+- **D-0338..D-0340 (30 Nov 2026, 20:xx) The couch: the dive, a bounce up, the couch run (a flat zone).** His "top of the
+  couch should have some collectibles and can be an IDEAL landing spot from falling from flatzone hallway, perhaps
+  introducing another flat zone on top of the couch with some ropes and platforms, especially with battlestadium platforms
+  and obstacles" + "include collectibles and stars of course". Measured: Couch_08 x 128..250, z -171..-129; seat y -133;
+  backrest top y -113 (z -146..-138); arms y -122; the sprint gap at x 68..74 (60 west). `Debug/CouchRunLander.cs` (root
+  "Couch Run (D-0338)", trails "bp_couch", re-run safe): D-0338 coins down the glide line from the gap (9, lifts 112 / 78
+  over the floor) and star 'couch-dive' at (116, -92, -150) on it; 8 coins on the seat. D-0339 Battle Stadium
+  platform_002 on the seat by the backrest with a toy LaunchPad (24 up; the backrest is 20 over the seat). D-0340 a copy
+  of FlatZone_BedsideBooks as FlatZone_CouchRun on the backrest (lane at (150, -113, -142), same facing; floor -114,
+  ceiling -97, Always Cut cleared; its books and letters taken out); course: wall_001 hurdle, two platform_001 steps,
+  bridge_001, two ropes (copies of Rope_Hall2/3), platform_002 landing, a lift (the bedside shuttle copy, 7 up every 2.2
+  s), box_001; 13 coins; star 'couch-run' by its exit. 21 stars on main. **NOT PLAYED.**
 

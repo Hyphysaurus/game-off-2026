@@ -344,6 +344,14 @@ MonoBehaviour:
     title: Lamp ride
     room: Bedroom
     doneWhen: []
+  - id: couch-dive
+    title: Couch dive
+    room: Downstairs
+    doneWhen: []
+  - id: couch-run
+    title: Couch run
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

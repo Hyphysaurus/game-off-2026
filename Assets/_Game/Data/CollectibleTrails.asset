@@ -168,3 +168,39 @@ MonoBehaviour:
     lift: 1.2
     size: 1.2
     loop: 0
+  - name: bp_couch_dive_hi
+    zone: Downstairs
+    waypoints:
+    - 82,-158,-150
+    - 102,-158,-150
+    perSegment: 4
+    lift: 112
+    size: 1.2
+    loop: 0
+  - name: bp_couch_dive_lo
+    zone: Downstairs
+    waypoints:
+    - 108,-158,-150
+    - 124,-158,-150
+    perSegment: 3
+    lift: 78
+    size: 1.2
+    loop: 0
+  - name: bp_couch_seat
+    zone: Downstairs
+    waypoints:
+    - 140,-130,-160
+    - 236,-130,-160
+    perSegment: 8
+    lift: 1.2
+    size: 1.2
+    loop: 0
+  - name: bp_couch_run
+    zone: Downstairs
+    waypoints:
+    - 152,-112,-142
+    - 212,-112,-142
+    perSegment: 12
+    lift: 1.2
+    size: 1.2
+    loop: 0

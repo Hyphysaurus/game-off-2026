@@ -124,6 +124,25 @@ namespace ShiftJam
                 lamp.transform.position = top.point;
                 EditorUtility.SetDirty(lamp.transform);
                 log.AppendLine($"{Tag} the star lamp onto the bed's top at {top.point} (on '{top.collider.name}')");
+                // D-0377: under the bed its star spots reached 30 (the cave's low roof); out in the room they must reach the
+                // walls and ceiling. Each spot's reach becomes the distance to what it looks at (plus a margin), and its
+                // brightness grows with the square of that, so the stars land on the walls as bright as they did under the bed.
+                // Re-run safe: brightness over reach squared stays what it was.
+                var sl = new SerializedObject(lamp).FindProperty("stars");
+                for (int i = 0; i < sl.arraySize; i++)
+                {
+                    if (!(sl.GetArrayElementAtIndex(i).objectReferenceValue is Light spot)) continue;
+                    float reach = 160f;
+                    foreach (RaycastHit h in Physics.RaycastAll(spot.transform.position, spot.transform.forward, 400f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
+                        if (!h.collider.transform.IsChildOf(lamp.transform)) { reach = h.distance; break; }
+                    float range = Mathf.Clamp(reach * 1.25f, 30f, 400f);
+                    float before = spot.range, bright = spot.intensity;
+                    Undo.RecordObject(spot, "star reach");
+                    spot.intensity = bright * (range * range) / Mathf.Max(1f, before * before);
+                    spot.range = range;
+                    EditorUtility.SetDirty(spot);
+                    log.AppendLine($"{Tag}   star spot {spot.name}: meets the room at {reach:F0}, reach {before:F0} -> {range:F0}, brightness {bright:F1} -> {spot.intensity:F1}");
+                }
             }
             else log.AppendLine($"{Tag} NOT: the star lamp {(lamp != null)} / the bed's top not found");
 

@@ -5888,4 +5888,10 @@
   challenge. MonsterNestLander adds trail nest_lights (from the cave's mouth past each night-light, nearest first; 7 coins,
   3 skipped where a toy stands) and rebuilds the coins. Its lamp probe now skips the lamp itself (a re-run had lifted it
   onto its own top). **NOT PLAYED.**
+- **D-0377 (1 Dec 2026) The star lamp reaches the room; the hallway slimes stand on the floor.** His live-scene bug report.
+  On the bed top the lamp's star spots still reached 30 (the under-bed cave's roof): the projected stars landed nowhere.
+  MonsterNestLander now sets each spot's reach to the distance to the wall or ceiling it faces x1.25 (59..176) and
+  scales its brightness with reach squared (17..32 -> 121..1052), so the stars land as bright as under the bed. The D-0374
+  slimes had been placed by a floor ray that found the floor's underside (one fell to the floor below): now at the run's
+  own slime's height. **NOT SEEN.**
 

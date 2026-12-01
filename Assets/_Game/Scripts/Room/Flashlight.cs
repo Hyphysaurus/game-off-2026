@@ -59,6 +59,8 @@ namespace ShiftJam
         /// <summary>How focused the beam is now, 0 wide to 1 focused (aim held, D-0141); LightTargets read it (D-0149).</summary>
         public float Focus => Mathf.SmoothStep(0f, 1f, _focus);
         public Light Beam => beam;
+        /// <summary>D-0382: in a player's hands (not lying in the room, not on the toy box's turntable).</summary>
+        public bool InHand => _carryable != null && _carryable.IsCarried;
 
         private void Awake()
         {

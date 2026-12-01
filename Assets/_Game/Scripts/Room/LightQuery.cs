@@ -14,13 +14,17 @@ namespace ShiftJam
 
         /// <summary>True when a lit flashlight's beam is on <paramref name="point"/>. <paramref name="focus"/> is the most
         /// focused of the beams on it (0 wide, 1 focused). <paramref name="self"/>: the thing being lit, never in the way.</summary>
-        public static bool Lit(Vector3 point, Transform self, out float focus)
+        public static bool Lit(Vector3 point, Transform self, out float focus) => Lit(point, self, false, out focus);
+
+        /// <summary>As above; <paramref name="inHandOnly"/>: only a light a player holds counts (D-0382), not one left lit in the room.</summary>
+        public static bool Lit(Vector3 point, Transform self, bool inHandOnly, out float focus)
         {
             focus = 0f;
             bool lit = false;
             for (int i = 0; i < Flashlight.Lit.Count; i++)
             {
                 Flashlight torch = Flashlight.Lit[i];
+                if (inHandOnly && (torch == null || !torch.InHand)) continue;
                 if (!Shines(torch, point, self)) continue;
                 lit = true;
                 focus = Mathf.Max(focus, torch.Focus);

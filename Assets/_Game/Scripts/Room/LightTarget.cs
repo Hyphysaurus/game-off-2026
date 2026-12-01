@@ -19,6 +19,7 @@ namespace ShiftJam
         [SerializeField, Min(0.01f), Tooltip("Seconds of light to fill (0.4 = a core's old wake).")] private float fillSeconds = 1f;
         [SerializeField, Tooltip("Any: any lit beam fills it. Faster Focused: a focused beam (aim held) fills it Focus Speed times faster. Needs Focus: only a focused beam.")] private FocusRule focus = FocusRule.FasterFocused;
         [SerializeField, Min(1f), Tooltip("How many times faster a fully focused beam fills it (Faster Focused).")] private float focusSpeed = 3f;
+        [SerializeField, Tooltip("D-0382: only a flashlight a player holds fills it; one left lit in the room (the toy box's turntable light) does not.")] private bool inHandOnly;
         [SerializeField, Min(0f), Tooltip("Seconds to empty once the light leaves. 0 = once filled it stays filled.")] private float drainSeconds = 1.5f;
         [SerializeField, Tooltip("Can fill again after it has emptied (a soldier blinded again). Off: it fills once.")] private bool repeatable = true;
         [SerializeField, Tooltip("Where the beam must land. This object if empty.")] private Transform point;
@@ -80,7 +81,7 @@ namespace ShiftJam
             if (Time.time >= _nextLook)
             {
                 _nextLook = Time.time + interval;
-                bool lit = LightQuery.Lit(point.position, transform, out _focus);
+                bool lit = LightQuery.Lit(point.position, transform, inHandOnly, out _focus);
                 if (lit && focus == FocusRule.NeedsFocus && _focus < 0.5f) lit = false;
                 IsLit = lit;
             }

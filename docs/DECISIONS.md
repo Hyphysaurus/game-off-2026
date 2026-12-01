@@ -5917,4 +5917,16 @@
   The night-lights' LightTarget looked for the beam at the lamp's foot, on the floor, so the floor always stood between:
   now a "Light point" child at the lamp's middle. The basketball is taken out (MonsterNestLander, and BedroomPlusLander no
   longer places it); Ball_01 rests on the cave floor (y 0; a floor ray had found another toy's parts). **NOT PLAYED.**
+- **D-0382 (1 Dec 2026) Light only from hands wakes the star lamp; lit night-lights glow; the bedroom wall stops
+  flickering.** His live play: "i hear that light up sound repeating", "night lights are reacting slightly but not turning
+  on", "the wall of the bedroom, it still flickering".
+  - The repeating sound: the toy box's turntable flashlight (lit, spinning on the bed top) swept the star lamp moved there
+    (D-0373) every turn: a star sweep each time, stunning the bed monsters (88 "dizzy" lines in one play). LightTarget has
+    In Hand Only (LightQuery.Lit's new overload, Flashlight.InHand); MonsterNestLander sets it on the lamp's target.
+  - Night-lights: no collider blocks a beam to them (tested from four sides); the lit look was too faint to read under the
+    bed. Lit now: its own materials glow their own colours (emission over its picture, Lit Glow 1.6), its light x4, and
+    the play log says "night-light lit: N" (so the next play shows whether they fill).
+  - The flicker: the bedroom porch's roof plates (Grounds D-0280) started at z 130, the bedroom wall's inner face: their
+    front edge (the brown band at toy eye height) fought the wall. Pulled back to the wall's outside face (z 135.05) in
+    Greybox. **Re-running the Grounds builder brings it back** (GroundsPorch's slab knows no wall thickness). **NOT PLAYED.**
 

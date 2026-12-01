@@ -138,6 +138,16 @@ namespace ShiftJam
                 // walls and ceiling. Each spot's reach becomes the distance to what it looks at (plus a margin), and its
                 // brightness grows with the square of that, so the stars land on the walls as bright as they did under the bed.
                 // Re-run safe: brightness over reach squared stays what it was.
+                // D-0382: on the bed top the toy box's turntable light swept past it every turn, waking a star sweep (and its
+                // stun and sound) every few seconds: only a light in a player's hands wakes it now
+                var lso = new SerializedObject(lamp);
+                if (lso.FindProperty("target").objectReferenceValue is LightTarget lampTarget)
+                {
+                    var lto = new SerializedObject(lampTarget);
+                    lto.FindProperty("inHandOnly").boolValue = true;
+                    lto.ApplyModifiedPropertiesWithoutUndo();
+                    log.AppendLine($"{Tag} the star lamp wakes only to a light in a player's hands");
+                }
                 var sl = new SerializedObject(lamp).FindProperty("stars");
                 for (int i = 0; i < sl.arraySize; i++)
                 {

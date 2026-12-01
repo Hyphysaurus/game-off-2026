@@ -221,7 +221,7 @@ namespace ShiftJam
         [Header("Colour Corner")]
         [Tooltip("Screen saturation when everything is grey, and when everything is restored (1 = as drawn).")] public Vector2 saturation = new Vector2(0.7f, 1.1f);
         [Tooltip("The room lights' strength when everything is grey, and when everything is restored (1 = as built).")] public Vector2 light = new Vector2(0.7f, 1.25f);
-        [Tooltip("The corner is done at this share of all its colour.")] [Range(0f, 1f)] public float doneShare = 0.999f;
+        [Tooltip("The corner is done at this share of all its colour (D-0370: 0.97, every toy then filled; 0.999 left a player stuck at 99% hunting for one toy a little grey).")] [Range(0f, 1f)] public float doneShare = 0.97f;
         [Tooltip("The colours of the burst when one thing is fully restored.")]
         public Color[] confetti = { new Color(1f, 0.3f, 0.5f), new Color(0.2f, 0.8f, 1f), new Color(1f, 0.85f, 0.2f), new Color(0.5f, 0.9f, 0.3f) };
         [Tooltip("The burst over one restored thing: bits, speed, size, seconds.")] public Vector4 restoredBurst = new Vector4(18f, 7f, 0.12f, 0.7f);

@@ -136,6 +136,9 @@ namespace ShiftJam
         private void Finish()
         {
             Finished = true;
+            // D-0370: the last bit of grey anywhere is filled in: the corner ends whole (Done Share is under 100%)
+            foreach (Colourable thing in things) if (thing != null && thing.Colour < 1f) thing.SetColour(1f);
+            Share = 1f;
             foreach (MischiefSoldier soldier in soldiers) if (soldier != null) soldier.WindDown();
             Splats.Play(_settings.finishedClip, transform.position);
             foreach (Colourable thing in things)

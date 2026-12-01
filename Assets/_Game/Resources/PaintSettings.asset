@@ -249,7 +249,7 @@ MonoBehaviour:
   flashSeconds: 0.5
   saturation: {x: 0.7, y: 1.1}
   light: {x: 0.7, y: 1.25}
-  doneShare: 0.999
+  doneShare: 0.97
   confetti:
   - {r: 1, g: 0.3, b: 0.5, a: 1}
   - {r: 0.2, g: 0.8, b: 1, a: 1}

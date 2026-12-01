@@ -65,6 +65,8 @@ namespace ShiftJam
         private float[] _drainDelay = new float[0];
         private float _coreLightBase;
         private bool _arrived, _pulled, _gulped, _fled;
+        private ColourCornerZone _zone;
+        private bool _settled;   // the first settle is always told (the play log)
         private AudioSource _voice;   // the heist's own sound: flat (2D), so a camera far across the fort hears it whole
 
         private void Awake()
@@ -98,6 +100,7 @@ namespace ShiftJam
             bool before = !NetSession.InParty && !SaveGame.Seen(SaveGame.Slot, SeenId) && corner != null;
             if (before)
             {
+                if (_phase != Phase.Before) Playtest.PlayLog.Tell("colour heist: waiting (the fort in full colour, the core over the rug)");
                 _phase = Phase.Before;
                 SaveGame.MarkSeen(SaveGame.Slot, ArsenalRevealId);   // the heist shows the guns itself
                 corner.Hold(true);
@@ -108,6 +111,7 @@ namespace ShiftJam
             }
             else
             {
+                if (_phase != Phase.After || !_settled) Playtest.PlayLog.Tell("colour heist: not this time (" + (NetSession.InParty ? "a party" : corner == null ? "no corner" : "this slot has seen it") + ")");
                 if (_phase == Phase.Before && corner != null) foreach (Colourable thing in corner.Things) if (thing != null) thing.SetColour(0f);
                 _phase = Phase.After;
                 if (corner != null) corner.Hold(false);
@@ -115,6 +119,7 @@ namespace ShiftJam
                 ShowCore(false, 0f);
                 ShowThieves(false);
             }
+            _settled = true;
         }
 
         /// <summary>The core turns, bobs and glows while it waits.</summary>
@@ -143,8 +148,16 @@ namespace ShiftJam
                 _player = found.transform;
             }
             if (!_player.gameObject.activeInHierarchy) return;
+            // D-0354: near the mouth, OR inside the fort (any way in: its sides are open too), OR near the core. The
+            // first build asked for the mouth only, and a toy walking in along a side never set it off.
             Vector3 at = near != null ? near.position : transform.position;
-            if ((_player.position - at).sqrMagnitude > radius * radius) return;
+            bool byMouth = (_player.position - at).sqrMagnitude <= radius * radius;
+            if (_zone == null && corner != null) _zone = corner.GetComponentInChildren<ColourCornerZone>(true);
+            bool inside = _zone != null && _zone.PlayerInside;
+            Vector3 flat = _player.position - _coreHome; flat.y = 0f;
+            bool byCore = flat.sqrMagnitude <= radius * radius;
+            if (!byMouth && !inside && !byCore) return;
+            Playtest.PlayLog.Tell("colour heist: starts (" + (byMouth ? "by the mouth" : inside ? "inside the fort" : "by the core") + ")");
             Begin();
         }
 
@@ -251,6 +264,7 @@ namespace ShiftJam
 
         private void End()
         {
+            Playtest.PlayLog.Tell("colour heist: over, PAINT IT BACK");
             _phase = Phase.After;
             foreach (Colourable thing in corner.Things) if (thing != null) thing.SetColour(0f);
             if (grade != null) grade.weight = 1f;

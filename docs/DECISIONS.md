@@ -5719,4 +5719,9 @@
   the New Game (TitleMenu's pending key), which does not pass the picker again. **NOT PLAYED.**
 - **30 Nov 2026 his call: everything on `arsenal` goes into the jam build** ("we want to fill all of this into before the
   jam"): main fast-forwarded to arsenal (D-0344..D-0353).
+- **D-0354 (30 Nov 2026) The colour heist starts from any way in.** His "monster cutscene not triggering". The trigger was
+  one point 12 out from the fort's mouth (radius 30); the fort is ~120 wide with open sides, so a toy walking in along a
+  side, or already inside, never set it off. Now: near the mouth, OR inside the corner's zone, OR within 30 of the core
+  (flat). Every state goes to the play log ("colour heist: waiting / starts (how) / over / not this time (why)"), so a
+  miss can be read from docs/PLAYLOG detail. A slot that already saw it stays grey (a New Game brings it back).
 

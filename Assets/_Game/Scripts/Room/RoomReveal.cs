@@ -37,6 +37,8 @@ namespace ShiftJam
         private bool _swelling;   // this reveal's music is sounding: GameEvents.RevealSwell said true and owes a false
 
         public bool Running => _running;
+        /// <summary>D-0347: seconds since the move began (a skip jumps it to the end of the path); ColourHeist runs on it.</summary>
+        public float Clock => _t;
 
         /// <summary>Switched off or destroyed mid-way (a scene change, the console): the swell is over, so the scene's
         /// music never stays dipped.</summary>

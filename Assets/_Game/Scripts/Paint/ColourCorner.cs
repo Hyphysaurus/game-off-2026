@@ -44,6 +44,20 @@ namespace ShiftJam
         /// while the player is inside (ColourCornerZone).</summary>
         public bool Armed { get; set; } = true;
 
+        /// <summary>D-0347: held before the colour heist (ColourHeist): its toys stand in full colour, the soldiers idle,
+        /// and full colour does not count as a finish; paint does not start the clock.</summary>
+        public bool Waiting { get; private set; }
+
+        /// <summary>D-0347: holds the corner (before the heist) or lets it go (the soldiers wake, the test is on).</summary>
+        public void Hold(bool on)
+        {
+            bool changed = Waiting != on;
+            Waiting = on;
+            // held: idle again every time (a reset wakes them); let go: woken once
+            foreach (MischiefSoldier soldier in soldiers) if (soldier != null && (on || changed)) { if (on) soldier.WindDown(); else soldier.Wake(); }
+            if (changed) Refresh();
+        }
+
         private void Awake()
         {
             _settings = PaintSettings.Load();
@@ -87,7 +101,7 @@ namespace ShiftJam
         public void ResetState()
         {
             Finished = false; _started = false; Seconds = 0f;
-            foreach (MischiefSoldier soldier in soldiers) if (soldier != null) soldier.Wake();
+            if (!Waiting) foreach (MischiefSoldier soldier in soldiers) if (soldier != null) soldier.Wake();   // held: they idle
             Refresh();
         }
 
@@ -97,7 +111,7 @@ namespace ShiftJam
 
         private void OnPainted(Colourable thing, bool full)
         {
-            if (Finished) return;
+            if (Finished || Waiting) return;
             _started = true;   // the clock starts with the first paint
             if (!full) return;
             Vector3 top = thing.transform.position + Vector3.up * thing.Height;
@@ -115,7 +129,7 @@ namespace ShiftJam
             if (_adjust != null) _adjust.saturation.Override((Mathf.Lerp(_settings.saturation.x, _settings.saturation.y, Share) - 1f) * 100f);
             float strength = Mathf.Lerp(_settings.light.x, _settings.light.y, Share);
             for (int i = 0; i < lights.Length; i++) if (lights[i] != null) lights[i].intensity = _lightBase[i] * strength;
-            if (!Finished && count > 0 && Share >= _settings.doneShare) Finish();
+            if (!Finished && !Waiting && count > 0 && Share >= _settings.doneShare) Finish();
             Changed?.Invoke(this);
         }
 

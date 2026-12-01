@@ -5473,4 +5473,11 @@
   floors, in the Stairway Run's tunnel, under the veranda's roof. Arrival cards ask the same, so "THE GARDEN" waits for
   the sky too. Checked in his editor against the scene's colliders: sky closed over the drop (70, -80, -150), open on the
   lawn (600, -150, 400). **NOT PLAYED.**
+- **D-0324 (30 Nov 2026, 18:0x) A fill light on the character only.** His "at start, the lighting still feels a bit off,
+  character model looks really dark". The bedroom starts dark on purpose (D-0214); since D-0316 moved the Ember over the
+  head the toy's front got little light. `Player/CharacterFill.cs` (added to every PlayerBody as scenes load): a point
+  light between this PC's camera and the player's chest (Toward Camera 1.1 heights), reach 4 heights, intensity 1.6,
+  warm white; its URP rendering layer mask is bit 2 only ("Character Fill", named in TagManager) and the player's
+  renderers get that bit, so it lights the character and nothing else. **NOT PLAYED** (look by eye; the numbers are on
+  the component).
 

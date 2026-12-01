@@ -149,3 +149,22 @@ MonoBehaviour:
     lift: 1.2
     size: 1.2
     loop: 0
+  - name: bp_underbed
+    zone: R1_Bedroom
+    waypoints:
+    - 72,0,6
+    - 96,0,16
+    - 118,0,32
+    perSegment: 3
+    lift: 1.2
+    size: 1.2
+    loop: 0
+  - name: bp_claw_top
+    zone: R1_Bedroom
+    waypoints:
+    - -114,85.5,95
+    - -80,85.5,95
+    perSegment: 5
+    lift: 1.2
+    size: 1.2
+    loop: 0

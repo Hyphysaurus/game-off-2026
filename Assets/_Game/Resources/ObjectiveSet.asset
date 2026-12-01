@@ -336,6 +336,14 @@ MonoBehaviour:
     title: Stairway sprint
     room: Downstairs
     doneWhen: []
+  - id: claw-summit
+    title: Claw machine summit
+    room: Bedroom
+    doneWhen: []
+  - id: lamp-ride
+    title: Lamp ride
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6
@@ -474,6 +482,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 1
+    outdoors: 0
   - id: hallway
     title: Hallway
     room: Hallway
@@ -481,6 +490,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 0
+    outdoors: 0
   - id: playroom
     title: Playroom
     room: Playroom
@@ -488,6 +498,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 0
+    outdoors: 0
   - id: wardrobe
     title: Wardrobe
     room: Wardrobe
@@ -495,6 +506,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 0
+    outdoors: 0
   - id: window
     title: Window
     room: Window
@@ -502,6 +514,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 0
+    outdoors: 0
   - id: garden
     title: Garden
     room: Garden
@@ -517,6 +530,7 @@ MonoBehaviour:
     scene: Greybox
     wholeScene: 0
     fromStart: 0
+    outdoors: 0
   - id: raceway
     title: Raceway
     room: Raceway
@@ -524,6 +538,7 @@ MonoBehaviour:
     scene: Raceway
     wholeScene: 1
     fromStart: 0
+    outdoors: 0
   - id: colour-corner
     title: Colour Corner
     room: Colour Corner
@@ -531,6 +546,7 @@ MonoBehaviour:
     scene: ColourCorner
     wholeScene: 1
     fromStart: 0
+    outdoors: 0
   windowZoneMargin: 4
   windowZoneHeadroom: 70
   bedroomZoneGrow: 1

@@ -5488,4 +5488,17 @@
   PlayerOptions.Body and the scene loads again (bodies are put on as a scene loads; swapping live would leave the
   glider and the animation holding the old Animator), then the New Game carries on by itself
   (`title.pendingNewGame`). Options can still change it later. **NOT PLAYED.**
+- **D-0326..D-0328 (30 Nov 2026, 18:3x) The bedroom: OoT fog under the bed, the claw machine summit, the lamp ride; the
+  bedside run's rift seen from the room.** His "polish under the bed ... add more stars and collectibles ... more
+  verticality and more moving platforms", "the book run in the bedroom doesnt have a flat zone rift", "can we add that
+  Ocarina of Time like fog under the bed". `Debug/BedroomPlusLander.cs` (re-run safe, root "Bedroom Plus (D-0326)",
+  trails "bp_"): D-0326 the under-bed fog filled to 8 high, thickness 3 (was 2.6 / 1.3; GroundFogSettings matched), dust
+  motes (160, additive `Art/WorldPass/DustMote.mat`), a purple glow (range 38, 0.6), four lost toys (Ball_01,
+  Wooden_Car_01, Paper_Block_01, Basketball_Ball_01) at the edges, 7 coins leading in. D-0327 an UpdraftFan at (-60, 0, 95)
+  whose column reaches y 96, a walkable lid over the claw machine (it had no top collider; 48 x 48 at y 85), star
+  'claw-summit' "Claw machine summit" and 6 coins on top. D-0328 a copy of the bedside shuttle book (1.6x) riding from
+  (-64, 76, 80) to (-22, 76, 22), 4.5 s each way, and star 'lamp-ride' "Lamp ride" under the planet lamp at (-12, 79, 12).
+  The bedside run's entrance sheet faces along its lane (seen edge-on from the room); two copies turned a quarter each
+  way now face the room. 19 stars on main. **NOT PLAYED.** (Branch build-up adds kitchen-raid / front-hall: merging it
+  needs ObjectiveSet's stars joined by hand.)
 

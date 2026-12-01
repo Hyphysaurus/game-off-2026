@@ -123,6 +123,7 @@ namespace ShiftJam
             public Shifter shifter; public WeaponHolder holder;
             public ShiftWarp warp;   // the course player's screen warp (a party's copies have none: no warp)
             public bool inside;    // held now
+            public bool wasInBox;  // D-0358: for the play log (in the box but not taken is told once a visit)
             public bool admitted;  // it walked in as the take rule allows: held whenever it fits, until it leaves the box or goes out through the exit
             public bool leaving;   // let go, and its camera is still swinging back: the cutaway waits for it
             public Vector3 last;   // its middle last frame (the take rule asks where it came from)
@@ -366,11 +367,20 @@ namespace ShiftJam
                 bool inBox = Contains(middle, r.admitted ? edgeSlack : 0f);
                 if (!inBox) r.admitted = false;   // it has left: the next walk in is a new visit
                 else if (!r.admitted && r.hasLast && WouldTake(r.last, middle, _done, now <= r.invitedUntil, r.motor.Scale)) r.admitted = true;
+                // D-0358: the play log hears why a toy in the box is not held (it came in from above, the far end, or
+                // without coming through the entrance), once a visit
+                if (inBox && !r.wasInBox && !r.admitted && r.hasLast)
+                    Playtest.PlayLog.Tell($"flat zone {name}: the toy is in its box but NOT taken ({(Contains(r.last) ? "it was already in" : BesideWayIn(r.last) ? (requireEntrance && now > r.invitedUntil ? "not through the entrance rift" : "done, and not through the entrance") : "not from the way-in side: from above, below or the far end")}) at {middle}");
+                r.wasInBox = inBox;
                 r.last = middle; r.hasLast = true;
                 bool fits = r.admitted && Fits(r);
                 if (!fits && r.admitted && !r.inside) HandOutOfFirstPerson(r);   // taken next frame, in third person
-                if (fits && !r.inside) Take(r);
-                else if (!fits && r.inside) Release(r, true);
+                if (fits && !r.inside) { Take(r); Playtest.PlayLog.Tell($"flat zone {name}: takes the toy at {middle}"); }
+                else if (!fits && r.inside)
+                {
+                    Playtest.PlayLog.Tell($"flat zone {name}: lets go at {middle} ({(!inBox ? "it left the box" : "not toy size, or not in play")})");
+                    Release(r, true);
+                }
                 if (r.firstPersonAfter && !r.inside && !r.admitted) GiveFirstPersonBack(r);
                 if (r.inside) { any = true; Keep(r); OntoLane(r); }
                 // Let go: the wall stays cut until this camera is back off the rail's side (it is outside the wall for

@@ -95,10 +95,23 @@ namespace ShiftJam
                 var fz = zone.GetComponent<FlatZone>();
                 var so = new SerializedObject(fz);
                 so.FindProperty("floor").floatValue = Top - 1f;
-                so.FindProperty("ceiling").floatValue = Top + 16f;
+                // D-0358: the box and the ceiling reach over the whole course (the ropes hang from Top + 15): a toy that rose
+                // out of the bedside's low box was let go mid-run (the camera swung back, the lane let go on the backrest)
+                so.FindProperty("ceiling").floatValue = Top + 20f;
+                so.FindProperty("centre").vector3Value = new Vector3(-31f, 9f, 0f);
+                so.FindProperty("size").vector3Value = new Vector3(66f, 22f, 7f);
                 so.FindProperty("alwaysCut").arraySize = 0;
                 so.ApplyModifiedPropertiesWithoutUndo();
-                log.AppendLine($"{Tag} D-0340 flat zone copied onto the backrest at ({LaneX}, {Top}, {LaneZ}); floor {Top - 1f}, ceiling {Top + 16f}; its books and letters taken out");
+                log.AppendLine($"{Tag} D-0340 flat zone copied onto the backrest at ({LaneX}, {Top}, {LaneZ}); floor {Top - 1f}, ceiling {Top + 20f}; its books and letters taken out");
+                // D-0358: low rails (unseen, Ignore Raycast) on the backrest's edges: the whole wall side, the arm end, the
+                // seat side but where the bounce comes up (a fall to the seat side only lands on the seat)
+                var rails = new GameObject("Couch rails (D-0358)") { layer = 2 };
+                rails.transform.SetParent(run, false);
+                void Rail(Vector3 c, Vector3 sz) { var bc = rails.AddComponent<BoxCollider>(); bc.center = c; bc.size = sz; }
+                Rail(new Vector3(189f, Top + 0.75f, -138.2f), new Vector3(122f, 1.5f, 0.4f));
+                Rail(new Vector3(128.2f, Top + 0.75f, LaneZ), new Vector3(0.4f, 1.5f, 8f));
+                Rail(new Vector3(135f, Top + 0.75f, -145.8f), new Vector3(14f, 1.5f, 0.4f));
+                Rail(new Vector3(206f, Top + 0.75f, -145.8f), new Vector3(88f, 1.5f, 0.4f));
 
                 // the course along the lane (x from the lane's point; heights over the backrest's top)
                 float X(float along) => LaneX + along;

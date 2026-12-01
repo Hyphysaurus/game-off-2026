@@ -5761,4 +5761,15 @@
   star". With Keep Playing (D-0331) the star rides along and no big card shows; the toast came after it with the count as
   the words and the name as the small line over them, easy to miss. Now the name is the toast's words and "Star 6 of 21"
   the small line (Objectives, ObjectiveSet > Star Toast Title on); a star with no title shows the count alone. **NOT PLAYED.**
+- **D-0358 (1 Dec 2026) The couch run holds the toy over its whole course; rails on the backrest; flat zones tell the play
+  log.** His "flat zone on the couch, still not working properly" (camera swings back mid-run, I fall off the couch, can't
+  get in). Causes found in the scene: the zone's box (copied from the bedside run) reached only y -101 while the bridge
+  stands at -105.5 and the ropes hang from -98/-99: a toy rising out of the box was let go mid-run (the camera swung back
+  and the lane let go on an 8-wide backrest). And the bounce can land the toy inside the box from above, which the take
+  rule (D-0212) never takes. Fixed (the scene's lines edited, headless): box centre y 5 -> 9, height 14 -> 22 (world
+  -115..-93), ceiling -97 -> -93; "Couch rails (D-0358)": unseen 1.5-high colliders on Ignore Raycast along the backrest's
+  wall side (x 128..250), the arm end, and the seat side but for x 142..162 where the bounce comes up (a fall to the seat
+  side lands on the seat). A toy that lands past the entrance can now walk back out and in. FlatZone now writes to the
+  play log when it takes the toy, lets go (and why), and when a toy is in its box but not taken (and why).
+  CouchRunLander builds the same. No checkpoints added yet. **NOT PLAYED.**
 

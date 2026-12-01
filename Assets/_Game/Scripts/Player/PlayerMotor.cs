@@ -152,6 +152,9 @@ namespace ShiftJam
         }
         /// <summary>A vector on the ground with a Flat Zone's depth part taken away; unchanged with no zone.</summary>
         public Vector3 FlatWish(Vector3 wish) => _flat.HasValue ? _flat.Value.Flatten(wish) : wish;
+        /// <summary>D-0351: true while a Flat Zone holds the body to its lane; Lane Along is the lane's way (flat, unit).</summary>
+        public bool InFlat => _flat.HasValue;
+        public Vector3 LaneAlong => _flat.HasValue ? Vector3.Cross(Vector3.up, -_flat.Value.normal).normalized : Vector3.zero;
 
         private FlatLock? _flat;
         // The kept stick (D-0198). The stick is read against the camera, and a Flat Zone's camera turns a quarter round
@@ -305,6 +308,7 @@ namespace ShiftJam
             if (cameraTransform == null) { Camera view = PlayerSlot.ViewFor(this); if (view != null) cameraTransform = view.transform; }   // a party player's own camera (D-0110)
             if (animator != null) animator.applyRootMotion = false;
             if (!TryGetComponent(out WallKick _)) gameObject.AddComponent<WallKick>();   // D-0350 (no prefab change)
+            if (!TryGetComponent(out FlatBody _)) gameObject.AddComponent<FlatBody>();   // D-0351 (no prefab change)
             if (settings != null && settings.propGravity > 0f) Physics.gravity = Vector3.down * settings.propGravity;
             _lastScale = Scale;
         }

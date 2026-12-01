@@ -5690,4 +5690,14 @@
   the rope's fling (its sideways speed its own till landing) counted as a jump (arc pose, Jumped event), kept to the lane
   in a Flat Zone. Chains between walls; the same wall again before landing (within 60 degrees) does not kick. Numbers on
   MovementSettings > Wall kick (height 1.1, out 6, steer 6, drag 0.4). **NOT PLAYED.**
+- **D-0351 (30 Nov 2026, BRANCH arsenal) Flat Zones: a paper flip for the turn-about, a stretch and squash for the jump.**
+  His "running on the flat zone areas look awkward when jumping, we might need a new jump animation or to blend the
+  movements a bit neater". Side-on, the body turned round at the walk's turn speed (sweeping through facing the camera)
+  and the air pose is the running jump made for the shoulder camera. `Player/FlatBody.cs` (added by PlayerMotor; Flat
+  Zones only; stands aside when a rope, line, aim, held heading or the glider owns the facing): the body is held square to
+  the lane and turns like a cut-out (thins along the lane, flips at the thinnest, 0.16 s) when its speed along the lane
+  changes sign; it stretches up on take-off and squashes on landing (harder = more) on a spring. Works on the body
+  model's scale (the shift scales the root), given back on the way out. PlayerMotor gained InFlat and LaneAlong. A new
+  side-on jump clip is still open: made in Animation Workbench (editor, not headless) it would play under this unchanged.
+  Written without his clip of the awkwardness. **NOT PLAYED, not seen.**
 

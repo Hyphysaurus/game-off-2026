@@ -360,6 +360,10 @@ MonoBehaviour:
     title: The front hall
     room: Downstairs
     doneWhen: []
+  - id: peek-star
+    title: Out of reach
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

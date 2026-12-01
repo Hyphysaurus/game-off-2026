@@ -5772,4 +5772,17 @@
   side lands on the seat). A toy that lands past the entrance can now walk back out and in. FlatZone now writes to the
   play log when it takes the toy, lets go (and why), and when a toy is in its box but not taken (and why).
   CouchRunLander builds the same. No checkpoints added yet. **NOT PLAYED.**
+- **D-0359 (1 Dec 2026) The hallway trapdoor, and a star on the mantel in sight of the drop.** His "the rope swing from
+  flatzone hallway isnt triggering the fall on collecting the last T for the first shift", then "a trapdoor could be cool!
+  ... maybe we tease them with a star in sight but out of reach". Found: the sprint gap under the T (x 68-73.5 at the
+  lane, the hallway's whole 26 width) drops 160 to the living room; the under-floor nets (D-0282) do not cover it, but the
+  fall rule (a landing faster than a 12 fall) sent any drop through it back to the checkpoint unless it glided.
+  `Room/Trapdoor.cs`: two floorboard doors (the hallway floor's material) shut the gap and are walked on; the hallway's
+  On All Found (the letters' reward, kept per slot) drops them open on hinges at the gap's edges with a creak, and a toy
+  on a rope over them lets go; a toy falling through the opened doors gets one soft landing (new
+  `Respawn.SoftLandingOnce`). A slot with the reward finds them open; a New Game shuts them. The exit rift stays (the run
+  goes on past the gap). Teaser: star 'peek-star' "Out of reach" (24 stars) on the front corner of the living room
+  fireplace's mantel (y -110, 50 over the floor, ~65 from the drop), in view as the toy falls: too high to climb to,
+  a sharp glide may just make it, a kid reaches it later. `Debug/TrapdoorLander.cs` (measures the gap, the mantel's open
+  part by the fireplace's drawn shape). Checked by renders (doors shut, open; the star from the fall and close). **NOT PLAYED.**
 

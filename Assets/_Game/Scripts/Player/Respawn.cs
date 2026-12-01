@@ -120,7 +120,12 @@ namespace ShiftJam
             EndStairwayDrop();
         }
 
-        private void OnWarped(Vector3 position, Quaternion rotation) => EndStairwayDrop();
+        private void OnWarped(Vector3 position, Quaternion rotation) { EndStairwayDrop(); _softOnce = false; }
+
+        private bool _softOnce;
+        /// <summary>D-0359: the next landing is never too hard (a trapdoor's drop: the way down is the way on, not a fall).
+        /// Spent on that landing, or forgotten on a warp.</summary>
+        public void SoftLandingOnce() => _softOnce = true;
 
         /// <summary>Tracks the first real toy descent through the bound sprint gap, including glides.</summary>
         internal bool BeginStairwayDrop(Vector3 from, Vector3 to)
@@ -165,6 +170,7 @@ namespace ShiftJam
         {
             Transform retry = StairwayRetry();
             EndStairwayDrop();
+            if (_softOnce) { _softOnce = false; return; }   // D-0359: the trapdoor's drop
             if (fatalFallHeight <= 0f) return;
             if (kidImmune && _shifter != null && _shifter.Size == ShiftSize.Kid) return;
             if (landingSpeed < FatalLandingSpeed) return;   // softer than a fall from Fatal Fall Height (D-0096)

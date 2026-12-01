@@ -5833,4 +5833,11 @@
   star, gun keys on the second gun, the toy's line at the first monster) and places their moments; a beat asset is made
   only when missing, so his words are kept. Shifting itself is already taught (ShiftMoments). All words PLACEHOLDERS.
   Scene part waits for his editor. **NOT PLAYED.**
+- **D-0369 (1 Dec 2026) The shift charge is the orb itself, small.** His "a mini shift orb indicator (not the battery) ...
+  dark or greyed out when theres no charge ... lit up and pulsing when it does". `UI/MiniOrbView.cs`: two copies of
+  Resources/FX/ShiftOrbVisual (the cores' own look), made asleep and stripped of every script, sound and collider before
+  they wake (no hum, no bolts; the halo, which faces the house camera, hidden), on a hidden stage on the UI layer, each with
+  a small orthographic camera into a 128 px picture: LIT (its glow and light, breathing and turning) and SPENT (grey, no
+  glow, light out, still). PixelStatus.Orbs shows one picture per charge in place of the flat icon (the warning flash
+  tints it); StatusHudSettings > Live Orbs (on), Live Orb Scale 1.6. **NOT SEEN.**
 

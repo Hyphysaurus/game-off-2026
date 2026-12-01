@@ -328,6 +328,7 @@ namespace ShiftJam
             private readonly RectTransform _chip;
             private readonly List<RectTransform> _orbs = new List<RectTransform>();
             private readonly List<Image> _images = new List<Image>();
+            private readonly List<RawImage> _live = new List<RawImage>();   // D-0369: the mini orb pictures
             private readonly List<float> _scales = new List<float>();
             private readonly TextMeshProUGUI _label;
             private readonly string _labelText;
@@ -374,7 +375,10 @@ namespace ShiftJam
                     var rt = BuildUiKit.Rect("Orb" + (_orbs.Count + 1), Root, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
                     var img = rt.gameObject.AddComponent<Image>();
                     img.raycastTarget = false;
-                    _orbs.Add(rt); _images.Add(img); _scales.Add(1f);
+                    var liveRt = BuildUiKit.Rect("Live", rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+                    var live = liveRt.gameObject.AddComponent<RawImage>();
+                    live.raycastTarget = false;
+                    _orbs.Add(rt); _images.Add(img); _scales.Add(1f); _live.Add(live);
                 }
                 for (int i = 0; i < _orbs.Count; i++) _orbs[i].gameObject.SetActive(i < count);
                 _count = count;
@@ -383,6 +387,7 @@ namespace ShiftJam
                 {
                     _images[i].sprite = sprite;
                     _orbs[i].sizeDelta = size;
+                    _live[i].rectTransform.sizeDelta = size * Mathf.Max(0.5f, s.liveOrbScale);
                     _orbs[i].anchoredPosition = new Vector2(i * (size.x + gap) + size.x * 0.5f, 0f);
                 }
                 float labelW = PixelKit.Wide(_label, _labelText);
@@ -410,11 +415,23 @@ namespace ShiftJam
                 bool lit = danger && Mathf.Repeat(t * Mathf.Max(0.5f, flashes), 1f) < 0.5f;
                 bool pulse = realize && Mathf.Repeat(t, Mathf.Max(0.2f, s.pulsePeriod)) < s.pulsePeriod * 0.3f;
                 Color ready = _drawn ? PixelKit.Cyan : Color.white;
+                Texture litOrb = s.liveOrbs ? MiniOrbView.Lit : null, spentOrb = s.liveOrbs ? MiniOrbView.Spent : null;
+                bool live = litOrb != null && spentOrb != null;
                 for (int i = 0; i < _count; i++)
                 {
                     bool on = i < charges;
                     Color c = !on ? s.spentTint : danger ? (lit ? warn : s.spentTint) : ready;
                     if (_images[i].color != c) _images[i].color = c;
+                    // D-0369: the live orb in place of the flat icon (the warning flash tints it)
+                    if (_images[i].enabled == live) _images[i].enabled = !live;
+                    if (_live[i].enabled != live) _live[i].enabled = live;
+                    if (live)
+                    {
+                        Texture want = on ? litOrb : spentOrb;
+                        if (_live[i].texture != want) _live[i].texture = want;
+                        Color tint = danger && lit ? warn : Color.white;
+                        if (_live[i].color != tint) _live[i].color = tint;
+                    }
                     float scale = 1f;
                     if (_popLeft > s.popSeconds * 0.4f && i >= _popFrom && i < _popTo) scale = s.popScale;
                     else if (pulse && on) scale = s.popScale;

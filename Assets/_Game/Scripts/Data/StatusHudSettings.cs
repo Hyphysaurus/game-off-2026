@@ -41,6 +41,10 @@ namespace ShiftJam
         public float beatScale = 1.5f;
 
         [Header("Shift orbs")]
+        [Tooltip("D-0369: each charge is the shift core's own orb, drawn small (MiniOrbView): lit and breathing when charged, grey and still when spent. Off = the flat icon as before.")]
+        public bool liveOrbs = true;
+        [Min(0.5f), Tooltip("D-0369: the live orb's size against the flat icon's.")]
+        public float liveOrbScale = 1.6f;
         [Range(1, 4), Tooltip("Screen pixels per pixel of an orb (the IconSet's shift icon, or a 14-pixel orb drawn in code when it has none).")]
         public int orbPixels = 2;
         [Min(0f), Tooltip("Room between two orbs, and between the orbs and the SHIFT label, pixels at 1080 high.")]

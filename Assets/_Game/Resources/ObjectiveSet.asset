@@ -55,7 +55,7 @@ MonoBehaviour:
       needed: 1
     room: Bedroom
   - id: knock-out
-    text: Knock out the monsters
+    text: Light the three night-lights under the bed
     target: 
     doneWhen:
     - when: 18

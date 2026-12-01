@@ -5858,4 +5858,19 @@
   it in the paint's colours, three bursts and a ring of drops, a pop and a short hit-stop (Feel); the ball flies 3x big.
   BlasterWeapon gained Paint Shot: fired instead of the belt's paintball while paint is loaded. `Debug/PaintBlastLander.cs`
   made Prefabs/Combat/PaintBlast (radius 12, 16 splats, POP Brust 08) and set it on the GrenadeLauncher. **NOT PLAYED.**
+- **D-0373 (1 Dec 2026) Under the bed: a monster nest put to sleep by three night-lights; the star lamp on the bed.** His
+  "we might need the space lamp in the main room so it can light up the whole room ... instead, a separate challenge under
+  the bed (the player can shoot all the monsters down but they'll keep respawning from somewhere, they need an origin ...)
+  until the player uses the flashlight to light up mini cores or other lamps that vaporize all the monsters instantly"
+  ("i want it today"). `Monsters/MonsterNest.cs`: while awake, a brood monster knocked out builds back AT the nest after
+  Respawn Seconds (4) whatever else says (DarkMonster.OnPopped asks MonsterNest.Claiming; TickDown stands it on the goo;
+  the toy says "They keep coming back! ... those little lights?" the first time); "all down" is never raised for an awake
+  nest's brood. `Monsters/NestLight.cs`: the cores' orb look, small, dark until the flashlight fills its LightTarget (Fill
+  1.2 s, stays lit), then on with a burst. All three lit: the nest sleeps (saved per slot), the goo shrinks with a burst,
+  every brood monster is vaporized (DarkMonster.Vaporize), "The light got them all!", and BedroomGate.OpenByNest opens the
+  gate (its step and star follow as before; with a nest, dart knockouts alone no longer open it or show a count).
+  `Debug/MonsterNestLander.cs`: the nest at (121, 0, 23) at the far end from the bed's mouth (kept 8 inside the cave),
+  night-lights at (111, 2.6, -28), (76.5, 2.6, 21), (76.7, 2.6, -20.6), the brood Slime_1 / TurtleShell_2 / Slime_3 /
+  BlueSlime_4, the star lamp moved onto the bed's top (98.8, 21.6, 0), the knock-out step reads "Light the three
+  night-lights under the bed" (placeholder). **NOT PLAYED.**
 

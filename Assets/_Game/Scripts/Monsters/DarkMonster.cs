@@ -136,6 +136,7 @@ namespace ShiftJam
         // D-0303: the pop and staying gone. D-0305: held back until the gun snatch has played.
         private ToyBreak _break;
         private bool _gone, _rebuild, _heldBack;
+        private MonsterNest _nestBack;   // D-0373: comes back out of this nest (not its own spot)
         private float _heldAt;
         private string _goneKey;
 
@@ -1096,7 +1097,7 @@ namespace ShiftJam
             }
             GameEvents.RaiseMonsterDown(this);
             int roam = Roamers.Count;
-            if (!_allDownTold && roam > 0 && DownCount >= roam)
+            if (!_allDownTold && roam > 0 && DownCount >= roam && MonsterNest.Claiming(this) == null)   // D-0373: an awake nest's brood is never "all down"
             {
                 _allDownTold = true;
                 GameEvents.RaiseMonstersAllDown(roam);
@@ -1109,6 +1110,25 @@ namespace ShiftJam
         {
             bool popped = _break != null && (_break.Breaking || _break.Popped);
             if (_gone || (_break != null && _break.Breaking)) return;
+            // D-0373: its nest fell asleep while it waited to come back: it stays gone
+            if (_nestBack != null && !_nestBack.Awake_) { _nestBack = null; _rebuild = false; _gone = true; return; }
+            if (_nestBack != null && popped && _rebuild)
+            {
+                if (Time.time - _downAt < _nestBack.RespawnSeconds) return;
+                MonsterNest nest = _nestBack; _nestBack = null;
+                StandAtHome();
+                bool wasOn = _cc != null && _cc.enabled;
+                if (_cc != null) _cc.enabled = false;
+                transform.position = nest.SpawnPoint();
+                if (_cc != null) _cc.enabled = wasOn;
+                ToIdle(Time.time);
+                _break.Restore(true, _juice == null);
+                _rebuild = false;
+                if (_juice != null) _juice.Play(MonsterJuice.Moment.GetsUp);
+                nest.CameBack();
+                Playtest.PlayLog.Tell("monster nest: " + name + " comes back out");
+                return;
+            }
             if (popped ? !_rebuild : _s.stayDown) return;
             if (Time.time - _downAt < _s.downSeconds) return;
             StandAtHome();
@@ -1141,8 +1161,21 @@ namespace ShiftJam
             bool needed = BedroomGate.Wants(this);
             _gone = p.monstersStayGone && !needed;
             _rebuild = !_gone && (needed || !_s.stayDown);
+            // D-0373: an awake nest sends it back out, whatever the rest says
+            MonsterNest nest = MonsterNest.Claiming(this);
+            if (nest != null) { _gone = false; _rebuild = true; _nestBack = nest; Playtest.PlayLog.Tell("toy pop: " + name + " pops, its nest sends it back out"); return; }
             if (_gone && p.rememberPerSave && !NetSession.InParty) SaveGame.MarkSeen(SaveGame.Slot, GoneKey);
             Playtest.PlayLog.Tell("toy pop: " + name + (_gone ? " pops, gone for good" : _rebuild ? " pops, builds itself back in " + Mathf.Max(0f, _s.downSeconds - (Time.time - _downAt)).ToString("0.0") + " s" + (needed ? " (the bedroom gate still needs a dart's knockout)" : "") : " pops, gone for this visit"));
+        }
+
+        /// <summary>D-0373: its nest fell asleep: knocked out at once and popped, gone for good (or, already down, it stays
+        /// gone; held back unseen, it is simply gone).</summary>
+        public void Vaporize()
+        {
+            if (_gone) return;
+            if (_state == State.Down) { _nestBack = null; _rebuild = false; _gone = true; if (_break != null && !_break.Breaking && !_break.Popped) _break.HideNow(); return; }
+            if (_heldBack) { _gone = true; gameObject.SetActive(false); return; }
+            if (_health != null) _health.Hit(new DamageInfo(_health.MaxHealth * 10f + 1000f, Vector3.up * 2f, Middle, null));
         }
 
         private void StandAtHome()

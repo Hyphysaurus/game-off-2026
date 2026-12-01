@@ -215,10 +215,17 @@ namespace ShiftJam
             if (_knocked[i]) return;
             _knocked[i] = true; _count++;
             Playtest.PlayLog.Tell("bedroom gate: " + _monsters[i].name + " knocked out (" + _count + " of " + _monsters.Length + ")");
+            if (NestRules) return;   // D-0373: the nest opens it; a count toast would mislead
             if (_count >= _monsters.Length) { Open(); return; }
             // D-0300: one running line, not a toast each: a count still waiting its turn takes the newer number.
             if (!string.IsNullOrEmpty(_s.countFormat)) Toasts.ShowLatest(CountTopic, Objectives.Format(_s.countFormat, _count, _monsters.Length), ToastKind.Tip);
         }
+
+        /// <summary>D-0373: the monster nest under the bed fell asleep (its night-lights all lit): the gate opens.</summary>
+        public void OpenByNest() => Open();
+
+        /// <summary>D-0373: a nest is there: knockouts alone never open the gate (the nest does).</summary>
+        private bool NestRules => FindFirstObjectByType<MonsterNest>() is { } n && n.isActiveAndEnabled;
 
         /// <summary>Every monster knocked out once: the slot remembers it, a toast, and Opened (the step and the star).</summary>
         private void Open()

@@ -1,0 +1,194 @@
+#if UNITY_EDITOR
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace ShiftJam
+{
+    /// <summary>
+    /// D-0373 (see MonsterNest): in Greybox, under the bed (UnderBedDark's box): the nest (a pool of dark goo with a low
+    /// purple light) at the far end from the bed's mouth, three night-lights (the cores' own orb, small, a warm light, a
+    /// LightTarget the flashlight fills, wired to NestLight.Fill) spread through the cave clear of the lost toys, the brood
+    /// (BedMonsters' four) and the bedroom gate joined to it. The star lamp moves out from under the bed onto the bed's top
+    /// (his "we might need the space lamp in the main room so it can light up the whole room"). The knock-out step's words
+    /// become the night-lights' (placeholder). Re-run safe. Shift Jam > House > Land Monster Nest (D-0373).
+    /// </summary>
+    public static class MonsterNestLander
+    {
+        private const string Tag = "[Nest]";
+        private const string RootName = "Monster Nest (D-0373)";
+
+        [MenuItem("Shift Jam/House/Land Monster Nest (D-0373)")]
+        public static void Land()
+        {
+            var log = new StringBuilder();
+            Scene scene = SceneManager.GetActiveScene();
+            if (scene.path != "Assets/_Game/Scenes/Greybox.unity") scene = EditorSceneManager.OpenScene("Assets/_Game/Scenes/Greybox.unity", OpenSceneMode.Single);
+            else if (scene.isDirty && !Application.isBatchMode) { Debug.LogWarning($"{Tag} Greybox has unsaved changes: nothing done."); return; }
+
+            DarkZone cave = Object.FindObjectsByType<DarkZone>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(z => z.name == "UnderBedDark");
+            Transform broodRoot = Objectives.Resolve(scene, "Environment/Zones/R1_Bedroom/Furniture/BedMonsters");
+            BedroomGate gate = Object.FindFirstObjectByType<BedroomGate>(FindObjectsInactive.Include);
+            GunSnatch snatch = Object.FindFirstObjectByType<GunSnatch>(FindObjectsInactive.Include);
+            var orbPrefab = Resources.Load<GameObject>("FX/ShiftOrbVisual");
+            if (cave == null || broodRoot == null || orbPrefab == null) { Debug.LogWarning($"{Tag} NOT: cave {cave != null}, brood {broodRoot != null}, orb {orbPrefab != null}"); return; }
+
+            var so = new SerializedObject(cave);
+            Vector3 c = cave.transform.TransformPoint(so.FindProperty("centre").vector3Value);
+            Vector3 size = so.FindProperty("size").vector3Value;
+            float floor = c.y - size.y * 0.5f;
+            SerializedProperty mouthProp = snatch != null ? new SerializedObject(snatch).FindProperty("mouth") : null;
+            Vector3 mouth = mouthProp != null ? mouthProp.vector3Value : c + Vector3.left * size.x * 0.5f;
+            // the far end from the mouth, along the cave's long side
+            Vector3 away = new Vector3(c.x - mouth.x, 0f, c.z - mouth.z);
+            if (away.sqrMagnitude < 1f) away = Vector3.forward;
+            away.Normalize();
+            float half = Mathf.Abs(Vector3.Dot(away, new Vector3(size.x * 0.5f, 0f, size.z * 0.5f))) * 0.8f;
+            Vector3 nestAt = new Vector3(c.x, floor, c.z) + away * Mathf.Min(half, 40f);
+            // kept inside the cave, 8 in from its sides (under the bed, never out past the sheet)
+            nestAt.x = Mathf.Clamp(nestAt.x, c.x - size.x * 0.5f + 8f, c.x + size.x * 0.5f - 8f);
+            nestAt.z = Mathf.Clamp(nestAt.z, c.z - size.z * 0.5f + 8f, c.z + size.z * 0.5f - 8f);
+
+            GameObject old = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName);
+            if (old != null) Object.DestroyImmediate(old);
+            var root = new GameObject(RootName).transform;
+
+            // the nest: a pool of goo
+            var nestGo = new GameObject("Nest");
+            nestGo.transform.SetParent(root, false);
+            nestGo.transform.position = nestAt;
+            var goo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            Object.DestroyImmediate(goo.GetComponent<Collider>());
+            goo.name = "Goo";
+            goo.transform.SetParent(nestGo.transform, false);
+            goo.transform.localScale = new Vector3(11f, 0.9f, 11f);
+            goo.GetComponent<Renderer>().sharedMaterial = GooMaterial();
+            var gooLight = new GameObject("Goo glow").AddComponent<Light>();
+            gooLight.transform.SetParent(goo.transform, false);
+            gooLight.transform.localPosition = Vector3.up * 2f;
+            gooLight.type = LightType.Point; gooLight.range = 16f; gooLight.intensity = 1.6f; gooLight.color = new Color(0.55f, 0.25f, 0.95f); gooLight.shadows = LightShadows.None;
+            var nest = nestGo.AddComponent<MonsterNest>();
+
+            // three night-lights through the cave, clear of the lost toys
+            Vector3 side = Vector3.Cross(Vector3.up, away);
+            Vector3[] spots =
+            {
+                new Vector3(c.x, floor, c.z) + side * size.z * 0.28f - away * 6f,
+                new Vector3(c.x, floor, c.z) - side * size.z * 0.28f - away * 6f,
+                new Vector3(c.x, floor, c.z) - away * Mathf.Min(half, 30f) + side * 4f,
+            };
+            var lights = new NestLight[3];
+            var lit = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Imports/GameBurp/TECH CHARGER Power Up 01.wav");
+            for (int i = 0; i < 3; i++)
+            {
+                var go = new GameObject("Night-light " + (i + 1));
+                go.transform.SetParent(root, false);
+                go.transform.position = Clear(spots[i]) + Vector3.up * 2.6f;
+                var orb = Orb(orbPrefab, go.transform, 2.6f);
+                var l = new GameObject("Glow").AddComponent<Light>();
+                l.transform.SetParent(go.transform, false);
+                l.type = LightType.Point; l.range = 18f; l.intensity = 3f; l.color = new Color(1f, 0.82f, 0.5f); l.shadows = LightShadows.None;
+                var col = go.AddComponent<SphereCollider>(); col.radius = 1.4f;
+                var target = go.AddComponent<LightTarget>();
+                var tso = new SerializedObject(target);
+                tso.FindProperty("fillSeconds").floatValue = 1.2f;
+                tso.FindProperty("drainSeconds").floatValue = 0f;
+                tso.FindProperty("repeatable").boolValue = false;
+                tso.ApplyModifiedPropertiesWithoutUndo();
+                var nl = go.AddComponent<NestLight>();
+                nl.Setup(nest, l, orb, lit);
+                UnityEventTools.AddVoidPersistentListener(target.OnFilled, nl.Fill);
+                lights[i] = nl;
+                log.AppendLine($"{Tag} night-light {i + 1} at {go.transform.position}");
+            }
+
+            DarkMonster[] brood = broodRoot.GetComponentsInChildren<DarkMonster>(true);
+            nest.Setup(brood, lights, goo.transform, gate, AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Imports/MonsterSfx/GetsUp/POP Brust 08.wav"));
+            EditorUtility.SetDirty(nest);
+            log.AppendLine($"{Tag} the nest at {nestAt}, its brood {brood.Length} ({string.Join(", ", brood.Select(b => b.name))}), the gate {(gate != null ? gate.name : "NONE")}");
+
+            // the star lamp: out from under the bed, onto its top
+            StarLamp lamp = Object.FindFirstObjectByType<StarLamp>(FindObjectsInactive.Include);
+            if (lamp != null && Physics.Raycast(new Vector3(c.x, c.y + 300f, c.z), Vector3.down, out RaycastHit top, 400f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && top.point.y > c.y + size.y * 0.5f)
+            {
+                Undo.RecordObject(lamp.transform, "lamp");
+                lamp.transform.position = top.point;
+                EditorUtility.SetDirty(lamp.transform);
+                log.AppendLine($"{Tag} the star lamp onto the bed's top at {top.point} (on '{top.collider.name}')");
+            }
+            else log.AppendLine($"{Tag} NOT: the star lamp {(lamp != null)} / the bed's top not found");
+
+            // the step's words
+            var set = AssetDatabase.LoadAssetAtPath<ObjectiveSet>("Assets/_Game/Resources/ObjectiveSet.asset");
+            if (set != null)
+            {
+                var sset = new SerializedObject(set);
+                SerializedProperty steps = sset.FindProperty("steps");
+                for (int i = 0; i < steps.arraySize; i++)
+                {
+                    SerializedProperty e = steps.GetArrayElementAtIndex(i);
+                    if (e.FindPropertyRelative("id").stringValue != "knock-out") continue;
+                    e.FindPropertyRelative("text").stringValue = "Light the three night-lights under the bed";
+                    sset.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(set);
+                    log.AppendLine($"{Tag} the knock-out step now reads: Light the three night-lights under the bed");
+                }
+            }
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+            log.AppendLine($"{Tag} LANDED and saved.");
+            Debug.Log(log.ToString());
+        }
+
+        /// <summary>A floor spot clear of things (a lost toy): moved a little round until nothing solid is within 3.</summary>
+        private static Vector3 Clear(Vector3 at)
+        {
+            for (int k = 0; k < 12; k++)
+            {
+                Vector3 p = at + Quaternion.Euler(0f, k * 30f, 0f) * Vector3.forward * (k == 0 ? 0f : 5f);
+                if (!Physics.CheckSphere(p + Vector3.up * 2.6f, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return p;
+            }
+            return at;
+        }
+
+        /// <summary>The cores' orb, asleep and stripped to its looks (no hum, no bolts, no billboard), this tall.</summary>
+        private static Transform Orb(GameObject prefab, Transform parent, float tall)
+        {
+            GameObject orb = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            PrefabUtility.UnpackPrefabInstance(orb, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            foreach (MonoBehaviour b in orb.GetComponentsInChildren<MonoBehaviour>(true)) Object.DestroyImmediate(b);
+            foreach (AudioSource a in orb.GetComponentsInChildren<AudioSource>(true)) Object.DestroyImmediate(a);
+            foreach (Collider col in orb.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(col);
+            foreach (Light l in orb.GetComponentsInChildren<Light>(true)) Object.DestroyImmediate(l.gameObject);
+            foreach (Transform t in orb.GetComponentsInChildren<Transform>(true)) if (t.name == "Bolts" || t.name == "Halo") t.gameObject.SetActive(false);
+            orb.transform.localPosition = Vector3.zero;
+            Bounds b2 = default; bool any = false;
+            foreach (Renderer r in orb.GetComponentsInChildren<Renderer>()) { if (!any) { b2 = r.bounds; any = true; } else b2.Encapsulate(r.bounds); }
+            if (any && b2.size.y > 1e-3f) orb.transform.localScale *= tall / b2.size.y;
+            orb.name = "Orb";
+            return orb.transform;
+        }
+
+        private static Material GooMaterial()
+        {
+            const string path = "Assets/_Game/Art/WorldPass/NestGoo.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            m = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "NestGoo" };
+            m.SetColor("_BaseColor", new Color(0.12f, 0.04f, 0.2f));
+            m.SetFloat("_Smoothness", 0.85f);
+            m.EnableKeyword("_EMISSION");
+            m.SetColor("_EmissionColor", new Color(0.25f, 0.08f, 0.45f));
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+    }
+}
+#endif

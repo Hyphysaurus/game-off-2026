@@ -52,7 +52,7 @@ namespace ShiftJam
         /// view or the aim is behind it.</summary>
         public void Follow(Camera view, Vector3 aim, bool overChoice, float kick)
         {
-            bool show = view != null && view.isActiveAndEnabled;
+            bool show = view != null && view.isActiveAndEnabled && !BodyPicker.IsOpen;   // D-0360: no aim over "Who are you?" (choosing, not shooting)
             Vector3 sp = show ? view.WorldToScreenPoint(aim) : Vector3.zero;
             show &= sp.z > 0f;
             if (_canvas.enabled != show) _canvas.enabled = show;

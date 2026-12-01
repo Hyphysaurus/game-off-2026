@@ -187,7 +187,7 @@ namespace ShiftJam
         [Min(0f), Tooltip("Seconds it stays in the bump after the push before it backs off.")] public float bumpFollow = 0.3f;
         [Min(0f), Tooltip("How hard the toy is pushed back, away from it (the toy's units a second; the toy walks 7). Gentle.")] public float bumpPush = 8f;
         [Min(0f), Tooltip("And up, a hop (the toy's units a second: 3.5 lifts about 0.25).")] public float bumpLift = 3.5f;
-        [Min(0f), Tooltip("D-0356: health a landed bump takes from the toy (it has 100). 0 = a push only, as before.")] public float bumpDamage = 15f;
+        [Min(0f), Tooltip("D-0356: health a landed bump takes from the toy (it has 100; 8 = about twelve bumps). 0 = a push only, as before.")] public float bumpDamage = 8f;
         [Min(0f), Tooltip("The toy must still be within this many times the bump's reach when the push lands, or the bump misses (the dodge).")] public float bumpMissShare = 1.5f;
         [Min(0f), Tooltip("Seconds it backs off after a bump.")] public float backSeconds = 1f;
         [Min(0f), Tooltip("Seconds before the same monster may wind up again.")] public float bumpCooldown = 3f;

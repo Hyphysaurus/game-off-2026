@@ -183,7 +183,11 @@ namespace ShiftJam
             // shows no card (off, or no pixel kit) the toast and the sound are as before.
             if (!StarGot.Celebrate(star.title, _starCount, StarTotal, _set.starToast, _set.starToastTitle, _set.counterFormat))
             {
-                Toasts.Show(Format(_set.starToast, _starCount, StarTotal), ToastKind.Got, _set.starToastTitle ? star.title : null);
+                // D-0357, his "star collection isnt showing the named title of the star": the star's own name is the big line
+                // and the count the small one over it (the name was the small line, easy to miss after the ride-along)
+                string count = Format(_set.starToast, _starCount, StarTotal);
+                if (_set.starToastTitle && !string.IsNullOrWhiteSpace(star.title)) Toasts.Show(star.title, ToastKind.Got, count);
+                else Toasts.Show(count, ToastKind.Got);
                 UiAudio.Play(_set.starSound);
             }
             if (StarsRefill()) RefillLocalCharge();   // D-0261: off by default

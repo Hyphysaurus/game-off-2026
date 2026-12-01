@@ -5757,4 +5757,8 @@
   (D-0228/D-0248) a monster's landed bump was a push only. Now it also takes MonsterSettings > Bump Damage (15 of the
   toy's 100) through the player's own Damageable (PlayerHurt.Health), so the hurt reaction, the guard after a hit and the
   knock-out at zero are the player's own. 0 = the old push only. **NOT PLAYED.**
+- **D-0357 (1 Dec 2026) A star's toast leads with its name.** His "star collection isnt showing the named title of the
+  star". With Keep Playing (D-0331) the star rides along and no big card shows; the toast came after it with the count as
+  the words and the name as the small line over them, easy to miss. Now the name is the toast's words and "Star 6 of 21"
+  the small line (Objectives, ObjectiveSet > Star Toast Title on); a star with no title shows the count alone. **NOT PLAYED.**
 

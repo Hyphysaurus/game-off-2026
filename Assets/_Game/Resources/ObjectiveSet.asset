@@ -336,6 +336,14 @@ MonoBehaviour:
     title: Stairway sprint
     room: Downstairs
     doneWhen: []
+  - id: kitchen-raid
+    title: Kitchen raid
+    room: Downstairs
+    doneWhen: []
+  - id: front-hall
+    title: The front hall
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

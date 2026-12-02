@@ -30,10 +30,22 @@ namespace ShiftJam
         [Tooltip("How far a roof stands above its room's highest wall, so it never flickers with the wall tops.")] public float roofLift = 0.6f;
         [Tooltip("D-0389: the roofs are solid (a mesh collider on the Roofs part). Off: drawn only, as before, and a player on the roof falls in wherever the room below has no solid ceiling (his fall into the kitchen).")] public bool roofsSolid = true;
 
+        [Header("Ways down through the roofs (D-0390)")]
+        [Tooltip("Drops through an upper floor (the hallway trapdoor's). Round each, under the floor of the room it is cut in, the roofs are drawn as before but are not solid: who drops through lands in the room below, not on its roof (his v26 play: the trapdoor put him on the ground floor's roof, and from its edge in the garden).")] public WayDown[] waysDown = { new WayDown() };
+        [Tooltip("How far round a drop's box the roofs are left open, never past the edge of its room's floor. A toy that lets go of a rope at a sprint drifts about 20 on the way down to the ground floor's roof.")] public float dropReach = 30f;
+        [Tooltip("How far under a drop's box the roofs are left open (the ground floor's roof lies 30 under the hallway's floor).")] public float dropDepth = 60f;
+
         [Header("Bare parts and covers (D-0281)")]
         [Tooltip("Name starts of walls built to be seen from inside only (the hallway's tall end): each gets brick on its outer face, the one away from the middle of all of them.")] public string[] bareWalls = { "TallWall" };
         [Tooltip("Name starts of ceilings that get a roof even in a No Roof room (the tall end's own ceiling).")] public string[] bareRoofs = { "TallCeiling" };
         [Tooltip("Boxes of brick with a roof over what pokes out of the house (the Stairway Run's tunnel on the roofs and round the hallway). One-sided and without colliders like the rest of the shell, so what runs inside keeps working.")] public Cover[] covers = new Cover[0];
+
+        [System.Serializable]
+        public sealed class WayDown
+        {
+            [Tooltip("The drop: a scene path to the object that carries its box collider.")] public string box = "Hallway Trapdoor (D-0359)";
+            [Tooltip("The room whose floor it is cut in (a child of the house root). Named, not guessed: a drop at a room's edge touches the next room's floor too.")] public string room = "R2_FlatzoneHallway";
+        }
 
         [System.Serializable]
         public sealed class Cover

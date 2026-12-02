@@ -5987,4 +5987,35 @@
     change, not a bug (his call to ship it in voting). The claw machine still waits for the gate (not asked).
   Not built, not uploaded, **NOT PLAYED.** Still his asks for after voting: the ledge grab (2D and 3D), a double jump, the
   second flat zone with ropes in the bedroom.
+- **D-0390 (1 Dec 2026, 21:35..) The trapdoor's drop reaches the living room again: no roof is solid under a way down.**
+  His play of the v26 build: "dropping thru the trapdoor brought me to the garden again instead of the living room". A
+  critical fix in voting (the main route was cut).
+  - **Cause, measured in Greybox:** a ball the toy's width let fall from 517 spots of the trapdoor's opening (every 0.5)
+    stopped 517 times at y -29.4 on House Shell / Roofs. D-0389 made the shell's roofs solid, and the ground floor's
+    roof lies 30 under the hallway's floor, across the drop (D-0359). Between the floors the only way off that roof is
+    over its edge, into the garden (Player.log: hallway, zone 'garden' visited, then garden stars).
+  - **Fix:** `HouseShellSettings` > Ways Down Through The Roofs (`waysDown`: the box on "Hallway Trapdoor (D-0359)", cut
+    in the floor of "R2_FlatzoneHallway"; Drop Reach 30, Drop Depth 60). `HouseShellBuilder.SolidRoofs` gives the Roofs
+    part its collider: the drawn roofs less an opening Drop Reach round each way down, never past the edge of that room's
+    floor, plus the drop's own box a body's width wider. Here: x 37.7..103.8, z -160..-140, and x 66.7..74.8,
+    z -157.2..-129.0, from y -2 down to -70. The collider's mesh is `Data/House/HouseShell_RoofsSolid.asset` (122 tiles;
+    115 drawn, 3 cut). The picture is NOT cut (HouseShell_Roofs and HouseShell_Skirts are the same files, byte for
+    byte): nothing a player sees changes. Land House Shell runs the same step, so a rebuilt shell keeps the opening;
+    `PostJamPatchLander` no longer writes over the collider's mesh. The room is named in the settings, not guessed: the
+    first try took the bedroom (its floor touches the drop box's north end) and opened the wrong roof; the measures
+    failed and nothing was saved.
+  - **Measured after** (`Debug/TrapdoorDropLander.cs`, headless, re-run safe, saves nothing when a measure fails): the
+    opening's 517 falls land on the living room's floor (360, y -160) or its Christmas tree (157, y -139..-103; the
+    landing is soft, D-0359); 517 falls from where a toy can drift (20 each way along the flat zone's lane at z -150, 5
+    to its sides) all land on the living room's floor. Roof spots every 4: 29,987 solid before, 29,901 after; the 86
+    opened all have the hallway's floor or the trapdoor's doors over them (one a plank of the flat route); none became
+    solid that was not. The sky is closed over the drop from y -5 to -155, doors open (the garden's zone does not count
+    there, D-0323).
+  - **Known and left as it was:** (1) a toy that opens the glider between the floors can fly off sideways and land on
+    the solid roof beside the opening, or leave through the shell's skirts (no colliders) to the garden: possible before
+    v26 too (D-0282's kind). (2) The trapdoor's doors and drop box run 10 on under the bedroom's south wall
+    (z -140..-130): D-0359's maker measured the gap from inside that wall. (3) A body on the ground floor's roof that
+    walks in under the hallway through the skirt falls through the opening into the living room (130 down: a toy goes
+    back to its checkpoint).
+  **NOT PLAYED.**
 

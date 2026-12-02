@@ -19,6 +19,9 @@ namespace ShiftJam
     /// also skins the walls built to be seen from inside only (the hallway's tall end) and lays the covers over what pokes
     /// out of the house (the Stairway Run's tunnel), from HouseShellSettings > Bare Parts And Covers. Since D-0284 no
     /// face is laid across what runs through the house (HouseShellSettings > Kept Clear: the Stairway Run's track).
+    /// Since D-0389 the roofs are solid, and since D-0390 not under a way down through an upper floor (HouseShellSettings
+    /// > Ways Down Through The Roofs: the hallway's trapdoor): SolidRoofs gives the Roofs part its collider, the drawn
+    /// roofs less those openings.
     /// Menu: Shift Jam > House > Land House Shell (D-0279); marked changed, not saved.
     /// </summary>
     public static class HouseShellBuilder
@@ -78,12 +81,150 @@ namespace ShiftJam
             var holder = new GameObject(RootName).transform;
             holder.SetParent(house, false);
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
-            Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false, s.roofsSolid);
+            Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false);
+            string solid = SolidRoofs(scene, s, house, tiles);
             EditorSceneManager.MarkSceneDirty(scene);
             b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
             b.AppendLine($"{Tag} kept clear (D-0284): {clear.Boxes} piece(s) under {string.Join(", ", s.keepClear)}; {clear.Cut} face(s) cut round them{(clear.Missing.Length > 0 ? "; NOT found: " + clear.Missing : "")}.");
             b.AppendLine($"{Tag} bare parts (D-0281): {bare} wall face(s) in brick ({string.Join(", ", s.bareWalls)}...), {bareRoofs} roof(s) ({string.Join(", ", s.bareRoofs)}...); {s.covers.Length} cover(s), {coverFaces} brick face(s) and their roofs.");
+            b.Append(solid);
             return b.ToString();
+        }
+
+        // ------------------------------------------------------------------ what of the roofs is solid
+
+        /// <summary>D-0389, D-0390: gives the shell's Roofs part, as it stands in the scene, its collider again (the shell
+        /// itself is not rebuilt). Marked changed, not saved.</summary>
+        public static string LandSolidRoofs(Scene scene)
+        {
+            HouseShellSettings s = Settings();
+            Transform house = Objectives.Resolve(scene, s.houseRoot);
+            if (house == null) return $"{Tag} roofs NOT made solid: no {s.houseRoot}.";
+            string report = SolidRoofs(scene, s, house, HouseTiles.Read(house, s));
+            EditorSceneManager.MarkSceneDirty(scene);
+            return report;
+        }
+
+        /// <summary>The Roofs part's collider: the drawn roofs (D-0389), less an opening round every way down through an
+        /// upper floor (D-0390). The picture is not cut, only what is solid: a roof under an upper floor is seen by nobody
+        /// but who drops through that floor, and they must land in the room below. Roofs Solid off: no collider.</summary>
+        private static string SolidRoofs(Scene scene, HouseShellSettings s, Transform house, HouseTiles tiles)
+        {
+            Transform shell = house.Find(RootName);
+            Transform roofs = shell != null ? shell.Find("Roofs") : null;
+            MeshFilter mf = roofs != null ? roofs.GetComponent<MeshFilter>() : null;
+            if (mf == null || mf.sharedMesh == null) return $"{Tag} roofs NOT made solid: no {RootName}/Roofs mesh.\n";
+            MeshCollider mc = roofs.GetComponent<MeshCollider>();
+            if (!s.roofsSolid)
+            {
+                if (mc != null) Object.DestroyImmediate(mc);
+                return $"{Tag} roofs: drawn only (Roofs Solid is off).\n";
+            }
+            if (mc == null) mc = roofs.gameObject.AddComponent<MeshCollider>();
+            mc.enabled = true;
+
+            var b = new StringBuilder();
+            List<Bounds> holes = DropHoles(scene, s, tiles, b);
+            UnityEngine.Mesh drawn = mf.sharedMesh;
+            Vector3[] v = drawn.vertices;
+            if (holes.Count == 0 || v.Length % 4 != 0 || drawn.triangles.Length != v.Length / 4 * 6)
+            {
+                mc.sharedMesh = drawn;
+                EditorUtility.SetDirty(mc);
+                if (holes.Count > 0) b.AppendLine($"{Tag} ways down NOT opened: the Roofs mesh is not this builder's four-corner tiles ({v.Length} corners). Run Land House Shell first.");
+                return b + $"{Tag} roofs: solid, all of them ({v.Length / 4} tiles).\n";
+            }
+
+            // every roof tile, in the world, less the openings at its height
+            var quads = new List<Vector3[]>();
+            int cut = 0;
+            for (int i = 0; i < v.Length; i += 4)
+            {
+                var q = new[] { roofs.TransformPoint(v[i]), roofs.TransformPoint(v[i + 1]), roofs.TransformPoint(v[i + 2]), roofs.TransformPoint(v[i + 3]) };
+                float y = q[0].y;
+                bool flat = Mathf.Abs(q[1].y - y) < 0.001f && Mathf.Abs(q[2].y - y) < 0.001f && Mathf.Abs(q[3].y - y) < 0.001f;
+                var parts = new List<Rect> { Rect.MinMaxRect(Mathf.Min(q[0].x, q[1].x, q[2].x, q[3].x), Mathf.Min(q[0].z, q[1].z, q[2].z, q[3].z), Mathf.Max(q[0].x, q[1].x, q[2].x, q[3].x), Mathf.Max(q[0].z, q[1].z, q[2].z, q[3].z)) };
+                bool hit = false;
+                if (flat)
+                    foreach (Bounds hole in holes)
+                    {
+                        if (y < hole.min.y || y > hole.max.y) continue;
+                        Rect open = Rect.MinMaxRect(hole.min.x, hole.min.z, hole.max.x, hole.max.z);
+                        var next = new List<Rect>();
+                        foreach (Rect part in parts) { if (part.Overlaps(open)) hit = true; next.AddRange(HouseTiles.Subtract(part, open)); }
+                        parts = next;
+                    }
+                if (!hit) { quads.Add(q); continue; }
+                cut++;
+                foreach (Rect part in parts) if (part.width >= 0.05f && part.height >= 0.05f) quads.Add(Flat(part, y));
+            }
+
+            var verts = new List<Vector3>(); var tris = new List<int>();
+            foreach (Vector3[] q in quads)
+            {
+                int i = verts.Count;
+                foreach (Vector3 p in q) verts.Add(roofs.InverseTransformPoint(p));
+                tris.AddRange(new[] { i, i + 1, i + 2, i, i + 2, i + 3 });
+            }
+            var mesh = new UnityEngine.Mesh { name = "HouseShell_RoofsSolid", indexFormat = verts.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+            mesh.SetVertices(verts); mesh.SetTriangles(tris, 0);
+            mesh.RecalculateNormals(); mesh.RecalculateBounds();
+            mc.sharedMesh = Saved(mesh, "RoofsSolid");
+            EditorUtility.SetDirty(mc);
+            b.AppendLine($"{Tag} roofs: solid ({quads.Count} tiles; drawn {v.Length / 4}), {cut} of them cut round the way(s) down; the picture is not cut.");
+            return b.ToString();
+        }
+
+        /// <summary>The openings (D-0390): round each Ways Down box, Drop Reach wide, but only under the floor of the room
+        /// it is cut in (that room's floor tiles at the drop's height, the box round them: a gap between two pieces is part
+        /// of the floor), from the box's top down Drop Depth under it. Never under the open sky: no floor of that room
+        /// round it, no opening.</summary>
+        private static List<Bounds> DropHoles(Scene scene, HouseShellSettings s, HouseTiles tiles, StringBuilder b)
+        {
+            var holes = new List<Bounds>();
+            if (s.waysDown == null) return holes;
+            foreach (HouseShellSettings.WayDown way in s.waysDown)
+            {
+                if (way == null || string.IsNullOrEmpty(way.box)) continue;
+                string path = way.box, room = way.room;
+                Transform t = Objectives.Resolve(scene, path);
+                BoxCollider box = t != null ? t.GetComponent<BoxCollider>() : null;
+                if (box == null) { b.AppendLine($"{Tag} way down NOT opened: no box collider on \"{path}\"."); continue; }
+                Bounds drop = WorldBox(box);
+                Rect foot = Rect.MinMaxRect(drop.min.x, drop.min.z, drop.max.x, drop.max.z);
+                bool any = false; Rect floor = default;
+                foreach (HouseTiles.Tile u in tiles.upper)
+                {
+                    if (u.room != room || u.top < drop.center.y || u.bottom > drop.max.y + 8f) continue;   // that room's floor at the drop's height
+                    floor = any ? Rect.MinMaxRect(Mathf.Min(floor.xMin, u.rect.xMin), Mathf.Min(floor.yMin, u.rect.yMin), Mathf.Max(floor.xMax, u.rect.xMax), Mathf.Max(floor.yMax, u.rect.yMax)) : u.rect;
+                    any = true;
+                }
+                if (!any || !floor.Overlaps(foot)) { b.AppendLine($"{Tag} way down NOT opened: \"{path}\" is not cut in the floor of \"{room}\" (its box: {drop.min} to {drop.max}{(any ? $"; that floor: x {floor.xMin:F1}..{floor.xMax:F1}, z {floor.yMin:F1}..{floor.yMax:F1}" : "; no floor tile of that room at its height")})."); continue; }
+                float reach = Mathf.Max(0f, s.dropReach);
+                float x0 = Mathf.Max(drop.min.x - reach, floor.xMin), x1 = Mathf.Min(drop.max.x + reach, floor.xMax);
+                float z0 = Mathf.Max(drop.min.z - reach, floor.yMin), z1 = Mathf.Min(drop.max.z + reach, floor.yMax);
+                if (x1 <= x0 || z1 <= z0) { b.AppendLine($"{Tag} way down NOT opened: \"{path}\" lies outside {room}'s floor."); continue; }
+                float low = drop.min.y - Mathf.Max(0f, s.dropDepth);
+                var hole = new Bounds();
+                hole.SetMinMax(new Vector3(x0, low, z0), new Vector3(x1, drop.max.y, z1));
+                holes.Add(hole);
+                // and under the whole of the drop's own box, a body's width round it: where it reaches past the room's floor (the hallway's doors run on under its north wall) it is still the way down
+                var under = new Bounds();
+                under.SetMinMax(new Vector3(drop.min.x - 1f, low, drop.min.z - 1f), new Vector3(drop.max.x + 1f, drop.max.y, drop.max.z + 1f));
+                holes.Add(under);
+                b.AppendLine($"{Tag} way down (D-0390): under \"{path}\" ({room}'s floor) no roof is solid over x {x0:F1}..{x1:F1}, z {z0:F1}..{z1:F1}, nor under its own box (x {under.min.x:F1}..{under.max.x:F1}, z {under.min.z:F1}..{under.max.z:F1}), from y {hole.max.y:F1} down to {low:F1}.");
+            }
+            return holes;
+        }
+
+        /// <summary>A box collider's box in the world (the box round its eight corners).</summary>
+        private static Bounds WorldBox(BoxCollider box)
+        {
+            Vector3 h = box.size * 0.5f;
+            var all = new Bounds(box.transform.TransformPoint(box.center), Vector3.zero);
+            for (int i = 0; i < 8; i++)
+                all.Encapsulate(box.transform.TransformPoint(box.center + new Vector3((i & 1) == 0 ? -h.x : h.x, (i & 2) == 0 ? -h.y : h.y, (i & 4) == 0 ? -h.z : h.z)));
+            return all;
         }
 
         private const float FaceLift = 0.05f;   // a skin stands this far off the wall it covers
@@ -260,7 +401,7 @@ namespace ShiftJam
             return Vector3.Dot(n, normal) >= 0f ? new[] { a, b, c, d } : new[] { a, d, c, b };
         }
 
-        private static void Part(Transform parent, string name, List<Vector3[]> quads, Material material, float tile, bool vertical, bool solid = false)
+        private static void Part(Transform parent, string name, List<Vector3[]> quads, Material material, float tile, bool vertical)
         {
             if (quads.Count == 0) return;
             var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
@@ -281,19 +422,25 @@ namespace ShiftJam
             var mesh = new UnityEngine.Mesh { name = "HouseShell_" + name, indexFormat = verts.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
             mesh.SetVertices(verts); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0);
             mesh.RecalculateNormals(); mesh.RecalculateTangents(); mesh.RecalculateBounds();
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = Saved(mesh, name);
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = material;
+            mr.shadowCastingMode = ShadowCastingMode.TwoSided;   // one-sided faces still cast whole shadows
+        }
+
+        /// <summary>The mesh as the asset Data/House/HouseShell_(name): made the first time, written over after (the
+        /// scene keeps pointing at the same file).</summary>
+        private static UnityEngine.Mesh Saved(UnityEngine.Mesh mesh, string name)
+        {
             string path = $"{MaterialFolder}/HouseShell_{name}.asset";
             Directory.CreateDirectory(MaterialFolder);
             var saved = AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(path);
             if (saved == null) AssetDatabase.CreateAsset(mesh, path);
-            else { saved.Clear(); EditorUtility.CopySerialized(mesh, saved); mesh = saved; }
+            else { saved.Clear(); EditorUtility.CopySerialized(mesh, saved); }
             AssetDatabase.SaveAssets();
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            go.AddComponent<MeshFilter>().sharedMesh = AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(path);
-            var mr = go.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = material;
-            mr.shadowCastingMode = ShadowCastingMode.TwoSided;   // one-sided faces still cast whole shadows
-            if (solid) go.AddComponent<MeshCollider>().sharedMesh = go.GetComponent<MeshFilter>().sharedMesh;   // D-0389: the roofs can be stood on
+            return AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(path);
         }
 
         // ------------------------------------------------------------------ data

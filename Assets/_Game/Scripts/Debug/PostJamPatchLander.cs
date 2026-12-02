@@ -73,7 +73,7 @@ namespace ShiftJam
             var mc = roofs.GetComponent<MeshCollider>();
             bool had = mc != null;
             if (mc == null) mc = roofs.gameObject.AddComponent<MeshCollider>();
-            mc.sharedMesh = mf.sharedMesh;
+            if (mc.sharedMesh == null) mc.sharedMesh = mf.sharedMesh;   // D-0390: the collider's mesh is HouseShellBuilder.SolidRoofs' to set (open under the trapdoor)
             mc.enabled = true;
             Physics.SyncTransforms();
 

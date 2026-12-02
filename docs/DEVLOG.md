@@ -3,6 +3,15 @@
 Newest first. Each entry says what changed in a build players can download from
 [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox). The full decision log is `docs/DECISIONS.md`.
 
+## v27 — 1 Dec 2026: the hallway trapdoor leads to the living room again
+
+One critical fix, in the voting period (Game Off's FAQ asks for a note of what changed).
+
+- **Fixed: the hallway trapdoor dropped you onto a roof.** v26 made the house's roofs solid. One of them lies between
+  the hallway's floor and the living room's ceiling, straight under the trapdoor, so the drop ended there and the only
+  way off was over its edge, into the garden. That roof is open under the trapdoor now, and the drop lands in the living
+  room as it did before v26. Every other roof stays solid, and nothing looks different.
+
 ## v26 — 1 Dec 2026, after submissions closed: three fixes
 
 Game Off's FAQ asks that changes during voting be critical bug fixes, with a note of what changed. This is that note.

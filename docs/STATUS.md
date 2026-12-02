@@ -1,4 +1,10 @@
 # STATUS — Shift Jam
+## 1 Dec 2026 21:56 — **v27 is LIVE** (build #2569503, 5 scenes 0 errors): the hallway trapdoor's drop reaches the living room again (D-0390). NOT PLAYED
+- His v26 play: "dropping thru the trapdoor brought me to the garden again instead of the living room". v26's solid roofs (D-0389) put the ground floor's roof across the drop, 30 under the hallway's floor. v27: that roof is not solid under the trapdoor (HouseShellSettings > Ways Down Through The Roofs); the picture is untouched, every other roof stays solid.
+- Measured headless (`Debug/TrapdoorDropLander.cs`), not played: before, 517 of 517 falls from the opening stopped on the roof; after, all 517 land in the living room (360 on its floor, 157 on the Christmas tree under the opening), and 517 more from 20 each way along the lane all land on its floor.
+- Left as it was: a toy that opens the glider between the floors can still fly off sideways, onto the roof beside the opening or out to the garden (possible before v26 too).
+- The voting-period note: `docs/DEVLOG.md` (v27) + the itch devlog text for HIM to post: D:\Videos\Shift Jam\demo-2026-12-01\itch\devlog-v27.txt.
+- **Versions (1 Dec, after the close):** v26 16:17 (D-0389) · v27 21:56 (D-0390).
 ## 1 Dec 2026 16:17 — **v26 is LIVE** (build #2567323, 5 scenes 0 errors): the first patch in the voting period (D-0389). NOT PLAYED
 - v26 = solid roofs (his fall into the kitchen), the Stairway Run's crests under smooth ribbons (9.1 -> 1.3 and 5.5 -> 0.5 degrees, measured not driven), the bedside book run off the bedroom gate. itch did not lock uploads during voting.
 - Game Off FAQ: during voting "please avoid changing the game, except for critical bug fixes. If you do make fixes, leave a note explaining what changed." The note: `docs/DEVLOG.md` (started today) + an itch devlog post HE posts (text: D:\Videos\Shift Jam\demo-2026-12-01\itch\devlog-v26.txt).

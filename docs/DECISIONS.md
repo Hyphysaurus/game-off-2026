@@ -6017,5 +6017,9 @@
     (z -140..-130): D-0359's maker measured the gap from inside that wall. (3) A body on the ground floor's roof that
     walks in under the hallway through the skirt falls through the opening into the living room (130 down: a toy goes
     back to its checkpoint).
+  - **v27 LIVE 21:56** (build #2569503; built 1.7 min, 5 scenes 0 errors; a 4.65 MB patch on v26). After it, a whole
+    Land House Shell run dry (`TrapdoorDropLander.CheckShellRerunBatch`, nothing saved): the shell it draws is the one
+    in the scene (1,276 skirt corners, 460 roof corners, same sums), the opening is cut again, and the same 517 + 517
+    falls land in the living room.
   **NOT PLAYED.**
 

@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 1 Dec 2026 16:17 — **v26 is LIVE** (build #2567323, 5 scenes 0 errors): the first patch in the voting period (D-0389). NOT PLAYED
+- v26 = solid roofs (his fall into the kitchen), the Stairway Run's crests under smooth ribbons (9.1 -> 1.3 and 5.5 -> 0.5 degrees, measured not driven), the bedside book run off the bedroom gate. itch did not lock uploads during voting.
+- Game Off FAQ: during voting "please avoid changing the game, except for critical bug fixes. If you do make fixes, leave a note explaining what changed." The note: `docs/DEVLOG.md` (started today) + an itch devlog post HE posts (text: D:\Videos\Shift Jam\demo-2026-12-01\itch\devlog-v26.txt).
+- His v25 play: night-lights light, the couch run is climbable and fun with the ropes. The v22 "night-lights dark" report is closed (quicker fill in v23 did it, or it was never broken).
+- **After voting (features, on a branch):** the ledge grab in 2D and 3D (plan given 1 Dec; his picks owed: any edge with opt-outs or marked edges; toy only or kid too), a double jump, the second flat zone with ropes in the bedroom. His rating queue: itch.io/jam/game-off-2026/unrated.
 ## 1 Dec 2026 13:33 — SUBMITTED to Game Off 2026. **v25 is LIVE** at https://hyphysaurus.itch.io/shiftbox (public). main = D-0388, pushed (147c28d + the version line)
 - Submission: https://itch.io/jam/game-off-2026/rate/5417863 (about 13:06). The public repo matches the v25 scene (pushed 13:31).
 - **Versions (1 Dec):** v22 12:04 (D-0386) · v23 13:19 (couch hurdle lowered, night-lights quicker, D-0387) · v24 13:29 (the ball under the bed out) · v25 13:32 (couch steps, bridge, landing lowered, D-0388). v23..v25 were YAML edits with Unity closed: NOT TESTED, NOT PLAYED beyond his v22/v23 minutes.

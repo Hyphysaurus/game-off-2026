@@ -1,0 +1,37 @@
+# SHIFTBOX devlog
+
+Newest first. Each entry says what changed in a build players can download from
+[hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox). The full decision log is `docs/DECISIONS.md`.
+
+## v26 — 1 Dec 2026, after submissions closed: three fixes
+
+Game Off's FAQ asks that changes during voting be critical bug fixes, with a note of what changed. This is that note.
+
+- **Fixed: falling through the roof.** The house's outer roofs were drawn but had no collision. Walking on them at kid
+  size, you dropped into the kitchen. The whole roof is solid now.
+- **Fixed: bumps on the Stairway Run where a climb levels out.** Six crests at the top of the stairs and at the tunnel's
+  climb out threw the car. An invisible smooth surface now carries it over them (sharpest bend 9.1° -> 1.3° and
+  5.5° -> 0.5°, measured on the road).
+- **Changed: the bedside book run is open from the start.** Its S-H-I-F-T letters used to wait until the monsters under the
+  bed were dealt with. They no longer do. This one is a small design change, not a bug fix.
+
+Not in this build (they are new features, and wait until voting ends): a ledge grab in the 3D rooms and the flat
+zones, a double jump, a second flat zone with ropes in the bedroom.
+
+## v22 to v25 — 1 Dec 2026, submission day
+
+SHIFTBOX was submitted to GitHub Game Off 2026 (theme: SHIFT) at 13:06 PST, 31 minutes before the close.
+
+- **v22** (12:04): the first build of the day's work: the nest under the bed and its three night-lights, the couch run,
+  the blanket fort's cloth, paint blasts in the Colour Corner, a trapdoor in the hallway, teaching tips, a loading card,
+  and a second playable character.
+- **v23** (13:19): the couch run's first hurdle lowered; the night-lights quicker to light and brighter.
+- **v24** (13:29): a ball too big for the space under the bed taken out.
+- **v25** (13:32): the couch run's steps, bridge and landing lowered so the run can be climbed. This is the build that
+  was live when submissions closed.
+
+## How the game is made
+
+The design, direction and playtesting are Hyphysaurus's. The code is written with Claude Code (Anthropic), an AI coding
+tool, under his direction and review. Art, animation, music and sound come from the licensed packs in the README's
+credits.

@@ -2,7 +2,8 @@ using UnityEngine;
 
 namespace ShiftJam
 {
-    /// <summary>The on-foot feel, as numbers. Every value is for kid size; the motor multiplies by the current shift scale.</summary>
+    /// <summary>The on-foot feel, as numbers. Every value is at scale 1, which is the TOY (ShiftSettings: toy 1, kid 35;
+    /// the tooltips' "kid size" dates from before that); the motor multiplies by the current shift scale.</summary>
     [CreateAssetMenu(menuName = "Shift Jam/Movement Settings", fileName = "MovementSettings")]
     public sealed class MovementSettings : ScriptableObject
     {
@@ -23,7 +24,7 @@ namespace ShiftJam
         [Header("Air")]
         public float jumpHeight = 1.2f;
         public float gravity = 25f;
-        [Range(0f, 1f), Tooltip("Share of ground acceleration available in the air.")]
+        [Range(0f, 1f), Tooltip("Share of ground acceleration available in the air. 0.5 (the jam build) took 0.73 s of a 0.80 s jump to turn a sprint jump about; 0.8 takes 0.5 s (D-0391).")]
         public float airControl = 0.5f;
         [Tooltip("Seconds after walking off a ledge during which a jump still works.")]
         public float coyoteTime = 0.12f;
@@ -32,6 +33,32 @@ namespace ShiftJam
         public float maxFallSpeed = 30f;
         [Range(0f, 1f), Tooltip("Releasing Jump while still rising multiplies the upward speed by this: 1 = every jump is full height, 0.5 = a tap is a short hop.")]
         public float jumpCutMultiplier = 0.5f;
+        [Range(1f, 3f), Tooltip("Coming down, gravity is this many times the gravity above (D-0391): 1 = the jam build's jump, which fell as slowly as it rose (0.40 s up, 0.40 s down). At 1.5 the same 2.0 jump comes down in 0.33 s. Not on the paper plane, in a fan's wind, on a line or in a rope's fling: those arcs are as they were built. The fall rule, the landing roll and every landing sound still judge a fall by its height.")]
+        public float fallGravityShare = 1.5f;
+
+        [Header("The jam build's feel (v27), to compare with: the console's 'feel' flips to it and back (D-0391)")]
+        [Tooltip("Walk speed in the jam build.")]
+        public float jamWalkSpeed = 7f;
+        [Tooltip("Sprint speed in the jam build.")]
+        public float jamSprintSpeed = 11f;
+        [Range(0f, 1f), Tooltip("Air control in the jam build.")]
+        public float jamAirControl = 0.5f;
+
+        /// <summary>D-0391: true = the jam build's feel is played (the old walk, sprint, air control, the slow fall and the
+        /// full wait when worn out) in place of the numbers above. Never saved; off at every start of play. The debug
+        /// console's 'feel' flips it.</summary>
+        public static bool JamFeel { get; set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetJamFeel() => JamFeel = false;
+
+        /// <summary>The walk's top speed in play now, kid-size metres a second.</summary>
+        public float Walk => JamFeel ? jamWalkSpeed : walkSpeed;
+        /// <summary>The sprint's top speed in play now.</summary>
+        public float Sprint => JamFeel ? jamSprintSpeed : sprintSpeed;
+        /// <summary>The share of ground acceleration in the air, in play now.</summary>
+        public float AirControl => JamFeel ? jamAirControl : airControl;
+        /// <summary>How many times the gravity above pulls on the way down, in play now (1 or more).</summary>
+        public float FallShare => JamFeel ? 1f : Mathf.Max(1f, fallGravityShare);
 
         [Header("Wall kick (D-0350)")]
         [Tooltip("Jump in the air beside a wall kicks off it, away and up.")]

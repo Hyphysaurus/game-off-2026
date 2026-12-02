@@ -48,12 +48,16 @@ namespace ShiftJam
         private bool _flung;                // flung off a line (Fling) and not landed yet: the sideways speed is its own, not the walk's
         private float _flingSteer;          // own units a second per second the stick may bend that flight by
         private float _flingDrag;           // per second: how fast that flight's sideways speed wears off
+        private float _fallShare = 1f;      // D-0391: how many times gravity pulled on the last step down (1 on the plane, in wind, in a fling)
 
         public bool Grounded { get; private set; }
         public Vector3 Velocity => _planar + Vector3.up * _vertical;
         /// <summary>Gravity at the current size, world units per second squared (pads work out their throws from it).</summary>
         public float Gravity => settings.gravity * Scale;
-        /// <summary>The current shift scale; 1 at kid size.</summary>
+        /// <summary>Gravity on the way down at the current size, world units per second squared (D-0391: a fall is
+        /// quicker than a rise by the settings' Fall Gravity Share). What a pad works out a throw's way down with.</summary>
+        public float FallGravity => settings.gravity * settings.FallShare * Scale;
+        /// <summary>The current shift scale (ShiftSettings: 1 at toy size, 35 at kid size).</summary>
         public float Scale => shifter != null ? shifter.Scale : 1f;
         /// <summary>Raised when a jump starts.</summary>
         public event Action Jumped;
@@ -61,7 +65,10 @@ namespace ShiftJam
         /// person) follows it instead of undoing it.</summary>
         public event Action<Vector3, Quaternion> Warped;
         /// <summary>Raised on landing with the speed it came down at, in the player's own units a second (the world speed over
-        /// its size at the moment it touched down). A free fall lands at its fastest; a glide lands at its sink (D-0096).</summary>
+        /// its size at the moment it touched down). A free fall lands at its fastest; a glide lands at its sink (D-0096).
+        /// D-0391: a fall under the quicker fall gravity is told as the speed the SAME HEIGHT gives under the settings'
+        /// gravity (its real speed over the root of the Fall Gravity Share), so every rule that reads it (the fall rule,
+        /// the roll out of a landing, the stomp, the landing sounds, the console's last drop) still judges by height.</summary>
         public event Action<float> Landed;
         /// <summary>The speed of the last landing, own units a second (what Landed said).</summary>
         public float LandingSpeed { get; private set; }
@@ -125,9 +132,9 @@ namespace ShiftJam
         /// <summary>The body's sideways velocity, world units a second.</summary>
         public Vector3 PlanarVelocity => _planar;
         /// <summary>The fastest the body runs, own units a second (the legs' playback is worked out against it).</summary>
-        public float SprintSpeed => settings.sprintSpeed;
+        public float SprintSpeed => settings.Sprint;
         /// <summary>The walk's top speed, own units a second.</summary>
-        public float WalkSpeed => settings.walkSpeed;
+        public float WalkSpeed => settings.Walk;
         /// <summary>How high a full jump goes, own units.</summary>
         public float JumpHeight => settings.jumpHeight;
         /// <summary>The fastest the body falls, own units a second.</summary>
@@ -415,17 +422,17 @@ namespace ShiftJam
                 // Flung off a line (D-0170): the speed it left with is kept. The stick bends the path but never makes it
                 // faster than it already is (or than a sprint), and the speed wears off slowly. With the stick locked
                 // (a hit) wish is zero, and the body flies on its arc.
-                float most = Mathf.Max(_planar.magnitude, settings.sprintSpeed * scale);
+                float most = Mathf.Max(_planar.magnitude, settings.Sprint * scale);
                 _planar = Vector3.ClampMagnitude(_planar + wish * (_flingSteer * scale * dt), most) / (1f + _flingDrag * dt);
             }
             else
             {
                 // Horizontal speed eases toward the target instead of snapping: that is the "weight".
                 bool sprint = input.Sprint && !SprintLocked && !SprintTired;
-                float topSpeed = Mathf.Min(sprint ? settings.sprintSpeed : settings.walkSpeed, SpeedCap) * SpeedShare * AimShare * scale;
-                Sprinting = sprint && steering && Grounded && !Drive.HasValue && SpeedCap > settings.walkSpeed;
+                float topSpeed = Mathf.Min(sprint ? settings.Sprint : settings.Walk, SpeedCap) * SpeedShare * AimShare * scale;
+                Sprinting = sprint && steering && Grounded && !Drive.HasValue && SpeedCap > settings.Walk;
                 float rate = (steering ? settings.acceleration : settings.deceleration) * scale;
-                if (!Grounded) rate *= settings.airControl;
+                if (!Grounded) rate *= settings.AirControl;
                 if (Drive.HasValue) _planar = flat ? DriveAlongLane(_flat.Value, Drive.Value, goingBefore) : Drive.Value;
                 else if (Grounded && steering) _planar = Steered(wish, topSpeed, rate, scale, dt);
                 else _planar = Vector3.MoveTowards(_planar, wish * topSpeed, rate * dt);
@@ -469,13 +476,21 @@ namespace ShiftJam
             }
 
             // On the plane the fall is brought to its steady sink (and a rise braked to it), in place of gravity.
+            _fallShare = 1f;
             if (Glide != null)
             {
                 float sink = Glide.sinkSpeed * GlideSinkShare;
                 if (_respawn != null) sink = Mathf.Max(sink, _respawn.StairwayGlideSink(transform.position));
                 _vertical = Mathf.MoveTowards(_vertical, -sink * scale, Glide.brake * scale * dt);
             }
-            else _vertical = Mathf.Max(_vertical - gravity * dt, -settings.maxFallSpeed * scale);
+            else
+            {
+                // D-0391: the way down is quicker than the way up. Not in a rope's fling or a wall kick (their arcs are
+                // their own, and the next rope was hung by them), and not in a fan's wind (it was set against this gravity).
+                bool inWind = _windFrame >= Time.frameCount - 1;
+                if (_vertical <= 0f && !_flung && !inWind) _fallShare = settings.FallShare;
+                _vertical = VerticalStep(_vertical, gravity, _fallShare, settings.maxFallSpeed * scale, dt);
+            }
             // Wind, after gravity, so a column only lifts when it blows harder than gravity pulls.
             if (_windFrame >= Time.frameCount - 1)
             {
@@ -519,7 +534,7 @@ namespace ShiftJam
                 {
                     // The speed it came down at, in its own units (D-0096). A free fall gathers speed all the way down, so this
                     // is its fastest, as the fall rule always read; a glide comes down at its sink.
-                    LandingSpeed = Mathf.Max(0f, -_vertical / scale);
+                    LandingSpeed = Mathf.Max(0f, -_vertical / scale) / Mathf.Sqrt(_fallShare);
                     Landed?.Invoke(LandingSpeed);
                 }
             }
@@ -528,8 +543,8 @@ namespace ShiftJam
             {
                 // 0 = still, 0.5 = full walk, 1 = full sprint: the blend tree's thresholds. On the plane: standing still on it.
                 float planarSpeed = Glide != null ? 0f : new Vector3(_planar.x, 0f, _planar.z).magnitude / scale;
-                float walk = Mathf.Max(0.01f, settings.walkSpeed);
-                float sprint = Mathf.Max(walk + 0.01f, settings.sprintSpeed);
+                float walk = Mathf.Max(0.01f, settings.Walk);
+                float sprint = Mathf.Max(walk + 0.01f, settings.Sprint);
                 float speed01 = planarSpeed <= walk
                     ? 0.5f * planarSpeed / walk
                     : 0.5f + 0.5f * Mathf.InverseLerp(walk, sprint, planarSpeed);
@@ -578,7 +593,9 @@ namespace ShiftJam
         private float AirPhaseTarget(float scale)
         {
             float takeOff = Mathf.Max(LeastTakeOff, Mathf.Sqrt(Mathf.Max(0f, 2f * settings.gravity * settings.jumpHeight)));
-            float target = Mathf.Clamp01((takeOff - _vertical / scale) / (2f * takeOff));
+            float own = _vertical / scale;
+            if (own < 0f) own /= Mathf.Sqrt(_fallShare);   // D-0391: a quicker fall reaches the floor at the same phase a slow one did
+            float target = Mathf.Clamp01((takeOff - own) / (2f * takeOff));
             return _jumping ? target : Mathf.Max(target, AirPhaseFloor);
         }
 
@@ -596,6 +613,16 @@ namespace ShiftJam
             foreach (AnimatorControllerParameter p in animator.parameters)
                 if (p.nameHash == AirPhaseHash && p.type == AnimatorControllerParameterType.Float) _hasAirPhase = true;
             return _hasAirPhase;
+        }
+
+        /// <summary>One step of the rise or the fall (D-0391), speeds positive up, in world units: going up, gravity as it
+        /// is; coming down (<paramref name="fallShare"/> above 1), that many times gravity, and never faster than the
+        /// fastest fall times the root of the share, so the height a fall tops out from is the one it always was. The
+        /// motor steps with this, and so does whatever measures a jump.</summary>
+        internal static float VerticalStep(float vertical, float gravity, float fallShare, float maxFall, float dt)
+        {
+            if (vertical > 0f || fallShare <= 1f) return Mathf.Max(vertical - gravity * dt, -maxFall);
+            return Mathf.Max(vertical - gravity * fallShare * dt, -maxFall * Mathf.Sqrt(fallShare));
         }
 
         /// <summary>The glider's forward flight (D-0095): the heading turns toward where the stick points at the glide's turn

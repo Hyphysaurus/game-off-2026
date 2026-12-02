@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc5f4dbcbbdb61243b1e688651cc9682, type: 3}
   m_Name: MovementSettings
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MovementSettings
-  walkSpeed: 7
-  sprintSpeed: 11
+  walkSpeed: 7.75
+  sprintSpeed: 12.2
   acceleration: 60
   deceleration: 50
   turnSpeed: 720
   jumpHeight: 2
   gravity: 25
-  airControl: 0.5
+  airControl: 0.8
   coyoteTime: 0.12
   jumpBuffer: 0.12
   maxFallSpeed: 30
   jumpCutMultiplier: 0.5
+  fallGravityShare: 1.5
+  jamWalkSpeed: 7
+  jamSprintSpeed: 11
+  jamAirControl: 0.5
   groundedGrace: 0.1

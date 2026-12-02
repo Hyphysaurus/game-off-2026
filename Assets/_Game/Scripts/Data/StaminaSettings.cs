@@ -30,8 +30,12 @@ namespace ShiftJam
         public float regenDelay = 0.8f;
         [Min(0.1f), Tooltip("Stamina back a second once it is coming back.")]
         public float regenRate = 35f;
-        [Min(0.1f), Tooltip("Stamina back a second while worn out (run down to nothing): it has to fill all the way before sprint and the plane work again.")]
+        [Min(0.1f), Tooltip("Stamina back a second while worn out (run down to nothing): it has to come back to Recover Share of full before sprint and the plane work again.")]
         public float tiredRegenRate = 30f;
+        [Range(0.05f, 1f), Tooltip("Worn out ends once the meter is back to this share of full (D-0391). 1 = the jam build: it had to fill all the way, about 4.1 s of walking. 0.4 = about 2.1 s, and the sprint that follows starts from a meter 40 % full.")]
+        public float recoverShare = 0.4f;
+        /// <summary>The share of full that ends worn out, in play now (the jam build's feel waits for all of it).</summary>
+        public float RecoverShare => MovementSettings.JamFeel ? 1f : Mathf.Clamp(recoverShare, 0.05f, 1f);
 
         [Header("Worn out")]
         [Tooltip("When stamina runs out while gliding, the paper plane folds (and the toy falls, so the fall rule applies). Unticked: the plane stays open with an empty meter.")]

@@ -120,7 +120,8 @@ namespace ShiftJam
             if (g <= 0f) return false;
             float over = Mathf.Max(0.1f, clearance) * scale;
             float up = Mathf.Sqrt(2f * g * (rise + over));
-            float airTime = up / g + Mathf.Sqrt(2f * over / g);   // up to the top of the arc, then down to the pillow's top
+            float gDown = body != null ? g : motor.FallGravity;   // D-0391: the player comes down quicker than it goes up
+            float airTime = up / g + Mathf.Sqrt(2f * over / gDown);   // up to the top of the arc, then down to the pillow's top
             float need = across * landInward / airTime;
             Vector3 inward = dir * (need - have);
             if (body != null) body.AddVelocity(Vector3.up * (up - body.Velocity.y) + inward);

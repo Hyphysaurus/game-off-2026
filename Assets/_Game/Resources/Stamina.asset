@@ -19,6 +19,7 @@ MonoBehaviour:
   regenDelay: 0.8
   regenRate: 35
   tiredRegenRate: 30
+  recoverShare: 0.4
   foldGlideWhenEmpty: 1
   noGlideWhileTired: 1
   lowShare: 0.25

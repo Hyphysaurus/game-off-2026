@@ -95,7 +95,7 @@ namespace ShiftJam
             }
             else if (Time.time - _lastUse >= _s.regenDelay)
                 Current = Mathf.Min(Max, Current + (Exhausted ? _s.tiredRegenRate : _s.regenRate) * dt);
-            if (Exhausted && Current >= Max) Exhausted = false;
+            if (Exhausted && Current >= Max * _s.RecoverShare) Exhausted = false;
 
             _motor.SprintTired = Exhausted;
             // Out of stamina on the plane: it folds (Glider's own fold path, as a Jump in the air does).

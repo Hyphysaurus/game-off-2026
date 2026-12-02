@@ -6023,3 +6023,34 @@
     falls land in the living room.
   **NOT PLAYED.**
 
+- **D-0391 (2 Dec 2026, branch `post-jam`) The jump comes down quicker, steers more in the air, and the walk and sprint are faster. NOT in the jam build.**
+  - Why: the first rating (cdcox, 1 Dec): "The platforming was a little syrupy but workable." Read from the numbers,
+    not from them: the jump rose and fell at the same gravity (0.40 s up, 0.40 s down), and turning a sprint jump
+    about in the air took 0.73 s of its 0.80 s. Whether that is what they meant is not known.
+  - **What changed** (`Data/MovementSettings`, his "follow your recs"):
+    - Fall Gravity Share 1.5 (new): coming down, gravity is 1.5 times the 25 going up. The 2.0 peak is kept; the way
+      down takes 0.33 s, the jump 0.73 s.
+    - Walk 7 -> 7.75, sprint 11 -> 12.2: chosen so a jump on the flat reaches as far as it did at 30, 60 and 144
+      frames a second (the level was built against a 2.0 peak and that reach).
+    - Air Control 0.5 -> 0.8: a sprint jump turns about in 0.51 s, a walking jump in 0.32 s.
+    - `Resources/Stamina` Recover Share 0.4 (new): worn out ends at 40 % of the meter, not at full. Walking for 2.1 s
+      (was 4.1 s); the sprint after it lasts 2.2 s. A gun's slowdown is left as it was.
+  - **Kept as built, on purpose:** a rope's fling and a wall kick (the slow fall: the next rope was hung by that arc),
+    a fan's wind (set against gravity 25), the paper plane, a line.
+  - **How every landing rule still works without a change:** the motor tells a quick fall's landing as the speed the
+    same HEIGHT gives under gravity 25 (its real speed over the root of the share), and the fastest fall is the old one
+    times that root. So the fall rule (14 on the Player), the roll out of a landing (from 3.92), the stomp, the landing
+    sounds and the console's last drop all judge by height as before. `LaunchPad`'s side throw counts its way down with
+    `PlayerMotor.FallGravity`.
+  - **Old against new in one play:** the console's `feel` (also `feel old`, `feel new`) flips to the jam build's
+    numbers (`MovementSettings.JamFeel`, never saved, new at every start; the jam numbers are on the asset).
+  - **Measured headless, not played** (the motor's own step, `PlayerMotor.VerticalStep`, with the real assets; the
+    probe is deleted): peak 1.995 both; reach on the flat at 60 frames a second, walk 5.48 -> 5.55, sprint 8.62 ->
+    8.74; the fall rule and the landing roll start from the same heights; a fling still takes 0.80 s; a pad's counted
+    air time matches the stepped arc (1.155 s against 1.154 s). 0 faults, 0 compile errors.
+  - **What got shorter (known, to watch in his play):** a sprint jump down to a floor 4 lower reaches 11.8 (was 12.0),
+    10 lower 14.6 (was 15.2); running off an edge with no jump reaches 6 to 8 % less (5 high: 5.7, was 6.1). Jumps up
+    to a ledge reach a little further (1.6 up: 6.6, was 6.4).
+  - **Not checked:** any real run in the scene (the couch run, the book run, the Stairway gap), the kid's size, the
+    bots and online players (they share the motor), how monsters keep up with a faster toy.
+  **NOT PLAYED.**

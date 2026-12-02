@@ -131,6 +131,7 @@ namespace ShiftJam
                         Say("toy | kid | shift (F8)   fly (F6, WASD + Space/Ctrl, Shift fast)   god (F7: no fall rule)   respawn (F5)   reload");
                         Say("shots (F9): flips between foam darts (fly, fall, stick) and instant shots (land at once on what is under the dot)");
                         Say("time <scale>   tune <MovementSettings field> [value] (no value = read; edits the ASSET in the editor)");
+                        Say("feel | feel old | feel new: flips the movement between the jam build's and the new one (nothing is saved; new at every start)");
                         Say("set <object> <Component> <field> <value>   get <object> <Component> <field>   (live, any serialized field)");
                         Say("reveal (replays the playroom reveal from wherever you stand)");
                         Say("core (F2): calls the Pocket Core, a shift core you can use anywhere, a step in front of you");
@@ -172,6 +173,10 @@ namespace ShiftJam
                     case "next": case "prev": StepCheckpoint(cmd == "next" ? 1 : -1); break;
                     case "tp": Teleport(a); break;
                     case "tune": Tune(a); break;
+                    case "feel":   // D-0391: the jam build's movement against the new one, in the same play
+                        MovementSettings.JamFeel = a.Length >= 2 ? a[1] == "old" || a[1] == "jam" : !MovementSettings.JamFeel;
+                        Say(MovementSettings.JamFeel ? "feel: OLD (the jam build: walk 7, sprint 11, slow fall, long worn-out wait)" : "feel: NEW (quicker fall, more air steering, faster walk and sprint, shorter worn-out wait)");
+                        break;
                     case "set": case "get": SetGet(a, cmd == "set"); break;
                     case "note": Note(line.Substring(4).Trim()); break;
                     case "mark":

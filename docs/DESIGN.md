@@ -22,7 +22,7 @@ clip backwards), walk to the light, hop a toy brick, press E on the shift core. 
 the figure grows, the box panels burst outward (BoxBurst) and the kid stands in the bedroom, box flattened
 at their feet. That is the reveal and the theme in the first minute. Greybox: six cubes as panels.
 
-## Room 2: the bedroom (BUILT 3 Nov 10:4x by RunCommand, unplayed; beats below are what is in the scene)
+## Room 2: the bedroom (BUILT 3 Nov 10:4x by RunCommand; beats below are what is in the scene)
 Layout (pack units, room ±97.5): bed against the east wall centred z 0 (mattress ~20 high, foot and
 headboards 39/27); bedside table + night lamp at its south end; the descent on its west side at z 12
 (cardboard box 19 high flush with the bed, three books 8.6 high beside it); second core on the mattress
@@ -70,7 +70,7 @@ the rig), Feel for juice, Shapes for UI lines, TextMesh Pro. Battle Stadium and 
 later worlds.
 
 ## The course after Room 2
-BUILT 3 Nov 20:1x by CourseBuilder (D-0017), unplayed. See `docs/COURSE.md` (3 Nov): R3 skirting run (toy lane), R4 playroom (kid arranges, toy traverses, three cores),
+BUILT 3 Nov 20:1x by CourseBuilder (D-0017). See `docs/COURSE.md` (3 Nov): R3 skirting run (toy lane), R4 playroom (kid arranges, toy traverses, three cores),
 R5 wardrobe climb (dark, the flashlight returns), R6 window (payoff); the toy fall rule (12 u) and Checkpoint are
 proposed with it. Map: `docs/maps/course_overview.png`.
 
@@ -102,7 +102,7 @@ is never explained; it is the one magic thing.
 | R1 box | learn E, grow | built |
 | R2 bedroom | reach: each core where only one size can get to it | built |
 | R3 lane | nothing: two minutes with the theme switched off | gap |
-| R4 playroom | kid arranges, toy traverses (carry + place) | built, unplayed |
+| R4 playroom | kid arranges, toy traverses (carry + place) | built |
 | R5 wardrobe | dark, the light is the key | built, flashlight half parked |
 | R6 window | the last shift, the payoff | built |
 Two fixes:

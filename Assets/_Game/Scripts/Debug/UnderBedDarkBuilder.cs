@@ -81,7 +81,7 @@ namespace ShiftJam
 
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(bedroom.gameObject.scene);
             AssetDatabase.SaveAssets();
-            Log.AppendLine("Save the scene (Ctrl+S) to keep it. NOT PLAYED.");
+            Log.AppendLine("Save the scene (Ctrl+S) to keep it.");
             Debug.Log(Log.ToString());
         }
 

@@ -272,7 +272,7 @@ namespace ShiftJam
             EditorSceneManager.MarkSceneDirty(scene);
             bool saved = EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            log.AppendLine($"{Tag} {(ok ? "LANDED" : "LANDED WITH GAPS")}{(saved ? " and saved" : ", NOT SAVED")}. NOT PLAYED.");
+            log.AppendLine($"{Tag} {(ok ? "LANDED" : "LANDED WITH GAPS")}{(saved ? " and saved" : ", NOT SAVED")}.");
             return ok && saved;
         }
 

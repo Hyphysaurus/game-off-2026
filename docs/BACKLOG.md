@@ -9,7 +9,7 @@ first, then juice, then the page. Nothing here is a deadline pressure, it is the
   Today's ending (DESIGN.md) is the toy back on the sill at dawn, looking at the garden it will never see again; the
   backyard was parked as post-jam (NORTH STAR below). A backyard goal turns the ending into an escape.
   **BUILT 25 Nov 22:0x (his "GET TO THE END OF THE GARDEN" + "proceed"): the backyard D-0239 and the breakable gate
-  D-0240, landed headless. NOT PLAYED.** Still open: his little-planet view from the sill (flattened for now), the
+  D-0240, landed headless.** Still open: his little-planet view from the sill (flattened for now), the
   lawn's colour, the kid's way out of the window (too small for him).
 - **The Colour Corner and the Raceway joined without hallway sections.** His "figure out how to get the color corner
   and the raceway into a seamless transition mode between sections instead of a hallway per se" and "we can use
@@ -49,7 +49,7 @@ The jam entry (submit 30 Nov) is a snapshot of this, not the end of it. One buil
    targets, then the shift charge formally: a core fills it, F at the tunnel's tall end); the bedroom pistol stand
    comes out; the playroom is the hub with doors to the Workshop, the Raceway and Colour Corner (and back); size,
    gun, ammo and charge carry between rooms. First check each lab's player scale against the course's.
-   BUILT 20 Nov, not played (D-0090 to D-0092): the hallway, the Raceway garage door and the Colour Corner door (and
+   BUILT 20 Nov (D-0090 to D-0092): the hallway, the Raceway garage door and the Colour Corner door (and
    back) with the carry; the Workshop folded in as the armory corner (his call; no Workshop door).
 2. **Shift in mid-air + glide:** shrink while falling to drift, grow at a jump's top for reach; a glide / parachute
    (the paper plane as the toy's glider) to come down from height, TotK / Fortnite style.

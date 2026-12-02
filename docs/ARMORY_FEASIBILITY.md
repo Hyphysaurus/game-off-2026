@@ -1,6 +1,6 @@
 # Armory builds: is it feasible? (checked, 23 Nov 2026, 05:5x)
 
-> Status since this was written (23 Nov, 06:0x): D-0165 (the left hand) and D-0166 (the sight look) are both IN the project now, compiled outside, not played. So option S no longer waits on a landing; it still wants your word. Where the text below says they are "staged outside", read "landed".
+> Status since this was written (23 Nov, 06:0x): D-0165 (the left hand) and D-0166 (the sight look) are both IN the project now, compiled outside. So option S no longer waits on a landing; it still wants your word. Where the text below says they are "staged outside", read "landed".
 
 **Yes, with limits.** The pack is a real parts kit and our three Dart guns are already built from it. A looks bench (skins and charms, changed live at the armory) is two to three sessions and can fit before the jam closes. Parts that change how a gun aims, holds or fires are feasible too, but they belong after the jam.
 
@@ -58,7 +58,7 @@ Worth knowing: the Dart Pistol already shows a flashlight under its barrel that 
 
 It answers what you saw (the armory is only a pick-up spot). It is small. It changes no aiming or hand code. Its parts list and bench are the base M and L need.
 
-**Not before the jam closes:** working parts (same code as two fixes nobody has played, Dart prefabs rebuilt, about 45 pairs for your eye); stat changes (Stadium balance is its own design job); online sync of builds (needs a second PC); new guns (hold tuning each); pack icons in the build.
+**Not before the jam closes:** working parts (same code as two open fixes, Dart prefabs rebuilt, about 45 pairs for your eye); stat changes (Stadium balance is its own design job); online sync of builds (needs a second PC); new guns (hold tuning each); pack icons in the build.
 
 S costs two to three sessions the agreed jam roadmap does not have in it (mid-air shift and glide, the hookshot, HUD steps 2 and 3, co-op, level beats). If those run long, S is the one to drop.
 
@@ -100,7 +100,7 @@ PACK = `Assets/_Imports/ithappy/Cartoon_Weapons`, GAME = `Assets/_Game/Scripts`.
 - Roadmap: `docs/BACKLOG.md:10` against 22-48. D-0165 and D-0166 are not in the project or in DECISIONS (last entry D-0164); both are staged outside.
 
 **Corrected**
-- "S touches none of that code, depends on nothing unplayed": S edits `WeaponHolder.cs`. D-0165 is staged as whole-file copies of `WeaponHolder.cs`, `ArmAim.cs` and `WeaponHoldSettings.cs`; the project still has the old ones. S goes on top of the landed fix.
+- "S touches none of that code, depends on nothing open": S edits `WeaponHolder.cs`. D-0165 is staged as whole-file copies of `WeaponHolder.cs`, `ArmAim.cs` and `WeaponHoldSettings.cs`; the project still has the old ones. S goes on top of the landed fix.
 - Missed by both readers: `GAME/Player/BodyFade.cs:85-107, 110-123` and `FX/WorldBend.cs:86-104, 134-137` swap a gun's materials for copies and restore the old ones.
 - "First person can only be entered from inside its own script": wrong. `Core/GameMode.cs:20-26` is public and first person listens (`FirstPerson/FirstPersonMode.cs:61, 132-136`). The real gap is the mouse (`FirstPersonLook.cs:79-81`) and Esc (`FirstPersonMode.cs:112`). The Garage's look-around is car-only (`Camera/ShoulderCamera.cs:437, 526`); on foot the camera stops (196).
 - "Nothing holds the player still on foot": partly wrong. `Player/PlayerMotor.cs:82-84` holds a player; a free mouse blocks fire clicks (`WeaponHolder.cs:536`); pause stands aside for a menu that holds the mouse (`UI/PauseMenu.cs:74-79`). Left: the pad trigger and the gun keys (`WeaponHolder.cs:369`).

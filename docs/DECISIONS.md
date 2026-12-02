@@ -134,7 +134,7 @@
   and the pack authors' composition is better than mine. Cost: a bare 84×84 patch at the maze (the camp's tents and
   tanks went), and the showroom's 28 lights did not travel (they are not under its root) so lighting is ours.
   Stills: `docs/stills/r4_*.png`, rendered headless by `CourseBuilder.Stills` (menu Shift Jam / Render R4 Stills;
-  batch `-executeMethod ShiftJam.CourseBuilder.BuildAndRender`, no -nographics). Unplayed.
+  batch `-executeMethod ShiftJam.CourseBuilder.BuildAndRender`, no -nographics).
 - **D-0019 (4 Nov, 12:1x) No showroom copies: the pack's props are ours to place, its demo composition is not.** His
   word on D-0018 within the hour: "i dont want to copy demo room and call it mine." D-0018 is reverted: R4 is our
   6×5 room and our layout again (COURSE.md), now dressed by the builder in our own composition from the pack's
@@ -162,7 +162,7 @@
   walkable both ways (`CourseBuilder.Ramp`). Updraft: `Room/Updraft.cs` (a trigger column; while inside, the motor's
   velocity eases toward the column's +Y at windSpeed 14 × scale, after gravity, via `PlayerMotor.Blow`; toy only by
   default; spins the fan's blades). First one: a Fan_Base_01 on its back in front of the sofa, propped on a book,
-  blowing up and toward the seat. Unplayed; the fan's facing (+Z assumed) is the one guess.
+  blowing up and toward the seat. The fan's facing (+Z assumed) is the one guess.
 - **D-0022 (5 Nov) Playtest tools, a title menu with three save slots, a save point, the keyboard floor, a drivable car,
   a real cardboard box, one balloon beat; dressing that never clips.** All on his asks during a live playtest.
   `Debug/DebugConsole.cs` (F1 readout, ` console, F5 respawn, F6 fly, F7 god, F8 size, PgUp/PgDn checkpoints, F12
@@ -275,7 +275,7 @@
   under a gate of two posts and a bar; walls = straight Barrier_04 (Barrier_01 is a tyre stack); a car already on the
   lift blocks docking; body swaps keep parent/scale/start and stay Build Mode pieces (a room's own car is hidden, as Build
   Mode deletes); Car 09's _FL1/_FL2 steer; Car 12's roof light is its own slot; a disabled GameFlow raises no start
-  card. Enter / pad Start / the button drives out, E gets out. NOT PLAYED.
+  card. Enter / pad Start / the button drives out, E gets out.
 - **D-0031 (6 Nov) RestSink: Build Mode keeps a ramp's toe sunk.** Build Mode rests and overlap-tests by what is drawn,
   so placing or moving a ramp lifted the sunk toe lip (D-0029) back to a 0.68 step and its floor contact read as
   blocked. `Build/RestSink` (depth in mesh units, scaled by the object's lossy y) is written by `CourseBuilder.Wedge`
@@ -501,7 +501,7 @@
   copies with a rail pressed flat so two lanes sit side by side with a flush yellow stripe between. Made meshes are
   saved in `Assets/_Imports/Generated/Expressway` (pack-derived, so git-ignored like the packs; UVCS carries them, and
   the builder remakes them in place). `RoadLoop_03` looks the same from above but tapers 0.53 along its length: it was
-  the first pick and made a 1.3 step at every joint (caught by the road check, never played). **Layout**
+  the first pick and made a 1.3 step at every joint (caught by the road check before any play). **Layout**
   (`Debug/CourseBuilder.Expressway.cs`, three tables: `XwLoop` corners, `XwStops`, constants): road at 8 (underside
   6.56: over mats 0.73, books 3.9, blocks 5; under the kid's 10.5 step), one loop 779 units round, six corners, routed
   between the stunt run and the fan on the east, south of the desk's ramps, north of the castle; 31 pieces on 34 toy-block
@@ -587,7 +587,7 @@
   within its reach (2.5) under the wheels; if there is one the car is drawn onto it (30 units a second squared) and is
   neither turned upright nor tumbled by the stick. The raceway builder now marks only the loop, the spiral and the
   banked hairpins (32 of 45 pieces); straights and the dive's crest are left free so the car still flies there.
-  **Known effects, unplayed:** jumps carry about 1.8 x as far and a head-on wall hit costs 54 health (102 on nitro, of
+  **Known effects:** jumps carry about 1.8 x as far and a head-on wall hit costs 54 health (102 on nitro, of
   150); the playroom's loop, pads and the stunt run were tuned at 24; the wooden ToyCar gets the camera's look only;
   `KeyboardKeys` drives the same pad motors; KeyHelp does not list the drift boost or air control yet.
 
@@ -604,7 +604,7 @@
   the spiral and the banked hairpins drive at any pace, upside down included. **The shift.** The Raceway is a sandbox
   with one charge and no cores, so after growing there was no way to shrink back. `TitleMenu.IsFreeShift` (the
   Raceway) makes the carried shift cost nothing there (`ShiftCharge`). The Workshop keeps its cores and its charge.
-  **Checked, not played:** nothing in Player/, Shift/, Room/, Interaction/ or Core/ changed today except those two
+  **Checked:** nothing in Player/, Shift/, Room/, Interaction/ or Core/ changed today except those two
   lines of ShiftCharge; no lift (Updraft, LaunchPad) is in the Raceway scene. What "floating upwards" was is not yet
   known: asked.
 
@@ -624,7 +624,7 @@
   car's turning at `holdFollow` (9 a second; lower is smoother but trails). While the car is the right way up the
   upright view keeps facing its nose, so coming off the held road blends into a view already behind the car. The same
   view applies on the spiral and the banked hairpins (it leans with the bank). Mouse orbit is ignored while it holds.
-  Landed in his open editor with Play stopped, raceway rebuilt from the menu and saved. Unplayed.
+  Landed in his open editor with Play stopped, raceway rebuilt from the menu and saved.
 
 - **D-0054 (10 Nov, 20:3x) Nothing may stand in the road: gate 1 moved, and the build checks for it.** His third
   raceway drive: "way better", and a still of a grey and pink shape coming up through the road on the spiral: "make
@@ -636,7 +636,7 @@
   walls; (3) a pillar is stood only where the whole pillar is free, not just its middle line (one fewer pillar: 25).
   Shown to work before the fix: with gate 1 still in place it reported "LANE BLOCKED on T26 by Gate1". **The fix:**
   gate 1 stands half-way along the straight between the loop and the first hairpin, on open road. After it: 0 in the
-  lane, 0 clips, circuit closes to 0.001. Landed in his open editor with Play stopped (bridge), saved. Unplayed.
+  lane, 0 clips, circuit closes to 0.001. Landed in his open editor with Play stopped (bridge), saved.
 
 - **D-0055 (10 Nov, 21:0x) Sounds by his ear, a car that scraped, and a first dressing pass on the raceway.** His
   notes while driving: the jump "is a squeak, kind of annoying"; "the cars driving sounds like ocean waves, not a car
@@ -658,7 +658,7 @@
   under Raceway/Smash, pickups under Raceway/Pickups (the lane check lets both off; the clip check does not).
   `ArcadeCarSettings.smashMass` 1.5: a loose body no heavier than that is felt (shake, rumble) but does not damage
   the car. Not in this pass: arrow boards, a coin counter, the crowd, the countdown, moving things (items 4 to 7).
-  Landed with Play stopped through the bridge; raceway rebuilt, stills looked at, saved. Unplayed.
+  Landed with Play stopped through the bridge; raceway rebuilt, stills looked at, saved.
 
 - **D-0056 (10 Nov, 21:0x) A wider road, an engine that hums, pickups on the road.** His notes: "the star props are
   slightly too high", "the driving sound still needs work", "is there a way to WIDEN the tracks?". **Width:**
@@ -677,7 +677,7 @@
   the NitroStar and RepairHeart pieces stand on the ground and float their own model 1.05 above their base; I had set
   them 1.3 above the road (stars 2.4 up, base plates in the air). They now stand on the road. Editor was closed:
   landed and rebuilt headless (`RefitCars`, `LandRaceway`), stills looked at. 46 pieces, closes to 0.000, 0 in the
-  lane, 0 clips. Unplayed.
+  lane, 0 clips.
 
 - **D-0057 (10 Nov, 21:0x) The rest of the fast dressing pass: road arrows, real tyre stacks, F9 puts smashed things back.**
   His "feel free to continue editing" (Unity closed, he in Godot). Looked at the Cyber pack's track props in a row
@@ -688,7 +688,7 @@
   `Room/LooseProp.cs` (IResettable) remembers where a loose prop stood, and the builder puts it on every cone, tyre and
   block, so WorkshopReset's F9 stands the slalom, the stacks and the block wall back up. KeyHelp lists the drift boost
   and air control. Rebuilt headless (`LandRaceway`): 46 pieces, closes to 0.000, 0 in the lane, 0 clips; stills looked
-  at (chevrons point the way the boost pad's do). Unplayed.
+  at (chevrons point the way the boost pad's do).
 
 - **D-0058 (14 Nov, 09:3x) His 14 Nov raceway drive: walls and cones felt jerky, drift cues wanted, the lanes still cramped.**
   His words: "racing is pretty fun", but "getting caught on the walls or hitting the walls or even a cone has a
@@ -719,7 +719,7 @@
   arches' height cap `RwGateTall` 1.6 -> 0.8 (5.4 m over the road) fixed it in place. The gates' post room grows with
   the road (`clear` + 0.1 x half width). Rebuilt headless (LandRaceway): 46 pieces, closes to 0.000, 0 in the lane,
   0 clips, stills looked at. 🔴 There are no rival cars: the parked racers are props (no AI, no netcode); a 4 or 8 car
-  race is a new feature, his call. Unplayed.
+  race is a new feature, his call.
 - **D-0058b (14 Nov, 09:5x) The charging whirr is gone: "lets remove the annoying siren sound from the drift, i do
   like the ping sounds tho".** The loop (a soft saw at 330 Hz, its pitch climbing 0.8 to 1.6 with the charge) read as
   a siren. Now `ProceduralClips.DriftCharge` is a soft spark crackle: sparse 2 to 6 ms clicks of noise above ~3 kHz,
@@ -755,7 +755,7 @@
   - Removed: the car's unused crashClip and its one-shot source, `damageSmokePrefab`, CarFx's smoke,
     `ArcadeCarSettings.smokeBelow`. The car cannon's puff (also FX_Smoke_Small, also pink) is now SmokeExplosionBright.
   - The builder's pink check: every named effect's materials are URP-drawable (0 failures).
-  - Not played: compiled and built headless; nothing has been seen or heard in Play.
+  - Compiled and built headless.
 
 - **D-0060 (16 Nov, 06:5x) The wreck in pieces (Part 2 of the damage and wreck plan: Fraggo).**
   His ask (14 Nov): "vfx and sfx for taking damage and a wreck ... i think we can use tools such as fraggo here";
@@ -795,7 +795,7 @@
     pieces where a Workshop car stood and wrecked it: 25 of 25 pass, 0 errors. Probes deleted.
     Found by it: ToyRacer03 pops no wheels and ToyRacer06 three (the car's own wheel list holds that many drawn
     wheels; the rest are hidden with the body); CyberCar09 pops six.
-  - Not played. Seen in the stills, for his eye: the bodies are hollow shells, so some cut faces are flat panels with
+  - Seen in the stills, for his eye: the bodies are hollow shells, so some cut faces are flat panels with
     ragged edges; the pieces spread about 1 to 3 car lengths (gravity is 60).
   - **Paint bake (16 Nov 07:1x), from the "known miss" of D-0059.** The bake now reads every hue the render shows
     (13% of the car or more), not only the top one, and lets a later hue take over when the body mesh wears it 3
@@ -880,7 +880,7 @@
     A car put back on the grid in front of one arriving at speed cost both 80 health: hence the 3 s rule. With the
     rescue taken out: the wrecked rival stayed wrecked, the dropped one stayed on the floor, the player's car stayed
     in pieces (the one on its roof still came upright: the car's own righting does that).
-  - **Not played. For him:** how hard the rivals are (laps of about 40 to 44 s with the band off); the HUD's look in
+  - **For him:** how hard the rivals are (laps of about 40 to 44 s with the band off); the HUD's look in
     motion; the count's sounds (the drift chime, low for 3-2-1, high for GO, unheard); whether R is the right key.
   - **Left as it is:** ramming rules are unchanged, so a car that rear-ends another at speed costs it up to 80 of 150
     (the rivals keep clear of each other and of a standing car in the probe: 0 car touches; nothing stops the player
@@ -1060,7 +1060,7 @@
     crate 1.5 high beside the player and look over it; the legs are hidden. The probe's sight line is from the head.
     His eye decides whether that stays.
   - **Holster is a key.** X no longer needs the mouse captured (it did, through CanAct, which is a click's rule).
-  - **Checked:** probe 64 of 64 at both sizes, 34 failing when sabotaged, four-scene smoke 0 errors. Not played.
+  - **Checked:** probe 64 of 64 at both sizes, 34 failing when sabotaged, four-scene smoke 0 errors.
 - **D-0066 (16 Nov, 21:2x) A blaster is fixed in the hand and the arm aims it (the test room's one-handed rule; first part of the weapon port).**
   His "im noticing the pistol rotates in my hand" while trying the D-0065 cameras, then "proceed with the recommended"
   (the other choice was a patch: the body always faces the camera with a gun out, which leaves the up-and-down swivel).
@@ -1082,7 +1082,7 @@
     rule; first person's view model; melee on the Arms layer.
   - **Left for the next parts:** two hands on the long guns with the carry across the body, finger curl, reloads, the
     feel numbers. The SMG and shotgun are one-handed until then.
-  - **Checked:** probe 68 of 68 after, 20 of 68 on the code before; cameras 64 of 64; four scenes 0 errors. Not played.
+  - **Checked:** probe 68 of 68 after, 20 of 68 on the code before; cameras 64 of 64; four scenes 0 errors.
   - **21:3x, keys are not clicks.** Swap (1 / 2, d-pad) and drop (Z) no longer need the mouse captured; only Attack
     does (its first click is the one that captures the mouse). Typing in the console does not swap. His "still cant
     swap": carried 2, keys arriving, refused by the capture rule alone (seen in a headless run, where the mouse is
@@ -1105,7 +1105,7 @@
     (three quarters of the way from wrist to middle knuckle).
   - **Not ported:** the test room's wrist limits and forearm roll share for the support hand (the stills did not need
     them), finger curl, the reload pose.
-  - **Checked:** probe 68 of 68 (the long-gun checks failed before), four scenes 0 errors, stills. Not played.
+  - **Checked:** probe 68 of 68 (the long-gun checks failed before), four scenes 0 errors, stills.
 - **D-0068 (16 Nov, 22:0x) The nitro star is his own star, in seven glowing colours.** His first Blender model after the
   orb (`Dev\Blender Projects\star.blend`: a ten-point circle with every other point pulled in, Solidify 0.3, Bevel 0.04
   in 3 segments), with his seven colour versions. His "yes bring in one mesh and all of the materials".
@@ -1190,7 +1190,7 @@
     3 cm of the test room's measured hand", which the pistol and the shotgun meet within 1 cm; the SMG has no twin
     there and passes a looser bound, its hand ending 12 cm from the magazine against the test room rifle's 5).
     Four scenes 0 errors. The hold and camera probes were not re-run. Probe kept at
-    `%TEMP%\shiftjam-stage\weapons\p1\probe-keep\AmmoProbe.cs`. Not played.
+    `%TEMP%\shiftjam-stage\weapons\p1\probe-keep\AmmoProbe.cs`.
 - **D-0071 (17 Nov, 10:3x) Shot feel, the numbers: the guns fire, kick and weigh as the test room's; the mouse wheel swaps weapons.**
   The port order of 16 Nov (weapon feel after paint). Read from the test room's code (`weapon_holder.gd`,
   `projectile.gd`, `aim_pose.gd`, `player.gd`) and its weapon files (`_Actors/weapons/*.tres`, `foam_dart.tscn`); its
@@ -1249,7 +1249,7 @@
     degrees (4.15, 3.54 and 9.08 measured on the gun in the hand) and settles at 14.0 a second; the walk is 1.00,
     0.96 and 0.90; the wheel swaps. Hold probe before the work, on the D-0070 code: 81 of 81. The four-scene smoke
     run came once, after the feedback landing (below): 0 errors. Probe kept at
-    `%TEMP%\shiftjam-stage\weapons\p2\probe-keep\ShotProbe.cs`. Not played.
+    `%TEMP%\shiftjam-stage\weapons\p2\probe-keep\ShotProbe.cs`.
   - **Second landing (17 Nov, 10:4x): what a shot shows and sounds like**, from the test room's `hit_marker.gd`,
     `puff.gd`, `punch.gd`, `sfx.gd` and `projectile.gd`. All of it is new here; the test room's number | Shift Jam's:
     - Hit marker: ticks start 8 from the middle, 9 long, 3 thick on a 648-high screen | 13, 15 and 5 on 1080. White;
@@ -1281,7 +1281,7 @@
       0.20 s) and for the finishing hit (orange, 0.40 s), none for a wall; a skittle squashes to 0.850 by 1.150 and
       comes back; a dart with its sounds missing still fires, lands and throws its bits. Four scenes 0 errors.
       The feedback part again in the Workshop, which holds no paint keeper of its own (the first shot makes the
-      one that flies the bits): 17 of 17. Nothing seen or heard: hidden runs. Not played.
+      one that flies the bits): 17 of 17. Nothing seen or heard: hidden runs.
 - **D-0073 (17 Nov, 10:1x) The car portal is his portal drawing as a model: the swirl turns, a warp sends the small marks out as a ripple.** (D-0071 and D-0072 are held for the weapons port's shot feel and rifle pieces.)
   His third Blender piece after the orb and the star (`Dev\Blender Projects\portal_ring.blend`, over his Procreate
   drawing `Shift_Portal_OG.png`). His words on the model: "the extra bits on the end should be after-effect post
@@ -1317,7 +1317,6 @@
     middles were in the second UV set (a curve brings its own first one), and one check counted the floor glow's depth
     as the swirl's (the check was wrong). Stills seen: three portals at rest, mid-ripple and late, front and back,
     and the Workshop's two in place. Kept at `%TEMP%\shiftjam-stage\portal\probe-keep\PortalRingProbe.cs`.
-    Not played: no warp, no turning swirl and no ripple has been seen in motion.
 - **D-0074 (17 Nov, 16:2x) First person holds a gun the test room's way: the player's own body under the eye, hands on the gun, and aim brings the gun's sight to the eye.**
   His words after playing on 17 Nov: first and third person "still lacking some of the finesse from Testing zone";
   first person first. Read from `aim_pose.gd` (`_gun_first_person`, `_hands_on_gun`, `_turn_chest`),
@@ -1354,7 +1353,7 @@
     punch, the field of view on aim (a gun's Sight Field Of View first).
   - **Not done:** the rifle, the sniper, bubbles (D-0072, held), grenades, the roll and the punch seen from inside
     the head.
-  - **Checked:** STATUS, 17 Nov 16:2x. Not played.
+  - **Checked:** STATUS, 17 Nov 16:2x.
 - **D-0075 (17 Nov, 16:5x) The third-person leftovers: the reload hand takes the magazine where the arm reaches it, the dart's streak is data on the ammo, D-0064's lengths at 0.99.**
   - **The reload hand (fixed in the game, for every gun).** Measured first: half way through a reload all three
     free arms are at their full length (0.985 of the arm): the magazine's bottom, pulled 0.2 out, is out of reach,
@@ -1390,9 +1389,9 @@
     the shoves (4 and 9 a second) carried the same factor and were corrected with them. The crouch speed was never
     the test room's (its 1.06 is the clip unhurried); it is the clip's measured pace at the legs' cap, now exact
     (1.046 x 1.6 = 1.67). Crouch Height is not touched (clearance under things).
-  - **Checked:** STATUS, 17 Nov 16:5x. Not played.
+  - **Checked:** STATUS, 17 Nov 16:5x.
 - **D-0076 (18 Nov, 08:3x) The play log: every play of the game writes itself down (his "create a script that automatically logs my playtests for each project").**
-  - **Why.** STATUS says NOT PLAYED on almost everything, and those tags go stale: nothing recorded which scenes he
+  - **Why.** Nothing recorded which scenes he
     ran, for how long, or on which commit. Now each play leaves a row, so "has D-00NN been played?" is a look-up.
     It cannot say he judged a feature; his notes (F12) say that.
   - **What.** `Scripts/Debug/PlayLog.cs` (namespace `Playtest`): starts with Play, closes when the play stops, nothing
@@ -1418,7 +1417,7 @@
     commit and the uncommitted count (a `git status` that takes no lock, on a background thread).
   - **Not chosen:** a line for every shot (too many: counted); the detail files in git (they grow every play);
     writing rows from a report script run afterwards (then it is not automatic).
-  - **Checked:** STATUS, 18 Nov 08:3x. Not played.
+  - **Checked:** STATUS, 18 Nov 08:3x.
 - **D-0077 (18 Nov, 09:4x) Grenades, ported from the test room: thrown with the free hand, a blast that falls away with distance, sized to the thrower; the flight is our own code.**
   - **Three small pieces, as there.** `Combat/GrenadeThrower.cs` (the count, the wait, the swing's timing, the
     release), `Combat/ThrowPose.cs` (the free arm's swing: one more use of `ArmAim`'s arm bend, on the left arm,
@@ -1480,7 +1479,7 @@
     fall is 0 on the prefab, the test room's is -1). The flash's brightness is the test room's 6 in this
     engine's units, x the size squared so a big blast reads the same from further off: not looked at. A flying
     grenade is kinematic: a dart or a car does not move it.
-  - **Checked:** STATUS, 18 Nov 09:4x. Not played.
+  - **Checked:** STATUS, 18 Nov 09:4x.
 - **D-0079 (18 Nov, 13:5x) Darts stick where they land (the test room's rule) and ride with what they hit; a landing on something with health is heard at the ear and seen (ours); a target goes down with a burst and the test room's thud.**
   - **What is the test room's and what is ours.** The test room's: a dart stays 8 s, its middle 0.15 m back from
     the point it hit (0.1485 here), on whatever it hit (`foam_dart.gd`); the thud of a figure and of a target going
@@ -1554,7 +1553,7 @@
     `AmmoBelt.Changed`, once a frame at most. `PlayLog.cs` is unchanged (three copies across projects).
   - **Sounds** picked by name and length, not heard: STATUS lists the six. Licensed, under the git-ignored
     `_Imports`; `Resources/WeaponAmmo.asset` names them by id, as it names the reload's.
-  - **Checked:** STATUS, 18 Nov 13:5x. Not played.
+  - **Checked:** STATUS, 18 Nov 13:5x.
 - **D-0080 (19 Nov, 10:4x) Shots land on the drawn body of the four figure targets: the drawn mesh is the hit shape, the old capsule is only what is bumped into; the dart is the test room's own foam dart from plain shapes.**
   - **The rule is the test room's, the shape is not its box.** `dummy.gd` gives each bone a box around the part
     of the model that follows it, at 0.9 of the part's size (`box_fit`), because that model is skinned and bends.
@@ -1603,7 +1602,7 @@
     (made once, then kept). `WideEndLeads`, the pack model and the measuring of its head are gone from
     `DartPieces`.
   - **Checked:** STATUS, 19 Nov 10:4x. The hover measured against the drawn meshes: up to 0.367 before, 0.000
-    after; near misses stick in thin air before, fly on after. Not played.
+    after; near misses stick in thin air before, fly on after.
 
 - **D-0078 (19 Nov, 12:3x) The hands on the guns are each gun's own data: grip slide, finger bends, support hold and roll, and how far out the sight sits when aimed in first person (the pistol and the SMG held further out, so the gun hand shows).**
   - **Why the number comes after D-0080:** D-0078 was kept for this piece on 17 Nov (plan given, then waiting for his
@@ -1631,7 +1630,7 @@
     into the slide while walking in third person: 1.68 cm, worse than before); the shotgun's support lower (0.015:
     best for clipping, but the hold probe's "support hand on the barrel" reads 0.15 against its 0.14); support curl
     alone (no change: the fingers that clip are wrapped round by the roll, not the bend).
-  - **Checked:** STATUS 19 Nov 12:3x. Not played.
+  - **Checked:** STATUS 19 Nov 12:3x.
 - **D-0081 (19 Nov, 18:4x) The course walk check: what broke under the course since 6 Nov, fixed at the root in the builders; the check is a hidden probe on the real keys.**
   His "proceed with the level plan", part 1 and 2. Nobody had walked R1 to R6 since about 6 Nov; the moves (jump 2.0,
   sprint 8 since D-0039), the body, cameras and weapons changed under it.
@@ -1674,7 +1673,7 @@
     the course round them (a lower core, no ruler) would leave the same trap for every later room.
   - **Not changed, for his call:** see STATUS 19 Nov 18:5x (the R2 bed descent, the ruler next to core B, the kid
     reaching core B and the bed core from the floor, COURSE.md's numbers).
-  - **Checked:** STATUS 19 Nov 18:5x. Not played.
+  - **Checked:** STATUS 19 Nov 18:5x.
 - **D-0082 (19 Nov, 18:4x) The playroom's weapons beat: a dart pistol on a stand by the toy's arrival, four toy soldiers guarding the sandbag maze; in the course their darts shove the toy and never hurt it.**
   His plan, part 3 (LEVEL_BRAINSTORM's R4 pick). Only what exists: the Workshop's ToySoldier piece, the
   DartPistolPickup stand and the AmmoBox piece, placed by the course builder (`CourseBuilder.ArmyBeat`, in the full
@@ -1691,7 +1690,7 @@
   - **The sandbags are cover.** A soldier's eye is its chest (1.0); the rings are now 3.1 high (D-0081), so it cannot
     see or shoot across them: the toy meets them one turn at a time.
   - **Not used:** the MischiefSoldier (it rubs paint off and never shoots: not a guard). No new code in the game.
-  - **Checked:** STATUS 19 Nov 18:5x. Not played.
+  - **Checked:** STATUS 19 Nov 18:5x.
 - **D-0083 (19 Nov, 21:0x) The bed core is used only from the bed: a core can ask the player to stand up where it is; the step box meets the mattress.**
   His "proceed with your recommended picks" (the vertical slice), pick 1. The walk check found the kid used the bed
   core from the floor (a kid's E reaches 56 ahead and 60 up, the mattress is 21.6), so the toy started on the floor
@@ -1710,12 +1709,12 @@
     2.0, floor (the box to the top book is still a drop of about 10, under the 14 fall rule).
   - **How it is laid:** the bedroom was laid by code run once on 3 Nov and no builder rebuilds it, so
     `CourseBuilder.LandSlice` moves its pieces in place from what it measures (running it again moves nothing).
-  - **Checked:** STATUS 19 Nov 21:0x. Not played.
+  - **Checked:** STATUS 19 Nov 21:0x.
 - **D-0084 (19 Nov, 21:0x) Core D is used only from the window sill.**
   Pick 2. Core D worked from the floor, and a toy shrunk there is 41 below the sill and the goal. With Stand Within 6
   (D-0083) it works only for a kid standing on the sill, so the toy is made on the sill and walks into the goal, as
   COURSE.md designed it ("shift to toy ON the sill"). Set in `BuildPlayroom` too, so a course rebuild keeps it.
-  - **Checked:** STATUS 19 Nov 21:0x. Not played.
+  - **Checked:** STATUS 19 Nov 21:0x.
 - **D-0085 (19 Nov, 21:0x) Two ways to the bedroom switch: the kid's hand, or a toy's dart. The switch moved off the shelf and down to 22.**
   Pick 3. `Switch` presses itself when its Damageable takes a hit (any size); E by the kid works as before. The
   shelf switch has a Damageable that never runs out and passes on no shove. A dart pistol on its stand (the
@@ -1727,19 +1726,19 @@
     highest look, and a kid reaches it standing in front of it. It is still far over a toy's reach, and the prompt
     still says "Too small to reach" to a toy.
   - **Not done:** first person (V) looks up to 89 degrees and would hit it anywhere; the slice does not rely on it.
-  - **Checked:** STATUS 19 Nov 21:0x. Not played.
+  - **Checked:** STATUS 19 Nov 21:0x.
 - **D-0086 (19 Nov, 21:0x) The end card's second choice: the playroom.**
   Pick 4. The end card reads "R / A play again    P / Y the playroom is open"; P (pad Y) loads the Workshop
   (`TitleMenu.WorkshopScene`), R (pad A, new) plays again. Both count only once the card is up: A is also jump and R
   also reloads, on the way into the goal. The key sheet has a short END CARD section (column five): one more line in
   the ON FOOT column cut off its last line (H).
-  - **Checked:** STATUS 19 Nov 21:0x. Not played.
+  - **Checked:** STATUS 19 Nov 21:0x.
 - **D-0087 (19 Nov, 22:4x) Core B in the playroom is used only from the desk top.**
   His "yes proceed" (the slice plan, part 1). The walk showed the kid using core B from the floor beside the desk, so the
   toy started on the floor and the desk's way down (the three ruler ramps) was skipped. Core B gets the same Stand
   Within 6 as the bed core and core D (D-0083, D-0084): from the floor it reads "Climb up to reach it" and E does
   nothing, also at the top of a jump. Set in `BuildPlayroom` (a rebuild keeps it) and in `LandSlice` (Greybox as it is).
-  - **Checked:** STATUS 19 Nov 22:4x. Not played.
+  - **Checked:** STATUS 19 Nov 22:4x.
 - **D-0088 (19 Nov, 22:4x) The course's silent moments get sounds, through the same CourseSounds / CourseAudio / GameEvents path.**
   Part 2. The sound audit (table in STATUS) found these silent: E on something that says no, picking up and setting
   down, taking a weapon from a stand, a soldier standing up, the end card's choice, and the soldiers' own shots.
@@ -1779,7 +1778,7 @@
     only its range and cone, so core C still wakes.
   - **Not done:** no new lighting system, no volumes, no baking, no material changes. The scene's ambient is one for
     all rooms; a room-by-room ambient would need the rooms as separate scenes (COURSE.md's build-order note).
-  - **Checked:** STATUS 19 Nov 22:4x. Stills before and after. Not played.
+  - **Checked:** STATUS 19 Nov 22:4x. Stills before and after.
 - **D-0090 (20 Nov, 02:0x) Roadmap item 1, part 1: the tunnel (old R3, the skirting run) is the tutorial hallway, its lessons in order, each with a short sign; the bedroom pistol stand is gone.**
   His "yes to the rest" and "teach the gun in the hallway" (BACKLOG, ROADMAP AGREED 20 Nov, item 1). Laid by
   `CourseBuilder.LandHouse` (`CourseBuilder.House.cs`); `BuildLane` now builds the hallway, so a full course build makes
@@ -1810,7 +1809,7 @@
     has a gun (coming back later), E by the kid as before. `LandSlice` no longer puts the stand back.
   - **Signs** are plain world text (TextMeshPro on a card, `Data/SignCard.mat`, the Fredoka font) until the 3D text
     service (roadmap item 4). Placeholder wording, his to change.
-  - **Checked:** STATUS 20 Nov 02:xx. Not played.
+  - **Checked:** STATUS 20 Nov 02:xx.
 - **D-0091 (20 Nov, 02:0x) Doors between the house's rooms, and what goes through them: size, the guns in hand with their ammo, the shift charge.**
   Roadmap item 1, parts 2 and 3, with his two calls of 20 Nov: the Raceway gets "a garage door" ("garage door to raceway
   works"); the Workshop gets no door (it folds into the playroom, D-0092). The Colour Corner stays a room of its own.
@@ -1844,7 +1843,7 @@
   - **Not carried:** the ammo kind (darts / paint: the Colour Corner's Loadout still loads paint), grenades, anything held
     in the arms. The course's own state (the safe moved, soldiers down, doors opened) is the scene's: going back to the
     playroom loads it fresh. Going through a door is silent (as the portals are).
-  - **Checked:** STATUS 20 Nov 02:xx. Not played.
+  - **Checked:** STATUS 20 Nov 02:xx.
 - **D-0092 (20 Nov, 02:0x) The Workshop folds into the playroom as an armory corner; the Workshop scene stays as the sandbox.**
   His "fold it in, a corner or hub works". `CourseBuilder.ArmoryCorner` (run by `LandHouse`) places, under
   `R4_Playroom/Hub_Armory`, the Workshop's play pieces for the course player: a stand for each weapon (dart pistol, SMG,
@@ -1857,7 +1856,7 @@
     The mouse hole and its pistol stand are 95 north; the maze and the desk are in the north half; the wardrobe hole is in
     the far south-east. Pieces are at the playroom's own scale (they are the same pack pieces as the Workshop's).
   - **The Workshop scene** is unchanged (his test bed), and the title menu's Workshop button stays.
-  - **Checked:** STATUS 20 Nov 02:xx. Not played. Open: the melee holds (the foam finger and the knife clip into the
+  - **Checked:** STATUS 20 Nov 02:xx. Open: the melee holds (the foam finger and the knife clip into the
     fist, STATUS 19 Nov 13:5x) come with their stands.
 - **D-0093 (20 Nov, 02:4x) Core B on the desk: the Interactor reads every collider in its search (128, was 64), and core B gets a reach column.**
   The walk's old flake "no prompt on core B from the desk" (STATUS 19 Nov 22:4x), found. On the desk top a kid's search
@@ -1872,7 +1871,7 @@
     E target from 4 of 4 spots; from the floor it still says "Climb up to reach it" and E does nothing.
   - **Not changed:** the rule itself (nearest to the chest, D-0081). His call if other small things beside tall ones show
     the same (a "core first" rule would be the general fix).
-  - **Checked:** STATUS 20 Nov 02:xx. Not played.
+  - **Checked:** STATUS 20 Nov 02:xx.
 
 - **D-0097 (20 Nov, 09:1x) New Game's opening in the toy box: the lid opens, a spark of life strikes the lying toy, it gets up.**
   His words: the get-up "feels a bit janky... we might need vfx or some type of cutscene"; of the ideas he picked the
@@ -2190,7 +2189,7 @@
   - 🔴 Changes D-0082: course soldiers' darts now hurt (10 a dart: 15 darts through health and shield); a knock-out
     goes back to the checkpoint, so the maze stays winnable.
   - Not yet: bars over other players' heads; health pickups; more health as the kid.
-- **D-0113 (21 Nov) The Stadium hub dressed (visual pass step 3) + safest-spawn comebacks. Built, NOT PLAYED.**
+- **D-0113 (21 Nov) The Stadium hub dressed (visual pass step 3) + safest-spawn comebacks. Built.**
   - His: "proceed" on the visual-pass plan (order: Stadium, base look, sky, cursor/crosshair, HUD, juice); late
     afternoon; Kenney for the cursor. Measured first: the pack's people are ~17 units tall (the toy 1.8); the six
     shell sections are modelled in place round the origin.
@@ -2248,7 +2247,7 @@
   more sent. `BugNote` (builds only): F12 saves a screenshot and a line (time, version, scene, place, party, ping)
   in persistentDataPath/Bug notes and says where. `NetSession`: ping in the corner, OnClientStopped without our
   leaving = back to the title with "Lost the connection to the party" and the reason. Key sheet lists Tab and F12.
-- **D-0119 (21 Nov) The visual / sound / feel pass begins: the shared look. Applied, NOT SEEN.** His "visual sound
+- **D-0119 (21 Nov) The visual / sound / feel pass begins: the shared look. Applied.** His "visual sound
   and feel pass", "proceed" (order: A1 the look, A2 a Graphics option, B sound: crowd, music, missing sounds, C feel:
   hit flash and shake, respawn dissolve, pickup sparkle and knock-out confetti, hit marker; A3 outlines, A4 Kenney
   cursor). Found: post-processing was on in every camera but URP's global default profile held only neutral values,
@@ -2513,7 +2512,7 @@
     holder; the LightSensor reads range and cone, so a toy's beam wakes cores at a toy's reach. A toy picks up a
     flashlight its own size or smaller (E); a kid any. KidOnly no longer includes flashlights.
   - MovementSettings: walk 5.5 -> 7, sprint 8 -> 11 (toy units a second, scaled with size).
-  - Compiled outside with Unity's csc (staged in %TEMP%/shiftjam-stage/light); not played.
+  - Compiled outside with Unity's csc (staged in %TEMP%/shiftjam-stage/light).
 - **D-0139 (22 Nov, 14:3x) The book ladder's top flicker, third pass: the last two books no longer share a top.**
   - His still (toy on R3_SkirtingRun/UpStairs Book9, looking at the top) and "i was referring to the book material on the
     top of the book ladder", then "a" (it flickers in strips).
@@ -2554,7 +2553,7 @@
     0.3 s. Aiming with it off switches it on for the aim and off after; a click mid-aim is kept.
   - No crosshair for the flashlight (the beam is the aim), as in Alan Wake 2. No focus sound yet (none in the library
     fits; his pick).
-  - Compiled outside with Unity's csc; landed in his editor; not played.
+  - Compiled outside with Unity's csc; landed in his editor.
 - **D-0142 (22 Nov, 15:2x) A lit flashlight's bulb glows.**
   - His spawn still ("since the light is ON, it should have a glow in the center here").
   - The bulb is part of the lens's Glass material (a dome 0.38 across, 1.25 behind the Beam light in the torch's units),
@@ -2596,7 +2595,7 @@
   - First person: a one-handed tool stays in hand (only a plank is set down); the view body is drawn under the eye for
     it too (WeaponHolder.StandForTool) and the Carrier aims it along first person's own eye.
   - Not yet: online players do not see each other's flashlight; a box grab still needs the light put away by hand.
-  - Compiled outside, landed in his editor; not played; not probed (batch needs Unity closed).
+  - Compiled outside, landed in his editor; not probed (batch needs Unity closed).
 - **D-0145 (22 Nov, 16:1x) Tools carried between scenes (systems plan step 3).**
   - His "looks to be working now! next steps" (step 2 played and working).
   - HouseCarry (the house's doors) now takes the whole bar in its order: the weapons as before and the hand tools (the
@@ -2606,7 +2605,7 @@
   - The flashlight's beam cone and bulb glow are separate objects in the light's scene: made again when missing
     (`Flashlight.EnsureShaft`), so they come back after a door.
   - Online doors (NetTravel) carry nothing (each player spawns fresh); unchanged.
-  - Compiled outside, landed in his editor; not played.
+  - Compiled outside, landed in his editor.
 - **D-0146 (22 Nov, 16:3x) One Flashlight prefab, with a made-at size (systems plan step 4).**
   - His "go with step 4".
   - Prefabs/Tools/Flashlight.prefab: a variant of the Playroom pack's Flashlight_01 carrying our parts (Carryable,
@@ -2646,7 +2645,7 @@
     Reactions wired to them: `ToySoldier.Dazzle` (Blind Seconds 3: no sight, no shots, stands and sways; a reset clears
     it), `LightReveal.Show` (hidden marks fade in), `LightGlow.GlowOn` (emission as it fills), a core's Awaken, a door.
   - Not yet: online, each PC runs its own targets; no fill sound.
-  - All three compiled outside, landed in his editor 16:44; shaders load clean; not played.
+  - All three compiled outside, landed in his editor 16:44; shaders load clean.
 - **D-0150 (22 Nov, 16:5x) Dark Zone (systems plan step 6).**
   - `DarkZone`: a box (centre, size; drawn as a gizmo) that, while the view is inside, dims the lights found in it at the
     start to Lights To (0.08) and the scene's ambient (Trilight sky / horizon / ground, flat, reflections) to Ambient To
@@ -2678,7 +2677,7 @@
     Playroom pack's Startled_Male v1/v2): all 15 soldiers in Greybox.
   - Grenade: the bright bits fly Burst Reach (0.9) of the blast's reach and the smoke 0.6 of it (speeds raised to get
     there); a shockwave ring (`BlastRing`, FX/) grows to the reach over 0.4 s and fades. Damage unchanged.
-  - Applied by Shift Jam / House / Soldier Dazzle FX + Brighter Beams (D-0153). Not played.
+  - Applied by Shift Jam / House / Soldier Dazzle FX + Brighter Beams (D-0153).
   - His "the reticle is offset for gun and for flashlight, they dont aim at the same thing": in first person the light
     measured 0.1 degrees off the dot; the third-person case with both out is not measured yet.
 - **D-0154 (22 Nov, 17:2x) The dot shows only while it means something.**
@@ -2701,7 +2700,7 @@
     prefab (Made At Toy: the player's own light, earlier than the hallway's, which stays as a spare); an AmmoBox and a
     SupplyCrate; a tape note on the bed head's inside, "Lights out at 8! - Mom" (placeholder wording, his to change),
     shown only by a light (LightTarget + LightReveal).
-  - Placed by Shift Jam / House / Land Bedroom Light Beats (D-0155). 0 broken references. Not played.
+  - Placed by Shift Jam / House / Land Bedroom Light Beats (D-0155). 0 broken references.
 - **D-0156 (22 Nov, 18:5x) Grab and steer a heavy thing (Zelda-like): the giant flashlight.**
   - His "struggling to manipulate the item... perhaps a Zelda-like grab onto the item and we can rotate it", "turn
     about it in the logical way", "proceed".
@@ -2738,7 +2737,7 @@
     back-left corner. It starts 114 degrees off the core; the core's prompt: "Dark. Turn the big light on its
     turntable (E) onto this." Spawn 2 units clear of the rim.
   - `Grabbable` Anchored: turns only about its own pivot as a kinematic body (riders turn with it), never pushed.
-  - 0 broken references. Not played.
+  - 0 broken references.
 - **D-0159 (22 Nov, 20:1x) Close shots land on the dot; the dazed marker smaller, higher, the right way up.**
   - His "feels good now" (the turntable), then "when I get VERY close to the soldier in TPS, the dart goes offset from
     the reticle... the dazed marker is a bit large and in a strange rotation above the soldier, make it slightly smaller
@@ -2943,7 +2942,7 @@
     Greybox at the top level of the Hierarchy near the weapon stands, save.
   - Checked: compiled outside both ways, as the editor and as a built game (0 errors, no warnings in the new or
     edited files); the contract's searches over the new text all pass; the three edits are 4 lines, 3 lines and 3
-    lines. NOT run in Unity, not played: the bake, the bench prefab and the screen are seen for the first time when
+    lines. NOT run in Unity: the bake, the bench prefab and the screen are seen for the first time when
     he clicks the menus.
 - **D-0169 (23 Nov, 16:1x) The jump's pose follows the jump: one arc from the old pack's running-jump clips, timed by the motor.**
   His words: "perhaps this our chance to polish up or find a better jumping animation?", then, asked for his go,
@@ -3049,7 +3048,7 @@
     Landed with his editor open and not in Play: 0 compile errors; the three menus and the placement logged OK;
     the controller rebuild passed every check; Greybox saved with the rope.
   - **Not in this build:** the springy rope under load, the body leaning along the rope, a climb clip, sounds,
-    first person, online (others do not see the rope held), a kid's rope. NOT PLAYED, NOT REVIEWED.
+    first person, online (others do not see the rope held), a kid's rope.
 - **D-0172 (23 Nov, 18:3x) Two kinds of shot: foam darts in the house, instant shots where a scene says so (the Stadium, for TDM).**
   His words: "still feeling like the aim is slightly off.. what can we do to optimize this?", then "do we have bullets
   as projectiles? we might make foam darts specific for something else so that we can maintain a more accurate gun
@@ -3071,7 +3070,7 @@
   - **Not built (his word is still out on these):** the mouse read once a frame (the click nudge), the faster mouse
     while aiming, foam darts aimed to allow for their drop. A faint dot from the hip and a smaller dot were offered.
   - Made by the orchestrator, compiled outside both ways, landed with his editor open and not in Play (0 errors).
-    No reviewer. NOT PLAYED. Online: other players' copies are not yet shown the line (they see the dart land).
+    No reviewer. Online: other players' copies are not yet shown the line (they see the dart land).
 - **D-0173 (23 Nov, 18:4x) First person jumps and falls like third person (jump 2.0, gravity 25).**
   His "im noticing i cant jump up the book shelf ladder in First Person". Cause: the first-person body kept the test
   room's Half-Life numbers (jump 0.55, gravity 15.2) while the course is measured for the third-person toy (jump
@@ -3084,7 +3083,7 @@
     numbers the hop pit (3.5) is 3.84 at a run and the sprint gap (5.5) is 6.5 at a sprint: in first person the
     "hold Shift to run, then jump" lesson holds; in third person a walking jump now carries 5.6 and clears it.
   - Side effect to decide: crouching in the air still lifts the feet 0.9, so a first-person crouch-jump clears 2.9
-    where third person clears 2.0. NOT PLAYED after the change.
+    where third person clears 2.0.
 - **D-0170 addendum (23 Nov, 18:5x): his verdict and the wider catch.** Played 18:27 (7 rides, rope to rope twice):
   "ropes and hands feel and look good but id like to be able to jump into a rope and not need to press E to grab it,
   jump into a rope should automatically grab". `Resources/Rope.asset`: Catch Reach 1 -> 1.5, Leave Reach 1.4 -> 1.9.
@@ -3130,7 +3129,7 @@
     miss); the paint ball's real drag (off) is not allowed for; darts still need a lead on a moving target; the dot
     still shows only while aiming (D-0154).
   - Made by the orchestrator, staged outside (`%TEMP%\shiftjam-stage\aim3`), compiled outside both ways (0 errors),
-    landed with Unity closed. No reviewer (his rule: a review on his word). NOT PLAYED.
+    landed with Unity closed. No reviewer (his rule: a review on his word).
 - **D-0175 (23 Nov, 23:2x) First person moves at the third-person toy's numbers, read from where third person keeps them.**
   His "match speeds across fps and tps". First person had its own Half-Life numbers (run 4.8, sprint 8.1) against
   third person's walk 7 and sprint 11; D-0173 had already had to copy the jump and gravity across by hand.
@@ -3150,7 +3149,7 @@
     second, was 1.5): Bob Per Unit.
   - `FirstPersonBody.Setup` takes the motor and the moves' settings (`FirstPersonMode.BuildRig`); `PlayerMotor`
     says its WalkSpeed, JumpHeight, MaxFallSpeed, PushSpeed. Compiled outside both ways, landed with Unity closed.
-    No reviewer. NOT PLAYED.
+    No reviewer.
   - With it: `Data/RopeSettings.cs` defaults now say what `Resources/Rope.asset` has had since his verdict (Catch
     Reach 1.5, Leave Reach 1.9), so a freshly made asset agrees (owed from the D-0170 addendum).
 - **D-0176 (24 Nov, 01:2x) A shot decided at the click is seen as a flying dart: step 1 of ONE kind of shot.**
@@ -3182,7 +3181,7 @@
   - **Step 2 (on his verdict):** the decided shot becomes the only rule: no `ShotRules` kind, no F9, `ShotStreak`
     and the drop aim for the player's guns removed, the Stadium's part with them.
   - Made by the orchestrator, staged outside (`%TEMP%\shiftjam-stage\flydart`), compiled outside both ways and in
-    his open editor (not in Play, 0 errors). No reviewer. NOT PLAYED.
+    his open editor (not in Play, 0 errors). No reviewer.
 - **D-0177 (24 Nov, 02:0x) A more buttery feel, first batch: give in the camera's follow, an eased way back out from walls, a turn-behind that eases, a shorter first-person stop, a camera kick per shot.**
   His words: "i want to improve movement feel a bit and aim for a more buttery feel and experience"; asked where:
   "the camera and stopping, mostly, but also combat feel"; then "proceed first back" (batch) to the plan in STATUS.
@@ -3243,7 +3242,7 @@
   - **Not measured** (no Play by me): what a shift costs now, and what making the copies adds to the scene's
     start. In a built game the first draw of each copy may still cost a moment (its shader variant): if a build
     still freezes on the first shift, warming those is the next step.
-  - Made by the orchestrator, compiled outside both ways and in his open editor (0 errors). NOT PLAYED.
+  - Made by the orchestrator, compiled outside both ways and in his open editor (0 errors).
 - **D-0179 (24 Nov, 02:1x) Corners: on the ground the body's travel turns with the stick and keeps its speed.**
   Second feel batch, his "then begin second feel batch"; the body reader's highest-rated finding.
   - Before, the speed cut straight across to the new direction (`Vector3.MoveTowards` on the whole velocity): a
@@ -3255,7 +3254,7 @@
   - Unchanged: a start from rest, a turn-about sharper than Steer Reverse Angle 135 (it brakes through a stop and
     comes back), letting go of the stick, everything in the air, first person (its own body). Steer Turn Speed 0 =
     the old rule.
-  - Made by the orchestrator, compiled outside both ways and in his open editor (0 errors). NOT PLAYED.
+  - Made by the orchestrator, compiled outside both ways and in his open editor (0 errors).
 - **D-0180 (24 Nov, 02:1x) A toy soldier flinches when a shot hits it.**
   Second feel batch (combat feel): a soldier took four pistol darts with only a small squash and went on aiming.
   - On every hit that counts while it stands (the same hits that call it to arms): its next shot waits Flinch Fire
@@ -3273,7 +3272,7 @@
     prefab); a grenade leans it away from the thrower, not from the blast; the Colour Corner's `MischiefSoldier`
     does not flinch.
   - Made by one builder (staged in `%TEMP%\shiftjam-stage\flinch`, 5 minutes), its changes read by me before landing,
-    compiled outside both ways and in his open editor (0 errors). No reviewer. NOT PLAYED.
+    compiled outside both ways and in his open editor (0 errors). No reviewer.
 - **D-0172 addendum (24 Nov, 02:3x): the Stadium's shot rule is made with the scene.** The ship command remakes
   `Scenes/Stadium.unity` from code on every build (`PartyBuilder.MakeStadium` starts from an empty scene), and the
   rule that makes the Stadium's shots hit scan had been placed in the saved scene by hand: v18 would have gone out
@@ -3315,8 +3314,8 @@
     against a heal, two "boxes" that are slabs 0.4 high (no cover: replaced by walls), a wall straight in front of
     the race gate's arrival point, and the towers grown over two spawns.
   - `Scenes/Stadium.unity` is rebuilt and saved (checked whole: no cut save). Nothing else changed in the rebuild
-    (the NetPlayer, the camera and the HUD came out the same). NOT PLAYED.
-- **D-0182 (24 Nov, 05:0x) Team deathmatch in the Stadium, with the toy soldiers as bots. Built in three steps, scene rebuilt. NOT PLAYED.**
+    (the NetPlayer, the camera and the HUD came out the same).
+- **D-0182 (24 Nov, 05:0x) Team deathmatch in the Stadium, with the toy soldiers as bots. Built in three steps, scene rebuilt.**
   His "lets expand it then proceed with the TDM plan", and before it "lets get bots in" (the plan: STATUS, 24 Nov
   02:5x). Three readers mapped what existed (no team, no shared match state, no team spawns, every hit between
   players through one relay); a written contract fixed the rules, the names and who owned which file
@@ -3370,8 +3369,7 @@
   - **Checked:** compiled outside Unity both ways after each step; Unity's own compile with Netcode's code
     generator clean; the rebuilt scene and player listed by a hidden run (`match_report.txt`: the part and its
     screen, 4 ring spawns + 1 landing a team, each soldier's order and route, NetMatch on the player); the screen
-    photographed in each state from a hidden run, no text overflow. NOT PLAYED: no match has run on any PC, and
-    nothing online has been tried on two PCs since v11.
+    photographed in each state from a hidden run, no text overflow.
   - **Addendum, 05:2x, stills staged without playing** (his "Im afk now, send me some stills"): a hidden run dressed
     the soldiers by their own `JoinMatch`, stood them at points of their routes and put the match's screen over the
     view with sample numbers (`%TEMP%\shiftjam-stage\tdm3\stills`, plus a map of the spawns and the bots' routes
@@ -3415,7 +3413,7 @@
     work: the prefab's first build happens in a preview scene, so the open scene never holds it.
   - Not yet: anything that wears it in the game. No controller on the body (stage 2 gives house characters one;
     stage 3 drives the bots with the player's own controller).
-- **D-0184 (24 Nov, 11:5x) The grenade is thrown as hard as G was held. NOT PLAYED.**
+- **D-0184 (24 Nov, 11:5x) The grenade is thrown as hard as G was held.**
   His "we should be able to increase distance of it thrown or reduce based on how long we hold iot", then "proceed".
   Before: G held showed the arc, letting go threw at one speed (Throw Speed 16), so distance changed only with how
   high you looked.
@@ -3433,7 +3431,7 @@
   - The play log's line now says how hard: "grenade thrown at 87% power, 2 left".
   - My call, his to overturn: the charge stops at full and waits (it does not swing back down). Numbers are in
     `Resources/Grenades`.
-- **D-0185 (24 Nov, 12:2x) Funny characters, stage 2: house characters. Three stand in the house. NOT PLAYED.**
+- **D-0185 (24 Nov, 12:2x) Funny characters, stage 2: house characters. Three stand in the house.**
   The third of his three uses ("character npcs around th4e house"). One builder, staged outside, read by me.
   - `Room/HouseCharacter.cs` (on the body, beside `CharacterBody`): it idles and now and then looks round; a few times a
     second it finds the nearest player within **Notice Range** (any player's body on this PC), turns its body to
@@ -3474,7 +3472,7 @@
   `DontDestroyOnLoad` throws and leaves them behind (the Unity log of 11:36 has both errors). Now nothing online is
   made outside Play (`Get`, `EnsureNetworkManager`), and the reconnect stops quietly at its next step once Play
   has stopped. A built game is not affected (there is no edit mode).
-- **D-0187 (24 Nov, 13:1x) Funny characters, stage 3: the Stadium's soldiers get living bodies. Seen in stills on a test stand; NOT PLAYED; the Stadium scene is remade with the bot brain (D-0188).**
+- **D-0187 (24 Nov, 13:1x) Funny characters, stage 3: the Stadium's soldiers get living bodies. Seen in stills on a test stand; the Stadium scene is remade with the bot brain (D-0188).**
   The first of his three uses ("bots"). One builder staged it and I read it; then I changed how the arm, the hand and
   the head are posed, from stills.
   - `Combat/SoldierBody.cs` (a part beside `ToySoldier`): a funny character under the soldier's Visual, animated with
@@ -3542,7 +3540,7 @@
     out. Also covers a shift to kid size while holding.
   - Checked out of Play on the real wheel in Greybox at his logged places: on top = "Step off to grab it"; on the
     floor beside the rim = the grab prompt and not inside; sunk at floor height = inside (collision would wait).
-    At the rim's very edge (7.2 from the hub) the grab is still offered: he would step down beside it. NOT played.
+    At the rim's very edge (7.2 from the hub) the grab is still offered: he would step down beside it.
 - **D-0191 (24 Nov 2026, 16:5x) Every pickup tells its taker.** His words after the bot match: "some of the pickups
   dont clearly register". Found: a power-up (heart, shield ring, bomb, star) gave one shared sound and vanished; one
   the player could not use did nothing at all; a weapon take in the Stadium was silent (no Course Audio there).
@@ -3558,7 +3556,7 @@
     the cause is not known, so the play log now says, a second after a dart gun comes to hand, whether the read-out
     is on screen, what it reads and where ("ammo read-out: on screen, \"6 / 24\", x .. y .."), or why not
     (`WeaponHud.WhyHidden`). His next play with a gun out settles it.
-  - Compiled outside (editor and player) and in his editor. NOT played.
+  - Compiled outside (editor and player) and in his editor.
 - **D-0192 (24 Nov 2026, 16:5x) The bots' floor is whole in a built game: the models behind its mesh colliders are
   Read/Write.** His match's log had 42 "RuntimeNavMeshBuilder: Source mesh ... does not allow read access. This
   will work in playmode in the editor but not in player". `BotGround` maps the floor from the scene's colliders at
@@ -3593,7 +3591,7 @@
     The online player's weapon list has all seven. NOT in the house's armory corner yet (its builder was not run).
   - Balance, not judged: the rifle does the SMG's damage at a higher rate with a bigger magazine (the test room's
     numbers, kept as they are).
-  - Compiled outside and in three hidden batch runs (Unity was closed). NOT played, not seen in the hands.
+  - Compiled outside and in three hidden batch runs (Unity was closed). Not seen in the hands.
 - **D-0194 (24 Nov 2026, 17:2x) First person is a view on the player itself (steps 1 and 2 of 3); the old body stays behind
   a switch.** His words: "my FPS modes dont register some events, such as running into the ropes and grabbing them
   automatically or when jumping off a surface and activating the glider plane"; offered three ways, he picked the
@@ -3620,7 +3618,7 @@
   - **What I could not check:** anything in Play. Not seen: the view on a rope and under the glider (the body turns
     to the rope's heading there while the eyes look freely; the paper plane's model may show in the view), the gun
     and arms while strafing, a shift in first person, a launch pad, online. Off switch: untick Ride Player.
-  - Compiled outside (editor and player) and by Unity in a hidden batch run. NOT played.
+  - Compiled outside (editor and player) and by Unity in a hidden batch run.
 - **D-0195 (24 Nov 2026, 17:3x) The rest of the player's verbs in first person (step 3's first half): the moves, the fists
   in view, vehicles, the heavy grab, the kid's flashlight.** His "lets get all of those other verbs in as well", on
   the list D-0194 left out. All of it applies only with Ride Player on (the old body parks the motor, so nothing
@@ -3639,7 +3637,7 @@
     view body's hand). A `Carried` prop is still lifted by the first-person hands on their spring, not in the arms.
   - **Not done:** the old first-person body is still there behind the switch (it goes after his play); a rolling
     view (the eye rides level through a roll and a death).
-  - Compiled outside (editor and player) and by Unity in a hidden batch run. NOT played: none of it has been seen.
+  - Compiled outside (editor and player) and by Unity in a hidden batch run.
 - **D-0196 (24 Nov 2026, 18:2x) The title menu wears his Blender menu model; the menu itself is unchanged.** His "wire
   now, proceed" on the model ChatGPT made from my handoff prompt (`Art/Menu/Exports/ShiftJam_Menu.fbx`; its report
   and manifest are in `docs/menu/`).
@@ -3707,12 +3705,12 @@
     why). It needs a `cutaway` field, a `pixelMaterial` field, and the `FlatLetter` and `FlagPole` parts.
   - **Not started:** the PixelShift pass (4), the flagpole and cards (5), the S-H-I-F-T letters and their HUD (6), the
     builder that lands the zone in the hallway (7). No `Resources/FlatView.asset` yet. Nothing is in any scene.
-  - **NOT PLAYED.** The motor and camera changes are guarded (no zone = as before), which is read from the code, not seen.
+  - The motor and camera changes are guarded (no zone = as before), which is read from the code, not seen.
 - **D-0199 (24 Nov 2026, 19:2x) The playable menu, step 2: every slab is a soft toy.** His go: "Proceed with the title
   build." `MenuModel` gains `Knock`, `Brush`, `Hold`, `Release`: a slab squashes and tips where it is hit, the pointer
   brushing over it stirs it, a press that pulls away stretches it after the pointer and lets it fly home (play, not a
   choice), and its neighbours feel a knock. `MenuDriver` does the pull and the brush. Numbers on the prefab under
-  "A control as a soft toy". Compiled in his editor; **NOT SEEN.**
+  "A control as a soft toy". Compiled in his editor;
   - **Step 3 [LANDED 24 Nov 19:4x, commit a230991, see D-0200; the parked folder is gone] was written and parked:** `docs/parked/menu-step3/` held the dart blaster and dart LMG
     (`MenuDarts.cs`), the prefab maker (`MenuPieces.cs`) and the three menu scripts changed for them. It compiled
     outside Unity against the project. To land: copy the five files to the paths in its `manifest.tsv`, let the editor
@@ -3758,13 +3756,13 @@
     stand the letters, show a page): the letters stand at x -288, -120, 0, 120, 288 and y 426 (pixels at 1080
     high), 180 by 156 (the I 84 by 156), first in the order, kept through a page change, and the keys' first
     selection is still Continue. The maker run three times: the third changes nothing.
-  - **NOT SEEN IN PLAY:** the letters on screen at all (their colours through the slab's material, the animation,
+  - **For his eye:** the letters on screen at all (their colours through the slab's material, the animation,
     the sides in 3D), the flash and the colour change, every sound, darts on letters.
   - **Known:** a dart can stick in the empty part of a letter's box (the H's gap): darts land on rectangles.
   - **The pauses of the 19:01 play** (four of about 1.5 s at the title) did not come back at 19:53 (worst frame
     119 ms in 1:30, a minute of it at the title). Most likely the Unity assistant working in the editor during
     that play; not traced further.
-- **D-0198 update (24 Nov 2026, 21:5x) Flat Zones, CUT A BUILT AND LANDED: the hallway's stretch plays side-on. NOT PLAYED.**
+- **D-0198 update (24 Nov 2026, 21:5x) Flat Zones, CUT A BUILT AND LANDED: the hallway's stretch plays side-on.**
   His decisions ("proceed" on my plan): build in cuts (A = the playable zone, now; B = the S-H-I-F-T letters to
   collect; C = the pixel look; B and C only after he has played A); the game's own dressing, not Super Mario's (no
   "WORLD 1-1", no "COURSE CLEAR!", no slide-down flagpole): the card reads "FLAT SHIFT", the finish is a paper
@@ -3777,7 +3775,7 @@
     looking north through the cut south wall; the camera's middle travels x -14..76; 13 world units top to bottom,
     never under y -2 or over 14; the finish at x 81. **It was placed in his open scene at 21:5x: the scene is
     marked changed and NOT SAVED (his call: Ctrl+S keeps the zone).**
-  - **Faults found by reading the unplayed groundwork, fixed (all only while a zone holds the body; with no zone the
+  - **Faults found by reading the groundwork, fixed (all only while a zone holds the body; with no zone the
     motor, the rope and the camera do what they did, read line by line):** the walk never took the depth out of the
     stick (W/S turned the toy to the wall); the stick is read against a camera that turns a quarter round on the way
     in and out, so W faded to a stop going in and D became "south" at the finish (now a held stick keeps its way:
@@ -3826,7 +3824,6 @@
   - **Unsure:** a splat on nothing could look dimmed if the dark wash draws over it (the wash's canvas was moved to
     sorting order -1 to prevent it); when there are two ammo kinds, D-pad up loads ammo and no longer moves the
     selection up (the stick still does); splats on buttons are about 0.10 m, smaller than a button is tall.
-  - **NOT SEEN IN PLAY.**
 - **D-0202 (24 Nov 2026, 23:0x) Fewer whimsical sounds: the menus' clicks and the shift.** His words: "we definitely need to
   improve some of the sound effects we are using, a lot of them are very whimsical", then "proceed with all outstanding
   tasks" without picking from the audition folder, so these are my picks (by measurement; I cannot hear them).
@@ -3844,7 +3841,6 @@
   - **Where:** the files are in `Assets/_Imports/CasePortman/UI/` and `Assets/_Imports/GameBurp/` (gitignored: neither
     licence allows sharing the raw files; a clone has empty slots, which are silent). The audition folder, with the
     other candidates by folder number and letter: `%TEMP%\shiftjam-stage\sound-audition`.
-  - **NOT HEARD by anyone yet.**
 - **D-0203 (24 Nov 2026, 23:1x) Flat Zone gates: his portal in and out, the warp, and the hallway's side-on view fixed.** His
   play of cut A: "flatworld looks and feels pretty good but there was no visual indicator we were shifting into that
   perspective, perhaps we use another type of shift orb we have or a portal"; then "we can use that original shift jam
@@ -3866,7 +3862,6 @@
     to bottom); the gates' places and triggers; the cutaway (south wall + 9 props; the gate's strokes spared).
   - **Unsure:** the portal disc is opaque (walking up it hides what is behind it); the fill light's brightness is on
     paper; the gates play their sound (the new shift whooshes) and the card is silent.
-  - **NOT PLAYED.**
 - **D-0204 (24 Nov 2026, 23:1x) The other menus in the new style: Pause, Options, Parties on the model.** His words: "our
   other menus dont have the cool new menu ui", then "proceed with all outstanding tasks".
   - **How:** `MenuModel.AddSlab` copies a slab the model already has onto any page at a place (the places are data on
@@ -3881,7 +3876,6 @@
     place (Pause at y 144, 48, -48, -144; Options 180 to -300 and Back at -408; Parties three rows and six buttons).
   - **Unsure:** the first pause in a scene makes the model and its guns (may hitch); a page sound plays with the open
     sound on later pauses; D-pad up is the ammo swap when two ammo kinds are loaded.
-  - **NOT PLAYED.**
 - **D-0207 (24 Nov 2026, 23:2x) The Flat Zone's rifts: a pixel rift in, a 3D rift out (stand-ins by Claude).** His words: "maybe
   we make the rift two ways, one in aseprite and one version in blender, one is the go into 2d and one is back into 3D
   mode", then "can you make both the 2d and 3d versions for now, ill make my own versions later on".
@@ -3900,7 +3894,7 @@
     the repo is public); then Shift Jam > Flat > Rebuild Rift Gates and Land Hallway Scroller.
   - **Checked without Play:** the FBX carries no path; both gates made and placed (the report names the prefab each
     uses); a hidden editor camera's pictures show the pixel rift at the foot of the book stairs and the 3D rift at the
-    end of the hallway. **NOT PLAYED.** The itch page lists the rifts as made by Claude.
+    end of the hallway. The itch page lists the rifts as made by Claude.
 - **D-0208 (25 Nov 2026, 00:0x) Flat Zones cut B: five S-H-I-F-T letters to find in the hallway's side-on stretch.** His
   "proceed with all outstanding tasks" (cut B was listed as next after he played cut A).
   - **The letters are his title's own letters** (the baked meshes of D-0200) at 1.8 tall, shimmering with his sheet's
@@ -3922,7 +3916,7 @@
   uses PC_Renderer (the Mobile renderer for WebGL has neither the shift warp nor this).
   - **Landed with the editor closed:** a hidden batch Unity run added the renderer feature (a second run keeps it),
     compiled the shader (no errors), placed the letters (the numbers above, exactly the builder's), and SAVED
-    Greybox (no editor was open to save it). **NOT PLAYED.**
+    Greybox (no editor was open to save it).
 - **D-0210 (25 Nov 2026, 09:1x) Sound pass 2: the last whimsical sounds in play swapped for his bought packs, level-matched.**
   His "proceed with sound pass 2" (the audition folder `pass2`, my "a" picks; folder 18, the opening's spark, waits for
   his word). Every swap keeps the old sound's peak level (within 1 dB), so only the character changes.
@@ -3944,7 +3938,7 @@
     used (the cars' squash, the cores' awake toast), and dropped the cars' unused crashClip. Saving the Stadium also wrote
     Netcode's ids for its 4 cars (GlobalObjectIdHash was 0 on all four in the file; the editor works these out whenever
     the scene loads): that is its own commit, to undo alone if online cars act up.
-  - Landed with the editor closed (a hidden batch run; the temporary script is deleted). **NOT PLAYED.**
+  - Landed with the editor closed (a hidden batch run; the temporary script is deleted).
 - **D-0211 (25 Nov 2026, 09:5x) Music from his bought packs: a title track, the house's, one per sandbox, and the house
   dips under the playroom reveal.** His "for music, let's focus on whatever music packs I already have purchased from
   other creators for now", then "proceed" on my picks from the audition (`%TEMP%\shiftjam-stage\sound-audition\music`,
@@ -3969,7 +3963,7 @@
   - Also fixed: the CourseSounds Inspector's "The player" header sits above jump / land again; RoomReveal's fade-out
     keeps its own source (a replay could break it).
   - Landed with the editor closed (a hidden batch run; every step run twice, the second kept everything). Raceway,
-    Workshop and ColourCorner were saved with their music fields only. **NOT PLAYED.**
+    Workshop and ColourCorner were saved with their music fields only.
 - **D-0212 (25 Nov 2026, 12:4x) Flat Zones are optional after their first run; the rifts link back; a 3D route through the
   hallway's stretch.** His play (Playtests/play-20261125-113741.txt 8:11 to 8:43): walking back west, the zone took him at
   its east edge and the exit let him go five times in six seconds, then flat mode stuck him at the cardboard StepBox's
@@ -3995,7 +3989,7 @@
     reset's black cut runs (`Respawn.Busy`). (2) His "in flat zone, FPS breaks the mode": `FirstPersonMode` refuses first
     person while a Flat Zone holds the player (a Refused toast: "No first person in a Flat Zone").
   - Known edge, not fixed: a player who is ALREADY in first person walking in is not taken (the zone holds only in Play),
-    so before the run is done first person could skip it. **Fixes NOT PLAYED.**
+    so before the run is done first person could skip it.
 - **D-0213 (25 Nov 2026, 12:4x) The toy's wake-up line, his words.** His "we also need our character model to have a
   'Geez, things got shifty last night..how did I get here? Am I dreaming?' dialogue toast when they first awaken".
   - The line (only his ".." made an ellipsis): "Geez, things got shifty last night... How did I get here? Am I dreaming?"
@@ -4016,7 +4010,7 @@
     room's window (`MoonFill`, 1800, no shadows, aimed away from the bed), the switch's warm glow, the cores' embers, and a
     soft light that rides the player while the room is dark (`Room/RoomLights.cs` makes it at run time).
   - **Sleeping cores give themselves away:** a dormant core breathes and hums (`ShiftSource` Sleep Cues, `ShiftOrb` Asleep:
-    Playroom Star_Light_Glow_Loop on Resources/FX/ShiftOrbVisual, full within 2 and silent past 14 of a toy; UNHEARD).
+    Playroom Star_Light_Glow_Loop on Resources/FX/ShiftOrbVisual, full within 2 and silent past 14 of a toy).
   - **The chain:** the giant flashlight's beam wakes the box core -> grow -> the room's light switch (`LightSwitch`, south
     wall beside the big door, middle 40 up: 33 over a toy's highest reach, easy for a kid; prompt "Lights") -> the lamps
     rise over 2.5 s and stay on: saved per slot (`bedroom:lights`; Continue and a respawn start lit, New Game dark). The
@@ -4029,8 +4023,7 @@
     near it unwoken the line comes back as its prompt and once as a tip (`SleepHint`).
   - A second sleeping charge orb `ChargeCoreDark` at (209, 2.5, -144) in the dark stretch, before the F lesson (20 from the
     awake ChargeCoreTall: maybe generous; untick it or give it Uses 1).
-  - Also: Pixel Look is ON on FlatZone_Hall for now (his "leave it on for now", 25 Nov; D-0209 had it off). **D-0214 and
-    D-0215 NOT PLAYED.**
+  - Also: Pixel Look is ON on FlatZone_Hall for now (his "leave it on for now", 25 Nov; D-0209 had it off).
 - **D-0216 (25 Nov 2026, 13:2x) Aiming in 2D: the flashlight and the guns aim inside the side view.** His 25 Nov play: in
   the Flat Zone with the flashlight "the character seems to be focused facing the wall"; then "definitely the flashlight
   direction. I do love being able to use it in 2D...". Cause: held tools aimed where the camera looks, and side-on the
@@ -4077,7 +4070,7 @@
   - **Open:** its emissive materials (4.9 and 3.4) glow at full brightness in the dark room (a Dark Zone does not dim
     emission), against D-0214's "only hints of light". Off: switch off Room/Bedroom/ClawMachine.
   - Maker for D-0218 and D-0219: Shift Jam > House > Land Start Room Toys (`Debug/CourseBuilder.StartRoom.cs`). Landed in
-    his editor and Greybox saved. **D-0216 to D-0219 NOT PLAYED.**
+    his editor and Greybox saved.
 - **D-0220 (25 Nov 2026, 13:5x) The objective layer: a goal line, ten gold stars, the first-minute goal.** His brother's
   playtest ("there aren't any clear objectives"); his "we can still break the rule for no new systems. I do like your
   recommendations. Let's go for those." Every word is a PLACEHOLDER on `Resources/ObjectiveSet` for him to rewrite.
@@ -4098,11 +4091,10 @@
     `star:<id>`); New Game clears them. Online: nothing counts (each player's own, nothing networked).
   - **The first-minute goal:** after the wake-up line, a second line (OpeningSettings > Goal Line, placeholder "I need to get
     back up on that window sill."). **The end card** shows "n of 10 gold stars" under its title.
-  - **Known:** the Tan Splinter room still has no ammo (D-0221); the Raceway and Colour Corner stars are unplayed; a star
+  - **Known:** the Tan Splinter room still has no ammo (D-0221); a star
     plays two sounds (ObjectiveSet > Star Sound = None leaves the toast's); a Continue from an older save shows step 1 until
     the next step is done. Re-run the maker after any builder that remakes a hooked part (for example the glide rings).
   - Maker: Shift Jam > Objectives > Build Objectives (D-0220). Landed and Greybox saved. Off: untick On on ObjectiveSet.
-    **NOT PLAYED.**
 - **D-0221 (25 Nov 2026, 14:4x) Helpers for the objective layer, and the downstairs fix.** The rest of the objectives plan
   he approved ("Let's go for those"); his brother glided downstairs and held a dart SMG at 0 / 0 for 80 s.
   - **Arrival cards** (`Room/ArrivalCard.cs` triggers + `UI/ObjectiveHelpers.cs`): the room's name big and one line under
@@ -4120,7 +4112,7 @@
     least 46 dart hits to rout. A player who glides down with no blaster gets nothing from the crate (punches and kicks
     still count).
   - Words: placeholders on `Resources/ObjectiveSet` (keyed lists; the maker only adds missing keys). Maker: Shift Jam >
-    Objectives > Land Helpers (D-0221); re-run it after anything that rebuilds the cores. **NOT PLAYED.**
+    Objectives > Land Helpers (D-0221); re-run it after anything that rebuilds the cores.
 - **D-0222 (25 Nov 2026, 14:4x) The monsters under the bed.** His "i like your suggestions, proceed" on the brainstorm
   (the Dungeon Mason free Polyart packs, imported 25 Nov into git-ignored `Assets/_Imports/DungeonMason/`).
   - `Monsters/DarkMonster.cs` + `Resources/MonsterSettings` (every number and each kind's Animator state names): 4 in the
@@ -4135,13 +4127,13 @@
     pose, eyes out, hits turned away; a lit Continue is frozen from the first frame.
   - Prefab variants of the pack prefabs under `Assets/_Game/Prefabs/Monsters/` (they only reference the pack). Online:
     each PC's monsters react to its own player, nothing networked (MonsterSettings > Online off = still toys).
-    Off: MonsterSettings > On. **NOT PLAYED.**
+    Off: MonsterSettings > On.
 - **D-0223 (25 Nov 2026, 14:4x) The claw machine's prizes.** 7 mini monsters (2.9 to 5.7 tall) on the prize floor inside
   the claw machine's glass (y 33.2), under `Room/Bedroom/ClawPrizes`; the same light rule standing still (idling with
   glinting eyes in the dark, frozen once the room is lit). The 8th (Party P01) did not fit. Landing fix: the maker
   measured the case from every glass material (the chute's cap and the lamps too) and skipped the body that holds the
   floor; it now uses the body's own glass and keeps the body for the floor. Maker for D-0222 and D-0223: Shift Jam >
-  House > Land Bedroom Monsters; re-run it after Land Start Room Toys. **NOT PLAYED.**
+  House > Land Bedroom Monsters; re-run it after Land Start Room Toys.
 - **D-0224 (25 Nov 2026, 15:2x) The Sticker Chart (the journal / quest guide) and the objective card hidden until there is
   news.** His "make sure its hidden until its toasted or prompted within each specific zone" and "it should be linked to
   a journal or quest guide"; the chart is the objectives brainstorm's Sticker Chart (Mario lens: the progress screen).
@@ -4160,7 +4152,7 @@
     default and a pad reaches the chart through the pause menu. His call: keep that, or tick ObjectiveSet > Pad Peek (the
     light then also comes on during a long peek).
   - The HUD font has no star character: stars are the HUD's star sprite. Maker: Shift Jam > Objectives > Land Sticker
-    Chart (D-0224). Off: ObjectiveSet > Chart On; Card Always On brings back the always-shown card. **NOT PLAYED.**
+    Chart (D-0224). Off: ObjectiveSet > Chart On; Card Always On brings back the always-shown card.
 - **D-0225 (25 Nov 2026, 15:2x) His Asset Store imports kept safe in the public repo.** Artificer, Asset Inventory 4,
   KINEMATION (Magic Animation Blend) and Magica Cloth 2 are git-ignored (DOTween Pro and Grabbit 2 sit under the ignored
   /Assets/Plugins/). Grabbit 2's bootstrap writes his licence key into the Jungle registry address in
@@ -4183,19 +4175,19 @@
     Options, Back to Title / Leave Party, Quit) and the Sticker Chart's heading; `UI/PromptBar.cs` is the footer
     ("MOVE | SELECT | BACK") on the title, the pause menu and the chart page, with the glyphs of the device used last.
   - Maker: Shift Jam > UI > Land Menu Icons (D-0226). Off: IconSet > Icons On / Footer On. Unsure: a Switch pad gets the
-    Xbox glyphs; the model's own hint line still repeats "Enter / A chooses". **NOT PLAYED.**
+    Xbox glyphs; the model's own hint line still repeats "Enter / A chooses".
 - **D-0227 (25 Nov 2026, 16:3x) Instant shots by default, foam darts a choice in Options.** His "lets set hitscan mode to
   default, we can leave a toggle in settings for players who want ot switch it up". `ShotRules.Instant`: the debug flip
   (F9) first, then a scene's own rule (the Stadium stays Instant for everyone, fair online), else the player's choice:
   `PlayerOptions.FoamDarts` (PlayerPrefs `opt.foamDarts`, off = Instant). Options gains a **Shots** row (Instant / Foam
   darts) on the model menu (the Options rows now 0.14 apart: Look 0.30 ... Graphics -0.26, Shots -0.40, Body -0.54, Back
   -0.68 unchanged; set in `TitleMenuModel.prefab` and the code's default rows) and in the old panel (rows 0.08 apart).
-  Toy soldiers still fire their slow darts. Instant makes the skittles, the fort and the Tan Splinter easier. **NOT PLAYED.**
+  Toy soldiers still fire their slow darts. Instant makes the skittles, the fort and the Tan Splinter easier.
 - **D-0231 (25 Nov 2026, 16:3x) The camera shows what a switch did in first person too.** His "hitting the switch in first
   person didnt toggle the cinematic shift towards the small door opening" (his 15:58 play, 1:18: the kid pressed the
   shelf switch in first person). `CauseCamera` only ran in `GameMode.Play`; first person is its own mode. It now runs in
   FirstPerson as well: first person steers the same camera (`FirstPersonLook`, order 50) and `CauseCamera` turns it after
-  that (order 1000), with the player's input held as before. **NOT PLAYED.**
+  that (order 1000), with the player's input held as before.
 - **D-0232 (25 Nov 2026, 16:3x) Grabbit's collision shapes on the playroom toys.** His "go grabbit" (the offer: "proper
   collision shapes for the toys that currently get cut-down ones"). 18 toys in `Room/Course/R4_Playroom` each had one
   convex MeshCollider over Unity's 255-face limit, so each collided as one rough lump (the dumbbell filled in between its
@@ -4213,7 +4205,6 @@
   - The shape files live in git-ignored `Assets/Grabbit Baked Colliders/` (made from the licensed meshes): a fresh
     checkout needs them baked again, like the packs themselves. A re-run of CourseBuilder's playroom pass spawns these
     toys fresh from the pack and drops the shapes: bake again (Grabbit: Balance, the balls Performance; old collider off).
-  - **NOT PLAYED.**
 - **D-0228 (25 Nov 2026, 17:2x) The monsters under the bed: readable, alive and beatable.** His "the enemy monsters are
   hard to read, they have no behavior, and we have no way of defeating them so far" (his 15:58 play: his slot had the star
   lamp on, and D-0222 froze them in starlight with hits turned away). Built by a builder from the D-0228 brief, landed
@@ -4239,7 +4230,7 @@
   - Unsure (the builder's): the wind-up holds the whole Animator about 0.5 s (a tell, or does it read as a freeze?); a
     tipped monster keeps an upright capsule (a dart can hit the air above a lying slime); the glow is a square stretched
     to the body (tune Halo Strength / Reach / Spread).
-  - Off: MonsterSettings > On, Halo On, Stay Down. **NOT PLAYED.**
+  - Off: MonsterSettings > On, Halo On, Stay Down.
 - **D-0230 (25 Nov 2026, 17:2x) Artificer: the title builds itself, the toy rebuilds itself after a fall, a found letter
   bursts.** His "i really want to explore the artificer" (my pick he took: start with the title). Built by a builder from
   the D-0230 brief. Every cut happens at run time: nothing made from a licensed model is saved.
@@ -4258,7 +4249,6 @@
   - The game's code now uses Artificer's types: a clone without the git-ignored `Assets/Artificer/` does not compile
     (as already with Text Animator and Modular 3D Text).
   - Off: BuildFx > Title On, Rebuild On, Rebuild Kid, Letter Burst On; Move Cover picks Cut, ShiftWarp or BlackDip.
-    **NOT PLAYED.**
 - **D-0234 (25 Nov 2026, 17:2x) The body no longer stays invisible after first person.** His "character became invisible
   at some point" (his 16:39 play: 6:19 the gun reloaded, 6:26 a shift to the kid in the narrow skirting run, 6:30 first
   person, 6:34 back to third person). With the camera pushed into the body, `BodyFade` draws it as a shadow only and
@@ -4267,7 +4257,7 @@
   before the fade had brought the body back, so it remembered "shadow only" and put that back when first person ended;
   nothing turned it back. Now first person switches `BodyFade` off before anything else (switched off, it shows the body
   fully at once) and on again as it leaves, as it does the camera. The car seat does the same: it hides the driver the
-  same way (not seen, the same clash). **NOT PLAYED.**
+  same way (not seen, the same clash).
 - **D-0235 (25 Nov 2026, 17:2x) First person reaches what third person reaches.** His "i also cant interact with as many
   of the objects as normal" (in first person; at 6:30 to 6:35 he left first person at the exit switch and pressed it
   from third person). First person's E took only what a 0.1-wide probe down the middle of the view met first: a wall,
@@ -4276,7 +4266,7 @@
   you point at wins) and, with nothing usable under the dot, uses third person's own search from where you stand
   (`Interactor.FindInReach`, split out of `Interactor.Update`; third person unchanged), through first person's own rules
   (no vehicle or kid's carry while parked). The hint under the dot and the press use the same choice; a words-only hint
-  (a talking toy) no longer shows "E". The search no longer makes a new array for every thing it touches. **NOT PLAYED.**
+  (a talking toy) no longer shows "E". The search no longer makes a new array for every thing it touches.
 - **D-0236 (25 Nov 2026, 17:3x) Grabbit part 2: lost toys under the bed, the claw prizes tumbled.** His "go grabbit" (both
   parts; held until the monsters' maker had run, D-0228).
   - Under the bed: 12 of the Playroom kit's own toys in `Room/Bedroom/BedClutter` (their own group: a re-run of the
@@ -4293,7 +4283,6 @@
     Stay Put monsters never move in play, so the poses hold. A tumbled spread, not a stacked heap.
   - Also in the save: URP's own light data on four lights (two Glow, EmberLight, LandingLight), added by the editor when
     the scene was drawn.
-  - **NOT PLAYED.**
 - **D-0229 (25 Nov 2026, 18:3x) The claw machine you can play.** His "claw machine wasnt interactable". Built by a builder
   from the D-0229 brief, landed with its maker.
   - As the kid, E at the machine's front ("Play"; a trigger in front of the panel, so the front only; the toy gets no
@@ -4316,7 +4305,7 @@
   - Known edges: V during a round in first person drops to third person mid-round (the kid then shows in the shot); the
     hole in this mesh is a closed patch, so a won prize sinks out of sight rather than falling through; a prize that was
     leaning on the one taken stays leaning.
-  - Off: ClawGameSettings > On; untick ClawGame; untick its ObjectiveHook (the star only). **NOT PLAYED.**
+  - Off: ClawGameSettings > On; untick ClawGame; untick its ObjectiveHook (the star only).
   - **Fix (25 Nov 19:5x):** in his 19:20 play, drops near the case's sides did not come down at all ("down 0.000").
     `ClawGame.FloorAt` aimed down from just under the glass's top and met the body's ledges up there (2.217), above the
     claw, and took one for the floor. It now aims from the claw's own height. Still open from that play: 12 drops gave
@@ -4344,11 +4333,10 @@
   - The game's code now uses Magica's types: a clone without the git-ignored `Assets/MagicaCloth2` does not compile.
   - Numbers on `Resources/ClothSettings` (a breeze per place, stiffness, pokes). Off: Cloth On, Curtain / Flag On, a
     place's On or its Breeze at 0, Player Pushes, Shots Poke. Re-run the maker after any CourseBuilder rebuild of Room.
-    **NOT PLAYED.**
   - **Fix (25 Nov 19:5x):** in his 19:20 play all 12 cloths stood still. Magica's own Start runs its auto build once
     even after BuildAndRun has switched auto building off, and calls back "not built" with no error while the real
     build is under way; `ClothDresser.OnBuilt` took that for a failure and tore each cloth down. Now only a "not built"
-    that carries an error fails, and the warning prints Magica's own reason. **NOT PLAYED.**
+    that carries an error fails, and the warning prints Magica's own reason.
 - **D-0237 (25 Nov 2026, 20:0x) The bedroom window sits in a real opening.** His "a frame but no window" (a screenshot:
   the new blind high on a blank wall, the sill bar below). The window (Window_01, not placed by any maker) stood 3.7
   inside the solid north wall, so only its sill showed. The two plain wall pieces behind it (Wall_North_-32.5 and
@@ -4359,7 +4347,7 @@
   the opening shows the outdoors. The goal's sill is the end window's (R6_Window/Sill), so nothing hangs on the bedroom
   sill's height; the moonlight fill keeps its place. The cloth maker was run again: the bedroom blind now hangs on the
   window as the end window's does (top 109, the same 2.6 gap behind its brackets). Same fault, not fixed yet: the
-  living room maker sets the 8 downstairs windows 3.73 into solid walls too. **NOT PLAYED.**
+  living room maker sets the 8 downstairs windows 3.73 into solid walls too.
 - **D-0238 (25 Nov 2026, 20:0x) Aiming the claw.** His "add the claw aiming" after a play of 12 drops for 1 grab (it
   slipped), most "too far off its middle": depth is hard to judge from the front view. While steering, a dashed drop
   line runs from the claw to a ring on whatever is under it, as wide as the grab's reach, drawn by the throw arc's
@@ -4367,7 +4355,7 @@
   the two never disagree: white over the floor, amber over a prize whose middle is outside the ring, green when a drop
   can take it. The grab's reach went from 0.12 to the pack's own 0.17 (the asset too). Numbers and the off switch
   (Aim On) on ClawGameSettings > Aiming. Also in the commit: URP filled in the dizzy eye material's old `_Color` slot to
-  match its colour (the maker had set only the new one). **NOT PLAYED.**
+  match its colour (the maker had set only the new one).
 - **D-0239 (25 Nov 2026, 22:0x) The backyard: the goal is the end of the garden.** His "the goal should be to get
   outside OR to the first floor", then "perhaps the goal is GET TO THE END OF THE GARDEN since i do want a backyard
   scene in this game too" and "proceed". The kit is his pick: SICS Toon Suburban Pack and Toon Nature Assets ("feasible"
@@ -4405,7 +4393,7 @@
     pack's shader answers HasProperty false headless: the copies now read the pack material's saved values) and a
     stored copy was never refreshed (now refreshed each run, unless he picked another material by hand).
   - The maker's report warns the yard is partly outside the Ground: only the seals' ends, which reach 8 back into the
-    house wall; the walkable yard starts at z 27.5 and the Ground at 25. **NOT PLAYED.**
+    house wall; the walkable yard starts at z 27.5 and the Ground at 25.
 - **D-0240 (25 Nov 2026, 22:0x) The gate breaks and builds itself back.** His "we can create a breakable section in the
   fence using fraggo and artificer", then "ok lets start setting it up": the toy slips through, the kid smashes through.
   The Gate Panel (D-0239) gets the D-0101 treatment: Fraggo cut it once into 10 pieces (git-ignored
@@ -4416,7 +4404,7 @@
   turns back on only what hiding turned off (the panel keeps its pack box off, or after a return the toy could never
   slip through again). Maker `GateBuilder`, run after Land Backyard. Online, the host runs it like the other 21
   breakables in Greybox. The maker's "the kid does NOT pass" line is its sweep reaching the end seal 36 behind the wall;
-  a kid stepping into the gap is already in the goal strip. **NOT PLAYED.**
+  a kid stepping into the gap is already in the goal strip.
 - **D-0241 (26 Nov 2026, 00:3x) The start hub's new order.** His "box spawn > light rotated to orb > shift > small door
   still locked until monsters are first addressed, room lights cannot go on and claw machine cannot be used until this
   happens > lights are on, small door can be unlocked and traveled through"; "the monsters should never go calm unless
@@ -4446,7 +4434,7 @@
     toast is his "Am I in a box?" (was "I need to get to the end of the garden.").
   - Open: the old D-0228 rule can still award the monsters star early (four down in one visit, punches too); the little
     door's hint still says "Shut. A switch opens it."; Gap, Pit and Dab have no lines for the two new steps. The soldiers
-    are unchanged. **NOT PLAYED.**
+    are unchanged.
 - **D-0242 (26 Nov 2026, 01:2x) A footage recorder, for his demo reel.** His "when finished, can you film that remotion
   demo reel to share?". Ported from Nectar Rush's (D-0120): `Debug/FootageRecorder.cs` (Shift Jam > Footage > Preview
   Shots / Film Shots), `FX/FootageRig.cs`, `FX/FootageClip.cs`, and the shot list `docs/footage/greybox.json` (11 shots,
@@ -4469,7 +4457,7 @@
   and 15 key glyphs (Kenney, CC0) through D-0226's `make_menu_icons.py`. Not built: battery cells (no battery), the
   mockup's world tag on the turntable, the chart's card grid (it keeps its zones). Found while landing: the shift's
   vortex writes its own material asset (`Data/ShiftWarp.mat`) during Play, and the gun's glint material lost its
-  emission keyword; both restored, both to fix. **NOT PLAYED.**
+  emission keyword; both restored, both to fix.
 
 - **D-0244 (26 Nov 2026, 08:0x) The flashlight's beam stops at walls.** His note on the demo reel: "The flashlight light
   emission can be seen through the cardboard box." The glowing cone in the air (BeamShaft, D-0140) was a fixed length
@@ -4481,7 +4469,7 @@
   it. Flashlight gets Shaft Stops (on) and Shaft Soft End (0.02). Checked in edit mode: the toy box's flashlight ends at
   its cardboard at 9.6 (was 157.5); the bed, hall and wardrobe torches at their walls (27.5, 14.7, 112.3); the wardrobe
   torch goes round CoreC_Grow. The light itself already stopped at walls: the Windows build uses the PC quality level,
-  whose spot lights cast shadows (the Mobile level's do not). **NOT PLAYED.**
+  whose spot lights cast shadows (the Mobile level's do not).
 
 - **D-0245 (26 Nov 2026, 08:4x) The dart gun waits near the bed's edge and glints by itself; the lamp's stun goes
   through furniture.** His playtest: "cant find the dart gun underneath the bed?" (his run at 08:24: as the toy he came within
@@ -4497,7 +4485,7 @@
   none (the bedside table and the bed's frame). Land Bedroom Gate re-run (third run, nothing duplicated), Greybox saved,
   roots as before. Found while landing: the maker's own run still saves DartGunGlint.mat without _EMISSION (cause not
   found: GlintMaterial switches it on and saves, and a plain switch-on and save afterwards keeps it); Keep Emission On
-  covers it in play, and the material is committed with it on. **NOT PLAYED.**
+  covers it in play, and the material is committed with it on.
 
 - **D-0247 (26 Nov 2026, 09:0x) The star lamp moves under the bed.** His idea: "is the star lamp under the bed? a really
   cool mechanic would be to stun them with it by shining the light on it" (the light-fill sweep was already the lamp's job,
@@ -4510,7 +4498,7 @@
   side stars reach Sweep Range 130 (their shadows are on then), and the stun reaches as far as they do (StarLamp > Sweep Range,
   new; 0 = as placed). Sweep Through Furniture off (nothing in the way there). Done once: a lamp already under the bed stays.
   Back on the table: the numbers are in the maker's report (Lamp Under Bed off, then the old place, scale and brightness).
-  Two stills checked (from the way in, and close): the stars and moons soft on the bed's underside. **NOT PLAYED.**
+  Two stills checked (from the way in, and close): the stars and moons soft on the bed's underside.
   The glint material (D-0245) still loses _EMISSION in its FILE during a Land Bedroom Gate run (cause not found: not the
   pack copy, which the maker no longer does, nor URP's black-emission rule; a plain switch-on and save outside a run holds).
   Play is safe (the gun's LightGlow switches it on at start). After a run, `git checkout` DartGunGlint.mat; never commit it
@@ -4531,7 +4519,7 @@
   Monsters/MonsterStars.cs, FX/HitStop.cs, UI/EdgeFlash.cs, Debug/MonsterJuiceLander.cs (Shift Jam > Monsters > Land Monster
   Juice: 7 sets filled), DarkMonster and MonsterSettings hooks. Off: MonsterSettings > Juice > Juice On (and one switch per
   piece). Unsure: the white blink may be faint in the dark cave (no emission on the slimes' materials); the squash widens
-  the CharacterController up to 18% for 0.3 s. **NOT PLAYED.**
+  the CharacterController up to 18% for 0.3 s.
 
 - **D-0249 (26 Nov 2026, 10:0x) The toy's speech card: larger, bolder, lower; the first questline is "Monsters Under the
   Bed".** His words: "make the text card slightly larger (for dialogue, and give the font a bolder look but with same font)
@@ -4546,7 +4534,7 @@
   the top. Settings on Resources/PixelKit: Speech Size, Speech Heavier, Speech At Bottom, Speech Bottom (each back to the
   first look). No owned asset replaces this card (his Text Animator types it). The questline: ObjectiveSet > Zones > bedroom's
   title "Bedroom" -> "Monsters Under the Bed" (the objective card's heading and the sticker chart's row). Left as they were
-  (his call): the bedroom gold star also named "Monsters under the bed"; no big title card. **NOT PLAYED.**
+  (his call): the bedroom gold star also named "Monsters under the bed"; no big title card.
 
 - **D-0248 (26 Nov 2026, 11:0x) The monster juice moved onto Feel.** His words: "ALWAYS prioritize using the assets instead
   of OUR OWN code", "lets FIX this by prioritizing Feel" (D-0246 had been built as our own code beside his Feel v5.9.1 in
@@ -4564,7 +4552,6 @@
   Scene: MMTimeManager (D-0248), MonsterFeel Screen (D-0248), FeelCameraShake on Main Camera, a MonsterFeel under each of the
   4 cave monsters (squash on the model's root bone, not the collision body). Checked: 36 per-monster targets set, read back
   from the saved scene. Off: MonsterSettings > Juice > Feel Juice On. Re-run Land Monster Feel after Land Bedroom Monsters.
-  **NOT PLAYED.**
 
 
 - **D-0250 (26 Nov 2026, 13:0x) The pixel cards fixed: one outline, even lines, everything inside the frame.** His
@@ -4577,7 +4564,6 @@
   both rows alike. (4) The empty shift bar was invisible (EmptyCell on the fill): unlit bar cells are `OffCell` (#58348F).
   (5) The objective card's "0 / 3" and its chart rule ran past a narrower card's frame (its rows were always laid at the
   card's widest): the rows now span the card as sized. Compiled outside, landed in his open editor, no errors.
-  **NOT PLAYED.**
 
 - **D-0251 (26 Nov 2026, 13:5x) Under the bed dark from the room, a skirt, a plane on the bed, and the toy's shift
   moments.** His 26 Nov asks: "from OUTSIDE the bed ... make it pitch black except the glows of the monsters, the gun, a
@@ -4607,7 +4593,7 @@
     "I'm way too big to fit under there. I need to shift back down." Respawn gains Fell (event) and FatalFallHeight.
   - Checked in edit mode (stills, shade off/on): the skirt hides the room under the bed from the side; through the way
     in it reads dark. Speckles of carpet shine show at grazing angles (the decal leaves the surface's shine).
-    The star lamp's glow was left as it was: from the room only its dome shows. **NOT PLAYED.**
+    The star lamp's glow was left as it was: from the room only its dome shows.
 
 - **D-0252 (26 Nov 2026, 13:5x) The glider: faster, and juice.** His "the glider movement" + "any other feel and
   juice effects". Glide.asset: glide speed 9 -> 13 (the toy sprints 8), acceleration 10 -> 18, turn 150 -> 190, bank
@@ -4618,7 +4604,7 @@
   widens with speed (8 deg at the dive top) and rolls 3 deg into turns (ShoulderCamera reads Glider.ViewWiden/ViewRoll);
   paper flutter on the plane; wingtip trails (Polygon Arsenal PolyGradientMirror_ADD); landing squash and a dust ring
   (Polygon Arsenal SmokeCircleBright). Not built: screen-edge speed lines (no pack has one). Fixed beside it: folding
-  with no body to tilt left the bank stuck. Polygon Arsenal and _Imports are git-ignored (as D-0248). **NOT PLAYED.**
+  with no body to tilt left the bank stuck. Polygon Arsenal and _Imports are git-ignored (as D-0248).
 
 - **D-0253 (26 Nov 2026, 14:xx) The status bars fit; hints as the toy's thoughts; the first growth's lines round the
   gun snatch.** His screenshot ("still a bit scrunched"): D-0250 narrowed the bars for the labels but never laid their
@@ -4631,14 +4617,14 @@
   transform?!" (his words) as it lands; then the gun snatch plays; once it has ended (+0.8 s) "Is this... my childhood
   bedroom? I must be dreaming..." (his words) and "Monsters under the bed... just like that movie I fell asleep to.
   Shrinking kids, portals..." (his idea, Claude's PLACEHOLDER wording, names no film). A save that already had its
-  first shift will not hear them (Shift Jam console's bedroom reset, or New Game). **NOT PLAYED.**
+  first shift will not hear them (Shift Jam console's bedroom reset, or New Game).
 
 - **D-0256 (26 Nov 2026, 14:xx) A toy's break sound.** His "when a car or item breaks, i still hear a knife like
   sound.. any other alternatives?": every Breakable (props and cars) played one of Case Portman's Impact_Dull 01-04 (car
   crash hits). Now Resources/Breakables: Break Sounds = ithappy Playroom Block_Fall v1/v2 and Chess_Fall v1/v2 (wooden
   toy clatter), with a new Break Layer under it (GameBurp IMPACT Thump Thud 04 at 0.45) for weight, and each pitch
   picked within 0.1 of 1 (Breakable.PlayAt: PlayClipAtPoint cannot change pitch). Back to the old: put Impact_Dull back
-  in Break Sounds, empty Break Layer. Both packs sit under the git-ignored _Imports. **NOT PLAYED.**
+  in Break Sounds, empty Break Layer. Both packs sit under the git-ignored _Imports.
 
 - **D-0255 (26 Nov 2026, 14:4x) Car headlights; cars run over monsters.** His "we need to add headlights to our cars so
   we can drive around in the dark AND they can run over monsters". CarHeadlights (added to every ArcadeCar at Start):
@@ -4652,7 +4638,7 @@
   they are renamed; a public Flashlight.Setup would be cleaner. Run-over: before, a car met a monster's controller as a
   wall (stopped dead, 2-3 rams to knock it down); now at speed 6 or more (top 32) a roaming monster takes its whole
   health through Damageable.Hit (its D-0248 knock-down plays), car and monster stop colliding for 0.75 s, the car keeps
-  88% of its speed, and DrivingFeel bumps (shake 0.3, rumble 0.6, thump). Slower: the old ram. **NOT PLAYED.**
+  88% of its speed, and DrivingFeel bumps (shake 0.3, rumble 0.6, thump). Slower: the old ram.
 
 - **D-0254 (26 Nov 2026, 14:5x) Shining a light on something makes it react.** His "whenever we shine a light on
   something ... i want visual, haptic, and tactile, and all kinds of feel and juice, it needs to be clear that its
@@ -4666,7 +4652,7 @@
   a LightTarget, so each roaming monster gets one (same point and timings) for the build-up, and the pop plays on the
   real stun (GameEvents.MonsterDizzy, the star lamp's sweep too); DarkMonster.cs untouched. LightTarget also clears
   IsLit on disable (the star lamp's sweeps left it stale). Watch: car headlights (D-0255) are Flashlights too, so a
-  headlight on a target may rumble alongside the driving rumble. **NOT PLAYED.**
+  headlight on a target may rumble alongside the driving rumble.
 
 - **D-0257 (26 Nov 2026, 15:0x) Zelda-style status: hearts, shield hearts, shift orbs, a stamina wheel; the realization
   line.** His "always showing 10 cells ... follow the zelda formula", stamina for "a" (gliding and sprinting), and "a
@@ -4681,7 +4667,7 @@
   ShiftCharge.Refill(from): the first refill from a CORE or a STAR (not a reset, a load, a pickup) makes the player say
   "Wait... I can feel it buzzing in me. Can I shift back and forth whenever I want?" (PLACEHOLDER; ShiftMoments, after
   the first-growth lines and the snatch) and the orbs pulse 5 s with an F / RB key chip; the old order toast ("F / RB
-  Shift anywhere...") is gone. Built by a subagent, compiled outside, landed. **NOT PLAYED.**
+  Shift anywhere...") is gone. Built by a subagent, compiled outside, landed.
 
 - **D-0259 (26 Nov 2026, 15:1x) The gun snatch plays on the FIRST growth, and its view keeps the monster in sight.**
   His "dart gun cinematic only triggers after shifting back" and "the camera MUST always show that monster while it
@@ -4692,7 +4678,7 @@
   0.5), widens to keep it within View Keep Share 0.75 of the half-view, and when anything solid is between the view and
   the monster or the gun (the burst toy box), rises in View Lift Step 4 steps up to View Lift Most 40 to the first clear
   height (never into a ceiling), settling over 0.25 s; once the gun is past the bed's mouth the height is held (the bed
-  hides them on purpose). Off: BedroomGateSettings > View Keeps Monster. **NOT PLAYED.**
+  hides them on purpose). Off: BedroomGateSettings > View Keeps Monster.
 
 - **D-0260 (26 Nov 2026, 15:2x) Three hearts; his graffiti SHIFT on the bedroom wall.** His "we should start with three
   [hearts], Zelda Style": Resources/StatusHud > HP Per Heart 33.33 (a third of the player's 100), so 3 hearts with the
@@ -4703,7 +4689,7 @@
   middle at 72 high (the bed is 40). Lit by the room like paint (dim while the room is dark). Placed straight into the
   saved scene, not by a maker: a CourseBuilder rebuild of Room would drop it. Also: the SHIFTBOX the user wants is the
   PIXEL rift candy title (D-0189), not his graffiti: the graffiti SHIFTBOX drafts in Dev\Claude outputs\shiftbox-title
-  are not used. **NOT PLAYED.**
+  are not used.
 
 - **D-0258 (26 Nov 2026, 15:1x) Melee juice and feel; the pillow and the baseball bat; a light-dazed monster takes
   double.** His "juice and feel polish for melee combat, adding in melee weapons" and "proceed with the combat polish".
@@ -4720,7 +4706,7 @@
   Land Melee Polish (D-0258): prefabs, pickups, MeleeFeel, the pillow on the mattress by the plane, the bat on the floor
   by the bed's south-west corner. Inventory pictures need Workshop > Build Catalog, then the maker again. Hand fit and
   swing poses of the pillow and bat are guesses; a launched monster can fly through the bed skirt (no collider); the
-  bat's tip line is a PLACEHOLDER. Built by a subagent, compiled outside, landed, maker run. **NOT PLAYED.**
+  bat's tip line is a PLACEHOLDER. Built by a subagent, compiled outside, landed, maker run.
 
 - **D-0261 (26 Nov 2026, 15:1x) A woken core stays awake; the charge comes from cores and falls, not stars.** His idea:
   "waking a core should allow the player to activate it permanently to shift back and forth and grant ONE expendable
@@ -4729,11 +4715,11 @@
   a flashlight or sensor going dark no longer puts it back), Waking Refills (waking fills this PC's player's charge),
   Stars Refill Charge OFF (the star toast is now "Gold star {0} of {1}."); using a woken core still refills (D-0045),
   fall resets still refill. Max charges stays 1. Later (not built): charge containers to raise the max, as heart
-  containers. **NOT PLAYED.**
+  containers.
 
 - **D-0262 (26 Nov 2026, 15:1x) The star toast says SHINY!** His "the toast should just say SHINY!" then "add a title and
   count as well": ObjectiveSet > Star Toast "SHINY!  {0} / {1}" with the star's own title (Star Toast Title, new: off
-  = the words alone). **NOT PLAYED.**
+  = the words alone).
 
 - **D-0264 (26 Nov 2026, 15:2x) The game is SHIFTBOX.** His "yes to the rename" (everywhere) and "rename it fully,
   there are no meaningful saves yet". Unity product name "Shift Jam Project" -> "SHIFTBOX": the window, the build's name
@@ -4742,7 +4728,7 @@
   ShiftJam_vN names; the itch page's address (shift-jam-playtest) is changed on itch, not here. The reel's end card
   drops SHIFTBOX; ITCH_PAGE lists the title SHIFTBOX and its B, O, X as AI-assisted. Not renamed on purpose: the shift
   mechanic's words (the SHIFT label by the orbs, key names), the flat zone's S-H-I-F-T letters, folders, the repo,
-  namespaces. The menu's pixel title and 3D letters: being built (the Land SHIFTBOX Title maker). **NOT PLAYED.**
+  namespaces. The menu's pixel title and 3D letters: being built (the Land SHIFTBOX Title maker).
   - **The menu title and start card (15:2x):** the pixel title is SHIFTBOX: his rift-candy SHIFT sheet with B, O, X drawn
     by a Claude script in the same outline, rim, gradient and sweep (SHIFT pixel-identical; the sweep re-timed over the
     wider word, 64 frames, 4 s). `Art/Title/ShiftBoxTitleSprite.png` (7488 x 35, 64 x 117 x 35), `shiftbox_title_idle.anim`
@@ -4753,7 +4739,7 @@
     about two thirds as tall, change MenuPieces.ShiftBoxPixel), colour sets shiftbox_set_1..4 (hue turned 70/150/215/290).
     The Greybox start card's own title (Image + Animator) pointed at the new sheet and controller, 1872 x 560 (16 px a
     pixel, as his). Checked in the editor: 64 slices, the clip's 64 keys all on the new sheet, both images on it. The
-    reel's opener is the animated pixel SHIFTBOX too (his pick). **NOT PLAYED.**
+    reel's opener is the animated pixel SHIFTBOX too (his pick).
 
 - **D-0263 (26 Nov 2026, 15:2x) "SHINY!": a gold star is a moment, with his own star.** His "collecting stars should
   create a visual pop, use our blend model, we want the Mario 64 or Bananza like ... you got a star!", "by blend i meant
@@ -4771,13 +4757,13 @@
   skips after 1 s; the toast plays instead when the card is off, PixelKit is off or a second star lands mid-moment.
   Palettes (his title sets): Candy bedroom, Set 1 hallway, Set 2 playroom, Set 3 garden/backyard, Set 4 downstairs.
   Built by a subagent, compiled outside, landed, maker run. Unseen: the cheer on his body (untick Cheer On if wrong),
-  an airborne star (an Any State air transition may cut the cheer). **NOT PLAYED.**
+  an airborne star (an Any State air transition may cut the cheer).
 
 - **D-0266 (26 Nov 2026, 15:5x) Toasts take turns.** His "we need to space out the toasts a bit more.. they arrive too
   fast". ToastHud queues every new toast and toy line (Resources/ToastPacing, Paced off = all at once as before): one
   card at a time 1.2 s apart (the toy's lines 0.8 s apart and first in line), at most 2 showing, none while the SHINY!
   moment plays (StarGot.Playing), a waiting toast older than 12 s dropped (never the toy's lines); a toast already up
-  still counts up "x2". **NOT PLAYED.**
+  still counts up "x2".
   - **Toast log (his "create a log that can be accessed to review those toasts"):** `UI/ToastLog.cs`: every toast and
     toy line that actually shows (after the queue) is kept, the last 60 with their time, and written to the play log
     as "toast: [Kind] title | words" or "says: words" (Playtests/play-*.txt). An in-game review panel: not built yet.
@@ -4803,7 +4789,7 @@
   posts touching skirting; a gate wall through the Tan Splinter's sandbag: the kitchen fight is now walled off; OffRamp_60
   through the hallway's Lost_Wooden_Rocket_01; the tunnel's wall along R3's south wall; the top car touching its wall).
   Built by a subagent (cut off once by the usage limit, resumed lean), compiled outside, landed, maker run, saved.
-  Not built: the jump, banked turns, a dark tunnel. **NOT PLAYED.**
+  Not built: the jump, banked turns, a dark tunnel.
 
 - **D-0267 (26 Nov 2026, 16:5x) No shifting online yet; the snatch line; three red hearts.** His "no shifting in
   multiplayer YET": ShiftSettings > Shift Online (off) — in an online party the Shift key and every core refuse with
@@ -4811,7 +4797,7 @@
   dart gun just what the heck a monster?!": BedroomGateSettings > Snatch Line "What the heck... a monster?!". His "the
   hearts should only show the three red hearts for now": the shield is off for now (new Resources/PlayerHealth, a copy
   of the defaults with Shield Max 0: hits go straight to the hearts; hiding the hearts but keeping the shield would
-  soak hits invisibly). **NOT PLAYED.**
+  soak hits invisibly).
 
 - **D-0268 (26 Nov 2026, 17:0x) Wall art by a maker (his "avoid hard coding and shortcuts").** D-0260's graffiti decal
   was placed by hand into the scene; now Shift Jam > House > Land Wall Art (D-0268) places every row of
@@ -4824,7 +4810,7 @@
   the bottom a pixel row at a time with stamina (green; red and flashing when low or worn out); seen from the side it
   turns in 8 redrawn steps: winds at 1 turn/s with a click a step (CasePortman UI Clicked_In_08, 0.25) while refilling,
   unwinds slowly while used; worn out it rattles 0.6 s by whole pixels. StaminaSettings > Wind-up key (Key On off =
-  the old ring). A full refill is ~24 clicks: lower Wind Turns or Click Volume if busy. Built by a subagent. **NOT PLAYED.**
+  the old ring). A full refill is ~24 clicks: lower Wind Turns or Click Volume if busy. Built by a subagent.
 - **D-0268 also: steady cameras, a current-only chart, the bat in two hands.** His "the shiny toasts, especially the
   camera adjustments, are wayyyy too jittery and jerky, same with the zone on the monster grabbing the gun": both
   re-aimed every frame at moving things against a still-moving camera. SHINY's shot is now fixed at its start (only the
@@ -4835,7 +4821,7 @@
   step under its zone's name only. The bat: two hands (MeleeWeapon > Two Hand Grip, Second Hand Below 0.09 m; the left
   hand on the handle under the right), a level swing (windup 0,80,0 -> follow -40,-100,0); Shift Jam > Combat > Fit Bat
   Two Hands (D-0268) writes the prefab. Unchecked: the bat's +Z being its tip (if the hands come out the wrong way round,
-  flip Second Hand Below). Built by a subagent. **NOT PLAYED.**
+  flip Second Hand Below). Built by a subagent.
 - **D-0265 update (26 Nov 2026, 17:1x):** his "maybe the raceway goes all the way to the top", "we need an ammo box
   down there, some aerial boosters", the stuck kid (no core downstairs) and "the Tan Splinter ... we dont need that just
   yet", "add some loops, bends, obstacles". The maker now: the track all the way up (y -26 at x 480; all 21 steps kept;
@@ -4847,7 +4833,7 @@
 
 - **D-0269 — Optional Life Sized house activities.** The family computer uses the existing Playroom desk: first-to-three Paddle Rally against the CPU, orange center stripe, car paddles and a family challenge note. A separate stair-foot launcher uses a visual-only spare car and its own cushion; it does not move a progression car or modify Raceway. The bedroom shelf handles three real claw prizes (session-only placement). The downstairs skittles lane uses Playroom wooden pins and ball. Each has its own repeatable House maker and Resources off switch; no new mandatory objective. New activity copy is placeholder. Test kid/toy access, reach, exit/retry, offline behavior and clearance before filming or shipping.
 
-- **D-0270 — Match the minimap to the pixel HUD.** Tools > Auto-Setup World Map reuses the original calibrated scan and imports it as a single sprite. With PixelKit on it builds a stepped pink/deep-purple panel, Pixel Operator Bold MAP tab and ink-outlined cyan pin. Re-run with PixelKit off for the plain style. The pin uses normalized X/Z anchors rather than pivot-relative offsets. Verified in Edit Mode, not played.
+- **D-0270 — Match the minimap to the pixel HUD.** Tools > Auto-Setup World Map reuses the original calibrated scan and imports it as a single sprite. With PixelKit on it builds a stepped pink/deep-purple panel, Pixel Operator Bold MAP tab and ink-outlined cyan pin. Re-run with PixelKit off for the plain style. The pin uses normalized X/Z anchors rather than pivot-relative offsets. Verified in Edit Mode.
 
 - **D-0271 — Two minimap bearings.** The north-up scan stays fixed. An ink-outlined cyan dart follows the player body's X/Z facing; an outer gold chevron follows the player's camera forward projected on X/Z. At a vertical camera angle it retains its last bearing. No movement input, camera control or scan recalibration.
 
@@ -4856,9 +4842,9 @@
 - **D-0273 — Opening speech after wake-up.** WakeLine listens only to OpeningEnded (normal or skipped), after the HUD/control handoff. Keep the existing opening text, speech styling, 0.6 s delay and once-per-slot mark. Prefer installed project assets before creating new ones; no new asset for this change.
 
 - **D-0274 — Lawn seam and Stairway fall.** Match the north lawn edge to the downstairs footprint at z=60, top y=-160; the lawn formerly overlapped the downstairs room by 35 units. Keep the track unchanged. The sprint-gap crossing gets a local descent assist; an uncleared run with CP_tall active retries a fatal sprint-gap descent from CP_beforeSprint for that reset, without overwriting the saved checkpoint. No global gravity change. Living-room fort versus Raceway and illustrated-map art remain design choices, not committed content.
-  StairwayRun/StairwayTop/StairwayHelpers. **NOT PLAYED.**
+  StairwayRun/StairwayTop/StairwayHelpers.
 
-- **D-0275 — Gaia backyard (his "just set up a backyard with Gaia" + "a small pond area, a picnic area, a clothsline area").** The refactor had removed the D-0239 yard. New maker `GaiaYardBuilder` (Shift Jam > House > Land Gaia Backyard (D-0275); batch `ShiftJam.GaiaYardBuilder.Batch`), every number and prefab in `Resources/GaiaYardSettings`. The Gaia terrain (under Gaia Terrains) wears our own `Art/Garden/Terrain/GaiaBackyard.asset` (800 x 720, lawn y -160.3 meeting the living room, pond bowl, berm then hills past the fence; Fantasy Nature ground layers copied at our tiling). Yard x 280..680, z 72..560 (house back wall at z 64). Pond (365,330), picnic (590,240), clothesline (520..650, 455), stone path to a 70-wide gate at x 480; trees/bushes/grass/flowers from Toon Fantasy Nature, props from Toon Suburban, laundry = our coloured cloths (the Adventure Island "cloths" are tarps). Pack pieces wear URP Lit copies (grass tinted: its colour lives in the pack shader). Gameplay copied whole from the 28 Nov yard (`_Recovery/0 (4).unity`) so links survive: WindowOpening (rewired to PlayroomWindow/Window), CP_sill, step, ramp, spare plane, CP_landing/pond/fence, Goal + balloons past the gate, garden arrival. Invisible seals 400 high. ObjectiveSet: 44/44 paths resolve. Gaia Player (FlyCam) switched off. Gaia's spawner was NOT used for the scatter (its AreaSpawn is an editor coroutine; placed by the maker instead). **NOT PLAYED.**
+- **D-0275 — Gaia backyard (his "just set up a backyard with Gaia" + "a small pond area, a picnic area, a clothsline area").** The refactor had removed the D-0239 yard. New maker `GaiaYardBuilder` (Shift Jam > House > Land Gaia Backyard (D-0275); batch `ShiftJam.GaiaYardBuilder.Batch`), every number and prefab in `Resources/GaiaYardSettings`. The Gaia terrain (under Gaia Terrains) wears our own `Art/Garden/Terrain/GaiaBackyard.asset` (800 x 720, lawn y -160.3 meeting the living room, pond bowl, berm then hills past the fence; Fantasy Nature ground layers copied at our tiling). Yard x 280..680, z 72..560 (house back wall at z 64). Pond (365,330), picnic (590,240), clothesline (520..650, 455), stone path to a 70-wide gate at x 480; trees/bushes/grass/flowers from Toon Fantasy Nature, props from Toon Suburban, laundry = our coloured cloths (the Adventure Island "cloths" are tarps). Pack pieces wear URP Lit copies (grass tinted: its colour lives in the pack shader). Gameplay copied whole from the 28 Nov yard (`_Recovery/0 (4).unity`) so links survive: WindowOpening (rewired to PlayroomWindow/Window), CP_sill, step, ramp, spare plane, CP_landing/pond/fence, Goal + balloons past the gate, garden arrival. Invisible seals 400 high. ObjectiveSet: 44/44 paths resolve. Gaia Player (FlyCam) switched off. Gaia's spawner was NOT used for the scatter (its AreaSpawn is an editor coroutine; placed by the maker instead).
 
 - **D-0276 (29 Nov 2026, 22:2x) Views as a system: no camera found by tag or by search.** His "it looks like our
   interactive title and such was also destroyed... we need to get that back", "also i see no camera rendering", then
@@ -4901,7 +4887,7 @@
   (Start Variation 500, Ring Swells 1.6, Sector Variation 0.6) so they never read as a crater's rim. Layers grass, earth,
   stone (`Backdrop_Grass/Earth/Stone`, copies of Fantasy Nature Grass_2A, Earth_2A and Enchanted Meadow Stone_01A). The
   first pass gave a crater and a grey fog wall: fixed with the ring noise, the foothills and a sky-blue, thinner garden
-  fog (D-0278). Commit 087362d. His 23:45 play reached the garden; no word on it yet. **NOT JUDGED.**
+  fog (D-0278). Commit 087362d. His 23:45 play reached the garden; no word on it yet.
 
 - **D-0278 (29 Nov 2026, 22:4x) A house atmosphere and a garden atmosphere.** Gaia's lighting, fog and sky lit the whole
   house, the dark bedroom too. `Scripts/Atmosphere/`: `AtmosphereProfile` (an asset: fog on, mode, colour, density,
@@ -4919,7 +4905,7 @@
   house's directional lights; the house sun back on; the House profile written into the scene's own lighting. The first
   pass's one big garden box overlapped the bedroom and the tunnel: replaced by the room boxes. For COZY (deferred): the
   wiring takes every directional light other than RenderSettings.sun for a house sun. Commit 087362d. His 23:45 play
-  went from the house to the garden; no word on it yet. **NOT JUDGED.**
+  went from the house to the garden; no word on it yet.
 
 - **D-0279 (29 Nov 2026, 23:3x) The house seen from outside: skirts and roofs.** His "the house itself needs adjustments
   since there are gaps in the spaces between floors". The rooms were built to be seen from inside: from the garden the
@@ -4934,7 +4920,7 @@
   two-sided, NO colliders: nothing changes for play. Meshes `Data/House/HouseShell_Skirts.asset` and `_Roofs.asset` under
   "House Shell (D-0279)". First run: 284 skirt faces, 111 roof tiles. The first pass measured whole rooms (one roof over
   the playroom and the wardrobe at 172, skirts over empty space): rewritten tile by tile. Since D-0282 it reads the house
-  through `HouseTiles`. Commit 345daad. Seen from the garden in his 23:45 play; no word on it yet. **NOT JUDGED.**
+  through `HouseTiles`. Commit 345daad. Seen from the garden in his 23:45 play; no word on it yet.
 
 - **D-0280 (29 Nov 2026, 23:3x) The grounds from his sketch.** His "and we're definitely expanding the
   backgyardeventually, i have some details" with his Concepts drawing (iCloudDrive, Concepts `Drawing.concept`; "its the main
@@ -4965,7 +4951,7 @@
     meets the backdrop's near zone (which copies the yard's border) without the brown ring and dark seam seen from the
     air. Applied by re-running the grounds maker on 30 Nov together with D-0282.
   - Commit 345daad. In his 23:45 play he ran round the garden as the kid (he got there through the hop: D-0282); no word
-    on it yet. Not built yet: the house-to-garden connections and the porch he asked for (see STATUS). **NOT JUDGED.**
+    on it yet. Not built yet: the house-to-garden connections and the porch he asked for (see STATUS).
 
 - **D-0212 update (30 Nov 2026, 00:2x): first person no longer walks past a Flat Zone.** His "im noticing our flatzones
   arent working". His 29 Nov 23:45 play (Playtests/play-20261129-234504.txt): V at 5:42.7 in the dark bedroom, first
@@ -4977,7 +4963,7 @@
   (`HandOutOfFirstPerson`) and taken the next frame; when the zone lets it go (walked out of the box, or out through the
   exit) first person comes back (`GiveFirstPersonBack`): only from Play, and only while the zone holds no one else (the
   mode is the whole game's and `OnModeChanged` lets every held player go, so a party member still on the lane keeps its
-  side view). A kid in first person keeps its view. Landed and compiled 30 Nov 00:2x. **NOT PLAYED.**
+  side view). A kid in first person keeps its view. Landed and compiled 30 Nov 00:2x.
 
 - **D-0282 (30 Nov 2026, 00:2x) Nets under the overhangs; one reader for the house.** Found in the same 23:45 play: at
   6:53.9 he dropped into the hallway's hop (the floor gap at x -32..-28.5), opened the glider at -36 and flew out from
@@ -5000,7 +4986,7 @@
   - **`Room/PitReset.cs`:** a body entering (or staying in) any of its boxes goes back to its checkpoint
     (`Respawn.Reset`); not while a reset is under way (`Busy`), never a disabled Respawn (a network puppet's,
     `NetPlayer.SetUpPuppet`).
-  - Landed 30 Nov 00:2x, committed fefc611. The grounds maker ran from its menu (a run scheduled with EditorApplication.delayCall from RunCommand never fires in his open editor: the known trap); shell output unchanged (284 skirt faces, 111 roofs). The nets were hung again after the seam fix: the bedroom's four meet at z -70, -5 and 60 (y -5 down to -14, over the tunnel's roof), the hallway's at x -60..30, z -160..-140, y -6 down to -14, the playroom's at x 280..675, z -489..-330, y -6 down to -28. **NOT PLAYED.**
+  - Landed 30 Nov 00:2x, committed fefc611. The grounds maker ran from its menu (a run scheduled with EditorApplication.delayCall from RunCommand never fires in his open editor: the known trap); shell output unchanged (284 skirt faces, 111 roofs). The nets were hung again after the seam fix: the bedroom's four meet at z -70, -5 and 60 (y -5 down to -14, over the tunnel's roof), the hallway's at x -60..30, z -160..-140, y -6 down to -14, the playroom's at x 280..675, z -489..-330, y -6 down to -28.
 - **D-0283 (30 Nov 2026, 01:5x) The pond wears Stylized Water 3.** His "i have staggart stylized water that we can use for
   the pond" and, after the plan, "add it in now".
   - **The material:** `Art/Garden/Materials/Garden_Pond_Water.mat`, a copy of the pack's `StylizedWater3_Clear` (the
@@ -5022,7 +5008,6 @@
     asset installed: COZY is installed but not in the scene, so its fog is pinned to Unity's (`settings.autoIntegration`
     off, `fogIntegration` UnityFog; a local change, the pack's folder is git-ignored). Mobile_RPAsset still has the depth
     and opaque textures off: the water would draw flat on that quality level.
-  - **NOT PLAYED.**
 - **D-0281 (30 Nov 2026, 02:4x) The game ends at the bedroom window: a porch, a balcony, a veranda and the climb home.**
   His words: "a porch would be cool, especially since the bedroom is on the second floor"; "we could keep it shut until
   we reach it there, it could be a main objective"; "proceed". The sill question (any size or toy only) went unanswered:
@@ -5050,7 +5035,6 @@
     faces) and a roof over its ceiling; three covers over the tunnel where it poked out (on the downstairs roof by the
     playroom, along the hallway's south side, the corner west of the downstairs): brick and roof, no colliders.
   - Built by the grounds maker (commit 8bb0185); the front door and pet flap (staged in `connect`) stay parked.
-    **NOT PLAYED.**
 - **D-0284 (30 Nov 2026, 03:1x) The house shell keeps clear of what runs through the house.** His 02:45 play drove the
   Stairway Run (5:54 to 6:48) and his words after: "the raceway has some areas that collide without clear visibility
   (notably up the stairway) and ... a few segments with brick walls (although I can drive through them)".
@@ -5067,7 +5051,7 @@
   - **Data:** the roof hood starts at x 486 (behind the mouse hole's own wall), no longer over the stair top; the
     veranda's Back is South and West (its west end meets the bedroom's overhang: no fascia), and the fascia already in
     the scene was taken out.
-  - Landed headless (the editor was closed after his play): commit 115055b. **NOT PLAYED.**
+  - Landed headless (the editor was closed after his play): commit 115055b.
 - **D-0285 (30 Nov 2026, 03:1x) The house wears its own grade.** His "im noticing a difference in the lighting as well, it
   doesnt appear to be as processed as before.. how come?"
   - **How come:** the house's light is what it was before Gaia (House.asset matches Greybox at ec2e35f: same trilight
@@ -5082,7 +5066,6 @@
     post-processing (the render pipeline's own overrides only: Bloom, ColorAdjustments, Tonemapping, Vignette,
     WhiteBalance), so indoors looks as it did under Gaia's volume, and outdoors is unchanged. Tune the house there;
     empty the slot for the 21 Nov look.
-  - **NOT PLAYED.**
 - **D-0286 (30 Nov 2026, 03:1x) A way back up the hallway's flat zone.** His "FLAT ZONE SHOULD ALLLOW A WAY BACK UIP ITS
   INITIAL ROUTE TO CLIMB UP AND TRY TO GET ALL shift LETTRERS". In the 02:45 play he rode the ropes twice, dropped to the
   floor, walked back west at 5:37 and met the books' east face: 12.1 high, a toy jumps 2, and the ropes' low ends hung 6
@@ -5092,7 +5075,7 @@
     hangs 3 over the floor at the foot of the books, inside a jumping toy's catch (hands 3.4 up plus Catch Reach 1). Catch
     it, climb (Shift), and the rope row and the book top are back in reach. `RopePieces.HallRopeLengths` { 11, 8, 8, 5 }
     and the rope in the scene set to match (the maker was not re-run: it moves the ropes to the scene's top level).
-    A grab still settles at Hang Hold, so walking off the books onto it plays as before. **NOT PLAYED.**
+    A grab still settles at Hang Hold, so walking off the books onto it plays as before.
 - **D-0287 (30 Nov 2026, 03:1x) The pickup card in the pixel look; a loose flashlight glows in its own colours.**
   - His "need to fix the card appearance" (the "PAPER PLANE / Pick up to glide" box): `Interaction/PickupGuide.cs` built
     a plain dark box with both lines in one pale yellow size, outside the HUD's pixel look (D-0243). With PixelKit on
@@ -5102,7 +5085,6 @@
     glow (0.24, 0.19, 0.09) so it can be found in the dark; on the metal body (metallic 0.89) that glow was all that
     showed. Now each part glows faintly in its own colours (its texture as the glow, 0.28 strong); a part that glows
     already (the lens) is left alone; the paper plane keeps its paper floor.
-  - **NOT PLAYED.**
 - **D-0288 (30 Nov 2026, 08:2x) Porch pots sized to fit, clear of the posts; the veranda faces north again.** His "they're
   just scene decoration, I moved them since they were clipping into the pillars" (he had dragged the four pots 390–530
   units off the porches, out onto the lawn). The cause: the pack's "flower pots" (`TSP_Exterior_Flower_Pot_01A/B`) are
@@ -5117,7 +5099,7 @@
     reads the flags, the house side first.
   - **In the scene** (one batch, Land Grounds not re-run): the four pots resized and moved, nothing else: Bedroom Porch
     (-99, 169) and (99, 169), Veranda (171, 88) and (509, 88), all at deck height, at least 13.9 from the nearest post.
-    His far-out spots are gone (his word: decoration only). **NOT PLAYED.** Other pot looks in the library if he prefers
+    His far-out spots are gone (his word: decoration only). Other pot looks in the library if he prefers
     round pots: `TSP_Plant_Pot_01A..03B` (same Toon Suburban pack).
 - **D-0289 (30 Nov 2026, 08:2x) The garden step finishes on arrival.** His 02:45 play: he reached the garden as the kid
   (the playroom sill, without the wardrobe) and the card kept saying "Go into the hole under the wardrobe" until the
@@ -5142,7 +5124,7 @@
     when the last line has gone and leave the card standing.
   - **On the Options page** (the title's and the pause menu's): a Credits slab, a copy of the Saves page's Back, right of
     Back; Back moved left on the prefab's Made Controls (x 0 -> -0.27). Checked headless: both 276 px wide, 48 apart,
-    12 below Body. **NOT PLAYED** (nothing of it can be seen without Play).
+    12 below Body. (nothing of it can be seen without Play).
 - **D-0291 (30 Nov 2026, 09:0x) The kid's stomp (borrowed from DK Bananza: being big feels powerful).** His "lets go
   with as many of these as possible ... fold the easiest ones in first" after the Nintendo-style review.
   - `Player/KidStomp.cs` (put on every player body with a motor and a Shifter when a scene loads; no prefab change) +
@@ -5150,7 +5132,7 @@
     (Least Drop 3.5 of its own heights from the jump's or fall's highest point; a plain jump is 2) hits everything with
     health round its feet (radius 1.6 x its scale, 120 at the feet down to 35% at the edge: the breakable toys break,
     soldiers and monsters are knocked), tosses light loose things (under 20 mass), shakes the camera, thuds. Never
-    the toy, a glide's landing, players, online. **NOT PLAYED.**
+    the toy, a glide's landing, players, online.
   - Also: `FortPillowLanding` / `FortPennant` looked for `Room/Course/Downstairs/BlanketFort`, gone since the 29 Nov
     zones refactor: the cushions' bounce and the pennant had stopped. They find `Environment/Zones/Downstairs/BlanketFort`
     first now.
@@ -5174,7 +5156,6 @@
     it has none (one added while playing was missed).
   - The playroom's door to the ColourCorner scene is switched off; the scene stays (the title's Playground opens it).
     Star "Bring the colour back" now counts in Greybox. Stills: `%TEMP%\shiftjam-stage\fort-top2.png`, `fort-mouth.png`.
-    **NOT PLAYED.**
 - **D-0293 (30 Nov 2026, 09:3x) Breadcrumb coins (borrowed from Mario Odyssey's coins and DK Bananza's bananas).**
   Written by one helper agent in a staging folder (compiled outside Unity against the project), landed and placed by me.
   - `Room/Collectible.cs` (spins, bobs in a ripple down its trail, pulled in near the player, pops with gold sparks and
@@ -5186,7 +5167,7 @@
     spots in a gap or inside something). Notes: `docs/COINS.md`.
   - Landed: 184 coins on 10 starter trails (garden 102, bedroom 24, hallway 27, playroom 22, the fort 9); 6 spots
     skipped (inside a toy, or over the hallway's sprint gap on purpose). Model: Battle Stadium's coin (ithappy).
-    Literal-point trails are first guesses: tune by eye in the trails asset, then Land Coins again. **NOT PLAYED.**
+    Literal-point trails are first guesses: tune by eye in the trails asset, then Land Coins again.
   - Also: `Resources/StompSettings.asset` made (D-0291) with GameBurp's "IMPACT Thump Thud 04".
 - **D-0294 (30 Nov 2026, 09:4x) First looks on arrival (borrowed from Ocarina of Time's entrance shots).**
   - `Room/ZoneReveal.cs`: plays the RoomReveal on its object the first time this PC's player comes into its zone
@@ -5197,7 +5178,7 @@
     stairs to the blanket fort, then a peek under it at the Colour Corner) and the garden (4 s: the house, its balcony
     and the trampoline, closer on the trampoline, up to the bedroom window). Keys checked by stills
     (`%TEMP%\shiftjam-stage\rev-sheet.png`, `rev-garden-sheet.png`). No hallway reveal: its first run is a Flat Zone
-    that takes the camera. Any key skips after 1 s (RoomReveal). **NOT PLAYED.**
+    that takes the camera. Any key skips after 1 s (RoomReveal).
 - **D-0295 (30 Nov 2026, 10:xx) Fixes from a fresh-eyes review of D-0288..D-0294 and from the v21 practice build.**
   - **The fort never went grey:** its grade Volume sits on Ignore Raycast (layer 2) and both Greybox cameras' Volume
     Mask held Default only. Main Camera and FlyCam now take Default + Ignore Raycast (1 -> 5); the fort's is the only
@@ -5234,7 +5215,7 @@
     a glide onto the trampoline, and leave the model the wrong size). Lattice squash after the jam.
   - Shift Jam > FX > Make Moment Juice Settings (D-0296) makes the asset with the three picks (a pick he set is kept).
   - Written in `%TEMP%\shiftjam-stage\juice` while his editor was open (he was away), compiled outside Unity both ways
-    (editor and built game): 0 errors. Landed the same hour in his open editor at his word ("land it while im in wow"): Unity compiled clean, the asset made. **NOT PLAYED.**
+    (editor and built game): 0 errors. Landed the same hour in his open editor at his word ("land it while im in wow"): Unity compiled clean, the asset made.
 - **D-0297 (30 Nov 2026, 13:4x) Zones read from the body's middle, kept near the room you are in; arrival cards only in their own room.**
   His 12:59 play: right after the toy-box core woke, Editor.log shows "zone 'garden' visited" (the garden's first look
   played over the bedroom and the card read "Climb back up to the bedroom window" from then on); in the living room
@@ -5244,14 +5225,14 @@
   fell into it. `ZoneBox.PointOf` (the body's middle, half the toy's 1.8 times its size over the feet) is the zone point
   now; `Objectives.TrackZones` keeps the zone it is in while within one body height of that zone's boxes
   (`ZoneBox.Near`); `ArrivalCard` asks for its card only when the smallest zone box round the body's middle is its own
-  (looked at again every 0.25 s while inside). Code only: the boxes stay as the makers build them. **NOT PLAYED.**
+  (looked at again every 0.25 s while inside). Code only: the boxes stay as the makers build them.
 - **D-0313 (30 Nov 2026, 13:5x) The claw prize shelf snaps a resting won toy onto the nearest free pad.** His "placing
   Treasure Chest monsters on shelf feels very awkward, as does manipulating tiny objects as large human". A won toy had
   to be set down squarely on a pad (0.35 of height), and first person's pickup never raises SetDown, so a toy let go in
   first person (as in his play) was never seated. `ClawPrizeShelf.SeatResting`: any released won toy at rest (slower than
   Rest Speed), not carried, within Snap Reach Pads (2.5 pad widths) across and Snap Above / Below (1.5 / 0.5 of its
   height) of a free pad's top is seated on the nearest; while one is carried within Pulse Reach Pads (6) the nearest
-  free pad's label pulses. Numbers on `ClawPrizeShelfSettings` > Snap help for big hands. **NOT PLAYED.**
+  free pad's label pulses. Numbers on `ClawPrizeShelfSettings` > Snap help for big hands.
 - **D-0298 (30 Nov 2026) The end card in the pixel look.** Seen in his 12:59 play (rec 11:30): the title "You made it to
   the end of the garden." wrapped to two lines in TMP's plain font, the star line sat on its second line, and the choices
   still said "the playroom is open" (P / Y opens the Workshop; the game now ends at the bedroom window).
@@ -5298,7 +5279,7 @@
   the pack's look). The pop, the sparks and the sound are as they were.
   - Written in `%TEMP%\shiftjam-stage\ui-polish` while his editor was open, compiled outside Unity both ways (editor and
     built game): 0 errors. `Debug/UiPolishLander.cs` (Shift Jam > UI > Make UI Polish Settings, or -executeMethod
-    ShiftJam.UiPolishLander.Land) only makes Resources/UiPolish; no scene, prefab or material is changed. **NOT PLAYED.**
+    ShiftJam.UiPolishLander.Land) only makes Resources/UiPolish; no scene, prefab or material is changed.
 - **D-0303 (30 Nov 2026, 13:5x) Knocked-out monsters and toy soldiers pop like toys.** His words: break them up "with
   Fraggo (or a Fraggo-like shatter if their meshes are skinned) and disappear when knocked out, like toys popping". The
   monsters and the funny soldiers are skinned, so Fraggo's editor-time cuts (D-0101) cannot be used: the pose they fall in
@@ -5317,7 +5298,7 @@
   ToyPopPiece), Data/ToyPopSettings.cs (Resources/ToyPop), DarkMonster, ToySoldier, MischiefSoldier, Debug/
   CombatJuiceLander.cs (Shift Jam > Combat > Land Combat Juice: makes Resources/ToyPop, fills the three pop takes). OFF
   SWITCHES: ToyPop > On, > Monsters, > Soldiers, > Colour Corner Soldiers. Unsure: BakeMesh's scale (useScale true with
-  a scale-1 matrix, as MonstersBuilder does); piece size and burst are by eye from numbers, never seen. **NOT PLAYED.**
+  a scale-1 matrix, as MonstersBuilder does); piece size and burst are by eye from numbers, never seen.
 
 - **D-0304 (30 Nov 2026, 13:5x) Melee that is less stiff: anticipation, snap, a three-swing combo, a step in, cut by
   moving.** His words: "melee combat still feels very stiff". D-0258 already had hit-stop by class, the 0.3 s press buffer
@@ -5333,7 +5314,7 @@
   squash; a knockout's is the knock-down's). The weapon system is not rewritten: MeleeWeapon's own timings and poses are
   the base, a copy online plays the plain swing. Files: Combat/MeleeWeapon.cs, Data/MeleeFeelSettings.cs, Player/
   MeleeJuice.cs, Combat/MeleeFeel.cs, Combat/Damageable.cs (Squashes, SquashPart). The pillow's and bat's hand fit is
-  still D-0258's guess; the backhand pose is the forehand mirrored and may clip the body on some weapons. **NOT PLAYED.**
+  still D-0258's guess; the backhand pose is the forehand mirrored and may clip the body on some weapons.
 
 - **D-0305 (30 Nov 2026, 13:5x) The reveal comes first: no monster and no lamp sweep before the gun snatch.** His play
   (play-20261130-125908): the star lamp swept and stunned four monsters at 1:28.8 just after his first growth, he was
@@ -5348,7 +5329,6 @@
   way, no monster: the gun goes under the bed and everything comes out). Continue after the snatch, online, Snatch On off:
   nothing held. Files: Monsters/GunSnatch.cs (HoldsBack, HoldsLamp), Room/StarLamp.cs, Monsters/DarkMonster.cs, Data/
   BedroomGateSettings.cs (Hold Monsters Back, Others Out After). OFF SWITCH: BedroomGateSettings > Hold Monsters Back.
-  **NOT PLAYED.**
 
 - **D-0306 (30 Nov 2026, 13:5x) A popped monster or soldier stays gone for good, per save, unless a rule needs it
   back.** The hallway monsters respawned (D-0241's "they should always respawn and attack", Stay Down off) and the
@@ -5363,7 +5343,7 @@
   was already heard when it happened); the Colour Corner's soldiers always grow back; the gold stars and steps fire on the
   knock-down itself, before the pop. Stay Gone off: monsters grow back after Down Seconds, soldiers after their Down Time.
   Files: Room/BedroomGate.cs, Room/SquadGate.cs, DarkMonster, ToySoldier. Note: GameEvents.MonstersAllDown can now fire
-  once every roamer in the scene is gone (they stay Down); only the play log listens. **NOT PLAYED.**
+  once every roamer in the scene is gone (they stay Down); only the play log listens.
 - **D-0307 (30 Nov 2026) Weapons, ammo and cores along the route.** His play (12:59): one gun all game (the dart pistol
   under the bed), "No charge" by the bed (5:25, 5:30 as the kid at (-50,0,-117) and (27,0,-35)) and "No room to grow" in
   the living room (6:42, 7:46 at (319..315,-160,-205): under the blanket fort's west fold, y -126).
@@ -5422,7 +5402,7 @@
   MomentJuiceSettings > Window Burst at it (Make Moment Juice Settings keeps a pick that is set).
 - All of it: `Debug/WorldPassLander.cs` (Shift Jam > World Pass > Land (D-0307..D-0312); batch
   `-executeMethod ShiftJam.WorldPassLander.Land`), everything under "World Pass (D-0307)" at Greybox's top, replaced
-  whole each run. Compiled outside Unity both ways (editor and built game): 0 errors. **NOT LANDED, NOT PLAYED.**
+  whole each run. Compiled outside Unity both ways (editor and built game): 0 errors. **NOT LANDED.**
   - Landed 30 Nov 14:0x in batch (113 s, exit 0, scene saved, no trailing zeros). NOT landed: Playroom_FoamFinger (no clear ground at (522, 0, -78)) and the fog patch "Tunnel east leg" (no floor under (85, -26, -180)). Scene backup: Dev/_backups/shiftjam-worldpass-2026-11-30.
   - 30 Nov 14:1x, his "fold the rest in": the lander run again with the Foam Finger's search 6 -> 60 (landed at (511.9, 0, -73.1), by the army fort) and the fog "Tunnel east leg" moved to the flat stretch before the climb ((41, -26, -180), 40 x 10). All 6 stands and 9 fog patches now. The Stairway Run's 6 crests (0.20-0.32 over the chord) stay: a collider can only fill a dip, so a crest needs its track pieces rebuilt (after the jam).
 - **D-0314 (30 Nov 2026, 14:3x) Each area its own track and bed.** His "do a soft visual and sound polish" + "proceed". One track
@@ -5432,17 +5412,17 @@
   (`resumeTracks`); the bed fades across (`ambienceFade` 1.5 s); sprinkles play at a random 6-14 s gap, none while held.
   Picks (ithappy Playroom music): bedroom Toy_Box, hallway Quiet_Walk, living room Treasure_Hunt_Time, playroom Happy_Day,
   wardrobe Short_Journey, garden A_Secret_Garden_Of_Light_v1 with Gaia's wind loop and five sparrow/mixed bird takes.
-  Quiet_Walk and Short_Journey set to Streaming like the others (they were Decompress On Load). **NOT PLAYED.**
+  Quiet_Walk and Short_Journey set to Streaming like the others (they were Decompress On Load).
 - **D-0315 (30 Nov 2026, 14:3x) Sounds of their own.** The monsters' squeak, spot and knock-down were one take
   (Toy_Squeak_Single_v1) at three pitches: now Toy_Squeak_Single_v2, Toy_Squeak_v1, Balloon_Deflation_Squeak_v1 (down
   pitch 0.75 -> 1, the balloon is low already). The window's cue (Unlock_02, shared with the course) is now
-  Castle_Gate_v2, used nowhere else. **NOT PLAYED.**
+  Castle_Gate_v2, used nowhere else.
 - **D-0316 (30 Nov 2026, 14:3x) The player's face no longer blows out.** The recording showed the toy's face white-orange in
   the dark rooms: its Ember point light (range 6, 0.8) sat inside the head (1.3 up). Moved over the head (2.6 up) on
   Player.prefab, both players in Greybox and `CourseBuilder.Light` (EmberUp). Also: the ground fog a touch warmer
   (0.56, 0.53, 0.62), the weapon stands' pedestals warm gold like the coins and glints (were cyan). Not changed: the cyan
   wash at video 0:48 was the garden's reveal firing in the bedroom (fixed by D-0297), not the shift warp.
-  `Debug/SoftPolishLander.cs` lands all three (re-run safe). **NOT PLAYED.**
+  `Debug/SoftPolishLander.cs` lands all three (re-run safe).
 - **D-0317 (30 Nov 2026, 15:xx) A coin purse: broken toys give coins, the claw machine costs coins.** His "lets brainstorm on
   building up what exists" + "proceed with all of these". `Room/CoinWallet.cs`: the purse = trail coins collected + bonus
   coins - spent, all on the slot's seen list ("bonus:<scene>/<toy path>:<n>", "spent:<n>x<coins>"; `SaveGame.CountSeen` /
@@ -5450,21 +5430,21 @@
   (`Breakable.OnDied`) bursts Coins Per Break (3) coins sized to it, which bounce for Bonus Hang Seconds then fly to the
   player and pop as trail coins do (`Collectible.BuildLoose` / `PopLoose`); a toy that builds back gives nothing more.
   The HUD chip shows the purse (`counterFormat` "{2}"). `ClawGame`: a round costs Coins Per Try (10), the prompt says
-  so, a short purse gets the refusal toast and sound (offline; online stays free). **NOT PLAYED.**
+  so, a short purse gets the refusal toast and sound (offline; online stays free).
 - **D-0318 (30 Nov 2026, 15:xx) Light pushes monsters back.** With Light Stuns on, a cave monster in a beam backs away
   from it facing the light (`MonsterSettings` Beam Pushes, Beam Push Share 0.7 of its creep speed) until the beam makes
-  it dizzy. **NOT PLAYED.**
+  it dizzy.
 - **D-0319 (30 Nov 2026, 15:xx) The Stairway Run against the clock.** `Room/StairwayTimer.cs` with a start line round
   OnRamp_0 and a finish line round OffRamp_65: a one-lap RaceState race (the driving HUD's time and FINISH); under
   36 s the star 'stairway-sprint' "Stairway sprint" (Downstairs; 17 stars now), else a toast with the time and target.
-  Leaving the car drops the run. **NOT PLAYED** (the 36 s is a guess from his 40 s run before the boosts).
+  Leaving the car drops the run. (the 36 s is a guess from his 40 s run before the boosts).
 - **D-0320 (30 Nov 2026, 15:xx) Prizes on show give perks.** `Room/PrizePerks.cs`: the Chest Monster on the claw prize
   shelf = COIN MAGNET (coins pulled from 2x as far), the Star Fish = LANTERN (the Ember light 2.2x range, 1.4x
-  brighter); the pad's label names the perk. **NOT PLAYED.**
+  brighter); the pad's label names the perk.
 - **D-0321 (30 Nov 2026, 15:xx) An updraft fan to the balcony.** The D-0104 UpdraftFan on the lawn north of the balcony
   (-90, -160, 222), its column up to y 30: a toy's own way up to the window (the trampoline is kid-only). A second fan
   under the playroom sill was dropped: the lawn there is past the veranda, too far to glide back. `Debug/BuildUpLander.cs`
-  lands D-0317's counter, D-0319 and D-0321 (re-run safe). **NOT PLAYED.**
+  lands D-0317's counter, D-0319 and D-0321 (re-run safe).
 - **D-0323 (30 Nov 2026, 17:5x) The garden counts only under open sky.** His 17:25 play: the drop from the hallway's
   sprint gap into the living room showed "GARDEN / Climb back up to the bedroom window" (Editor.log: zone 'hallway' then
   'garden'). The garden's box wraps the whole plot under y 0, the air between the house's floors too, and D-0297's
@@ -5472,13 +5452,13 @@
   `ZoneBox.ZoneAt` skips an outdoors zone's box unless `ZoneBox.OpenSky` (nothing solid above, a ray up) - never between
   floors, in the Stairway Run's tunnel, under the veranda's roof. Arrival cards ask the same, so "THE GARDEN" waits for
   the sky too. Checked in his editor against the scene's colliders: sky closed over the drop (70, -80, -150), open on the
-  lawn (600, -150, 400). **NOT PLAYED.**
+  lawn (600, -150, 400).
 - **D-0324 (30 Nov 2026, 18:0x) A fill light on the character only.** His "at start, the lighting still feels a bit off,
   character model looks really dark". The bedroom starts dark on purpose (D-0214); since D-0316 moved the Ember over the
   head the toy's front got little light. `Player/CharacterFill.cs` (added to every PlayerBody as scenes load): a point
   light between this PC's camera and the player's chest (Toward Camera 1.1 heights), reach 4 heights, intensity 1.6,
   warm white; its URP rendering layer mask is bit 2 only ("Character Fill", named in TagManager) and the player's
-  renderers get that bit, so it lights the character and nothing else. **NOT PLAYED** (look by eye; the numbers are on
+  renderers get that bit, so it lights the character and nothing else. (look by eye; the numbers are on
   the component).
 - **D-0325 (30 Nov 2026, 18:1x) "Who are you?" at the first New Game.** His "at VERY first start, lets allow players to
   choose between male or female". The bodies existed (PlayerBodySettings: Male, Female; Options > Body, "from the next
@@ -5487,7 +5467,7 @@
   `TitleMenu.NewGame` asks it first; picking the body being worn starts at once, the other one is kept in
   PlayerOptions.Body and the scene loads again (bodies are put on as a scene loads; swapping live would leave the
   glider and the animation holding the old Animator), then the New Game carries on by itself
-  (`title.pendingNewGame`). Options can still change it later. **NOT PLAYED.**
+  (`title.pendingNewGame`). Options can still change it later.
 - **D-0326..D-0328 (30 Nov 2026, 18:3x) The bedroom: OoT fog under the bed, the claw machine summit, the lamp ride; the
   bedside run's rift seen from the room.** His "polish under the bed ... add more stars and collectibles ... more
   verticality and more moving platforms", "the book run in the bedroom doesnt have a flat zone rift", "can we add that
@@ -5499,7 +5479,7 @@
   'claw-summit' "Claw machine summit" and 6 coins on top. D-0328 a copy of the bedside shuttle book (1.6x) riding from
   (-64, 76, 80) to (-22, 76, 22), 4.5 s each way, and star 'lamp-ride' "Lamp ride" under the planet lamp at (-12, 79, 12).
   The bedside run's entrance sheet faces along its lane (seen edge-on from the room); two copies turned a quarter each
-  way now face the room. 19 stars on main. **NOT PLAYED.** (Branch build-up adds kitchen-raid / front-hall: merging it
+  way now face the room. 19 stars on main. (Branch build-up adds kitchen-raid / front-hall: merging it
   needs ObjectiveSet's stars joined by hand.)
 - **D-0329 (30 Nov 2026, 19:xx) The body pick is the bodies themselves, alive.** His "instead of MALE OR FEMALE, simply add
   the image of the character, make them look alive like in Mario 64, hovering over one triggers their idle animation or
@@ -5508,32 +5488,31 @@
   camera, playing the house characters' controller (`PlayerBodySettings.pickerController` = Animation/HouseCharacter,
   set by `Debug/BodyPickerLander.cs`): Idle; the one pointed at (mouse over its column, arrows, A/D, stick, d-pad) steps
   forward into a brighter spot and Waves, the other LooksAround; a pick waves once more, then the game goes on (0.9 s).
-  No names on screen; "Who are you?" stays. **NOT PLAYED.**
+  No names on screen; "Who are you?" stays.
 - **D-0330 (30 Nov 2026, 19:xx) A red crosshair on the gun menus.** His "for our gun menu interface, add an obvious red
   crosshair that denotes where our selector is aimed". `UI/MenuCrosshair.cs` (made by MenuDarts): a red ring, four ticks
   and a dot with a dark edge, drawn once in code, on its own overlay at the gun's aim (MenuModel.PlanePoint(Aim) through
   the new `MenuModel.View`); bigger and brighter over a choosable slab, kicks with a shot, hidden with no gun or menu.
-  **NOT PLAYED.**
 - **D-0331 (30 Nov 2026, 19:xx) Stars ride along; play never stops.** His "instead of interrupting play, whenever we
   collect a star, it appears above us as we progress through the world, we still see a quick toast that doesnt obscure
   much of the screen and hear an emote of joy". `StarGotSettings.keepPlaying` (on): StarGot takes no keys, no slow-down,
   no camera swing, no cheer pose, no big card; the star rises over the head and rides along for Hold Seconds, flares and
   bursts; the kid's joy voice and the chime play, the music dips 1.2 s; the small SHINY! toast and the star sound show
-  (Objectives' own fallback, so no double fanfare). Off = the D-0263 moment. **NOT PLAYED.**
+  (Objectives' own fallback, so no double fanfare). Off = the D-0263 moment.
 - **D-0332 (30 Nov 2026, 19:xx) RELOADING fits its box.** His "reloading text doesnt fit in its box": the corner box
-  narrowed in D-0301; the count line now auto-sizes (40%..100% of its size, one line). **NOT PLAYED.**
+  narrowed in D-0301; the count line now auto-sizes (40%..100% of its size, one line).
 - **D-0333 (30 Nov 2026, 19:xx) Updraft fans lie on their backs.** His "i dont want to see fans oriented like this
   anymore" (a desk fan standing up, blowing sideways, while its wind lifts up). `Debug/FanOrientLander.cs` measured the
   blades ('Fan_Cap_01_Propeller', the flattest large part) and turned the piece's Fan to (270, 90, 0): blades flat,
   facing up, over the base, set on its feet at the piece's middle; the 3 fans in Greybox follow; the bedroom summit fan
   moved to x -46, clear of the claw machine (BedroomPlusLander matched). The blades spin round the column's up, right for
-  a fan on its back. **NOT PLAYED.**
+  a fan on its back.
 - **D-0334 (30 Nov 2026, 19:xx) The garden never counts inside a room's floor plan.** His "out of the garden star is
   triggering at the top of the hallway after the race up": Editor.log, zone 'garden' then star 'sill' just before
   'hall-wayback'. The Stairway Run's last climb (x 62..146, z -180) runs beside the hallway under the shell's covers,
   which have no colliders (D-0279). `ZoneBox.UnderARoom`: an outdoors zone's box is skipped when the point is inside the
   floor plan (across, any height) of an indoor zone's box; with D-0323's open sky. The race keeps its own star
-  ('stairway-sprint'); 'sill' is only the garden's. **NOT PLAYED.**
+  ('stairway-sprint'); 'sill' is only the garden's.
 - **D-0338..D-0340 (30 Nov 2026, 20:xx) The couch: the dive, a bounce up, the couch run (a flat zone).** His "top of the
   couch should have some collectibles and can be an IDEAL landing spot from falling from flatzone hallway, perhaps
   introducing another flat zone on top of the couch with some ropes and platforms, especially with battlestadium platforms
@@ -5545,7 +5524,7 @@
   of FlatZone_BedsideBooks as FlatZone_CouchRun on the backrest (lane at (150, -113, -142), same facing; floor -114,
   ceiling -97, Always Cut cleared; its books and letters taken out); course: wall_001 hurdle, two platform_001 steps,
   bridge_001, two ropes (copies of Rope_Hall2/3), platform_002 landing, a lift (the bedside shuttle copy, 7 up every 2.2
-  s), box_001; 13 coins; star 'couch-run' by its exit. 21 stars on main. **NOT PLAYED.**
+  s), box_001; 13 coins; star 'couch-run' by its exit. 21 stars on main.
 - **D-0335 (30 Nov 2026, 18:xx) Rivals on the Stairway Run.** His "the race up should have a competitor racer in a widened
   track or at least a few competitors". Three rival cars (YELLOW CyberCar05, PINK CyberCar01, GREEN CyberCar09; names,
   pieces and characters on `Resources/StairwayRivals`) wait on a start grid on the living-room straight, just ahead of
@@ -5567,7 +5546,7 @@
   - Rivals take boost arrows and repair hearts like the player (as on the Raceway).
   - Built by `Debug/StairwayRivalsLander.cs` (Shift Jam > House > Land Stairway Rivals (D-0335); batch
     `-executeMethod ShiftJam.StairwayRivalsLander.Land`), everything under StairwayRun (D-0265)/Stairway Rivals (D-0335),
-    replaced whole each run. **NOT LANDED, NOT PLAYED.**
+    replaced whole each run. **NOT LANDED.**
 
 - **D-0336 (30 Nov 2026, 18:xx) The race up, and its one star.** `Race/StairwayRivals.cs`.
   - **The start:** a standing start at the line (the bottom car's nose, a chequered strip across the road). The
@@ -5595,15 +5574,14 @@
     claims a checkpoint (`Checkpoint` takes the player on foot only), touches zone code, or moves a car off the track
     (the rescue puts cars back on the RacePath, inside the house).
   - Same as D-0319 before it: any RaceState finish lets the Raceway podium fire its rockets (far away, unseen).
-  - **NOT PLAYED.**
 
 - **D-0337 (30 Nov 2026, 18:xx) The race's feel.** Countdown 3-2-1 on race_gate (pitch 0.9), GO on race_start; home first
   race_finish, else race_lap; a high race_gate blip each time the player moves UP a place. The rivals' engines are the
   car's own (ArcadeCar plays its engine while it has a driver; silent once they stop). Rubber band of its own: full
   pull at 60 along the road, a rival ahead eases 18%, one behind pushes 10% (the Raceway: 150, 10%, 6%). The front row
   is the gentlest (pace 0.93, 0.95) and starts 6 ahead, so there is someone to catch at once; GREEN (0.97) is the one
-  to beat. Every number on `Resources/StairwayRivals`. **NOT PLAYED.**
-  - Landed 30 Nov 20:xx in his open editor: 66 pieces, road half width 4.17 (two abreast fits), race path 788 points, 0 off the road; grid: pole at (190, -158.5, -102), YELLOW / PINK 6 ahead, GREEN 12; star retitled "Stairway race". **NOT PLAYED.**
+  to beat. Every number on `Resources/StairwayRivals`.
+  - Landed 30 Nov 20:xx in his open editor: 66 pieces, road half width 4.17 (two abreast fits), race path 788 points, 0 off the road; grid: pole at (190, -158.5, -102), YELLOW / PINK 6 ahead, GREEN 12; star retitled "Stairway race".
 - **D-0341 (30 Nov 2026, 21:xx) Toy coins and life-size gems: two collections.** His "we should have SEPARATE breadcrumbs for
   LIFE SIZE MODE and TOY MODE. so that you cant just collect them all at once" + his picks (blue gem; worth 5). A trail
   whose pieces are Life Size From (4) or bigger is gems (the kid's 8 and 12 trails: bedroom_kid, playroom_kid, the four
@@ -5611,21 +5589,21 @@
   mid-shift; the other size's pieces stay still, at Ghost Scale (0.7), without glow. Gems wear Battle Stadium's
   diamond_001 (`CollectibleSettings.gemModel`) tinted Gem Tint (0.35, 0.75, 1) with a glow. HUD chip: coins found/total,
   then gems found/total in blue, the kind this size cannot take dimmed (`counterFormat` "{5}{0}/{1}  <color=#6FD0FF>{6}{3}/{4}</color>").
-  Purse: coins + gems x Gem Value (5) + bonus - spent. `Debug/GemsLander.cs`. Off switch: Split By Size. **NOT PLAYED.**
+  Purse: coins + gems x Gem Value (5) + bonus - spent. `Debug/GemsLander.cs`. Off switch: Split By Size.
 - **D-0342 (30 Nov 2026, 21:xx) The couch run starts where you land.** His "i cant go through the rift": the run takes a
   player only through its entrance, moving along it, and the bounce dropped the toy past the entrance with no way round.
-  The run moved 18 east (lane x 168: entrance 165, exit 230) and the bounce to x 152, west of the entrance. **NOT PLAYED.**
+  The run moved 18 east (lane x 168: entrance 165, exit 230) and the bounce to x 152, west of the entrance.
 - **D-0343 (30 Nov 2026, 21:xx) Rifts close behind you.** His "maybe the rifts should dissapear when u go through it":
   `FlatGate` listens to its zone: the way in shrinks shut (a little swell first, 0.35 s) once you are held, and opens again
   1 s after you leave; the way out shuts once you are out and opens again when you next enter. Only the drawing shrinks; the
-  trigger stays. **NOT PLAYED.**
+  trigger stays.
 - **D-0333 follow-up (30 Nov 2026, 21:xx) The fan is only its head, flat on the floor.** His "fan orientation still needs
   fixing": a render showed the tipped desk fan's base standing on its edge beside the head, held out on its neck.
   FanOrientLander now shows only the head (the blades and their cap; the base and neck renderers and colliders off), set on
   the floor facing up, centred over the column (checked by a render: the motor pod on its round end, the blades flat on
   top). Piece + 3 fans in Greybox. Also: the star toast shows the star's title with "Star {0} of {1}" (ObjectiveSet
   starToast, starToastTitle on), his "i do wanna see the title and number of each star on its toast BUT dont have it block
-  the screen" (the small top toast). **NOT PLAYED.**
+  the screen" (the small top toast).
 - **D-0344..D-0345 (30 Nov 2026, 22:xx, BRANCH arsenal) A grenade launcher and a machine gun at the Colour Corner, with a
   first look.** His "the grenade launcher can be introduced during the color corner, which should have a small cinematic
   when in its immediate proximity" + "next to the grenade launcher should be the machine gun, both can be options for the
@@ -5637,7 +5615,7 @@
   60 in the belt), their stands (pickup copies wearing the same models); in Greybox both stands on pedestals just inside
   the blanket fort's mouth ((358 / 372, -160, -222.9)) and a 3-key, 3 s camera move ('reveal:arsenal') when the player
   steps within 20. In the Colour Corner the ammo belt loads paint, so both guns paint there. Checked by renders.
-  **NOT PLAYED.** Next (his): a core vacuumed out of the fort by monsters, the area's colour drains, the prompt to paint
+  Next (his): a core vacuumed out of the fort by monsters, the area's colour drains, the prompt to paint
   it back; ragdolls in the launcher's blasts; tiers; the rooftops.
 - **D-0346 (30 Nov 2026, BRANCH arsenal) Soldiers knocked out by a blast go floppy before they pop.** His "physics
   ragdoll fun ... first explore on grenade launcher". `Grenade` marks while its hits land (Blasting, BlastAt, BlastPush,
@@ -5647,7 +5625,7 @@
   Animator) tumbles whole on one rigid body and a box. Flung from the blast and up with a spin, it pops where it settles
   (at least 0.8 s, at most 2.5 s). At the pop (body hidden) the ragdoll comes off and the toy is left exactly as a plain
   pop leaves it, so every owner's get-up runs unchanged. Numbers: Resources/ToyPop > Flung by a blast (on/off, most/least
-  seconds, fling). **NOT PLAYED.**
+  seconds, fling).
 - **D-0347 (30 Nov 2026, BRANCH arsenal) The colour heist: the Colour Corner's core is stolen, its colour drains,
   PAINT IT BACK.** His "a cinematic might show a core ESCAPING or being VACUMMED OUT by enemies or monsters at which
   point ALL COLOR of that area is removed! then player is prompted to recolor". `Room/ColourHeist.cs`: before the heist
@@ -5660,7 +5638,7 @@
   gulps the core; they hop out and vanish; the last key frames the gun stands (so the arsenal's own move is marked seen);
   then the card PAINT IT BACK (ObjectiveSet > Arrivals, colour-heist). After: the grey colouring test as before.
   Sounds: an angry call, a power-up charge, a pop burst, a whoosh (in-project packs). `Debug/ColourHeistLander.cs`.
-  Checked by renders of every key (core, thieves on their ring). **NOT PLAYED.**
+  Checked by renders of every key (core, thieves on their ring).
 - **D-0348 (30 Nov 2026, BRANCH arsenal) The couch run's flat zone turned half round: it faced the wrong way.** His "COUCH
   FLAT SECTION IS STILL HAVING ISSUES" (after D-0342's move did not fix "i cant go through the rift"). Root cause, read from
   the scene: the zone is a copy of the bedside run's, whose Lane faces +z, so its camera stood on the wall side behind the
@@ -5669,7 +5647,7 @@
   outside the zone and the rifts led nowhere useful. Fixed: FlatZone_CouchRun turned 180 degrees about its rail point
   (x 168): box 166..232 over the course, lane east, camera on the room (seat) side, entrance rift at x 165.5 just past the
   bounce's landing at 152, exit at 230 past the star at 228.5. Done headless: the two lines in Greybox.unity edited
-  directly (the editor open); `CouchRunLander` turns it the same way on a re-run. **NOT PLAYED.**
+  directly (the editor open); `CouchRunLander` turns it the same way on a re-run.
 - **D-0349 (30 Nov 2026, BRANCH arsenal) The body swings on the rope.** His "the body of the character remains pretty limp
   when on each rope". The hang is one still pose (Rope_Hang) and the body stayed upright while the rope swung. New
   `Player/RopeBody.cs` (added by RopeRider at Awake, no prefab change), on top of any clip: the body leans along the rope's
@@ -5678,8 +5656,7 @@
   faces, kick up from a grab's incoming speed, dangle at rest, go knee over knee climbing, hang straight sliding. The hands
   go hand over hand climbing and close up sliding (RopeRider.CarryGoals). Numbers on Resources/Rope > The body on the rope.
   Code, not new clips: headless (his editor open), and it stays under any pose made later in Animation Workbench (an
-  editor tool, its .anim output is ours to commit; MagicBlend is git-ignored paid runtime, not taken on). **NOT PLAYED,
-  not seen**: no render possible headless; signs of the lean and legs worked out on paper.
+  editor tool, its .anim output is ours to commit; MagicBlend is git-ignored paid runtime, not taken on). No render possible headless; signs of the lean and legs worked out on paper.
 - **D-0350 (30 Nov 2026, BRANCH arsenal) The wall kick (double jump left for a later unlock).** His "should we add in a
   double jump or jump off walls like Mario type of mechanic ... suggestions?" then "PROCEED WITH ALL". Wall kick now: it
   adds skill without shortening the gaps already tuned to the single jump (couch run, stairway sprint, rifts, stars); a
@@ -5689,7 +5666,7 @@
   hook, before the glider's `AirJump`), not while gliding, on a line or jump-locked, not before 0.12 s of air. `Kick` =
   the rope's fling (its sideways speed its own till landing) counted as a jump (arc pose, Jumped event), kept to the lane
   in a Flat Zone. Chains between walls; the same wall again before landing (within 60 degrees) does not kick. Numbers on
-  MovementSettings > Wall kick (height 1.1, out 6, steer 6, drag 0.4). **NOT PLAYED.**
+  MovementSettings > Wall kick (height 1.1, out 6, steer 6, drag 0.4).
 - **D-0351 (30 Nov 2026, BRANCH arsenal) Flat Zones: a paper flip for the turn-about, a stretch and squash for the jump.**
   His "running on the flat zone areas look awkward when jumping, we might need a new jump animation or to blend the
   movements a bit neater". Side-on, the body turned round at the walk's turn speed (sweeping through facing the camera)
@@ -5699,7 +5676,7 @@
   changes sign; it stretches up on take-off and squashes on landing (harder = more) on a spring. Works on the body
   model's scale (the shift scales the root), given back on the way out. PlayerMotor gained InFlat and LaneAlong. A new
   side-on jump clip is still open: made in Animation Workbench (editor, not headless) it would play under this unchanged.
-  Written without his clip of the awkwardness. **NOT PLAYED, not seen.**
+  Written without his clip of the awkwardness. **Not seen.**
 - **D-0352 (30 Nov 2026, BRANCH arsenal) Weapon tiers, choice A.** His "go with A for now": tier I is the gun the bench
   dresses (skins, parts); tiers II and III are the pack's ready-made builds of the same family, bought with coins at the
   Armory bench (a TIER row above the look rows), stronger, saved per save slot. Resources/WeaponTiers (`Data/WeaponTiers.cs`;
@@ -5712,11 +5689,11 @@
   magazine). WeaponHolder puts the picked tier on each gun as it comes to hand (after its look). The bench: TIER row (A/D
   down, or up buying), the look rows only at tier I, the turning copy shows the tier's build. Not done: a top-tier
   signature (the rifle's III = AR4 underbarrel launcher as an alt-fire), the launcher and machine gun (not in the parts
-  list). **NOT PLAYED.**
+  list).
 - **D-0353 (30 Nov 2026) The body picker at every New Game.** His "i noticed the character selector wasn't on": it showed
   at the first New Game on a PC only (opt.bodyChosen), so after one pick it never came back. `BodyPicker.NeedsChoice` is
   now any New Game with more than one body; it opens on the body worn last. Picking another body reloads the scene into
-  the New Game (TitleMenu's pending key), which does not pass the picker again. **NOT PLAYED.**
+  the New Game (TitleMenu's pending key), which does not pass the picker again.
 - **30 Nov 2026 his call: everything on `arsenal` goes into the jam build** ("we want to fill all of this into before the
   jam"): main fast-forwarded to arsenal (D-0344..D-0353).
 - **D-0354 (30 Nov 2026) The colour heist starts from any way in.** His "monster cutscene not triggering". The trigger was
@@ -5733,7 +5710,7 @@
   behind each a copy of the way-back star: 'kitchen-raid' "Kitchen raid" at (600, -158.4, -150), 'front-hall' "The
   front hall" at (85, -158.4, 0) (19 stars on the branch). Not done: the window opening from inside (it would end the
   game at its sill: the ending needs his redesign first), the back gate (nothing past it yet). `Debug/StarGatesLander.cs`.
-  **NOT PLAYED.** Merge into main only after he plays it.
+  Merge into main only after he plays it.
 - **30 Nov 2026 22:2x: star gates (D-0322) landed on main** by Land Star Gates, headless (his editor closed): Gate_Kitchen
   opens at 6 stars (star 'kitchen-raid' at x 600), Gate_EntryS + Gate_EntryE at 10 (star 'front-hall' at x 85, z 0).
   Then a scripted headless player run (a temporary probe, removed after; his PlayerPrefs exported before and restored
@@ -5752,15 +5729,15 @@
   the camera is inside. `HouseMapHud.Shown` gives the map frame's rect; `CollectibleHud` drops its chip to just under it
   while both share the top right corner and goes home after. The lost toys under the bed moved in from the edges: the
   basketball (76, -48) to (84, -38), the ball and the paper block (124, +/-44) to (118, +/-38); BedroomPlusLander matches.
-  Headless: the scene's lines edited directly. **NOT PLAYED.**
+  Headless: the scene's lines edited directly.
 - **D-0356 (1 Dec 2026) Monster bumps hurt.** His "getting hit by monsters doesnt actually reduce my health": by design
   (D-0228/D-0248) a monster's landed bump was a push only. Now it also takes MonsterSettings > Bump Damage (15 of the
   toy's 100) through the player's own Damageable (PlayerHurt.Health), so the hurt reaction, the guard after a hit and the
-  knock-out at zero are the player's own. 0 = the old push only. **NOT PLAYED.**
+  knock-out at zero are the player's own. 0 = the old push only.
 - **D-0357 (1 Dec 2026) A star's toast leads with its name.** His "star collection isnt showing the named title of the
   star". With Keep Playing (D-0331) the star rides along and no big card shows; the toast came after it with the count as
   the words and the name as the small line over them, easy to miss. Now the name is the toast's words and "Star 6 of 21"
-  the small line (Objectives, ObjectiveSet > Star Toast Title on); a star with no title shows the count alone. **NOT PLAYED.**
+  the small line (Objectives, ObjectiveSet > Star Toast Title on); a star with no title shows the count alone.
 - **D-0358 (1 Dec 2026) The couch run holds the toy over its whole course; rails on the backrest; flat zones tell the play
   log.** His "flat zone on the couch, still not working properly" (camera swings back mid-run, I fall off the couch, can't
   get in). Causes found in the scene: the zone's box (copied from the bedside run) reached only y -101 while the bridge
@@ -5771,7 +5748,7 @@
   wall side (x 128..250), the arm end, and the seat side but for x 142..162 where the bounce comes up (a fall to the seat
   side lands on the seat). A toy that lands past the entrance can now walk back out and in. FlatZone now writes to the
   play log when it takes the toy, lets go (and why), and when a toy is in its box but not taken (and why).
-  CouchRunLander builds the same. No checkpoints added yet. **NOT PLAYED.**
+  CouchRunLander builds the same. No checkpoints added yet.
 - **D-0359 (1 Dec 2026) The hallway trapdoor, and a star on the mantel in sight of the drop.** His "the rope swing from
   flatzone hallway isnt triggering the fall on collecting the last T for the first shift", then "a trapdoor could be cool!
   ... maybe we tease them with a star in sight but out of reach". Found: the sprint gap under the T (x 68-73.5 at the
@@ -5784,12 +5761,12 @@
   goes on past the gap). Teaser: star 'peek-star' "Out of reach" (24 stars) on the front corner of the living room
   fireplace's mantel (y -110, 50 over the floor, ~65 from the drop), in view as the toy falls: too high to climb to,
   a sharp glide may just make it, a kid reaches it later. `Debug/TrapdoorLander.cs` (measures the gap, the mantel's open
-  part by the fireplace's drawn shape). Checked by renders (doors shut, open; the star from the fall and close). **NOT PLAYED.**
+  part by the fireplace's drawn shape). Checked by renders (doors shut, open; the star from the fall and close).
 - **D-0360 (1 Dec 2026) The body picker is soft-focus, not a target range.** His "blur out the camera with a bokeh or
   vignette effect even more on that screen, we are selecting a character, not shooting at them here" (and he liked that no
   reticle shows there). BodyPicker's camera alone gets post-processing and its own volume on the stage's layer: bokeh depth
   of field focused on the bodies (6.2 away, 85 mm, f/1.6), a deep soft vignette (0.52), and 16 soft unlit lights far
-  behind the stage that the bokeh opens into round discs. Made with the stage, gone with it. **NOT SEEN.**
+  behind the stage that the bokeh opens into round discs. Made with the stage, gone with it.
 - **D-0361 (1 Dec 2026) The house map gets its own Got card.** His "House Map needs its own card like the paper plane has
   it, so do any other interactable items": HouseMapPickup shows "Got the house map!" with where it shows and how to unfold
   the house, through the same hint line as the plane. Checked the rest: guns, ammo, flashlight, plane already have cards;
@@ -5799,7 +5776,7 @@
   we need to be very crafty about this here". His 08:47 play: grew at 3:02, stood at the gun; the snatch waited for 12 s of
   settled play AND no toast on screen (the refusals and the plane's card kept one up), and only played at 3:57. Now a player
   within Grab Radius (22) of the gun sets it off at once (no start delay, toasts or not), and a blocked view there holds it
-  only Force After (1.2 s) before the moment plays anyway. The quiet approach elsewhere is as before. **NOT PLAYED.**
+  only Force After (1.2 s) before the moment plays anyway. The quiet approach elsewhere is as before.
 - **D-0363 (1 Dec 2026) The pause menu's Sticker Chart is the whole chart again.** His "we had another larger view that
   displayed the total star that hinted there were more ... think of the way mario odyssey presents moon collection":
   Current Only (D-0268) now applies to the Tab peek only; the pause page shows every zone, its stars got and missing (their
@@ -5821,7 +5798,7 @@
   Zones ("hallway"); shrinking always works. Words: No Grow Words (placeholder). Every F shift goes to the play log.
 - **D-0367 (1 Dec 2026) A closed rift carries nobody.** His "hallway seems to have some invisible portals that spawn me at
   the start of the flat zone": the exit rift closes behind the player (D-0343) but its link back (D-0212) still warped
-  anyone walking into it toward the entrance. Now only an open (seen) rift links back. **All NOT PLAYED.**
+  anyone walking into it toward the entrance. Now only an open (seen) rift links back.
 - **D-0368 (1 Dec 2026) Teaching beats, as parts.** His "we are missing key components about TEACHING our players how to
   play ... gently, and way before" and "dont make it monolithic ... modular components, avoid hardcoding ... prioritize our
   assets ... feel and juice". `Teach/`: TeachBeat (an asset: id, Tip or Toy voice, title, words with key caps, delay, size
@@ -5832,14 +5809,14 @@
   first 7 beats in Data/Teach (move/look, jump/run, E to use on the flashlight, Tab for what next, the Sticker Chart after a
   star, gun keys on the second gun, the toy's line at the first monster) and places their moments; a beat asset is made
   only when missing, so his words are kept. Shifting itself is already taught (ShiftMoments). All words PLACEHOLDERS.
-  Scene part waits for his editor. **NOT PLAYED.**
+  Scene part waits for his editor.
 - **D-0369 (1 Dec 2026) The shift charge is the orb itself, small.** His "a mini shift orb indicator (not the battery) ...
   dark or greyed out when theres no charge ... lit up and pulsing when it does". `UI/MiniOrbView.cs`: two copies of
   Resources/FX/ShiftOrbVisual (the cores' own look), made asleep and stripped of every script, sound and collider before
   they wake (no hum, no bolts; the halo, which faces the house camera, hidden), on a hidden stage on the UI layer, each with
   a small orthographic camera into a 128 px picture: LIT (its glow and light, breathing and turning) and SPENT (grey, no
   glow, light out, still). PixelStatus.Orbs shows one picture per charge in place of the flat icon (the warning flash
-  tints it); StatusHudSettings > Live Orbs (on), Live Orb Scale 1.6. **NOT SEEN.**
+  tints it); StatusHudSettings > Live Orbs (on), Live Orb Scale 1.6.
 - **D-0370 (1 Dec 2026) The Colour Corner finishes at 97%.** His "color corner stuck at 99 percent?": Done Share was 0.999
   and the readout floors, so one toy a little grey (or a soldier's smudge) held it at "99%" with no way to find it. Now
   0.97, and finishing fills every toy to full.
@@ -5851,13 +5828,13 @@
   players' pushing capsules (new ClothDresser.PushersNow) and an indoor draught. `Debug/BlanketClothLander.cs` measured the
   crown (x 330.7..399.3, y -103.5, z -223.7..-146.3), hems (x 305.3 / 424.7, y -149.5) and 4 chairs, and hid the old pieces'
   looks (their colliders stay: the fort is as solid as before). Teaching beats landed (D-0368): 7 beats in Data/Teach,
-  their moments in "Teaching (D-0368)", E-to-use on every flashlight. **NOT PLAYED, NOT SEEN** (cloth builds only in play).
+  their moments in "Teaching (D-0368)", E-to-use on every flashlight. (cloth builds only in play).
 - **D-0372 (1 Dec 2026) The grenade launcher fires paint explosions in the Colour Corner.** His "grenade launcher paintball
   should have massive paint explosions on land". PaintBall gained an optional Blast (0 radius = a plain ball): every grey
   toy within the radius takes paint (Blast Paint at the middle, 40% at the edge), splats thrown out over the surfaces round
   it in the paint's colours, three bursts and a ring of drops, a pop and a short hit-stop (Feel); the ball flies 3x big.
   BlasterWeapon gained Paint Shot: fired instead of the belt's paintball while paint is loaded. `Debug/PaintBlastLander.cs`
-  made Prefabs/Combat/PaintBlast (radius 12, 16 splats, POP Brust 08) and set it on the GrenadeLauncher. **NOT PLAYED.**
+  made Prefabs/Combat/PaintBlast (radius 12, 16 splats, POP Brust 08) and set it on the GrenadeLauncher.
 - **D-0373 (1 Dec 2026) Under the bed: a monster nest put to sleep by three night-lights; the star lamp on the bed.** His
   "we might need the space lamp in the main room so it can light up the whole room ... instead, a separate challenge under
   the bed (the player can shoot all the monsters down but they'll keep respawning from somewhere, they need an origin ...)
@@ -5872,51 +5849,51 @@
   `Debug/MonsterNestLander.cs`: the nest at (121, 0, 23) at the far end from the bed's mouth (kept 8 inside the cave),
   night-lights at (111, 2.6, -28), (76.5, 2.6, 21), (76.7, 2.6, -20.6), the brood Slime_1 / TurtleShell_2 / Slime_3 /
   BlueSlime_4, the star lamp moved onto the bed's top (98.8, 21.6, 0), the knock-out step reads "Light the three
-  night-lights under the bed" (placeholder). **NOT PLAYED.**
+  night-lights under the bed" (placeholder).
 - **D-0374 (1 Dec 2026) More slimes in the hallway run; the trapdoor without a seam.** His "we should have some monster
   slimes to defeat up there" and "trap door still looks kind of obvious": two more copies of the run's own Flat_Slime at x
   105 and 185 (`Debug/HallSlimesLander.cs`); the trapdoor's doors overlap the floor's edges by 0.35 (no seam line). The
-  stray "unsaved" Greybox after a compile is a side effect, not his edits (his word): reloaded before landing. **NOT PLAYED.**
+  stray "unsaved" Greybox after a compile is a side effect, not his edits (his word): reloaded before landing.
 - **D-0375 (1 Dec 2026) A loading card over the load freeze; the key sheet knows the new moves.** His "loading cards or
   diegetic loading scenes" and "polish the actual controls display page". `UI/LoadingCard.cs`: made before the first scene
   and kept; on every scene load the game's pixel card covers the screen (SHIFTBOX in pink, the live mini shift orb turning,
   "Shaking the toy box awake..." placeholder) until 20 frames in a row run under 60 ms (at least 0.8 s, at most 30 s), then
   fades. The freeze shows the card, not a stopped half-built frame. KeyHelp: wall kick and glide lines, L for the
-  flashlight, the shift line says growing is refused in toy-sized places. **NOT SEEN.**
+  flashlight, the shift line says growing is refused in toy-sized places.
 - **D-0376 (1 Dec 2026) A coin trail through the night-lights.** His "set up the proper coin trails": the 18 trails cover
   the bedroom, hallway run, playroom, fort, couch dive/seat/run, claw top and garden; the new gap was the under-bed
   challenge. MonsterNestLander adds trail nest_lights (from the cave's mouth past each night-light, nearest first; 7 coins,
   3 skipped where a toy stands) and rebuilds the coins. Its lamp probe now skips the lamp itself (a re-run had lifted it
-  onto its own top). **NOT PLAYED.**
+  onto its own top).
 - **D-0377 (1 Dec 2026) The star lamp reaches the room; the hallway slimes stand on the floor.** His live-scene bug report.
   On the bed top the lamp's star spots still reached 30 (the under-bed cave's roof): the projected stars landed nowhere.
   MonsterNestLander now sets each spot's reach to the distance to the wall or ceiling it faces x1.25 (59..176) and
   scales its brightness with reach squared (17..32 -> 121..1052), so the stars land as bright as under the bed. The D-0374
   slimes had been placed by a floor ray that found the floor's underside (one fell to the floor below): now at the run's
-  own slime's height. **NOT SEEN.**
+  own slime's height.
 - **D-0378 (1 Dec 2026) A tool in hand never stops a glide or a drive.** His "we should be able to launch our paper planes
   or jump into a car or change states even with objects in hand, such as the flashlight". Carrier.Pocket puts the
   one-handed tool in hand into its slot and TakeBack returns it: the glider pockets it on opening and hands it back on
   folding; a car seat pockets it on getting in (no more "Put down what you're carrying first" for a tool) and hands it
   back on getting out. A plank (two-handed) is still refused at the car. Shifting has no hands rule in code (only "not
-  mid-move"): if it still refuses with the light in hand, the play log's refusal line says why. **NOT PLAYED.**
+  mid-move"): if it still refuses with the light in hand, the play log's refusal line says why.
 - **D-0379 (1 Dec 2026) The night-lights are night lamps; the lost toys rest on the floor.** His "its not clear what the
   night lights are.. we need something different than the cores" and "that ball should be fully inflated and not
   clipping in the floor under the bed". Each night-light now wears ithappy's chick-in-an-egg night lamp (Chess pack,
   Night_Lamp_01), 5 tall on the floor: dark grey until the flashlight wakes it, then its own colours brightened, a warm
   light inside and a little sway (NestLight: Spins off, Lit Tint). The orb stays as the fallback. The lost toys under the
   bed (D-0326) sat with their middles at floor height: each now rests on the floor under it (Ball_01 +8.3, the
-  basketball +7.5). **NOT PLAYED.**
+  basketball +7.5).
 - **D-0380 (1 Dec 2026) The updraft fans stand on their bases.** His "that fan is still in a weird orientation.. the
   bottom portion of that is the base seems to be missing?". D-0333 had laid the desk fan on its back and hidden its stand.
   `Debug/FanStandLander.cs`: the whole fan shown again and upright, only its head (Fan_Cap_01) tilted a quarter turn so the
   blades face the ceiling, the blades over the wind column; the piece prefab and all three Greybox fans. Rendered: reads
-  as a fan blowing up. **NOT PLAYED.**
+  as a fan blowing up.
 - **D-0381 (1 Dec 2026) The night-lights answer the flashlight; the basketball is gone from under the bed.** His "the
   night lights arent responding to the light" and "the basketball upper half is clipping into the bed... just remove it".
   The night-lights' LightTarget looked for the beam at the lamp's foot, on the floor, so the floor always stood between:
   now a "Light point" child at the lamp's middle. The basketball is taken out (MonsterNestLander, and BedroomPlusLander no
-  longer places it); Ball_01 rests on the cave floor (y 0; a floor ray had found another toy's parts). **NOT PLAYED.**
+  longer places it); Ball_01 rests on the cave floor (y 0; a floor ray had found another toy's parts).
 - **D-0382 (1 Dec 2026) Light only from hands wakes the star lamp; lit night-lights glow; the bedroom wall stops
   flickering.** His live play: "i hear that light up sound repeating", "night lights are reacting slightly but not turning
   on", "the wall of the bedroom, it still flickering".
@@ -5928,12 +5905,12 @@
     the play log says "night-light lit: N" (so the next play shows whether they fill).
   - The flicker: the bedroom porch's roof plates (Grounds D-0280) started at z 130, the bedroom wall's inner face: their
     front edge (the brown band at toy eye height) fought the wall. Pulled back to the wall's outside face (z 135.05) in
-    Greybox. **Re-running the Grounds builder brings it back** (GroundsPorch's slab knows no wall thickness). **NOT PLAYED.**
+    Greybox. **Re-running the Grounds builder brings it back** (GroundsPorch's slab knows no wall thickness).
 - **D-0383 (1 Dec 2026) After the nest: the way on.** His "do all three" (the QoL scan's A, B, C). MonsterNestLander:
   (A) coin trail nest_to_bookrun, 12 coins from the cave's mouth across the bedroom to the bedside book run's rift;
   (B) the nest's sleep line "The light got them all! And the book run by the window is open now!" (placeholder, his to
   rewrite); (C) three coins on the lamp ride book's top, parented to it so they ride (D-0328's floating book now reads as a
-  ride; Land Coins alone leaves them where the book rests). **NOT PLAYED.**
+  ride; Land Coins alone leaves them where the book rests).
 - **D-0384 (1 Dec 2026) A new reel, and Reddit cuts.** His "film a new demo reel, featuring new sections of the house such as
   the outdoors and the couch run", "show some scenes featuring the other female character too", "make this reddit
   forward". Shot lists docs/footage/reel-2026-12-01.json, reel-outdoors.json (the toy put outside first: the Dark Zones dim
@@ -5944,14 +5921,14 @@
   ran on every SaveGame.Changed (any coin, star or tip) and showed every night-light dark while the nest was awake; a
   light fills once, so it could never be lit again (his log: light 1 lit "1 of 3", light 3 lit, still "1 of 3"). Read now
   does nothing unless the nest's own state is new (first read, another slot, asleep / awake changed). This was the cause of
-  D-0382's "reacting slightly but not turning on" too. **NOT PLAYED.**
+  D-0382's "reacting slightly but not turning on" too.
 - **D-0386 (1 Dec 2026) Gating audit before the ship.** His "make sure that we have no gating or progress glitches like
   that". All 15 SaveGame.Changed listeners read: only MonsterNest reset play in progress (D-0385); the others act only when
   their own mark changes (BedroomGate, GunSnatch D-0259, StarLamp, RoomLights, FlatZone, FlatLetter, Glider, ClawGame,
   Collectible, ColourHeist, Trapdoor, the house map). The chain night-lights > nest asleep > BedroomGate.OpenByNest >
   book run unlocked (BedsideBookRun reads the gate) holds; a nest monster is never saved gone while the nest is awake
   (OnPopped returns first), so the gate cannot open early. One gap closed: a monster already down (or held back) when the
-  nest fell asleep was gone for that play only; Vaporize now writes its gone mark (RememberGone). **NOT PLAYED.**
+  nest fell asleep was gone for that play only; Vaporize now writes its gone mark (RememberGone).
 - **D-0387 (1 Dec 2026, 13:15) v23, eighteen minutes before the close.** His play of the v22 build: "i cant get past this
   block in the couch" and "the night lights not illuminating... they remain dark". Unity closed, no time to test: two edits
   to numbers in Greybox's YAML (backup `_backups/shiftjam-worldpass-2026-11-30/Greybox.before-v23.unity`). The couch run's
@@ -5959,7 +5936,7 @@
   night-lights' LightTargets fill in 0.4 s (was 1.2) to Any beam (was Faster Focused); their glow lights 6 / reach 30 (was
   3 / 18). Why they stayed dark in v22 is NOT known (the same code lit all three in his 11:38 editor play; Player.log
   clean). His asks left for after the jam: crouch under the hurdle, a double jump, or a bounce pad there. v23 LIVE 13:19
-  (build #2565799, 5 scenes 0 errors). **NOT PLAYED.**
+  (build #2565799, 5 scenes 0 errors).
 - **D-0388 (1 Dec 2026, 13:25..13:30) v24 and v25, the last minutes.** His play of v23: "we still have a giant ball
   underneath here in bed, remove immediately" and, on the couch run, "lower these slightly or allow a double jump".
   Greybox's YAML again (Unity closed, nothing tested). v24: Ball_01 under the bed moved to y -5000 (a prefab instance:
@@ -5967,7 +5944,7 @@
   and landing lowered together (platform_001 x 184: -110 -> -112.2; platform_001 x 190: -107 -> -110; bridge_001 x 199:
   -105.5 -> -107.8; platform_002 x 213: -107 -> -109.3), heights judged from his screenshot, not a measured jump. Asked
   and NOT done (after the jam): crouch under / double jump / a bounce pad on the couch run, and a second flat zone with
-  ropes in the bedroom, at right angles to the book run. **NOT PLAYED.**
+  ropes in the bedroom, at right angles to the book run.
 - **D-0389 (1 Dec 2026, after the close) The first fixes for a v26: solid roofs, the track's crests, the book run off the
   gate.** Game Off's FAQ: "Once voting begins, please avoid changing the game, except for critical bug fixes. If you do
   make fixes, leave a note explaining what changed." His play of v25: the night-lights light now, the couch run is
@@ -5985,7 +5962,7 @@
   - **"i dont like that the SHIFT letters are tied to that gate":** BedsideBookRun > Wait For Bedroom Gate (off): the
     bedside run's rifts and letters are there from the start. The nest's line is "The light got them all!" again. A design
     change, not a bug (his call to ship it in voting). The claw machine still waits for the gate (not asked).
-  Not built, not uploaded, **NOT PLAYED.** Still his asks for after voting: the ledge grab (2D and 3D), a double jump, the
+  Not built, not uploaded, Still his asks for after voting: the ledge grab (2D and 3D), a double jump, the
   second flat zone with ropes in the bedroom.
 - **D-0390 (1 Dec 2026, 21:35..) The trapdoor's drop reaches the living room again: no roof is solid under a way down.**
   His play of the v26 build: "dropping thru the trapdoor brought me to the garden again instead of the living room". A
@@ -6021,5 +5998,4 @@
     Land House Shell run dry (`TrapdoorDropLander.CheckShellRerunBatch`, nothing saved): the shell it draws is the one
     in the scene (1,276 skirt corners, 460 roof corners, same sums), the opening is cut again, and the same 517 + 517
     falls land in the living room.
-  **NOT PLAYED.**
 

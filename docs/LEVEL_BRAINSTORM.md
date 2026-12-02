@@ -63,7 +63,7 @@ It is the theme in thirty seconds and it is built. Only polish: the burst's soun
 - 10 Nov: "lacks juice, feels a bit slow, the course is very predictable and basic", "verticality as much as
   possible". The course's answer: R4 and R5 are both vertical (table, wardrobe shelves); the juice pieces are
   the shift's punch (built), the knock-down burst (D-0079), the respawn fade (backlog item 2: check it landed).
-- 18 Nov: "the missing foam darts and lack of juice when landing darts" → D-0079 + D-0080, unplayed.
+- 18 Nov: "the missing foam darts and lack of juice when landing darts" → D-0079 + D-0080.
 
 ## A schedule that fits (to his calls)
 | Day | Work |

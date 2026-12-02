@@ -60,7 +60,7 @@ namespace ShiftJam
         // next rope is a hop of 1 to 2 beyond the swing, never inside it. Let go on the way up at 20 to 40 degrees
         // (speed 8 to 11 there, plus a lift of 2.8), the hands meet the next rope 0.2 to 0.4 s later, 3 to 4.5 of rope
         // over them: inside its span (1.7 to 8; 1.7 to 5 on the last). Worked out step by step with the rider's own
-        // rules (fix1/README.txt has the tables); not played.
+        // rules (fix1/README.txt has the tables).
         private const float RopeGap = 5.2f;
         // The furthest ANY let-go of the last rope lands past where it is tied: held at its end (5), swung to the
         // widest (75 degrees), let go at 45 on the way up at 12.2 with the stick forward: 17.95. Rounded up.

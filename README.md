@@ -6,6 +6,8 @@ You play a toy figure that can shift between toy size and kid size.
 
 **Play it:** [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox) (Windows).
 
+**Devlog:** [docs/DEVLOG.md](docs/DEVLOG.md), what changed in each build and since submission.
+
 ## Controls
 
 Keyboard and mouse, or a gamepad. In the game, **H** (pad: View) shows every key.

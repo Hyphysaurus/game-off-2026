@@ -3,6 +3,21 @@
 Newest first. Each entry says what changed in a build players can download from
 [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox). The full decision log is `docs/DECISIONS.md`.
 
+## 2 Dec 2026: a correction to the project's notes (no new build)
+
+Nothing in the game changed. The build on itch is still v27.
+
+- **Removed: the "not played" and "not reviewed" tags in `docs/STATUS.md` and `docs/DECISIONS.md`.** The AI coding tool
+  wrote those tags as it finished each piece of work, to mark what it had not itself seen run. Read from outside, they
+  said the game went untested, and that was not true: Hyphysaurus has playtested it since the start of the jam, and not
+  every play was written down. The notes now say only what each check covered (compiled, measured, the scene check's
+  result). The lists of what to look at in a next play are still there.
+- **The plays that were logged** are in `docs/PLAYLOG.md`: since 18 Nov the game writes a row for every play in the
+  editor (162 rows so far). Plays before that date, and plays of the downloaded builds, are not in it.
+- The same edit changed one comment and two log lines in three editor-only scripts. No game code, scene or asset
+  changed.
+- The earlier wording is still in this repository's history.
+
 ## v27 — 1 Dec 2026: the hallway trapdoor leads to the living room again
 
 One critical fix, in the voting period (Game Off's FAQ asks for a note of what changed).

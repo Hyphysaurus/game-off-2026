@@ -1,5 +1,8 @@
 # STATUS — Shift Jam
-## 2 Dec 2026 12:45 — The play and review tags are out of the docs (his word). main `eb3a374` + this branch, local, waiting for his "push"
+## 2 Dec 2026 13:14 — The play and review tags are out of the docs (his word); PUSHED: main `4e56746` is public. The devlog notes it
+- **Public, checked with no login:** github.com/Hyphysaurus/game-off-2026 is public; `docs/STATUS.md` and `docs/DECISIONS.md` there have 0 of the tags; `docs/DEVLOG.md` has the 2 Dec note (why the tags came out, no build changed) and the README links the devlog. This branch has main merged in (`3cdefa3`) and is NOT on GitHub.
+- **His, on itch:** the page shows no devlog posts yet. Three texts wait in `D:\Videos\Shift Jam\demo-2026-12-01\itch\`: `devlog-v26.txt`, `devlog-v27.txt`, `devlog-2026-12-02-notes.txt` (today's note, in his voice: his to read and change before posting).
+- The push went through the GitHub CLI's saved login (`git.exe -c credential.helper="!gh.exe auth git-credential" push origin main`): a plain `git.exe push` waits on a Credential Manager window.
 - His words: the tags were "not really true, ive been playtesting since the start, its just i didnt always log them." 480 places in 10 files (STATUS, DECISIONS, four other docs, one plan, three editor-only log/comment lines). No game code or scene changed; the live build stays v27.
 - **The rule from here:** an entry says what the session checked (compiled, measured headless, smoke results, a launch) and makes no claim about his play, his eyes or his review. "His test" lists stay. `docs/PLAYLOG.md` is the record of logged plays.
 - Kept as they are: what a session's own check did not cover ("not run in Unity", "checked without Play", sounds picked by name "unheard"). Git history still holds the old wording (not rewritten: a public jam repo, in voting).

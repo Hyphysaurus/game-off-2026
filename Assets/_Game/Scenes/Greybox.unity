@@ -8551,6 +8551,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6011617376074635295, guid: 171cfe3d347322148815a5dffb913f0b, type: 3}
   m_PrefabInstance: {fileID: 40532896}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &41520271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 41520272}
+  m_Layer: 0
+  m_Name: Trampolines (D-0392)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &41520272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41520271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 873555499}
+  - {fileID: 1319816617}
+  - {fileID: 773451960}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &43337516
 GameObject:
   m_ObjectHideFlags: 0
@@ -95777,6 +95811,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 1
   clearance: 2
   landInward: 0.6
@@ -177427,6 +177462,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 0
   clearance: 2
   landInward: 0.6
@@ -183891,6 +183927,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6392570993282592775, guid: 7996bd43e324b6c43be69f1110c207a6, type: 3}
   m_PrefabInstance: {fileID: 773410511}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &773451959
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 41520272}
+    m_Modifications:
+    - target: {fileID: 3164290692767174607, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_Name
+      value: Trampoline to Fan to the claw machine's top
+      objectReference: {fileID: 0}
+    - target: {fileID: 4793950755909064668, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: height
+      value: 28.615818
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -30.316513
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0000003524051
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 95
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+--- !u!4 &773451960 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+  m_PrefabInstance: {fileID: 773451959}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &773754924
 PrefabInstance:
@@ -203688,6 +203790,72 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 873246555}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &873555498
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 41520272}
+    m_Modifications:
+    - target: {fileID: 3164290692767174607, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_Name
+      value: Trampoline to DeskFan
+      objectReference: {fileID: 0}
+    - target: {fileID: 4793950755909064668, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: height
+      value: 28.615822
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 420.07724
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.000004425778
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+--- !u!4 &873555499 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+  m_PrefabInstance: {fileID: 873555498}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &873746426
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -216258,6 +216426,7 @@ GameObject:
   m_Component:
   - component: {fileID: 918649941}
   - component: {fileID: 918649940}
+  - component: {fileID: 918649942}
   m_Layer: 0
   m_Name: Glow
   m_TagString: Untagged
@@ -216345,6 +216514,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1819188316}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &918649942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918649939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &919171284
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -251859,6 +252057,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 0
   clearance: 2
   landInward: 0.6
@@ -284837,6 +285036,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 1
   clearance: 2
   landInward: 0.6
@@ -288294,6 +288494,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 1
   clearance: 2
   landInward: 0.6
@@ -294559,7 +294760,7 @@ MonoBehaviour:
       m_warpIterations: 0.33
       m_warpStrength: 0.33
       m_warpOffset: {x: -434.13025, y: -156.00783, z: 778.13934, w: 0}
-    m_noiseSettings: {fileID: 2049313084}
+    m_noiseSettings: {fileID: 1661229119}
     m_noiseToolSettings:
       worldHeightRemap: {x: 0, y: 0}
       coordSpace: 0
@@ -330705,6 +330906,72 @@ Transform:
   - {fileID: 159241236}
   m_Father: {fileID: 1384258311}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1319816616
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 41520272}
+    m_Modifications:
+    - target: {fileID: 3164290692767174607, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_Name
+      value: Trampoline to Fan to the balcony (D-0321)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4793950755909064668, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: height
+      value: 28.846268
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -74.31653
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -160.26804
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 222
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+--- !u!4 &1319816617 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7683559915663319629, guid: db44e94cf0816ca4290d8982d1cc8c6d, type: 3}
+  m_PrefabInstance: {fileID: 1319816616}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1319994114 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3376451746554720094, guid: 060a905af1af0224cbb40ef8f8cca9de, type: 3}
@@ -332186,6 +332453,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 0
   clearance: 2
   landInward: 0.6
@@ -377793,6 +378061,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 0
   clearance: 2
   landInward: 0.6
@@ -421415,6 +421684,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5386681439893192499, guid: ba25351719974f7478500c06196de010, type: 3}
   m_PrefabInstance: {fileID: 1660531023}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1661229119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GaiaCore::Gaia.NoiseSettings
+  transformSettings:
+    translation: {x: 824.14087, y: -154.50845, z: 1075.4288}
+    scale: {x: 1.4746304, y: 1, z: 1.4746304}
+    rotation: {x: 0, y: 0, z: 0}
+    flipScaleX: 0
+    flipScaleY: 0
+    flipScaleZ: 0
+  domainSettings:
+    noiseTypeName: Perlin
+    fractalTypeName: Fbm
+    noiseTypeParams: 
+    fractalTypeParams: '{"warpOffsets":{"x":-434.1302490234375,"y":-156.00782775878907,"z":778.1393432617188,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.29899999499320986,"frequency":1.0,"persistence":0.5,"lacunarity":0.33000001311302187,"warpIterations":0.33000001311302187,"warpStrength":0.33000001311302187,"warpEnabled":true,"warpExpanded":true}'
 --- !u!1 &1661927045
 GameObject:
   m_ObjectHideFlags: 0
@@ -439680,7 +439973,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1759007282}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.344138, z: -0, w: 0.93891907}
+  m_LocalRotation: {x: -0, y: 0.34792534, z: -0, w: 0.9375223}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -439833,7 +440126,7 @@ WindZone:
   m_Enabled: 1
   m_Mode: 0
   m_Radius: 20
-  m_WindMain: 0.07453662
+  m_WindMain: 0.061540484
   m_WindTurbulence: 0.35
   m_WindPulseMagnitude: 0.2
   m_WindPulseFrequency: 0.05
@@ -489785,6 +490078,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 0
   clearance: 2
   landInward: 0.6
@@ -532693,30 +532987,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2811163308960908111, guid: 2c078703d888a0e4281ceef46e70205f, type: 3}
   m_PrefabInstance: {fileID: 2048708936}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2049313084
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GaiaCore::Gaia.NoiseSettings
-  transformSettings:
-    translation: {x: 824.14087, y: -154.50845, z: 1075.4288}
-    scale: {x: 1.4746304, y: 1, z: 1.4746304}
-    rotation: {x: 0, y: 0, z: 0}
-    flipScaleX: 0
-    flipScaleY: 0
-    flipScaleZ: 0
-  domainSettings:
-    noiseTypeName: Perlin
-    fractalTypeName: Fbm
-    noiseTypeParams: 
-    fractalTypeParams: '{"warpOffsets":{"x":-434.1302490234375,"y":-156.00782775878907,"z":778.1393432617188,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.29899999499320986,"frequency":1.0,"persistence":0.5,"lacunarity":0.33000001311302187,"warpIterations":0.33000001311302187,"warpStrength":0.33000001311302187,"warpEnabled":true,"warpExpanded":true}'
 --- !u!1 &2049775568
 GameObject:
   m_ObjectHideFlags: 0
@@ -536840,6 +537110,7 @@ MonoBehaviour:
   onLaunch:
     m_PersistentCalls:
       m_Calls: []
+  softLanding: 0
   side: 0
   clearance: 2
   landInward: 0.6
@@ -555988,3 +556259,4 @@ SceneRoots:
   - {fileID: 1976679161}
   - {fileID: 1792761690}
   - {fileID: 2098632593}
+  - {fileID: 41520272}

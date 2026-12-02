@@ -23,6 +23,7 @@ namespace ShiftJam
         [SerializeField, Range(0.2f, 1f)] private float squash = 0.55f;
         [SerializeField] private float squashTime = 0.22f;
         [SerializeField] private UnityEvent onLaunch;
+        [SerializeField, Tooltip("On: the landing after this throw never sends the toy back to its checkpoint, from whatever height (D-0392: a trampoline that throws higher than the fall rule allows must not punish a missed landing). One landing only; off for a pad whose throw is meant to be a risk.")] private bool softLanding;
         [Header("Side bounce (a pillow's sides)")]
         [SerializeField, Tooltip("On: this trigger wraps a pillow's sides. Running into it throws the player just over the trigger's top and inward. Height above is not used.")] private bool side;
         [SerializeField, Tooltip("Side bounce: how far over the top it throws, in the player's own units.")] private float clearance = 2f;
@@ -71,6 +72,7 @@ namespace ShiftJam
                 _squashing = true;
                 _squashUntil = Time.time + squashTime;
             }
+            if (softLanding && shifter.TryGetComponent(out Respawn respawn)) respawn.SoftLandingOnce();
             onLaunch?.Invoke();
             Launched?.Invoke(this, shifter, body != null);
         }

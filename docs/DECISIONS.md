@@ -6054,3 +6054,31 @@
   - **Not checked:** any real run in the scene (the couch run, the book run, the Stairway gap), the kid's size, the
     bots and online players (they share the motor), how monsters keep up with a faster toy.
   **NOT PLAYED.**
+- **D-0392 (2 Dec 2026, branch `post-jam`) Toy trampolines: one piece, and one beside every standing fan.**
+  - Why: his play of 2 Dec, "im wondering how i can go about getting into the top of the toy claw machine?" then "i have
+    noi seeming way of getting on top of the fan". Cause: a standing fan's wind starts 23.5 over the floor (over its
+    head, 21.4) and the toy jumps 2. It was so from the day each fan was placed (D-0321, D-0327; D-0380 stood them up)
+    and never played. THREE fans: the claw machine's, the balcony's, the playroom's desk fan. So the 'claw-summit' star
+    cannot be reached in the jam build (v27) either. His pick: "more trampolines, the trampoline mechanics are awesome
+    feeling and should be placed a bit more through each zone".
+  - **The piece:** `Prefabs/Pieces/Traversal/ToyTrampoline.prefab` (`Debug/TrampolineLander.MakePiece`, menu Shift Jam >
+    Traversal > Make Toy Trampoline Piece): the Battle Stadium's big round trampoline (trampoline_3_001) at 1.3 = 7.5
+    across, 1.39 tall (a jump gets on); our own colliders on a Solid child (the squash never moves them); a toy-size
+    LaunchPad on its Bounce child over 0.7 of the width; MomentJuice gives the dust ring, the view's kick and the sound.
+    To place more: drag it in, set Height on Bounce (small 8, medium 14 = the piece's own, big 27 and up).
+  - **`LaunchPad` Soft Landing (new, off by default, on for the piece):** the landing after the throw never sends the toy
+    back to its checkpoint (`Respawn.SoftLandingOnce`, D-0359's). A throw of 28 over a fall rule of 14 would punish
+    every missed landing.
+  - **The fans' trampolines** (`TrampolineLander.Land`, menu Shift Jam > Traversal > Land Fan Trampolines; root
+    "Trampolines (D-0392)", re-run safe): beside each fan whose wind a jump cannot reach, on the nearest clear side
+    past its blades, thrown to 6.5 over the wind's bottom. Measured before saving (a failed measure saves nothing):
+    the top is a jump's reach, the air over it is clear to the top of the throw, the way over to the wind is clear, a
+    walk's drift in the air covers the gap 1.5 times.
+    - claw machine's fan: at (-30.3, 0, 95), throws 28.6 to y 30, 2.10 s to steer 9.0 (a walk drifts 15.7)
+    - balcony's fan: at (-74.3, -160.3, 222), throws 28.8, 9.0 to steer
+    - playroom's desk fan: at (420.1, 0, -8), throws 28.6, 8.4 to steer
+    The first run failed the balcony's (12.3 to steer from the side it chose): the rule became "nearest to the wind".
+  - **Known, to watch in his play:** the fans' blades spin with their colliders on and reach 10.4 from the middle at
+    18 to 21 up; a toy that sprints inward at once may clip their tips on the way up. The numbers are of the throw and
+    the drift, not of a played bounce. What the desk fan's wind leads to was not looked up.
+  **NOT PLAYED.**

@@ -22,6 +22,8 @@ namespace ShiftJam
         private const float FooterGap = 12f, FooterHeight = 62f, FooterY = -384f;
         private const float RouteY = -294f, RouteHeight = 36f;
         private const float NoteHeight = 34f, NoteMinWidth = 102f, NoteMaxWidth = 252f, NotePadding = 18f;
+        // D-0393, the travel bar: under the sheet's drawing, over the routes footer.
+        private const float TravelY = -250f, TravelHeight = 40f, TravelMaxWidth = 720f, TravelArrow = 46f;
         private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Color32 Backdrop = new Color32(20, 13, 31, 255);
         private static readonly Color32 BoardInk = new Color32(30, 21, 44, 255);
@@ -45,6 +47,12 @@ namespace ShiftJam
         private HouseFoldoutGraphic drawing;
         private Action<int> selectArea;
         private UnityAction previous, next, toggleIndex, close;
+        private UnityAction travelPrevious, travelNext, travelGo;
+        private RectTransform travelBar;
+        private TextMeshProUGUI travelLabel, travelHint;
+        private Button travelButton;
+        private string travelWords;
+        private bool travelShown, travelOpen, travelPad;
         private bool[] visited;
         private string[] sheetNumbers;
         private int hallway, livingRoom;
@@ -83,6 +91,7 @@ namespace ShiftJam
             MakeProgress();
             MakeDetail();
             MakeOverview();
+            MakeTravel();
             MakeControl(0, "Previous sheet", () => previous?.Invoke());
             MakeControl(1, "Next sheet", () => next?.Invoke());
             toggleLabel = MakeControl(2, "Open index", () => toggleIndex?.Invoke());
@@ -144,6 +153,59 @@ namespace ShiftJam
             this.close = close;
         }
 
+        /// <summary>Routes the travel bar's clicks (D-0393): the flag before, the flag after, travel to the chosen one.</summary>
+        internal void BindTravelActions(UnityAction previousFlag, UnityAction nextFlag, UnityAction travel)
+        {
+            travelPrevious = previousFlag;
+            travelNext = nextFlag;
+            travelGo = travel;
+        }
+
+        /// <summary>The travel bar under a sheet (D-0393): the chosen raised flag, or, with <paramref name="open"/> false,
+        /// why there is no travel from where the player stands. Unchanged input leaves it alone.</summary>
+        internal void PresentTravel(bool shown, string words, bool open, bool usingPad)
+        {
+            Initialize();
+            if (travelShown == shown && travelOpen == open && travelPad == usingPad && travelWords == words) return;
+            travelShown = shown;
+            travelWords = words;
+            travelOpen = open;
+            travelPad = usingPad;
+            travelBar.gameObject.SetActive(shown);
+            if (!shown) return;
+            travelLabel.text = words ?? "";
+            travelLabel.color = open ? PixelKit.Cream : (Color)QuietText;
+            travelHint.text = !open ? "" : usingPad ? "X / SQUARE" : "ENTER";
+            travelButton.interactable = open;
+        }
+
+        private void MakeTravel()
+        {
+            travelBar = Rect("Travel bar", board, Vector2.zero);
+            HudShapes.RoundedImage(travelBar, PixelKit.Gold, 10f);
+            HudShapes.RoundedImage(BuildUiKit.Fill("Bar face", travelBar, 2f, 2f, 2f, 2f), NoteInk, 8f);
+            MakeTravelArrow("Previous flag", "<", 0f, () => travelPrevious?.Invoke());
+            MakeTravelArrow("Next flag", ">", 1f, () => travelNext?.Invoke());
+            var go = BuildUiKit.Fill("Travel button", travelBar, TravelArrow + 8f, 4f, TravelArrow + 8f, 4f);
+            travelButton = AddClick(HudShapes.RoundedImage(go, QuietFace, 7f), () => travelGo?.Invoke());
+            travelLabel = Label(go, "Destination", "", 23f, PixelKit.Cream, TextAlignmentOptions.Left, 16f);
+            StretchLabel(travelLabel);
+            travelLabel.margin = new Vector4(14f, 0f, 150f, 0f);
+            travelHint = Label(go, "Travel binding", "", 18f, PixelKit.Gold, TextAlignmentOptions.Right, 15f);
+            StretchLabel(travelHint);
+            travelHint.margin = new Vector4(0f, 0f, 14f, 0f);
+            travelBar.gameObject.SetActive(false);
+        }
+
+        private void MakeTravelArrow(string name, string glyph, float side, UnityAction callback)
+        {
+            var anchor = new Vector2(side, 0.5f);
+            var arrow = BuildUiKit.Rect(name, travelBar, anchor, anchor, anchor, new Vector2(side < 0.5f ? 4f : -4f, 0f),
+                new Vector2(TravelArrow, TravelHeight - 8f));
+            AddClick(HudShapes.RoundedImage(arrow, QuietFace, 7f), callback);
+            StretchLabel(Label(arrow, "Arrow", glyph, 26f, PixelKit.Gold, TextAlignmentOptions.Center));
+        }
+
         private bool IsRevealed(int area) => area == current || visited[area];
 
         private void OnRectTransformDimensionsChange()
@@ -181,6 +243,8 @@ namespace ShiftJam
             legend.anchoredPosition = new Vector2(edge - BoardInset - LegendWidth * 0.5f, 249f);
             routeStrip.sizeDelta = new Vector2(boardWidth - 2f * BoardInset, RouteHeight);
             routeStrip.anchoredPosition = new Vector2(0f, RouteY);
+            travelBar.sizeDelta = new Vector2(Mathf.Min(boardWidth - 2f * BoardInset, TravelMaxWidth), TravelHeight);
+            travelBar.anchoredPosition = new Vector2(0f, TravelY);
             LayoutOverview();
 
             float controlWidth = (boardWidth - (controls.Length - 1) * FooterGap) / controls.Length;

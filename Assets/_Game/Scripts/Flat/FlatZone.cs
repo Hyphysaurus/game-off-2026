@@ -75,6 +75,7 @@ namespace ShiftJam
         [SerializeField, Tooltip("World height the frame never shows under, where it fits. A little under the walking floor puts ground under the feet.")] private float floor = 0f;
         [SerializeField, Tooltip("World height the frame never shows over, where it fits. At or under Floor: no limits.")] private float ceiling = 14f;
         [SerializeField, Tooltip("Only a toy is held, and not in the middle of a shift.")] private bool toyOnly = true;
+        [SerializeField, Tooltip("Its name on the house map (D-0394), shown once this save slot has done the stretch. Empty: the object's name.")] private string title = "";
 
         [Header("Who it takes (D-0212)")]
         [SerializeField, Tooltip("Optional side course: require walking through its entrance even on the first visit. Existing main-route zones keep their original behavior.")]
@@ -179,6 +180,11 @@ namespace ShiftJam
         public bool AnyInside { get { for (int i = 0; i < _riders.Count; i++) if (_riders[i].inside) return true; return false; } }
         /// <summary>The zone's name for saves (its object's name: renaming the object forgets the letters it has found).</summary>
         public string Id => name;
+        /// <summary>For the house map (D-0394): its name there, whether only a toy is held, and its box in the world.</summary>
+        public string Title => string.IsNullOrEmpty(title) ? name : title;
+        public bool ToyOnly => toyOnly;
+        public Vector3 BoxCentre => transform.TransformPoint(centre);
+        public Vector3 BoxSize { get { Vector3 s = Vector3.Scale(size, transform.lossyScale); return new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)); } }
         /// <summary>True when the active save slot has gone out through this zone's exit (D-0212). Read in Play.</summary>
         public bool Done => _done;
         /// <summary>Once done, only the way-in gate takes a player (Optional Once Done).</summary>

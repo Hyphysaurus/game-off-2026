@@ -6056,3 +6056,110 @@
   - **Known, to watch in his play:** the fans' blades spin with their colliders on and reach 10.4 from the middle at
     18 to 21 up; a toy that sprints inward at once may clip their tips on the way up. The numbers are of the throw and
     the drift, not of a played bounce. What the desk fan's wind leads to was not looked up.
+- **D-0393 (2 Dec 2026, branch `post-jam`) Warp points: a flag in each room, raised once, travelled to from the house map.**
+  - Why: his "im struggling with checkpoints and exploration... i do want locked and gated areas but i do want the
+    player to have freedom in exploring the house", then "claimed rooms and warp points will be essential, once
+    discovered", "make it diegetic on the map, sort of like mario odyssey, Zelda, or DK Bananza maps" and "keep in mind
+    that the house might grow eventually". Found first: all 23 checkpoints are COURSE checkpoints (21 claim once); no
+    room had an entrance checkpoint; one save point in the house (the playroom's); the atlas (HouseAtlasCatalog) is a
+    list in code and leaves out the kitchen and the front hall.
+  - **`Room/WarpPoint.cs`**: a trigger with an Id, a Title, an Arrive spot. Walked into (solo): it is where a fall
+    returns to (Respawn.SetPoint) and where Continue starts (SaveGame.Save), every time; the first time it is RAISED
+    for the slot (seen list, "warp:" + Id): the flag springs to full height, a glow comes on, a toast. New Game or
+    another slot puts it back to sleep (SaveGame.Changed). Online: a checkpoint only. Toy Only: a kid claims nothing
+    there and arrives as the toy.
+  - **GROWS WITH THE HOUSE:** nothing lists the flags; each registers itself (`WarpPoint.All`). A new room: drag in
+    `Prefabs/Pieces/Traversal/WarpPoint.prefab`, type an Id (never change it later: saves hold it) and a Title.
+  - **`Room/WarpTravel.cs`**: the raised flags in Order; CanLeave (solo, on foot, on the ground, not gliding, not in a
+    car, not in a Flat Zone, not first person, not mid-shift or mid-reset) with the few words shown when not; Go = a
+    0.2 s black cut, the player put at the flag, that flag made the respawn and the save.
+  - **On the map (step 1, the flat atlas):** a gold travel bar under the sheet (`HouseFoldoutView.PresentTravel`,
+    `PauseMenu.HouseFoldout`): Left / Right (d-pad) choose a raised flag and turn to its room's sheet when the atlas has
+    one, Enter (pad X) travels; the arrows and the bar click too. Hidden on the index page and with no flag raised;
+    with flags raised the map opens on a sheet. Warping needs the house map (M opens it, as before).
+  - **The piece and the seven flags** (`Debug/WarpPointsLander`, menu Shift Jam > Traversal; root "Warp Points
+    (D-0393)", re-run safe, a room with no clear spot saves nothing): PLACEHOLDER look = the Battle Stadium's flag_002
+    at 13 tall (his art pick is owed). Bedroom (-8, 0, -75), Hallway's tall end (258, 0, -185; Toy Only), Playroom
+    (315, 0.7, -144), Living Room (260, -160, -228), Kitchen (510, -160, -150, just inside its gate), Front Hall (120,
+    -160, -40), Backyard (500, -160.3, 150). Each: on a floor, clear for the flag and a toy at its Arrive spot, outside
+    every Flat Zone; a kid fits at all but the hallway's.
+  - Debug console: `warps` raises every flag in the scene (to try travel without the walk).
+  - **Not done / known:** the kitchen and the front hall have no atlas sheet (travel works; the sheet shown does not
+    change). The bar's place on the screen was set from the layout's numbers, never seen. Pictures of the hallway's
+    and the playroom's flags failed (the camera was inside furniture); their spots passed the same checks.
+  - **NEXT (step 2, agreed):** the map becomes a 3D dollhouse he can spin, tilt and zoom (DK Bananza's map): floors as
+    layers, unvisited rooms as closed cardboard boxes, a tiny toy for the player, flags that pop; room data from the
+    scene (so it grows), not from the code list. His Blender models for hero landmarks and Aseprite icons slot in.
+  Checked: compiles; the seven spots by the lander's measures; five of seven by picture. Not run in Play by the session.
+- **D-0394 (2 Dec 2026, branch `post-jam`) The house map is a dollhouse: the house's own meshes, drawn as a toy he turns.**
+  His words: "I want it to feel fun and interactive, a lot like DK Bananzas map"; "keep in mind that the house might
+  grow eventually". Step 2 of the plan D-0393 ends on. In a scene with map rooms, M opens this in place of the drawn
+  sheets; scenes without any (Raceway, Colour Corner, Workshop) keep the old atlas, whose code is untouched.
+  - **The model is the real house** (`UI/HouseDollhouse`): nothing is copied or modelled. Every frame the map is open,
+    each wall, floor and piece of furniture inside a room is drawn once more with `Graphics.RenderMesh`, 4000 up, on
+    layer 31, for one camera only (its own renderer settings: no post, no shadows, no volumes, so no sky or clouds).
+    The material is `ShiftJam/MapToy` (`Shaders/MapToy.shader`): the piece's texture and colour, one fixed soft light,
+    and, for a cut piece, nothing drawn above the room's Cut Height (a cut shows a dark inside).
+    **What is cut (his first look: "the upper portions are glitched out a bit... i meant all of the top portions"):**
+    only the house itself. A piece thinner than 16 one way that reaches 80% of the ceiling, or is also 20 wide and
+    stands 20 over the cut, is a wall, a window, a door or a corner post: cut. A piece that starts over the cut and
+    reaches the ceiling hangs from it (a lamp, a wall cabinet): left off. Everything else, the furniture, stands
+    whole. `Room/MapPiece` (Whole / Cut / Hide) on an object overrules the guess for it and its children: the living
+    room's steps, posts and banisters carry Whole (tall thin slabs read as walls otherwise; the lander marks them).
+    The template material lives in `Resources/Map/MapToy.mat` so a build carries the shader. Pieces are found once a
+    scene; where each stands is read again at every open (a sunk gate is sunk on the map).
+    Left out: things under 6 units, the house's shell and roofs (wider than 1.25 of the room), ceilings (thin slabs
+    over 40 wide, 10 above the floor), see-through materials, loose rigidbodies, the player, the warp flags.
+  - **Rooms come from the scene** (`Room/MapRoom`): a box on an empty object, with an Id, a Title, a Floor Name, a Cut
+    Height and an optional ground slab. Rooms sharing a Floor Name show together; the storeys are sorted by height.
+    A NEW ROOM NEEDS NO CODE: add a MapRoom. A room inside another (the front hall in the living room) wins what both
+    hold. Landed today by `Debug/MapRoomsLander` (root "Map Rooms (D-0394)", re-run safe): Upstairs = Bedroom,
+    Hallway (cut 13), Playroom; Downstairs = Living Room, Front Hall, Kitchen, Backyard (cut 130, ground slab).
+    The wardrobe, the window sill and the stairway tunnel have no room yet.
+  - **Visited** (`Room/MapRoomTracker`, save key `maproom:<id>`): marked as the solo player walks in; also true when
+    the old atlas has the same id visited, when a raised flag stands in the room, or when the player stands in it at
+    the open. An unvisited room is a closed cardboard box with a "?". The first time the map shows a newly visited
+    room, its box sinks and the room springs up (once per slot: `mapshown:<id>`), one room after another.
+  - **The screen** (`UI/HouseDollhouseView`, hosted by `PauseMenu.HouseFoldout`): drag / Q E / right stick turn and
+    tilt (24 to 82 degrees), wheel / - = / triggers zoom, W A S D / left stick slide, Up / Down (d-pad, shoulders)
+    change storey, Left / Right (d-pad) jump flag to flag, Space / A back to the player, Enter / pad X travels,
+    M / Esc / B close. Sliding near a raised flag picks it; a click on a flag's plate picks it, a second click travels.
+    The room under the middle brightens. Raised flags stand in the model 3.2 times life size and the picked one hops.
+    **The player is their own character** (his "the character model looks really silly" of the first peg, then
+    "actual characters would be cool, keep in mind we have two"): at each open the skinned parts of the body in play
+    (Body_Male or Body_Female, whichever is on) are baked in their pose of that moment and drawn where the player
+    stands, swaying a little; a toy is enlarged to 26 tall, a kid is life size. A "YOU" plate sits over its head. With
+    no body found, a peg stands in. Travel is D-0393's `WarpTravel`, unchanged.
+  - **Toy, life size and flat zones on the map (third pass; his "lets anticipate the details for toy mode and life sized
+    mode AND flatzones", then "proceed both batches methodically").**
+    - *Toy:* the map opens close (200) on the room; the figure stands enlarged on a cyan pin whose foot is the true spot,
+      where the true-size toy also stands; the plate reads "YOU (TOY)". Closer than 210, the room under the view also
+      draws its small things (1.5 across up to the room's Smallest Piece: 388 pieces in the house), what a toy climbs.
+    - *Life size:* the map opens on the storey; the figure is life size, no pin; "YOU (KID)". A Toy Only flag's plate
+      says "(TOY)" and the travel bar says "(YOU ARRIVE AS A TOY)" (D-0393 already shrinks on arrival; kept).
+    - *Icons* (`Room/MapIconSet`, asset `Resources/Map/MapIcons`): fans, jump pads, portals, switches, shift cores
+      and ropes, found by their own components at the map's build (39 today), so a new one needs no setup. What the
+      size in play cannot use is faint (the new `ISizeGated` on Updraft, LaunchPad, Portal, Switch tells). All of the
+      storey's show closer than 560, else only the looked-at room's. Each kind is a letter on a coloured chip until
+      his sprite is dropped into the icon set; a legend sits top right.
+    - *Flat zones:* each stands in the model as a frame along its lane, pale with "FLAT ZONE ?" until the slot has done
+      the stretch, then pink with its name (`FlatZone` got a Title: Bedside Book Run, Hallway Run, Couch Run) and
+      its S-H-I-F-T letters, found ones gold. F (pad Y) or a click on the plate swings the view side-on from the
+      zone's own camera side, and what that camera cuts away in the game (`FlatZone.CutList`: the hallway tunnel's
+      near wall, 21 things) is left off the model meanwhile. Opened from inside a zone, the map looks at it and the
+      figure is pressed flat on the lane; travel stays blocked there (D-0393).
+    - The hallway's dark strip is the hallway itself (Greybox_Dark material), not a fault of the map's box: the box
+      was measured and holds. Its three tunnel walls carry MapPiece (Cut).
+  - Debug console: `rooms` marks every map room visited. Menu Shift Jam > Traversal: Land Map Rooms, Picture The Map
+    (pictures in `Logs/map/`), Check The Map Screen (builds the screen without Play and runs two frames of it).
+  - **Not done / known:** the flag's look is still the placeholder. No route lines or icons yet (his Aseprite icons
+    and Blender landmarks have a place to go: a MapRoom's pieces are whatever stands in the room). The hallway reads
+    as a dark road strip at cut 13. Moving things (cars, loose toys) are not on the map. The old sheets' Kitchen and
+    Front Hall gap no longer matters in Greybox.
+  Checked: compiles; 7 rooms landed and saved; pieces per room 72 to 537; pictures of both storeys from two sides,
+  of the closed boxes and of the player's figure looked at after the second pass (walls cut, furniture whole, no
+  posts or lamps left floating; the figure is the male body with its hat and pack); the screen opens and runs two
+  frames outside Play with no fault. Third pass: compiles; pictures of the toy's pin figure and of the three flat
+  zones side-on looked at (frames on their lanes, the hallway's book stairs visible through the cut-away wall); the
+  screen runs two frames outside Play. Not run in Play by the session after the second or third pass: icons, plates,
+  the legend, the size-aware opening and the flat figure have only been compiled.

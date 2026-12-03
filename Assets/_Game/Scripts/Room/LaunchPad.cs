@@ -13,10 +13,12 @@ namespace ShiftJam
     /// where the player stands, so it fits wherever the kid puts the pillow and however Build Mode scales it.
     /// </summary>
     [RequireComponent(typeof(Collider))]
-    public sealed class LaunchPad : MonoBehaviour, IBuildMoved
+    public sealed class LaunchPad : MonoBehaviour, IBuildMoved, ISizeGated
     {
         [SerializeField] private bool anySize;
         [SerializeField] private ShiftSize requiredSize = ShiftSize.Toy;
+        public bool AnySize => anySize;
+        public ShiftSize RequiredSize => requiredSize;
         [SerializeField, Tooltip("How high it throws, in the player's own units (toy: 1 = half its height).")] private float height = 8f;
         [SerializeField, Tooltip("Seconds before it fires again.")] private float cooldown = 0.35f;
         [SerializeField, Tooltip("The part that squashes. This object if empty.")] private Transform visual;

@@ -173,6 +173,13 @@ namespace ShiftJam
                     case "next": case "prev": StepCheckpoint(cmd == "next" ? 1 : -1); break;
                     case "tp": Teleport(a); break;
                     case "tune": Tune(a); break;
+                    case "warps":   // D-0393: raise every warp flag in this scene, to try the map's travel without the walk
+                        Say("warp flags raised: " + WarpPoint.RaiseAll() + " (of " + WarpPoint.All.Count + " here)");
+                        break;
+                    case "rooms":   // D-0394: every map room of the open scene counts as visited (their boxes open on the map)
+                        foreach (MapRoom room in MapRoom.All) room.MarkVisited();
+                        Say("map rooms visited: " + MapRoom.All.Count);
+                        break;
                     case "feel":   // D-0391: the jam build's movement against the new one, in the same play
                         MovementSettings.JamFeel = a.Length >= 2 ? a[1] == "old" || a[1] == "jam" : !MovementSettings.JamFeel;
                         Say(MovementSettings.JamFeel ? "feel: OLD (the jam build: walk 7, sprint 11, slow fall, long worn-out wait)" : "feel: NEW (quicker fall, more air steering, faster walk and sprint, shorter worn-out wait)");

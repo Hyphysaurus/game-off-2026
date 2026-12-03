@@ -11,12 +11,14 @@ namespace ShiftJam
     /// body rides it the same way.
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
-    public sealed class Updraft : MonoBehaviour
+    public sealed class Updraft : MonoBehaviour, ISizeGated
     {
         [SerializeField, Tooltip("Speed the wind carries you along the column, m/s at kid size. Must beat gravity (25) to lift.")] private float windSpeed = 14f;
         [SerializeField, Tooltip("How fast your velocity bends into the wind, m/s per second at kid size.")] private float windAcceleration = 60f;
         [SerializeField] private bool anySize;
         [SerializeField, Tooltip("The size the wind can carry, unless Any Size is on.")] private ShiftSize requiredSize = ShiftSize.Toy;
+        public bool AnySize => anySize;
+        public ShiftSize RequiredSize => requiredSize;
         [SerializeField, Tooltip("Optional: the fan's blades, spun for the look.")] private Transform blades;
         [SerializeField] private float spinSpeed = 900f;
         [SerializeField, Tooltip("Fires when a carried player enters the column.")] private UnityEvent onEnter;

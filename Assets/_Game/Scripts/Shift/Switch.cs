@@ -9,10 +9,12 @@ namespace ShiftJam
     /// D-0241: a lock may hold it shut for now (Held Shut By: the bedroom gate on the shelf switch and the wall switch).
     /// While it holds, the words beside E are the lock's, E is refused (the refusal shake and sound, and the lock's toast)
     /// and a shot presses nothing. No lock set (every other switch): exactly as before.</summary>
-    public sealed class Switch : MonoBehaviour, IInteractable
+    public sealed class Switch : MonoBehaviour, IInteractable, ISizeGated
     {
         [SerializeField] private bool anySize;
         [SerializeField, Tooltip("The size the player must be, unless Any Size is on.")] private ShiftSize requiredSize = ShiftSize.Kid;
+        public bool AnySize => anySize;
+        public ShiftSize RequiredSize => requiredSize;
         [SerializeField, Tooltip("Works once, then reads Done.")] private bool once = true;
         [SerializeField, Tooltip("What E does here, shown after the key (\"Press\"; the bedroom's light switch: \"Lights\").")] private string prompt = "Press";
         [SerializeField, Tooltip("The doors it opens. Empty: none (a switch that only fires On Activated).")] private Door[] doors;

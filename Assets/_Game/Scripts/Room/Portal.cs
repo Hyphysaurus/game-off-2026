@@ -9,10 +9,12 @@ namespace ShiftJam
     /// camera the same way, and makes the target the new checkpoint. One component, every room change.
     /// </summary>
     [RequireComponent(typeof(Collider))]
-    public sealed class Portal : MonoBehaviour
+    public sealed class Portal : MonoBehaviour, ISizeGated
     {
         [SerializeField] private bool anySize;
         [SerializeField, Tooltip("The size that fits through, unless Any Size is on.")] private ShiftSize requiredSize = ShiftSize.Toy;
+        public bool AnySize => anySize;
+        public ShiftSize RequiredSize => requiredSize;
         [SerializeField, Tooltip("Where you come out: position and facing.")] private Transform target;
         [SerializeField, Tooltip("Seconds before it can fire again (so the arrival point can sit near another portal).")] private float cooldown = 1f;
         [SerializeField, Tooltip("Hook a Feel feedback, a Door.Open, a light.")] private UnityEvent onUsed;

@@ -1,4 +1,8 @@
 # STATUS — Shift Jam
+## 2 Dec 2026 17:18 — Branch `post-jam`: warp flags (D-0393) and the dollhouse map (D-0394, all three passes) COMMITTED, `47be677`, on his "commit". Local only: the branch has no remote yet
+- Left out of the commit, not this work's: `ShiftWarp.mat`, `HubCamera.prefab`, `HubHud.prefab`, the TMP fallback font asset (modified in the working tree), and the untracked strays (`Assets/_Recovery`, `Assets/Tree_Textures`, `New Terrain 1.asset`, `New Mesh.prefab`, `NewEmptyCSharpScript.cs`, `Marketing/`, `Packages/com.bezi.sidekick/`, `.erp`, `docs/footage/itch-female.json`).
+- The entries below that say NOT COMMITTED predate this.
+- **Next:** his play of the map's third pass (test list in the entry below); then the movement batch, plan first (what limits flight today; ledge grip; curtain ropes; smoothing).
 ## 2 Dec 2026 14:59 — Branch `post-jam`: dollhouse map, third pass: toy / life size / flat zones (D-0394). Compiled, pictured outside Play; NOT COMMITTED
 - **His words:** "looks good, lets anticipate the details for toy mode and life sized mode AND flatzones"; then "proceed both batches methodically".
 - **Toy:** opens close on the room; figure enlarged on a pin over the true spot; "YOU (TOY)"; close in, the room's small things show. **Life size:** opens on the storey; figure life size; "YOU (KID)"; a toy-only flag says so and the bar warns you arrive as a toy.

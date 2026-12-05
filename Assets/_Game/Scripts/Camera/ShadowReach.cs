@@ -15,6 +15,8 @@ namespace ShiftJam
         [SerializeField, Tooltip("Found on this object if empty.")] private Shifter shifter;
         [SerializeField, Tooltip("Shadow distance at scale 1 (toy). Pack units.")] private float toyDistance = 50f;
         [SerializeField, Tooltip("In Build Mode: shadow distance as a multiple of the build camera's zoom distance.")] private float buildReach = 2.5f;
+        [SerializeField, Tooltip("Upper limit on the shadow distance, 0 = none. The web copy sets one (D-0398): a browser draws every shadow caster on its one thread.")]
+        private float maxDistance = 0f;
 
         private UniversalRenderPipelineAsset _pipeline;
         private BuildCamera _buildCamera;
@@ -48,6 +50,7 @@ namespace ShiftJam
                 if (_buildCamera == null) _buildCamera = FindFirstObjectByType<BuildCamera>();
                 if (_buildCamera != null && _buildCamera.enabled) wanted = Mathf.Max(wanted, _buildCamera.Distance * buildReach);
             }
+            if (maxDistance > 0f) wanted = Mathf.Min(wanted, maxDistance);
             if (Mathf.Abs(wanted - _applied) < 0.01f * Mathf.Max(1f, wanted)) return;   // skip 1% jitters
             _pipeline.shadowDistance = wanted;
             _applied = wanted;

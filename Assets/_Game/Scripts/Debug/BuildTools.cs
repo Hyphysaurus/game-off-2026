@@ -38,7 +38,6 @@ namespace ShiftJam
             int i = Array.IndexOf(args, "-buildVersion");
             if (i >= 0 && i + 1 < args.Length && int.TryParse(args[i + 1], out int asked)) version = asked;
             bool ok = Windows(version, Array.IndexOf(args, "-development") >= 0);
-            LLMUnity.LLMBuilder.Reset();   // as PartyBuilder.RebuildAndBuildBatch: quitting skips LLMUnity's own restore
             EditorApplication.Exit(ok ? 0 : 1);
         }
 
@@ -78,13 +77,11 @@ namespace ShiftJam
             if (ok && !development)
                 foreach (string sub in Directory.GetDirectories(dir, "*_BurstDebugInformation_DoNotShip"))
                     Directory.Delete(sub, true);
-            string libraries = ok ? DropUnusedLibraries(dir, scenes) : null;
 
             var text = new StringBuilder();
             text.AppendLine($"Shift Jam v{version} Windows {(development ? "development build (dev keys on)" : "build")}: {sum.result}");
             text.AppendLine($"Time {sum.totalTime.TotalMinutes:0.0} min, size {sum.totalSize / (1024f * 1024f):0.0} MB, errors {sum.totalErrors}, warnings {sum.totalWarnings}");
             text.AppendLine($"Scenes: {string.Join(", ", scenes)}");
-            if (libraries != null) text.AppendLine(libraries);
             if (ok && Directory.Exists(dir))
             {
                 text.AppendLine("Folder sizes:");
@@ -104,39 +101,6 @@ namespace ShiftJam
             File.WriteAllText(Path.Combine(logs, name + "-build-report.txt"), text.ToString());
             Debug.Log("[Build] " + text.ToString().Replace("\n", " | "));
             return ok;
-        }
-
-        /// <summary>
-        /// LLMUnity (for the local AI player idea, after the jam) keeps its libraries in Assets/StreamingAssets, and Unity
-        /// copies that folder into every build whole: 425 MB of Windows libraries that no scene uses yet (D-0127; they
-        /// used to be cut from a hand-made share copy). Once the build is made they come out of it again, unless a ticked
-        /// scene uses an LLMUnity part. Taking them out of the build, not out of the project, leaves LLMUnity untouched:
-        /// it downloads its libraries again when they are missing, and moves them about during a build itself.
-        /// Returns the build report's line.
-        /// </summary>
-        private static string DropUnusedLibraries(string dir, string[] scenes)
-        {
-            string streaming = Path.Combine(dir, Path.GetFileNameWithoutExtension(ExeName) + "_Data", "StreamingAssets");
-            string[] folders = Directory.Exists(streaming) ? Directory.GetDirectories(streaming, "LlamaLib*") : new string[0];
-            if (folders.Length == 0) return null;
-            bool sawScripts = false;
-            foreach (string scene in scenes)
-            {
-                string[] parts = AssetDatabase.GetDependencies(scene, true);
-                sawScripts |= parts.Any(p => p.EndsWith(".cs", StringComparison.Ordinal));
-                string part = parts.FirstOrDefault(p => p.StartsWith("Assets/LLMUnity/", StringComparison.Ordinal) && p.EndsWith(".cs", StringComparison.Ordinal));
-                if (part != null) return $"LLMUnity libraries kept: {Path.GetFileNameWithoutExtension(scene)} uses {part}";
-            }
-            // Blind (no scene listed any script at all): keep them rather than strip what a scene might need.
-            if (!sawScripts) return "LLMUnity libraries kept: the scenes' scripts could not be listed, so their use was not ruled out";
-            long bytes = 0;
-            foreach (string folder in folders)
-            {
-                bytes += new DirectoryInfo(folder).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length);
-                Directory.Delete(folder, true);
-            }
-            if (!Directory.EnumerateFileSystemEntries(streaming).Any()) Directory.Delete(streaming);
-            return $"LLMUnity libraries left out: {bytes / (1024f * 1024f):0} MB (no scene uses LLMUnity)";
         }
     }
 }

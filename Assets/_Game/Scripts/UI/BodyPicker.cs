@@ -236,6 +236,9 @@ namespace ShiftJam
             var data = _cam.GetUniversalAdditionalCameraData();
             data.renderPostProcessing = true;
             data.volumeLayerMask = 1 << StageLayer;
+            // The bokeh finds what is in focus by depth. The PC level makes a depth texture for every camera, the Mobile
+            // level (the web's) does not, and without one the bodies blurred as much as the background (D-0398).
+            data.requiresDepthOption = CameraOverrideOption.On;
             data.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
 
             _profile = ScriptableObject.CreateInstance<VolumeProfile>();

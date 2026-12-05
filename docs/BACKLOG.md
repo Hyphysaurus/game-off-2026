@@ -37,6 +37,8 @@ player turns it on; ideally the libraries too as an optional add-on (a free DLC 
 itch). Sizes measured 20 Nov: LLMUnity's Windows libraries are 491 MB in a default build (CPU, Vulkan, tinyblas; its
 build step drops other platforms) or 1.7 GB with its NVIDIA-only CUDA option. "The rest is a go" (his word on the
 north star).
+**4 Dec 2026 (D-0396): LLMUnity removed from the project on his word ("feel free to remove the LLMunity"),
+so the local AI above is parked. It sits in `D:\Backups\ShiftJam-LLMUnity-2026-12-04`; move it back to resume.**
 
 ## ROADMAP AGREED 20 Nov 2026 (his "yes" to all; supersedes the order below where they differ)
 His words: shift in mid-air "sounds cool. Even moreso if we can get Fortnite or TOTK style glide and parachute down";

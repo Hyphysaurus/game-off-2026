@@ -13,14 +13,16 @@ namespace ShiftJam
     /// Playtest tools, on screen. F1 = the readout (speed, size, ground, last drop, what E would do); ` (backquote) = the
     /// console (log tail + commands). Hotkeys: F5 respawn, F6 fly, F7 god (no fall rule), F8 toy/kid, PgUp/PgDn previous
     /// /next checkpoint, F12 mark (a numbered note + a still in the play log, see PlayLog). Spawns itself in the editor and in development
-    /// builds; nothing to place in a scene. Type "help" in the console.
+    /// builds, and in a web test build (SHIFTJAM_WEB_TEST, WebBuild -webTest, D-0398); nothing to place in a scene. Type "help" in the console.
     /// </summary>
     public sealed class DebugConsole : MonoBehaviour
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
         {
+#if !SHIFTJAM_WEB_TEST
             if (!Application.isEditor && !Debug.isDebugBuild) return;
+#endif
             if (FindFirstObjectByType<DebugConsole>() != null) return;
             var go = new GameObject("DebugConsole"); DontDestroyOnLoad(go); go.AddComponent<DebugConsole>();
         }
@@ -32,7 +34,8 @@ namespace ShiftJam
         private string _input = "";
         private bool _hud = true, _open, _fly, _god, _focusNext;
         private Vector2 _scroll;
-        private float _fps, _lastDrop = -1f, _godKeep = 12f;
+        private float _dt = 1f / 60f, _worst, _worstNow, _worstClock, _lastDrop = -1f, _godKeep = 12f;
+        private List<Checkpoint> _cpHud; private float _cpHudNext;
         private string _lastDropRoom = "";
         private CursorLockMode _cursorKeep; private bool _cursorVisibleKeep;
         private GUIStyle _box, _mono, _monoSmall;
@@ -73,7 +76,11 @@ namespace ShiftJam
         private void Update()
         {
             if (PauseMenu.FoldoutOwnsInput) return;
-            _fps = Mathf.Lerp(_fps, 1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime), 0.05f);
+            // Smooth the frame time, not 1/frame time: the mean of 1/dt reads high when frames are uneven (D-0398).
+            float dt = Time.unscaledDeltaTime;
+            _dt = Mathf.Lerp(_dt, dt, 0.05f);
+            _worstNow = Mathf.Max(_worstNow, dt); _worstClock += dt;
+            if (_worstClock >= 1f) { _worst = _worstNow; _worstNow = 0f; _worstClock = 0f; }   // the slowest frame of the last second
             var k = Keyboard.current; if (k == null) return;
             if (k.backquoteKey.wasPressedThisFrame) SetOpen(!_open);
             if (_open) return;
@@ -147,7 +154,9 @@ namespace ShiftJam
                     case "shift": _shifter.Toggle(); Say("shift -> " + (_shifter.Size == ShiftSize.Toy ? "kid" : "toy")); break;
                     case "respawn": _respawn.Reset(); Say("respawn"); break;
                     case "reload": Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); break;
-                    case "time": Time.timeScale = Mathf.Clamp(float.Parse(a[1]), 0f, 4f); Say("time scale " + Time.timeScale); break;
+                    case "time":
+                        if (a.Length > 1) Time.timeScale = Mathf.Clamp(float.Parse(a[1]), 0f, 4f);
+                        Say("time scale " + Time.timeScale); break;
                     case "fly":
                         // only on foot in play: Build Mode, first person and the car seats own the motor and capsule
                         // while they are on, and switching them back on under those fights them (D-0030)
@@ -217,6 +226,14 @@ namespace ShiftJam
                 }
             }
             catch (Exception e) { Say("error: " + e.Message); }
+        }
+
+        /// <summary>The quality level and render pipeline asset in use (D-0398: the web build had been assumed to run PC).</summary>
+        private static string Gfx()
+        {
+            string[] names = QualitySettings.names; int level = QualitySettings.GetQualityLevel();
+            var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
+            return (level >= 0 && level < names.Length ? names[level] : "#" + level) + " / " + (pipeline != null ? pipeline.name : "built-in");
         }
 
         private List<Checkpoint> Checkpoints() => FindObjectsByType<Checkpoint>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
@@ -343,7 +360,8 @@ namespace ShiftJam
         {
             if (PauseMenu.FoldoutOwnsInput) return;
             Styles();
-            if (_hud && Bind() && GameMode.Current != GameMode.Mode.Build) DrawHud();   // Build Mode has its own toolbar and status line there
+            // Repaint only: OnGUI runs once per GUI event, and the readout's searches and raycasts need not (D-0398).
+            if (_hud && Event.current.type == EventType.Repaint && Bind() && GameMode.Current != GameMode.Mode.Build) DrawHud();   // Build Mode has its own toolbar and status line there
             if (_open) DrawConsole();
         }
 
@@ -357,19 +375,20 @@ namespace ShiftJam
             float fatal = 12f; var f = typeof(Respawn).GetField("fatalFallHeight", BindingFlags.NonPublic | BindingFlags.Instance); if (f != null) fatal = _god ? _godKeep : (float)f.GetValue(_respawn);
             string drop = _lastDrop < 0 ? "-" : $"{_lastDrop:0.0} / {fatal:0}" + (_lastDrop >= fatal && !_god && _shifter.Size == ShiftSize.Toy ? " <color=#ff6666>RESPAWN</color>" : "");
             string target = _interactor != null && _interactor.Target != null ? ((Component)_interactor.Target).name + ": \"" + _interactor.Target.PromptFor(_interactor) + "\"" : "-";
-            var cps = Checkpoints(); int claimed = cps.Count(c => c.Claimed);
+            if (_cpHud == null || Time.unscaledTime >= _cpHudNext) { _cpHud = Checkpoints(); _cpHudNext = Time.unscaledTime + 1f; }   // one scene search a second
+            var cps = _cpHud; int claimed = cps.Count(c => c != null && c.Claimed);
             string flags = (_fly ? "<color=#7fd4ff>FLY</color> " : "") + (_god ? "<color=#ffd27f>GOD</color> " : "") + (Time.timeScale != 1f ? $"<color=#ff9f7f>x{Time.timeScale:0.##}</color>" : "");
             string text =
-                $"<b>{_fps:0} fps</b>   {Room()}   <b>{_shifter.Size}</b> (scale {sc:0.##})  {flags}\n" +
-                $"pos {_player.transform.position:0.0}\n" +
+                $"<b>{1f / Mathf.Max(0.0001f, _dt):0} fps</b> {_dt * 1000f:0.0} ms (worst {_worst * 1000f:0})   {Room()}   <b>{_shifter.Size}</b> (scale {sc:0.##})  {flags}\n" +
+                $"pos {_player.transform.position:0.0}   quality {Gfx()}\n" +
                 $"speed {planar:0.0} u/s   vertical {vert:0.0}   {(_motor.Grounded ? "grounded" : "<color=#ffd27f>air</color>")}\n" +
                 $"ground {ground}  slope {slope:0}°{(slope > (_cc != null ? _cc.slopeLimit : 45f) ? " <color=#ff6666>TOO STEEP</color>" : "")}\n" +
                 $"{Footing()}\n" +
                 $"last drop {drop}  {(_lastDropRoom.Length > 0 ? "(" + _lastDropRoom + ")" : "")}\n" +
                 $"E: {target}\n" +
                 $"checkpoints {claimed}/{cps.Count}";
-            GUI.Box(new Rect(10, 10, 470, 186), GUIContent.none, _box);
-            GUI.Label(new Rect(18, 14, 460, 182), text, _mono);
+            GUI.Box(new Rect(10, 10, 600, 186), GUIContent.none, _box);
+            GUI.Label(new Rect(18, 14, 590, 182), text, _mono);
             GUI.Label(new Rect(18, Screen.height - 26, 900, 22), "F1 hud   ` console   F5 respawn   F6 fly   F7 god   F8 toy/kid   F9 shots   PgUp/PgDn checkpoints   F12 mark", _monoSmall);
         }
 

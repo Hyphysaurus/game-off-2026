@@ -6163,3 +6163,97 @@
   zones side-on looked at (frames on their lanes, the hallway's book stairs visible through the cut-away wall); the
   screen runs two frames outside Play. Not run in Play by the session after the second or third pass: icons, plates,
   the legend, the size-aware opening and the flat figure have only been compiled.
+- **D-0395 (4 Dec 2026, branch `post-jam`) A web (WebGL) test build for GamePix, built from a trimmed copy of the project.**
+  His words: "lets test build but include the post-jam branch work since this is the next evolution of it". A test of
+  how far SHIFTBOX is from a GamePix upload, not a release: the version is not bumped.
+  - `Debug/WebBuild.cs`: menu Shift Jam > Build > Web (test build, Builds/WebGL); batch `-buildTarget WebGL
+    -executeMethod ShiftJam.WebBuild.Batch`. Builds the scenes ticked in Build Settings with Brotli and the
+    decompression fallback (so the folder runs from any local web server) and writes
+    `Builds/WebGL/logs/SHIFTBOX_web_vN-build-report.txt` (result, time, every file's size, errors).
+  - Built in a trimmed copy, `D:\ShiftJam-WebTest` (3.2 GB: ProjectSettings and Packages whole; from Assets all code,
+    all of `_Game`, every Resources folder, every asset the v27 Windows build used, and everything those reference),
+    so his 29 GB project is never re-imported for WebGL. In the copy, the WebGL define list was set to the Windows
+    one: the kits had added their own partway through, and Gaia's `Key` fields then failed the build with "script
+    class layout is incompatible between the editor and the player".
+  - First result (4 Dec, 108 min): succeeded, 9 errors. 4.2 GB, of which 3.96 GB is LLMUnity's LlamaLib (downloaded
+    again into the copy by LLMUnity; `WebBuild` does not run `BuildTools.DropUnusedLibraries` yet). The game itself is
+    245 MB data + 14.6 MB code; textures are 553 of its 837 MB uncompressed assets. Six shaders fail on WebGL2
+    (target 4.5): COZY fog, sky and clouds; Toon Fantasy Nature grass, vegetation and outline. URP's shader prefilter
+    threw a NullReferenceException (cause not found, not seen in the Windows build).
+  Checked: the build result, its report and the Unity log.
+- **D-0396 (4 Dec 2026, branch `post-jam`) LLMUnity is out of the project.**
+  His words: "feel free to remove the LLMunity", after the first web build (D-0395) came out at 4.2 GB, 3.96 GB of it
+  LLMUnity's LlamaLib for every platform (LLMUnity downloads it again whenever it is missing). Nothing in the game used
+  it: it was groundwork for the north star's opt-in local AI (BACKLOG), which this parks.
+  - `Assets/LLMUnity` and `Assets/StreamingAssets` (only LlamaLib-v2.0.5 was in it), with their .meta files, moved to
+    `D:\Backups\ShiftJam-LLMUnity-2026-12-04\Assets` rather than deleted: git ignores both, so git cannot restore
+    them. Moving them back restores LLMUnity as it was.
+  - Supersedes D-0127's library step: `BuildTools.DropUnusedLibraries` and the `LLMBuilder.Reset` calls after a batch
+    build (`BuildTools.WindowsBatch`, `PartyBuilder.RebuildAndBuildBatch`, `WebBuild.Batch`) are gone, and `ship.ps1`
+    no longer prints the "LLMUnity libraries" report line. The .gitignore lines for LLMUnity stay (harmless).
+  Checked: the edits compiled clean in the web copy with LLMUnity deleted there (batch, exit 0); the project's
+  scripts are the same files; no code in Assets names LLMUnity.
+- **D-0397 (4 Dec 2026, branch `post-jam`) The web build's size pass: textures capped for WebGL only, web-only fixes kept in the copy.**
+  His word: "proceed", on the plan after D-0395/D-0396 (cap textures for web, fix the six shaders, rebuild once; my aim
+  under 100 MB, since GamePix gives no limit).
+  - `WebBuild.ApplyWebImportSettings` (menu Shift Jam > Build > Web Import Settings; run first by `WebBuild.Batch`): a
+    WebGL override on every Default / Normal map / Single Channel texture the build uses (ticked scenes + every
+    Resources folder, with all they reference): at most 1024 on a side; compressed ones Automatic and crunched from
+    512 up (quality 50, normal maps 75); uncompressed ones keep their format. Sprites, cursors, cookies, lightmaps
+    untouched; Windows keeps its own settings. Each setting is read back: a refused one is reported as refused.
+  - Sounds are left out: Unity 6000.3 refuses every WebGL audio override (probe 4 Dec: Vorbis, AAC, any load type or
+    quality, as "WebGL" or "Web"; Standalone accepts). A web-only sound change can only be a default in the copy.
+  - The copy's own source edits live in `docs/tools/webpatch.py` (run after `webcopy.py`): the six Amplify shaders
+    (COZY fog / sky / clouds, Toon Fantasy Nature grass / vegetation / outline) at `#pragma target 3.5`, as their own
+    WebGL2 `#error` asks; the two Gaia features (Physically Based Sky URP, Volumetric Clouds URP) out of `PC_Renderer`:
+    their code is inside `#if UPPipeline`, which the web define list lacks, so on web they are missing scripts and
+    URP's shader prefilter threw on them, which also stopped its stripping. `webcopy.py` (the copy maker) moved there
+    from a temporary folder.
+  - Result (build 4): 141.7 MB download (4.2 GB before D-0396, 260 MB of it the game): data 127.1 MB, code 14.4 MB.
+    Textures 553 -> 73 MB, shaders 61 -> 18 MB; meshes 130 MB and sounds 38 MB unchanged.
+  Checked: build 4's report and log (0 shader errors, no missing renderer features); the import step rerun sets
+  nothing twice. The build has not been opened in a browser by this session.
+- **D-0398 (4 Dec 2026, branch `post-jam`) Web performance: the browser gets lighter graphics, set in the web copy only.**
+  His words: "its working! frames arent the best but its working", then the canvas went grey with the sound still
+  playing (Firefox's GPU process crashed, its report naming slow swapchain presents), then "proceed".
+  - The web runs the PC quality level only (Mobile excludes WebGL; WebGL's default = PC), lightened in the copy by
+    `docs/tools/webpatch.py`: no MSAA in the pipeline asset nor on the level (the level's anti-aliasing decides the
+    browser canvas), 2048 shadow map with 2 cascades, low soft shadows, no extra-light shadows, SSAO off, LOD bias 1.
+    The renderer stays PC_Renderer: FlatZone switches its PixelShift pass on by code.
+  - The shadow distance belongs to `ShadowReach` (50 x the Shifter's scale: 1750 at kid size), so the cap is its new
+    `maxDistance` (0 = none; the copy's Player prefab gets 500). The pipeline asset's own distance only matters where
+    no Player stands (Stadium) and is left at 500.
+  - Round-2 size cuts in the copy: mesh compression Medium outside `_Game`; long sounds at most quality 0.5 and
+    ambience mono with Normalize off (Unity normalizes during the mono mixdown); MudBun and Lattice compute shaders
+    out of Resources (WebGL2 has no compute; no scene or prefab uses either). Not Optimize Mesh Data: about 100
+    runtime material swaps could need a vertex stream it strips.
+  - A web TEST build (`WebBuild.Batch -webTest`) adds `SHIFTJAM_WEB_TEST`, which boots DebugConsole (F1 readout with
+    the frame rate, ` console) in a release build, written to its own `_test` folder; never in a build for players.
+    The readout now smooths the frame time (not 1/dt), shows the worst frame of the last second, and does its scene
+    search once a second and its drawing on repaint only.
+  - `WebBuild.ApplyWebImportSettings` leaves point-filtered textures alone and clears the WebGL override D-0397 wrote
+    on them (the title's four colour-set sheets, 7488x35, read texel by texel by MenuTitle).
+  - **Correction, same day (builds 5-6 broken in the browser):** the web had never run the PC level. The project's own
+    QualitySettings default WebGL to Mobile (`WebGL: 0`); the web copy had lost that list, and the lightening above
+    pinned WebGL to PC. With PC_Renderer (Forward+, HDR, depth and opaque copies) the browser drew the house as a bare
+    floor with slabs and the title without its letters; mesh compression was undone first and was not the cause.
+    So: the web keeps the project's quality settings (Mobile, plain Forward); the PC-level lightening and the pin are
+    gone from webpatch.py; the compute-shader removal waits for a working build. Kept: ShadowReach.maxDistance (it
+    acts on whichever pipeline asset runs), the audio cuts, the point-filter texture rule, the test build's readout.
+  - **The browser crash, found (same day):** the grey canvas with the music still playing was the browser's GPU process
+    dying, in Firefox and Edge alike. WinDbg (installed on his pick) on both Firefox GPU dumps, with Mozilla's symbols:
+    ANGLE's D3D11 backend stops itself at `StateManager11::setShaderResourceInternal`, from
+    `syncUniformBuffersForShader`, in `drawElementsInstanced`: the per-instance uniform block of a GPU-instanced draw,
+    which ANGLE binds as a D3D11 shader resource view. Not his NVIDIA driver. So the web has no GPU instancing:
+    `WebBuild.WebNoInstancing` (IPreprocessShaders, active only during a web build) leaves out every variant with
+    INSTANCING_ON, PROCEDURAL_INSTANCING_ON or DOTS_INSTANCING_ON, and webpatch step 9 turns off terrain draw-instanced,
+    Shapes' immediate-mode instancing (its DrawMeshInstanced needs the variants) and the materials' instancing flag.
+    The cost is more draw calls. Also: BodyPicker's camera now asks for a depth texture (the bokeh needs one, and the
+    Mobile level the web runs does not make it).
+  - **Second correction, same evening:** the web build does run the PC level: `PlayerOptions.ApplyAtStart` switches every built
+    game, WebGL included, to "PC" unless the player chose Graphics: Low. The Firefox crash is URP Forward+ meeting
+    an ANGLE D3D11 bug: its two cluster-light uniform blocks become StructuredBuffers placed after the stage's samplers,
+    past ANGLE's 16-entry SRV cache when a Forward+ fragment program samples 15-16 textures (URP Terrain/Lit here);
+    Firefox's hardened STL traps the index. Not instancing (that strip stays only for its 41% fewer variants).
+  - **The fix:** in the web copy PC_Renderer draws plain Forward (webpatch step 10); Windows keeps Forward+. Plain
+    Forward lights each object with at most 4 additional lamps (m_AdditionalLightsPerObjectLimit; up to 8 possible).

@@ -125,7 +125,7 @@ if ($Existing) {
         $why = if ($code -eq -1) { 'it ran over 30 minutes and was stopped' } else { "Unity exit $code" }
         Finish 1 "FAILED: the v$Version build did not work ($why). Logs: $report and $unityLog"
     }
-    Get-Content -LiteralPath $report | Where-Object { $_ -match '^(Time |LLMUnity)' } | ForEach-Object { Say "     $_" }
+    Get-Content -LiteralPath $report | Where-Object { $_ -match '^Time ' } | ForEach-Object { Say "     $_" }
 }
 
 # 2. Check

@@ -335,6 +335,7 @@ namespace ShiftJam
             _model.SetWords(Options_, "Options");
             _model.SetWords(Title_, NetSession.Online ? "Leave Party" : "Back to Title", NetSession.Online ? null : "progress keeps from the last save point");
             _model.SetWords(Quit_, "Quit");
+            _model.SetHidden(Quit_, TitleMenu.InBrowser);   // D-0399: no Quit in a browser (GamePix's rules)
             _model.Show(true);
             _modelCanvas.SetActive(true);
             _driver.enabled = true;
@@ -504,6 +505,7 @@ namespace ShiftJam
             UiSound.On(_backButton).Press = UiAudio.Kind.Confirm; y -= 0.065f;
             _backLabel = _backButton.GetComponentInChildren<TMPro.TMP_Text>();
             _quitButton = MenuKit.Button(_root.transform, "Quit", new Vector2(0.5f, y), 0f, 380f, 40f, Quit);
+            if (TitleMenu.InBrowser) { _quitButton.gameObject.SetActive(false); y += 0.065f; }   // D-0399: no Quit in a browser; the map takes its place
             _mapButton = MenuKit.Button(_root.transform, FoldoutTitle, new Vector2(0.5f, y - 0.065f), 0f, 380f, 40f, () => { if (CanReadFoldout()) OpenFoldout(false); });
             UiSound.On(_mapButton).Press = UiAudio.Kind.None;
             MenuKit.Text("Hint", _root.transform, "Esc / Start to resume · progress keeps from the last save point", 22, new Vector2(0.5f, 0.05f), new Vector2(1000, 40)).alpha = 0.6f;

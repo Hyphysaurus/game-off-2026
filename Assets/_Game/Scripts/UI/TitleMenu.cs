@@ -63,6 +63,16 @@ namespace ShiftJam
         /// <summary>The title is up (PauseMenu stays shut under it).</summary>
         public static bool IsOpen { get; private set; }
 
+        /// <summary>D-0399: a WebGL build (GamePix) leaves Quit, Online and Parties off the title, and Quit off the pause
+        /// menu. GamePix's rules ban a Quit button (a browser cannot quit anyway), and online play runs on Unity's
+        /// multiplayer services, a third-party SDK their rules ban. Every other build keeps them.</summary>
+        public static readonly bool InBrowser =
+#if UNITY_WEBGL
+            true;
+#else
+            false;
+#endif
+
         private OptionsPanel _options; private Button _optionsButton;
         private MenuModel _model;   // the menu's look as a 3D model (D-0196); null = it draws itself
         private PromptBar _prompts; // the button-prompt footer on the model (D-0226); null = none
@@ -155,7 +165,7 @@ namespace ShiftJam
         }
 
         private TMP_Text _hint;
-        private const string HintLine = "mouse, arrows or stick · Enter / A to choose · Online drops you into a friend's world (or starts one)";
+        private static readonly string HintLine = "mouse, arrows or stick · Enter / A to choose" + (InBrowser ? "" : " · Online drops you into a friend's world (or starts one)");
 
         /// <summary>The hint line shows what the party is doing (starting, the code, what went wrong) while there is news.</summary>
         private void OnPartyStatus()
@@ -267,7 +277,12 @@ namespace ShiftJam
             // That camera stacks on the title's own view (D-0276); without the stage's prefab, on the view on the screen.
             _stage = TitleStage.Raise();
             _model = MenuModel.Spawn(_stage != null ? _stage.View : GameView.Current, ModelControls);
-            if (_model != null) { scaler.matchWidthOrHeight = 1f; BuildOnModel(); return; }
+            if (_model != null)
+            {
+                scaler.matchWidthOrHeight = 1f; BuildOnModel();
+                if (InBrowser) { _model.SetHidden("Btn_Online", true); _model.SetHidden("Btn_Quit", true); }   // D-0399
+                return;
+            }
 
             var dim = Rect("Dim", _root.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             dim.gameObject.AddComponent<Image>().color = new Color(0.03f, 0.03f, 0.06f, 0.72f);
@@ -289,18 +304,23 @@ namespace ShiftJam
             // The three sandboxes and online play share a row (a row more would run into the hint line), in smaller
             // letters to fit. Host makes a party and copies its code; Join reads a code from the clipboard (D-0111).
             // Each with its icon of the IconSet (D-0226) where the words leave room beside it.
-            MenuIcons.OnButton(MenuButton("Workshop", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(WorkshopScene); }, 118f, 26f, -252f), IconSet.Workshop);
-            MenuIcons.OnButton(MenuButton("Raceway", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(RacewayScene); }, 118f, 26f, -126f), IconSet.Raceway);
-            MenuIcons.OnButton(MenuButton("Colours", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(ColourCornerScene); }, 118f, 26f, 0f), IconSet.Colours);
+            float shift = InBrowser ? 126f : 0f;   // D-0399: without Online and Parties the three sandboxes sit in the middle
+            MenuIcons.OnButton(MenuButton("Workshop", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(WorkshopScene); }, 118f, 26f, -252f + shift), IconSet.Workshop);
+            MenuIcons.OnButton(MenuButton("Raceway", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(RacewayScene); }, 118f, 26f, -126f + shift), IconSet.Raceway);
+            MenuIcons.OnButton(MenuButton("Colours", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(ColourCornerScene); }, 118f, 26f, 0f + shift), IconSet.Colours);
             // Online (D-0122): Play Online drops you into an open world or starts one; Parties lists them (and keeps host
             // and code joins for private games).
-            MenuIcons.OnButton(MenuButton("Online", y, () => NetSession.PlayOnline(), 118f, 26f, 126f), IconSet.Online);
-            _partiesButton = MenuButton("Parties", y, OpenParties, 118f, 26f, 252f); y -= 0.062f;
-            MenuIcons.OnButton(_partiesButton, IconSet.Parties);
-            // Options and Quit share the last row (a full row more would run into the hint line).
-            _optionsButton = MenuButton("Options", y, OpenOptions, 185f, 40f, -97.5f);
+            if (!InBrowser)
+            {
+                MenuIcons.OnButton(MenuButton("Online", y, () => NetSession.PlayOnline(), 118f, 26f, 126f), IconSet.Online);
+                _partiesButton = MenuButton("Parties", y, OpenParties, 118f, 26f, 252f);
+                MenuIcons.OnButton(_partiesButton, IconSet.Parties);
+            }
+            y -= 0.062f;
+            // Options and Quit share the last row (a full row more would run into the hint line); in a browser Options is alone.
+            _optionsButton = MenuButton("Options", y, OpenOptions, 185f, 40f, InBrowser ? 0f : -97.5f);
             MenuIcons.OnButton(_optionsButton, IconSet.Options);
-            MenuIcons.OnButton(MenuButton("Quit", y, Quit, 185f, 40f, 97.5f), IconSet.Quit);
+            if (!InBrowser) MenuIcons.OnButton(MenuButton("Quit", y, Quit, 185f, 40f, 97.5f), IconSet.Quit);
             _hint = Text("Hint", _root.transform, HintLine, 20, new Vector2(0.5f, 0.017f), new Vector2(1400, 30)); _hint.alpha = 0.6f;
             // The name others see online (D-0118), top right: kept between runs; empty = the PC's user name.
             var nameLabel = Text("NameLabel", _root.transform, "Your name online", 18, new Vector2(0.9f, 0.965f), new Vector2(300, 26)); nameLabel.alpha = 0.6f;
@@ -311,6 +331,7 @@ namespace ShiftJam
             nameField.characterLimit = PlayerName.MaxLength;
             nameField.text = PlayerName.Typed;
             nameField.onEndEdit.AddListener(PlayerName.Set);
+            if (InBrowser) { nameLabel.gameObject.SetActive(false); nameField.gameObject.SetActive(false); }   // D-0399: no online play
             NetSession.StatusChanged += OnPartyStatus;
             // Which build this is (D-0040): BuildTools stamps the whole version number into the player settings; "dev" = a development build (D-0043).
             var version = Text("Version", _root.transform, "v" + Application.version + (Debug.isDebugBuild && !Application.isEditor ? " dev" : ""), 20, new Vector2(0.95f, 0.035f), new Vector2(160, 32));

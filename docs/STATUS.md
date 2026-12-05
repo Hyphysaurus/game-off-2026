@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 5 Dec 2026 07:02 — Branch `post-jam`: GamePix build 1 (D-0399) SUCCEEDED: a 187.8 MB .gpx; served on localhost:8082 for his play
+- **Where:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v27\Hyphysaurus_Games_SHIFTBOX_27.gpx` (the upload; rebuilt 07:10 with company "Hyphysaurus Games", his pick of "Hyphysaurus Games or Hyphy Games", set in the web copy only) + the playable folder beside it.
+- **Done:** web builds leave out Quit / Online / Parties (title) and Quit (pause); GamePix plugin 6.8 in the web copy only; `WebBuild.BuildGamePix` makes the .gpx with our texture/quality work kept. Scripts synced to the copy; NOT committed.
+- **His test:** title shows no Quit / Online / Parties; pause has no Quit; plays as build 9 did (Firefox + Edge); a small window (640x480) and fullscreen.
+- **Open, his calls:** the .gpx carries the plugin's logs (Editor.log with his user name in paths); icon + cover art; the description; ask support@gamepix.com whether Unity's multiplayer code in the build (never called) is OK; desktop-only listing.
 ## 5 Dec 2026 06:34 — Branch `post-jam`: build 9 PLAYS in Firefox (Firefox crash fixed, D-0398)
 - Served on localhost:8080 (Windows python), opened in Firefox. **His words:** "looiks and feels way better now, i think i also neede to update my drivers. i made it to the outdoors ande xplored around and it looks good". Reached the outdoors with no grey-screen crash (builds 7-8 died during loading or in the bedroom). Whether he updated his GPU driver before this run is not known; the root cause was in ANGLE, not the driver. Edge on build 9 and the 4-light-per-object limit on room lamps: not reported this run.
 - **Next (his call):** commit the web work (D-0395..D-0398, 43 changed files on `post-jam`); then the GamePix list: their SDK, hide online modes + quit buttons, replace Unity's page frame; optional size round (meshes 130 MB; target 100 MB).

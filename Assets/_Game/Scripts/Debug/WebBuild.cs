@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using UnityEditor;
 using UnityEditor.Build;
@@ -45,9 +46,85 @@ namespace ShiftJam
         {
             string imports = ApplyWebImportSettings();
             Debug.Log("[WebBuild] " + imports);
-            bool test = Array.IndexOf(Environment.GetCommandLineArgs(), "-webTest") >= 0;
-            bool ok = Build(imports, test);
+            string[] args = Environment.GetCommandLineArgs();
+            bool ok = Array.IndexOf(args, "-gamepix") >= 0 ? BuildGamePix(imports)
+                    : Build(imports, Array.IndexOf(args, "-webTest") >= 0);
             EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        [MenuItem("Shift Jam/Build/GamePix (.gpx upload, Builds/GamePix)")]
+        public static void GamePixMenu() => BuildGamePix(null);
+
+        /// <summary>Where the GamePix build goes: Builds/GamePix/SHIFTBOX_gpx_vN (the plugin empties it first), the .gpx
+        /// inside it.</summary>
+        public static string GamePixDir => Path.Combine("Builds", "GamePix", "SHIFTBOX_gpx_v" + PlayerSettings.bundleVersion);
+
+        /// <summary>
+        /// D-0399: the upload for GamePix, a .gpx made by their Unity plugin (6.8, installed in the web copy ONLY, at
+        /// Assets/Plugins/GamePix; partners.gamepix.com/sdk/doc/unity-plugin). Called by reflection, so the project compiles
+        /// without the plugin. The plugin's own menu build would set every texture and sound to its own settings (undoing
+        /// D-0397) and checks for updates over the network first; this runs its two public steps instead:
+        /// UnityConfigurator.SetWebGLSettings with NoOverride (its player settings: no Unity frame (Minimal template),
+        /// uncompressed files (GamePix compresses them), its Emscripten arguments, exceptions without stack traces), then
+        /// Builder.BuildArchive (build, add its library and logs, pack the .gpx). Two of its settings are put back to the
+        /// project's, as risks this game never ran with: High managed code stripping (the game and its kits find types by
+        /// reflection) and full vertex compression (positions too). D-0398's no-instancing stripper runs as in Build.
+        /// </summary>
+        public static bool BuildGamePix(string imports)
+        {
+            const BindingFlags Static = BindingFlags.Public | BindingFlags.Static;
+            Type configurator = Type.GetType("GamePix.Editor.UnityConfigurator, GamePix.Editor");
+            Type builder = Type.GetType("GamePix.Editor.Builder, GamePix.Editor");
+            Type emscripten = Type.GetType("GamePix.Editor.Emscripten, GamePix.Editor");
+            Type compression = Type.GetType("GamePix.Editor.AssetsCompression, GamePix.Editor");
+            Type dataCompression = Type.GetType("GamePix.Editor.DataFileCompression, GamePix.Editor");
+            if (configurator == null || builder == null || emscripten == null || compression == null || dataCompression == null)
+            {
+                Debug.LogError("[WebBuild] The GamePix plugin is not installed (Assets/Plugins/GamePix; the web copy only).");
+                return false;
+            }
+            string editorEmsdk = (string)emscripten.GetProperty("editorVersion", Static).GetValue(null);
+            string pluginEmsdk = (string)emscripten.GetProperty("pluginVersion", Static).GetValue(null);
+            if (editorEmsdk != pluginEmsdk)
+            {
+                Debug.LogError($"[WebBuild] The GamePix plugin does not fit this Unity: Emscripten {pluginEmsdk} (plugin) vs {editorEmsdk} (editor).");
+                return false;
+            }
+
+            ManagedStrippingLevel stripping = PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.WebGL);
+            var settings = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
+            int vertexMask = settings.FindProperty("VertexChannelCompressionMask").intValue;
+            configurator.GetMethod("SetWebGLSettings", Static).Invoke(null, new object[] { true, Enum.ToObject(compression, 0) });   // safe mode, NoOverride
+            PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, stripping);
+            settings.Update();
+            settings.FindProperty("VertexChannelCompressionMask").intValue = vertexMask;
+            settings.ApplyModifiedProperties();
+
+            string dir = GamePixDir;
+            string logs = Path.Combine(BuildsDir, "logs");
+            Directory.CreateDirectory(logs);
+            Debug.Log($"[WebBuild] GamePix build → {Path.GetFullPath(dir)}");
+            var started = DateTime.Now;
+            bool ok;
+            WebNoInstancing.Active = true; WebNoInstancing.Stripped = WebNoInstancing.Kept = 0;
+            try
+            {
+                ok = (bool)builder.GetMethod("BuildArchive", Static).Invoke(null,
+                    new object[] { dir, Enum.ToObject(compression, 0), Enum.ToObject(dataCompression, 0), false });   // NoOverride, Uncompressed, no auto-run
+            }
+            finally { WebNoInstancing.Active = false; }
+
+            var text = new StringBuilder();
+            text.AppendLine($"SHIFTBOX GamePix build ({Path.GetFileName(dir)}): {(ok ? "Succeeded" : "FAILED")}, {(DateTime.Now - started).TotalMinutes:0.0} min");
+            if (imports != null) text.AppendLine(imports);
+            text.AppendLine($"Managed stripping kept at {stripping}; vertex compression mask kept at {vertexMask}");
+            text.AppendLine($"GPU instancing variants left out (D-0398): {WebNoInstancing.Stripped} of {WebNoInstancing.Stripped + WebNoInstancing.Kept} shader variants");
+            if (Directory.Exists(dir))
+                foreach (var f in new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).OrderByDescending(f => f.Length).Take(12))
+                    text.AppendLine($"  {f.FullName.Substring(Path.GetFullPath(dir).Length + 1)}: {f.Length / (1024f * 1024f):0.00} MB");
+            File.WriteAllText(Path.Combine(logs, Path.GetFileName(dir) + "-build-report.txt"), text.ToString());
+            Debug.Log("[WebBuild] " + text.ToString().Replace("\n", " | "));
+            return ok;
         }
 
         public static string BuildsDir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Builds", "WebGL"));

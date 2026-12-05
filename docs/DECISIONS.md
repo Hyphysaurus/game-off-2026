@@ -6257,3 +6257,23 @@
     Firefox's hardened STL traps the index. Not instancing (that strip stays only for its 41% fewer variants).
   - **The fix:** in the web copy PC_Renderer draws plain Forward (webpatch step 10); Windows keeps Forward+. Plain
     Forward lights each object with at most 4 additional lamps (m_AdditionalLightsPerObjectLimit; up to 8 possible).
+- **D-0399 (5 Dec 2026, branch `post-jam`) The GamePix upload: their Unity plugin in the web copy, a .gpx from our own build step, and no Quit or online play in a browser.**
+  His word: "proceed", on the GamePix plan (5 Dec). Rules read 5 Dec: partners.gamepix.com/guidelines/submission and
+  /sdk/doc/unity-plugin (no Quit button, no external links, only GamePix and Xsolla SDKs, no Unity frame, loading
+  screen, upload = the plugin's .gpx; no size limit given).
+  - `TitleMenu.InBrowser` (true in any WebGL build): the title leaves out Quit, Online and Parties (the model's
+    `Btn_Online` / `Btn_Quit` slabs hidden; the drawn menu recentres the sandbox row and Options), the online name field
+    and the hint's Online clause; the pause menu leaves out Quit (the map button takes its place). Online play runs on
+    Unity's multiplayer services, a third-party SDK under their rules. Windows and itch builds are unchanged.
+  - GamePix Unity plugin 6.8 (the 2023.2-6000.4 zip; Emscripten 3.1.39 = this editor's) installed in the web copy ONLY
+    (`D:\ShiftJam-WebTest\Assets\Plugins\GamePix`), read before use. Its menu build would set every texture and sound
+    to its own settings (undoing D-0397) and checks for updates over the network, so `WebBuild.BuildGamePix` (menu
+    Shift Jam > Build > GamePix; batch `WebBuild.Batch -gamepix`) calls its two public steps by reflection:
+    `UnityConfigurator.SetWebGLSettings(safe, NoOverride)` then `Builder.BuildArchive`. Two of its settings are put back:
+    managed stripping High (kept at Minimal) and full vertex compression (kept at 4054). The no-instancing stripper
+    (D-0398) runs as in Build.
+  - First result (5 Dec, 10.6 min): `Builds\GamePix\SHIFTBOX_gpx_v27\DefaultCompany_SHIFTBOX_27.gpx`, 187.8 MB (the
+    files inside are uncompressed: data 356 MB, wasm 70 MB; GamePix compresses on their side). The plugin puts its Logs
+    folder in the .gpx: the Editor.log (Windows paths with his user name, 6 lines), the build report and
+    ProjectSettings.asset.
+  Checked: the build log and report, the output folder, the page answers on localhost:8082. Not played.

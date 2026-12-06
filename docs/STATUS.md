@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 6 Dec 2026 15:03 — Branch `post-jam`: v31 LIVE on BOTH itch channels (Windows #2621100, html5 #2620942) with the D-0410 performance pass; GamePix v31 .gpx ready for his upload (D-0411)
+- **Versions (6 Dec):** Windows v31 · web v31 · GamePix v31 (built, not uploaded). Windows jumped from v27 (the jam build) on his call, during voting; the devlog entry at the top of docs/DEVLOG.md names what changed and points at v27's commit `c0bf78a`: HE posts it on itch.
+- **GamePix upload (his):** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v31\Hyphysaurus_Games_SHIFTBOX_31.gpx` (user name scrubbed; never the `.bak`).
+- **GamePix kit (his to send / pick):** `D:\Videos\Shift Jam\gamepix-2026-12-06\`: icon-512-logo (pick) / icon-512-alt-kid, cover-1280x720-lawn (pick) / alt-couch, `listing.txt` (store text), `email-massimo.txt` (✍ lines: address, name, the Mikhail line). Sizes unconfirmed: the email asks.
+- **Not checked in play:** D-0410 on either build (vSync, pixel cap, shadow reach). The F1 test build `SHIFTBOX_web_v30_test` is still on D: for measuring.
 ## 5 Dec 2026 11:5x — Branch `post-jam`: web v28 LIVE on itch (channel html5, build #2606547) beside the Windows v27 download (D-0402); GamePix v28 .gpx built. NOT committed (D-0400..D-0402)
 - **Versions (5 Dec):** web v28 (html5) · Windows stays v27.
 - **His, on the itch dashboard:** Kind of project = HTML; tick "This file will be played in the browser" on the html5 upload (until then it shows as a zip in the downloads); viewport 960x600, fullscreen button on; post the devlog (draft at the top of docs/DEVLOG.md).

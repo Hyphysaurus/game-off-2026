@@ -3,6 +3,25 @@
 Newest first. Each entry says what changed in a build players can download from
 [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox). The full decision log is `docs/DECISIONS.md`.
 
+## v31 — 6 Dec 2026: the post-jam update, on Windows and in the browser
+
+This changes the game during Game Off voting, so here is what changed (the jam's FAQ asks for a note). **The jam
+build was v27**, and its source is commit `c0bf78a` in this repository. Windows and the web version are both v31 now.
+
+- **Movement:** you come down from a jump faster, steer more in the air, and walk and run faster.
+- **Trampolines:** more of them around the house, including one that bounces you up onto the claw machine.
+- **Warp flags:** touch a flag to add it to the map, then travel between flags from the map (M, Left/Right, Enter).
+- **3D dollhouse map:** M shows the house as a model you can spin, tilt and zoom. Rooms you haven't visited are closed
+  cardboard boxes, and your character is shown where you are.
+- **Gold star toast:** finding a star shows SHINY! in block letters with the star's name, and the star's slot fills
+  with gold among that room's stars.
+- **Smaller polish:** fewer map labels, a solid travel bar, a one-line rope tip, and rotating menu hints.
+- **Smoother frame rate:**
+  - Windows now waits for your screen's refresh (vSync), so frames come evenly and the PC runs cooler.
+  - On high-resolution screens the browser draws fewer pixels: the scale is capped at 1.25.
+  - Faraway shadows end sooner, and soft shadows are one quality step lower.
+- **Web only, unchanged from v28:** there's no online play or Quit button in the browser.
+
 ## 5 Dec 2026: SHIFTBOX plays in the browser (web v28)
 
 The itch page has a web version now, beside the Windows download. The Windows download is still v27, the jam build.

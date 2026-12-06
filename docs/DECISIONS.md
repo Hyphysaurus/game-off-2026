@@ -6452,3 +6452,19 @@
     forces it off).
   - Not seen in play; edited with his editor closed. Next: a web test build (F1 readout) and a Profiler session in his
     editor through Downstairs and the garden, then fixes from the numbers.
+- **D-0411 (6 Dec 2026, branch `post-jam`) v31 everywhere: the performance pass in all builds; Windows leaves the jam build.**
+  His: "lets push the performance pass into all of the builds", then "Ship Windows v31 now" when asked about the
+  voting period (Game Off's FAQ: avoid changing the game in voting except critical fixes; a note of what changed).
+  - One version number for all three: web copy bundleVersion 30 -> 31, main 27 -> 30 so ship.ps1 makes v31.
+  - itch html5: `SHIFTBOX_web_v31`, 18.7 min, 146.4 MB, errors 14 (Gaia's editor-only Stamper, as before); butler
+    userversion 31, build #2620942 live.
+  - GamePix: `SHIFTBOX_gpx_v31\Hyphysaurus_Games_SHIFTBOX_31.gpx` (198 MB); his user name in the packed Editor.log
+    (6 times) replaced in place with "user_" (same length; zip rewritten, testzip clean, re-scan 0), original kept as
+    `original-with-username.gpx.bak`. webshadercheck on its .data: clustered with 15+ samplers: 0. Not uploaded (his).
+  - Windows: ship.ps1 v31 = post-jam branch head 9fa2ef4 (D-0391..D-0410), smoke check 5 scenes 0 errors, build
+    #2621100 live (from #2569503 = v27). Rebuilt Stadium.unity checked for trailing zeros (0).
+  - Devlog entry v31 (docs/DEVLOG.md) lists the changes since the jam build and names v27's commit; he posts it.
+  - GamePix kit made for him: icon + cover from his in-game screenshots and the trailer's title card (wordmark cut out
+    by its cyan outline), store text, and an email to Massimo (GamePix) asking sizes, desktop-only, WebGL 2 / size,
+    unused netcode, ad spots, updates. In `D:\Videos\Shift Jam\gamepix-2026-12-06`.
+  - Not seen in play: D-0410's effect on either build.

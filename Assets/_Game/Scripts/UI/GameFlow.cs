@@ -322,16 +322,17 @@ namespace ShiftJam
         /// <summary>The end card's second choice: the Workshop, where everything can be tried freely.</summary>
         public void Playroom()
         {
-            Time.timeScale = 1f;
+            if (AdBreaks.Showing) return;   // D-0400: the choice is taken once, the ad break runs, then the scene loads
             GameEvents.RaiseEndChoice(true);
-            SceneManager.LoadScene(TitleMenu.WorkshopScene);
+            AdBreaks.Between(() => { Time.timeScale = 1f; SceneManager.LoadScene(TitleMenu.WorkshopScene); });
         }
 
         public void Restart()
         {
-            Time.timeScale = 1f;
+            if (AdBreaks.Showing) return;
             GameEvents.RaiseEndChoice(false);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            int scene = SceneManager.GetActiveScene().buildIndex;
+            AdBreaks.Between(() => { Time.timeScale = 1f; SceneManager.LoadScene(scene); });
         }
     }
 }

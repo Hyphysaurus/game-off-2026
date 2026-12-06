@@ -35,7 +35,7 @@ namespace ShiftJam
         public bool CanShow(Component player)
         {
             if (!on || Done || player == null || NetSession.InParty || string.IsNullOrWhiteSpace(words)) return false;
-            if (TitleMenu.IsOpen || PauseMenu.IsOpen || Opening.Playing || StarGot.Playing || GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return false;
+            if (TitleMenu.IsOpen || PauseMenu.IsOpen || Opening.Playing || StarGot.TakesScreen || GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return false;
             if (size != SizeRule.Any && player.TryGetComponent(out Shifter s))
                 if ((size == SizeRule.Toy) != (s.Size == ShiftSize.Toy)) return false;
             return true;

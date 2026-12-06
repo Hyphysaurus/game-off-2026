@@ -75,6 +75,10 @@ namespace ShiftJam
         /// <summary>True while a celebration plays.</summary>
         public static bool Playing => _now != null;
 
+        /// <summary>D-0407: the celebration has the screen: the D-0263 moment (keys taken, camera, big card), not the
+        /// ride-along of Keep Playing (D-0331), where play and the toasts go on.</summary>
+        public static bool TakesScreen => _now != null && !_now._ride;
+
         /// <summary>
         /// A gold star was just earned: plays the celebration for this PC's player. True when its card shows (then the
         /// caller shows no toast); false when it is off, already playing, there is no player, or there is no card to show

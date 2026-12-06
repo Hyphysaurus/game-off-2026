@@ -83,7 +83,7 @@ namespace ShiftJam
                 if (own != null) { own.TryGetComponent(out interactor); if (carrier == null) own.TryGetComponent(out carrier); }
             }
             if (interactor == null || (label == null && _footer == null)) { if (_footer != null) Show(""); return; }
-            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing) { Show(""); return; }
+            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen) { Show(""); return; }
             if (Time.unscaledTime < _refusalUntil && !string.IsNullOrEmpty(_refusal)) { Show(_refusal); return; }
             // The grab first: what it holds, or the prop under the aim. Then whatever is in reach. Then why the aimed-at
             // prop can't be grabbed ("Too big"), then the hand-carry hint.
@@ -140,7 +140,7 @@ namespace ShiftJam
         private void Tick()
         {
             bool covered = PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen
-                || Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing;
+                || Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen;
             float alpha = covered || !_panel.gameObject.activeSelf ? 0f : 1f;
             if (_footerGroup.alpha != alpha) _footerGroup.alpha = alpha;
             if (alpha <= 0f) { PixelKit.FooterTop = 0f; return; }   // hidden: the speech card need not keep above it

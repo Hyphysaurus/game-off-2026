@@ -226,6 +226,12 @@ namespace ShiftJam
 
         private void StartNewGame() { SaveGame.Clear(SaveGame.Slot); _respawn.ToStart(); Close(); Opening.Play(_respawn.gameObject); }   // the toy wakes in the box (D-0097)
         private void PickSlot(int i) { SaveGame.Slot = i; Refresh(); }
+        /// <summary>A sandbox from the title, after an ad break on GamePix (D-0400).</summary>
+        private static void ToSandbox(string scene)
+        {
+            if (AdBreaks.Showing) return;
+            AdBreaks.Between(() => { Time.timeScale = 1f; SceneManager.LoadScene(scene); });
+        }
         private void Quit()
         {
 #if UNITY_EDITOR
@@ -305,9 +311,9 @@ namespace ShiftJam
             // letters to fit. Host makes a party and copies its code; Join reads a code from the clipboard (D-0111).
             // Each with its icon of the IconSet (D-0226) where the words leave room beside it.
             float shift = InBrowser ? 126f : 0f;   // D-0399: without Online and Parties the three sandboxes sit in the middle
-            MenuIcons.OnButton(MenuButton("Workshop", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(WorkshopScene); }, 118f, 26f, -252f + shift), IconSet.Workshop);
-            MenuIcons.OnButton(MenuButton("Raceway", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(RacewayScene); }, 118f, 26f, -126f + shift), IconSet.Raceway);
-            MenuIcons.OnButton(MenuButton("Colours", y, () => { Time.timeScale = 1f; SceneManager.LoadScene(ColourCornerScene); }, 118f, 26f, 0f + shift), IconSet.Colours);
+            MenuIcons.OnButton(MenuButton("Workshop", y, () => ToSandbox(WorkshopScene), 118f, 26f, -252f + shift), IconSet.Workshop);
+            MenuIcons.OnButton(MenuButton("Raceway", y, () => ToSandbox(RacewayScene), 118f, 26f, -126f + shift), IconSet.Raceway);
+            MenuIcons.OnButton(MenuButton("Colours", y, () => ToSandbox(ColourCornerScene), 118f, 26f, 0f + shift), IconSet.Colours);
             // Online (D-0122): Play Online drops you into an open world or starts one; Parties lists them (and keeps host
             // and code joins for private games).
             if (!InBrowser)
@@ -321,7 +327,7 @@ namespace ShiftJam
             _optionsButton = MenuButton("Options", y, OpenOptions, 185f, 40f, InBrowser ? 0f : -97.5f);
             MenuIcons.OnButton(_optionsButton, IconSet.Options);
             if (!InBrowser) MenuIcons.OnButton(MenuButton("Quit", y, Quit, 185f, 40f, 97.5f), IconSet.Quit);
-            _hint = Text("Hint", _root.transform, HintLine, 20, new Vector2(0.5f, 0.017f), new Vector2(1400, 30)); _hint.alpha = 0.6f;
+            _hint = Text("Hint", _root.transform, HintLine, 20, new Vector2(0.5f, 0.017f), new Vector2(1400, 30)); _hint.alpha = 0.6f; HintRotator.On(_hint);   // D-0405: one tip at a time
             // The name others see online (D-0118), top right: kept between runs; empty = the PC's user name.
             var nameLabel = Text("NameLabel", _root.transform, "Your name online", 18, new Vector2(0.9f, 0.965f), new Vector2(300, 26)); nameLabel.alpha = 0.6f;
             var nameField = BuildUiKit.Input(_root.transform, System.Environment.UserName, 24);
@@ -377,7 +383,7 @@ namespace ShiftJam
             // with what that page takes.
             _prompts = PromptBar.Make(_root.transform, "Prompts");
             if (_prompts != null) _prompts.UnderHint(at);
-            _hint = At("Hint", ModelHintLine, 20f, at + new Vector2(0f, _prompts != null ? _prompts.HintLift : 0f), new Vector2(1500f, 30f), TextAlignmentOptions.Center); _hint.alpha = 0.6f;
+            _hint = At("Hint", ModelHintLine, 20f, at + new Vector2(0f, _prompts != null ? _prompts.HintLift : 0f), new Vector2(1500f, 30f), TextAlignmentOptions.Center); _hint.alpha = 0.6f; HintRotator.On(_hint);   // D-0405: one tip at a time
             // Which build this is (D-0040), as in the menu that draws itself.
             if (!_model.Point("Anchor_Version", out at)) at = new Vector2(620f, -520f);
             var version = At("Version", "v" + Application.version + (Debug.isDebugBuild && !Application.isEditor ? " dev" : ""), 20f, at, new Vector2(170f, 32f), TextAlignmentOptions.Right);
@@ -543,9 +549,9 @@ namespace ShiftJam
                 case "Btn_Parties": if (_menuParties != null) ToPage(MenuParties.Page); else OpenParties(); break;
                 case MenuParties.Back: ToPage("Online", "Btn_Parties"); break;
                 case "Slab_Name": _nameField.Select(); _nameField.ActivateInputField(); break;
-                case "Btn_Workshop": Time.timeScale = 1f; SceneManager.LoadScene(WorkshopScene); break;
-                case "Btn_Raceway": Time.timeScale = 1f; SceneManager.LoadScene(RacewayScene); break;
-                case "Btn_Colours": Time.timeScale = 1f; SceneManager.LoadScene(ColourCornerScene); break;
+                case "Btn_Workshop": ToSandbox(WorkshopScene); break;
+                case "Btn_Raceway": ToSandbox(RacewayScene); break;
+                case "Btn_Colours": ToSandbox(ColourCornerScene); break;
                 default:
                     if (_menuOptions != null && MenuOptions.Owns(control)) _menuOptions.Choose(control);
                     else if (_menuParties != null && _menuParties.Owns(control)) _menuParties.Choose(control);

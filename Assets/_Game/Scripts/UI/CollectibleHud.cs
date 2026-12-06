@@ -69,7 +69,7 @@ namespace ShiftJam
         private static bool CanShow() =>
             Collectible.Count > 0 && !NetSession.InParty
             && !(TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen)
-            && !GameFlow.ShowingCard && !CreditsRoll.Blocking && !StarGot.Playing && !RaceState.Running
+            && !GameFlow.ShowingCard && !CreditsRoll.Blocking && !StarGot.TakesScreen && !RaceState.Running
             && GameMode.Current != GameMode.Mode.Build;
 
         private void Update()

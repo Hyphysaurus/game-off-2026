@@ -106,7 +106,7 @@ namespace ShiftJam
             Debug.Log($"[WebBuild] GamePix build → {Path.GetFullPath(dir)}");
             var started = DateTime.Now;
             bool ok;
-            WebNoInstancing.Active = true; WebNoInstancing.Stripped = WebNoInstancing.Kept = 0;
+            WebNoInstancing.Active = true; WebNoInstancing.Stripped = WebNoInstancing.Kept = WebNoInstancing.ClusterStripped = 0;
             try
             {
                 ok = (bool)builder.GetMethod("BuildArchive", Static).Invoke(null,
@@ -119,6 +119,7 @@ namespace ShiftJam
             if (imports != null) text.AppendLine(imports);
             text.AppendLine($"Managed stripping kept at {stripping}; vertex compression mask kept at {vertexMask}");
             text.AppendLine($"GPU instancing variants left out (D-0398): {WebNoInstancing.Stripped} of {WebNoInstancing.Stripped + WebNoInstancing.Kept} shader variants");
+            text.AppendLine($"Forward+ variants left out of the 15+ sampler shaders (D-0401): {WebNoInstancing.ClusterStripped}");
             if (Directory.Exists(dir))
                 foreach (var f in new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).OrderByDescending(f => f.Length).Take(12))
                     text.AppendLine($"  {f.FullName.Substring(Path.GetFullPath(dir).Length + 1)}: {f.Length / (1024f * 1024f):0.00} MB");
@@ -143,6 +144,14 @@ namespace ShiftJam
 
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
             PlayerSettings.WebGL.decompressionFallback = true;
+            // D-0402: this build is the plain web game (itch, tests): never GamePix's. In the web copy their plugin
+            // compiles only with SHIFTJAM_GAMEPIX (webpatch step 13), and their settings step left its Emscripten
+            // arguments (its exported functions, a page that makes the GL context): both are off for this build only.
+            string defines = PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.WebGL);
+            string emscripten = PlayerSettings.WebGL.emscriptenArgs;
+            PlayerSettings.SetScriptingDefineSymbols(NamedBuildTarget.WebGL,
+                string.Join(";", defines.Split(';').Where(d => d.Length > 0 && d != "SHIFTJAM_GAMEPIX")));
+            PlayerSettings.WebGL.emscriptenArgs = "";
             var options = new BuildPlayerOptions
             {
                 scenes = scenes,
@@ -153,9 +162,14 @@ namespace ShiftJam
             };
             Debug.Log($"[WebBuild] {scenes.Length} scenes ({string.Join(", ", scenes.Select(Path.GetFileNameWithoutExtension))}) → {dir}{(test ? " (test build: " + TestDefine + ")" : "")}");
             BuildReport report;
-            WebNoInstancing.Active = true; WebNoInstancing.Stripped = WebNoInstancing.Kept = 0;
+            WebNoInstancing.Active = true; WebNoInstancing.Stripped = WebNoInstancing.Kept = WebNoInstancing.ClusterStripped = 0;
             try { report = BuildPipeline.BuildPlayer(options); }
-            finally { WebNoInstancing.Active = false; }
+            finally
+            {
+                WebNoInstancing.Active = false;
+                PlayerSettings.SetScriptingDefineSymbols(NamedBuildTarget.WebGL, defines);
+                PlayerSettings.WebGL.emscriptenArgs = emscripten;
+            }
             BuildSummary sum = report.summary;
             bool ok = sum.result == BuildResult.Succeeded;
 
@@ -166,6 +180,7 @@ namespace ShiftJam
             if (test) text.AppendLine($"Test build: {TestDefine} on (F1 readout with the frame rate, ` console). Not for players.");
             if (imports != null) text.AppendLine(imports);
             text.AppendLine($"GPU instancing variants left out (D-0398): {WebNoInstancing.Stripped} of {WebNoInstancing.Stripped + WebNoInstancing.Kept} shader variants");
+            text.AppendLine($"Forward+ variants left out of the 15+ sampler shaders (D-0401): {WebNoInstancing.ClusterStripped}");
             if (ok && Directory.Exists(dir))
             {
                 var files = new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).OrderByDescending(f => f.Length).ToList();
@@ -280,13 +295,36 @@ namespace ShiftJam
     internal sealed class WebNoInstancing : IPreprocessShaders
     {
         internal static bool Active;
-        internal static int Stripped, Kept;
+        internal static int Stripped, Kept, ClusterStripped;
+
+        /// <summary>D-0401: shaders whose Forward+ (cluster) variants sample 15+ textures in the fragment stage.</summary>
+        private static readonly string[] TooManySamplers =
+        {
+            "Universal Render Pipeline/Terrain/Lit",
+            "Hidden/Universal Render Pipeline/Terrain/Lit (Add Pass)",
+            "Shader Graphs/Water",
+        };
 
         public int callbackOrder => 100;   // after URP's own stripping (its prefilter runs at -100)
 
         public void OnProcessShader(Shader shader, ShaderSnippetData snippet, IList<ShaderCompilerData> variants)
         {
             if (!Active || shader == null) return;
+            // D-0401: with Forward+, URP's cluster blocks go after a stage's samplers, and ANGLE's D3D11 backend has 16
+            // slots: a fragment program with 15+ samplers and its cluster blocks crashes Firefox (the 4 Dec hunt). A scan
+            // of the 5 Dec build found only these shaders there (Terrain/Lit 15, Water 15-19), so their cluster variants
+            // are left out of a web build and Unity draws them with their nearest variant (sun, shadows and textures as
+            // before, no nearby lamps): the pond and the Mountain Backdrop, both outdoors.
+            if (Array.IndexOf(TooManySamplers, shader.name) >= 0)
+            {
+                LocalKeyword cluster = shader.keywordSpace.FindKeyword("_CLUSTER_LIGHT_LOOP");
+                LocalKeyword forwardPlus = shader.keywordSpace.FindKeyword("_FORWARD_PLUS");
+                for (int i = variants.Count - 1; i >= 0; i--)
+                {
+                    ShaderKeywordSet set = variants[i].shaderKeywordSet;
+                    if (set.IsEnabled(cluster) || set.IsEnabled(forwardPlus)) { variants.RemoveAt(i); ClusterStripped++; }
+                }
+            }
             LocalKeyword instancing = shader.keywordSpace.FindKeyword("INSTANCING_ON");
             LocalKeyword procedural = shader.keywordSpace.FindKeyword("PROCEDURAL_INSTANCING_ON");
             LocalKeyword dots = shader.keywordSpace.FindKeyword("DOTS_INSTANCING_ON");

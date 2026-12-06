@@ -3,6 +3,23 @@
 Newest first. Each entry says what changed in a build players can download from
 [hyphysaurus.itch.io/shiftbox](https://hyphysaurus.itch.io/shiftbox). The full decision log is `docs/DECISIONS.md`.
 
+## 5 Dec 2026: SHIFTBOX plays in the browser (web v28)
+
+The itch page has a web version now, beside the Windows download. The Windows download is still v27, the jam build.
+The web version is v28: it is built from the post-jam work, so it already has a few changes the download does not.
+
+- **New in v28 (web):** warp flags, the fold-out house map, trampolines, and movement feel changes made after the
+  jam.
+- **Left out in the browser:** online play (Online, Parties) and the Quit button. A browser tab has no Quit, and online
+  play needs services the web version does not carry.
+- **Lighter for the web:** textures are smaller, some long sounds are lower quality, and two outdoor things (the pond
+  water and the far mountains) are not lit by nearby lamps. The download is about 146 MB.
+- **Browser crashes fixed on the way:** early web builds turned grey after a few minutes in Firefox and Edge. That came
+  from a graphics limit in the browsers' WebGL on Windows; the shaders that hit it are now built without the part that
+  crossed it.
+- **Best in:** a desktop browser (Firefox, Edge or Chrome) with keyboard and mouse or a gamepad. Phones are not
+  supported.
+
 ## 2 Dec 2026: a correction to the project's notes (no new build)
 
 Nothing in the game changed. The build on itch is still v27.

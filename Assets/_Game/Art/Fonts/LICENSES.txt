@@ -19,3 +19,9 @@ PixelOperator8.ttf, PixelOperator8-Bold.ttf  Pixel Operator by Jayvee Enaguas (H
                      in "PixelOperator8 LICENSE & CREDITS.txt". The pixel HUD's font (D-0243): Make HUD Fonts turns them
                      into Resources/HUD/Pixel Operator 8.asset and Pixel Operator 8 Bold.asset (bitmap, point sampled).
                      May sit in the public repo.
+
+Bungee-Regular.ttf   Copyright 2008 The Bungee Project Authors (david@djr.com), SIL Open Font License 1.1, full text in
+                     Bungee-OFL.txt. Bungee by David Jonathan Ross (a Google Font). The TTF is the one the Modular 3D Text
+                     pack carries inside its Bungee font asset (fontBytes), written out as it is. The block letters (D-0406):
+                     Shift Jam > UI > Bake Block Letters turns it into Resources/HUD/Bungee Blocks.asset (a bitmap font of
+                     pixel-art 3D letters, point sampled). The font itself is not changed.

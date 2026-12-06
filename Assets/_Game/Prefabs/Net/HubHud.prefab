@@ -236,6 +236,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8911966667514980450}
   - component: {fileID: 1028961574366356107}
+  - component: {fileID: 7017121572047701978}
   m_Layer: 0
   m_Name: MinimapHeadings
   m_TagString: Untagged
@@ -282,6 +283,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!222 &7017121572047701978
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643381579380786350}
+  m_CullTransparentMesh: 1
 --- !u!1 &2611307657414209884
 GameObject:
   m_ObjectHideFlags: 0

@@ -143,7 +143,7 @@ namespace ShiftJam
         private void Update()
         {
             if (Opening.Playing || TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen ||
-                StarGot.Playing || DebugConsole.IsOpen || ToastHud.Reading || Time.timeScale <= 0f)
+                StarGot.TakesScreen || DebugConsole.IsOpen || ToastHud.Reading || Time.timeScale <= 0f)
             {
                 float dt = Time.unscaledDeltaTime;
                 for (int i = 0; i < _lines.Count; i++) { var line = _lines[i]; _lines[i] = (line.at + dt, line.line, line.wobble, line.afterSnatch); }

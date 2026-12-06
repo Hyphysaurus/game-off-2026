@@ -6277,3 +6277,178 @@
     folder in the .gpx: the Editor.log (Windows paths with his user name, 6 lines), the build report and
     ProjectSettings.asset.
   Checked: the build log and report, the output folder, the page answers on localhost:8082. Not played.
+- **D-0400 (5 Dec 2026, branch `post-jam`) Ads on GamePix: one interstitial at three breaks, at most one per 3 minutes.**
+  His words: "we should include the ads where possible", then "PROCEED" on the plan.
+  - `Core/AdBreaks.Between(then)`: with SHIFTJAM_GAMEPIX (web copy only; webpatch.py step 11) it asks their plugin for an
+    interstitial (`Gpx.Ads.InterstitialAd`) and runs `then` once the plugin has resumed the game (`Gpx.IsGamePaused`
+    false, one frame on); without the define, `then` at once. One break at a time (`Showing`); MinGapSeconds 180 real
+    seconds after a shown ad skips the next break's ad (it never starts one: GamePix bans timer ads). A failed ad (no
+    fill) carries on and does not start the gap.
+  - Breaks: the end card's Playroom / Play Again (GameFlow), the pause menu's Back to Title, and Workshop / Raceway /
+    Colours from the title. Callers leave the game paused and set time / sound in `then`, since the plugin restores
+    what it found when the ad started. The pause menu ignores Esc / Resume while a break runs.
+  - Left out: a race's finish (races start and end while driving, with no break screen: an ad there is during play),
+    respawns (during play, and constant), Continue / New Game (before any play). No rewarded ad: nothing to give yet
+    (coins buy nothing).
+  - webpatch.py step 11 (only with Assets/Plugins/GamePix in the copy): SHIFTJAM_GAMEPIX in the WebGL defines (the
+    plugin's build takes defines from Player Settings) and the company name "Hyphysaurus Games".
+  Checked: the .gpx build (12.9 min, exit 0) and AdBreaks' GamePix path (Done, Waiter) in its MethodMap. Not played; real
+  ads only show on GamePix's site.
+- **D-0401 (5 Dec 2026, branch `post-jam`) The web goes back to Forward+; the Firefox crash is dodged per shader instead.**
+  His word: "A" (bring Forward+ back, fix the crash at its source), after "each section is a lot darker and harder to
+  parse" on GamePix build 3: D-0398's plain Forward lights an object with at most 4 lamps, and Greybox has 114.
+  - webpatch.py step 10 reversed (PC_Renderer Forward+ again, as in the project); step 12: Backdrop_Stone.terrainlayer
+    loses its normal map (the backdrop's only one).
+  - `docs/tools/webshadercheck.py` (UnityPy): reads every shader's raw GLSL from a build's .data and counts the fragment
+    samplers of each program holding urp_ZBinBuffer / urp_TileBuffer (15+ = the ANGLE crash). Build 4 (Forward+ back):
+    20 such programs, Terrain/Lit (+ Add Pass) at 15 and `Shader Graphs/Water` at 15-19 (the 4 Dec hunt had missed Water).
+  - `WebNoInstancing` (web builds only) also leaves out the `_CLUSTER_LIGHT_LOOP` / `_FORWARD_PLUS` variants of those three
+    shaders (96 variants); Unity draws them with their nearest variant: sun, shadows and textures, no nearby lamps
+    (the pond and the Mountain Backdrop, both outdoors). Build 5: 0 programs over the limit.
+  Checked: the scan of build 5. Not played: his Firefox + Edge test owed (house lighting back, no grey crash).
+- **D-0402 (5 Dec 2026, branch `post-jam`) The web build on itch beside the download (v28, channel html5); the pointer-lock alert silenced.**
+  His words: "can we also get it to coexist on itch with the download build", then "just add it in and we can add it to
+  the devlog". The Windows download stays v27 (the jam build, main); the web is v28 (the copy's bundleVersion; the
+  project's stays 27 until the next Windows ship).
+  - `Assets/_Game/Plugins/WebGL/PointerLockQuiet.jspre`: his screenshot showed Unity's alert "NotAllowedError:
+    Element.requestPointerLock() was not called from inside a short running user-generated event handler". The game
+    sets Cursor.lockState in ~20 places, some outside an input; the browser rejects those and Unity's page alerts on the
+    unhandled rejection. The .jspre catches requestPointerLock's rejected promise; the lock comes with the next click.
+  - `WebBuild.Build` (plain web: itch, tests) takes SHIFTJAM_GAMEPIX off and clears GamePix's Emscripten arguments for
+    its own run, then puts both back; webpatch.py step 13 makes their plugin's .asmdef files compile only with that
+    define. Checked in v28: no gpx calls and no InterstitialAd in its code, the jspre in its framework.
+  - Pushed: `butler push SHIFTBOX_web_v28 hyphysaurus/shiftbox:html5 --userversion 28`, build #2606547 (146.3 MB).
+    GamePix v28 .gpx built too (`Builds\GamePix\SHIFTBOX_gpx_v28\Hyphysaurus_Games_SHIFTBOX_28.gpx`); scan 0 over the
+    limit on both.
+  - His on itch: Kind of project HTML, "played in the browser" on the html5 upload, viewport 960x600 + fullscreen
+    button; the devlog post (draft in DEVLOG.md).
+- **D-0403 (5 Dec 2026, branch `post-jam`) The dollhouse map's cut walls no longer z-fight.**
+  His words, on the demo-reel footage: "the 3D map dollhouse footage still shows some of the glitchy materials". Seen
+  in his web v28 recording: at the cut tops of walls with a window set in them (living room left wall, bedroom) the
+  mint sill and the wall's dark cut inside flickered through each other as stripes. Cause: `MapToy` drew both faces in
+  one pass (`Cull Off`), the back faces in the cut colour; a wall's inside face and a sill or frame flush with it lie at
+  the same depth, so each pixel was won by whichever rounded nearer.
+  - Fix, in `Shaders/MapToy.shader` only: two passes. Front faces (`UniversalForward`, `Cull Back`) as before; back
+    faces (`SRPDefaultUnlit`, `Cull Front`, `Offset 1, 4`) pushed back in depth, so a front face at the same depth
+    always wins. URP draws both passes for `Graphics.RenderMesh` in its opaque pass. Whole pieces (Cap 0) still show
+    lit back faces. Camera range (near 4, far 5000, 24-bit depth, zoom 60 to ~2000) left as is: at 1000 units away its
+    depth step is about 0.015 units, far finer than the flush faces this fixes.
+  - Checked: batch import of the web copy (shader imports, no errors). Seen in play by him in the editor the same day (5 Dec, after the
+    editor was restarted from a hung domain reload): "looks good now". Same file copied into D:\ShiftJam-WebTest for v29.
+- **D-0404 (5 Dec 2026, branch `post-jam`) Web: the "no supported source" alert silenced; web v29 = D-0403 + this.**
+  Seen by him while recording web v28 in Edge: an alert "NotSupportedError: Failed to load because no supported source
+  was found". Cause, read in the build's framework.js: compressed clips (the 8 ithappy music tracks, Streaming) play
+  through `<audio>` elements fed by a blob URL of the clip's data; `_JS_Sound_ReleaseInstance` revokes that URL when
+  the clip is unloaded (a scene change), and a channel still pointing at it that is then started has play() rejected
+  with NotSupportedError. Unity's `_startPlayback` lets only NotAllowedError pass and throws the rest again; its page
+  turns the unhandled rejection into an alert. Nothing audible is lost: the clip's data is already gone.
+  - Fix: `Plugins/WebGL/MediaPlayQuiet.jspre` wraps `HTMLMediaElement.prototype.play`; a NotSupportedError rejection
+    becomes a console warning and a resolved promise; every other error passes through unchanged (checked with a
+    node repro of Unity's chain: without it NotSupportedError and AbortError went unhandled, with it only AbortError).
+  - Not taken: the music as Decompress On Load (no `<audio>` path at all): decoded PCM is ~20 MB a minute of stereo
+    music in the page's memory, for 8 tracks.
+  - Web copy: bundleVersion 29; builds `Builds\WebGL\SHIFTBOX_web_v29` (itch html5) and `Builds\GamePix\SHIFTBOX_gpx_v29`.
+  - Built 5 Dec: itch `SHIFTBOX_web_v29` (18.2 min, 146.3 MB, errors 14 / warnings 86 as v28, both jspre fixes in
+    framework.js, shader scan 0 over) and GamePix `Hyphysaurus_Games_SHIFTBOX_29.gpx` (8.0 min, 197.8 MB). The .gpx is
+    a zip holding one "gmpx.v4" container (4-byte name length, name, 8-byte size, data per file); their builder packs
+    `Logs\` (BuildReport, Editor.log, the dag, ProjectSettings) into it. Editor.log named his Windows user 5 times
+    (licensing lines): replaced in place with "user_" (same length), so the shipped .gpx names no one; the untouched one
+    is kept beside it as `original-with-username.gpx.bak`. NOT pushed to itch, NOT uploaded to GamePix: his OK first.
+- **D-0405 (5 Dec 2026, branch `post-jam`) Quick polish from his web recording: map labels, travel bar, keys line, rope tip, menu hint.**
+  His ask: "suggestions on quick polishing?", then "proceed with all" on eight items. Done:
+  - Map labels no longer overlap (`HouseDollhouseView.Declutter`): after the pins are placed, each later pin that
+    overlaps an earlier one is lifted clear, by importance: you, the chosen flag, other flags, flat zones, room names
+    (a room name counts its words' width, not its 320 box). Icons stay put.
+  - The travel bar's face stays solid when switched off (`Click`: disabledColor opaque). Unity's default half alpha let
+    the gold rim show through: "PICK A FLAG" read as gold on gold.
+  - The keys line along the bottom shows in full for 6 s after the map opens (and when the hands change between keys
+    and pad), then fades to 30%; the mouse over the bottom 12% of the screen brings it back.
+  - Rope tip on one line: "<b>Space</b> drop" (was "let go", which wrapped), two spaces between keys (Rope.asset and the
+    default in RopeSettings). It is a first-time tip: a slot that has had it does not show it again.
+  - Title and pause menus' hint line (`UI/HintRotator`, on their hint texts): the first part stays, the others take turns
+    beside it every 3 s. Writers still write the whole line.
+  - Not done, with reasons: (1) the map heading cut off on the left and (4) the missing icon key were NOT game bugs: the
+    recording's Edge window was ~2480 px wide and OBS kept the middle 1920 (measured from the heading's scale, 1.13, and
+    position); both are there at a normal window. (7) moving the rope tip lower: it is the game's shared tip box, shown
+    once a slot; moving it moves every tip.
+  - Checked: compiled in his open editor (no errors, the reload finished). Not seen in play. Copied into the web copy
+    (its TitleMenu/PauseMenu matched main before the edit); the v29 builds made earlier today do NOT have it.
+- **D-0406 (5 Dec 2026, branch `post-jam`) Block letters: the 3D lettering as a pixel picture font; the big card and a new star toast use it.**
+  His words: "i love the 3D modular IN GAME lettering.. but thats taxing on the builds", then (mockup canvas, option D)
+  "lets go D", "pixel crisp, straight", and "check for the SHINY toast on the stars... lets update it or upgrade it",
+  "proceed with the shiny toast and the other letter toast updates".
+  - Font: Bungee (the 3D stamp lettering's font, OFL 1.1), its TTF written out of the Modular 3D Text font asset as it
+    is: `Art/Fonts/Bungee-Regular.ttf` + `Bungee-OFL.txt`, noted in `Art/Fonts/LICENSES.txt`.
+  - Bake: Shift Jam > UI > Bake Block Letters (`Debug/BlockLetterBake.cs`). Printable ASCII rasterised hard at 24 px
+    (hinted), each letter drawn as a block: extrusion 4 px down-right (nearer half Purple, rest Deep), face Cream with a
+    Lilac top edge, 1 px Ink outline; bearings/advance grown to match. Result `Resources/HUD/Bungee Blocks.asset`: 95
+    letters, one 256x256 RGBA atlas, Point, static (no TTF at run time; ~256 KB in a build). Colours, size, depth and
+    gap on `Resources/BlockLetters` (`UI/BlockLetters.cs`); change, then bake again.
+  - Shader `Shaders/TMP_BlockLetters.shader` ("ShiftJam/TMP Block Letters"): TMP's Bitmap shader with the atlas's own
+    colours kept (the stock one keeps only its alpha); vertex colour still tints and fades.
+  - Drawn only at whole multiples so it stays on the pixel grid: 4 canvas px per letter pixel on the big card, 2 on
+    the star toast (BlockLetters.SizeFor). Checked by an off-screen render in a preview scene (both sizes sharp).
+  - Big card (pixel look): its words in block letters when BlockLetters > Big Card On (on) and baked; else the pixel font.
+    Covers Flat Zone entry/cleared/all found and objectives (Toasts.CardFor's 4 callers).
+  - Star toast (pixel look, Keep Playing's toast, D-0331/D-0333): `Toasts.Star(StarNews, text, title)` from
+    Objectives; ToastHud.MakeStarPixel: gold reward frame, the star icon, StarGot > Star Toast Word ("SHINY!") in block
+    letters bouncing in (Text Animator), the star's name (pixel Big, cream), then its room's stars as pips (held gold,
+    others locked; the one just earned pops in as the card lands) and "held / total". All 24 stars name a room (max 7,
+    Downstairs). Off switch StarGot > Star Toast On; off, not pixel, or not baked = the plain gold toast as before.
+    Same queue, pacing, slot and life as other toasts.
+  - Not changed: other toasts, the title, the in-house 3D signs (still Modular 3D Text). Not yet checked: whether the
+    pack's big fonts reach the web build (next).
+  - Checked: compiles in his editor; bake ran; render check. NOT seen in play (star toast and card need a play).
+    Copied into the web copy (its four edited scripts matched main before). Not in the v29 builds.
+- **D-0407 (5 Dec 2026, branch `post-jam`) The star toast shows with the star, and its slot colours in.**
+  His: "the star toast appears with the star object but the toast comes a bit late, maybe show the greyed out star slot
+  RECEIVE or COLOR IN the newly acquired star".
+  - Root cause of the wait: ToastHud hid every toast and held its queue while `StarGot.Playing`, which is also true for
+    the whole ride-along (D-0331, Hold 3.4 s + Out 0.65 s): the star toast only showed after the star had gone. New
+    `StarGot.TakesScreen` (playing and not riding); ToastHud's hide and Hold For Shiny use it. The D-0263 moment (Keep
+    Playing off) still hides and holds toasts as before.
+  - The new star's room pip starts as the grey locked star; 0.15 s after the card lands a gold star fills it from the
+    bottom, one icon pixel row at a time over 0.45 s, then a 0.22 s bump (ToastHud PipFill* constants).
+  - Follow-up, his "yes": every other wait on `StarGot.Playing` now waits on `StarGot.TakesScreen` (15 files: pause
+    menu and its house foldout, interact prompt, pickup guide, bed/sleep hints, teach beats, shift moments, zone reveal,
+    house map, objective HUD and helpers, collectible HUD, gun snatch, bedside book run). During the ride-along these no
+    longer stall ~4 s; the ride itself freezes while paused (StarGot.Update), so pausing mid-ride is safe. StarGot's own
+    "already playing" check still uses Playing.
+  - Checked: headless compile of the web copy (0 errors; his editor was closed); same files in main. NOT seen in play.
+- **D-0408 (5 Dec 2026, branch `post-jam`) The star toast's rows are centred.** His (after playing D-0406/D-0407: "looks
+  good"): "make sure the text is always centered and justified for the shiny toasts". SHINY! and the star's name
+  (wrapped lines too) are centred in the words' column (TMP Top alignment); the room pips + count row is shifted by half
+  the spare width, rounded to whole pixels. The star icon stays at the left. Into v30.
+- **D-0409 (5 Dec 2026, branch `post-jam`) Web v30 LIVE on itch; GamePix v30 .gpx built.** His: "launch in unity, make
+  sure itch and gamepix get their updates too". v30 = v29 + D-0405..D-0408 (map/menu polish, block letters, star toast).
+  - itch: `Builds\WebGL\SHIFTBOX_web_v30`, 146.3 MB, pushed to hyphysaurus/shiftbox:html5 (butler, userversion 30),
+    build #2609855 live (from #2606547 = v28; v29 never pushed). Windows download unchanged (v27).
+  - GamePix: `Builds\GamePix\SHIFTBOX_gpx_v30\Hyphysaurus_Games_SHIFTBOX_30.gpx` (188 MB), user name replaced in its
+    Logs\Editor.log (6 times; re-scan 0); `original-with-username.gpx.bak` beside it: NEVER upload that one. He uploads.
+  - Checked: webshadercheck on both (clustered with 15+ samplers: 0). Fonts in the web build: only Bungee (0.13 MB) and
+    Permanent Marker (0.07 MB) Modular 3D Text fonts; Montserrat SDF (18 MB) and the other pack fonts are not in it.
+  - Trap hit (fixed): stopping a web build mid-run (to take D-0408) left WebBuild.Build's define strip saved, so
+    SHIFTJAM_GAMEPIX was gone from the web copy's WebGL defines and the next GamePix build failed ("plugin is not
+    installed": its asmdefs need the define). Put back by hand (as webpatch step 13). Also killed builds leave
+    bee_backend / Emscripten python / wasm-opt running, locking Library/Bee: stop those before rebuilding. Lesson: let
+    a web build finish rather than stop it; if stopped, check the WebGL define list for SHIFTJAM_GAMEPIX.
+  - The v30 itch report shows 0 stripped variants (shaders came from the stopped build's cache); the scan confirms the
+    D-0401 Forward+ strip is in effect.
+- **D-0410 (5 Dec 2026, branch `post-jam`) Performance, step 1: settings that cost more than they give.** His: "is there
+  a way to further optimize performance on the browser AND windows builds", then "proceed now" on the plan (settings
+  first, then measure, then fix what the numbers show).
+  - Browser: `Plugins/WebGL/PixelScaleCap.jspre` (both projects) caps the canvas's pixel scale at 1.25 by giving
+    Unity's framework a live `Module.devicePixelRatio` = min(window.devicePixelRatio, 1.25) (Unity reads it in
+    `_JS_SystemInfo_GetPreferredDevicePixelRatio` before the window's). A 150% laptop draws 1.44x fewer pixels, a 200%
+    screen 2.56x fewer; 100% and 125% screens unchanged. A template that sets devicePixelRatio itself wins. Works for
+    itch and GamePix alike (GamePix's plugin forces the Minimal template, so the template is not the place). Node test
+    with Unity's own lookup: dpr 2 -> 1.25, 1 -> 1, live on a screen change, a template's 2 kept.
+  - Windows: vSync on both quality levels (was off: uncapped frames, heat, uneven pacing). WebGL ignores it.
+  - Shadows: `ShadowReach.maxDistance` 300 on the project's Player prefab (was 0 = none: 1750 at kid size over 4
+    cascades at 4096); the web copy 500 -> 300 and webpatch step 8 to 300. PC_RPAsset soft shadows High -> Medium
+    (both projects). Near shadows unchanged; far ones (across the house) end sooner.
+  - Not changed: MSAA 4x, HDR, the 4096 shadow map, extra-light shadows: they are the look; a Medium graphics level
+    can trade them (step 4 of the plan, his call). No frame-cap fallback in code (vSync covers it unless a driver
+    forces it off).
+  - Not seen in play; edited with his editor closed. Next: a web test build (F1 readout) and a Profiler session in his
+    editor through Downstairs and the garden, then fixes from the numbers.

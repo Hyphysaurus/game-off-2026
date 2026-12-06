@@ -49,5 +49,4 @@ MonoBehaviour:
   restSpeed: 0.05
   restSeconds: 1.5
   keysTitle: On a rope
-  keysHint: <b>Move</b> swing   <b>Shift</b> climb   <b>C</b> slide   <b>Space</b>
-    let go
+  keysHint: <b>Move</b> swing  <b>Shift</b> climb  <b>C</b> slide  <b>Space</b> drop

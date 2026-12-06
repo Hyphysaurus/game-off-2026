@@ -1,0 +1,32 @@
+{
+  "title": "SHIFTBOX female character gameplay for itch page",
+  "scene": "Assets/_Game/Scenes/Greybox.unity",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "fov": 50,
+  "near": 0.05,
+  "warmup": 1,
+  "overlays": [],
+  "shots": [
+    {
+      "name": "Female paper plane glide",
+      "notes": "Female selected through the existing Body option. Setup positions the player; flight uses the normal collected glider and airborne jump action.",
+      "move": "follow",
+      "target": "Player",
+      "seconds": 5,
+      "before": 0.75,
+      "offset": {"x": -5, "y": 1.7, "z": -6},
+      "lift": 1,
+      "lag": 0.15,
+      "fov": 48,
+      "noOverlays": true,
+      "steps": [
+        {"does": "use", "setup": true, "target": "Environment/Zones/R3_Playroom/Glider_Desk"},
+        {"does": "shift", "setup": true, "size": "toy"},
+        {"does": "place", "setup": true, "at": {"x": 345, "y": 38, "z": -40}, "yaw": 180, "pitch": 10},
+        {"does": "glide", "setup": true}
+      ]
+    }
+  ]
+}

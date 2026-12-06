@@ -43,7 +43,7 @@ namespace ShiftJam
 
         private bool Free()
         {
-            if (TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || Opening.Playing || StarGot.Playing || GunSnatch.CameraBusy || CreditsRoll.Blocking || GameFlow.ShowingCard) return false;
+            if (TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || Opening.Playing || StarGot.TakesScreen || GunSnatch.CameraBusy || CreditsRoll.Blocking || GameFlow.ShowingCard) return false;
             foreach (RoomReveal other in FindObjectsByType<RoomReveal>(FindObjectsSortMode.None)) if (other.Running) return false;
             GameObject player = GameObject.Find("Player");
             if (player == null || !player.TryGetComponent(out PlayerMotor motor) || !motor.isActiveAndEnabled) return false;

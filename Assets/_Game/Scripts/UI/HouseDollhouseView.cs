@@ -48,6 +48,8 @@ namespace ShiftJam
         private TMP_FontAsset _font;
         private TextMeshProUGUI _title, _storey, _hints, _barWords, _barKey;
         private Button _barButton;
+        private CanvasGroup _keysGroup;
+        private float _keysShownAt;   // D-0405: the keys line shows in full this long after the map opens, then fades back
         private readonly TextMeshProUGUI[] _labels = new TextMeshProUGUI[MaxLabels];
         private readonly Plate[] _plates = new Plate[MaxPlates];
         private readonly Plate[] _zonePlates = new Plate[MaxZonePlates];
@@ -141,6 +143,8 @@ namespace ShiftJam
             _hints = Words(foot, "Key words", 19f, Quiet, TextAlignmentOptions.Center);
             Stretch(_hints);
             _hints.enableAutoSizing = true; _hints.fontSizeMin = 12f; _hints.fontSizeMax = 19f;
+            _keysGroup = foot.gameObject.AddComponent<CanvasGroup>();
+            _keysGroup.blocksRaycasts = false; _keysGroup.interactable = false;
 
             // The travel bar, over the keys.
             _bar = BuildUiKit.Rect("Travel bar", _screen, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 70f), new Vector2(640f, 48f));
@@ -191,6 +195,7 @@ namespace ShiftJam
             // It starts far and comes in: a toy's map to its room, a kid's to the storey.
             _distance = _farthest; _distanceTo = Mathf.Clamp(hasPlayer && size == ShiftSize.Toy ? ToyOpenZoom : span * 1.25f, _nearest, _farthest);
             _under = null; _travelAsked = false;
+            _keysShownAt = Time.unscaledTime; if (_keysGroup != null) _keysGroup.alpha = 1f;
             WriteStorey(); WriteKeys(); WriteBar();
             // Opened from inside a flat zone: the map looks at that zone, side-on.
             if (hasPlayer && inZone != null)
@@ -268,7 +273,8 @@ namespace ShiftJam
             bool go = (keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)) || (pad != null && pad.buttonWest.wasPressedThisFrame);
             if (pad != null && (pad.dpad.ReadValue() != Vector2.zero || pad.buttonSouth.wasPressedThisFrame || pad.buttonWest.wasPressedThisFrame || pad.buttonNorth.wasPressedThisFrame || pad.leftShoulder.wasPressedThisFrame || pad.rightShoulder.wasPressedThisFrame)) padUsed = true;
             if (keys != null && (up || down || left || right || home || go || flat) && !padUsed) keysUsed = true;
-            if (padUsed != keysUsed && _pad != padUsed) { _pad = padUsed; WriteKeys(); WriteBar(); }
+            if (padUsed != keysUsed && _pad != padUsed) { _pad = padUsed; WriteKeys(); WriteBar(); _keysShownAt = Time.unscaledTime; }
+            FadeKeys(mouse);
 
             if (up != down && _model.FloorCount > 1) ToStorey(_model.Floor + (up ? -1 : 1), true);
             if (left != right && _flags.Count > 0) ChooseFlag(_flag < 0 ? 0 : (_flag + (right ? 1 : -1) + _flags.Count) % _flags.Count, true);
@@ -376,6 +382,63 @@ namespace ShiftJam
 
             bool you = _hasPlayer && _model.FloorOf(_playerAt) == _model.Floor && Pin(_you, _playerAt + Vector3.up * (_model.PawnTall + 8f));
             if (_you.gameObject.activeSelf != you) _you.gameObject.SetActive(you);
+            Declutter();
+        }
+
+        // D-0405 (his "labels overlap": FLAT ZONE ? over YOU (TOY) in the bedroom). After the pins are placed, a later
+        // pin that overlaps an earlier one is lifted clear of it, in this order of importance: you, the chosen flag, the
+        // other flags, the flat zones, the room names. Icons are small and stay put. A dozen or so rects: pairs are fine.
+        private readonly List<RectTransform> _placed = new List<RectTransform>();
+        private readonly List<Rect> _placedRects = new List<Rect>();
+        private const float PinGap = 4f;
+
+        private void Declutter()
+        {
+            _placed.Clear(); _placedRects.Clear();
+            Settle(_you);
+            if (_flag >= 0) foreach (Plate plate in _plates) if (plate.Root.gameObject.activeSelf && plate.Flag != null && plate.Flag == TravelTo) Settle(plate.Root);
+            foreach (Plate plate in _plates) if (plate.Root.gameObject.activeSelf && !_placed.Contains(plate.Root)) Settle(plate.Root);
+            foreach (Plate plate in _zonePlates) if (plate.Root.gameObject.activeSelf) Settle(plate.Root);
+            foreach (TextMeshProUGUI label in _labels) if (label.gameObject.activeSelf) Settle(label.rectTransform);
+        }
+
+        /// <summary>Lifts <paramref name="pin"/> (an active pin) above every pin settled before it that it overlaps.</summary>
+        private void Settle(RectTransform pin)
+        {
+            if (pin == null || !pin.gameObject.activeSelf) return;
+            Rect box = Box(pin);
+            for (int guard = 0; guard < 8; guard++)
+            {
+                float lift = 0f;
+                foreach (Rect other in _placedRects)
+                    if (box.Overlaps(other)) lift = Mathf.Max(lift, other.yMax + PinGap - box.yMin);
+                if (lift <= 0f) break;
+                pin.anchoredPosition += new Vector2(0f, lift);
+                box.y += lift;
+            }
+            _placed.Add(pin); _placedRects.Add(box);
+        }
+
+        /// <summary>A pin's rect in the pins' space (its pivot, size and scale). A room name's box is 320 wide whatever it
+        /// says: its words' own width counts, not the box's.</summary>
+        private static Rect Box(RectTransform pin)
+        {
+            Vector2 size = Vector2.Scale(pin.sizeDelta, pin.localScale);
+            if (pin.TryGetComponent(out TextMeshProUGUI words)) size.x = Mathf.Min(size.x, words.preferredWidth * pin.localScale.x);
+            return new Rect(pin.anchoredPosition - Vector2.Scale(pin.pivot, size), size);
+        }
+
+        // D-0405: the keys line along the bottom is long; it shows in full for a while after the map opens (and when the
+        // hands change between keys and pad), then fades back so it does not sit over the house. The mouse over the bottom
+        // of the screen brings it back.
+        private const float KeysFullSeconds = 6f, KeysRestAlpha = 0.3f, KeysFadeSpeed = 3f;
+
+        private void FadeKeys(Mouse mouse)
+        {
+            if (_keysGroup == null) return;
+            bool hover = mouse != null && Screen.height > 0 && mouse.position.ReadValue().y < Screen.height * 0.12f;
+            float want = hover || Time.unscaledTime - _keysShownAt < KeysFullSeconds ? 1f : KeysRestAlpha;
+            _keysGroup.alpha = Mathf.MoveTowards(_keysGroup.alpha, want, KeysFadeSpeed * Time.unscaledDeltaTime);
         }
 
         /// <summary>Puts a pin over a point of the house. False (and hidden by the caller) when it is behind the view or off the picture.</summary>
@@ -608,6 +671,9 @@ namespace ShiftJam
             ColorBlock colours = button.colors;
             colours.highlightedColor = new Color(1.32f, 1.32f, 1.32f);
             colours.pressedColor = new Color(0.77f, 0.77f, 0.77f);
+            // D-0405: a switched-off button stays solid (Unity's default fades it to half alpha: the travel bar's face went
+            // see-through, its gold rim showed through and "PICK A FLAG" read as gold on gold). The words say it is off.
+            colours.disabledColor = new Color(0.82f, 0.82f, 0.82f, 1f);
             button.colors = colours;
             button.onClick.AddListener(callback);
             return button;

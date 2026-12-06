@@ -181,7 +181,7 @@ namespace ShiftJam
         private static bool Held() =>
             PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen || Opening.Playing
             || GameMode.Current == GameMode.Mode.Build || TeamMatch.Running || FlatZone.Current != null
-            || StickerChart.IsOpen || StarGot.Playing || GunSnatch.CameraBusy || ToastHud.Busy || ShiftMoments.Realizing;
+            || StickerChart.IsOpen || StarGot.TakesScreen || GunSnatch.CameraBusy || ToastHud.Busy || ShiftMoments.Realizing;
 
         /// <summary>A room's reveal camera has the screen (the playroom's first look).</summary>
         private bool RevealRunning()

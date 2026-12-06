@@ -133,7 +133,7 @@ namespace ShiftJam
         [Tooltip("Title of the tip shown the first time.")]
         public string keysTitle = "On a rope";
         [TextArea, Tooltip("The tip shown the first time a rope is grabbed. Bold words show as key caps.")]
-        public string keysHint = "<b>Move</b> swing   <b>Shift</b> climb   <b>C</b> slide   <b>Space</b> let go";
+        public string keysHint = "<b>Move</b> swing  <b>Shift</b> climb  <b>C</b> slide  <b>Space</b> drop";   // D-0405: one line in the tip box ("let go" wrapped)
 
         private static RopeSettings _defaults;
 

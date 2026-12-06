@@ -19,19 +19,31 @@ changes (through a temporary file, so a stopped run never leaves a half-written 
 7. (D-0398) SUSPENDED, 4 Dec, while builds 5-6 were broken: the compute shaders of MudBun and Lattice out of their
    Resources folders (WebGL2 has no compute shaders; no scene or prefab of the game uses either kit). Off until a
    working build proves it harmless.
-8. (D-0398) ShadowReach on the Player prefab gets maxDistance 500 (its own default 0 = no cap): at kid size it would
-   otherwise ask for shadows out to 1750.
+8. (D-0398) ShadowReach on the Player prefab gets maxDistance 300 (D-0410; was 500; the project's prefab now has 300
+   too, so this only guards a copy made from an older prefab): at kid size it would otherwise ask for shadows out to 1750.
 9. (D-0398) No GPU instancing on the web, with WebBuild's WebNoInstancing (which leaves the instancing shader variants
    out of a web build): ANGLE's D3D11 backend crashes Firefox's and Edge's GPU process on an instanced draw (WinDbg,
    4 Dec). So terrains in the build scenes stop drawing instanced, Shapes' immediate mode stops drawing instanced
    (its DrawMeshInstanced needs the variants), and no material asks for instancing. (Not the crash's cause after all, see
    10; kept for its 41% fewer shader variants.)
-10. (D-0398) PC_Renderer draws plain Forward, not Forward+, on the web. Forward+ keeps its light lists in two uniform
-   blocks of one vec4[1024] each (urp_ZBinBuffer, urp_TileBuffer); ANGLE's D3D11 backend (Firefox's and Edge's WebGL on
-   Windows) turns such blocks into StructuredBuffers numbered after the stage's samplers, past its 16-entry SRV cache
-   when a program samples 15-16 textures (URP Terrain/Lit on MountainBackdrop), and Firefox traps the bad index
-   (3-agent hunt, 4 Dec). The game's PlayerOptions puts every built game on the PC level, so this is the renderer the
-   web draws with. Cost: plain Forward lights an object with at most m_AdditionalLightsPerObjectLimit lamps (4)."""
+10. (D-0398, REVERSED by D-0401 on 5 Dec) PC_Renderer is Forward+ again, as in the project. Build 9 had set it to plain
+   Forward to keep URP's cluster blocks (urp_ZBinBuffer, urp_TileBuffer: one vec4[1024] each) out of every shader, since
+   ANGLE's D3D11 backend (Firefox's and Edge's WebGL on Windows) turns such blocks into StructuredBuffers numbered after
+   the stage's samplers, past its 16-entry SRV cache when a program samples 15-16 textures, and Firefox traps the bad
+   index (3-agent hunt, 4 Dec). But plain Forward lights an object with at most 4 lamps, and the house has 114: every
+   room came out dark (his play of GamePix build 3, 5 Dec). The only program the hunt found past the limit was URP
+   Terrain/Lit on the Mountain Backdrop (its stone layer's normal map turns on _NORMALMAP: 4 more samplers); step 12
+   removes that map instead. This step now puts Forward+ back on a copy that still has plain Forward.
+11. (D-0399, D-0400) GamePix: only when their plugin is in the copy (Assets/Plugins/GamePix, put there by hand from
+   partners.gamepix.com/sdk/doc/unity-plugin, 6.8 for 6000.3): SHIFTJAM_GAMEPIX joins the WebGL define list (AdBreaks
+   then shows their ads; their plugin's build takes defines from Player Settings only), and the company name becomes
+   "Hyphysaurus Games" (the .gpx's name and GamePix's records; his pick, 5 Dec). Never in the project: there the
+   company name also places the Windows saves.
+12. (D-0401) The Mountain Backdrop's stone layer (Backdrop_Stone.terrainlayer) loses its normal map, so URP Terrain/Lit
+   draws the backdrop without _NORMALMAP: 4 samplers fewer, under the ANGLE limit of step 10 with Forward+ on. It is
+   the backdrop's only layer with a normal map, and the backdrop is far away.
+13. (D-0402) GamePix's plugin compiles only with SHIFTJAM_GAMEPIX (defineConstraints on its two .asmdef files), so the
+   plain web build (WebBuild.Build: itch, tests), which takes that define off for its own run, has no GamePix code."""
 import os, re, struct, sys
 
 root = sys.argv[1]
@@ -184,7 +196,7 @@ else:
 # 8. ShadowReach cap on the Player prefab
 PLAYER = "Assets/_Game/Prefabs/Player/Player.prefab"
 REACH = "guid: aa5297c5b73d96d4b82149b67c4f4b9d"   # ShadowReach.cs
-CAP = "500"
+CAP = "300"
 s = read(PLAYER)
 docs = [d for d in re.finditer(r"--- !u!114 &-?\d+\n(?:(?!--- ).*\n)*", s) if REACH in d.group(0)]
 assert len(docs) == 1, f"ShadowReach found {len(docs)} times in the Player prefab"
@@ -237,12 +249,62 @@ notes.append(f"{mats} materials no longer ask for instancing")
 print("9. no instancing: " + "; ".join(notes))
 
 
-# 10. Plain Forward on the web
+# 10. Forward+ on the web (D-0401: plain Forward darkened the house)
 r = read(RENDERER)
 mode = re.findall(r"(?m)^  m_RenderingMode: (\d)\r?$", r)
 assert len(mode) == 1, f"PC_Renderer: m_RenderingMode found {len(mode)} times"
-if mode[0] != "0":
-    write(RENDERER, re.sub(r"(?m)^(  m_RenderingMode: )\d(\r?)$", r"\g<1>0\g<2>", r, count=1))
-    print(f"10. PC_Renderer: rendering mode {mode[0]} -> 0 (Forward)")
+if mode[0] != "2":
+    write(RENDERER, re.sub(r"(?m)^(  m_RenderingMode: )\d(\r?)$", r"\g<1>2\g<2>", r, count=1))
+    print(f"10. PC_Renderer: rendering mode {mode[0]} -> 2 (Forward+)")
 else:
-    print("10. PC_Renderer: already Forward")
+    print("10. PC_Renderer: already Forward+")
+
+
+# 11. GamePix: the define and the company name (only with their plugin in the copy)
+if os.path.isdir(J("Assets/Plugins/GamePix")):
+    PS = "ProjectSettings/ProjectSettings.asset"
+    p = read(PS)
+    line = re.findall(r"(?m)^    WebGL: ([^\r\n]*)\r?$", p.split("scriptingDefineSymbols:", 1)[1].split("additionalCompilerArguments:", 1)[0])
+    assert len(line) == 1, f"WebGL define list found {len(line)} times"
+    notes = []
+    if "SHIFTJAM_GAMEPIX" not in line[0].split(";"):
+        head, tail = p.split("scriptingDefineSymbols:", 1)
+        tail = tail.replace("    WebGL: " + line[0], "    WebGL: " + line[0] + ";SHIFTJAM_GAMEPIX", 1)
+        p = head + "scriptingDefineSymbols:" + tail
+        notes.append("SHIFTJAM_GAMEPIX added to the WebGL defines")
+    else:
+        notes.append("SHIFTJAM_GAMEPIX already there")
+    if re.search(r"(?m)^  companyName: Hyphysaurus Games\r?$", p):
+        notes.append("company name already Hyphysaurus Games")
+    else:
+        p = re.sub(r"(?m)^(  companyName: )[^\r\n]*", r"\g<1>Hyphysaurus Games", p, count=1)
+        notes.append("company name -> Hyphysaurus Games")
+    write(PS, p)
+    print("11. GamePix: " + "; ".join(notes))
+else:
+    print("11. GamePix: no plugin in the copy (Assets/Plugins/GamePix): nothing done")
+
+
+# 12. The Mountain Backdrop's stone without its normal map (D-0401)
+STONE = "Assets/_Game/Art/Garden/Terrain/Backdrop_Stone.terrainlayer"
+t = read(STONE)
+n = re.findall(r"(?m)^  m_NormalMapTexture: \{[^}]*\}\r?$", t)
+assert len(n) == 1, f"{STONE}: m_NormalMapTexture found {len(n)} times"
+if "fileID: 0}" in n[0]:
+    print("12. Backdrop_Stone: no normal map already")
+else:
+    write(STONE, re.sub(r"(?m)^(  m_NormalMapTexture: )\{[^}]*\}", r"\g<1>{fileID: 0}", t, count=1))
+    print("12. Backdrop_Stone: normal map removed")
+
+
+# 13. GamePix's plugin only with SHIFTJAM_GAMEPIX (D-0402)
+import json
+for rel in ["Assets/Plugins/GamePix/GamePix.asmdef", "Assets/Plugins/GamePix/Editor/GamePix.Editor.asmdef"]:
+    if not os.path.isfile(J(rel)):
+        print(f"13. {rel}: not in the copy"); continue
+    a = json.loads(read(rel))
+    if "SHIFTJAM_GAMEPIX" in a.get("defineConstraints", []):
+        print(f"13. {os.path.basename(rel)}: already only with SHIFTJAM_GAMEPIX"); continue
+    a.setdefault("defineConstraints", []).append("SHIFTJAM_GAMEPIX")
+    write(rel, json.dumps(a, indent=4) + "\n")
+    print(f"13. {os.path.basename(rel)}: now only with SHIFTJAM_GAMEPIX")

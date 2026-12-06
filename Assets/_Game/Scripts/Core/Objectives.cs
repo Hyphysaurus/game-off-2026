@@ -186,8 +186,10 @@ namespace ShiftJam
                 // D-0357, his "star collection isnt showing the named title of the star": the star's own name is the big line
                 // and the count the small one over it (the name was the small line, easy to miss after the ride-along)
                 string count = Format(_set.starToast, _starCount, StarTotal);
-                if (_set.starToastTitle && !string.IsNullOrWhiteSpace(star.title)) Toasts.Show(star.title, ToastKind.Got, count);
-                else Toasts.Show(count, ToastKind.Got);
+                // D-0406: the star toast (SHINY! in block letters, the name, the room's stars as pips); it falls back to
+                // the plain gold toast of these same words.
+                bool named = _set.starToastTitle && !string.IsNullOrWhiteSpace(star.title);
+                Toasts.Star(StarNewsFor(i), named ? star.title : count, named ? count : null);
                 UiAudio.Play(_set.starSound);
             }
             if (StarsRefill()) RefillLocalCharge();   // D-0261: off by default
@@ -204,6 +206,23 @@ namespace ShiftJam
         }
 
         public static int StarCount { get { Ensure(); return _starCount; } }
+        /// <summary>D-0406: the star toast's numbers for star <paramref name="i"/> (just earned): its room's stars held of
+        /// the room's (rooms matched ignoring capitals and spaces at the ends).</summary>
+        private static StarNews StarNewsFor(int i)
+        {
+            ObjectiveStar star = _set.stars[i];
+            var news = new StarNews { title = star.title ?? "", held = _starCount, total = StarTotal };
+            string room = (star.room ?? "").Trim();
+            if (room.Length == 0) return news;
+            for (int k = 0; k < _set.stars.Length; k++)
+            {
+                if (!string.Equals((_set.stars[k].room ?? "").Trim(), room, System.StringComparison.OrdinalIgnoreCase)) continue;
+                news.roomTotal++;
+                if (_starHeld[k]) news.roomHeld++;
+            }
+            return news;
+        }
+
         public static int StarTotal { get { Ensure(); return _set.stars != null ? _set.stars.Length : 0; } }
 
         // ------------------------------------------------------------------------------------------------ helpers others use

@@ -112,6 +112,11 @@ namespace ShiftJam
         [Range(0f, 1f)] public float voiceVolume = 0.7f;
         [Range(0f, 1f), Tooltip("The music dips to this share while it plays. 1 = no dip.")] public float musicDuck = 0.35f;
 
+        [Header("The star toast (D-0406: while play goes on, Keep Playing)")]
+        [Tooltip("The gold star's toast: the big word in block letters, the star's name, its room's stars as pips and the count. Off (or no pixel look, or block letters not baked): the plain gold toast.")]
+        public bool starToastOn = true;
+        [Tooltip("The star toast's big word, in block letters.")] public string starToastWord = "SHINY!";
+
         [Header("The card (his pixel kit; the words are ObjectiveSet's Star Toast)")]
         [Tooltip("Shows STAR COLLECTED!, the earned star title, and the star count.")]
         public bool cardOn = true;

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e5e07da9a9d949b2af41c87a8ef92, type: 3}
+  m_Name: BlockLetters
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BlockLetters
+  bigCardOn: 1
+  font: {fileID: 11400000, guid: ad8cbdba57a2eef4585ccf7a8177e954, type: 2}
+  letterPixels: 24
+  depth: 4
+  gap: 1
+  face: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
+  top: {r: 0.8117647, g: 0.7647059, b: 0.9490196, a: 1}
+  sideNear: {r: 0.69803923, g: 0.3019608, b: 1, a: 1}
+  sideFar: {r: 0.28627452, g: 0.13725491, b: 0.5764706, a: 1}
+  ink: {r: 0.039215688, g: 0.03137255, b: 0.07058824, a: 1}

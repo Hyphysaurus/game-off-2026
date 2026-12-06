@@ -51,6 +51,12 @@ namespace ShiftJam
         // words and padding.
         private const float PixPadX = 20f, PixPadY = 16f, PixIconGap = 16f, PixLabelGap = 6f, PixMaxText = 560f, PixCount = 40f, PixBadge = 36f;
         private const float PixSayPadX = 26f, PixTail = 14f, PixQuietAlpha = 0.72f, PixCardPadX = 48f, PixCardPadY = 20f;
+        // D-0406: block letters, canvas pixels to a letter pixel: 4 on the big card (the frames' line), 2 on the star toast.
+        // The star toast's rows: the gap between them, the room pips' size and gap (canvas pixels to an icon pixel, pixels).
+        private const int CardBlockPixels = 4, StarBlockPixels = 2, PipScale = 2;
+        private const float StarRowGap = 8f, PipGap = 4f;
+        // D-0407: the new star colouring in its slot: wait after the card lands, the fill's length, the bump after it.
+        private const float PipFillDelay = 0.15f, PipFillSeconds = 0.45f, PipBumpSeconds = 0.22f, PipBump = 0.3f;
         private static readonly Color SayInk = new Color32(0x24, 0x11, 0x3D, 0xff);   // his mockup's words on cream
         private bool _pixel;
         private PixelKit _kit;   // its speech card settings (26 Nov: larger, bolder, lower)
@@ -98,6 +104,8 @@ namespace ShiftJam
             public RectTransform tail;
             public bool quiet;
             public TextAnimator_TMP anim2;   // the heavier look's second drawing of the line (26 Nov), typed in step with anim
+            public RectTransform pip;        // D-0406: the star toast's newest room pip (D-0407: its grey slot colours in)
+            public Image pipFill;            // D-0407: the gold star over that slot, filled from the bottom row by row
         }
 
         /// <summary>A line the toy will say once its wait is over (SayStyle.delay).</summary>
@@ -130,6 +138,7 @@ namespace ShiftJam
             public ToastKind kind;
             public SayStyle style;
             public float asked;
+            public StarNews star;   // D-0406: a gold star's toast (null for any other)
         }
         private readonly List<Queued> _queue = new List<Queued>();
         private float _nextAt;
@@ -162,7 +171,7 @@ namespace ShiftJam
             return _instance;
         }
 
-        public void Add(string text, ToastKind kind, string title, bool essential = false, string topic = null)
+        public void Add(string text, ToastKind kind, string title, bool essential = false, string topic = null, StarNews star = null)
         {
             text ??= ""; title ??= ""; topic ??= "";
             float now = Time.unscaledTime;
@@ -189,10 +198,10 @@ namespace ShiftJam
                     if (c.kind == kind && c.text == text && c.title == title && now < c.until - OutSeconds) { Bump(c, look, text, now); return; }
                 foreach (var q in _queue)
                     if (!q.say && q.kind == kind && q.text == text && q.title == title) return;
-                _queue.Add(new Queued { say = false, text = text, title = title, topic = topic, kind = kind, asked = now, essential = essential || kind == ToastKind.Got });
+                _queue.Add(new Queued { say = false, text = text, title = title, topic = topic, kind = kind, asked = now, essential = essential || kind == ToastKind.Got, star = star });
                 return;
             }
-            Show(text, kind, title, topic);
+            Show(text, kind, title, topic, star);
         }
 
         /// <summary>D-0300: a running count is over (the bedroom gate opened): its line still waiting is dropped, and its
@@ -217,7 +226,7 @@ namespace ShiftJam
         }
 
         /// <summary>A toast card now (the queue's turn came, or pacing is off).</summary>
-        private void Show(string text, ToastKind kind, string title, string topic = "")
+        private void Show(string text, ToastKind kind, string title, string topic = "", StarNews star = null)
         {
             float now = Time.unscaledTime;
             var look = LookOf(kind);
@@ -232,7 +241,9 @@ namespace ShiftJam
                     return;
                 }
             if (_cards.Count >= MaxShown) LeaveEarly(now);
-            var card = _pixel ? MakePixel(text, kind, title, look) : Make(text, kind, title, look);
+            var card = !_pixel ? Make(text, kind, title, look)
+                     : star != null && StarToastReady ? MakeStarPixel(star, text, title)
+                     : MakePixel(text, kind, title, look);
             card.born = now; card.until = now + Life(look, text);
             card.topic = topic ?? "";
             card.tilt = _pixel ? 0f : (_made++ % 2 == 0 ? -1.4f : 1f);
@@ -277,7 +288,7 @@ namespace ShiftJam
             for (int i = _queue.Count - 1; i >= 0; i--)
                 if (!_queue[i].say && !_queue[i].essential && now - _queue[i].asked > pace.dropAfter) _queue.RemoveAt(i);
             if (_queue.Count == 0 || paused || now < _nextAt) return;
-            if (pace.holdForShiny && StarGot.Playing) return;
+            if (pace.holdForShiny && StarGot.TakesScreen) return;   // D-0407: not while the star only rides along (its toast is due now)
             int showing = 0;
             foreach (var c in _cards) if (now < c.until - OutSeconds) showing++;
             if (showing >= Mathf.Max(1, pace.mostOnScreen)) return;
@@ -285,7 +296,7 @@ namespace ShiftJam
             Queued next = _queue[0];
             _queue.RemoveAt(0);
             if (next.say) MakeSay(next.text, next.style, next.title);
-            else Show(next.text, next.kind, next.title, next.topic);
+            else Show(next.text, next.kind, next.title, next.topic, next.star);
             _nextAt = now + (next.say && _queue.Count > 0 && _queue[0].say ? pace.sayGap : pace.gap);
         }
 
@@ -310,7 +321,7 @@ namespace ShiftJam
 
         private void Update()
         {
-            bool hidden = PauseMenu.IsOpen || TitleMenu.IsOpen || Opening.Playing || StarGot.Playing || KeyHelp.IsOpen || StickerChart.IsOpen;
+            bool hidden = PauseMenu.IsOpen || TitleMenu.IsOpen || Opening.Playing || StarGot.TakesScreen || KeyHelp.IsOpen || StickerChart.IsOpen;   // D-0407
             _group.alpha = hidden ? 0f : 1f;
             float now = Time.unscaledTime, dt = Time.unscaledDeltaTime;
             bool paused = hidden;
@@ -370,6 +381,19 @@ namespace ShiftJam
                 if (_pixel) at = new Vector2(Mathf.Round(at.x), Mathf.Round(at.y));   // whole pixels: the frames stay sharp
                 c.rt.anchoredPosition = at;
                 c.rt.localScale = Vector3.one * bump;
+                if (c.pip != null && c.pipFill != null)
+                {
+                    // D-0407 (his "show the greyed out star slot RECEIVE or COLOR IN the newly acquired star"): once the card
+                    // has landed, the grey slot fills with gold from the bottom, one icon row at a time (whole pixels), then
+                    // the star gives a little bump.
+                    float tf = (now - c.born - InSeconds - PipFillDelay) / PipFillSeconds;
+                    float rows = Mathf.Max(1f, c.pipFill.sprite != null ? c.pipFill.sprite.rect.height : 16f);
+                    c.pipFill.fillAmount = Mathf.Floor(Mathf.Clamp01(tf) * rows) / rows;
+                    float tb = (tf - 1f) * PipFillSeconds / PipBumpSeconds;
+                    float pipBump = tb <= 0f || tb >= 1f ? 1f : 1f + PipBump * Mathf.Sin(tb * Mathf.PI);
+                    c.pip.localScale = Vector3.one * pipBump;
+                    if (tb >= 1f) { c.pipFill.fillAmount = 1f; c.pip.localScale = Vector3.one; c.pip = null; c.pipFill = null; }
+                }
                 c.rt.localRotation = Quaternion.Euler(0f, 0f, c.tilt);
                 if (low) yLow += c.height + c.below + Gap;
                 else y += c.height + c.below + Gap + (_pixel ? 0f : Shadow);
@@ -430,8 +454,10 @@ namespace ShiftJam
         /// (96: twelve screen pixels to a font pixel), not tilted.</summary>
         private void AddCardPixel(string text, Color fill)
         {
+            // D-0406: in block letters when baked (BlockLetters > Big Card On): one letter pixel to 4 screen pixels.
+            bool blocks = BlockLetters.ForBigCard;
             var probeRt = Rect("Probe", _root, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
-            var probe = PixelKit.Text(probeRt, (int)CardLetters, Ink, true, TextAlignmentOptions.Center);
+            var probe = blocks ? BlockLetters.Text(probeRt, CardBlockPixels, TextAlignmentOptions.Center) : PixelKit.Text(probeRt, (int)CardLetters, Ink, true, TextAlignmentOptions.Center);
             Vector2 size = probe.GetPreferredValues(text, CardWidest, 0f);
             Destroy(probeRt.gameObject);
             float w = Mathf.Ceil(Mathf.Min(size.x, CardWidest)) + PixCardPadX * 2f, h = Mathf.Ceil(size.y) + PixCardPadY * 2f;
@@ -440,7 +466,7 @@ namespace ShiftJam
             var group = rt.gameObject.AddComponent<CanvasGroup>(); group.alpha = 0f;
             PixelKit.Panel(Rect("Frame", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero), PixelKit.Ink, fill);
             var wordsRt = Rect("Words", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
-            var words = PixelKit.Text(wordsRt, (int)CardLetters, Ink, true, TextAlignmentOptions.Center);
+            var words = blocks ? BlockLetters.Text(wordsRt, CardBlockPixels, TextAlignmentOptions.Center) : PixelKit.Text(wordsRt, (int)CardLetters, Ink, true, TextAlignmentOptions.Center);
             TextFx.Set(TextFx.On(words), words, TextFx.Bounced(text));
 
             float now = Time.unscaledTime;
@@ -575,6 +601,106 @@ namespace ShiftJam
             card.height = rt.sizeDelta.y;
 
             card.count = PixelKit.Text(Rect("Count", rt, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-PixPadX, 0f), new Vector2(48f, 32f)), PixelKit.Body, edge, true, TextAlignmentOptions.MidlineRight);
+            return card;
+        }
+
+        /// <summary>D-0406: the star toast can be drawn: StarGot > Star Toast On and the block letters baked.</summary>
+        private static bool StarToastReady => StarGotSettings.Load().starToastOn && BlockLetters.Font != null;
+
+        /// <summary>D-0406 (his "check for the SHINY toast on the stars... lets update it or upgrade it"): a gold star's own
+        /// toast, in the gold reward frame at the top like the others: the star icon at the left; beside it the big word
+        /// (StarGot > Star Toast Word, SHINY!) in block letters, bouncing in; the star's name; then a row of its room's stars
+        /// (held gold, the rest locked; the one just earned pops in as the card lands) and the count, "3 / 24". A star that
+        /// names no room shows the count alone. <paramref name="text"/> and <paramref name="title"/> are the plain toast's
+        /// words (kept for the log and the x-count check).</summary>
+        private Card MakeStarPixel(StarNews star, string text, string title)
+        {
+            var card = new Card { text = text, title = title, kind = ToastKind.Got };
+            StarGotSettings s = StarGotSettings.Load();
+            var rt = Rect("StarToast", _root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(100f, 100f));
+            card.rt = rt;
+            card.group = rt.gameObject.AddComponent<CanvasGroup>(); card.group.alpha = 0f;
+            PixelKit.Panel(Rect("Frame", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero), PixelKit.Frame.Reward);
+
+            Vector2 left = new Vector2(0f, 0.5f);
+            var iconRt = Rect("Icon", rt, left, left, left, new Vector2(PixPadX, 0f), Vector2.zero);
+            Image icon = PixelKit.Icon(iconRt, IconSet.Star, 3);
+            Vector2 iconSize = icon.enabled ? iconRt.sizeDelta : Vector2.zero;
+            float textX = PixPadX + iconSize.x + (icon.enabled ? PixIconGap : 0f);
+            var textBox = Rect("Words", rt, left, left, left, new Vector2(textX, 0f), new Vector2(PixMaxText, 10f));
+
+            // The big word, in block letters.
+            string wordText = string.IsNullOrWhiteSpace(s.starToastWord) ? "SHINY!" : s.starToastWord.Trim();
+            // D-0408 (his "make sure the text is always centered"): every row is centred in the words' column.
+            var word = BlockLetters.Text(Rect("Word", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), StarBlockPixels, TextAlignmentOptions.Top);
+            Vector2 wordSize = word.GetPreferredValues(wordText, PixMaxText, 0f);
+            TextFx.Set(TextFx.On(word), word, TextFx.Bounced(wordText));
+
+            // The star's name.
+            TextMeshProUGUI name = null;
+            Vector2 nameSize = Vector2.zero;
+            if (!string.IsNullOrWhiteSpace(star.title))
+            {
+                name = PixelKit.Text(Rect("Name", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero), PixelKit.Big, PixelKit.Cream, true, TextAlignmentOptions.Top);
+                name.textWrappingMode = TextWrappingModes.Normal;
+                name.text = star.title;
+                nameSize = name.GetPreferredValues(star.title, PixMaxText, 0f);
+            }
+
+            // The room's stars, then the count.
+            var row = Rect("Stars", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+            float x = 0f, rowH = 0f;
+            for (int k = 0; k < star.roomTotal; k++)
+            {
+                var pipRt = Rect("Pip", row, left, left, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+                bool fresh = k == star.roomHeld - 1;   // the star just earned: its slot starts grey and colours in (D-0407)
+                Image pip = PixelKit.Icon(pipRt, k < star.roomHeld && !fresh ? IconSet.Star : IconSet.StarLocked, PipScale);
+                if (!pip.enabled) { Destroy(pipRt.gameObject); continue; }
+                Vector2 size = pipRt.sizeDelta;
+                pipRt.anchoredPosition = new Vector2(x + size.x * 0.5f, 0f);   // centred pivot: the bump grows from its middle
+                if (fresh)
+                {
+                    var fillRt = Rect("Fill", pipRt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+                    Image fill = PixelKit.Icon(fillRt, IconSet.Star, PipScale);
+                    if (fill.enabled)
+                    {
+                        Stretch(fillRt);
+                        fill.type = Image.Type.Filled;
+                        fill.fillMethod = Image.FillMethod.Vertical;
+                        fill.fillOrigin = (int)Image.OriginVertical.Bottom;
+                        fill.fillAmount = 0f;
+                        card.pip = pipRt; card.pipFill = fill;
+                    }
+                    else Destroy(fillRt.gameObject);
+                }
+                x += size.x + PipGap;
+                rowH = Mathf.Max(rowH, size.y);
+            }
+            if (x > 0f) x += PipGap * 2f;
+            var count = PixelKit.Text(Rect("Count", row, left, left, left, new Vector2(x, 0f), new Vector2(160f, 24f)), PixelKit.Body, PixelKit.Lilac, true, TextAlignmentOptions.MidlineLeft);
+            count.text = star.total > 0 ? star.held + " / " + star.total : star.held.ToString();
+            Vector2 countSize = count.GetPreferredValues(count.text, 160f, 0f);
+            count.rectTransform.sizeDelta = new Vector2(Mathf.Ceil(countSize.x) + 2f, Mathf.Ceil(countSize.y));
+            rowH = Mathf.Max(rowH, Mathf.Ceil(countSize.y));
+            float rowW = x + Mathf.Ceil(countSize.x) + 2f;
+
+            float wordH = Mathf.Ceil(wordSize.y), nameH = Mathf.Ceil(nameSize.y);
+            float textW = Mathf.Ceil(Mathf.Min(Mathf.Max(Mathf.Max(wordSize.x, nameSize.x), rowW) + 2f, PixMaxText));
+            float yAt = 0f;
+            Pin(word.rectTransform, yAt, wordH); yAt += wordH + StarRowGap;
+            if (name != null) { Pin(name.rectTransform, yAt, nameH); yAt += nameH + StarRowGap; }
+            Pin(row, yAt, rowH); yAt += rowH;
+            // The pips and count are laid out from the row's left: shift them so the row sits in the middle (whole pixels).
+            float rowShift = Mathf.Round(Mathf.Max(0f, textW - rowW) * 0.5f);
+            foreach (RectTransform child in row) child.anchoredPosition += new Vector2(rowShift, 0f);
+            textBox.sizeDelta = new Vector2(textW, yAt);
+
+            float w = textX + textW + PixPadX;
+            float h = Mathf.Max(iconSize.y, yAt) + PixPadY * 2f;
+            rt.sizeDelta = new Vector2(Mathf.Round(w), Mathf.Round(h));
+            card.height = rt.sizeDelta.y;
+            // Bump (the x-count of a repeat) needs a count line; a star never repeats, so it stays empty and out of sight.
+            card.count = PixelKit.Text(Rect("Repeat", rt, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-PixPadX, 0f), new Vector2(48f, 32f)), PixelKit.Body, PixelKit.Gold, true, TextAlignmentOptions.MidlineRight);
             return card;
         }
 

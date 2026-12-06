@@ -38,7 +38,7 @@ namespace ShiftJam
         {
             if (_charge == null || !_charge.HasHud || _input == null || !_input.isActiveAndEnabled ||
                 _interactor == null || _interactor.Shifter == null || _interactor.Shifter.Shifting ||
-                Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing || GameFlow.ShowingCard || ToastHud.Reading ||
+                Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen || GameFlow.ShowingCard || ToastHud.Reading ||
                 TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen ||
                 Time.timeScale <= 0f || (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson))
             { Hide(); return; }

@@ -6,6 +6,14 @@ namespace ShiftJam
     /// a speech sticker with a tail, its words typed out (<see cref="Toasts.Say"/>).</summary>
     public enum ToastKind { Tip, Got, Refused, Warning, Core, Say }
 
+    /// <summary>D-0406: a gold star just earned, for the star toast (<see cref="Toasts.Star"/>): its name, the stars held of
+    /// all, and its room's stars held of the room's (0 of 0 when the star names no room).</summary>
+    public sealed class StarNews
+    {
+        public string title = "";
+        public int held, total, roomHeld, roomTotal;
+    }
+
     /// <summary>
     /// How a line the toy says is shown (D-0213): how fast its letters type, the beat after a full stop, how long it stays
     /// once typed, how long it waits before it drops in, one word that wobbles (and the Text Animator effect that does it)
@@ -52,6 +60,15 @@ namespace ShiftJam
             if (Application.isBatchMode) return;   // batch runs draw nothing
             if (kind == ToastKind.Say) { Say(text, SayStyle.Default, title); return; }
             ToastHud.Get().Add(text, kind, title, false, topic);
+        }
+
+        /// <summary>D-0406: a gold star earned: the star toast (SHINY! in block letters, the star's name, its room's stars as
+        /// pips, the count) when the pixel look, the block letters and StarGot > Star Toast On allow; otherwise the plain
+        /// gold toast of <paramref name="text"/> under <paramref name="title"/>, as before.</summary>
+        public static void Star(StarNews news, string text, string title)
+        {
+            if (Application.isBatchMode || news == null) return;
+            ToastHud.Get().Add(text, ToastKind.Got, title, true, null, news);
         }
 
         /// <summary>D-0300: the running count <paramref name="topic"/> is over: its waiting line is dropped and its line up

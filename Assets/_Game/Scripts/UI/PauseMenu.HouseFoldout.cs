@@ -41,7 +41,7 @@ namespace ShiftJam
         private bool CanReadFoldout()
         {
             if (!HouseAtlasDiscovery.SoloSession || HouseCarry.Arriving || (MapRoom.All.Count == 0 && !HouseAtlasCatalog.SupportsScene(SceneManager.GetActiveScene().name)) || !HouseMapState.Owned ||
-                GameFlow.ShowingCard || Opening.Playing || StarGot.Playing || StickerChart.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen) return false;
+                GameFlow.ShowingCard || Opening.Playing || StarGot.TakesScreen || StickerChart.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen) return false;
             if (IsOpen) return _input != null && _inputWasOn;
             var player = GameObject.Find("Player");
             return player != null && player.TryGetComponent(out PlayerInput input) && input.isActiveAndEnabled;

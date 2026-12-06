@@ -64,7 +64,7 @@ namespace ShiftJam
             _next = Time.unscaledTime + 0.25f;
             bool ready = !waitForBedroomGate || (bedroom != null && bedroom.IsOpen);
             if (!ready) { if (_open) SetOpen(false); return; }
-            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.Playing || ToastHud.Busy ||
+            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen || ToastHud.Busy ||
                 TitleMenu.IsOpen || PauseMenu.IsOpen || Time.timeScale <= 0f) return;
             if (!_open) SetOpen(true);
             foreach (var rig in ShoulderCamera.All)

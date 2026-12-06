@@ -10,7 +10,7 @@ namespace ShiftJam
 
         public static bool Owned => SaveGame.Seen(SaveGame.Slot, MapKey);
         public static bool ActiveGameplay => Application.isPlaying && Time.timeScale > 0f && !NetSession.InParty &&
-            !GameFlow.ShowingCard && !TitleMenu.IsOpen && !PauseMenu.IsOpen && !Opening.Playing && !StarGot.Playing &&
+            !GameFlow.ShowingCard && !TitleMenu.IsOpen && !PauseMenu.IsOpen && !Opening.Playing && !StarGot.TakesScreen &&
             !StickerChart.IsOpen && !KeyHelp.IsOpen && !DebugConsole.IsOpen && GameMode.Current != GameMode.Mode.Build;
 
         /// <summary>Records the find once in this slot. Clearing a slot also clears the map.</summary>

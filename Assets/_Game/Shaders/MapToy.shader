@@ -2,6 +2,10 @@
 // every room reads the same whatever its lamps are doing. Everything above Cut (a world height) is not drawn: the
 // ceilings and the tops of the walls come off, and a cut piece (Cap = 1) shows its inside in one flat colour. A piece
 // drawn whole (Cap = 0) has its back faces lit like its front ones: a sheet of paper has two sides.
+// D-0403: front faces and back faces are two passes. The back faces (a cut wall's inside) are drawn pushed back in depth
+// (Offset), so where one lies flush with another piece's front face (a window sill or frame set into a wall, at the cut)
+// the front face always wins: before, the two tied in depth and showed as dark flickering stripes (z-fighting).
+// URP draws both passes for Graphics.RenderMesh: UniversalForward and SRPDefaultUnlit are both in its opaque pass.
 Shader "ShiftJam/MapToy"
 {
     Properties
@@ -17,54 +21,78 @@ Shader "ShiftJam/MapToy"
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+        CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
+            half4 _BaseColor;
+            float _MapCut;
+            half4 _MapTint;
+            half4 _MapInside;
+            half _MapAlphaCut;
+            half _MapCap;
+        CBUFFER_END
+
+        struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
+        struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 normalWS : TEXCOORD1; float3 positionWS : TEXCOORD2; };
+
+        Varyings vert(Attributes input)
+        {
+            Varyings output;
+            float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+            output.positionWS = positionWS;
+            output.positionCS = TransformWorldToHClip(positionWS);
+            output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+            output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+            return output;
+        }
+
+        /// The piece's colour under the fixed light, `normal` facing the camera; clipped above the cut and by alpha.
+        half3 Shade(Varyings input, half3 normal)
+        {
+            clip(_MapCut - input.positionWS.y);
+            half4 colour = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
+            clip(colour.a - _MapAlphaCut);
+            half lit = saturate(dot(normal, normalize(half3(0.35, 0.85, -0.4))));
+            return colour.rgb * lerp(0.56, 1.06, lit);
+        }
+
+        half4 fragFront(Varyings input) : SV_Target
+        {
+            return half4(Shade(input, normalize(input.normalWS)) * _MapTint.rgb, 1);
+        }
+
+        half4 fragBack(Varyings input) : SV_Target
+        {
+            half3 shaded = Shade(input, -normalize(input.normalWS));
+            return half4(lerp(shaded, _MapInside.rgb, _MapCap) * _MapTint.rgb, 1);
+        }
+        ENDHLSL
+
         Pass
         {
             Name "MapToy"
             Tags { "LightMode" = "UniversalForward" }
-            Cull Off
+            Cull Back
 
             HLSLPROGRAM
             #pragma vertex vert
-            #pragma fragment frag
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #pragma fragment fragFront
+            ENDHLSL
+        }
 
-            TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
-            CBUFFER_START(UnityPerMaterial)
-                float4 _BaseMap_ST;
-                half4 _BaseColor;
-                float _MapCut;
-                half4 _MapTint;
-                half4 _MapInside;
-                half _MapAlphaCut;
-                half _MapCap;
-            CBUFFER_END
+        Pass
+        {
+            Name "MapToyBack"
+            Tags { "LightMode" = "SRPDefaultUnlit" }
+            Cull Front
+            Offset 1, 4
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 normalWS : TEXCOORD1; float3 positionWS : TEXCOORD2; };
-
-            Varyings vert(Attributes input)
-            {
-                Varyings output;
-                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
-                output.positionWS = positionWS;
-                output.positionCS = TransformWorldToHClip(positionWS);
-                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
-                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                return output;
-            }
-
-            half4 frag(Varyings input, FRONT_FACE_TYPE face : FRONT_FACE_SEMANTIC) : SV_Target
-            {
-                clip(_MapCut - input.positionWS.y);
-                half4 colour = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
-                clip(colour.a - _MapAlphaCut);
-                half3 normal = normalize(input.normalWS);
-                normal = IS_FRONT_VFACE(face, normal, -normal);
-                half lit = saturate(dot(normal, normalize(half3(0.35, 0.85, -0.4))));
-                half3 shaded = colour.rgb * lerp(0.56, 1.06, lit);
-                half3 back = lerp(shaded, _MapInside.rgb, _MapCap);
-                return half4(IS_FRONT_VFACE(face, shaded, back) * _MapTint.rgb, 1);
-            }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragBack
             ENDHLSL
         }
     }

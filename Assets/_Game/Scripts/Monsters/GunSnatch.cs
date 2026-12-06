@@ -274,7 +274,7 @@ namespace ShiftJam
         /// <summary>Nothing else holds the screen. <paramref name="atGun"/> (D-0362): a toast on screen does not wait it.</summary>
         private bool ReadyForMoment(bool atGun = false)
         {
-            if (_waitingPlayer == null || _waitingPlayer.Shifting || Opening.Playing || StarGot.Playing ||
+            if (_waitingPlayer == null || _waitingPlayer.Shifting || Opening.Playing || StarGot.TakesScreen ||
                 TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen ||
                 GameFlow.ShowingCard || Time.timeScale <= 0f || (ToastHud.Busy && !atGun) || ShiftMoments.Realizing) return false;
             if (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson) return false;

@@ -1001,6 +1001,7 @@ MonoBehaviour:
   shifter: {fileID: 0}
   toyDistance: 50
   buildReach: 2.5
+  maxDistance: 300
 --- !u!114 &1079840292510641356
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -110,6 +110,7 @@ namespace ShiftJam
         private void Update()
         {
             if (CreditsRoll.Blocking) return;   // the credits take Esc / B themselves (from Options)
+            if (AdBreaks.Showing) return;       // D-0400: Back to Title's ad break is under way; the menu waits with it
             var k = Keyboard.current; var pad = Gamepad.current;
             bool press = (k != null && k.escapeKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame);
             if (_foldoutOpen) { ReadFoldout(k, pad, press); return; }
@@ -205,6 +206,7 @@ namespace ShiftJam
 
         private void Resume()
         {
+            if (AdBreaks.Showing) return;   // D-0400
             if (_chartPage) { StickerChart.ClosePage(); _chartPage = false; }
             _root.SetActive(false);
             HideModel();
@@ -217,7 +219,7 @@ namespace ShiftJam
 
         private bool CanRecover() => !NetSession.Online && Driving.Vehicle == null && _input != null
             && _input.TryGetComponent(out Respawn spawn) && !spawn.Busy
-            && !Opening.Playing && !StarGot.Playing && !HouseCarry.Arriving;
+            && !Opening.Playing && !StarGot.TakesScreen && !HouseCarry.Arriving;
 
         private void ReturnToCheckpoint()
         {
@@ -254,12 +256,16 @@ namespace ShiftJam
         private void BackToTitle()
         {
             if (NetSession.Online) { IsOpen = false; _root.SetActive(false); HideModel(); if (_prompts != null) _prompts.Hide(); NetSession.Leave(); return; }   // leave the party, then the title (D-0111)
-            Time.timeScale = 1f;
-            AudioListener.pause = false;
-            GameMode.ResetQuietly();
+            if (AdBreaks.Showing) return;   // D-0400: the ad break first (the game stays paused under the menu), then the title
             var active = SceneManager.GetActiveScene();
-            if (active.name == CourseScene) SceneManager.LoadScene(active.buildIndex);
-            else SceneManager.LoadScene(CourseScene);
+            int index = active.buildIndex; bool here = active.name == CourseScene;
+            AdBreaks.Between(() =>
+            {
+                Time.timeScale = 1f;
+                AudioListener.pause = false;
+                GameMode.ResetQuietly();
+                if (here) SceneManager.LoadScene(index); else SceneManager.LoadScene(CourseScene);
+            });
         }
 
         private static void Quit()
@@ -472,7 +478,7 @@ namespace ShiftJam
                 var canvas = _modelCanvas.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 55;
                 var scaler = _modelCanvas.AddComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 1f;
                 _heading = MenuKit.Text("Heading", _modelCanvas.transform, "<b>PAUSED</b>", 72, new Vector2(0.5f, 0.5f), new Vector2(900, 100));
-                _hint = MenuKit.Text("Hint", _modelCanvas.transform, "", 20, new Vector2(0.5f, 0.5f), new Vector2(1500, 30));
+                _hint = MenuKit.Text("Hint", _modelCanvas.transform, "", 20, new Vector2(0.5f, 0.5f), new Vector2(1500, 30)); HintRotator.On(_hint);   // D-0405: one tip at a time
                 _hint.alpha = 0.6f;
                 _modelCanvas.SetActive(false);
             }

@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 6 Dec 2026 18:0x — Branch `post-jam`: GamePix v32 .gpx ready (D-0412): the v31 upload hung at "Starting the game" on a sound made at run time
+- **Cause:** GamePix's player swaps in its own web audio, which throws on clips made by code (`JS_Sound_Load_PCM is not implemented`); ours (car engine, wind, skid, thump, drift cues, skittles' clack) are now baked .wav files on every platform. The GamePix build refuses to run if one comes back.
+- **His upload:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v32\Hyphysaurus_Games_SHIFTBOX_32.gpx` (user name scrubbed, shader scan 0; never the `.bak`). Untick Multiplayer on the GamePix page.
+- **His check in GamePix's preview:** reaches the title and plays; music plays (8 streamed tracks through GamePix's audio); a car's engine hum loops; skittles clack.
+- **Versions:** Windows v31 · web (itch) v31 · GamePix v32. itch/Windows get the baked sounds at their next update.
 ## 6 Dec 2026 15:03 — Branch `post-jam`: v31 LIVE on BOTH itch channels (Windows #2621100, html5 #2620942) with the D-0410 performance pass; GamePix v31 .gpx ready for his upload (D-0411)
 - **Versions (6 Dec):** Windows v31 · web v31 · GamePix v31 (built, not uploaded). Windows jumped from v27 (the jam build) on his call, during voting; the devlog entry at the top of docs/DEVLOG.md names what changed and points at v27's commit `c0bf78a`: HE posts it on itch.
 - **GamePix upload (his):** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v31\Hyphysaurus_Games_SHIFTBOX_31.gpx` (user name scrubbed; never the `.bak`).

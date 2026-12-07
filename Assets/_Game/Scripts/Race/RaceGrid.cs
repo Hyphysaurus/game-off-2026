@@ -80,8 +80,6 @@ namespace ShiftJam
             if (Current == this) Current = null;
         }
 
-        private void OnDestroy() { if (_madeChime != null) Destroy(_madeChime); }
-
         /// <summary>A race can be sent off now: the player sits in a drivable car, the road and the line are there, at
         /// least one rival can start, the optional grid reach is satisfied, and no field is being counted down or run.</summary>
         public bool CanStart

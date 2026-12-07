@@ -3,15 +3,19 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// Sounds made from numbers at run time, so driving has an engine hum, a wind, a tyre skid and a landing thump without
-    /// any audio file: filtered noise for the two loops (their ends are blended so they repeat without a click) and a falling
-    /// low tone with a puff of noise for the thump. DrivingSound makes each once, when first needed, and frees them.
-    /// The numbers below shape the sounds themselves (they are the "recording"); how loud and at what pitch they play
-    /// is DrivingFeelSettings.
+    /// Sounds made from numbers: an engine hum, a wind, a tyre skid, a landing thump, the drift cues and the skittles' wood
+    /// clack: filtered noise for the loops (their ends are blended so they repeat without a click), falling tones and short
+    /// resonances for the hits. The numbers below shape the sounds themselves (they are the "recording"); how loud and at
+    /// what pitch they play is the callers' settings.
+    /// D-0412: they are no longer turned into clips at run time. GamePix's player replaces Unity's web audio with its own,
+    /// which cannot take a clip made from samples ("JS_Sound_Load_PCM is not implemented") and stopped the game before its
+    /// first frame. Shift Jam > Audio > Bake Generated Sounds (ProceduralClipsBake) writes each one from this code to a
+    /// .wav in Resources/GeneratedAudio, and the game loads those on every platform. Change a number here, then bake again.
+    /// The clips are shared assets: never Destroy one.
     /// </summary>
     public static class ProceduralClips
     {
-        private const int Rate = 22050;             // samples a second: plenty for noise and a thump, half the memory
+        internal const int Rate = 22050;             // samples a second: plenty for noise and a thump, half the memory
         private const float Peak = 0.9f;            // every clip is scaled so its loudest sample is this
 
         // wind: a thin, steady rush of air. The first version kept the low band (140 to 900 Hz) and swelled slowly, which
@@ -41,12 +45,52 @@ namespace ShiftJam
             (0.5f, 0.35f),   // half the firing rate: the lope that makes it an engine and not a tone
             (1f, 1f), (1.5f, 0.22f), (2f, 0.6f), (3f, 0.4f), (4f, 0.26f), (5f, 0.15f), (6f, 0.1f), (8f, 0.05f),
         };
-        private static AudioClip _engine;
+        /// <summary>The folder under Resources the baked clips live in.</summary>
+        internal const string Folder = "GeneratedAudio";
 
-        /// <summary>A one-second loop of a small engine humming, shared by every car (made once, kept).</summary>
-        public static AudioClip Engine()
+        /// <summary>Every generated sound: its file name and the code that makes its samples (mono, Rate a second).</summary>
+        internal static readonly (string name, System.Func<float[]> make)[] All =
         {
-            if (_engine != null) return _engine;
+            ("Engine", EngineSamples), ("Wind", WindSamples), ("Skid", SkidSamples), ("Thump", ThumpSamples),
+            ("DriftCharge", DriftChargeSamples), ("Chime", ChimeSamples), ("Tick", TickSamples), ("WoodClack", WoodClackSamples),
+        };
+
+        private static readonly System.Collections.Generic.Dictionary<string, AudioClip> Loaded =
+            new System.Collections.Generic.Dictionary<string, AudioClip>();
+
+        /// <summary>A one-second loop of a small engine humming, shared by every car.</summary>
+        public static AudioClip Engine() => Baked("Engine");
+        /// <summary>A two-second loop of rushing air.</summary>
+        public static AudioClip Wind() => Baked("Wind");
+        /// <summary>A one-second loop of tyres scrubbing sideways.</summary>
+        public static AudioClip Skid() => Baked("Skid");
+        /// <summary>A short low thud for a landing.</summary>
+        public static AudioClip Thump() => Baked("Thump");
+        /// <summary>A one-second loop of soft spark crackle: a drift charging.</summary>
+        public static AudioClip DriftCharge() => Baked("DriftCharge");
+        /// <summary>A short bell: a drift level banked.</summary>
+        public static AudioClip Chime() => Baked("Chime");
+        /// <summary>A tiny soft blip: a drift could start here.</summary>
+        public static AudioClip Tick() => Baked("Tick");
+        /// <summary>A dry wooden clack: skittles hit.</summary>
+        public static AudioClip WoodClack() => Baked("WoodClack");
+
+        /// <summary>The baked clip <paramref name="name"/>, loaded once and shared; null (and one error) if it was never baked.</summary>
+        private static AudioClip Baked(string name)
+        {
+            if (Loaded.TryGetValue(name, out var clip)) return clip;
+            clip = Resources.Load<AudioClip>(Folder + "/" + name);
+            if (clip == null)
+                Debug.LogError($"[ProceduralClips] Resources/{Folder}/{name} is missing: run Shift Jam > Audio > Bake Generated Sounds.");
+            Loaded[name] = clip;
+            return clip;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => Loaded.Clear();
+
+        private static float[] EngineSamples()
+        {
             int n = Rate;   // one second
             var data = new float[n];
             float total = 0f; foreach (var part in EngineParts) total += part.level;
@@ -66,12 +110,10 @@ namespace ShiftJam
             var rumble = Loop(raw, n, blend);
             float most = 1e-6f; for (int i = 0; i < n; i++) most = Mathf.Max(most, Mathf.Abs(rumble[i]));
             for (int i = 0; i < n; i++) data[i] += EngineRumble * rumble[i] / most;
-            _engine = Clip("Engine (generated)", data);
-            return _engine;
+            return Normalized(data);
         }
 
-        /// <summary>A two-second loop of rushing air.</summary>
-        public static AudioClip Wind()
+        private static float[] WindSamples()
         {
             int n = Mathf.RoundToInt(WindSeconds * Rate), blend = Mathf.RoundToInt(WindBlend * Rate);
             var raw = new float[n + blend];
@@ -90,11 +132,10 @@ namespace ShiftJam
                 float turn = 2f * Mathf.PI * i / n;   // whole cycles per loop, so the swell loops too
                 data[i] *= 1f - WindGust + WindGust * (0.6f * Mathf.Sin(turn) + 0.4f * Mathf.Sin(3f * turn + 1.3f));
             }
-            return Clip("Wind (generated)", data);
+            return Normalized(data);
         }
 
-        /// <summary>A one-second loop of tyres scrubbing sideways.</summary>
-        public static AudioClip Skid()
+        private static float[] SkidSamples()
         {
             int n = Mathf.RoundToInt(SkidSeconds * Rate), blend = Mathf.RoundToInt(SkidBlend * Rate);
             var raw = new float[n + blend];
@@ -112,11 +153,10 @@ namespace ShiftJam
             var data = Loop(raw, n, blend);
             for (int i = 0; i < n; i++)
                 data[i] *= 1f - SkidFlutter + SkidFlutter * Mathf.Sin(2f * Mathf.PI * SkidFlutterPerLoop * i / n);
-            return Clip("Skid (generated)", data);
+            return Normalized(data);
         }
 
-        /// <summary>A short low thud for a landing.</summary>
-        public static AudioClip Thump()
+        private static float[] ThumpSamples()
         {
             int n = Mathf.RoundToInt(ThumpSeconds * Rate), tail = Rate / 100;   // the last hundredth fades to nothing
             var data = new float[n];
@@ -131,7 +171,7 @@ namespace ShiftJam
                 if (i >= n - tail) v *= (float)(n - 1 - i) / tail;
                 data[i] = v;
             }
-            return Clip("Thump (generated)", data);
+            return Normalized(data);
         }
 
         // drift cues (D-0058): a soft spark crackle for a charging slide (D-0058b: it was a whirr, his "siren"), a
@@ -139,9 +179,9 @@ namespace ShiftJam
         private const float ChimeSeconds = 0.6f, ChimeTone = 1318.5f, ChimeDecay = 7f;   // E6, ringing out
         private const float TickSeconds = 0.07f, TickTone = 2200f, TickDecay = 60f;
 
-        /// <summary>A one-second loop of soft spark crackle (D-0058b, replacing a whirr he heard as a siren): sparse tiny
-        /// clicks of bright noise, each dying in a few milliseconds, at uneven gaps. No tone, so pitch changes do not wail.</summary>
-        public static AudioClip DriftCharge()
+        /// <summary>Soft spark crackle (D-0058b, replacing a whirr he heard as a siren): sparse tiny clicks of bright
+        /// noise, each dying in a few milliseconds, at uneven gaps. No tone, so pitch changes do not wail.</summary>
+        private static float[] DriftChargeSamples()
         {
             int n = Rate;
             var data = new float[n];
@@ -160,11 +200,10 @@ namespace ShiftJam
                     data[at + k] += (white - low) * loud * Mathf.Exp(-6f * k / length);   // the noise above ~3 kHz, dying
                 }
             }
-            return Clip("Drift crackle (generated)", data);
+            return Normalized(data);
         }
 
-        /// <summary>A short bell: a drift level banked.</summary>
-        public static AudioClip Chime()
+        private static float[] ChimeSamples()
         {
             int n = Mathf.RoundToInt(ChimeSeconds * Rate), tail = Rate / 100;
             var data = new float[n];
@@ -177,11 +216,10 @@ namespace ShiftJam
                 if (i >= n - tail) v *= (float)(n - 1 - i) / tail;
                 data[i] = v;
             }
-            return Clip("Drift chime (generated)", data);
+            return Normalized(data);
         }
 
-        /// <summary>A tiny soft blip: a drift could start here.</summary>
-        public static AudioClip Tick()
+        private static float[] TickSamples()
         {
             int n = Mathf.RoundToInt(TickSeconds * Rate), tail = Rate / 200;
             var data = new float[n];
@@ -192,7 +230,36 @@ namespace ShiftJam
                 if (i >= n - tail) v *= (float)(n - 1 - i) / tail;
                 data[i] = v;
             }
-            return Clip("Drift tick (generated)", data);
+            return Normalized(data);
+        }
+
+        /// <summary>Several short, unevenly spaced resonances and a dry attack: wood (the skittles' clack; moved here from
+        /// HouseSkittlesImpactAudio, D-0412). Not normalised: its level is set by the gains below.</summary>
+        private static float[] WoodClackSamples()
+        {
+            const int noiseSeed = 19;
+            const float seconds = 0.09f, attackSeconds = 0.0008f, tailSeconds = 0.008f;
+            const float bodyHz = 710f, edgeHz = 1310f, ringHz = 2390f;
+            const float bodyDecay = 62f, edgeDecay = 94f, ringDecay = 135f, noiseDecay = 220f;
+            const float bodyGain = 0.44f, edgeGain = 0.25f, ringGain = 0.15f, noiseGain = 0.16f;
+            const float radiansPerTurn = 2f * Mathf.PI;
+            var samples = new float[Mathf.RoundToInt(seconds * Rate)];
+            var random = new System.Random(noiseSeed);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float t = (float)i / Rate;
+                float remaining = (float)(samples.Length - 1 - i) / Rate;
+                float attack = Mathf.Clamp01(t / attackSeconds);
+                float tail = Mathf.Clamp01(remaining / tailSeconds);
+                float phase = radiansPerTurn * t;
+                float noise = (float)(random.NextDouble() * 2d - 1d);
+                samples[i] = attack * tail * (
+                    bodyGain * Mathf.Sin(phase * bodyHz) * Mathf.Exp(-bodyDecay * t) +
+                    edgeGain * Mathf.Sin(phase * edgeHz) * Mathf.Exp(-edgeDecay * t) +
+                    ringGain * Mathf.Sin(phase * ringHz) * Mathf.Exp(-ringDecay * t) +
+                    noiseGain * noise * Mathf.Exp(-noiseDecay * t));
+            }
+            return samples;
         }
 
         /// <summary>The smoothing step of a simple low-pass filter that starts cutting at <paramref name="hz"/>.</summary>
@@ -212,15 +279,14 @@ namespace ShiftJam
             return data;
         }
 
-        private static AudioClip Clip(string name, float[] data)
+        /// <summary><paramref name="data"/> scaled so its loudest sample is Peak.</summary>
+        private static float[] Normalized(float[] data)
         {
             float most = 1e-6f;
             for (int i = 0; i < data.Length; i++) most = Mathf.Max(most, Mathf.Abs(data[i]));
             float gain = Peak / most;
             for (int i = 0; i < data.Length; i++) data[i] *= gain;
-            var clip = AudioClip.Create(name, data.Length, 1, Rate, false);
-            clip.SetData(data, 0);
-            return clip;
+            return data;
         }
     }
 }

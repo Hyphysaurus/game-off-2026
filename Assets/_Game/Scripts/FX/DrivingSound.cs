@@ -15,7 +15,7 @@ namespace ShiftJam
 
         private DrivingFeelSettings _settings;
         private AudioSource _wind, _skid, _shots;
-        private AudioClip _madeWind, _madeSkid, _madeThump;   // generated here, so freed here
+        private AudioClip _madeWind, _madeSkid, _madeThump;   // baked, shared clips (D-0412): never destroyed
         private uint _seed = 0x51ED270Bu;
 
         /// <summary>Hands over the tuning and makes the three sources (silent until needed).</summary>
@@ -55,13 +55,6 @@ namespace ShiftJam
             }
             _shots.pitch = 1f + (Next() * 2f - 1f) * _settings.landPitchSpread;
             _shots.PlayOneShot(clip, Mathf.Clamp01(_settings.landVolume * strength));
-        }
-
-        private void OnDestroy()
-        {
-            if (_madeWind != null) Destroy(_madeWind);
-            if (_madeSkid != null) Destroy(_madeSkid);
-            if (_madeThump != null) Destroy(_madeThump);
         }
 
         /// <summary>Eases a loop's volume toward <paramref name="volume"/>; starts it when it has to sound (making its clip

@@ -6468,3 +6468,18 @@
     by its cyan outline), store text, and an email to Massimo (GamePix) asking sizes, desktop-only, WebGL 2 / size,
     unused netcode, ad spots, updates. In `D:\Videos\Shift Jam\gamepix-2026-12-06`.
   - Not seen in play: D-0410's effect on either build.
+- **D-0412 (6 Dec 2026, branch `post-jam`) Generated sounds are baked to files: GamePix's player cannot play a clip made at
+  run time.** His GamePix upload of v31 stopped at "Starting the game ..." (Loaded, never Game start). Its SDK log held
+  `Uncaught Error: JS_Sound_Load_PCM is not implemented` (mainReady false). GamePix's loader (sdk.js 115.0.0, read
+  6 Dec) replaces Unity's web audio with its own: `loadSoundPCM` only throws, and `loadSound` plays only clips its packer
+  named ("@arl:" key), through its own engine (`setLoopPoints` empty). Unity calls JS_Sound_Load_PCM for a clip made by
+  code: ProceduralClips (engine, wind, skid, thump, drift crackle, chime, tick) and the skittles' wood clack.
+  - Shift Jam > Audio > Bake Generated Sounds (`Debug/ProceduralClipsBake.cs`, batch `ProceduralClipsBake.Batch`) writes
+    the 8 sounds from the same code to 16-bit mono 22050 Hz .wav in `Resources/GeneratedAudio` (PCM, decompress on load,
+    no overrides). ProceduralClips.X() now loads those (shared, cached; an error if missing) on every platform; the
+    clack moved into ProceduralClips. Callers no longer Destroy the clips (shared assets).
+  - WebBuild.BuildGamePix refuses to build while any `_Game/Scripts` line (not a comment) makes a clip at run time.
+  - Checked: headless bake in the main project (0 compile errors; FastScriptReload's welcome dialog throws in batch,
+    unrelated); the files: peaks 0.9 (clack 0.757, as made), lengths as coded, loop seams continuous. Synced to the web
+    copy; GamePix v32 built from it. Not seen in play (sound unheard on any build). Risks left for his GamePix preview:
+    streamed music (8 tracks) and the engine loop through GamePix's own audio.

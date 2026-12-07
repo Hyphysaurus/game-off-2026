@@ -69,9 +69,7 @@ namespace ShiftJam
         internal void Dispose()
         {
             Reset();
-            if (_source != null) Object.Destroy(_source);
-            if (_clack != null) Object.Destroy(_clack);
-            if (_thump != null) Object.Destroy(_thump);
+            if (_source != null) Object.Destroy(_source);   // the clips are shared baked assets (D-0412): kept
         }
 
         private void EnsureVoice()
@@ -85,40 +83,8 @@ namespace ShiftJam
             _source.rolloffMode = AudioRolloffMode.Linear;
             _source.minDistance = SourceMinDistance;
             _source.maxDistance = SourceMaxDistance;
-            _clack = MakeWoodClack();
+            _clack = ProceduralClips.WoodClack();
             _thump = ProceduralClips.Thump();
-        }
-
-        // Several short, unevenly spaced resonances and a dry attack sound like wood, without an imported asset.
-        private static AudioClip MakeWoodClack()
-        {
-            const int sampleRate = 22050;
-            const int noiseSeed = 19;
-            const float seconds = 0.09f, attackSeconds = 0.0008f, tailSeconds = 0.008f;
-            const float bodyHz = 710f, edgeHz = 1310f, ringHz = 2390f;
-            const float bodyDecay = 62f, edgeDecay = 94f, ringDecay = 135f, noiseDecay = 220f;
-            const float bodyGain = 0.44f, edgeGain = 0.25f, ringGain = 0.15f, noiseGain = 0.16f;
-            const float radiansPerTurn = 2f * Mathf.PI;
-            var samples = new float[Mathf.RoundToInt(seconds * sampleRate)];
-            var random = new System.Random(noiseSeed);
-            for (int i = 0; i < samples.Length; i++)
-            {
-                float t = (float)i / sampleRate;
-                float remaining = (float)(samples.Length - 1 - i) / sampleRate;
-                float attack = Mathf.Clamp01(t / attackSeconds);
-                float tail = Mathf.Clamp01(remaining / tailSeconds);
-                float phase = radiansPerTurn * t;
-                float noise = (float)(random.NextDouble() * 2d - 1d);
-                samples[i] = attack * tail * (
-                    bodyGain * Mathf.Sin(phase * bodyHz) * Mathf.Exp(-bodyDecay * t) +
-                    edgeGain * Mathf.Sin(phase * edgeHz) * Mathf.Exp(-edgeDecay * t) +
-                    ringGain * Mathf.Sin(phase * ringHz) * Mathf.Exp(-ringDecay * t) +
-                    noiseGain * noise * Mathf.Exp(-noiseDecay * t));
-            }
-
-            var clip = AudioClip.Create("Skittles wood clack (generated)", samples.Length, 1, sampleRate, false);
-            clip.SetData(samples, 0);
-            return clip;
         }
     }
 }

@@ -116,7 +116,6 @@ namespace ShiftJam
 
         private void OnDestroy()
         {
-            if (_madeChime != null) Destroy(_madeChime);
             if (_driving != null) Destroy(_driving);
         }
 

@@ -250,9 +250,6 @@ namespace ShiftJam
 
         private void OnDestroy()
         {
-            if (_madeCharge != null) Destroy(_madeCharge);
-            if (_madeChime != null) Destroy(_madeChime);
-            if (_madeTick != null) Destroy(_madeTick);
             if (_ownsMaterial && _material != null) Destroy(_material);
             if (_dot != null) Destroy(_dot);
         }

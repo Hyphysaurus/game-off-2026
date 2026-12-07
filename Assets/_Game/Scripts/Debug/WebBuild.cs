@@ -70,6 +70,29 @@ namespace ShiftJam
         /// project's, as risks this game never ran with: High managed code stripping (the game and its kits find types by
         /// reflection) and full vertex compression (positions too). D-0398's no-instancing stripper runs as in Build.
         /// </summary>
+        /// <summary>D-0412: GamePix's player has its own web audio that throws on a clip made from samples at run time
+        /// ("JS_Sound_Load_PCM is not implemented"): the v31 upload stopped before its first frame. This refuses the GamePix
+        /// build while any game script still makes one; bake the sound instead (see ProceduralClips).</summary>
+        private static bool NoClipsMadeAtRunTime()
+        {
+            string call = "AudioClip" + ".Create(";   // split, so this line does not match itself
+            var found = new List<string>();
+            foreach (string file in Directory.GetFiles("Assets/_Game/Scripts", "*.cs", SearchOption.AllDirectories))
+            {
+                string[] lines = File.ReadAllLines(file);
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string line = lines[i].TrimStart();
+                    if (!line.StartsWith("//") && line.Contains(call)) found.Add($"{file.Replace('\\', '/')}:{i + 1}");
+                }
+            }
+            if (found.Count == 0) return true;
+            Debug.LogError("[WebBuild] GamePix build refused: these lines make an audio clip at run time, which GamePix's " +
+                           "player cannot play (it stops the game at start). Bake the sound instead (ProceduralClips):\n  " +
+                           string.Join("\n  ", found));
+            return false;
+        }
+
         public static bool BuildGamePix(string imports)
         {
             const BindingFlags Static = BindingFlags.Public | BindingFlags.Static;
@@ -90,6 +113,7 @@ namespace ShiftJam
                 Debug.LogError($"[WebBuild] The GamePix plugin does not fit this Unity: Emscripten {pluginEmsdk} (plugin) vs {editorEmsdk} (editor).");
                 return false;
             }
+            if (!NoClipsMadeAtRunTime()) return false;
 
             ManagedStrippingLevel stripping = PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.WebGL);
             var settings = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);

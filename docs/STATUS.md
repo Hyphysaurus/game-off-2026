@@ -1,4 +1,8 @@
 # STATUS — Shift Jam
+## 6 Dec 2026 19:xx — Branch `post-jam`: GamePix v33 .gpx ready (D-0413): 3D sounds fade by distance under GamePix
+- v32 played in his GamePix preview (D-0412 held), but core and night-light hums played everywhere at full volume (GamePix's audio ignores 3D position). v33 fades every 3D sound by distance in script (GamePix build only) and logs looping sounds to the browser console (F12) every 5 s.
+- **His upload:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v33\Hyphysaurus_Games_SHIFTBOX_33.gpx` (user name scrubbed, shader scan 0).
+- **Versions:** Windows v31 · web (itch) v31 · GamePix v33.
 ## 6 Dec 2026 18:0x — Branch `post-jam`: GamePix v32 .gpx ready (D-0412): the v31 upload hung at "Starting the game" on a sound made at run time
 - **Cause:** GamePix's player swaps in its own web audio, which throws on clips made by code (`JS_Sound_Load_PCM is not implemented`); ours (car engine, wind, skid, thump, drift cues, skittles' clack) are now baked .wav files on every platform. The GamePix build refuses to run if one comes back.
 - **His upload:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v32\Hyphysaurus_Games_SHIFTBOX_32.gpx` (user name scrubbed, shader scan 0; never the `.bak`). Untick Multiplayer on the GamePix page.

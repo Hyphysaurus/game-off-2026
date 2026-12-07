@@ -6483,3 +6483,16 @@
     unrelated); the files: peaks 0.9 (clack 0.757, as made), lengths as coded, loop seams continuous. Synced to the web
     copy; GamePix v32 built from it. Not seen in play (sound unheard on any build). Risks left for his GamePix preview:
     streamed music (8 tracks) and the engine loop through GamePix's own audio.
+- **D-0413 (6 Dec 2026, branch `post-jam`) GamePix build: 3D sounds fade by distance in script.** His v32 preview
+  started and played (D-0412 held), but a looping "ethereal" sound with a wandering pitch played everywhere; he named
+  the night-light or core hums. GamePix's audio layer has an empty `changePosition(){}` (sdk.js 115.0.0), so a 3D
+  source plays at its full volume wherever the listener is: every sleeping core's hum (random start points) and every
+  night-light hum (pitch follows its fill) at once.
+  - `FX/GamePixSpatialFade.cs`, compiled only with SHIFTJAM_GAMEPIX: installs itself after the first scene; each
+    LateUpdate (execution order 10000) sets every 3D source's volume to its script's volume times Unity's own rolloff
+    gain (linear / logarithmic / custom, min..max distance) from the active AudioListener, blended by spatialBlend. A
+    volume differing from the last one it wrote is taken as the script's new base. No panning (their layer has none).
+    Logs the looping sounds playing (clip, volume, set volume, distance, reach, pitch) to the console every 5 s.
+  - Known approximation: scripts that ease their volume from the current value (MoveTowards) settle somewhat quieter
+    than meant near the edge of reach; silent beyond it, as intended.
+  - Checked: GamePix v33 built (compile with the define happens only in the web copy). itch and Windows unaffected.

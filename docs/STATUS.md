@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 6 Dec 2026 — Branch `post-jam`: GamePix v34 .gpx ready (D-0414): ambience stereo again, Volume option + ended sounds + staggered core hums under GamePix
+- v33 console list: 3D fade works; the swirling sound = the house ambience folded to mono by webpatch (3 loops, now stereo; the itch web build has the same fold until its next update). GamePix also ignores the master volume, never notices a sound end, drops start points: handled in GamePixSpatialFade / ShiftOrb.
+- **His upload:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v34\Hyphysaurus_Games_SHIFTBOX_34.gpx` (scrubbed, shader scan 0, the 3 loops checked stereo in the build data).
+- **His v34 preview checklist:** title ambience smooth; Volume 0% silences all; Esc menu open/close (anything restart, carry on, stutter?); piano keys play different notes; ~10 min of play (sounds keep working); one console block (F12, filter GamePixSpatialFade).
+- **Versions:** Windows v31 · web (itch) v31 · GamePix v34.
 ## 6 Dec 2026 19:xx — Branch `post-jam`: GamePix v33 .gpx ready (D-0413): 3D sounds fade by distance under GamePix
 - v32 played in his GamePix preview (D-0412 held), but core and night-light hums played everywhere at full volume (GamePix's audio ignores 3D position). v33 fades every 3D sound by distance in script (GamePix build only) and logs looping sounds to the browser console (F12) every 5 s.
 - **His upload:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v33\Hyphysaurus_Games_SHIFTBOX_33.gpx` (user name scrubbed, shader scan 0).

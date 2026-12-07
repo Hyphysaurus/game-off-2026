@@ -6496,3 +6496,23 @@
   - Known approximation: scripts that ease their volume from the current value (MoveTowards) settle somewhat quieter
     than meant near the edge of reach; silent beyond it, as intended.
   - Checked: GamePix v33 built (compile with the define happens only in the web copy). itch and Windows unaffected.
+- **D-0414 (6 Dec 2026, branch `post-jam`) GamePix v34: ambience stays stereo; the Volume option, ended sounds and the
+  cores' staggered hums put back under GamePix's player.** His v33 console list showed every 3D sound faded (D-0413
+  worked) and one flat loop at 0.60 that the Volume option did not touch: CourseAudio's "Ambience" bed,
+  `Room_Ambience_Loop_v2`. He heard it swirl, its pitch and speed seeming to wander.
+  - Cause 1, ours: webpatch step 6 (D-0398) folded long non-music sounds to mono in the web copy. Only 3 wavs were
+    caught, all wide stereo beds (left/right correlation: Room_Ambience_Loop_v2 0.22, wind loop 0.04,
+    Room_Ambience_Loop_v1 0.58); summed, v2's level swung 0.58..0.88 of its stereo level every 0.1 s. The fold is
+    gone from webpatch.py and the 3 metas in the copy are back to the main project's (stereo, Normalize on). The itch
+    web build (v28..v31) has the same fold, so it gets this at its next update.
+  - Cause 2, GamePix: AudioListener.volume (the Options Volume) does not reach their player; the streamed music still
+    plays through Unity's own audio and follows it. Read from their sdk.js as well: a sound's end is never noticed (a
+    channel is "playing" until stopped; its end callback is stored, never called), a start point is dropped
+    (`play` ignores the offset), the pitch is reset to 1 when a sound starts.
+  - GamePixSpatialFade now also multiplies every non-streamed source by AudioListener.volume, stops a non-looping
+    source once it has played its clip's length (at its pitch, + 0.25 s; the clock waits while the listener is paused),
+    and its 5 s console report adds the master volume, listener pause, sources playing and ended sounds stopped.
+  - ShiftOrb (GamePix only): the sleeping hum starts after a random wait (PlayDelayed, up to its length) instead of at
+    a random point, kept by its own started flag since a delayed start reads as not playing there.
+  - Left to his v34 preview: pitch on start (the piano keys' notes), the pause menu's resume, a 10-minute run.
+  - Email to Massimo gains the audio questions (D:\Videos\Shift Jam\gamepix-2026-12-06\email-massimo.txt, item 7).

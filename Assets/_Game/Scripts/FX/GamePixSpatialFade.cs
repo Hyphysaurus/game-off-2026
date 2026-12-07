@@ -6,29 +6,41 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// D-0413, GamePix build only. GamePix's player swaps in its own web audio, and its 3D placement does nothing
-    /// (`changePosition(){}` in their sdk.js 115.0.0): every 3D sound played at full volume wherever the listener was, so
-    /// every sleeping core's hum and every night-light's hum in the house played at once (his v32 preview). This puts the
-    /// distance back by hand: each frame, every 3D source's volume becomes the volume its script set times the gain Unity's
-    /// own rolloff (linear, logarithmic or custom, between its min and max distance) gives at its distance from the listener,
-    /// blended by its spatial blend. A script that sets a volume is seen (the volume is no longer the one this wrote) and
-    /// becomes the new base. No left/right: their player has no panning to drive.
-    /// Every 5 s it logs the looping sounds playing (clip, volume, gain, pitch, distance) to the browser console (F12).
+    /// GamePix build only. GamePix's player swaps Unity's web audio for its own (sdk.js 115.0.0, read 6 Dec 2026), which
+    /// leaves out three things the game relies on; this puts them back by hand, once a frame, after every other script.
+    /// <list type="bullet">
+    /// <item>D-0413: 3D placement does nothing (`changePosition(){}`): every 3D sound played at full volume wherever the
+    /// listener was. Each 3D source's volume is multiplied by the gain Unity's own rolloff (linear, logarithmic or custom,
+    /// between its min and max distance) gives at its distance from the listener, blended by its spatial blend. No
+    /// left/right: their player has no panning to drive.</item>
+    /// <item>D-0414: the master volume (AudioListener.volume, the Options Volume) does not reach it: every source but the
+    /// streamed music (which still plays through Unity's own audio and follows it) is multiplied by it.</item>
+    /// <item>D-0414: it never notices a sound end (a channel counts as playing until it is stopped; the end callback is
+    /// never called), so a sound started with Play() stays "playing" for good and keeps its voice. A non-looping source
+    /// is stopped once it has played its clip's length (at its pitch; the clock waits while the listener is paused and
+    /// the source is paused with it).</item>
+    /// </list>
+    /// A script that sets a volume is seen (the volume is no longer the one this wrote) and becomes the new base.
+    /// Every 5 s it logs what is playing to the browser console (F12, filter "GamePixSpatialFade").
     /// </summary>
     [DefaultExecutionOrder(10000)]   // after every script that sets a volume this frame
     public sealed class GamePixSpatialFade : MonoBehaviour
     {
         private const float RescanSeconds = 0.5f;
         private const float ReportSeconds = 5f;
+        private const float EndSlackSeconds = 0.25f;   // past the clip's length before a "playing" sound counts as ended
         private const int ReportMost = 12;
 
         private struct Fade { public float baseVolume, applied; }
 
         private readonly Dictionary<AudioSource, Fade> _fades = new Dictionary<AudioSource, Fade>();
+        private readonly Dictionary<AudioSource, float> _played = new Dictionary<AudioSource, float>();   // seconds of clip played
+        private readonly HashSet<AudioSource> _streamed = new HashSet<AudioSource>();   // has played a streamed clip: left alone
         private readonly List<AudioSource> _sources = new List<AudioSource>();
         private readonly List<AudioSource> _gone = new List<AudioSource>();
         private AudioListener _ears;
         private float _nextScan, _nextReport;
+        private int _ended;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -42,22 +54,41 @@ namespace ShiftJam
         {
             float now = Time.unscaledTime;
             if (now >= _nextScan || _ears == null || !_ears.isActiveAndEnabled) { Rescan(); _nextScan = now + RescanSeconds; }
-            if (_ears == null) return;
-            Vector3 ears = _ears.transform.position;
+            Vector3 ears = _ears != null ? _ears.transform.position : Vector3.zero;
+            float master = Mathf.Clamp01(AudioListener.volume);
+            bool held = AudioListener.pause;
+            float dt = Time.unscaledDeltaTime;
 
             for (int i = 0; i < _sources.Count; i++)
             {
                 AudioSource s = _sources[i];
-                if (s == null || s.spatialBlend <= 0f) continue;
+                if (s == null) continue;
+                AudioClip clip = s.clip;
+                if (clip != null && clip.loadType == AudioClipLoadType.Streaming) _streamed.Add(s);
+                if (_streamed.Contains(s)) continue;
+
                 if (!_fades.TryGetValue(s, out Fade f) || s.volume != f.applied) f.baseVolume = s.volume;   // a script set it
-                float gain = Mathf.Lerp(1f, Rolloff(s, Vector3.Distance(ears, s.transform.position)), s.spatialBlend);
-                f.applied = f.baseVolume * gain;
-                s.volume = f.applied;
+                float gain = master;
+                if (s.spatialBlend > 0f && _ears != null)
+                    gain *= Mathf.Lerp(1f, Rolloff(s, Vector3.Distance(ears, s.transform.position)), s.spatialBlend);
+                s.volume = f.baseVolume * gain;
                 f.applied = s.volume;   // as stored, so the next frame's comparison is exact
                 _fades[s] = f;
+
+                Ending(s, clip, held, dt);
             }
 
-            if (now >= _nextReport) { _nextReport = now + ReportSeconds; Report(ears); }
+            if (now >= _nextReport) { _nextReport = now + ReportSeconds; Report(ears, master, held); }
+        }
+
+        /// <summary>Stops a non-looping source that has played its whole clip: GamePix's player would call it playing for good.</summary>
+        private void Ending(AudioSource s, AudioClip clip, bool held, float dt)
+        {
+            if (!s.isPlaying || s.loop || clip == null || clip.length <= 0f) { _played.Remove(s); return; }
+            _played.TryGetValue(s, out float played);
+            if (!(held && !s.ignoreListenerPause)) played += dt * Mathf.Abs(s.pitch);
+            if (played >= clip.length + EndSlackSeconds) { s.Stop(); _played.Remove(s); _ended++; }
+            else _played[s] = played;
         }
 
         private void Rescan()
@@ -69,7 +100,7 @@ namespace ShiftJam
             _sources.AddRange(FindObjectsByType<AudioSource>(FindObjectsSortMode.None));
             _gone.Clear();
             foreach (AudioSource s in _fades.Keys) if (s == null) _gone.Add(s);
-            foreach (AudioSource s in _gone) _fades.Remove(s);
+            foreach (AudioSource s in _gone) { _fades.Remove(s); _played.Remove(s); _streamed.Remove(s); }
         }
 
         /// <summary>Unity's distance gain for <paramref name="s"/> at <paramref name="distance"/> metres.</summary>
@@ -89,20 +120,27 @@ namespace ShiftJam
             }
         }
 
-        private void Report(Vector3 ears)
+        private void Report(Vector3 ears, float master, bool held)
         {
-            var sb = new StringBuilder("[GamePixSpatialFade] looping sounds playing:");
+            int playing = 0;
+            foreach (AudioSource s in _sources) if (s != null && s.isPlaying) playing++;
+            var sb = new StringBuilder($"[GamePixSpatialFade] master volume {master:0.00}, listener paused {held}, " +
+                                       $"{playing} sources playing, {_ended} ended sounds stopped in the last {ReportSeconds:0} s. Looping:");
+            _ended = 0;
             int n = 0;
             foreach (AudioSource s in _sources)
             {
                 if (s == null || !s.isPlaying || !s.loop || n >= ReportMost) continue;
                 n++;
-                float d = Vector3.Distance(ears, s.transform.position);
                 _fades.TryGetValue(s, out Fade f);
                 sb.Append($"\n  {(s.clip != null ? s.clip.name : "(none)")} on {s.gameObject.name}: volume {s.volume:0.00}");
-                if (s.spatialBlend > 0f) sb.Append($" (set {f.baseVolume:0.00}), {d:0.0} m, reach {s.minDistance:0.#}-{s.maxDistance:0.#} m");
-                else sb.Append(" (2D)");
+                if (_streamed.Contains(s)) sb.Append(" (streamed, Unity's own audio)");
+                else sb.Append($" (set {f.baseVolume:0.00})");
+                if (s.spatialBlend > 0f)
+                    sb.Append($", {Vector3.Distance(ears, s.transform.position):0.0} m, reach {s.minDistance:0.#}-{s.maxDistance:0.#} m");
+                else sb.Append(", 2D");
                 sb.Append($", pitch {s.pitch:0.00}");
+                if (s.isPlaying && s.ignoreListenerPause) sb.Append(", plays through pause");
             }
             if (n == 0) sb.Append(" none");
             Debug.Log(sb.ToString());

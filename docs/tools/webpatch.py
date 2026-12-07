@@ -12,9 +12,8 @@ changes (through a temporary file, so a stopped run never leaves a half-written 
    drew the house broken (builds 5 and 6). The web keeps the project's QualitySettings untouched.
 5. (D-0398) REMOVED, 4 Dec: mesh compression Medium on the 2238 kit models came with a web build whose house looked
    broken (the floor stretched away, walls as slanted dark slabs); it was undone. Do not put it back untested.
-6. (D-0398) Sounds of 10 s or more: default quality at most 0.5; ambience (not music) mono, with Normalize off, since
-   Unity normalizes during the mono mixdown and the quiet room loops would come out loud. Music = a Music folder,
-   COZY ReSound's soundtrack. Unity 6000.3 refuses every WebGL audio override, so in the copy the defaults are the
+6. (D-0398) Sounds of 10 s or more: default quality at most 0.5. (They were also folded to mono until D-0414: the
+   wide stereo ambience beds swirled in one channel, so they stay stereo now.) Unity 6000.3 refuses every WebGL audio override, so in the copy the defaults are the
    web's settings. WAV only (the one long MP3, Gaia's underwater ambience, is left).
 7. (D-0398) SUSPENDED, 4 Dec, while builds 5-6 were broken: the compute shaders of MudBun and Lattice out of their
    Resources folders (WebGL2 has no compute shaders; no scene or prefab of the game uses either kit). Off until a
@@ -139,12 +138,8 @@ def wav_seconds(path):
                 fh.seek(size + (size % 2), 1)
 
 
-def is_music(rel):
-    return "/Music/" in rel or rel.startswith("Packages/com.distantlands.cozy.resound/")
-
-
 QUAL = re.compile(r"(?m)^(    quality: )([0-9.]+)(\r?)$")
-quality = mono = unread = 0
+quality = unread = 0
 for top in ("Assets", "Packages"):
     for dirpath, dirs, files in os.walk(J(top)):
         for f in files:
@@ -170,12 +165,10 @@ for top in ("Assets", "Packages"):
                 block = block[:q.start()] + q.group(1) + "0.5" + q.group(3) + block[q.end():]
                 quality += 1
             m = m[:ds.start()] + block + m[ds.end():]
-            if not is_music(rel) and re.search(r"(?m)^  forceToMono: 0\r?$", m):
-                m = re.sub(r"(?m)^(  forceToMono: )0(\r?)$", r"\g<1>1\g<2>", m, count=1)
-                m = re.sub(r"(?m)^(  normalize: )1(\r?)$", r"\g<1>0\g<2>", m, count=1)
-                mono += 1
+            # D-0414: no longer folded to mono. The long sounds this caught were wide stereo ambience beds (left/right
+            # correlation 0.04 to 0.58): summed to one channel they swirled and pulsed in the browser.
             write(rel, m)
-print(f"6. long sounds: {quality} at quality 0.5, {mono} ambience made mono (Normalize off), {unread} wav headers not readable")
+print(f"6. long sounds: {quality} at quality 0.5, {unread} wav headers not readable")
 
 # 7. (suspended, see the docstring)
 SUSPEND_COMPUTE = True

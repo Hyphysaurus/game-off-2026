@@ -84,6 +84,7 @@ namespace ShiftJam
         private bool _wantSleeping;               // told by the core: dormant and can still be woken
         private float _sleep, _breathPhase;       // 0 awake .. 1 asleep, eased; where in its breath it is
         private AudioSource _hum;
+        private bool _humOn;   // D-0414: started (GamePix's player reports a delayed start as not playing)
         private float _humSize = -1f;             // the viewer size the hum's reach was last set for
 
         private void Awake()
@@ -112,7 +113,8 @@ namespace ShiftJam
 
         private void OnDisable()
         {
-            if (_hum != null && _hum.isPlaying) _hum.Stop();
+            if (_hum != null && (_hum.isPlaying || _humOn)) _hum.Stop();
+            _humOn = false;
         }
 
         /// <summary>Who the orb stirs for, and how big they are (1 = the toy; the kid is 35). Without one it watches the camera on the screen (D-0276).</summary>
@@ -178,7 +180,8 @@ namespace ShiftJam
             if (sleepHum == null) return;
             if (_sleep <= 0f)
             {
-                if (_hum != null && _hum.isPlaying) _hum.Stop();
+                if (_hum != null && (_hum.isPlaying || _humOn)) _hum.Stop();
+            _humOn = false;
                 return;
             }
             if (_hum == null)
@@ -191,7 +194,7 @@ namespace ShiftJam
                 _hum.dopplerLevel = 0f;
                 _hum.priority = 200;                         // under the game's own sounds when voices run short
             }
-            if (_hum.clip != sleepHum) { _hum.Stop(); _hum.clip = sleepHum; }
+            if (_hum.clip != sleepHum) { _hum.Stop(); _humOn = false; _hum.clip = sleepHum; }
             if (!Mathf.Approximately(_humSize, _viewerSize))
             {
                 _humSize = _viewerSize;
@@ -200,11 +203,22 @@ namespace ShiftJam
                 _hum.minDistance = Mathf.Min(sleepHumNear * grow, _hum.maxDistance * 0.9f);
             }
             _hum.volume = sleepHumVolume * _sleep;
+#if SHIFTJAM_GAMEPIX
+            // D-0414: GamePix's player starts every sound from its beginning (it drops a start point), so the cores would
+            // hum in step: each starts after its own random wait instead.
+            if (!_humOn)
+            {
+                _humOn = true;
+                _hum.PlayDelayed(Random.Range(0f, sleepHum.length));
+            }
+#else
             if (!_hum.isPlaying)
             {
                 _hum.Play();
+                _humOn = true;
                 if (sleepHum.samples > 0) _hum.timeSamples = Random.Range(0, sleepHum.samples);   // cores in one room do not hum in step
             }
+#endif
         }
 
         /// <summary>0 when the viewer is out of range, 1 right beside the orb. The range grows with the viewer's size.</summary>

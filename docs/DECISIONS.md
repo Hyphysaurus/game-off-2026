@@ -6564,6 +6564,22 @@
     the list he approved: the paper blocks under the bed (a ring of 0.8-long pieces, no straight edge).
   - Next (his "recommended"): prop climb routes, one room at a time, starting with the bedroom (dresser drawers up to
     the bed), then the playroom bookshelf spines, then the kitchen with its course.
+- **D-0418 (7 Dec 2026 15:5x, branch `post-jam`) The ledge has its own animations.** His "we need shimmy left and shimmy
+  right as well as lift up or climb up animations" (the hang showed the rope's pose: hands together overhead); "proceed".
+  - **Clips:** Mixamo from the Asset Library (Synty/Animations/Mixamo_Locomotion): Braced Hang To Crouch, Left Shimmy,
+    Right Shimmy, copied to git-ignored `_Imports/Mixamo/Ledge` as humanoid; game clips in `_Imports/ShiftJam/LedgeClips`:
+    Ledge_Hang (the climb's first frame held), Ledge_Shimmy_Left/Right (loop), Ledge_Climb. None moves the body: turn
+    and start offset kept in the pose, travel and the climb's rise left to root motion, which is not applied.
+  - **States** LedgeHang, ShimmyLeft, ShimmyRight, LedgeClimb on both controllers (`Debug/LedgeAnimLander.cs`, menu
+    Shift Jam > Traversal > Land Ledge Animations; Build Player Port adds them too when the clips exist, and its state
+    count check now counts the cheer and these: it expected 15 and the controllers had 16 since D-0263).
+  - **LedgeGrip:** hang = LedgeHang; moving along = the shimmy for the body's own left/right, played at the move's
+    speed over the clip's measured pace (0.4x..2.5x), held 0.1 s after stopping; the hands' pin eases 60% off while
+    shimmying; Climb plays LedgeClimb timed to the size's climb; a climb ends in Locomotion. Without the states it
+    falls back to the rope's pose. The hang height (Hands High) and the palms' forward reach (Hands Forward) are
+    measured on the Male body by the lander into Resources/Ledge; climb defaults 0.9 s toy, 1.3 s life size (were
+    0.45 / 0.8, replaced only if untouched).
+
 - **D-0419 (7 Dec 2026 23:1x, branch `post-jam`) The house's outer brick is solid.** His "notice that theres no
   collision on some of the outdoor walls of the house" (screenshot: the toy half inside the brick from the garden);
   "proceed", headless (Unity closed).
@@ -6588,18 +6604,3 @@
     hallway's hop to the lawn (D-0390's known issues 1 and 3 closed, except across the drop's 8-wide opening, which no
     garden ray reaches).
 
-- **D-0418 (7 Dec 2026 15:5x, branch `post-jam`) The ledge has its own animations.** His "we need shimmy left and shimmy
-  right as well as lift up or climb up animations" (the hang showed the rope's pose: hands together overhead); "proceed".
-  - **Clips:** Mixamo from the Asset Library (Synty/Animations/Mixamo_Locomotion): Braced Hang To Crouch, Left Shimmy,
-    Right Shimmy, copied to git-ignored `_Imports/Mixamo/Ledge` as humanoid; game clips in `_Imports/ShiftJam/LedgeClips`:
-    Ledge_Hang (the climb's first frame held), Ledge_Shimmy_Left/Right (loop), Ledge_Climb. None moves the body: turn
-    and start offset kept in the pose, travel and the climb's rise left to root motion, which is not applied.
-  - **States** LedgeHang, ShimmyLeft, ShimmyRight, LedgeClimb on both controllers (`Debug/LedgeAnimLander.cs`, menu
-    Shift Jam > Traversal > Land Ledge Animations; Build Player Port adds them too when the clips exist, and its state
-    count check now counts the cheer and these: it expected 15 and the controllers had 16 since D-0263).
-  - **LedgeGrip:** hang = LedgeHang; moving along = the shimmy for the body's own left/right, played at the move's
-    speed over the clip's measured pace (0.4x..2.5x), held 0.1 s after stopping; the hands' pin eases 60% off while
-    shimmying; Climb plays LedgeClimb timed to the size's climb; a climb ends in Locomotion. Without the states it
-    falls back to the rope's pose. The hang height (Hands High) and the palms' forward reach (Hands Forward) are
-    measured on the Male body by the lander into Resources/Ledge; climb defaults 0.9 s toy, 1.3 s life size (were
-    0.45 / 0.8, replaced only if untouched).

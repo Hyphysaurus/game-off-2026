@@ -1,5 +1,5 @@
 # STATUS — Shift Jam
-## 7 Dec 2026 15:52 — Ledge animations: hang, shimmy left/right, climb (D-0418). NOT COMMITTED, LANDED 18:18 (headless)
+## 7 Dec 2026 15:52 — Ledge animations: hang, shimmy left/right, climb (D-0418). LANDED 18:18 (headless), COMMITTED a12776e (post-jam, not pushed)
 - 18:18 **Landed headless** (Unity closed; `LedgeAnimLander.RunBatch`, 72 s, exit 0): 3 Mixamo FBX copied in, 4 clips made, the 4 states on PlayerMale + PlayerFemale controllers, Resources/Ledge measured (palms 1.54 over the feet, 0.43 in front; climb clip 1.13 s, played 1.26x toy / 0.87x life size). No scene opened or saved. His 17:28 play ran before this, so it showed no clips.
 - Watch in his test: the shimmy clip covers only 0.23 a second; the toy shimmies at 2.2, which would need 9.4x, but playback is capped at 2.5x (`shimmyPlayback`), so expect hands/feet to slide along the edge. Fix if it reads badly: lower toy `shimmySpeed` or raise the cap.
 - The log's one exception is FastScriptReload's welcome dialog in batch mode (button text over 64 characters), not ours.
@@ -8,13 +8,13 @@
 - **HIS TEST:** hang on a book edge: the braced hang pose; move left/right: the shimmy each way at the speed you move; Space: the climb clip up over the top, standing after; both bodies (Male/Female).
 - The 14:05 entry's step (Land Grip Edges) still stands if not done.
 
-## 7 Dec 2026 14:05 — Grip edges glow; six more edges picked (D-0417). NOT COMMITTED, edges NOT re-landed
+## 7 Dec 2026 14:05 — Grip edges glow; six more edges picked (D-0417). COMMITTED a12776e
 - **Landed into his open editor** (out of Play; it recompiles when he clicks into Unity): the glow paint in `Room/GripEdge.cs`, its rules in `Data/LedgeSettings.cs`, `MapPiece.Show` settable, `LedgeGrip` sets the viewer size, `Debug/GripEdgeLander.cs` makes the glow material + six new picks. Both assemblies compiled OUTSIDE Unity with its own compiler (0 errors); not yet compiled in the editor.
 - **HIS STEP:** after the recompile, save Greybox if it says unsaved, then run **Shift Jam > Traversal > Land Grip Edges (D-0416)**: it makes `Resources/Ledge/GripGlow.mat` and re-lands all edges (10 + 6) and saves Greybox. Its report is in the Console.
 - **HIS TEST:** press Play: the warm stripe + drip on the veranda deck, the claw shelf header, the bookshelf books, the step book, the shuttle book, the fridge door, the window ramp, Ramp1; shift to life size: the toy edges dim to faint; tune under Resources/Ledge > The glow paint.
 - Dropped: the under-bed paper blocks (no straight edge). Next: bedroom prop climb route (dresser drawers to the bed), needs Unity closed or his go.
 
-## 7 Dec 2026 12:10 — Branch `post-jam`: movement batch step 1, the ledge survey (D-0416). NOT COMMITTED
+## 7 Dec 2026 12:10 — Branch `post-jam`: movement batch step 1, the ledge survey (D-0416). COMMITTED a12776e
 - His calls: ledges are MARKED, not every edge ("find the most suitable ones, and consider how this plays out in toy mode and life sized mode"); the big size is the ADULT at life size (D-0415, language only; code names stay).
 - New `Debug/LedgeSurvey.cs` (Shift Jam > Traversal > Survey Ledges; headless `ShiftJam.LedgeSurvey.RunBatch`, 103 s): writes `Logs/ledges/` (ledges.md, ledges.csv, a top-down picture per room). Nothing in the scene changes.
 - Bands: toy = a top 2.1 to 3.6 above the standing place (jump 2.0, body 1.8); life size = 73 to 127.

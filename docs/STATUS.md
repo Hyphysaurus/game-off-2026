@@ -1,4 +1,12 @@
 # STATUS — Shift Jam
+## 7 Dec 2026 23:15 — The house's outer brick is solid (D-0419). LANDED headless, COMMITTED
+- His note (screenshot, garden side): "no collision on some of the outdoor walls of the house". Cause: the house shell's skirts (D-0279: the brick under the upper rooms, the hallway's tall-end brick, the tunnel covers) were drawn only, no colliders; D-0389 made the roofs solid but never the walls.
+- Survey from the garden (241,032 level rays, every 2 across and up, all four sides): 57,950 met brick with nothing solid behind it, all of them `House Shell (D-0279)/Skirts`. The ground floor's own walls were already solid.
+- Fix: `HouseShellSettings` > Walls Solid (on) + Wall Thickness (1). `HouseShellBuilder.SolidWalls` puts a box behind each brick face under "House Shell (D-0279)/Walls Solid (D-0419)": 318 boxes, kept out of the Stairway Run's kept-clear space, overlapping a hair at the seams, open where they cross the trapdoor's drop (D-0390). The drawn brick is unchanged. Every Land House Shell run makes them too.
+- Checked headless: open brick 57,950 -> 0 (the only other 2 rays are a wardrobe ceiling edge at y 170); boxes touch no Track piece; trapdoor re-run check: 517 + 517 falls all land in the living room, same as v27; scene has no zero tail.
+- Effects: you can't walk or glide under the upper rooms from the garden anymore, and a glide out of the hallway's hop can't reach the lawn (D-0390's known issues 1 and 3).
+- **HIS TEST:** walk into the brick from the garden (toy and life size) where the screenshot was; drive the Stairway Run past the covers; drop through the hallway trapdoor.
+
 ## 7 Dec 2026 15:52 — Ledge animations: hang, shimmy left/right, climb (D-0418). LANDED 18:18 (headless), COMMITTED a12776e, PUSHED 12/7 (post-jam now on GitHub)
 - 18:18 **Landed headless** (Unity closed; `LedgeAnimLander.RunBatch`, 72 s, exit 0): 3 Mixamo FBX copied in, 4 clips made, the 4 states on PlayerMale + PlayerFemale controllers, Resources/Ledge measured (palms 1.54 over the feet, 0.43 in front; climb clip 1.13 s, played 1.26x toy / 0.87x life size). No scene opened or saved. His 17:28 play ran before this, so it showed no clips.
 - Watch in his test: the shimmy clip covers only 0.23 a second; the toy shimmies at 2.2, which would need 9.4x, but playback is capped at 2.5x (`shimmyPlayback`), so expect hands/feet to slide along the edge. Fix if it reads badly: lower toy `shimmySpeed` or raise the cap.

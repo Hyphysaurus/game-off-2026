@@ -6564,6 +6564,30 @@
     the list he approved: the paper blocks under the bed (a ring of 0.8-long pieces, no straight edge).
   - Next (his "recommended"): prop climb routes, one room at a time, starting with the bedroom (dresser drawers up to
     the bed), then the playroom bookshelf spines, then the kitchen with its course.
+- **D-0419 (7 Dec 2026 23:1x, branch `post-jam`) The house's outer brick is solid.** His "notice that theres no
+  collision on some of the outdoor walls of the house" (screenshot: the toy half inside the brick from the garden);
+  "proceed", headless (Unity closed).
+  - **Cause:** the shell's skirts, the bare walls' brick and the covers' sides (D-0279, D-0281) were one-sided drawn
+    faces with no colliders ("nothing changes for play"); D-0389 made only the roofs solid.
+  - **Measure (`Debug/ShellWallsLander.cs`, Shift Jam > House > Land Solid Shell Walls; headless `SurveyBatch` /
+    `RunBatch`):** a stand-in mesh collider on a spare layer (31) for every drawn mesh of the rooms and the shell, then
+    level rays from all four sides of the garden every 2 across and up: the first face seen, and anything solid within
+    2 of it. Before: 57,950 seen-but-open rays, all on the Skirts; 2 on the playroom wardrobe's ceiling edge (y 170).
+  - **Fix:** `HouseShellSettings` > Walls Solid (on), Wall Thickness (1). `HouseShellBuilder.SolidWalls` (also run by
+    Land House Shell; `LandSolidWalls` on its own): a BoxCollider behind each Skirts face, its front on the brick, 1
+    into the house, under "Walls Solid (D-0419)". Boxes, not a mesh collider: one-sided faces are paper to a fast body.
+    Thinned to stay out of every Kept Clear box (the tunnel; none needed it), run 0.05 on at each end (ray seams at
+    piece joins showed 32 open rays), and cut along the wall where they cross a way down (D-0390's drop box, a body's
+    width round it: 7 faces; the trapdoor's drop runs under the hallway's floor edge, where a skirt stands; without
+    the cut, 62 of the 517 drop spots sat inside a box). The brick's picture is unchanged.
+  - **Checked:** after: 0 open rays on the shell; the boxes touch room walls, the tunnel's own shell, the roofs, the
+    veranda roof and bedroom porch deck edges, no Track piece; `TrapdoorDropLander.CheckShellRerunBatch`: 517 + 517
+    falls all land in the living room (as v27). Greybox saved, no zero tail; the diff is the 318 boxes plus blocks
+    Unity reordered.
+  - **Follows:** a body can no longer walk or glide under the upper rooms from the garden, or glide out of the
+    hallway's hop to the lawn (D-0390's known issues 1 and 3 closed, except across the drop's 8-wide opening, which no
+    garden ray reaches).
+
 - **D-0418 (7 Dec 2026 15:5x, branch `post-jam`) The ledge has its own animations.** His "we need shimmy left and shimmy
   right as well as lift up or climb up animations" (the hang showed the rope's pose: hands together overhead); "proceed".
   - **Clips:** Mixamo from the Asset Library (Synty/Animations/Mixamo_Locomotion): Braced Hang To Crouch, Left Shimmy,

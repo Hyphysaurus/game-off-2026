@@ -21,7 +21,8 @@ namespace ShiftJam
     /// face is laid across what runs through the house (HouseShellSettings > Kept Clear: the Stairway Run's track).
     /// Since D-0389 the roofs are solid, and since D-0390 not under a way down through an upper floor (HouseShellSettings
     /// > Ways Down Through The Roofs: the hallway's trapdoor): SolidRoofs gives the Roofs part its collider, the drawn
-    /// roofs less those openings.
+    /// roofs less those openings. Since D-0419 the brick walls are solid too (HouseShellSettings > Walls Solid): SolidWalls
+    /// puts a box behind every face of the Skirts part, under "Walls Solid (D-0419)".
     /// Menu: Shift Jam > House > Land House Shell (D-0279); marked changed, not saved.
     /// </summary>
     public static class HouseShellBuilder
@@ -82,9 +83,9 @@ namespace ShiftJam
             holder.SetParent(house, false);
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
             Part(holder, "Roofs", roofQuads, RoofMaterial(s), s.textureTile, false);
-            string solid = SolidRoofs(scene, s, house, tiles);
+            string solid = SolidRoofs(scene, s, house, tiles) + SolidWalls(scene, s, house, tiles, clear);
             EditorSceneManager.MarkSceneDirty(scene);
-            b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward, no colliders.");
+            b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward.");
             b.AppendLine($"{Tag} kept clear (D-0284): {clear.Boxes} piece(s) under {string.Join(", ", s.keepClear)}; {clear.Cut} face(s) cut round them{(clear.Missing.Length > 0 ? "; NOT found: " + clear.Missing : "")}.");
             b.AppendLine($"{Tag} bare parts (D-0281): {bare} wall face(s) in brick ({string.Join(", ", s.bareWalls)}...), {bareRoofs} roof(s) ({string.Join(", ", s.bareRoofs)}...); {s.covers.Length} cover(s), {coverFaces} brick face(s) and their roofs.");
             b.Append(solid);
@@ -179,7 +180,7 @@ namespace ShiftJam
         /// it is cut in (that room's floor tiles at the drop's height, the box round them: a gap between two pieces is part
         /// of the floor), from the box's top down Drop Depth under it. Never under the open sky: no floor of that room
         /// round it, no opening.</summary>
-        private static List<Bounds> DropHoles(Scene scene, HouseShellSettings s, HouseTiles tiles, StringBuilder b)
+        private static List<Bounds> DropHoles(Scene scene, HouseShellSettings s, HouseTiles tiles, StringBuilder b, List<Bounds> unders = null)
         {
             var holes = new List<Bounds>();
             if (s.waysDown == null) return holes;
@@ -212,6 +213,7 @@ namespace ShiftJam
                 var under = new Bounds();
                 under.SetMinMax(new Vector3(drop.min.x - 1f, low, drop.min.z - 1f), new Vector3(drop.max.x + 1f, drop.max.y, drop.max.z + 1f));
                 holes.Add(under);
+                unders?.Add(under);
                 b.AppendLine($"{Tag} way down (D-0390): under \"{path}\" ({room}'s floor) no roof is solid over x {x0:F1}..{x1:F1}, z {z0:F1}..{z1:F1}, nor under its own box (x {under.min.x:F1}..{under.max.x:F1}, z {under.min.z:F1}..{under.max.z:F1}), from y {hole.max.y:F1} down to {low:F1}.");
             }
             return holes;
@@ -225,6 +227,110 @@ namespace ShiftJam
             for (int i = 0; i < 8; i++)
                 all.Encapsulate(box.transform.TransformPoint(box.center + new Vector3((i & 1) == 0 ? -h.x : h.x, (i & 2) == 0 ? -h.y : h.y, (i & 4) == 0 ? -h.z : h.z)));
             return all;
+        }
+
+        // ------------------------------------------------------------------ what of the walls is solid
+
+        private const string WallsSolidName = "Walls Solid (D-0419)";
+        private const float Seam = 0.05f;
+
+        /// <summary>D-0419: gives the shell's brick walls, as they stand in the scene, their boxes again (the shell itself is
+        /// not rebuilt). Marked changed, not saved.</summary>
+        public static string LandSolidWalls(Scene scene)
+        {
+            HouseShellSettings s = Settings();
+            Transform house = Objectives.Resolve(scene, s.houseRoot);
+            if (house == null) return $"{Tag} walls NOT made solid: no {s.houseRoot}.";
+            string report = SolidWalls(scene, s, house, HouseTiles.Read(house, s), new Clearing(scene, s));
+            EditorSceneManager.MarkSceneDirty(scene);
+            return report;
+        }
+
+        /// <summary>A box behind every face of the Skirts part (the skirts, the bare walls' brick and the covers' sides):
+        /// its front on the brick, Wall Thickness deep into the house, less whatever would reach into a Kept Clear box (the
+        /// Stairway Run's tunnel runs inside the covers), and none across a way down (D-0390's drop box, a body's width
+        /// round it: the hallway trapdoor's drop runs under the edge of the hallway's floor, where a skirt stands; the brick
+        /// is still drawn there, as the roofs are). One-sided faces are paper to a fast body; a box is not. Walls Solid
+        /// off: no boxes.</summary>
+        private static string SolidWalls(Scene scene, HouseShellSettings s, Transform house, HouseTiles tiles, Clearing clear)
+        {
+            Transform shell = house.Find(RootName);
+            if (shell == null) return $"{Tag} walls NOT made solid: no {RootName}.\n";
+            Transform old = shell.Find(WallsSolidName);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            if (!s.wallsSolid) return $"{Tag} walls: drawn only (Walls Solid is off).\n";
+            Transform skirts = shell.Find("Skirts");
+            MeshFilter mf = skirts != null ? skirts.GetComponent<MeshFilter>() : null;
+            if (mf == null || mf.sharedMesh == null) return $"{Tag} walls NOT made solid: no {RootName}/Skirts mesh.\n";
+            Vector3[] v = mf.sharedMesh.vertices;
+            if (v.Length % 4 != 0) return $"{Tag} walls NOT made solid: the Skirts mesh is not this builder's four-corner faces ({v.Length} corners). Run Land House Shell first.\n";
+
+            var holder = new GameObject(WallsSolidName);
+            holder.transform.SetParent(shell, false);
+            holder.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);   // boxes are laid in world numbers
+            Vector3 ls = shell.lossyScale;
+            holder.transform.localScale = new Vector3(1f / ls.x, 1f / ls.y, 1f / ls.z);
+            holder.isStatic = true;
+            float deep = Mathf.Max(0.1f, s.wallThickness);
+            int made = 0, thinned = 0, skipped = 0, opened = 0;
+            var notes = new StringBuilder();
+            var drops = new List<Bounds>();
+            DropHoles(scene, s, tiles, notes, drops);
+            for (int i = 0; i < v.Length; i += 4)
+            {
+                Vector3 a = skirts.TransformPoint(v[i]), b1 = skirts.TransformPoint(v[i + 1]), c = skirts.TransformPoint(v[i + 2]), d = skirts.TransformPoint(v[i + 3]);
+                Vector3 n = Vector3.Cross(b1 - a, c - a).normalized;   // the face's front: outward (Facing laid it so)
+                if (Mathf.Abs(n.y) > 0.1f) { skipped++; continue; }
+                bool acrossX = Mathf.Abs(n.x) >= Mathf.Abs(n.z);       // the wall's plane is an x (else a z)
+                float sign = acrossX ? Mathf.Sign(n.x) : Mathf.Sign(n.z);
+                Vector3 lo = Vector3.Min(Vector3.Min(a, b1), Vector3.Min(c, d)), hi = Vector3.Max(Vector3.Max(a, b1), Vector3.Max(c, d));
+                float plane = acrossX ? a.x : a.z;
+                float t = deep;
+                foreach (Bounds keep in clear.All)
+                {
+                    // only a box the slab would reach into: overlapping the face along the wall and in height
+                    bool along = acrossX ? (hi.z > keep.min.z && lo.z < keep.max.z) : (hi.x > keep.min.x && lo.x < keep.max.x);
+                    if (!along || hi.y <= keep.min.y || lo.y >= keep.max.y) continue;
+                    float near = sign > 0f ? plane - (acrossX ? keep.max.x : keep.max.z) : (acrossX ? keep.min.x : keep.min.z) - plane;
+                    if (near < -0.01f) continue;   // the box stands outside the face, not behind it
+                    if (near < t) { t = Mathf.Max(0.05f, near); thinned++; }
+                }
+                float back = plane - sign * t;
+                Vector3 min = lo, max = hi;
+                // neighbouring pieces meet edge to edge: run each a hair on along the wall so no seam lies open
+                if (acrossX) { min.z -= Seam; max.z += Seam; } else { min.x -= Seam; max.x += Seam; }
+                if (acrossX) { min.x = Mathf.Min(plane, back); max.x = Mathf.Max(plane, back); }
+                else { min.z = Mathf.Min(plane, back); max.z = Mathf.Max(plane, back); }
+                // less every way down it crosses, along the wall (the drop runs the wall's whole height between the floors)
+                var spans = new List<Vector2> { acrossX ? new Vector2(min.z, max.z) : new Vector2(min.x, max.x) };
+                foreach (Bounds drop in drops)
+                {
+                    var whole = new Bounds(); whole.SetMinMax(min, max);
+                    if (!whole.Intersects(drop)) continue;
+                    float d0 = acrossX ? drop.min.z : drop.min.x, d1 = acrossX ? drop.max.z : drop.max.x;
+                    var next = new List<Vector2>();
+                    foreach (Vector2 sp in spans)
+                    {
+                        if (sp.y <= d0 || sp.x >= d1) { next.Add(sp); continue; }
+                        if (sp.x < d0) next.Add(new Vector2(sp.x, d0));
+                        if (sp.y > d1) next.Add(new Vector2(d1, sp.y));
+                    }
+                    spans = next;
+                    opened++;
+                }
+                foreach (Vector2 sp in spans)
+                {
+                    if (sp.y - sp.x < 0.05f) continue;
+                    Vector3 bmin = min, bmax = max;
+                    if (acrossX) { bmin.z = sp.x; bmax.z = sp.y; } else { bmin.x = sp.x; bmax.x = sp.y; }
+                    var box = holder.AddComponent<BoxCollider>();
+                    box.center = (bmin + bmax) * 0.5f;
+                    box.size = bmax - bmin;
+                    made++;
+                }
+            }
+            EditorUtility.SetDirty(holder);
+            return $"{Tag} walls (D-0419): solid, {made} box(es) {deep:F1} deep behind the brick ({v.Length / 4} faces){(thinned > 0 ? $", {thinned} thinned to stay out of what is kept clear" : "")}{(skipped > 0 ? $", {skipped} not upright (skipped)" : "")}{(opened > 0 ? $", {opened} opened across a way down (D-0390's drop)" : "")}.\n";
         }
 
         private const float FaceLift = 0.05f;   // a skin stands this far off the wall it covers
@@ -292,6 +398,7 @@ namespace ShiftJam
             private const float Sliver = 0.05f;
             public int Cut { get; private set; }
             public int Boxes => _boxes.Count;
+            public IReadOnlyList<Bounds> All => _boxes;
             public string Missing => string.Join(", ", _missing);
 
             public Clearing(Scene scene, HouseShellSettings s)

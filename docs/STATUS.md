@@ -1,5 +1,5 @@
 # STATUS — Shift Jam
-## 7 Dec 2026 15:52 — Ledge animations: hang, shimmy left/right, climb (D-0418). LANDED 18:18 (headless), COMMITTED a12776e (post-jam, not pushed)
+## 7 Dec 2026 15:52 — Ledge animations: hang, shimmy left/right, climb (D-0418). LANDED 18:18 (headless), COMMITTED a12776e, PUSHED 12/7 (post-jam now on GitHub)
 - 18:18 **Landed headless** (Unity closed; `LedgeAnimLander.RunBatch`, 72 s, exit 0): 3 Mixamo FBX copied in, 4 clips made, the 4 states on PlayerMale + PlayerFemale controllers, Resources/Ledge measured (palms 1.54 over the feet, 0.43 in front; climb clip 1.13 s, played 1.26x toy / 0.87x life size). No scene opened or saved. His 17:28 play ran before this, so it showed no clips.
 - Watch in his test: the shimmy clip covers only 0.23 a second; the toy shimmies at 2.2, which would need 9.4x, but playback is capped at 2.5x (`shimmyPlayback`), so expect hands/feet to slide along the edge. Fix if it reads badly: lower toy `shimmySpeed` or raise the cap.
 - The log's one exception is FastScriptReload's welcome dialog in batch mode (button text over 64 characters), not ours.

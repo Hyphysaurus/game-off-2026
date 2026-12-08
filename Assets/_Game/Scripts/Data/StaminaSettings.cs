@@ -24,6 +24,8 @@ namespace ShiftJam
         public float sprintDrain = 18f;
         [Min(0f), Tooltip("Used up a second while the paper plane is open (100 / 12 = about 8 seconds of glide from full).")]
         public float glideDrain = 12f;
+        [Min(0f), Tooltip("Used up a second while hanging from a ledge (D-0416; 100 / 6 = about 16 seconds of hang from full). Worn out, the hands let go.")]
+        public float hangDrain = 6f;
 
         [Header("Coming back")]
         [Min(0f), Tooltip("Seconds after the last sprint or glide before it starts coming back.")]

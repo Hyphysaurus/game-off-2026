@@ -27,6 +27,11 @@ namespace ShiftJam
         public static readonly int Fidget = Animator.StringToHash("Fidget");
         public static readonly int RopeHang = Animator.StringToHash("RopeHang");
         public static readonly int Air = Animator.StringToHash("Air");
+        // The ledge grip (D-0418): LedgeGrip starts and ends them.
+        public static readonly int LedgeHang = Animator.StringToHash("LedgeHang");
+        public static readonly int ShimmyLeft = Animator.StringToHash("ShimmyLeft");
+        public static readonly int ShimmyRight = Animator.StringToHash("ShimmyRight");
+        public static readonly int LedgeClimb = Animator.StringToHash("LedgeClimb");
         private static readonly int MoveX = Animator.StringToHash("MoveX");
         private static readonly int MoveZ = Animator.StringToHash("MoveZ");
         private static readonly int Pace = Animator.StringToHash("Pace");
@@ -114,6 +119,14 @@ namespace ShiftJam
             _idle = 0f;
             if (_animator != null && _animator.isActiveAndEnabled)
                 _animator.CrossFadeInFixedTime(state, settings != null ? settings.blend : 0.1f, 0);
+        }
+
+        /// <summary>Changes the playback of the one-shot state that is on (a shimmy following the hang's speed), without
+        /// starting it again.</summary>
+        public void SetPlayback(float playback)
+        {
+            if (!_ours || !_playing || _animator == null || !_animator.isActiveAndEnabled) return;
+            _animator.SetFloat(MoveSpeed, Mathf.Max(0.01f, playback));
         }
 
         /// <summary>Back to walking (or crouching: the controller follows the crouch by itself).</summary>

@@ -316,6 +316,7 @@ namespace ShiftJam
             if (animator != null) animator.applyRootMotion = false;
             if (!TryGetComponent(out WallKick _)) gameObject.AddComponent<WallKick>();   // D-0350 (no prefab change)
             if (!TryGetComponent(out FlatBody _)) gameObject.AddComponent<FlatBody>();   // D-0351 (no prefab change)
+            if (!TryGetComponent(out LedgeGrip _)) gameObject.AddComponent<LedgeGrip>();   // D-0416 (no prefab change)
             if (settings != null && settings.propGravity > 0f) Physics.gravity = Vector3.down * settings.propGravity;
             _lastScale = Scale;
         }

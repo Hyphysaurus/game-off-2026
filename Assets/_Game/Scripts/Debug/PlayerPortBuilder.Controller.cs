@@ -41,7 +41,8 @@ namespace ShiftJam
         private const float WakeStartAt = 1f - WakeFrom;
         private const float WakeSeconds = 1.7f;        // WakeUp.duration: the get-up plays the death backwards in this time
         private const string AirPhaseParam = "AirPhase";   // where the jump is in its arc; PlayerMotor writes it by the same name
-        // Locomotion, Crouch; Air, Fall, Land; the eight moves; Wake; RopeHang (D-0170). The build is checked against it.
+        // Locomotion, Crouch; Air, Fall, Land; the eight moves; Wake; RopeHang (D-0170). The build is checked against it,
+        // plus the ones added when their clips are there: Cheer (D-0263) and the four ledge states (D-0418).
         private const int BaseStates = 15;
 
         private static RuntimeAnimatorController BuildController(BodySpec spec, Dictionary<string, AnimationClip> clips, PlayerBodySettings.Body body)
@@ -143,6 +144,9 @@ namespace ShiftJam
                 cheerState.speedParameterActive = true;
             }
 
+            // The ledge grip (D-0418): its four states, when Land Ledge Animations has made the clips.
+            int extra = (cheer != null ? 1 : 0) + LedgeAnimLander.AddStates(sm);
+
             Layer(c, "Arms", ArmMask, HoldPose, "Hold", ik: false);
             Layer(c, "Carry", CarryMask, CarryPoseClip, "Carry", ik: true);
 
@@ -161,8 +165,8 @@ namespace ShiftJam
 
             var built = AssetDatabase.LoadAssetAtPath<AnimatorController>(spec.controller);
             bool whole = built != null && built.layers.Length == 3 && built.layers[1].name == "Arms" && built.layers[2].name == "Carry" && built.layers[2].iKPass
-                         && built.layers[0].stateMachine.states.Length == BaseStates;
-            Check(whole, $"{spec.name}: {spec.controller} has Base ({BaseStates} states), Arms and Carry (IK pass)" + (built != null ? $" [{built.layers.Length} layers, {built.layers[0].stateMachine.states.Length} states]" : " [missing]"));
+                         && built.layers[0].stateMachine.states.Length == BaseStates + extra;
+            Check(whole, $"{spec.name}: {spec.controller} has Base ({BaseStates} states + {extra}: the star's cheer, the ledge's), Arms and Carry (IK pass)" + (built != null ? $" [{built.layers.Length} layers, {built.layers[0].stateMachine.states.Length} states]" : " [missing]"));
             Check(whole && JumpFollows(built, clips["Jump_Arc"]), $"{spec.name}: Air shows Jump_Arc at the time {AirPhaseParam} names, and the next jump can cut its blend into Locomotion short");
             return built;
         }

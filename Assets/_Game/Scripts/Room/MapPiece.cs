@@ -15,6 +15,6 @@ namespace ShiftJam
         [SerializeField, Tooltip("Whole: drawn at its full height. Cut: sliced at the room's Cut Height, like a wall. Hide: not on the map.")]
         private Showing show = Showing.Whole;
 
-        public Showing Show => show;
+        public Showing Show { get => show; set => show = value; }
     }
 }

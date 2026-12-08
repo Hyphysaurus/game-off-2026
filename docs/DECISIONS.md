@@ -6516,3 +6516,66 @@
     a random point, kept by its own started flag since a delayed start reads as not playing there.
   - Left to his v34 preview: pitch on start (the piano keys' notes), the pause menu's resume, a 10-minute run.
   - Email to Massimo gains the audio questions (D:\Videos\Shift Jam\gamepix-2026-12-06\email-massimo.txt, item 7).
+- **D-0415 (7 Dec 2026, branch `post-jam`) Language: the big size is an ADULT at life size, not a kid.** His words: "the
+  kid isnt really a kid, the model is more of an adult ... note the language change on the adult and kid".
+  - From here, in docs, plans and anything a player reads: the two sizes are **toy** and **life size**; the big body is
+    the **adult** (or "life-size player"), never "the kid".
+  - Code names stay as they are (`ShiftSize.Kid`, `kidScale`, `kidText`, tooltips): renaming identifiers would touch
+    saves, scenes and 167 strings for no gain. Tooltips get the new word when their file is next opened for other work.
+  - Player-facing strings that say "kid" (for example the map's "YOU (KID)", the Dart Line's "kidText", the Build
+    tool's "Play as kid") are changed in one small pass, listed when it is done.
+  - First design under the new word: the ledge grip (D-0416), planned for the toy and the life-size adult.
+- **D-0416 (7 Dec 2026, branch `post-jam`) The ledge grip, on marked edges only.** His asks: "our ledge grip" (2 Dec
+  movement batch), then "not every ledge, find the most suitable ones, and consider how this plays out in toy mode and
+  life sized mode".
+  - Measured first: `Debug/LedgeSurvey.cs` (Shift Jam > Traversal > Survey Ledges) finds every face whose top is above
+    a size's jump (toy 2.0) and within its hands' reach (toy 3.6; life size 73 to 127), room by room, into `Logs/ledges/`.
+    The house as built has few: its courses keep every riser within a jump on purpose, and the big furniture is far out
+    of reach. Life size has none worth a grip (only wall, door and window tops); the adult jumps 70.
+  - `Room/GripEdge.cs`: the marked edge (position = middle of the edge on the top, forward = the hanging side, Length,
+    Sizes = Toy / LifeSize / Both; ISizeGated for the map). `Player/LedgeGrip.cs` (added by the motor): in the air, hands
+    level with a marked edge catch it; hang (rope's hang pose, palms on the top through CarryPose); stick along = shimmy;
+    Jump or stick toward the wall held 0.25 s = climb up (refused if no room to stand); stick away + Jump = kick off
+    backward (a wall-kick fling); Crouch = let go. The paper plane flown into one catches it (folds). No catch on an edge
+    whose own top the feet last stood on (walking off does not grab). Hanging drains stamina (`hangDrain` 6/s, about 16 s);
+    worn out, the hands let go. The grip drives the body through the motor's line pull (as the rope does), so no motor
+    rule changed. Each size has its own feel (LedgeSettings: toy shimmy 2.2, climb 0.45 s, jump-off on, glide catch on;
+    life size 1.1, 0.8 s, both off). Numbers on `Resources/Ledge`.
+  - `Debug/GripEdgeLander.cs` (Land Grip Edges) placed 10 toy edges in Greybox from the survey: the veranda deck (2,
+    266 and 57 long), the Claw Prize Shelf header (both faces), books 11, 07, 05, 02 on the playroom bookshelf, the
+    playroom safe, the couch run's box.
+  - Art left for a later pass: the hang uses the rope's pose; the climb shows the air pose. Mixamo's Braced Hang Shimmy,
+    Braced Hang To Crouch and Left/Right Shimmy are in the Asset Library (Synty/Animations/Mixamo_Locomotion), to go in
+    through PlayerPortBuilder.
+  - Next: grip edges designed into the new courses (kitchen, living room loop); an adult grip only where adult-scale
+    climbing is built.
+- **D-0417 (7 Dec 2026 14:0x, branch `post-jam`) Grip edges glow; six more edges.** His "lets add more spaces and paint
+  them slightly with a glow so it indicates its a climable ledge"; "proceed with your recommneded choices"; "these work".
+  - **The paint** (`Room/GripEdge.cs`): every GripEdge, at Play, makes a child "Glow (D-0416)" with a strip mesh: a band on
+    the top fading inward from the lip and a drip down the face fading downward (so it reads from below), additive, no
+    depth write, both sides, no shadows, hidden from the dollhouse map (MapPiece Hide). Every edge breathes together. An
+    edge the size in play cannot catch shows Faint Share (0.2) of the paint, eased over 0.4 s after a shift; the size is
+    the local player's (LedgeGrip writes `GripEdge.ViewerSize` when its ShiftCharge has a HUD). Rules on Resources/Ledge >
+    The glow paint: colour (HDR warm, 1.6/1.05/0.45), strength 0.55, width 0.14 toy / 3.5 life-size, drip 2.5x width,
+    pulse 0.3 at 0.6 a second. Material `Resources/Ledge/GripGlow.mat` (URP Particles/Unlit, made by Land Grip Edges or
+    Shift Jam > Traversal > Make Grip Glow Material); without it the editor makes one at run time, a build would not.
+  - **Six more edges** (`Debug/GripEdgeLander.cs` picks): bedroom StepBook_2, the bedside Shuttle book, the fridge door
+    (Fridge_01_Door_02, at least 4 long), the Window Ramp, the playroom Ramp1, a second piece of the safe. Dropped from
+    the list he approved: the paper blocks under the bed (a ring of 0.8-long pieces, no straight edge).
+  - Next (his "recommended"): prop climb routes, one room at a time, starting with the bedroom (dresser drawers up to
+    the bed), then the playroom bookshelf spines, then the kitchen with its course.
+- **D-0418 (7 Dec 2026 15:5x, branch `post-jam`) The ledge has its own animations.** His "we need shimmy left and shimmy
+  right as well as lift up or climb up animations" (the hang showed the rope's pose: hands together overhead); "proceed".
+  - **Clips:** Mixamo from the Asset Library (Synty/Animations/Mixamo_Locomotion): Braced Hang To Crouch, Left Shimmy,
+    Right Shimmy, copied to git-ignored `_Imports/Mixamo/Ledge` as humanoid; game clips in `_Imports/ShiftJam/LedgeClips`:
+    Ledge_Hang (the climb's first frame held), Ledge_Shimmy_Left/Right (loop), Ledge_Climb. None moves the body: turn
+    and start offset kept in the pose, travel and the climb's rise left to root motion, which is not applied.
+  - **States** LedgeHang, ShimmyLeft, ShimmyRight, LedgeClimb on both controllers (`Debug/LedgeAnimLander.cs`, menu
+    Shift Jam > Traversal > Land Ledge Animations; Build Player Port adds them too when the clips exist, and its state
+    count check now counts the cheer and these: it expected 15 and the controllers had 16 since D-0263).
+  - **LedgeGrip:** hang = LedgeHang; moving along = the shimmy for the body's own left/right, played at the move's
+    speed over the clip's measured pace (0.4x..2.5x), held 0.1 s after stopping; the hands' pin eases 60% off while
+    shimmying; Climb plays LedgeClimb timed to the size's climb; a climb ends in Locomotion. Without the states it
+    falls back to the rope's pose. The hang height (Hands High) and the palms' forward reach (Hands Forward) are
+    measured on the Male body by the lander into Resources/Ledge; climb defaults 0.9 s toy, 1.3 s life size (were
+    0.45 / 0.8, replaced only if untouched).

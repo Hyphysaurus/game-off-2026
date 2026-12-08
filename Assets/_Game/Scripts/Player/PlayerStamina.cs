@@ -3,8 +3,8 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// The player's stamina (D-0257, his "a stamina type meter", used by gliding and sprinting): sprinting on the ground and
-    /// the open paper plane use it up; a moment after the last use it comes back. Run down to nothing, the toy is worn out
+    /// The player's stamina (D-0257, his "a stamina type meter", used by gliding and sprinting): sprinting on the ground,
+    /// the open paper plane and hanging from a ledge (D-0416) use it up; a moment after the last use it comes back. Run down to nothing, the toy is worn out
     /// (the Zelda rule): the sprint is a walk (PlayerMotor.SprintTired) and the plane folds and will not open again until
     /// the meter is full. Shares of one meter, so the toy and the kid are alike. Only the player played on this PC (its
     /// shift charge has a HUD) uses it; on another PC's copy it does nothing. A fall reset or a knock-out's comeback fills it.
@@ -17,6 +17,7 @@ namespace ShiftJam
         private StaminaSettings _s;
         private PlayerMotor _motor;
         private Glider _glider;
+        private LedgeGrip _ledge;
         private ShiftCharge _charge;
         private StaminaWheel _wheel;
         private float _lastUse = -100f;
@@ -48,6 +49,7 @@ namespace ShiftJam
         {
             // The Shifter adds the glider and the shift charge with this; looked up once all are on.
             _glider = GetComponent<Glider>();
+            _ledge = GetComponent<LedgeGrip>();
             _charge = GetComponent<ShiftCharge>();
         }
 
@@ -86,7 +88,8 @@ namespace ShiftJam
             if (dt <= 0f) return;
 
             bool gliding = _glider != null && _glider.Gliding;
-            float use = (gliding ? _s.glideDrain : 0f) + (_motor.Sprinting ? _s.sprintDrain : 0f);
+            bool hanging = _ledge != null && _ledge.Hanging;   // D-0416: hanging from a ledge (the grip lets go when worn out)
+            float use = (gliding ? _s.glideDrain : 0f) + (_motor.Sprinting ? _s.sprintDrain : 0f) + (hanging ? _s.hangDrain : 0f);
             if (use > 0f)
             {
                 Current = Mathf.Max(0f, Current - use * dt);

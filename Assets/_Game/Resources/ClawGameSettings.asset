@@ -18,6 +18,9 @@ MonoBehaviour:
   emptyPrompt: Empty
   emptyToast: No prizes left in the claw machine.
   hudTitle: CLAW MACHINE
+  coinsPerTry: 10
+  costPrompt: Play ({0} coins)
+  shortToast: A try costs {0} coins. You have {1}.
   hudKeys: '<color=#8FE3FF>Move</color> steer  <color=#8FE3FF>E/Space</color> drop 
     <color=#8FE3FF>Esc</color> give up  <color=#7F8C99>(pad: stick, A/Y, B)</color>'
   hudTimeFormat: '{0}'
@@ -148,4 +151,19 @@ MonoBehaviour:
   starId: claw-champ
   starTitle: Claw champ
   starRoom: Bedroom
+  insideStarName: gold star
+  starWedgedToast: The claw can't reach that corner. Somebody small could give it
+    a shove.
+  starReachedToast: The claw can reach the star now!
+  insideToast: Shove the star out of the corner, inside the lines. The chute is the
+    way out.
+  chutePrompt: Slide down the chute
+  starReached:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  toyIn:
+    clip: {fileID: 8300000, guid: d191cc53be5ccf1438dcdb49cded5606, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
   saveKey: 'claw:won:'

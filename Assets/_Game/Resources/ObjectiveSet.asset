@@ -364,6 +364,10 @@ MonoBehaviour:
     title: Out of reach
     room: Downstairs
     doneWhen: []
+  - id: claw-inside
+    title: Star in the claw machine
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

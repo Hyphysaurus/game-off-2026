@@ -6604,3 +6604,38 @@
     hallway's hop to the lawn (D-0390's known issues 1 and 3 closed, except across the drop's 8-wide opening, which no
     garden ray reaches).
 
+- **D-0420 (11 Dec 2026 11:5x, branch `post-jam`) GamePix v35: the music obeys Volume; F4 sound test.** Xsolla support
+  (Shane, 10 Dec) asked for engine/SDK versions, browser, when it starts, every audio source, console + recording. His
+  v34 preview console (11 Dec, Firefox, Volume set to 0 by him): master 0.00, every tracked loop 0.00, but **Music A at
+  0.44** (the report labelled it "streamed, Unity's own audio" and left it alone). He heard music, pitch shifts in the
+  music, a warble and "ethereal noises", several at once, and could not tell them apart by ear. GamePix's audio memory
+  read 63.5..64.00 of 64 MB right after it decoded the sounds. The 8 music clips are 11..23 MB wavs (Streaming).
+  - Cause found (ours): `GamePixSpatialFade` skipped Streaming clips, on D-0414's wrong belief that the music plays
+    through Unity's own audio there. GamePix plays it (`[sae] decoded sounds/23920c…mp3` = Music A), so the master
+    volume never reached it. Now every source is multiplied by the master volume, music included.
+  - F4 sound test (GamePix build only; F9 is the debug console's): stops and switches off every AudioSource, and any
+    that appears later, with a yellow banner; F4 again switches them back on and restarts the loops that were playing.
+    Unity's "Can not play a disabled audio source" warnings are dropped while it is on. Whatever he still hears then is
+    not a sound the game is playing (GamePix's player keeping channels = their bug, proof for Shane); silence = ours.
+  - The 5 s console report now lists every playing source (loop or one-shot, up to 24), marks streamed clips.
+  - Not yet decided, after his F4 test: what to do about the music's memory under GamePix (mono / shorter / fewer).
+  - We call no SDK 2.0 sound functions (soundOn/soundOff): checked our scripts and the plugin (6.8; sdk.js 115.0.0).
+
+- **D-0421 (18 Dec 2026 14:5x, branch `post-jam`) A star inside the claw machine that needs both sizes** (star id
+  `claw-inside`). His ask: "potentially hiding a star inside it where the player must go inside and retrieve it or
+  retrieve it with the claw or potentially both"; he picked both.
+  - **The star** sits in the case's front corner under the resting claw, seen through the glass, out of the claw's reach
+    (0.151 from the nearest place the claw can be steered to; its reach is 0.113). A try at it says what is wrong.
+  - **Toy:** ride the fan to the machine's roof, hop into the **bucket** standing there (its rim level with the D-0327
+    lid), drop into the case, get behind the star and shove it inside the claw's lines: a chime and "The claw can reach
+    the star now!". Out again: E at the chute, and the flap swings open. No growing inside (`NoShiftZone`).
+  - **Life size:** win it with the claw. A drop on the star never fails by luck (no grab chance, no slip), it is taken
+    before a taller monster beside it, and the round is **free** once it is in reach. Out of the flap it is awarded.
+  - A star shoved somewhere hopeless goes back to its corner when the toy comes in again; so does one that leaves the floor.
+    The chute's hole is shut to bodies. The case's walls are on the CarGuard layer (bodies stop, camera and rays do not).
+  - Code: `Room/ClawStar.cs`, `ClawCaseDoor.cs`, `ClawCaseExit.cs`, hooks in `ClawGame`/`ClawGamePrize`; words and sounds
+    in `ClawGameSettings` > The star inside the case. Lander: Shift Jam > Mini Games > Land Claw Star (D-0421), re-run
+    safe. `Debug/MiniGameLanding.cs` is the shared part for the mini game landers that follow.
+  - **Checked headless:** compiles; the lander's ten placement checks (reach, room behind the star, both drop points clear
+    and over a floor, an adult at the front can still shift) and four pictures. No play mode.
+  - **Off:** untick "Claw Star (D-0421)" in Greybox and empty ClawGame > Star.

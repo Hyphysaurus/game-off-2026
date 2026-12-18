@@ -59,6 +59,8 @@ namespace ShiftJam
         [SerializeField, Tooltip("Button_01: goes in as the claw starts and drops.")] private Transform button;
         [SerializeField, Tooltip("Room/Bedroom/ClawPrizes: each child with a DarkMonster is a prize.")] private Transform prizes;
 
+        [SerializeField, Tooltip("D-0421: the gold star wedged in the case's corner. Empty: no star in there.")] private ClawStar star;
+
         [Header("Places (the maker puts them; move or turn them to re-shoot)")]
         [SerializeField, Tooltip("The framed view of the glass while playing: the camera stands here, turned this way (the maker fits the glass into Settings > View Field Of View at 16:9). At run time it is only pulled in toward the glass if a wall is in the way.")]
         private Transform view;
@@ -151,7 +153,8 @@ namespace ShiftJam
 
         // the machine's run (DOTween)
         private Sequence _run, _prizeRun;
-        private ClawGamePrize _target;
+        private ClawGamePrize _target, _starPrize;
+        private bool _starWasInReach;
         private bool _grabbed, _slips;
         private float _buttonIn;
         private DOGetter<float> _getDepth, _getFingers, _getButton;
@@ -202,6 +205,7 @@ namespace ShiftJam
             _claw.MakeStretch();
             foreach (DarkMonster m in prizes.GetComponentsInChildren<DarkMonster>(true))
                 if (m.transform.parent == prizes) _prizes.Add(new ClawGamePrize(m, _s.saveKey + m.name, _s.NameOf(m.Kind)));
+            if (star != null) _prizes.Add(_starPrize = new ClawGamePrize(star, _s.insideStarName));
             MakeSounds();
             _lastAt = _claw.At; _lastDepth = _claw.Depth; _lastFingers = _claw.Fingers;
         }
@@ -258,6 +262,54 @@ namespace ShiftJam
             }
         }
 
+        /// <summary>Coins for a round now. D-0421: free once the toy has shoved the star into the claw's reach, so an empty purse
+        /// never shuts him out of a star he has already done the hard half of.</summary>
+        private int Cost => _starPrize != null && _starPrize.Now == ClawGamePrize.State.InCase && star.InReach ? 0 : _s.coinsPerTry;
+
+        /// <summary>The claw can take the star where it is: some place the claw can be steered to is near enough to its middle.</summary>
+        private bool StarInReach()
+        {
+            Vector2 at = star.At;
+            return Vector2.Distance(at, Clamp(at)) <= _s.graspReach * (1f - _s.overlapNeeded) * 0.95f;
+        }
+
+        /// <summary>D-0421: whether the star is in the claw's reach, looked at every frame; the moment the toy has shoved it in, a
+        /// chime and a line say so.</summary>
+        private void WatchStar()
+        {
+            if (_starPrize == null || _starPrize.Now != ClawGamePrize.State.InCase) { _starWasInReach = false; return; }
+            bool now = StarInReach();
+            star.InReach = now;
+            if (now && !_starWasInReach)
+            {
+                Play(_s.starReached);
+                Toasts.Show(_s.starReachedToast, ToastKind.Got);
+                Tell("the star is in the claw's reach now, at " + star.At.ToString("F3"));
+            }
+            _starWasInReach = now;
+        }
+
+        /// <summary>The toy has come into the case (ClawCaseDoor): a star still out of reach goes back to its corner, so one
+        /// shoved somewhere hopeless is put right by coming in again.</summary>
+        public void ToyCameIn()
+        {
+            if (_starPrize != null && _starPrize.Now == ClawGamePrize.State.InCase && !StarInReach()) star.Return();
+        }
+
+        /// <summary>The flap swings open and shuts again (the toy sliding out of the chute, D-0421).</summary>
+        public void SwingFlap()
+        {
+            if (!_ready || Running(_prizeRun)) return;
+            hatch.DOKill();
+            DOTween.Sequence().SetTarget(hatch).SetLink(gameObject)
+                .Append(hatch.DOLocalRotateQuaternion(_hatchRest * Quaternion.AngleAxis(_s.hatchOpenAngle, Vector3.right), _s.hatchOpenSeconds * 0.5f).SetEase(Ease.OutBack))
+                .AppendInterval(0.35f)
+                .Append(hatch.DOLocalRotateQuaternion(_hatchRest, _s.hatchCloseSeconds).SetEase(Ease.InOutSine));
+        }
+
+        /// <summary>A claw round or a prize on its way is running (the toy cannot be let in or out meanwhile).</summary>
+        public bool Occupied => Busy;
+
         /// <summary>The words beside the E key (ClawGamePlaySpot asks every frame): "Play" for the kid standing in front of
         /// the glass, "Empty" once every prize is won; nothing for the toy, nothing while a round or the claw is busy. No
         /// lookups or new strings here.</summary>
@@ -269,7 +321,7 @@ namespace ShiftJam
             if (!InFront(who.transform.position)) return "";
             if (heldShutBy != null && _lock != null && _lock.Holds(this, out string shut) && !string.IsNullOrEmpty(shut)) return shut;   // D-0241
             if (!AnyLeft) return _s.emptyPrompt;
-            return _s.coinsPerTry > 0 && !string.IsNullOrEmpty(_s.costPrompt) ? string.Format(_s.costPrompt, _s.coinsPerTry) : _s.playPrompt;   // D-0317
+            return Cost > 0 && !string.IsNullOrEmpty(_s.costPrompt) ? string.Format(_s.costPrompt, _s.coinsPerTry) : _s.playPrompt;   // D-0317
         }
 
         /// <summary>Only notes who pressed. WHY: this is called from inside the player's own input callback, and a round
@@ -296,6 +348,7 @@ namespace ShiftJam
                 _asked = null;
                 TryStart(who);
             }
+            if (_ready) WatchStar();
             if (_round == Round.None) { BodyFollowsView(); return; }
 
             // Esc and the pad's B belong to the claw for the whole round: noted first, so first person leaves them alone.
@@ -369,7 +422,7 @@ namespace ShiftJam
             Camera cam = PlayerSlot.ViewFor(who);
             if (cam == null) return;
             // D-0317: a round costs coins from the purse (offline; online plays free as before)
-            if (_s.coinsPerTry > 0 && !NetSession.InParty && !CoinWallet.TrySpend(_s.coinsPerTry))
+            if (Cost > 0 && !NetSession.InParty && !CoinWallet.TrySpend(_s.coinsPerTry))
             {
                 Toasts.ShowFor(who, string.Format(_s.shortToast, _s.coinsPerTry, CoinWallet.Amount), ToastKind.Refused);
                 UiAudio.Play(UiAudio.Kind.Denied);
@@ -527,8 +580,9 @@ namespace ShiftJam
             float depth = Mathf.Max(0f, _claw.GripRestY - gripTo);
 
             _target = target;
-            _grabbed = target != null && overlap >= _s.overlapNeeded && Random.value < _s.grabChance;
-            _slips = _grabbed && overlap < _s.firmOverlap && Random.value < _s.slipChance;
+            bool onStar = target != null && target.Star != null;   // D-0421: a well aimed drop on the star never fails by luck
+            _grabbed = target != null && overlap >= _s.overlapNeeded && (onStar || Random.value < _s.grabChance);
+            _slips = _grabbed && !onStar && overlap < _s.firmOverlap && Random.value < _s.slipChance;
             float slipAt = Mathf.Clamp01(Random.Range(Mathf.Min(_s.slipBetween.x, _s.slipBetween.y), Mathf.Max(_s.slipBetween.x, _s.slipBetween.y)));
             if (PlayLog.On)
                 Tell((timedOut ? "time ran out, dropped" : "dropped") + " at (" + _claw.At.x.ToString("F3") + ", " + _claw.At.y.ToString("F3") + "): "
@@ -600,7 +654,9 @@ namespace ShiftJam
         private void Missed()
         {
             Play(_s.miss);
-            Toast(_s.missToast, ToastKind.Tip);
+            // D-0421: a try at the star in its corner says what is wrong, not just "missed"
+            bool wedged = _starPrize != null && _starPrize.Now == ClawGamePrize.State.InCase && !star.InReach && Vector2.Distance(_claw.At, star.At) < 0.3f;
+            Toast(wedged ? _s.starWedgedToast : _s.missToast, ToastKind.Tip);
             Tell("missed");
         }
 
@@ -661,6 +717,13 @@ namespace ShiftJam
         private void Won(ClawGamePrize p)
         {
             p.Show(false);
+            if (p.Star != null)
+            {
+                Play(_s.win);
+                Tell("WON the star in the case");
+                if (_round == Round.Busy && _view.Busy) _view.Shot(Clear(exit.position, chuteView.position), chuteView.rotation, _s.viewFieldOfView, _s.chuteBlend);
+                return;
+            }
             p.MakeToy(_s.prizeMass);
             SaveGame.MarkSeen(SaveGame.Slot, p.Key);   // after it is a toy: MarkSeen raises SaveGame.Changed, and Read must find it out
             Toast(ClawGameSettings.Fill(_s.wonToast, p.Name), ToastKind.Got);
@@ -674,6 +737,12 @@ namespace ShiftJam
         /// <summary>On the floor: the physics has it, rolling on away from the flap with a little tumble.</summary>
         private void Landed(ClawGamePrize p, Vector3 land)
         {
+            if (p.Star != null)   // D-0421: out of the flap the star is earned, with the star's own moment
+            {
+                p.Retire();
+                Objectives.AwardStar(p.Star.Id);
+                return;
+            }
             float unit = machine.lossyScale.y;
             Vector3 away = land - exit.position;
             away.y = 0f;
@@ -773,7 +842,7 @@ namespace ShiftJam
                 p.Root.DOKill();
                 if (p.Now == ClawGamePrize.State.Held || p.Now == ClawGamePrize.State.Falling)
                 {
-                    if (SaveGame.Seen(slot, p.Key)) p.PlaceOut(OutFront(outIndex++), Quaternion.LookRotation(Front(), Vector3.up), _s.prizeMass);   // won: out front
+                    if (p.Star == null && SaveGame.Seen(slot, p.Key)) p.PlaceOut(OutFront(outIndex++), Quaternion.LookRotation(Front(), Vector3.up), _s.prizeMass);   // won: out front
                     else p.BackInCase();
                 }
             }
@@ -847,6 +916,12 @@ namespace ShiftJam
                 Bounds b = p.WorldBounds;
                 float r = 0.5f * Mathf.Max(b.size.x, b.size.z);
                 float d = new Vector2(b.center.x - grip.x, b.center.z - grip.z).magnitude;
+                // D-0421: the star is taken before a taller monster beside it, as soon as the claw is near enough to hold it
+                if (p.Star != null && d <= _s.graspReach * machine.lossyScale.y * (1f - _s.overlapNeeded))
+                {
+                    best = p; bestTop = b.max.y; offset = d; radius = r;
+                    break;
+                }
                 if (d > openWorld + r) continue;   // the open fingers pass it by
                 bool higher = b.max.y > bestTop + tie;
                 bool asHigh = !higher && b.max.y > bestTop - tie;
@@ -995,6 +1070,13 @@ namespace ShiftJam
             {
                 ClawGamePrize p = _prizes[i];
                 if (p.Root == null) continue;
+                if (p.Star != null)   // D-0421: in the case until this slot holds it; no stars online
+                {
+                    bool gone = NetSession.InParty || Objectives.HasStar(p.Star.Id);
+                    if (gone && p.Now == ClawGamePrize.State.InCase) p.Retire();
+                    else if (!gone && p.Now == ClawGamePrize.State.Out) p.BackInCase();
+                    continue;
+                }
                 bool won = SaveGame.Seen(slot, p.Key);
                 if (won && p.Now == ClawGamePrize.State.InCase) p.PlaceOut(OutFront(outIndex), facing, _s.prizeMass);
                 else if (!won && p.Now == ClawGamePrize.State.Out) p.BackInCase();
@@ -1009,7 +1091,7 @@ namespace ShiftJam
         {
             if (!Application.isPlaying || !_ready) return;
             int slot = SaveGame.Slot;
-            for (int i = 0; i < _prizes.Count; i++) SaveGame.Forget(slot, _prizes[i].Key);
+            for (int i = 0; i < _prizes.Count; i++) if (_prizes[i].Star == null) SaveGame.Forget(slot, _prizes[i].Key);
             Read();
         }
 

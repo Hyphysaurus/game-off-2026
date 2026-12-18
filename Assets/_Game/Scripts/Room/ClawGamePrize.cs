@@ -18,6 +18,9 @@ namespace ShiftJam
 
         public readonly Transform Root;
         public readonly DarkMonster Monster;
+        /// <summary>The gold star wedged in the case's corner (D-0421), or null for a monster. It is never a toy to carry: out of
+        /// the flap it is earned and gone.</summary>
+        public readonly ClawStar Star;
         public readonly string Key, Name;
 
         private readonly CharacterController _body;
@@ -49,6 +52,23 @@ namespace ShiftJam
             _position = Root.localPosition; _rotation = Root.localRotation; _scale = Root.localScale;
         }
 
+        /// <summary>The gold star in the case (D-0421). It moves (the toy shoves it), so it has no place of its own to slip back to.</summary>
+        public ClawGamePrize(ClawStar star, string name)
+        {
+            Star = star; Root = star.transform; Key = ""; Name = name;
+            _parent = Root.parent;
+            _position = Root.localPosition; _rotation = Root.localRotation; _scale = Root.localScale;
+        }
+
+        /// <summary>The star earned: put away (nothing stands out front for it).</summary>
+        public void Retire()
+        {
+            if (Star == null) return;
+            Root.SetParent(_parent, true);
+            Star.PutAway();
+            Now = State.Out;
+        }
+
         /// <summary>A walking capsule's box in the world, from its own numbers (it stands upright whatever the turn of its
         /// object, as a CharacterController does). Worked out, not read from the physics: right in the editor too.</summary>
         public static Bounds CapsuleBox(CharacterController cc)
@@ -66,6 +86,7 @@ namespace ShiftJam
         {
             get
             {
+                if (Star != null) return Star.WorldBounds;
                 if (_body != null && _body.enabled) return CapsuleBox(_body);
                 if (_capsule != null && _capsule.enabled) return _capsule.bounds;
                 Root.GetComponentsInChildren(false, _found);
@@ -97,6 +118,7 @@ namespace ShiftJam
         public void Hold(Transform head)
         {
             Now = State.Held;
+            if (Star != null) Star.Hold(true);
             Root.SetParent(head, true);
         }
 
@@ -115,6 +137,15 @@ namespace ShiftJam
         /// drawn again. Its DarkMonster takes up the room's light rule again on its next frame.</summary>
         public void BackInCase()
         {
+            if (Star != null)
+            {
+                Root.SetParent(_parent, false);
+                Root.localScale = _scale;
+                Show(true);
+                Star.Return();
+                Now = State.InCase;
+                return;
+            }
             RemoveToy();
             Root.SetParent(_parent, false);
             Root.localPosition = _position; Root.localRotation = _rotation; Root.localScale = _scale;

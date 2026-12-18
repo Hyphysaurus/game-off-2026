@@ -154,6 +154,15 @@ namespace ShiftJam
         [Tooltip("Its title, written once when the maker adds it (his edits on ObjectiveSet are kept). Placeholder.")] public string starTitle = "Claw champ";
         [Tooltip("Its zone on the Sticker Chart, written once when the maker adds it.")] public string starRoom = "Bedroom";
 
+        [Header("The star inside the case (D-0421): both sizes are needed")]
+        [Tooltip("What the claw calls it. Placeholder.")] public string insideStarName = "gold star";
+        [Tooltip("The claw came down by the star while it is still wedged in its corner. Placeholder.")] public string starWedgedToast = "The claw can't reach that corner. Somebody small could give it a shove.";
+        [Tooltip("The toy has shoved the star to where the claw can take it (a round is free from then on). Placeholder.")] public string starReachedToast = "The claw can reach the star now!";
+        [Tooltip("The toy has come into the case, once per save slot. Placeholder.")] public string insideToast = "Shove the star out of the corner, inside the lines. The chute is the way out.";
+        [Tooltip("Beside E at the chute's hole, for the toy. Placeholder.")] public string chutePrompt = "Slide down the chute";
+        [Tooltip("Played as the star comes into reach.")] public CourseSounds.Cue starReached = new CourseSounds.Cue(null, 0.6f);
+        [Tooltip("Played as the toy drops into the case: Toy_Drop.")] public CourseSounds.Cue toyIn = new CourseSounds.Cue(null, 0.7f, 0.05f);
+
         [Header("Saving")]
         [Tooltip("A won prize is saved per slot under this plus its object's name (SaveGame's seen list): a reload does not put it back in the case; New Game does.")]
         public string saveKey = "claw:won:";

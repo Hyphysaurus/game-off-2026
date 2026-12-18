@@ -6,7 +6,7 @@ namespace ShiftJam
     /// <summary>
     /// The game menu on the family computer (D-0424). Paddle Rally is always there (it stays its own station, FamilyComputer);
     /// the other games need their disc, found in the house (<see cref="DiscPickup"/>). Life size only, as the desk is. Each
-    /// game has a target score: coins the first time, a star for all of them. Best scores are kept in the save slot.
+    /// game has a target score: coins the first time, a star for enough of them. Best scores are kept in the save slot.
     /// Numbers, words, sounds: Resources/ArcadeSettings. Lander: Shift Jam > Mini Games > Land Arcade (D-0424).
     /// </summary>
     [DefaultExecutionOrder(-55)]
@@ -34,7 +34,7 @@ namespace ShiftJam
         private bool _reached, _best;
 
         /// <summary>Every disc game there is, in menu order.</summary>
-        public static ScreenGame[] MakeGames(int seed) => new ScreenGame[] { new BrickGame(seed), new WormGame(seed + 1), new BugGame(seed + 2) };
+        public static ScreenGame[] MakeGames(int seed) => new ScreenGame[] { new BrickGame(seed), new WormGame(seed + 1), new BugGame(seed + 2), new RoadGame(seed + 3), new FallGame(seed + 4) };
 
         private ScreenGame Game => _games[_at - 1];
 
@@ -121,8 +121,8 @@ namespace ShiftJam
         {
             MiniGameScores.Keep(Game.Id, Game.Score);
             if (MiniGameRewards.CoinsOnce("disc-" + Game.Id, _s.targetCoins)) { _voice.Play(_s.win); Notice("TARGET REACHED: " + _s.targetCoins + " COINS"); }
-            foreach (ScreenGame g in _games) if (MiniGameScores.Best(g.Id) < g.Target) return;
-            Objectives.AwardStar(_s.star);
+            int reached = 0; foreach (ScreenGame g in _games) if (MiniGameScores.Best(g.Id) >= g.Target) reached++;
+            if (reached >= _s.starTargets) Objectives.AwardStar(_s.star);
         }
 
         private void Notice(string text) { _noticeText = text; _notice = 2.2f; }
@@ -150,8 +150,8 @@ namespace ShiftJam
             if (_notice > 0f)
             {
                 int w = PixelScreen.WideOf(_noticeText) + 8;
-                _screen.Box((PixelScreen.Width - w) / 2, 98, w, 11, PixelScreen.Gold);
-                _screen.Middle(_noticeText, 101, PixelScreen.Night);
+                _screen.Box((PixelScreen.Width - w) / 2, 95, w, 11, PixelScreen.Gold);
+                _screen.Middle(_noticeText, 98, PixelScreen.Night);
             }
             _display.Draw(_screen);
         }
@@ -163,14 +163,14 @@ namespace ShiftJam
             s.Box(10, 22, PixelScreen.Width - 20, 1, PixelScreen.Dim);
             for (int i = 0; i <= games.Length; i++)
             {
-                int y = 29 + i * 15;
+                int y = 28 + i * 11;
                 bool open = i == 0 || has(games[i - 1].Id);
-                if (i == at) { s.Box(8, y - 3, PixelScreen.Width - 16, 11, new Color32(24, 62, 66, 255)); s.Text(">", 11, y, PixelScreen.Gold); }
+                if (i == at) { s.Box(8, y - 2, PixelScreen.Width - 16, 9, new Color32(24, 62, 66, 255)); s.Text(">", 11, y, PixelScreen.Gold); }
                 s.Text(i == 0 ? "PADDLE RALLY" : open ? games[i - 1].Title : "NO DISC", 19, y, open ? PixelScreen.Ink : PixelScreen.Dim);
                 string right = i == 0 ? "VS COMPUTER" : open ? best(games[i - 1].Id) + "/" + games[i - 1].Target : "?";
                 s.Text(right, PixelScreen.Width - 12 - PixelScreen.WideOf(right), y, !open ? PixelScreen.Dim : i > 0 && best(games[i - 1].Id) >= games[i - 1].Target ? PixelScreen.Gold : PixelScreen.Mint);
             }
-            s.Middle(at > 0 && has(games[at - 1].Id) ? games[at - 1].Hint : "W/S CHOOSE", 90, PixelScreen.Amber);
+            s.Middle(at > 0 && has(games[at - 1].Id) ? games[at - 1].Hint : "W/S CHOOSE", 98, PixelScreen.Amber);
             s.Middle("SPACE START   ESC LEAVE", 111, PixelScreen.Dim);
         }
 

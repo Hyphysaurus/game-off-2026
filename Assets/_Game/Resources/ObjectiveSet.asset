@@ -396,6 +396,14 @@ MonoBehaviour:
     title: Tank battle
     room: Living Room
     doneWhen: []
+  - id: copycat
+    title: Copycat
+    room: Bedroom
+    doneWhen: []
+  - id: block-stack
+    title: Block stack
+    room: Living Room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

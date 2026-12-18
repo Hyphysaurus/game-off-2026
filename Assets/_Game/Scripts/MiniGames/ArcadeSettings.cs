@@ -11,7 +11,8 @@ namespace ShiftJam
         public bool online;
 
         [Min(0), Tooltip("Coins for reaching a game's target score, once a game.")] public int targetCoins = 10;
-        [Tooltip("The gold star for reaching all the targets.")] public string star = "disc-scores";
+        [Min(1), Tooltip("This many games' targets reached give the gold star.")] public int starTargets = 3;
+        [Tooltip("The gold star for reaching enough targets.")] public string star = "disc-scores";
 
         [Header("Words")]
         public string prompt = "Use the computer";

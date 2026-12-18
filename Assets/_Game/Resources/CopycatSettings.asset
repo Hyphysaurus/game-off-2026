@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49db0434f3cce54db370fabe3e2db65, type: 3}
+  m_Name: CopycatSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.CopycatSettings
+  on: 1
+  online: 0
+  startLength: 2
+  starLength: 7
+  star: copycat
+  lit: {x: 0.6, y: 0.32}
+  between: 0.16
+  stepSeconds: 8
+  pitch: {x: 0.8, y: 1, z: 1.26, w: 1.5}
+  prompt: Play copycat
+  watch: Watch
+  step: 'Step on the mats in the same order: {0} of {1}'
+  title: 'Copycat: {0}'
+  over: '{0} in a row. Best: {1}'
+  starHint: '{0} in a row. {1} wins a star.'
+  note:
+    clip: {fileID: 8300000, guid: cfc62a733c262fc41a91f90ea03fd3ba, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  right:
+    clip: {fileID: 8300000, guid: 93d34b91992495f4ab913e8a55c06f26, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  wrong:
+    clip: {fileID: 8300000, guid: 8ca48f8284ebc8c4fb67fed0d5f4dd09, type: 3}
+    volume: 0.6
+    pitchSpread: 0

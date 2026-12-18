@@ -1,4 +1,24 @@
 # STATUS — Shift Jam
+## 18 Dec 2026 15:37 — Branch `post-jam`: mini games (D-0421 to D-0428). LANDED headless, COMMITTED locally, not pushed
+- In the house: claw star (both sizes), chess + mate in one + checkers, hoops, disc games on the PC, jigsaw, toy train, shooting gallery, tank battle. Eight new gold stars. Where each is and how it plays: docs/DECISIONS.md.
+- Checked by this session: rules by console tests and robots, places and pictures headless. No play mode by this session.
+- Every game has its own settings asset in `Resources/` with an off switch, and its own lander under Shift Jam > Mini Games.
+- The work goes on this evening (more games after these).
+
+## 17 Dec 2026 17:05 — GamePix DROPPED (his call: "too much of a hassle")
+- No more GamePix work: the v35 test, the reply to Shane (Xsolla) and the Massimo thread are closed. The warble stays unsolved; itch web v31 is unaffected (GamePix's own audio caused it).
+- D-0420's GamePix-only code (behind `SHIFTJAM_GAMEPIX`) is still uncommitted in the tree; his call whether to commit it or drop it.
+
+## 11 Dec 2026 11:55 — GamePix v35 (D-0420): the music obeys Volume; F4 sound test. v35 .gpx READY for his upload (NOT committed)
+- Xsolla (Shane, 10 Dec) asked 6 questions about the warble. His v34 console (Volume 0, set by him): every tracked sound 0.00 except **Music A at 0.44**; he hears music with pitch shifts plus a warble and "ethereal noises", several at once. GamePix's audio memory sits at 63.5..64.00 of 64 MB.
+- Fixed (ours): `GamePixSpatialFade` left the streamed music out of the Volume (D-0414 thought Unity played it; GamePix does).
+- New: **F4** stops every game sound (yellow banner); F4 again brings them back. Report lists every playing source.
+- His recording: `D:\Videos\2026-12-11 11-47-58.mkv` (5 min); smaller copy for Xsolla in `D:\Videos\Shift Jam\gamepix-warble-2026-12-11\`.
+- **HIS TEST (v35 preview):** Volume 0 = silent? Then Volume up, wait for the warble, press F4: silence, or still noise? Screenshot the console after F4.
+- Reply to Shane: after his F4 result (draft in chat 11 Dec: Unity 6000.3.10f1, plugin 6.8, sdk.js 115.0.0, no soundOn/soundOff).
+- **His upload:** `D:\ShiftJam-WebTest\Builds\GamePix\SHIFTBOX_gpx_v35\Hyphysaurus_Games_SHIFTBOX_35.gpx` (built 6.6 min, user name scrubbed: 6 hits in the packed Editor.log, 0 left; shader scan 0 over the limit; never the `.bak`).
+- **Versions:** Windows v31 · web (itch) v31 · GamePix v34 uploaded, v35 ready.
+
 ## 7 Dec 2026 23:15 — The house's outer brick is solid (D-0419). LANDED headless, COMMITTED
 - His note (screenshot, garden side): "no collision on some of the outdoor walls of the house". Cause: the house shell's skirts (D-0279: the brick under the upper rooms, the hallway's tall-end brick, the tunnel covers) were drawn only, no colliders; D-0389 made the roofs solid but never the walls.
 - Survey from the garden (241,032 level rays, every 2 across and up, all four sides): 57,950 met brick with nothing solid behind it, all of them `House Shell (D-0279)/Skirts`. The ground floor's own walls were already solid.

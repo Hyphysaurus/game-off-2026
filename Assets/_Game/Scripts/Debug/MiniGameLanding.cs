@@ -23,8 +23,8 @@ namespace ShiftJam
         public bool Ok { get; private set; } = true;
         private static bool Chained, Failed;
 
-        /// <summary>Several landers in one headless run, one after the other: -landers HoopLander,ArcadeLander. Stops at the first
-        /// that fails.</summary>
+        /// <summary>Several landers in one headless run, one after the other: -landers HoopLander,ArcadeLander. Each opens and saves
+        /// the scene by itself, so one that fails does not stop the rest; the run then ends with an error.</summary>
         public static void RunSeveral()
         {
             Chained = true; Failed = false;
@@ -33,9 +33,8 @@ namespace ShiftJam
             foreach (string name in at < 0 ? new string[0] : args[at + 1].Split(','))
             {
                 var land = typeof(MiniGameLanding).Assembly.GetType("ShiftJam." + name)?.GetMethod("Land");
-                if (land == null) { Debug.Log("[Landers] FAILED: no " + name + ".Land"); Failed = true; break; }
+                if (land == null) { Debug.Log("[Landers] FAILED: no " + name + ".Land"); Failed = true; continue; }
                 try { land.Invoke(null, null); } catch (System.Exception e) { Debug.Log("[Landers] FAILED: " + name + ": " + (e.InnerException ?? e)); Failed = true; }
-                if (Failed) break;
             }
             EditorApplication.Exit(Failed ? 1 : 0);
         }

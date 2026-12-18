@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c004315fc6517df4cb8898f5a99172ac, type: 3}
+  m_Name: StackSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StackSettings
+  on: 1
+  online: 0
+  star: block-stack
+  starBlocks: 20
+  width: 9
+  height: 2.6
+  swing: 13
+  speed: 13
+  quicker: 0.45
+  topSpeed: 26
+  exact: 0.55
+  giveBack: 0.35
+  fieldOfView: 48
+  prompt: Stack blocks
+  title: 'Blocks: {0}'
+  keys: '<color=#8FE3FF>E/Space/click</color> drop the block  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: A, B)</color>'
+  over: '{0} blocks. Best: {1}'
+  starHint: '{0} blocks. {1} win a star.'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  drop:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.6
+    pitchSpread: 0.03
+  exactDrop:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  fall:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

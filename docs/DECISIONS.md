@@ -6710,3 +6710,18 @@
   who does nothing loses 40 of 40; no tank leaves the ring. Settings `Resources/TankSettings`.
 
   None of D-0425 to D-0428 was run in play mode by this session. Landers: Shift Jam > Mini Games.
+
+- **D-0429 (18 Dec 2026 15:46, branch `post-jam`) Two more discs for the PC: Road Hop and Block Fall.** Same menu and rules as D-0424.
+  Discs at (-60, -100) in the bedroom and (230, -310) downstairs; the Bug Swarm disc moved to (345, -45), clear of the train.
+  The star `disc-scores` now asks for any three targets of five (`ArcadeSettings` > Star Targets). **Checked headless:** a
+  robot that looks ahead passes Road Hop's 320 every time, clumsy ones stay under 100; Block Fall (300) is passed by three
+  robots of four, random keys score 0.
+
+- **D-0430 (18 Dec 2026 15:46, branch `post-jam`) Copycat mats in the bedroom** (star `copycat`). Four foam mats round (-62, 46): E in the
+  middle starts it, the mats light up in a row, step on them in the same order, the row grows by one. Both sizes, nothing is
+  taken over. The same mat never comes twice running. Seven in a row wins the star. Settings `Resources/CopycatSettings`.
+
+- **D-0431 (18 Dec 2026 15:46, branch `post-jam`) Block stack downstairs** (star `block-stack`). At (262, -305), both sizes: a block
+  swings over the tower, one button drops it, what hangs over is cut off; an exact drop cuts nothing and gives a little width
+  back. 20 blocks win the star. The rules are `MiniGames/StackRun`. **Checked headless:** a player off by about 0.05 s gets
+  the star in 59 games of 60, one off by 0.09 s in 9 of 60. Settings `Resources/StackSettings`.

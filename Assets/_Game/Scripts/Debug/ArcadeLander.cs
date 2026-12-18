@@ -46,7 +46,9 @@ namespace ShiftJam
 
             Disc(l, "bricks", "Brick Bounce", "CD_01", 0f, new Vector3(300, 0, -60), new Vector3(370, 0, -60), new Vector3(400, 0, -100), new Vector3(440, 0, -60));
             Disc(l, "worm", "Hungry Worm", "CD_02", 0f, new Vector3(80, 0, -100), new Vector3(40, 0, -60), new Vector3(60, 0, 80));
-            Disc(l, "bugs", "Bug Swarm", "CD_01", -160f, new Vector3(300, -160, -60), new Vector3(270, -160, -100), new Vector3(440, -160, -110));
+            Disc(l, "bugs", "Bug Swarm", "CD_01", -160f, new Vector3(345, -160, -45), new Vector3(440, -160, -110), new Vector3(360, -160, -30));
+            Disc(l, "road", "Road Hop", "CD_02", 0f, new Vector3(-60, 0, -100), new Vector3(0, 0, -100), new Vector3(-90, 0, -60));
+            Disc(l, "fall", "Block Fall", "CD_01", -160f, new Vector3(230, -160, -310), new Vector3(260, -160, -240), new Vector3(440, -160, -60));
             Games(l);
             l.Finish();
         }
@@ -102,7 +104,7 @@ namespace ShiftJam
                         ScreenKeys k = game.Robot(t);
                         if (seed > 4) k.Move = new Vector2(Mathf.Sin(t * 1.7f + seed), Mathf.Sin(t * 0.9f));   // a player who only wags the stick
                         game.Tick(1f / 60f, k);
-                        if (seed == 1 && Mathf.Abs(t - 12f) < 0.005f) { game.Draw(screen); Save(screen, "arcade_" + id); }
+                        if (seed == 1 && Mathf.Abs(t - (id == "road" ? 2.5f : 12f)) < 0.005f) { game.Draw(screen); Save(screen, "arcade_" + id); }
                     }
                     if (game.Over) { over++; if (seed > 4) clumsy++; }
                     best = Mathf.Max(best, game.Score); scores += " " + game.Score + (game.Over ? "" : "+");

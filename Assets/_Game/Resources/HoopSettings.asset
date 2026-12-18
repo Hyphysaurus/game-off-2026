@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b4e116ee74bcc44294d14e993d042eb, type: 3}
+  m_Name: HoopSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.HoopSettings
+  on: 1
+  online: 0
+  seconds: 45
+  starBaskets: 6
+  star: hoop-shots
+  sweepSeconds: 1.7
+  quicker: 0.95
+  quickestSweep: 0.85
+  sweepWidth: 20
+  cleanWithin: 4.6
+  bankUpTo: 10
+  rimWithin: 9
+  flySeconds: 0.85
+  arc: 26
+  fieldOfView: 44
+  dunkCoins: 10
+  prompt: Shoot hoops
+  title: 'Baskets: {0}'
+  aimKeys: '<color=#8FE3FF>E/Space</color> stop the light over the hoop  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: A, B)</color>'
+  over: '{0} baskets. Best: {1}'
+  starHint: '{0} baskets. {1} in one round wins a star.'
+  again: 'Round over: {0}'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  dunk: Slam dunk!
+  basket: Basket!
+  shoot:
+    clip: {fileID: 8300000, guid: ae7e06befd29c4e4c97b7061d12646c8, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  score:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.7
+    pitchSpread: 0.04
+  rim:
+    clip: {fileID: 8300000, guid: 6e2aaa04b606c0049b416e4fc45c0036, type: 3}
+    volume: 0.7
+    pitchSpread: 0.08
+  floor:
+    clip: {fileID: 8300000, guid: ad75df6220de31542bd531cd86e47e20, type: 3}
+    volume: 0.6
+    pitchSpread: 0.08
+  done:
+    clip: {fileID: 8300000, guid: 216bd37612dd3424abfbc5116204f279, type: 3}
+    volume: 0.6
+    pitchSpread: 0

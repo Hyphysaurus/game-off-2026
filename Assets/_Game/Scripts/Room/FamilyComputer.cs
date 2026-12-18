@@ -52,10 +52,21 @@ namespace ShiftJam
             worldDisplay?.Show(true);
         }
 
+        /// <summary>The game menu (ArcadeComputer, D-0424) stands in front of this one: it gives the prompt and starts the match.</summary>
+        public bool Fronted { get; set; }
+
+        /// <summary>Could this player start a match from where they stand?</summary>
+        public bool CanUse(Interactor who) => isActiveAndEnabled && state == State.Idle && Available && CanUseControls && IsKid(who) && NearSpot(who, false);
+
+        /// <summary>Starts a match next frame, asked by the game menu.</summary>
+        public void Begin(Interactor who) { if (CanUse(who)) pending = who; }
+
+        public Transform Glass => screenAnchor;
+
         /// <summary>Returns the desk prompt only for a kid in the playable approach to the desk.</summary>
         public string PromptFor(Interactor who)
         {
-            if (!isActiveAndEnabled || state != State.Idle || !Available || !CanUseControls || !IsKid(who) || !NearSpot(who, false)) return "";
+            if (Fronted || !CanUse(who)) return "";
             return string.IsNullOrWhiteSpace(settings.playPrompt) ? "Play Paddle Rally" : settings.playPrompt;
         }
 
@@ -110,7 +121,7 @@ namespace ShiftJam
 
         private bool TryStart(Interactor who)
         {
-            if (string.IsNullOrEmpty(PromptFor(who))) return false;
+            if (!CanUse(who)) return false;
             PlayerInput input = who.GetComponent<PlayerInput>();
             PlayerMoves playerMoves = who.GetComponent<PlayerMoves>();
             PlayerMotor motor = who.GetComponent<PlayerMotor>();

@@ -21,6 +21,24 @@ namespace ShiftJam
         public Transform Root { get; private set; }
         public List<Transform> All { get; private set; }
         public bool Ok { get; private set; } = true;
+        private static bool Chained, Failed;
+
+        /// <summary>Several landers in one headless run, one after the other: -landers HoopLander,ArcadeLander. Stops at the first
+        /// that fails.</summary>
+        public static void RunSeveral()
+        {
+            Chained = true; Failed = false;
+            string[] args = System.Environment.GetCommandLineArgs();
+            int at = System.Array.IndexOf(args, "-landers");
+            foreach (string name in at < 0 ? new string[0] : args[at + 1].Split(','))
+            {
+                var land = typeof(MiniGameLanding).Assembly.GetType("ShiftJam." + name)?.GetMethod("Land");
+                if (land == null) { Debug.Log("[Landers] FAILED: no " + name + ".Land"); Failed = true; break; }
+                try { land.Invoke(null, null); } catch (System.Exception e) { Debug.Log("[Landers] FAILED: " + name + ": " + (e.InnerException ?? e)); Failed = true; }
+                if (Failed) break;
+            }
+            EditorApplication.Exit(Failed ? 1 : 0);
+        }
 
         public MiniGameLanding(string tag) { Tag = "[" + tag + "]"; }
 
@@ -203,7 +221,8 @@ namespace ShiftJam
                 AssetDatabase.SaveAssets();
             }
             Debug.Log(Tag + (Ok ? " LANDED and saved.\n" : " FAILED, nothing in the scene was saved.\n") + Log);
-            if (Application.isBatchMode) EditorApplication.Exit(Ok ? 0 : 1);
+            if (!Ok) Failed = true;
+            if (Application.isBatchMode && !Chained) EditorApplication.Exit(Ok ? 0 : 1);
         }
     }
 }

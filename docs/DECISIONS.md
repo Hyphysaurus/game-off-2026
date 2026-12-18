@@ -6658,3 +6658,27 @@
     where the rules say after every one. The thinking takes at most about 5 ms of a frame. No play mode.
   - Numbers, words, puzzles, sounds: `Resources/BoardTableSettings` (with the off switch). Lander: Shift Jam > Mini Games >
     Land Board Table (D-0422).
+
+- **D-0423 (18 Dec 2026 15:21, branch `post-jam`) Shooting hoops in the playroom** (star `hoop-shots`).
+  - **Life size:** E at the yellow throw line starts a 45 second round. A light sweeps across the hoop, a press stops it; it
+    sweeps front to back, a press shoots. Middle goes in, a little long and straight goes in off the board, near the ring
+    bounces out. Each basket makes the light 5% quicker. Six in one round wins the star.
+  - **Toy:** dropping through the hoop from above is a slam dunk (10 coins, once a slot). The real ball thrown in by hand
+    also counts as a basket (words only).
+  - The shot is drawn, not simulated: the pack's net is narrower than its ball, so a real ball sticks in it.
+  - The start is a line on the floor and not the ball, because E at the ball picks it up (ThirdPersonGrab asks first).
+  - **Checked headless:** ring measured on the hoop's own mesh (8.9 in radius), clear floor at the line, nothing between
+    the view and the hoop, the light is over the hoop 0.39 s a pass at the start, 0.2 s at the quickest. No play mode.
+  - Numbers and words: `Resources/HoopSettings`. Lander: Shift Jam > Mini Games > Land Hoop (D-0423).
+
+- **D-0424 (18 Dec 2026 15:21, branch `post-jam`) A game menu on the family computer, and three discs** (star `disc-scores`).
+  - E at the desk now opens a menu. Paddle Rally is always there and is unchanged; when its match ends you are back at the
+    desk, not in the menu. Brick Bounce, Hungry Worm and Bug Swarm each need their disc, found by walking into it at either
+    size: playroom floor (440, -60), bedroom floor (80, -100), living room floor (300, -60). Each stands in a gold beam.
+  - Targets 600 / 150 / 500: 10 coins each the first time, the star for all three. Best scores are kept in the save slot.
+  - The games draw into a 160 x 120 picture shown both on the CRT and close up. They hold no Unity objects, so a check can
+    play them. A new game is one class in `MiniGames/ScreenGames.cs`, one line in `ArcadeComputer.MakeGames`, and a disc.
+  - **Checked headless:** each game played eight times (four by a robot, four by a stick-wagger): no errors, the wagger's
+    games all ended, the worm robot passed its target; the bug robot did not (best 365), though a wagger made 730. No play mode.
+  - Off switch, coins, words, sounds: `Resources/ArcadeSettings` (off = the computer is Paddle Rally alone again).
+    `MiniGameLanding.RunSeveral` runs several landers in one headless start.

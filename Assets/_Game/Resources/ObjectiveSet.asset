@@ -372,6 +372,14 @@ MonoBehaviour:
     title: Checkmate in one
     room: Living room
     doneWhen: []
+  - id: hoop-shots
+    title: Hoop shots
+    room: Playroom
+    doneWhen: []
+  - id: disc-scores
+    title: Disc scores
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

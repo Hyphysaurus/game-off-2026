@@ -6682,3 +6682,31 @@
     games all ended, the worm robot passed its target; the bug robot did not (best 365), though a wagger made 730. No play mode.
   - Off switch, coins, words, sounds: `Resources/ArcadeSettings` (off = the computer is Paddle Rally alone again).
     `MiniGameLanding.RunSeveral` runs several landers in one headless start.
+
+- **D-0425 (18 Dec 2026 15:35, branch `post-jam`) A jigsaw on the playroom floor** (star `jigsaw`). The pack's 20 pieces at (453, -26),
+  5 x 4. Toy: E takes a piece, walking pulls it, E lets go, near its place it clicks in. Life size: sit over it (keys, pad,
+  mouse). Pieces always lie the right way round; a held piece near its place lights the place. Five start in place. Placed
+  pieces are kept in the save slot; finished, it can be mixed up again. Where each piece belongs is read from the pack's own
+  texture mapping. **Checked headless:** every place taken once, furthest off 0.03, the floor round it is clear. Settings
+  `Resources/JigsawSettings`.
+
+- **D-0426 (18 Dec 2026 15:35, branch `post-jam`) A toy train to drive downstairs** (star `train-run`). Track, stations and train from
+  the pack at (296, -104), both sizes. 90 seconds: stop the engine on the yellow mark, the block goes off and the next comes
+  on, the mark moves to the other station. Too fast in a bend it tips over (2 seconds lost). Six deliveries win the star.
+  The rules are `MiniGames/TrainRun`, no Unity objects. **Checked headless:** the track closes and the train's path lies on
+  it; nothing stands on the line; a careful robot driver makes 9, a very careful one 6; full steam always tips. Settings
+  `Resources/TrainSettings`.
+
+- **D-0427 (18 Dec 2026 15:35, branch `post-jam`) A shooting gallery by the armory** (star `gallery`). At (352, -292): E at the stand
+  starts 40 seconds; toy soldiers stand up with a yellow disc behind them, quicker and quicker; they fall to whatever the
+  player holds (they take hits through `Damageable`). 14 hits win the star. Nothing is taken over: you move and shoot as
+  always. Without a weapon it points to the armory. **Checked headless:** all 8 can be hit from the stand, 42 stand up in a
+  round. Settings `Resources/GallerySettings`.
+
+- **D-0428 (18 Dec 2026 15:35, branch `post-jam`) Toy tank battle** (star `tank-battle`). A ring of sandbags at (420, -275) downstairs,
+  both sizes: three waves, three hits, shells bounce off walls once. Mouse aims the turret; with keys or a pad it helps onto
+  an enemy in sight. The rules are `MiniGames/TankBattle`, no Unity objects. The tanks are the Battle Stadium pack's models
+  without their scripts. **Checked headless:** a robot that wanders blindly and shoots what it sees wins 17 of 40; a player
+  who does nothing loses 40 of 40; no tank leaves the ring. Settings `Resources/TankSettings`.
+
+  None of D-0425 to D-0428 was run in play mode by this session. Landers: Shift Jam > Mini Games.

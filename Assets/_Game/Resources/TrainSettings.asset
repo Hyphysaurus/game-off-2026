@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd7586e11c888e5458cb4e07849b3d0c, type: 3}
+  m_Name: TrainSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.TrainSettings
+  on: 1
+  online: 0
+  seconds: 90
+  starDeliveries: 6
+  star: train-run
+  power: 9
+  brake: 16
+  drag: 1.2
+  topSpeed: 36
+  bendSpeed: 23
+  bendGrace: 0.45
+  tippedSeconds: 2
+  stopWithin: 4.5
+  loadSeconds: 0.8
+  behind: 25
+  above: 17
+  fieldOfView: 60
+  prompt: Drive the train
+  title: 'Deliveries: {0}'
+  keys: '<color=#8FE3FF>W/S</color> faster, brake  stop at the yellow mark  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, B)</color>'
+  over: '{0} deliveries. Best: {1}'
+  starHint: '{0} deliveries. {1} in one run wins a star.'
+  againTitle: 'Run over: {0}'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  tipped: Too fast for the bend.
+  rolling:
+    clip: {fileID: 8300000, guid: 49f293863efd900408b627ec4a178d85, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  whistle:
+    clip: {fileID: 8300000, guid: 4375239655bf0a04aa85793ca730459b, type: 3}
+    volume: 0.6
+    pitchSpread: 0.03
+  load:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0.04
+  crash:
+    clip: {fileID: 8300000, guid: 6e2aaa04b606c0049b416e4fc45c0036, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  done:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.6
+    pitchSpread: 0

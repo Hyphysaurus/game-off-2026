@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b61dd670283686d449343dbe0da875f1, type: 3}
+  m_Name: TankSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.TankSettings
+  on: 1
+  online: 0
+  star: tank-battle
+  hits: 3
+  speed: 15
+  turnSpeed: 240
+  turretSpeed: 360
+  reload: 0.45
+  shells: 3
+  safeSeconds: 1.5
+  enemySpeed: 7.5
+  enemyTurretSpeed: 95
+  enemyReload: {x: 1.8, y: 3}
+  enemyError: 9
+  waves:
+  - {x: 1, y: 1}
+  - {x: 1, y: 2}
+  - {x: 2, y: 2}
+  shellSpeed: 32
+  bounces: 1
+  fieldOfView: 42
+  prompt: Play tank battle
+  title: 'Wave {0} of {1}   Armor: {2}'
+  keys: '<color=#8FE3FF>WASD</color> drive  <color=#8FE3FF>mouse</color> aim  <color=#8FE3FF>click/Space</color>
+    fire  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  won: Battle won
+  lost: Battle lost
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  fire:
+    clip: {fileID: 8300000, guid: 990868152257ecf44a9aded2a93970cb, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  bounce:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.3
+    pitchSpread: 0.08
+  hit:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.6
+    pitchSpread: 0.06
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

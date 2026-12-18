@@ -380,6 +380,22 @@ MonoBehaviour:
     title: Disc scores
     room: Playroom
     doneWhen: []
+  - id: jigsaw
+    title: Jigsaw
+    room: Playroom
+    doneWhen: []
+  - id: train-run
+    title: Train run
+    room: Living Room
+    doneWhen: []
+  - id: gallery
+    title: Shooting gallery
+    room: Playroom
+    doneWhen: []
+  - id: tank-battle
+    title: Tank battle
+    room: Living Room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

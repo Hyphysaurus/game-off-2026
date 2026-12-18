@@ -6639,3 +6639,22 @@
   - **Checked headless:** compiles; the lander's ten placement checks (reach, room behind the star, both drop points clear
     and over a floor, an adult at the front can still shift) and four pictures. No play mode.
   - **Off:** untick "Claw Star (D-0421)" in Greybox and empty ClawGame > Star.
+
+- **D-0422 (18 Dec 2026 15:05, branch `post-jam`) Chess, checkmate in one, and checkers on one board** (star `chess-mate`).
+  His ask: "a playable chess board". It lies on the empty living room floor (405, -75), the pack's own board and pieces at
+  1.6 times their size, sunk so the toy can hop on; the same board and the same game at both sizes.
+  - **Life size:** E sits down to it (framed view; keys, pad or mouse). **Toy:** E takes hold of a light piece, you drag it
+    by walking, the squares it may go to light up, E puts it down. The computer answers with the dark pieces either way.
+  - **Games:** chess against a beatable computer (looks 2 moves ahead, plays up to 0.6 of a pawn worse than its best);
+    "Checkmate in one" (six positions, wrong moves are taken back; the first solved gives the star, so nobody has to win at
+    chess for it); checkers (must jump, double jumps, kings). The red clock beside the board, or Q, changes the game.
+    First win against the computer: 10 coins, once per game and slot.
+  - **Shared parts for every mini game after this:** `MiniGames/MiniGameSession.cs` (sitting down: camera, keys, body
+    hidden, all given back), `MiniGameVoice`, `MiniGameRewards`, `Debug/MiniGameLanding.cs`. The rules
+    (`Room/ChessRules`, `Room/ChessMind`, `MiniGames/CheckersRules`) have no Unity in them.
+  - **Checked:** rules against the published game counts (chess: six positions, up to 4,085,603 games; checkers: to 8
+    moves, 845,931), all match; each puzzle has exactly one mating move; the computer beat a random player 20 of 20 (chess
+    at 2 ahead; checkers at 2, 4 and 6). Headless in the scene: whole games of all three, 1,770 moves, the pieces stand
+    where the rules say after every one. The thinking takes at most about 5 ms of a frame. No play mode.
+  - Numbers, words, puzzles, sounds: `Resources/BoardTableSettings` (with the off switch). Lander: Shift Jam > Mini Games >
+    Land Board Table (D-0422).

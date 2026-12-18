@@ -368,6 +368,10 @@ MonoBehaviour:
     title: Star in the claw machine
     room: Bedroom
     doneWhen: []
+  - id: chess-mate
+    title: Checkmate in one
+    room: Living room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

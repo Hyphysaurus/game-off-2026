@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320ce06d2454b9847878bfd4ee8ec9de, type: 3}
+  m_Name: BoardTableSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BoardTableSettings
+  on: 1
+  online: 0
+  chessDepth: 2
+  chessSlack: 60
+  checkersDepth: 3
+  checkersSlack: 25
+  thinkAtLeast: 0.7
+  thinkPerFrame: 3
+  puzzles:
+  - 6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1
+  - k7/8/1K6/8/8/8/8/7R w - - 0 1
+  - 7k/6pp/8/6N1/8/1Q6/6PP/6K1 w - - 0 1
+  - r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1
+  - 7k/R7/5N2/8/8/8/6PP/6K1 w - - 0 1
+  - 6rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1
+  puzzleStar: chess-mate
+  winCoins: 10
+  slideSeconds: 0.35
+  lift: 0.35
+  dragAhead: 0.45
+  fieldOfView: 42
+  cursor: {r: 1, g: 1, b: 1, a: 0.45}
+  chosen: {r: 0.3, g: 0.75, b: 1, a: 0.6}
+  target: {r: 1, g: 0.8, b: 0.2, a: 0.6}
+  last: {r: 0.45, g: 0.75, b: 0.5, a: 0.45}
+  danger: {r: 1, g: 0.25, b: 0.2, a: 0.65}
+  chess: Chess
+  puzzle: Checkmate in one
+  checkers: Checkers
+  sitPrompt: Play {0}
+  againPrompt: Play again
+  pickPrompt: Move the {0}
+  placePrompt: Put it here
+  backPrompt: Put it back
+  switchPrompt: 'Change the game: {0}'
+  pieceNames:
+  - pawn
+  - knight
+  - bishop
+  - rook
+  - queen
+  - king
+  checkerName: checker
+  yourMove: '{0}: your move'
+  goOn: '{0}: jump again'
+  check: '{0}: check!'
+  thinking: '{0}: the computer is thinking'
+  puzzleTitle: Checkmate in one move
+  puzzleWrong: Not checkmate. One move ends it, try again.
+  puzzleSolved: Checkmate! That's it.
+  won: '{0}: you win!'
+  lost: '{0}: the computer wins'
+  draw: '{0}: a draw'
+  keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> pick
+    up, put down  <color=#8FE3FF>Q</color> other game  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(mouse: click; pad: stick, A, Y, B)</color>'
+  pick:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  place:
+    clip: {fileID: 8300000, guid: 15398db5bf899e54c9ecdcd4f3fa87ad, type: 3}
+    volume: 0.8
+    pitchSpread: 0.06
+  take:
+    clip: {fileID: 8300000, guid: bc043a22cae738648a699d1d3af6b29e, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 7bbd522f4cffd9143bdb85c94ab74399, type: 3}
+    volume: 0.6
+    pitchSpread: 0

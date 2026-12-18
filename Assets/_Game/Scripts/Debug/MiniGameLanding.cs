@@ -137,6 +137,32 @@ namespace ShiftJam
             Say("star '" + id + "' \"" + title + "\" added; stars now " + stars.arraySize);
         }
 
+        /// <summary>The height of whatever is under a point.</summary>
+        public float TopOf(Vector3 from, float reach)
+        {
+            Physics.SyncTransforms();
+            if (Physics.Raycast(from, Vector3.down, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore)) return hit.point.y;
+            Fail("nothing under " + from);
+            return from.y - reach;
+        }
+
+        /// <summary>A see-through unlit colour for lit squares and marks; made once.</summary>
+        public Material Glow(string path)
+        {
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            m.SetFloat("_Surface", 1f); m.SetFloat("_Blend", 0f); m.SetFloat("_ZWrite", 0f);
+            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
         public static Bounds Box(Transform t)
         {
             Renderer[] rs = t.GetComponentsInChildren<Renderer>();

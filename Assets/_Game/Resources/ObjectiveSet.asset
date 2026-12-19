@@ -548,6 +548,14 @@ MonoBehaviour:
     title: Catch the rabbit
     room: Bedroom
     doneWhen: []
+  - id: rail-puzzle
+    title: Rail puzzle
+    room: Bedroom
+    doneWhen: []
+  - id: marble-solitaire
+    title: Marble solitaire
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

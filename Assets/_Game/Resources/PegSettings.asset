@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4a6c5f6de0d2b43a7c16e26fca1cee, type: 3}
+  m_Name: PegSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PegSettings
+  on: 1
+  online: 0
+  star: marble-solitaire
+  starLeft: 3
+  jumpSeconds: 0.28
+  fieldOfView: 40
+  prompt: Play marble solitaire
+  title: 'Marbles left: {0}'
+  keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> pick
+    up  <color=#8FE3FF>Q</color> take back  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse:
+    click; pad: stick, A, Y, B)</color>'
+  heldKeys: '<color=#8FE3FF>W/A/S/D</color> jump that way  <color=#8FE3FF>E/Space</color>
+    put back  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click a hole;
+    pad: stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Q</color> take
+    back  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, Y, B)</color>'
+  how: 'Jump a marble over its neighbour into a hole: the neighbour comes off.'
+  over: 'No more jumps. Left: {0}. Fewest: {1}'
+  starHint: 'No more jumps. Left: {0}. {1} or fewer win a star.'
+  lift:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  jump:
+    clip: {fileID: 8300000, guid: 31486a12c4fd93547bee05ecceb53301, type: 3}
+    volume: 0.6
+    pitchSpread: 0.06
+  refused:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

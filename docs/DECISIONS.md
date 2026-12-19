@@ -6949,3 +6949,14 @@
   wins 60, with pauses 53, only walking 9, standing 0.
 - **Shadows (18 Dec 2026 18:51):** 339 flat parts of the mini games (lines, pads, lit squares) cast none any more. All the mini games
   together: 1069 of the scene's 5577 renderers, 0.6 of its 3.0 million triangles. Not measured as frame time.
+
+- **D-0472 (18 Dec 2026 19:04, branch `post-jam`) Rail puzzle in the bedroom** (star `rail-puzzle`), both sizes, at (40, -30). Turn the
+  pieces until the train gets to the station; rails joined to it turn gold, then it drives them. Three boards of 25 pieces in
+  80 s, 8 s more per board. Rules `MiniGames/RailRun`, settings `Resources/RailSettings`; the rail pieces are two meshes the
+  lander makes. **Checked headless:** 1200 boards can all be solved and none begins solved; a quick robot wins 100 of 100, a
+  slow one (about 35 s a board) 0, turning anyhow 0. The slow figure says the clock may be too tight: `seconds` is the dial
+  (at 100 s and 10 s more the slow one won 42).
+- **D-0473 (18 Dec 2026 19:04, branch `post-jam`) Marble solitaire in the garden** (star `marble-solitaire`: three or fewer left), both
+  sizes, at (500, 175). Q takes a jump back, and the board stays as it is when you leave. Rules `MiniGames/PegRun`, settings
+  `Resources/PegSettings`. **Checked headless:** jumping anyhow wins the star 0 of 400 times, with some care 102 of 400, with
+  care and up to thirty tries 40 of 40.

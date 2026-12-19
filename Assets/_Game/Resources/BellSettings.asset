@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96c3fa4886e85e54f89651aa62ba9b94, type: 3}
+  m_Name: BellSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BellSettings
+  on: 1
+  online: 0
+  star: bell-duel
+  rivals:
+  - 0.6
+  - 0.5
+  - 0.43
+  - 0.38
+  - 0.34
+  lives: 3
+  wait: {x: 1.3, y: 4}
+  tricksFrom: 2
+  fieldOfView: 40
+  prompt: Duel at the bell
+  title: 'Rival {0} of {1}   Lives: {2}'
+  keys: 'Hit the bell when the lamp turns green, never before.  <color=#8FE3FF>E/Space/click</color>
+    hit  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  first: '{0} ms against {1} ms'
+  late: 'Too late: {0} ms were needed'
+  early: Too early
+  won: 'All {0} rivals beaten. Best: {1} ms'
+  lost: '{0} of {1} rivals beaten.'
+  ready:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  trick:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  bell:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  beaten:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

@@ -728,6 +728,14 @@ MonoBehaviour:
     title: Ring sorting
     room: Bedroom
     doneWhen: []
+  - id: colour-call
+    title: Colour call
+    room: Playroom
+    doneWhen: []
+  - id: bell-duel
+    title: Bell duel
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

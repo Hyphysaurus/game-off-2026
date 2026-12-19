@@ -7165,3 +7165,12 @@
 - **D-0519 (18 Dec 2026 21:46, branch `post-jam`) Ring sorting in the bedroom** (star `ring-sorting`), either size, at (0, 30): put each colour on a
   peg of its own; boards of 3, 4 and 5 colours, new ones each time. Settings `Resources/PourSettings`. **Checked headless:** each of 100
   boards of every kind can be done, in about 11, 15 and 20 moves.
+- **D-0520 (18 Dec 2026 21:53, branch `post-jam`) Colour call in the playroom** (star `colour-call`), toy size, at (575, -150): a colour is called on
+  three signs and by name in the panel; get onto a tile of it before all the others drop. 14 rounds, 2.4 down to 1.1 seconds, six tiles
+  down to two, three lives. Settings `Resources/CallSettings`. **Checked headless (200 games each):** a robot that takes 0.35 or 0.6
+  seconds to see the nearest right tile always wins, walking too; a person has to look for it, so the pace needs a real try. Standing
+  still 0, running anywhere 0.
+- **D-0521 (18 Dec 2026 21:53, branch `post-jam`) Bell duel in the garden** (star `bell-duel`), either size, at (367, 175): hit the bell when the lamp
+  turns green, before the rival does; five rivals from 600 down to 340 ms, three lives; from the third on the lamp may flash blue, which
+  does not count. Settings `Resources/BellSettings` (`rivals`). **Checked headless (300 games each):** a hand of 0.26 s always wins, 0.30 s
+  284, 0.36 s 126, one that takes any light for green 57, hitting all the time 0.

@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35152aa2fbb359e45a4c4734909e11b6, type: 3}
+  m_Name: WordSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.WordSettings
+  on: 1
+  online: 0
+  star: guess-the-word
+  inARow: 3
+  wrongs: 7
+  words:
+  - CASTLE
+  - TEDDY
+  - ROBOT
+  - MARBLE
+  - PIANO
+  - DOMINO
+  - TRAIN
+  - CHESS
+  - BALLOON
+  - PUZZLE
+  - PILLOW
+  - BLANKET
+  - CUSHION
+  - LAMP
+  - CARPET
+  - CUPBOARD
+  - BOOKCASE
+  - PENCIL
+  - CRAYON
+  - SCISSORS
+  - BASKET
+  - BUCKET
+  - KETTLE
+  - TEAPOT
+  - FRIDGE
+  - TOASTER
+  - SAUCER
+  - SPOON
+  - TABLE
+  - STOOL
+  - WINDOW
+  - CURTAIN
+  - STAIRS
+  - HALLWAY
+  - KITCHEN
+  - BEDROOM
+  - PLAYROOM
+  - GARDEN
+  - FLOWER
+  - MUSHROOM
+  - FENCE
+  - POND
+  - SWING
+  - SLIDE
+  - KITE
+  - WAGON
+  - ROCKET
+  - DRAGON
+  - PIRATE
+  - SOLDIER
+  - TANK
+  - DICE
+  - BLOCKS
+  - PINWHEEL
+  - NOTEBOOK
+  - ENVELOPE
+  - CALENDAR
+  - CLOCK
+  - MIRROR
+  - PAINTING
+  tells: 2
+  fieldOfView: 44
+  prompt: Guess the word
+  title: 'Word {0} of {1}   Wrong letters left: {2}'
+  keys: 'Something in this house.  <color=#8FE3FF>WASD</color> letter  <color=#8FE3FF>E/Space</color>
+    choose  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  right: That is the word
+  won: All {0} words guessed.
+  lost: It was {0}. {1} words guessed.
+  good:
+    clip: {fileID: 8300000, guid: f7167b1000cb9fb4b85b5e852a60132d, type: 3}
+    volume: 0.6
+    pitchSpread: 0.03
+  bad:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  done:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

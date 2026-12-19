@@ -7060,3 +7060,19 @@
 - **D-0495 (18 Dec 2026 20:22, branch `post-jam`) Odd ball in the living room** (star `odd-ball`), either size, at (295, -98): nine balls, one heavier
   or lighter, a pair of scales, two weighings, then point at it; three sets in a row win. Settings `Resources/WeighSettings`.
   **Checked headless (300 games each):** weighing in threes 300, in fours 51, in twos 135, pointing at any 0.
+
+- **D-0496 (18 Dec 2026 20:33, branch `post-jam`) Musical chairs in the playroom** (star `musical-chairs`), toy size, at (553, -53): four others walk
+  round the stools while the music plays (the house music is lowered, as for the dance mat); when it stops, run to a free stool. Over
+  the white line when it stops is out. Four rounds. Settings `Resources/ChairsSettings`. **Checked headless (200 games each):** quick at
+  a sprint 200, slower to notice 110, quick but walking 169, asleep or waiting on a stool 0.
+- **D-0497 (18 Dec 2026 20:33, branch `post-jam`) Shut the box in the bedroom** (star `shut-the-box`), either size, at (-78, 31): two dice, put down
+  numbers that add up to the roll; 8 or less left standing wins. Settings `Resources/ShutSettings`. **Checked headless (1000 games
+  each):** biggest numbers first 401, any that fit 92, smallest first 49.
+- **D-0498 (18 Dec 2026 20:33, branch `post-jam`) Goalkeeper in the living room** (star `goalkeeper`), toy size, at (260, -67): ten shots, each faster;
+  save seven. The high ones need a jump. No net behind the goal: the toy's camera stands there. Settings `Resources/KeeperSettings`.
+  **Checked headless (200 games each):** quick 200, slower to notice 188, never jumping 101, standing still 1. The robots know exactly
+  where a ball will cross the line, so a person will save fewer.
+- **D-0499 (18 Dec 2026 20:33, branch `post-jam`) Guess the word in the living room** (star `guess-the-word`), either size, at (330, -60): words for
+  things in the house, letter by letter; a wrong letter takes a block off the tower, seven a word; three words in a row win. The word
+  list is in `Resources/WordSettings`. **Checked headless (200 games each):** thinking of things that fit 168, commonest letters first 0,
+  any letters 0.

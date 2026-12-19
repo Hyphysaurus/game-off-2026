@@ -636,6 +636,22 @@ MonoBehaviour:
     title: Odd ball
     room: Downstairs
     doneWhen: []
+  - id: shut-the-box
+    title: Shut the box
+    room: Bedroom
+    doneWhen: []
+  - id: musical-chairs
+    title: Musical chairs
+    room: Playroom
+    doneWhen: []
+  - id: goalkeeper
+    title: Goalkeeper
+    room: Downstairs
+    doneWhen: []
+  - id: guess-the-word
+    title: Guess the word
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

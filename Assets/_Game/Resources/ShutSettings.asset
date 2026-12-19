@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61ee34d937239dc42b1ba49c51590eb3, type: 3}
+  m_Name: ShutSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ShutSettings
+  on: 1
+  online: 0
+  star: shut-the-box
+  starLeft: 8
+  rollSeconds: 0.9
+  fieldOfView: 42
+  prompt: Shut the box
+  roll: '{0} still standing'
+  pick: 'Rolled {0}: {1} to go'
+  rollKeys: '<color=#8FE3FF>E/Space</color> roll  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  pickKeys: 'Put down numbers that add up to the roll.  <color=#8FE3FF>A/D</color>
+    choose  <color=#8FE3FF>E/Space</color> down or up  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  againKeys: '{0} or less wins a star.  <color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: A, B)</color>'
+  shut: The box is shut!
+  over: 'Rolled {0}, nothing fits: {1} left standing'
+  dice:
+    clip: {fileID: 8300000, guid: b1d26cae99a6a904385bb4e37b51e18b, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
+  flip:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  no:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

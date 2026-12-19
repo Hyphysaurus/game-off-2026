@@ -61,6 +61,9 @@ namespace ShiftJam
         public void Fail(string line) { Ok = false; Log.AppendLine(Tag + " FAILED: " + line); }
         public bool Check(bool good, string what) { if (good) Say("ok: " + what); else Fail(what); return good; }
 
+        /// <summary>Is this root object one of the mini games? Their names end in their decision, D-0421 and up.</summary>
+        public static bool IsGame(string root) => root.Contains("(D-04") || root.Contains("(D-05");
+
         public Transform Find(string name) => All.FirstOrDefault(t => t != null && t.name == name);
         public T FindPart<T>() where T : Component => All.Where(t => t != null).Select(t => t.GetComponent<T>()).FirstOrDefault(c => c != null);
 
@@ -244,20 +247,20 @@ namespace ShiftJam
             Physics.SyncTransforms();
             var taken = new List<Bounds>();
             foreach (GameObject g in Scene.GetRootGameObjects())
-                if (g.transform != Root && g.name.Contains("(D-04"))
+                if (g.transform != Root && IsGame(g.name))
                 {
                     foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) taken.Add(r.bounds);
                     foreach (Collider c in g.GetComponentsInChildren<Collider>()) if (c.isTrigger) taken.Add(c.bounds);   // where its E works
                 }
             // nor where anything else in the house answers E: a ruler to pick up, a switch, a car
             foreach (GameObject g in Scene.GetRootGameObjects())
-                if (g.transform != Root && !g.name.Contains("(D-04"))
+                if (g.transform != Root && !IsGame(g.name))
                     foreach (IInteractable other in g.GetComponentsInChildren<IInteractable>())
                         foreach (Collider c in ((Component)other).GetComponentsInChildren<Collider>()) if (c.bounds.min.y < wish.y + 10f && c.bounds.max.y > wish.y - 1f) taken.Add(c.bounds);
             // nor inside something that is only drawn: the physics below would not notice it (a pedestal in the playroom)
             foreach (MeshRenderer r in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
-                Bounds b = r.bounds; if (!r.enabled || b.size.magnitude > 160f || b.max.y < wish.y + 0.3f || b.min.y > wish.y + height || r.transform.root.name.Contains("(D-04") || r.GetComponentInParent<Collider>() != null || r.GetComponentInChildren<Collider>() != null) continue;
+                Bounds b = r.bounds; if (!r.enabled || b.size.magnitude > 160f || b.max.y < wish.y + 0.3f || b.min.y > wish.y + height || IsGame(r.transform.root.name) || r.GetComponentInParent<Collider>() != null || r.GetComponentInChildren<Collider>() != null) continue;
                 taken.Add(b);
             }
             bool Open(Vector3 p)
@@ -362,7 +365,7 @@ namespace ShiftJam
         public static void FlatAll()
         {
             var l = new MiniGameLanding("Flat"); Scene open = SceneManager.GetActiveScene(); if (!Application.isBatchMode && open.isDirty) { Debug.LogWarning("[Flat] NOT done: the open scene has unsaved changes."); return; }
-            l.Scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single); int n = 0; foreach (GameObject g in l.Scene.GetRootGameObjects()) if (g.name.Contains("(D-04")) n += Flat(g.transform);
+            l.Scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single); int n = 0; foreach (GameObject g in l.Scene.GetRootGameObjects()) if (IsGame(g.name)) n += Flat(g.transform);
             l.Say(n + " flat parts cast no shadow any more"); l.Finish();
         }
 
@@ -372,7 +375,7 @@ namespace ShiftJam
         {
             var l = new MiniGameLanding("Far"); Scene open = SceneManager.GetActiveScene(); if (!Application.isBatchMode && open.isDirty) { Debug.LogWarning("[Far] NOT done: the open scene has unsaved changes."); return; }
             l.Scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single); var s = l.Settings<MiniGameFarSettings>(MiniGameFarSettings.ResourceName); var all = new List<MiniGameFar>();
-            foreach (GameObject g in l.Scene.GetRootGameObjects()) if (g.name.Contains("(D-04")) { var far = g.GetComponent<MiniGameFar>(); all.Add(far != null ? far : g.AddComponent<MiniGameFar>()); }
+            foreach (GameObject g in l.Scene.GetRootGameObjects()) if (IsGame(g.name)) { var far = g.GetComponent<MiniGameFar>(); all.Add(far != null ? far : g.AddComponent<MiniGameFar>()); }
             int whole = all.Sum(f => f.GetComponentsInChildren<Renderer>().Count(r => r.enabled)); l.Say($"{all.Count} games, {whole} parts drawn at once before");
             foreach (var (where, eye) in new[] { ("bedroom", new Vector3(0f, 20f, 0f)), ("hallway", new Vector3(110f, 10f, -165f)), ("playroom", new Vector3(480f, 20f, -140f)), ("living room", new Vector3(260f, -140f, -135f)), ("kitchen", new Vector3(590f, -140f, -135f)), ("garden", new Vector3(500f, -140f, 250f)), ("bedroom window", new Vector3(0f, 60f, 125f)) }) l.Say($"from the {where}: {all.Sum(f => f.Count(eye, s))}");
             foreach (MiniGameFar f in all) { Transform t = GameStops.All().Where(g => g.transform.root == f.transform).Select(g => g.transform).FirstOrDefault(); if (t != null && f.Count(t.position + Vector3.up * 6f, s) == 0 && f.GetComponentsInChildren<Renderer>().Length > 0) l.Fail(f.name + " would not be drawn while it is played"); }

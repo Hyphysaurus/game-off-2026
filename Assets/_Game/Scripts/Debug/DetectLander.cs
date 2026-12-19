@@ -24,7 +24,7 @@ namespace ShiftJam
             l.Root.position = l.Free(wish, new Vector2(3.5f, 3.5f), 14f, 200f); if (!l.Ok) { l.Finish(); return; } Vector3 o = l.Root.position;
 
             // walk out from the post, step by step, over ground a toy can stand on
-            var games = l.Scene.GetRootGameObjects().Where(g => g.name.Contains("(D-04") && g.transform != l.Root).SelectMany(g => g.GetComponentsInChildren<Collider>()).Where(c => c.isTrigger).Select(c => c.bounds).ToArray();
+            var games = l.Scene.GetRootGameObjects().Where(g => MiniGameLanding.IsGame(g.name) && g.transform != l.Root).SelectMany(g => g.GetComponentsInChildren<Collider>()).Where(c => c.isTrigger).Select(c => c.bounds).ToArray();
             List<Vector3> places = l.Walk(o, Step, Wide, 1.6f, 0.4f).Skip(1).Where(p => MiniGameLanding.RoomAt(p + Vector3.up * 0.9f) == "Garden" && !games.Any(g => g.Intersects(new Bounds(p + Vector3.up, Vector3.one * 3f)))).ToList();
             l.Say($"{places.Count} places the toy can walk to within {Wide} of the post"); l.Check(places.Count >= 120, "room enough for a hunt"); if (!l.Ok) { l.Finish(); return; }
 

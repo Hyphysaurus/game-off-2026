@@ -27,7 +27,7 @@ namespace ShiftJam
             float up = s.size + 0.35f;   // clear of seams and mats
             FlightRun.Look look = FlightGame.Room(s.size, null);
             Physics.SyncTransforms();
-            Bounds[] others = l.All.Where(t => t != null && t.parent == null && t.name.Contains("(D-04") && t != l.Root).SelectMany(t => t.GetComponentsInChildren<Collider>()).Select(c => c.bounds).ToArray();
+            Bounds[] others = l.All.Where(t => t != null && t.parent == null && MiniGameLanding.IsGame(t.name) && t != l.Root).SelectMany(t => t.GetComponentsInChildren<Collider>()).Select(c => c.bounds).ToArray();
 
             bool Open(Vector3 p) => GolfGame.Floor(p) && !Physics.CheckSphere(p + Vector3.up * 3.5f, 4.6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && !others.Any(b => b.SqrDistance(p) < 16f)
                 && Physics.Raycast(p + Vector3.up * 2f, Vector3.down, out RaycastHit h, 6f, ~0, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.point.y - l.Root.position.y) < 0.4f;

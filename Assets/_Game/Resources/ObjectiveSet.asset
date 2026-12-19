@@ -620,6 +620,14 @@ MonoBehaviour:
     title: Sum run
     room: Playroom
     doneWhen: []
+  - id: dress-alike
+    title: Dress alike
+    room: Bedroom
+    doneWhen: []
+  - id: lost-mascots
+    title: Lost mascots
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

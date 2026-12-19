@@ -21,7 +21,7 @@ MonoBehaviour:
   fieldOfView: 42
   prompt: Who is it?
   title: '{0}'
-  count: 'Person {0} of {1}   Turns left: {2}'
+  count: '   {0} of {1}, turns: {2}'
   keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> ask,
     or name a person  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click;
     pad: stick, A, B)</color>'

@@ -7040,3 +7040,15 @@
   at sums always wins, having to count 155, running anywhere 1; 3000 sums checked to have one right answer.
   The landers' search for open floor now also sees things that are drawn but have no collider (the World Pass pedestal in the
   playroom); who is it? moved 9 for it, no other game stands in one.
+
+- **D-0492 (18 Dec 2026 20:17, branch `post-jam`) Dress alike in the bedroom** (star `dress-alike`), either size, at (61, -50): a guest is seen for a
+  moment (4 s, down to 1 s in round five), the curtain falls, and the doll beside it is dressed the same from memory: hat, glasses,
+  moustache, colour. Every wrong piece costs one of three lives. Settings `Resources/DressSettings`. The wardrobe room was the first
+  wish, but the Greybox scene has no such room (only lawn at its place on the atlas). **Checked headless (300 games each):** a good
+  memory 300, now and then forgetting a piece 277, hat and colour only 0, guessing 0.
+- **D-0493 (18 Dec 2026 20:17, branch `post-jam`) Lost mascots** (star `lost-mascots`), either size: ten Battle Stadium mascots stand in the most
+  closed-in places a toy can walk to; walk up to one and it is found, kept in the save slot. Bedroom: bull (48, 16), chick (9, 127).
+  Playroom: robot (368, -57), octopus (515, -237), red bird (671, -90). Living room: ostrich (267, 28), blue pig (399, -188). Kitchen:
+  cactus (670, -132), other robot (673, -192). Garden: green bird (377, 256). Settings `Resources/MascotSettings`. **Checked headless:**
+  each place is reached by the landers' walk search for a toy's step; not checked whether a life-size player can reach into each.
+  The titles of the game books and who is it? are one line now (the score panel has room for one).

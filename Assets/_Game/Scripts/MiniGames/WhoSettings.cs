@@ -18,7 +18,7 @@ namespace ShiftJam
         [Header("Words")]
         public string prompt = "Who is it?";
         public string title = "{0}";
-        public string count = "Person {0} of {1}   Turns left: {2}";
+        public string count = "   {0} of {1}, turns: {2}";
         public string keys = "<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> ask, or name a person  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A, B)</color>";
         public string againKeys = "<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
         public string how = "Someone is missing from the row. Ask about the things in front, then name the person.";

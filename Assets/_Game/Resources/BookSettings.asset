@@ -18,9 +18,7 @@ MonoBehaviour:
   nearToy: 9
   nearLife: 45
   prompt: Open the game book
-  title: '{0}
-
-    <size=70%>{1} {2}/{3}   {4}</size>'
+  title: '{0}   {1} {2}/{3}   {4}'
   star: Star won
   noStar: Star still to win
   without: 

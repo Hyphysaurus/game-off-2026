@@ -82,7 +82,7 @@ namespace ShiftJam
         private static bool Shore(MiniGameLanding l, KoiSettings s, Vector3[] edge, float water, out Vector3 stand, out Vector3 into, out Vector3 eye, out Vector3 fished)
         {
             Physics.SyncTransforms(); stand = into = eye = fished = Vector3.zero; float best = float.MaxValue; int open = 0, dry = 0, over = 0, shape = 0, shallow = 0, seen = 0, busy = 0;
-            Bounds[] others = l.Scene.GetRootGameObjects().Where(g => g.transform != l.Root && g.name.Contains("(D-04")).SelectMany(g => g.GetComponentsInChildren<Renderer>()).Select(r => r.bounds).ToArray();
+            Bounds[] others = l.Scene.GetRootGameObjects().Where(g => g.transform != l.Root && MiniGameLanding.IsGame(g.name)).SelectMany(g => g.GetComponentsInChildren<Renderer>()).Select(r => r.bounds).ToArray();
             // reeds and lilies have no colliders: their drawn boxes count
             Bounds[] plants = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(r => r.name != "Water" && r.transform.root != l.Root && r.bounds.size.x < 60f && r.bounds.size.z < 60f && r.bounds.max.y > water - 0.5f && r.bounds.min.y < water + 30f).Select(r => r.bounds).ToArray();
             for (int i = 0; i < edge.Length; i++)

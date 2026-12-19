@@ -67,7 +67,7 @@ namespace ShiftJam
         private void Dress() { for (int i = 0; i < people.Length; i++) for (int t = 0; t < WhoRun.Things; t++) { GameObject g = people[i].GetChild(t).gameObject; bool has = (_run.Has[i] >> t & 1) == 1; if (g.activeSelf != has) g.SetActive(has); } }
         /// <summary>Those it cannot be lie down.</summary>
         private void Fall(float go) { for (int i = 0; i < people.Length; i++) people[i].localRotation = Quaternion.Slerp(people[i].localRotation, Quaternion.Euler(_pause > 0f || _run.In[i] ? 0f : 86f, 180f, 0f), go); }
-        private void Title() => _hud.Show(string.Format(_s.title, _said.Length > 0 ? _said : _row == 0 ? _s.questions[_x] : _s.person) + "\n<size=70%>" + string.Format(_s.count, Mathf.Min(_run.Found + 1, _s.people), _s.people, _run.Turns) + "</size>", _s.keys);
+        private void Title() => _hud.Show(string.Format(_s.title, _said.Length > 0 ? _said : _row == 0 ? _s.questions[_x] : _s.person) + string.Format(_s.count, Mathf.Min(_run.Found + 1, _s.people), _s.people, _run.Turns), _s.keys);
 
         private void Finish()
         {

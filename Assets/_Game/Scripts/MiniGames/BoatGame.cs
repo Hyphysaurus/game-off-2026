@@ -62,7 +62,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _finished = true; mark.gameObject.SetActive(false); bool won = _run.Seconds <= _s.starSeconds; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("yacht", Mathf.Max(0, Mathf.RoundToInt(10000f - _run.Seconds * 100f))); _hud.Show(string.Format(won ? _s.won : _s.slow, _run.Seconds, Mathf.RoundToInt(_s.starSeconds)), _s.againKeys); PlayLog.Tell("toy yacht: " + _run.Seconds.ToString("F1") + " s");
+            _finished = true; mark.gameObject.SetActive(false); bool won = _run.Seconds <= _s.starSeconds; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("yacht", Mathf.Max(0, Mathf.RoundToInt(10000f - _run.Seconds * 100f))); _hud.Show(string.Format(won ? _s.won : _s.slow, _run.Seconds, Mathf.RoundToInt(_s.starSeconds)), _s.againKeys); PlayLog.Tell("toy yacht: " + _run.Seconds.ToString("F1") + " s");
         }
         private void Stop() { _hud.Hide(); _run = null; _finished = false; if (mark != null) mark.gameObject.SetActive(false); if (body != null) { body.SetPositionAndRotation(_home, _homeTurn); Buoys(0, 1); } }
     }

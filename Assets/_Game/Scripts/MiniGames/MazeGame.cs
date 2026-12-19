@@ -119,7 +119,7 @@ namespace ShiftJam
 
         private void Fell()
         {
-            _left--; _voice.Play(_s.fall);
+            _left--; _voice.Bad(_s.fall);
             marble.DOLocalMove(new Vector3(_run.FellAt.x, -_s.cell * 0.2f, _run.FellAt.y), 0.25f).SetEase(Ease.InQuad).SetLink(gameObject);
             marble.DOScale(_size * 0.2f, 0.3f).SetEase(Ease.InQuad).SetLink(gameObject);
             Title();
@@ -130,7 +130,7 @@ namespace ShiftJam
         private void Through()
         {
             if (_maze + 1 >= _s.mazes) { Finish(true); return; }
-            _voice.Play(_s.done);
+            _voice.Good(_s.done);
             _wait = 0.8f;
         }
 
@@ -143,7 +143,7 @@ namespace ShiftJam
         private void Finish(bool won)
         {
             _finished = true;
-            _voice.Play(won ? _s.win : _s.lose);
+            _voice.End(won, _s.win, _s.lose);
             _hud.Show(won ? _s.won : _s.lost, _s.againKeys);
             if (won) Objectives.AwardStar(_s.star);
             PlayLog.Tell("marble maze: " + (won ? "done with " + _left + " marbles left" : "lost in maze " + (_maze + 1)));

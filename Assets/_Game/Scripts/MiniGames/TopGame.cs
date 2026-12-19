@@ -83,7 +83,7 @@ namespace ShiftJam
         {
             _told = true; bool won = _run.Won(0) >= _s.rounds;
             if (won) Objectives.AwardStar(_s.star);
-            _voice.Play(won ? _s.win : _s.lose);
+            _voice.End(won, _s.win, _s.lose);
             _hud.Show(string.Format(won ? _s.won : _s.lost, _run.Won(0), _run.Won(1)), _s.againKeys);
             PlayLog.Tell("spinning tops: " + _run.Won(0) + " to " + _run.Won(1));
         }

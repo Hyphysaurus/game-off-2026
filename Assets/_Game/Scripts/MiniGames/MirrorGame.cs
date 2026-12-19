@@ -42,7 +42,7 @@ namespace ShiftJam
             if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) Begin(); }
             if (!session.Active || _run == null) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
-            if (_run.Clear) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Play(_s.round); Show(); Title(); return; }
+            if (_run.Clear) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Good(_s.round); Show(); Title(); return; }
             bool on = true; if (k.Step != Vector2Int.zero) { _at += k.Step; _at.x = Mathf.Clamp(_at.x, MirrorRun.Half, MirrorRun.Wide - 1); _at.y = Mathf.Clamp(_at.y, 0, MirrorRun.Rows - 1); Show(); } if (k.HasPointer && (k.PointerMoved || k.Click)) { on = Pointed(k.Pointer, out Vector2Int p); if (on && p != _at) { _at = p; Show(); } }
             MirrorRun.Event what = k.Confirm || (k.Click && on) ? _run.Step(_at.x, _at.y) : k.Alt ? _run.Put(_at.x, _at.y, 0) : MirrorRun.Event.None; if (what != MirrorRun.Event.None) { _voice.Play(_s.put); Show(); if (what == MirrorRun.Event.Clear) { _wait = _s.show; cursor.gameObject.SetActive(false); return; } }
             if (_run.Tick(Time.deltaTime) == MirrorRun.Event.Lost) Finish(); else _hud.Seconds(Mathf.CeilToInt(_run.Seconds), "{0}");
@@ -56,7 +56,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("mirror", _run.Round * 1000 + left); _hud.Show(won ? string.Format(_s.won, _run.Round, left) : string.Format(_s.lost, _run.Round, _s.pegs.Length), _s.againKeys); PlayLog.Tell("mirror picture: " + _run.Round + " pictures, " + left + " s left");
+            _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("mirror", _run.Round * 1000 + left); _hud.Show(won ? string.Format(_s.won, _run.Round, left) : string.Format(_s.lost, _run.Round, _s.pegs.Length), _s.againKeys); PlayLog.Tell("mirror picture: " + _run.Round + " pictures, " + left + " s left");
         }
         private void Stop() { _hud.Hide(); if (_run != null && !_told) PlayLog.Tell("mirror picture: left after " + _run.Round + " pictures"); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); }
     }

@@ -78,7 +78,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Now == WeighRun.Phase.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("weigh", _run.Found);
+            _told = true; bool won = _run.Now == WeighRun.Phase.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("weigh", _run.Found);
             _hud.Show(won ? string.Format(_s.won, _run.Found) : string.Format(_s.lost, _run.Found, _s.sets), _s.againKeys); PlayLog.Tell("odd ball: " + _run.Found + " found");
         }
         /// <summary>Everything back in its place.</summary>

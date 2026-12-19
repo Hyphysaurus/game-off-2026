@@ -79,7 +79,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; int you = _run.Count(0), it = _run.Count(1); bool won = you > it; if (won) Objectives.AwardStar(_s.star); _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("matchboxes", you); cursor.gameObject.SetActive(false); Title();
+            _told = true; int you = _run.Count(0), it = _run.Count(1); bool won = you > it; if (won) Objectives.AwardStar(_s.star); _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("matchboxes", you); cursor.gameObject.SetActive(false); Title();
             if (session.User != null) Toasts.ShowFor(session.User, string.Format(won ? _s.won : _s.lost, you, it)); PlayLog.Tell("matchstick boxes: " + you + " to " + it);
         }
         /// <summary>Walking away keeps the game as it is.</summary>

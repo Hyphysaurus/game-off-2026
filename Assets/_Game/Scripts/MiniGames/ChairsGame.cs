@@ -82,7 +82,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Now == ChairsRun.Phase.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("chairs", _run.Round);
+            bool won = _run.Now == ChairsRun.Phase.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("chairs", _run.Round);
             Toasts.ShowFor(_player, won ? _s.won : _run.Early ? _s.tooEarly : string.Format(_s.lost, _run.Round, ChairsRun.Others)); PlayLog.Tell("musical chairs: " + _run.Round + " rounds" + (_run.Early ? ", over the line" : "")); Close();
         }
         private void Close() { bool was = _run != null; _run = null; _player = null; _hud.Hide(); if (_music != null) _music.Stop(); if (!was) return; CourseAudio.Duck(1f, 0f); foreach (Transform t in chairs) if (t == null) return; foreach (Transform t in others) if (t == null) return; Rest(); }

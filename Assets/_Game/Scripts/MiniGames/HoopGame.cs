@@ -160,7 +160,7 @@ namespace ShiftJam
         private void In()
         {
             _baskets++;
-            _voice.Play(_s.score, 1f, 1f + 0.04f * Mathf.Min(_baskets, 8));
+            _voice.Good(_s.score, 1f, 1f + 0.04f * Mathf.Min(_baskets, 8));
             _hud.Show(string.Format(_s.title, _baskets), _s.aimKeys);
             if (_baskets == _s.starBaskets) Objectives.AwardStar(_s.star);
         }
@@ -169,7 +169,7 @@ namespace ShiftJam
         {
             _state = State.Done;
             marker.gameObject.SetActive(false);
-            _voice.Play(_s.done);
+            _voice.Good(_s.done);
             MiniGameScores.Keep("hoop", _baskets);
             string words = _baskets < _s.starBaskets && !Objectives.HasStar(_s.star)
                 ? string.Format(_s.starHint, _baskets, _s.starBaskets) : string.Format(_s.over, _baskets, MiniGameScores.Best("hoop"));
@@ -194,7 +194,7 @@ namespace ShiftJam
         public void CameThrough(Shifter toy)
         {
             if (!Playable || session.Active) return;
-            _voice.Play(_s.score);
+            _voice.Good(_s.score);
             if (toy == null) { Toasts.Show(_s.basket); return; }
             Toasts.ShowFor(toy, _s.dunk, ToastKind.Got);
             MiniGameRewards.CoinsOnce("dunk", _s.dunkCoins);

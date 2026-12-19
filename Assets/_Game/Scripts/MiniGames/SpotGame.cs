@@ -51,9 +51,9 @@ namespace ShiftJam
             if (what == SpotRun.Event.None && (k.Confirm || (k.Click && on))) what = _run.Choose(_at);
             switch (what)
             {
-                case SpotRun.Event.Found: _voice.Play(_s.found); Mark(); Title(); break;
-                case SpotRun.Event.Wrong: _voice.Play(_s.wrong); break;
-                case SpotRun.Event.Round: _voice.Play(_s.round); Lay(_run); Title(); break;
+                case SpotRun.Event.Found: _voice.Good(_s.found); Mark(); Title(); break;
+                case SpotRun.Event.Wrong: _voice.Bad(_s.wrong); break;
+                case SpotRun.Event.Round: _voice.Good(_s.round); Lay(_run); Title(); break;
                 case SpotRun.Event.Won: case SpotRun.Event.Lost: Finish(); break;
             }
         }
@@ -79,7 +79,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; int sec = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("spot", _run.Round * 100 + sec);
+            _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; int sec = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("spot", _run.Round * 100 + sec);
             _hud.Show(won ? string.Format(_s.won, _run.Round, sec) : string.Format(_s.lost, _run.Round, _s.rounds.Length), _s.againKeys); PlayLog.Tell("spot the difference: " + _run.Round + " rounds, " + sec + " s left");
         }
         private void Stop() { _hud.Hide(); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); foreach (Transform m in marks) if (m != null) m.gameObject.SetActive(false); }

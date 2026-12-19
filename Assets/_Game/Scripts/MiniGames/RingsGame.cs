@@ -46,8 +46,8 @@ namespace ShiftJam
             switch (what)
             {
                 case RingsRun.Event.Toss: _voice.Play(_s.toss); break;
-                case RingsRun.Event.Ringed: _voice.Play(_s.ringed); Title(0); break;
-                case RingsRun.Event.Missed: _voice.Play(_s.miss); Title(0); break;
+                case RingsRun.Event.Ringed: _voice.Good(_s.ringed); Title(0); break;
+                case RingsRun.Event.Missed: _voice.Bad(_s.miss); Title(0); break;
                 case RingsRun.Event.Won: case RingsRun.Event.Lost: Finish(); break;
             }
         }
@@ -63,7 +63,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("rings", _run.Points * 10 + _run.Left); _hud.Show(won ? string.Format(_s.won, _run.Points) : string.Format(_s.lost, _run.Points, _s.points), _s.againKeys); PlayLog.Tell("ring toss: " + _run.Points + " points, " + _run.Left + " rings left");
+            _told = true; bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("rings", _run.Points * 10 + _run.Left); _hud.Show(won ? string.Format(_s.won, _run.Points) : string.Format(_s.lost, _run.Points, _s.points), _s.againKeys); PlayLog.Tell("ring toss: " + _run.Points + " points, " + _run.Left + " rings left");
         }
         private void Stop() { _hud.Hide(); bool was = _run != null; _run = null; _told = false; if (!was || aim == null || bar == null) return; foreach (Transform t in rings) if (t == null) return; Home(); }
     }

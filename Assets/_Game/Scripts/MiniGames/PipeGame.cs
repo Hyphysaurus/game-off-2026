@@ -74,7 +74,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); _voice.Play(_s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("pipes", Mathf.Max(1, 999 - _run.Turns)); _hud.Show(string.Format(_s.won, _run.Turns), _s.againKeys); PlayLog.Tell("water the flowers: done with " + _run.Turns + " turns");
+            _told = true; cursor.gameObject.SetActive(false); _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("pipes", Mathf.Max(1, 999 - _run.Turns)); _hud.Show(string.Format(_s.won, _run.Turns), _s.againKeys); PlayLog.Tell("water the flowers: done with " + _run.Turns + " turns");
         }
         private void Stop()
         {

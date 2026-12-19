@@ -47,8 +47,8 @@ namespace ShiftJam
             switch (what)
             {
                 case CraneRun.Event.Hooked: _voice.Play(_s.hook); Title(); break;
-                case CraneRun.Event.Placed: _voice.Play(_s.placed); Title(); break;
-                case CraneRun.Event.Broken: _voice.Play(_s.broken); Title(); break;
+                case CraneRun.Event.Placed: _voice.Good(_s.placed); Title(); break;
+                case CraneRun.Event.Broken: _voice.Bad(_s.broken); Title(); break;
                 case CraneRun.Event.Won: case CraneRun.Event.Lost: Finish(); break;
             }
         }
@@ -63,7 +63,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("crane", _run.Done * 100 + left); _hud.Show(won ? string.Format(_s.won, left) : string.Format(_s.lost, _run.Done, CraneRun.All), _s.againKeys); PlayLog.Tell("crane: " + _run.Done + " crates, " + left + " s left");
+            _told = true; bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("crane", _run.Done * 100 + left); _hud.Show(won ? string.Format(_s.won, left) : string.Format(_s.lost, _run.Done, CraneRun.All), _s.againKeys); PlayLog.Tell("crane: " + _run.Done + " crates, " + left + " s left");
         }
         private void Stop() { _hud.Hide(); if (_run != null && !_told) PlayLog.Tell("crane: left after " + _run.Done + " crates"); _run = null; _told = false; }
     }

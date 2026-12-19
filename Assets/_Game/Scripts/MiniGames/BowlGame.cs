@@ -42,8 +42,8 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
             bool bowl = _ready && (k.Confirm || k.Click); if (!k.ConfirmHeld) _ready = true;   // the press that began the game does not bowl
             BowlRun.Event what = _run.Tick(Time.deltaTime, k.Stick.x, bowl); Show(); if (what == BowlRun.Event.None) return;
-            if ((what & BowlRun.Event.Threw) != 0) _voice.Play(_s.roll); if ((what & BowlRun.Event.Hit) != 0) _voice.Play(_s.hit); if ((what & BowlRun.Event.Ready) == 0) return;
-            bool strike = (what & BowlRun.Event.Strike) != 0; if (strike || (what & BowlRun.Event.Spare) != 0) { _voice.Play(_s.good); Toasts.ShowFor(session.User, strike ? _s.strike : _s.spare); } if (_run.Over) Finish(); else Title();
+            if ((what & BowlRun.Event.Threw) != 0) _voice.Play(_s.roll); if ((what & BowlRun.Event.Hit) != 0) _voice.Good(_s.hit); if ((what & BowlRun.Event.Ready) == 0) return;
+            bool strike = (what & BowlRun.Event.Strike) != 0; if (strike || (what & BowlRun.Event.Spare) != 0) { _voice.Good(_s.good); Toasts.ShowFor(session.User, strike ? _s.strike : _s.spare); } if (_run.Over) Finish(); else Title();
         }
 
         private void Begin() { _run = new BowlRun(_s); _told = _ready = false; _ballWas = Vector2.zero; Title(); Show(); }
@@ -62,7 +62,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; arrow.gameObject.SetActive(false); int n = _run.Points; bool won = n >= _s.starPoints; if (won) Objectives.AwardStar(_s.star); _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("bowling", n); _hud.Show(string.Format(won ? _s.won : _s.lost, n, _s.starPoints), _s.againKeys); PlayLog.Tell("bowling: " + n + " points");
+            _told = true; arrow.gameObject.SetActive(false); int n = _run.Points; bool won = n >= _s.starPoints; if (won) Objectives.AwardStar(_s.star); _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("bowling", n); _hud.Show(string.Format(won ? _s.won : _s.lost, n, _s.starPoints), _s.againKeys); PlayLog.Tell("bowling: " + n + " points");
         }
         private void Stop()
         {

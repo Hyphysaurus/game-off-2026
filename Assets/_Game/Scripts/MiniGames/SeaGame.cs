@@ -97,7 +97,7 @@ namespace ShiftJam
         private void Finish()
         {
             _told = true; bool won = _seas[1].Afloat == 0; int left = _seas[0].Afloat; Ships(); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("sea", left); }
-            _voice.Play(won ? _s.win : _s.lose); _hud.Show(won ? string.Format(_s.won, left) : _s.lost, _s.againKeys); PlayLog.Tell("sea battle: " + (won ? "won, " + left + " ships left" : "lost, " + _seas[1].Afloat + " of theirs left"));
+            _voice.End(won, _s.win, _s.lose); _hud.Show(won ? string.Format(_s.won, left) : _s.lost, _s.againKeys); PlayLog.Tell("sea battle: " + (won ? "won, " + left + " ships left" : "lost, " + _seas[1].Afloat + " of theirs left"));
         }
         private void Stop()
         {

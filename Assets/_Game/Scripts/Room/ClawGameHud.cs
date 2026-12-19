@@ -25,9 +25,18 @@ namespace ShiftJam
         // sides, + 14 top, + 16 bottom), the heading's height, the gaps, the room kept for the seconds.
         private const float PixMinWide = 520f, PixPadX = 22f, PixPadTop = 18f, PixPadBottom = 20f, PixHead = 40f, PixGap = 12f, PixRuleGap = 10f, PixNoteGap = 8f, PixTime = 64f;
 
+        private static readonly System.Collections.Generic.List<ClawGameHud> Shown = new System.Collections.Generic.List<ClawGameHud>();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => Shown.Clear();
+        private MiniGamePanelFeel _feel;
+
+        /// <summary>Moves the panel that shows (D-0541).</summary>
+        public static void Feel(float grow, float rattle, Color to) { foreach (ClawGameHud h in Shown) if (h._feel != null) h._feel.Feel(grow, rattle, to); }
+
         private GameObject _root;
         private TextMeshProUGUI _title, _time, _keys;
         private int _shown = int.MinValue;
+        private AudioSource _ticks;
         // The pixel look.
         private bool _pixel;
         private RectTransform _panel, _rule, _noteRt;
@@ -38,7 +47,8 @@ namespace ShiftJam
         /// <summary>Shows the panel with these words (the seconds come with <see cref="Seconds"/>).</summary>
         public void Show(string title, string keys)
         {
-            if (_root == null) Build();
+            if (_root == null) { Build(); _feel = _root.AddComponent<MiniGamePanelFeel>(); _feel.Begin(_pixel ? _panel : (RectTransform)_title.transform.parent, _title, _time); }
+            if (!Shown.Contains(this)) Shown.Add(this);
             if (!_root.activeSelf) _root.SetActive(true);   // first: the pixel key row's new words are made awake, so they can be measured
             _title.text = title ?? "";
             if (_pixel) LayOut(keys ?? "");
@@ -50,19 +60,20 @@ namespace ShiftJam
         public void Seconds(int seconds, string format)
         {
             if (_root == null || seconds == _shown) return;
-            _shown = seconds;
+            MiniGameJuiceSettings s = MiniGameJuiceSettings.Load(); bool last = s.on && seconds == _shown - 1 && seconds > 0 && seconds <= s.lastSeconds; _shown = seconds;
+            if (last) { _feel.Beat(s.clockPunch, s.bad); if (s.tick.clip != null) { if (_ticks == null) { _ticks = _root.AddComponent<AudioSource>(); _ticks.playOnAwake = false; _ticks.spatialBlend = 0f; } _ticks.PlayOneShot(s.tick.clip, s.tick.volume); } }
             _time.text = ClawGameSettings.Fill(format, seconds);
         }
 
         public void Hide()
         {
-            if (_root != null && _root.activeSelf) _root.SetActive(false);
+            Shown.Remove(this); if (_root != null && _root.activeSelf) _root.SetActive(false);
         }
 
         /// <summary>Gone for good (the machine is).</summary>
         public void Destroy()
         {
-            if (_root != null) Object.Destroy(_root);
+            Shown.Remove(this); if (_root != null) Object.Destroy(_root);
             _root = null;
         }
 

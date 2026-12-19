@@ -84,10 +84,10 @@ namespace ShiftJam
             _flying = false; Dots(false); bool last = _fort == forts.Length - 1;
             if (standing == 0)
             {
-                MiniGameScores.Keep("siege", _fort + 1); _voice.Play(_s.win); if (last) Objectives.AwardStar(_s.star); else _between = 1.8f;
+                MiniGameScores.Keep("siege", _fort + 1); _voice.End(true, _s.win, _s.win); if (last) Objectives.AwardStar(_s.star); else _between = 1.8f;
                 Tell(last ? _s.all : string.Format(_s.fell, _fort + 1));
             }
-            else { _voice.Play(_s.lose); Tell(string.Format(_s.failed, standing, forts.Length)); }
+            else { _voice.End(false, _s.lose, _s.lose); Tell(string.Format(_s.failed, standing, forts.Length)); }
             PlayLog.Tell("cannon forts: fort " + (_fort + 1) + (standing == 0 ? " fell with " + _shots + " shots" : ", " + standing + " left standing"));
             if (_between > 0f) return;
             _over = true; if (standing == 0) _fort = 0;   // all done: again from the first

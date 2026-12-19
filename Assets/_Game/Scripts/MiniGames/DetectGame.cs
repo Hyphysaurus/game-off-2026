@@ -53,7 +53,7 @@ namespace ShiftJam
             else if (what == DetectRun.Event.Nothing) { _voice.Play(_s.dig); Toasts.ShowFor(_player, _s.nothing); }
             else if (what == DetectRun.Event.Found)
             {
-                int n = _run.Found.Count - 1; Vector3 at = places[_run.Last]; treasures[n].position = at + Vector3.down * 1.2f; _up[n] = at + Vector3.up * 2.4f; treasures[n].gameObject.SetActive(true); _voice.Play(_s.found); Words();
+                int n = _run.Found.Count - 1; Vector3 at = places[_run.Last]; treasures[n].position = at + Vector3.down * 1.2f; _up[n] = at + Vector3.up * 2.4f; treasures[n].gameObject.SetActive(true); _voice.Good(_s.found); Words();
             }
             if (_run.All) Finish(true); else if (_run.Left <= 0f) Finish(false);
         }
@@ -62,7 +62,7 @@ namespace ShiftJam
 
         private void Finish(bool won)
         {
-            int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("detector", _run.Found.Count * 1000 + left); if (won) Objectives.AwardStar(_s.star);
+            int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("detector", _run.Found.Count * 1000 + left); if (won) Objectives.AwardStar(_s.star);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, left) : string.Format(_s.late, _run.Found.Count, _run.Places.Count)); PlayLog.Tell("treasure detector: " + _run.Found.Count + " of " + _run.Places.Count + ", " + left + " s left"); Close();
         }
         private void Away() { foreach (Transform t in treasures) if (t != null) t.gameObject.SetActive(false); }

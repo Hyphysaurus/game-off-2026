@@ -58,7 +58,7 @@ namespace ShiftJam
             PinRun.Heard what = _run.Tick(Time.deltaTime, left, right, shoot);
             if ((what & PinRun.Heard.Shot) != 0) _voice.Play(_s.shoot);
             if ((what & PinRun.Heard.Bump) != 0) { _voice.Play(_s.bump); if (_run.Bumped >= 0) _blink[_run.Bumped] = 1f; }
-            if ((what & PinRun.Heard.All) != 0) _voice.Play(_s.done, 0.7f); else if ((what & PinRun.Heard.Target) != 0) _voice.Play(_s.hit);
+            if ((what & PinRun.Heard.All) != 0) _voice.Good(_s.done, 0.7f); else if ((what & PinRun.Heard.Target) != 0) _voice.Play(_s.hit);
             if ((what & PinRun.Heard.Drained) != 0) _voice.Play(_s.drain);
             if (_run.Points >= _s.starPoints && _points < _s.starPoints) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
             Title(); Show(); if (_run.Over) Finish();
@@ -81,7 +81,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            MiniGameScores.Keep("pinball", _run.Points); _voice.Play(_s.done);
+            MiniGameScores.Keep("pinball", _run.Points); _voice.Good(_s.done);
             _hud.Show(Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Points, MiniGameScores.Best("pinball")) : string.Format(_s.starHint, _run.Points, _s.starPoints), _s.againKeys); PlayLog.Tell("pinball: " + _run.Points);
         }
         private void Stop() { _hud.Hide(); if (_run == null) return; if (_run.Points > 0) MiniGameScores.Keep("pinball", _run.Points); _run = new PinRun(_s, 1); if (ball != null && Playable) Show(); }

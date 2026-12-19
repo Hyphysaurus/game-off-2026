@@ -46,7 +46,7 @@ namespace ShiftJam
             int will = k.Stick.y > 0.4f || (k.ConfirmHeld && _ready) ? 1 : k.Stick.y < -0.4f ? -1 : 0; BalloonRun.Event what = _run.Tick(Time.deltaTime, will);
             if (flame.gameObject.activeSelf != will > 0) flame.gameObject.SetActive(will > 0); if (will > 0) { flame.localScale = Vector3.one * (0.85f + 0.3f * Mathf.PingPong(Time.time * 9f, 1f)); if (Time.time > _burnt) { _voice.Play(_s.fire); _burnt = Time.time + 0.32f; } }
             _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_run.Left)), "{0}"); Show(); Drift();
-            if (what == BalloonRun.Event.Landed) { _voice.Play(_s.land); Title(); } else if (what == BalloonRun.Event.Bumped) { _voice.Play(_s.bump); if (session.User != null) Toasts.ShowFor(session.User, _s.hard); } else if (_run.Over) Finish();
+            if (what == BalloonRun.Event.Landed) { _voice.Play(_s.land); Title(); } else if (what == BalloonRun.Event.Bumped) { _voice.Bad(_s.bump); if (session.User != null) Toasts.ShowFor(session.User, _s.hard); } else if (_run.Over) Finish();
         }
 
         private void Begin() { _run = new BalloonRun(_s, System.Environment.TickCount); _told = false; _ready = false; Show(); Title(); }
@@ -64,7 +64,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; flame.gameObject.SetActive(false); bool won = _run.Won; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("balloon", _run.Landings * 100 + left);
+            _told = true; flame.gameObject.SetActive(false); bool won = _run.Won; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("balloon", _run.Landings * 100 + left);
             _hud.Show(won ? string.Format(_s.won, _run.Landings, left) : string.Format(_s.late, _run.Landings, _s.landings), _s.againKeys); PlayLog.Tell("balloon: " + _run.Landings + " landings, " + left + " s left");
         }
         private void Stop() { _hud.Hide(); Aids(false); _told = false; }

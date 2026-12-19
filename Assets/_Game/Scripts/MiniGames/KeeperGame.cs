@@ -43,7 +43,7 @@ namespace ShiftJam
             Vector3 p = line.InverseTransformPoint(_player.transform.position); if (p.magnitude > 32f) { Close(); return; }
             KeeperRun.Event what = _run.Tick(Time.deltaTime, p); bool saved = what == KeeperRun.Event.Save || (what == KeeperRun.Event.Done && !_run.WentIn);
             if (what == KeeperRun.Event.Kick) _voice.Play(_s.kick);
-            else if (what != KeeperRun.Event.None) { _voice.Play(saved ? _s.save : _s.goal); _bounce = 0.7f; Vector3 w = _run.Way; _off = saved ? new Vector3(Mathf.Sign(_run.At.x - p.x) * 5f, 3f, Mathf.Abs(w.z) * 0.5f) : new Vector3(w.x, 0f, w.z) * 0.12f; Words(); }
+            else if (what != KeeperRun.Event.None) { _voice.Judge(saved, _s.save, _s.goal); _bounce = 0.7f; Vector3 w = _run.Way; _off = saved ? new Vector3(Mathf.Sign(_run.At.x - p.x) * 5f, 3f, Mathf.Abs(w.z) * 0.5f) : new Vector3(w.x, 0f, w.z) * 0.12f; Words(); }
             Show(); if (what == KeeperRun.Event.Done) { Finish(); return; } if (_run.Waits != _waited) { _waited = _run.Waits; Words(); }
         }
 
@@ -59,7 +59,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Saved >= _s.starSaves; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("keeper", _run.Saved);
+            bool won = _run.Saved >= _s.starSaves; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("keeper", _run.Saved);
             Toasts.ShowFor(_player, string.Format(won ? _s.won : _s.lost, _run.Saved, _s.shots, _s.starSaves)); PlayLog.Tell("goalkeeper: " + _run.Saved + " saved"); Close();
         }
         private void Close() { bool was = _run != null; _run = null; _player = null; _hud.Hide(); if (!was) return; if (ball != null) ball.localPosition = _ballHome; if (kicker != null) kicker.localPosition = _kickerHome; }

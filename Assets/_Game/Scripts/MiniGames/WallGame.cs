@@ -39,8 +39,8 @@ namespace ShiftJam
             WallRun.Event what = _run.Tick(Time.deltaTime, p); Show();
             switch (what)
             {
-                case WallRun.Event.Through: _voice.Play(_s.through); Title(); break;
-                case WallRun.Event.Hit: _voice.Play(_s.hit); _motor.Knock(-middle.forward * _s.shove + Vector3.up * 5f); Title(); break;
+                case WallRun.Event.Through: _voice.Good(_s.through); Title(); break;
+                case WallRun.Event.Hit: _voice.Bad(_s.hit); _motor.Knock(-middle.forward * _s.shove + Vector3.up * 5f); Title(); break;
                 case WallRun.Event.Won: case WallRun.Event.Lost: Finish(); break;
             }
         }
@@ -57,7 +57,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("walls", _run.Clean); Toasts.ShowFor(_player, string.Format(won ? _s.won : _s.lost, won ? _s.walls : _run.Met, _s.walls)); PlayLog.Tell("sliding walls: " + _run.Clean + " clean of " + _run.Met); Close();
+            bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("walls", _run.Clean); Toasts.ShowFor(_player, string.Format(won ? _s.won : _s.lost, won ? _s.walls : _run.Met, _s.walls)); PlayLog.Tell("sliding walls: " + _run.Clean + " clean of " + _run.Met); Close();
         }
         private void Close() { _run = null; _player = null; _motor = null; _hud.Hide(); foreach (Transform w in walls) if (w != null) w.gameObject.SetActive(false); }
     }

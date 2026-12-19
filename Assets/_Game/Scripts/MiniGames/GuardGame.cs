@@ -54,7 +54,7 @@ namespace ShiftJam
             int was = _at; if (k.Step != Vector2Int.zero) _at = Mathf.Clamp(_at % GuardRun.Wide + k.Step.x, 0, GuardRun.Wide - 1) + Mathf.Clamp(_at / GuardRun.Wide + k.Step.y, 0, GuardRun.Deep - 1) * GuardRun.Wide; bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int p = Pointed(k.Pointer); on = p >= 0; if (on) _at = p; } bool fresh = was != _at; if (k.Alt) { _post = (_post + 1) % _s.posts.Length; fresh = true; } if (fresh) { Point(); Title(); }
             if (k.Confirm || (k.Click && on)) Build(); GuardRun.Event what = _run.Tick(Time.deltaTime); Show();
             if (_run.Fell > 0) _voice.Play(_s.gone); if (_run.Shots.Count > 0) _voice.Play(_s.posts[_run.Shots[0].Post].splash > 0f ? _s.boom : _s.shot);
-            switch (what) { case GuardRun.Event.Wave: _voice.Play(_s.wave); break; case GuardRun.Event.Hurt: _voice.Play(_s.hurt); break; case GuardRun.Event.Won: case GuardRun.Event.Lost: Finish(); return; }
+            switch (what) { case GuardRun.Event.Wave: _voice.Play(_s.wave); break; case GuardRun.Event.Hurt: _voice.Bad(_s.hurt); break; case GuardRun.Event.Won: case GuardRun.Event.Lost: Finish(); return; }
             if (_coins != _run.Coins || _wave != _run.Wave || _lives != _run.Lives) Title();
         }
 
@@ -67,7 +67,7 @@ namespace ShiftJam
 
         private void Build()
         {
-            GuardRun.Event what = _used[_post] >= PostCopies && _run.Post[_at] < 0 ? GuardRun.Event.Wrong : _run.Build(_at, _post); if (what == GuardRun.Event.Wrong) { _voice.Play(_s.wrong); return; } _voice.Play(_s.build);
+            GuardRun.Event what = _used[_post] >= PostCopies && _run.Post[_at] < 0 ? GuardRun.Event.Wrong : _run.Build(_at, _post); if (what == GuardRun.Event.Wrong) { _voice.Bad(_s.wrong); return; } _voice.Play(_s.build);
             if (what == GuardRun.Event.Built) { Transform t = posts[_post * PostCopies + _used[_post]++]; t.gameObject.SetActive(true); t.localPosition = Place(GuardRun.Cell(_at)); t.localRotation = Quaternion.Euler(0f, 180f, 0f); _on[_at] = t; } _on[_at].localScale = Vector3.one * (0.85f + 0.15f * _run.Level[_at]); Point(); Title();
         }
 
@@ -97,7 +97,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); reach.gameObject.SetActive(false); bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("guard", _run.Wave * 100 + _run.Lives); _hud.Show(won ? string.Format(_s.won, _s.waves) : string.Format(_s.lost, _run.Wave + 1, _s.waves), _s.againKeys); PlayLog.Tell("toy guard: " + _run.Wave + " waves, castle " + _run.Lives);
+            _told = true; cursor.gameObject.SetActive(false); reach.gameObject.SetActive(false); bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("guard", _run.Wave * 100 + _run.Lives); _hud.Show(won ? string.Format(_s.won, _s.waves) : string.Format(_s.lost, _run.Wave + 1, _s.waves), _s.againKeys); PlayLog.Tell("toy guard: " + _run.Wave + " waves, castle " + _run.Lives);
         }
         private void Stop() { _hud.Hide(); bool was = _run != null; _run = null; _told = false; if (was) Away(); }
     }

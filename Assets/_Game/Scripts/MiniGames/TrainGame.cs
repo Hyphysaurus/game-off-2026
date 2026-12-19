@@ -103,7 +103,7 @@ namespace ShiftJam
             Title();
         }
 
-        private void OnOver() { _voice.Play(_s.crash); if (session.User != null) Toasts.ShowFor(session.User, _s.tipped, ToastKind.Warning); }
+        private void OnOver() { _voice.Bad(_s.crash); if (session.User != null) Toasts.ShowFor(session.User, _s.tipped, ToastKind.Warning); }
 
         private void Seat() { cargo.DOKill(); cargo.gameObject.SetActive(true); cargo.SetParent(cars[1], false); cargo.localPosition = cargoSeat; cargo.localRotation = Quaternion.identity; }
 
@@ -154,7 +154,7 @@ namespace ShiftJam
         private void Finish()
         {
             _finished = true; Rolling(0f);
-            _voice.Play(_s.done);
+            _voice.Good(_s.done);
             MiniGameScores.Keep("train", _run.Delivered);
             string words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Delivered, MiniGameScores.Best("train")) : string.Format(_s.starHint, _run.Delivered, _s.starDeliveries);
             if (session.User != null) Toasts.ShowFor(session.User, words);

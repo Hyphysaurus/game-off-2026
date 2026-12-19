@@ -38,7 +38,7 @@ namespace ShiftJam
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 p = middle.InverseTransformPoint(_player.transform.position); if (new Vector2(p.x, p.z).magnitude > NetRun.Round + 14f || Mathf.Abs(p.y) > 15f) { Close(); return; }
             NetRun.Event what = _run.Tick(Time.deltaTime, p, _motor.PlanarVelocity.magnitude); Show(_run); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)), "{0}");
-            if (what == NetRun.Event.Caught) { _voice.Play(_s.caught, 1f, 1f + 0.12f * NetRun.Kind(_run.Last)); Title(); } else if (what != NetRun.Event.None) Finish();
+            if (what == NetRun.Event.Caught) { _voice.Good(_s.caught, 1f, 1f + 0.12f * NetRun.Kind(_run.Last)); Title(); } else if (what != NetRun.Event.None) Finish();
         }
 
         private void Show(NetRun r)
@@ -51,7 +51,7 @@ namespace ShiftJam
         }
         private void Title() => _hud.Show(string.Format(_s.title, _run.Points, _s.points), _s.keys);
 
-        private void Finish() { bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("butterflies", _run.Points * 100 + left); Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Points, left) : string.Format(_s.lost, _run.Points, _s.points)); PlayLog.Tell("butterflies: " + _run.Points + " points, " + left + " s left"); Close(); }
+        private void Finish() { bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("butterflies", _run.Points * 100 + left); Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Points, left) : string.Format(_s.lost, _run.Points, _s.points)); PlayLog.Tell("butterflies: " + _run.Points + " points, " + left + " s left"); Close(); }
         private void Close() { _run = null; _player = null; _motor = null; _hud.Hide(); }
     }
 }

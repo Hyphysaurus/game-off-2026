@@ -43,9 +43,9 @@ namespace ShiftJam
             HurdleRun.Event what = _run.Tick(Time.deltaTime, p); Show(false);
             switch (what)
             {
-                case HurdleRun.Event.Early: _voice.Play(_s.tooEarly); Toasts.ShowFor(_player, _s.early); ToLine(0f); break;
+                case HurdleRun.Event.Early: _voice.Bad(_s.tooEarly); Toasts.ShowFor(_player, _s.early); ToLine(0f); break;
                 case HurdleRun.Event.Go: _voice.Play(_s.go); lamp.sharedMaterial = go; Title(); break;
-                case HurdleRun.Event.Hit: _voice.Play(_s.hit); _motor.Knock(-start.forward * _s.shove); break;
+                case HurdleRun.Event.Hit: _voice.Bad(_s.hit); _motor.Knock(-start.forward * _s.shove); break;
                 case HurdleRun.Event.Around: ToLine(HurdleRun.Hurdle(_run.Passed) - 3f); break;
                 case HurdleRun.Event.Heat: _voice.Play(_s.first); Toasts.ShowFor(_player, string.Format(_s.heat, _run.Heat + 1)); break;
                 case HurdleRun.Event.Won: case HurdleRun.Event.Lost: Finish(what == HurdleRun.Event.Won); break;
@@ -64,7 +64,7 @@ namespace ShiftJam
 
         private void Finish(bool won)
         {
-            int heats = won ? _s.paces.Length : _run.Heat; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("hurdles", heats);
+            int heats = won ? _s.paces.Length : _run.Heat; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("hurdles", heats);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, heats) : string.Format(_s.lost, _run.Place, _run.Heat + 1, _s.paces.Length)); PlayLog.Tell("hurdle race: " + heats + " heats won"); Close();
         }
         private void Close() { bool was = _run != null; _run = null; _player = null; _motor = null; _hud.Hide(); if (!was || lamp == null) return; lamp.sharedMaterial = stop; foreach (Transform t in others) if (t == null) return; foreach (Transform t in hurdles) if (t == null) return; Show(true); }

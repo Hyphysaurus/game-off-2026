@@ -72,7 +72,7 @@ namespace ShiftJam
             if (_was == KoiRun.Phase.Bite) _voice.Play(_s.under);
             if (_was == KoiRun.Phase.Shown && from != _was)
             {
-                bool got = _run.Last == KoiRun.Word.Landed; _voice.Play(got ? _s.land : _s.lose); if (got) _voice.Play(_s.under);
+                bool got = _run.Last == KoiRun.Word.Landed; _voice.Judge(got, _s.land, _s.lose); if (got) _voice.Play(_s.under);
                 if (_run.Landed >= _s.starKoi) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
                 Tell(got ? _s.landed : _run.Last == KoiRun.Word.Missed ? _s.missed : _run.Last == KoiRun.Word.Broke ? _s.broke : _s.off);
             }
@@ -104,7 +104,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _voice.Play(_s.done); MiniGameScores.Keep("koi", _run.Landed); Gear(false);
+            _voice.Good(_s.done); MiniGameScores.Keep("koi", _run.Landed); Gear(false);
             Tell(Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Landed, MiniGameScores.Best("koi")) : string.Format(_s.starHint, _run.Landed, _s.starKoi));
             _hud.Show(string.Format(_s.title, _run.Landed, _run.Lost, _s.lost), _s.againKeys);
             PlayLog.Tell("koi pond: " + _run.Landed + " landed");

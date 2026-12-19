@@ -220,7 +220,7 @@ namespace ShiftJam
             {
                 _wrong = true; _over = false;
                 _busyUntil += 0.7f;
-                _voice.Play(_s.lose);
+                _voice.End(false, _s.lose, _s.lose);
                 Tell(_s.puzzleWrong, ToastKind.Refused);
                 return;
             }
@@ -239,12 +239,12 @@ namespace ShiftJam
             PlayLog.Tell("board: " + _game.Title + " ended, " + end);
             if (_game.TakesBack)
             {
-                _voice.Play(_s.win);
+                _voice.End(true, _s.win, _s.win);
                 Tell(_s.puzzleSolved, ToastKind.Got);
                 Objectives.AwardStar(_s.puzzleStar);
                 return;
             }
-            _voice.Play(end == BoardEnd.Won ? _s.win : _s.lose);
+            _voice.End(end == BoardEnd.Won, _s.win, _s.lose);
             Tell(string.Format(end == BoardEnd.Won ? _s.won : end == BoardEnd.Lost ? _s.lost : _s.draw, _game.Title), end == BoardEnd.Won ? ToastKind.Got : ToastKind.Tip);
             if (end == BoardEnd.Won) MiniGameRewards.CoinsOnce("board" + _index, _s.winCoins);
         }
@@ -279,7 +279,7 @@ namespace ShiftJam
             _chosen = -1; _toy = null; _targets.Clear();
             if (at < 0 || _on[at] == null) return;
             Slide(_on[at], Spot(at), 0f, 0.2f);
-            if (sound) _voice.Play(_s.place, 0.6f);
+            if (sound) _voice.Good(_s.place, 0.6f);
         }
 
         private void Sitting()
@@ -303,11 +303,11 @@ namespace ShiftJam
             if (_over) { Open(_index, false); return; }
             if (!_game.PlayersTurn) return;
             if (_chosen >= 0 && _targets.Contains(_cursor)) { PlayerMoves(_chosen, _cursor); return; }
-            if (_chosen >= 0 && _game.MustGoOn >= 0) { _voice.Play(_s.place, 0.4f, 0.7f); return; }
+            if (_chosen >= 0 && _game.MustGoOn >= 0) { _voice.Good(_s.place, 0.4f, 0.7f); return; }
             bool same = _cursor == _chosen;
             if (_chosen >= 0) Drop(same);
             if (!same && _game[_cursor] > 0 && _game.CanMove(_cursor)) Choose(_cursor);
-            else if (!same) _voice.Play(_s.place, 0.4f, 0.7f);
+            else if (!same) _voice.Good(_s.place, 0.4f, 0.7f);
         }
 
         private bool Pointed(Vector2 pixels, out int at)
@@ -403,7 +403,7 @@ namespace ShiftJam
             if (from < 0) { foreach (Piece p in _taken) Put(p); _taken.Clear(); }   // a new game clears the sides
             _busyUntil = Time.time + seconds + (atOnce ? 0f : 0.05f);
             if (atOnce) return;
-            if (from >= 0) _voice.Play(_s.place);
+            if (from >= 0) _voice.Good(_s.place);
             if (tookOne) _voice.Play(_s.take);
         }
 

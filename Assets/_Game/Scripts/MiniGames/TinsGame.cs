@@ -66,7 +66,7 @@ namespace ShiftJam
         {
             foreach (int i in _run.Fell) { float side = stack.InverseTransformPoint(cans[i].position).x - _run.Target.x; _falls[i] = 0.01f; _speed[i] = stack.TransformDirection(new Vector3(side * 3f + Random.Range(-1f, 1f), Random.Range(3f, 7f), Random.Range(7f, 13f))); }
             _voice.Play(_run.Fell.Count > 0 ? _s.hit : _s.missed); Title(); if (!_run.Over) return;
-            int left = _s.balls - _run.Thrown; if (_run.Won) Objectives.AwardStar(_s.star); _voice.Play(_run.Won ? _s.win : _s.lose); MiniGameScores.Keep("cans", cans.Length - _run.Standing + left);
+            int left = _s.balls - _run.Thrown; if (_run.Won) Objectives.AwardStar(_s.star); _voice.End(_run.Won, _s.win, _s.lose); MiniGameScores.Keep("cans", cans.Length - _run.Standing + left);
             PlayLog.Tell("can throw: " + _run.Standing + " cans left, " + left + " balls left"); if (session.User != null) Toasts.ShowFor(session.User, _run.Won ? string.Format(_s.won, left) : string.Format(_s.lost, _run.Standing));
         }
 

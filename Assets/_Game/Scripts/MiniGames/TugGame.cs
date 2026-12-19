@@ -64,7 +64,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); int beaten = won ? _s.teams.Length : _run.Team; if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("tug", beaten); _hud.Show(won ? string.Format(_s.won, beaten) : string.Format(_s.lost, _run.Team + 1, _s.teams.Length), _s.againKeys); PlayLog.Tell("tug of war: " + beaten + " teams beaten");
+            _told = true; bool won = _run.Won; _voice.End(won, _s.win, _s.lose); int beaten = won ? _s.teams.Length : _run.Team; if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("tug", beaten); _hud.Show(won ? string.Format(_s.won, beaten) : string.Format(_s.lost, _run.Team + 1, _s.teams.Length), _s.againKeys); PlayLog.Tell("tug of war: " + beaten + " teams beaten");
         }
         private void Stop() { _hud.Hide(); _run = null; _told = false; if (rope == null || marker == null) return; rope.localPosition = new Vector3(0f, rope.localPosition.y, rope.localPosition.z); Vector3 m = marker.localPosition; m.x = 0f; marker.localPosition = m; foreach (Transform t in mine) if (t == null) return; foreach (Transform t in theirs) if (t == null) return; Lean(mine, 0, mine.Length, 12f); Lean(theirs, 0, theirs.Length, -12f); if (Playable) Team(0); }
     }

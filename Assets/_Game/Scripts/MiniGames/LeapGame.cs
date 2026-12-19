@@ -48,8 +48,8 @@ namespace ShiftJam
             LeapRun.Event what = _run.Tick(Time.deltaTime, p); Hang(_run, false); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)), "{0}");
             switch (what)
             {
-                case LeapRun.Event.Pop: _voice.Play(_s.pop, 1f, 1f + 0.02f * _run.Popped); balloons[_run.Last].localScale = Vector3.zero; Title(); break;
-                case LeapRun.Event.Spike: _voice.Play(_s.spike); _motor.Knock((p - _run.Spike).normalized * 5f); break;
+                case LeapRun.Event.Pop: _voice.Good(_s.pop, 1f, 1f + 0.02f * _run.Popped); balloons[_run.Last].localScale = Vector3.zero; Title(); break;
+                case LeapRun.Event.Spike: _voice.Bad(_s.spike); _motor.Knock((p - _run.Spike).normalized * 5f); break;
                 case LeapRun.Event.Won: case LeapRun.Event.Lost: Finish(); break;
             }
         }
@@ -65,7 +65,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("bounce", _run.Popped * 100 + left); Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Popped, left) : string.Format(_s.lost, _run.Popped, _s.balloons)); PlayLog.Tell("balloon bounce: " + _run.Popped + " balloons, " + left + " s left"); Close();
+            bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("bounce", _run.Popped * 100 + left); Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Popped, left) : string.Format(_s.lost, _run.Popped, _s.balloons)); PlayLog.Tell("balloon bounce: " + _run.Popped + " balloons, " + left + " s left"); Close();
         }
         private void Close() { if (_run != null && _respawn != null) _respawn.SoftLandingOnce(); _run = null; _player = null; _motor = null; _respawn = null; _hud.Hide(); }
     }

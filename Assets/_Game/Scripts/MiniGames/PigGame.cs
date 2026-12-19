@@ -50,7 +50,7 @@ namespace ShiftJam
             if (_roll < 1f)
             {
                 _roll = Mathf.Min(1f, _roll + Time.deltaTime / _s.rollSeconds); float left = 1f - _roll; die.localPosition = _rest + Vector3.up * (Mathf.Abs(Mathf.Sin(_roll * Mathf.PI * 2f)) * 2.6f * left); die.localRotation = Quaternion.AngleAxis(left * left * 900f, new Vector3(1f, 0.4f, 0.7f).normalized) * Quaternion.Slerp(_from, _to, _roll);
-                if (_roll < 1f) return; if (_face == 1) { _voice.Play(_s.bad); if (session.User != null) Toasts.ShowFor(session.User, _s.one); } _think = _s.thinks; Title(); return;
+                if (_roll < 1f) return; if (_face == 1) { _voice.Bad(_s.bad); if (session.User != null) Toasts.ShowFor(session.User, _s.one); } _think = _s.thinks; Title(); return;
             }
             if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.Turn == 0) { if (k.Confirm) Roll(); else if (k.Alt && _run.Pot > 0) Keep(); return; }
@@ -78,7 +78,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Winner == 0; _voice.Play(won ? _s.win : _s.lose); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("luck", 100 - _run.Points[1]); } _hud.Show(string.Format(won ? _s.won : _s.lost, _run.Points[0], _run.Points[1]), _s.againKeys); PlayLog.Tell("push your luck: " + _run.Points[0] + " to " + _run.Points[1]);
+            _told = true; bool won = _run.Winner == 0; _voice.End(won, _s.win, _s.lose); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("luck", 100 - _run.Points[1]); } _hud.Show(string.Format(won ? _s.won : _s.lost, _run.Points[0], _run.Points[1]), _s.againKeys); PlayLog.Tell("push your luck: " + _run.Points[0] + " to " + _run.Points[1]);
         }
         private void Stop() { _hud.Hide(); _told = false; }
     }

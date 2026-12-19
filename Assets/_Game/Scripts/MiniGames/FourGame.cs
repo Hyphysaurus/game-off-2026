@@ -112,7 +112,7 @@ namespace ShiftJam
                         if ((d.position - Hole(cell % FourRun.Wide, cell / FourRun.Wide)).sqrMagnitude < 0.1f) d.DOPunchScale(d.localScale * 0.25f, 0.9f, 4).SetLink(d.gameObject);
             _streak = won ? _streak + 1 : 0;
             if (won) { MiniGameScores.Keep("four", _streak); Objectives.AwardStar(_s.star); }
-            _voice.Play(won ? _s.win : _s.lose);
+            _voice.End(won, _s.win, _s.lose);
             _hud.Show(won ? _s.won : _run.Winner == Computer ? _s.lost : _s.drawn, _s.againKeys);
             PlayLog.Tell("four in a row: " + (won ? "won" : _run.Winner == Computer ? "lost" : "drawn") + " in " + _run.Count);
         }

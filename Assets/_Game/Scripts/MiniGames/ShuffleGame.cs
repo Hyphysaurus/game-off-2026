@@ -66,7 +66,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; int you = _run.Points(0), it = _run.Points(1); bool won = you > it; if (won && you >= _s.starPoints) Objectives.AwardStar(_s.star); _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("shuffleboard", you); Aiming(false); Title();
+            _told = true; int you = _run.Points(0), it = _run.Points(1); bool won = you > it; if (won && you >= _s.starPoints) Objectives.AwardStar(_s.star); _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("shuffleboard", you); Aiming(false); Title();
             if (session.User != null) Toasts.ShowFor(session.User, string.Format(won ? (Objectives.HasStar(_s.star) ? _s.won : _s.starHint) : you == it ? _s.drawn : _s.lost, you, it, _s.starPoints)); PlayLog.Tell("shuffleboard: " + you + " to " + it);
         }
         private void Stop()

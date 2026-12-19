@@ -67,7 +67,7 @@ namespace ShiftJam
                 {
                     if (_run.Tick(Time.deltaTime, on ? cell : -1)) _voice.Play(_s.step); int now = Mathf.FloorToInt(_run.Time);
                     if (now != _told) { _told = now; _hud.Show(string.Format(_s.title, now), _s.keys); }
-                    if (_run.Time >= _s.starSeconds && !Objectives.HasStar(_s.star)) { _voice.Play(_s.win); Objectives.AwardStar(_s.star); }
+                    if (_run.Time >= _s.starSeconds && !Objectives.HasStar(_s.star)) { _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); }
                 }
             }
             Move();
@@ -95,7 +95,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            int time = Mathf.FloorToInt(_run.Time); _voice.Play(_s.fell); MiniGameScores.Keep("sinking", time);
+            int time = Mathf.FloorToInt(_run.Time); _voice.Bad(_s.fell); MiniGameScores.Keep("sinking", time);
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, time, MiniGameScores.Best("sinking")) : string.Format(_s.starHint, time, Mathf.RoundToInt(_s.starSeconds)));
             PlayLog.Tell("sinking blocks: " + time + " s"); Close();
         }

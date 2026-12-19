@@ -126,6 +126,9 @@ namespace ShiftJam
             return true;
         }
 
+        /// <summary>A short zoom in (degrees) or shake (degrees) of the framed view.</summary>
+        public void Feel(float zoom, float shake, float seconds) { if (_active) _view.Feel(zoom, shake, seconds); }
+
         /// <summary>The framed view swings to another shot while the game goes on.</summary>
         public void Shot(Transform shot, float fov, float seconds) { if (_active && shot != null) _view.Shot(shot.position, shot.rotation, fov, seconds); }
 

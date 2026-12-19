@@ -66,7 +66,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(_s.bang); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("hotpotato", FuseRun.All - _run.Many); Toasts.ShowFor(_player, won ? _s.won : string.Format(_s.lost, _run.Many + 1, FuseRun.All)); PlayLog.Tell("hot potato: " + (won ? "won" : "place " + (_run.Many + 1))); Close();
+            bool won = _run.Won; _voice.Play(_s.bang); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("hotpotato", FuseRun.All - _run.Many); Toasts.ShowFor(_player, won ? _s.won : string.Format(_s.lost, _run.Many + 1, FuseRun.All)); PlayLog.Tell("hot potato: " + (won ? "won" : "place " + (_run.Many + 1))); Close();
         }
         private void Close()
         {

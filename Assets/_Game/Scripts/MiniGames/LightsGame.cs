@@ -63,9 +63,9 @@ namespace ShiftJam
         private void Press(int i)
         {
             _run.Press(i); _press[i] = 1f; _voice.Play(_s.click); Show(); Words();
-            if (_run.Lost) { _pause = _s.pause; _voice.Play(_s.lost); Toasts.ShowFor(_player, _s.again); return; }
+            if (_run.Lost) { _pause = _s.pause; _voice.Bad(_s.lost); Toasts.ShowFor(_player, _s.again); return; }
             if (!_run.Cleared) return;
-            bool last = _board + 1 >= _s.boards.Length; _pause = _s.pause; _voice.Play(_s.done); MiniGameScores.Keep("lights", _board + 1); if (last) Objectives.AwardStar(_s.star);
+            bool last = _board + 1 >= _s.boards.Length; _pause = _s.pause; _voice.Good(_s.done); MiniGameScores.Keep("lights", _board + 1); if (last) Objectives.AwardStar(_s.star);
             Toasts.ShowFor(_player, last ? string.Format(_s.all, _s.boards.Length) : _s.cleared); PlayLog.Tell("floor lights: board " + (_board + 1) + " done");
         }
         private void Close() { _run = null; _player = null; _pause = 0f; _hud.Hide(); if (lights.Length > 0 && lights[0] != null) Show(); }

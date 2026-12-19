@@ -96,7 +96,7 @@ namespace ShiftJam
             if (_run.Over) { Destroy(_moving.gameObject); _made.Remove(_moving); _moving = null; Finish(); return; }
             Put(_moving, _run.Blocks[level], level);
             _exact = _run.Exact ? _exact + 1 : 0;
-            if (_run.Exact) { _moving.DOPunchScale(_moving.localScale * 0.06f, 0.2f, 2).SetLink(_moving.gameObject); _voice.Play(_s.exactDrop, 1f, 1f + 0.08f * Mathf.Min(_exact, 8)); }
+            if (_run.Exact) { _moving.DOPunchScale(_moving.localScale * 0.06f, 0.2f, 2).SetLink(_moving.gameObject); _voice.Good(_s.exactDrop, 1f, 1f + 0.08f * Mathf.Min(_exact, 8)); }
             else _voice.Play(_s.drop);
             _moving = Make(level + 1);
             _hud.Show(string.Format(_s.title, _run.Count), _s.keys);
@@ -119,7 +119,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _voice.Play(_s.fall);
+            _voice.Bad(_s.fall);
             MiniGameScores.Keep("stack", _run.Count);
             if (session.User != null) Toasts.ShowFor(session.User, Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Count, MiniGameScores.Best("stack")) : string.Format(_s.starHint, _run.Count, _s.starBlocks));
             _hud.Show(string.Format(_s.title, _run.Count), _s.againKeys);

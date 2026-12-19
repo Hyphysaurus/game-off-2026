@@ -120,7 +120,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _finished = true; _voice.Play(_s.done); arrow.gameObject.SetActive(false); mark.gameObject.SetActive(false);
+            _finished = true; _voice.Good(_s.done); arrow.gameObject.SetActive(false); mark.gameObject.SetActive(false);
             int par = _run.ParOfAll;
             MiniGameScores.Keep("golf", Mathf.Max(1, 1000 - _run.Total));   // the scores keep the highest number
             if (_run.Total <= par) Objectives.AwardStar(_s.star);

@@ -35,13 +35,13 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = new AloftRun(_s, System.Environment.TickCount); Marks(true); _voice.Play(_s.hit); Words(); }
+                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = new AloftRun(_s, System.Environment.TickCount); Marks(true); _voice.Good(_s.hit); Words(); }
             }
             if (_run == null) return;
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 toy = transform.InverseTransformPoint(_player.transform.position); if (new Vector2(toy.x, toy.z).magnitude > _s.half * 2.2f) { Close(); return; }
             AloftRun.Event what = _run.Tick(Mathf.Min(Time.deltaTime, 0.05f), toy); Show();
-            if (what == AloftRun.Event.Hit) { _voice.Play(_s.hit); Words(); if (_run.Hits == _s.starHits && !Objectives.HasStar(_s.star)) { _voice.Play(_s.win); Objectives.AwardStar(_s.star); } } else if (what == AloftRun.Event.Fell) Finish();
+            if (what == AloftRun.Event.Hit) { _voice.Good(_s.hit); Words(); if (_run.Hits == _s.starHits && !Objectives.HasStar(_s.star)) { _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); } } else if (what == AloftRun.Event.Fell) Finish();
         }
 
         private void Show()
@@ -53,7 +53,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _voice.Play(_s.fell); MiniGameScores.Keep("aloft", _run.Hits); Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Hits, MiniGameScores.Best("aloft")) : string.Format(_s.starHint, _run.Hits, _s.starHits));
+            _voice.Bad(_s.fell); MiniGameScores.Keep("aloft", _run.Hits); Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Hits, MiniGameScores.Best("aloft")) : string.Format(_s.starHint, _run.Hits, _s.starHits));
             PlayLog.Tell("keep it up: " + _run.Hits + " hits"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); Marks(false); if (ball != null) ball.localPosition = _home; }

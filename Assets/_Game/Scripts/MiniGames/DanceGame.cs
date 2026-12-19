@@ -51,7 +51,7 @@ namespace ShiftJam
             _time += Time.deltaTime; if (_music.isPlaying && Mathf.Abs(_music.time - _time) > 0.05f) _time = _music.time;
             CourseAudio.Duck(_s.houseMusic, 0.5f);
             int got = _run.Tick(_time, p.y < 0.6f ? SinkGame.Cell(p.x, p.z, DanceRun.Across, side) : -1);
-            if (got != 0) { if (got > 0) _lit[_run.Steps[_run.Done - 1].Pad] = 0.35f; _voice.Play(got > 0 ? _s.hit : _s.miss); Words(); }
+            if (got != 0) { if (got > 0) _lit[_run.Steps[_run.Done - 1].Pad] = 0.35f; _voice.Judge(got > 0, _s.hit, _s.miss); Words(); }
             Show(); if (_run.Over) Finish();
         }
         private void Words() => _hud.Show(string.Format(_s.title, _run.Hits, _run.Done), _s.keys);
@@ -67,7 +67,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            int all = _run.Steps.Count; bool star = _run.Hits >= _run.Needed; MiniGameScores.Keep("dance", _run.Hits); _voice.Play(star ? _s.win : _s.miss); if (star) Objectives.AwardStar(_s.star);
+            int all = _run.Steps.Count; bool star = _run.Hits >= _run.Needed; MiniGameScores.Keep("dance", _run.Hits); _voice.End(star, _s.win, _s.miss); if (star) Objectives.AwardStar(_s.star);
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Hits, all, MiniGameScores.Best("dance")) : string.Format(_s.starHint, _run.Hits, all, _run.Needed));
             PlayLog.Tell("dance mat: " + _run.Hits + " of " + all); Close();
         }

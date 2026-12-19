@@ -111,7 +111,7 @@ namespace ShiftJam
         private void Finish(bool won)
         {
             _over = true; cursor.gameObject.SetActive(false); int left = Mathf.Max(0, Mathf.FloorToInt(_left)); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("rails", left); }
-            _voice.Play(won ? _s.win : _s.lose); _hud.Show(won ? string.Format(_s.won, left) : string.Format(_s.late, _board + 1, _s.lengths.Length), _s.againKeys); PlayLog.Tell("rail puzzle: " + (won ? "done, " + left + " s left" : "out of time on board " + (_board + 1)));
+            _voice.End(won, _s.win, _s.lose); _hud.Show(won ? string.Format(_s.won, left) : string.Format(_s.late, _board + 1, _s.lengths.Length), _s.againKeys); PlayLog.Tell("rail puzzle: " + (won ? "done, " + left + " s left" : "out of time on board " + (_board + 1)));
         }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); }
     }

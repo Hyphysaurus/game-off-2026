@@ -42,7 +42,7 @@ namespace ShiftJam
             if (_run == null) return;
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy || (_player.transform.position - transform.position).magnitude > 24f) { Close(); return; }
             _run.Tick(Time.deltaTime); _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_run.Left)), "{0}"); if (_run.Over) { Finish(); return; }
-            int on = Under(); if (on < 0) { _run.StandsOn(-1); return; } int what = _run.Step(on); if (what == 0) return; _voice.Play(what > 0 ? _s.right : _s.wrong); if (_run.Over) Finish(); else if (what > 0) Words();
+            int on = Under(); if (on < 0) { _run.StandsOn(-1); return; } int what = _run.Step(on); if (what == 0) return; _voice.Judge(what > 0, _s.right, _s.wrong); if (_run.Over) Finish(); else if (what > 0) Words();
         }
 
         private int Under() { Vector3 p = _player.transform.position; for (int i = 0; i < pads.Length; i++) { Vector3 d = p - pads[i].position; if (Mathf.Abs(d.y) < 0.6f && new Vector2(d.x, d.z).magnitude < reach) return i; } return -1; }
@@ -50,7 +50,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("sums", _run.Done * 100 + left);
+            bool won = _run.Won; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("sums", _run.Done * 100 + left);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Done, left) : string.Format(_s.late, _run.Done, _s.sums)); PlayLog.Tell("sum run: " + _run.Done + " sums, " + left + " s left"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); if (board != null && _rest != null) { board.text = _rest; foreach (TextMeshPro t in answers) if (t != null) t.text = ""; } }

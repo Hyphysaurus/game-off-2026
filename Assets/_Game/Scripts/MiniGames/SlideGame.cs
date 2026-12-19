@@ -54,7 +54,7 @@ namespace ShiftJam
         private void Title() => _hud.Show(string.Format(_s.title, _run.Moves), _run.Done ? _s.againKeys : _s.keys);
         private void Won()
         {
-            pieces[SlideRun.Gap].localPosition = _places[SlideRun.Gap]; pieces[SlideRun.Gap].gameObject.SetActive(true); _voice.Play(_s.win); Objectives.AwardStar(_s.star); PlayLog.Tell("sliding picture: " + _run.Moves + " moves");
+            pieces[SlideRun.Gap].localPosition = _places[SlideRun.Gap]; pieces[SlideRun.Gap].gameObject.SetActive(true); _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); PlayLog.Tell("sliding picture: " + _run.Moves + " moves");
             if (session.User != null) Toasts.ShowFor(session.User, string.Format(_s.won, _run.Moves));
         }
         private void Stop() => _hud.Hide();

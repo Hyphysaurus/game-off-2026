@@ -102,7 +102,7 @@ namespace ShiftJam
         private void Finish()
         {
             _told = true; int me = _run.Count(Me), they = _run.Count(Computer); bool won = me > they; if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("reversi", me); }
-            _voice.Play(won ? _s.win : _s.lose); _hud.Show(string.Format(won ? _s.won : me < they ? _s.lost : _s.drawn, me, they), _s.againKeys); PlayLog.Tell("reversi: " + me + " to " + they);
+            _voice.End(won, _s.win, _s.lose); _hud.Show(string.Format(won ? _s.won : me < they ? _s.lost : _s.drawn, me, they), _s.againKeys); PlayLog.Tell("reversi: " + me + " to " + they);
         }
         private void Stop() { if (_run != null && _run.Over && !_told) Finish(); _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); foreach (Transform m in marks) if (m != null) m.gameObject.SetActive(false); }
     }

@@ -44,7 +44,7 @@ namespace ShiftJam
             switch (what)
             {
                 case TrailRun.Event.Step: _voice.Play(_s.step); break;
-                case TrailRun.Event.Wrong: _voice.Play(_s.wrong); break;
+                case TrailRun.Event.Wrong: _voice.Bad(_s.wrong); break;
                 case TrailRun.Event.Across: _voice.Play(_s.across); Toasts.ShowFor(_player, _s.turn); break;
                 case TrailRun.Event.Won: case TrailRun.Event.Lost: Finish(); return;
             }
@@ -63,7 +63,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Now == TrailRun.Phase.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("memorypath", _run.Round * 10 + _run.Lives); Show();
+            bool won = _run.Now == TrailRun.Phase.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("memorypath", _run.Round * 10 + _run.Lives); Show();
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Round, _run.Lives) : string.Format(_s.lost, _run.Round + 1, _s.shown.Length)); PlayLog.Tell("memory path: " + _run.Round + " paths, " + _run.Lives + " lives left"); _player = null; _hud.Hide(); _run = null; Invoke(nameof(Show), 2.5f);
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); Show(); }

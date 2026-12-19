@@ -48,7 +48,7 @@ namespace ShiftJam
             if (_run == null) return;
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy || (_player.transform.position - transform.position).magnitude > _far) { Close(); return; }
             bool caught = _run.Tick(Time.deltaTime, _player.transform.position); _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_run.Left)), "{0}");
-            if (caught && !_run.Won) { _voice.Play(_s.caught); Words(); } Show(caught); if (_run.Over) Finish();
+            if (caught && !_run.Won) { _voice.Good(_s.caught); Words(); } Show(caught); if (_run.Over) Finish();
         }
 
         private void Show(bool atOnce)
@@ -61,7 +61,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("rabbit", _run.Caught * 1000 + left); if (won) Objectives.AwardStar(_s.star);
+            int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); bool won = _run.Won; _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("rabbit", _run.Caught * 1000 + left); if (won) Objectives.AwardStar(_s.star);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Caught, left) : string.Format(_s.late, _run.Caught, _s.catches)); PlayLog.Tell("catch the rabbit: " + _run.Caught + " of " + _s.catches + ", " + left + " s left"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); if (rabbit != null) rabbit.SetPositionAndRotation(_home, _homeTurn); if (pointer != null) pointer.gameObject.SetActive(false); }

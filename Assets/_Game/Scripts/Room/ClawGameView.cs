@@ -21,6 +21,11 @@ namespace ShiftJam
         private float _shotT = 1f, _shotSeconds = 1f;      // the swing from one shot to the next
         private float _weight, _goal, _weightSeconds = 1f; // how much of the shot shows over the player's own view
 
+        private float _zoom, _shake, _feelSeconds = 1f, _feelLeft;   // D-0541
+
+        /// <summary>A short zoom in or shake of the shot, in degrees, dying away (D-0541).</summary>
+        public void Feel(float zoom, float shake, float seconds) { if (_cam == null || seconds <= 0f) return; _zoom = zoom; _shake = shake; _feelSeconds = seconds; _feelLeft = seconds; }
+
         /// <summary>How much of the framed shot shows now: 0 the player's own view, 1 the shot (eased the same way as drawn).</summary>
         public float Weight => Smooth(_weight);
         /// <summary>True while a shot shows at all (a round, or its swing back).</summary>
@@ -56,7 +61,7 @@ namespace ShiftJam
         /// <summary>The player's own view at once (a mode change, the machine switched off): nothing more is set.</summary>
         public void Stop()
         {
-            _cam = null; _weight = 0f; _goal = 0f;
+            _cam = null; _weight = 0f; _goal = 0f; _feelLeft = 0f;
         }
 
         private void OnDisable() => Stop();
@@ -69,6 +74,7 @@ namespace ShiftJam
             if (_shotT < 1f) _shotT = Mathf.Min(1f, _shotT + dt / _shotSeconds);
             if (_weight <= 0f && _goal <= 0f) { _cam = null; return; }   // back on the player's own view: let go
             CurrentShot(out Vector3 pos, out Quaternion rot, out float fov);
+            if (_feelLeft > 0f) { _feelLeft = Mathf.Max(0f, _feelLeft - dt); float k = _feelLeft / _feelSeconds; fov -= _zoom * Mathf.Sin(k * Mathf.PI); if (_shake > 0f) rot *= Quaternion.Euler(Mathf.Sin(_feelLeft * 71f) * _shake * k, Mathf.Sin(_feelLeft * 53f) * _shake * k, 0f); }
             float w = Smooth(_weight);
             Transform t = _cam.transform;
             t.SetPositionAndRotation(Vector3.Lerp(t.position, pos, w), Quaternion.Slerp(t.rotation, rot, w));

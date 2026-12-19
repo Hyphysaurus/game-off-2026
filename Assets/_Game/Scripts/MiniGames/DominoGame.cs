@@ -61,7 +61,7 @@ namespace ShiftJam
             {
                 _boards++; MiniGameScores.Keep("domino", _boards);
                 if (_boards >= _s.starBoards) Objectives.AwardStar(_s.star);
-                _voice.Play(_s.done); Board();
+                _voice.Good(_s.done); Board();
             }
             else Finish();
         }
@@ -91,7 +91,7 @@ namespace ShiftJam
                 if (!d.gameObject.activeSelf) d.gameObject.SetActive(true);
                 // it comes to lie on the next one's foot; the last lies flat
                 d.SetPositionAndRotation(On(p.At), Quaternion.Euler(0f, p.Way, 0f) * Quaternion.Euler((i == _run.Pieces.Count - 1 ? 90f : 68f) * over * over, 0f, 0f));
-                if (over > 0f && i >= _heard) { _heard = i + 1; if (i % 3 == 0) _voice.Play(_s.fall, 1f, 1f + i * 0.004f); }
+                if (over > 0f && i >= _heard) { _heard = i + 1; if (i % 3 == 0) _voice.Bad(_s.fall, 1f, 1f + i * 0.004f); }
             }
             for (int i = 0; i < _run.Pawns.Length; i++)
             {
@@ -103,7 +103,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _finished = true; _voice.Play(_s.lost);
+            _finished = true; _voice.Bad(_s.lost);
             string words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _boards, MiniGameScores.Best("domino")) : string.Format(_s.starHint, _boards, _s.starBoards);
             if (session.User != null) Toasts.ShowFor(session.User, words);
             _hud.Show(string.Format(_s.title, _boards + 1, _run.Left, _run.Passed, _run.Pawns.Length), _s.againKeys);

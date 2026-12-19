@@ -66,7 +66,7 @@ namespace ShiftJam
             mallet.position = boxes[_at].position + _reach;
 
             int came = _run.Tick(Time.deltaTime);
-            if (came >= 0) _voice.Play(_s.pop);
+            if (came >= 0) _voice.Good(_s.pop);
             if ((k.Confirm || k.Click) && _run.Swing(_at, out PopUpRun.Who hit)) Swing(hit);
             Show();
             if (_shown != _run.Points) Title();
@@ -119,7 +119,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            Clear(); _voice.Play(_s.done);
+            Clear(); _voice.Good(_s.done);
             MiniGameScores.Keep("popup", _run.Points);
             if (_run.Points >= _s.starPoints) Objectives.AwardStar(_s.star);
             string words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Points, MiniGameScores.Best("popup")) : string.Format(_s.starHint, _run.Points, _s.starPoints);

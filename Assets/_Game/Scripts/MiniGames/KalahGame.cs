@@ -68,7 +68,7 @@ namespace ShiftJam
         private void Play(int hole)
         {
             int side = _run.Turn; _moves.Clear(); _next = 0; _wait = 0f; if (!_run.Play(hole, _moves)) { _moves.Clear(); _voice.Play(_s.refused); return; }
-            cursor.gameObject.SetActive(false); _think = _s.thinks; if (!_run.Over && _run.Turn == side) _voice.Play(_s.extra); Title();
+            cursor.gameObject.SetActive(false); _think = _s.thinks; if (!_run.Over && _run.Turn == side) _voice.Good(_s.extra); Title();
         }
         private void Drop() { var (from, to) = _moves[_next++]; List<int> f = _in[from]; int m = f[0]; f.RemoveAt(0); _in[to].Add(m); _to[m] = Seat(to, _in[to].Count - 1); _voice.Play(_s.drop); Title(); }
 
@@ -89,7 +89,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; int you = _run.In[6], it = _run.In[13]; bool won = you > it; if (won) Objectives.AwardStar(_s.star); _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("mancala", you); Title();
+            _told = true; int you = _run.In[6], it = _run.In[13]; bool won = you > it; if (won) Objectives.AwardStar(_s.star); _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("mancala", you); Title();
             if (session.User != null) Toasts.ShowFor(session.User, string.Format(won ? _s.won : you == it ? _s.drawn : _s.lost, you, it)); PlayLog.Tell("mancala: " + you + " to " + it);
         }
         /// <summary>Walking away keeps the game as it is; marbles in the air are put down.</summary>

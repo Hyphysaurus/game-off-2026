@@ -49,8 +49,8 @@ namespace ShiftJam
             TwinRun.Event what = _run.Choose(_at); switch (what)
             {
                 case TwinRun.Event.Take: case TwinRun.Event.Drop: _voice.Play(_s.take); break;
-                case TwinRun.Event.Pair: _voice.Play(_s.pair); break;
-                case TwinRun.Event.Blocked: _voice.Play(_s.wrong); break;
+                case TwinRun.Event.Pair: _voice.Good(_s.pair); break;
+                case TwinRun.Event.Blocked: _voice.Bad(_s.wrong); break;
                 case TwinRun.Event.Dealt: _voice.Play(_s.deal); break;
                 case TwinRun.Event.Won: case TwinRun.Event.Lost: Lay(_run); Finish(); return;
                 default: return;
@@ -80,7 +80,7 @@ namespace ShiftJam
         }
         private void Title() => _hud.Show(string.Format(_s.title, _run.Left, _run.Deals), _s.keys);
 
-        private void Finish() { _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("twins", TwinRun.Tiles - _run.Left); _hud.Show(won ? _s.won : string.Format(_s.lost, _run.Left), _s.againKeys); PlayLog.Tell("twin tiles: " + _run.Left + " left"); }
+        private void Finish() { _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("twins", TwinRun.Tiles - _run.Left); _hud.Show(won ? _s.won : string.Format(_s.lost, _run.Left), _s.againKeys); PlayLog.Tell("twin tiles: " + _run.Left + " left"); }
         private void Stop() { _hud.Hide(); if (_run != null && !_told) PlayLog.Tell("twin tiles: left with " + _run.Left); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); }
     }
 }

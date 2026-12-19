@@ -66,7 +66,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("sumo", _run.Round * 10 + _run.Lives);
+            bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("sumo", _run.Round * 10 + _run.Lives);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Round, _run.Lives) : string.Format(_s.lost, _run.Round, _s.rounds.Length)); PlayLog.Tell("sumo ring: " + _run.Round + " rounds, " + _run.Lives + " lives left"); Close();
         }
         private void Close() { bool was = _run != null; _run = null; _player = null; _motor = null; _hud.Hide(); if (was) for (int i = 0; i < foes.Length; i++) if (foes[i] != null) { foes[i].gameObject.SetActive(true); foes[i].localPosition = _home[i]; foes[i].localRotation = Quaternion.Euler(0f, 180f, 0f); } }

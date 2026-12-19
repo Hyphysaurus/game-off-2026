@@ -80,7 +80,7 @@ namespace ShiftJam
             _run.Tick(Time.deltaTime, k.Stick, k.ConfirmHeld);
             Pose(k.Stick); Spin(1f); Sound(0.8f + 0.35f * Mathf.Clamp01(_run.Speed.magnitude / _s.speed));
             _hud.Seconds(Mathf.FloorToInt(_run.Seconds), "{0}");
-            if (_run.Bump > 0f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.2f; _voice.Play(_s.bump, Mathf.Clamp01(_run.Bump / 25f)); }
+            if (_run.Bump > 0f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.2f; _voice.Bad(_s.bump, Mathf.Clamp01(_run.Bump / 25f)); }
             if (_run.Next == was) return;
             _voice.Play(_s.ring, 1f, 1f + 0.05f * _run.Next);
             Transform gone = rings[was];
@@ -145,7 +145,7 @@ namespace ShiftJam
         private void Finish()
         {
             _finished = true; Sound(0f);
-            _voice.Play(_s.done);
+            _voice.Good(_s.done);
             // the scores keep the highest number: tenths of a second under ten minutes
             MiniGameScores.Keep("flight", Mathf.Max(1, 6000 - Mathf.CeilToInt(_run.Seconds * 10f)));
             if (_run.Seconds <= _s.starSeconds) Objectives.AwardStar(_s.star);

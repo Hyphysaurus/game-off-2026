@@ -43,7 +43,7 @@ namespace ShiftJam
             if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) Begin(); }
             if (!session.Active || _run == null) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
-            if (_run.Clear) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Play(_s.round); _at = 0; Show(); Title(); return; }
+            if (_run.Clear) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Good(_s.round); _at = 0; Show(); Title(); return; }
             bool on = true; Vector2 p = default; bool mouse = k.HasPointer && (k.PointerMoved || k.Click) && Pointed(k.Pointer, out p);
             if (_run.Held >= 0) { if (mouse) _run.Move(p); else if (k.Stick.sqrMagnitude > 0.01f) _run.Move(_run.At[_run.Held] + k.Stick * (_s.speed * Time.deltaTime)); }
             else { if (k.Step != Vector2Int.zero) Step(k.Step); if (k.HasPointer && (k.PointerMoved || k.Click)) { int b = mouse ? Near(p) : -1; on = b >= 0; if (on) _at = b; } }
@@ -65,7 +65,7 @@ namespace ShiftJam
         }
         private void Title() { _shown = _run.Crossed; _hud.Show(string.Format(_s.title, _run.Round + 1, _s.balls.Length, _run.Crossed), _s.keys); }
 
-        private void Finish() { _told = true; cursor.gameObject.SetActive(false); _voice.Play(_s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("yarn", Mathf.Max(1, 1000 - _run.Moves)); _hud.Show(string.Format(_s.won, _run.Round, _run.Moves), _s.againKeys); PlayLog.Tell("yarn: all rounds, " + _run.Moves + " moves"); }
+        private void Finish() { _told = true; cursor.gameObject.SetActive(false); _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("yarn", Mathf.Max(1, 1000 - _run.Moves)); _hud.Show(string.Format(_s.won, _run.Round, _run.Moves), _s.againKeys); PlayLog.Tell("yarn: all rounds, " + _run.Moves + " moves"); }
         private void Stop() { _hud.Hide(); if (_run != null && !_told) PlayLog.Tell("yarn: " + _run.Round + " rounds"); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); }
     }
 }

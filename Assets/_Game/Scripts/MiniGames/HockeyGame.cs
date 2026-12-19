@@ -76,7 +76,7 @@ namespace ShiftJam
         private void Finish()
         {
             _finished = true; bool won = _run.MyGoals > _run.ItsGoals;
-            _voice.Play(won ? _s.win : _s.lose);
+            _voice.End(won, _s.win, _s.lose);
             _hud.Show(string.Format(won ? _s.won : _s.lost, _run.MyGoals, _run.ItsGoals), _s.againKeys);
             if (won) Objectives.AwardStar(_s.star);
             PlayLog.Tell("puck table: " + _run.MyGoals + " to " + _run.ItsGoals);

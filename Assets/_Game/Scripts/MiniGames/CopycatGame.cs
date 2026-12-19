@@ -102,11 +102,11 @@ namespace ShiftJam
             Invoke(nameof(Cheer), 0.35f);
         }
 
-        private void Cheer() { if (_state != State.Waiting) return; Light(-1); _voice.Play(_s.right); }
+        private void Cheer() { if (_state != State.Waiting) return; Light(-1); _voice.Good(_s.right); }
 
         private void Lose()
         {
-            _voice.Play(_s.wrong);
+            _voice.Bad(_s.wrong);
             int done = Mathf.Max(0, _row.Count - 1); if (done < _s.startLength) done = 0;
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, done, MiniGameScores.Best("copycat")) : string.Format(_s.starHint, done, _s.starLength));
             PlayLog.Tell("copycat: " + done + " in a row");

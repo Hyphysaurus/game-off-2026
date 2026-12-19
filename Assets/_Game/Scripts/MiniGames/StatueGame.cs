@@ -58,7 +58,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Now == StatueRun.Phase.Won; string words = won ? _s.won : _run.Now == StatueRun.Phase.Seen ? _s.seen : _s.late; _voice.Play(won ? _s.win : _s.caught);
+            bool won = _run.Now == StatueRun.Phase.Won; string words = won ? _s.won : _run.Now == StatueRun.Phase.Seen ? _s.seen : _s.late; _voice.End(won, _s.win, _s.caught);
             if (won) { _wins++; MiniGameScores.Keep("statues", _wins); if (_wins >= _s.starWins) Objectives.AwardStar(_s.star); }
             if (!Objectives.HasStar(_s.star)) words += "\n" + string.Format(_s.starHint, _s.starWins);
             Toasts.ShowFor(_player, words); PlayLog.Tell("statues: " + _run.Now + ", reached " + _wins); Close();

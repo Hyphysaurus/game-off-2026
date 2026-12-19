@@ -48,7 +48,7 @@ namespace ShiftJam
             switch (what)
             {
                 case StuntRun.Event.Go: _voice.Play(_s.go); break;
-                case StuntRun.Event.Landed: _voice.Play(_s.land); break;
+                case StuntRun.Event.Landed: _voice.Good(_s.land); break;
                 case StuntRun.Event.Short: Crashed(_s.shortOf); break;
                 case StuntRun.Event.Past: Crashed(_s.past); break;
                 case StuntRun.Event.Nose: Crashed(_s.nose); break;
@@ -56,7 +56,7 @@ namespace ShiftJam
             }
             if (_run.Now == StuntRun.State.Ready) Title();
         }
-        private void Crashed(string why) { _voice.Play(_s.crash); _hud.Show(why, _s.keys); _titled = false; }
+        private void Crashed(string why) { _voice.Bad(_s.crash); _hud.Show(why, _s.keys); _titled = false; }
 
         private void Begin() { _run = new StuntRun(_s, System.Environment.TickCount); _told = _titled = false; _fresh = true; _shown = -1; Show(_run); Title(); }
         private void Title() { if (_titled && _shownTitle == _run.Jump) return; _titled = true; _shownTitle = _run.Jump; _hud.Show(string.Format(_s.title, _run.Cars, _run.Crashes, _s.crashes), _s.keys); }
@@ -69,7 +69,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("carjump", _run.Jump); _hud.Show(won ? string.Format(_s.won, _run.Cars) : string.Format(_s.lost, _run.Jump, _s.cars.Length), _s.againKeys); PlayLog.Tell("car jump: " + _run.Jump + " jumps, " + _run.Crashes + " crashes");
+            _told = true; bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("carjump", _run.Jump); _hud.Show(won ? string.Format(_s.won, _run.Cars) : string.Format(_s.lost, _run.Jump, _s.cars.Length), _s.againKeys); PlayLog.Tell("car jump: " + _run.Jump + " jumps, " + _run.Crashes + " crashes");
         }
         private void Stop() { _hud.Hide(); bool was = _run != null; _run = null; _told = false; if (was && car != null && bar != null && last != null && deck != null) { _shown = -1; foreach (Transform t in row) if (t == null) return; Show(new StuntRun(_s, 1)); } }
     }

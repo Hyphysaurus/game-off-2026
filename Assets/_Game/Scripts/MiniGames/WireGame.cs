@@ -54,7 +54,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; int time = Mathf.CeilToInt(_run.Time), left = Mathf.CeilToInt((1f - _run.Done) * 100f); _voice.Play(won ? _s.win : _s.lose); spark.SetActive(false); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("wire", Mathf.Max(1, 999 - time - _run.Touches * 10)); }
+            _told = true; bool won = _run.Won; int time = Mathf.CeilToInt(_run.Time), left = Mathf.CeilToInt((1f - _run.Done) * 100f); _voice.End(won, _s.win, _s.lose); spark.SetActive(false); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("wire", Mathf.Max(1, 999 - time - _run.Touches * 10)); }
             _hud.Show(won ? string.Format(_s.won, time, _run.Touches) : string.Format(_s.lost, _run.Touches, left), _s.againKeys); PlayLog.Tell("steady hand: " + (won ? "through in " + time + " s, " + _run.Touches + " touches" : "stopped " + left + " % before the end"));
         }
         private void Stop() { _hud.Hide(); _holds = false; _told = false; if (_run == null || ring == null || spark == null) return; _run = new WireRun(_s); Show(); }

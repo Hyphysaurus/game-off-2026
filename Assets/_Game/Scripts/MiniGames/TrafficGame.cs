@@ -42,7 +42,7 @@ namespace ShiftJam
             switch (what)
             {
                 case TrafficRun.Event.Over: _voice.Play(_s.over); Words(); break;
-                case TrafficRun.Event.Bump: _voice.Play(_s.bump); Toasts.ShowFor(_player, _s.hit); Put(); Words(); break;
+                case TrafficRun.Event.Bump: _voice.Bad(_s.bump); Toasts.ShowFor(_player, _s.hit); Put(); Words(); break;
                 case TrafficRun.Event.Won: case TrafficRun.Event.Lost: Finish(); break;
             }
         }
@@ -53,7 +53,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("traffic", _run.Crossed * 10 + _run.Lives);
+            bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("traffic", _run.Crossed * 10 + _run.Lives);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Crossed, _run.Lives) : string.Format(_s.lost, _run.Crossed, _s.crossings)); PlayLog.Tell("cross the road: " + _run.Crossed + " crossings, " + _run.Lives + " lives left"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); }

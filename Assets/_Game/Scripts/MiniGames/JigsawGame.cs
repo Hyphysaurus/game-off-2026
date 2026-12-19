@@ -217,7 +217,7 @@ namespace ShiftJam
             _in[i] = true; _placed++; _wordsOld = true;
             SaveGame.MarkSeen(SaveGame.Slot, Key(i));
             if (!Done) return;
-            _voice.Play(_s.finished);
+            _voice.Good(_s.finished);
             Objectives.AwardStar(_s.star);
             Toasts.Show(_s.done);
             PlayLog.Tell("jigsaw: finished");

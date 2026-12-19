@@ -117,10 +117,10 @@ namespace ShiftJam
             if (what == 0) { Show(); return; }
             _voice.Play(_s.turn);
             if (what == 3) _closeAt = Time.time + _s.look;
-            if (what == 2) _voice.Play(_s.pair, 1f, 1f + 0.05f * _run.Found);
+            if (what == 2) _voice.Good(_s.pair, 1f, 1f + 0.05f * _run.Found);
             Show(); Words();
             if (!_run.Done) return;
-            _voice.Play(_s.finished);
+            _voice.Good(_s.finished);
             if (_run.Misses <= _s.starMisses) Objectives.AwardStar(_s.star);
             Toasts.Show(Objectives.HasStar(_s.star) ? string.Format(_s.done, _run.Misses) : string.Format(_s.starHint, _run.Misses, _s.starMisses));
             PlayLog.Tell("pairs: done with " + _run.Misses + " misses");

@@ -77,7 +77,7 @@ namespace ShiftJam
         {
             bool was = _run.Mark[_run.Boxes[box]]; _run.Push(box, to); _voice.Play(_s.shove); if (_run.Mark[to] && !was) _voice.Play(_s.mark); Words();
             if (!_run.Done) return;
-            _voice.Play(_s.win); MiniGameScores.Keep("boxes", _board + 1); PlayLog.Tell("box pushing: board " + (_board + 1) + " done, " + _run.Pushes + " pushes"); bool last = _board + 1 >= _s.boards.Length;
+            _voice.End(true, _s.win, _s.win); MiniGameScores.Keep("boxes", _board + 1); PlayLog.Tell("box pushing: board " + (_board + 1) + " done, " + _run.Pushes + " pushes"); bool last = _board + 1 >= _s.boards.Length;
             Toasts.ShowFor(_player, last ? string.Format(_s.all, _s.boards.Length) : _s.cleared); if (last) { Objectives.AwardStar(_s.star); _board = 0; Close(); Invoke(nameof(Lay), 3f); } else { _board++; _next = true; _told = false; }
         }
 

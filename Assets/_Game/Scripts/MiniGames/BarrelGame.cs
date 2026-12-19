@@ -37,8 +37,8 @@ namespace ShiftJam
             BarrelRun.Event what = _run.Tick(Time.deltaTime, p); Show(_run, barrels); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)), "{0}");
             switch (what)
             {
-                case BarrelRun.Event.Hit: _voice.Play(_s.hit); Back(); break;
-                case BarrelRun.Event.Bend: _voice.Play(_s.bend, 1f, 1f + 0.06f * _run.Bends); Title(); break;
+                case BarrelRun.Event.Hit: _voice.Bad(_s.hit); Back(); break;
+                case BarrelRun.Event.Bend: _voice.Good(_s.bend, 1f, 1f + 0.06f * _run.Bends); Title(); break;
                 case BarrelRun.Event.Won: case BarrelRun.Event.Lost: Finish(); break;
             }
         }
@@ -50,7 +50,7 @@ namespace ShiftJam
         }
         private void Title() => _hud.Show(string.Format(_s.title, _run.Bends, BarrelRun.Lanes), _s.keys);
 
-        private void Finish() { bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("barrels", _run.Bends * 100 + left); Toasts.ShowFor(_player, won ? string.Format(_s.won, left) : string.Format(_s.lost, _run.Bends, BarrelRun.Lanes)); PlayLog.Tell("barrel hill: " + _run.Bends + " bends, " + left + " s left"); Close(); }
+        private void Finish() { bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("barrels", _run.Bends * 100 + left); Toasts.ShowFor(_player, won ? string.Format(_s.won, left) : string.Format(_s.lost, _run.Bends, BarrelRun.Lanes)); PlayLog.Tell("barrel hill: " + _run.Bends + " bends, " + left + " s left"); Close(); }
         private void Hide() { foreach (Transform b in barrels) if (b != null) b.gameObject.SetActive(false); }
         private void Close() { _run = null; _player = null; _motor = null; _respawn = null; _hud.Hide(); Hide(); }
     }

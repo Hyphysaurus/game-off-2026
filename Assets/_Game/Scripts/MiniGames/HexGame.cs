@@ -61,7 +61,7 @@ namespace ShiftJam
 
         private void Fresh() { _run = new HexRun(); _told = false; for (int i = 0; i < cells.Length; i++) { cells[i].sharedMaterial = empty; Level(i); } _last = -1; }
         private void Title() => _hud.Show(_run.Winner == 1 ? _s.won : _run.Winner == 2 ? _s.lost : _run.Turn == 1 ? _s.yours : _s.theirs, _told ? _s.againKeys : _s.keys);
-        private void Finish() { _told = true; cursor.gameObject.SetActive(false); bool won = _run.Winner == 1; _voice.Play(won ? _s.win : _s.lose); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("bridges", 100 - _run.Stones); } Title(); PlayLog.Tell("bridges: " + (won ? "won" : "lost") + " after " + _run.Stones + " stones"); }
+        private void Finish() { _told = true; cursor.gameObject.SetActive(false); bool won = _run.Winner == 1; _voice.End(won, _s.win, _s.lose); if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("bridges", 100 - _run.Stones); } Title(); PlayLog.Tell("bridges: " + (won ? "won" : "lost") + " after " + _run.Stones + " stones"); }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); if (_told && Playable) Fresh(); }
     }
 }

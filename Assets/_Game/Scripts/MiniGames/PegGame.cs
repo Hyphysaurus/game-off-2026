@@ -88,7 +88,7 @@ namespace ShiftJam
         private void Title() => _hud.Show(string.Format(_s.title, _run.Left), _held >= 0 ? _s.heldKeys : _s.keys);
         private void Finish()
         {
-            _told = true; bool good = _run.Left <= _s.starLeft; MiniGameScores.Keep("solitaire", 33 - _run.Left); _voice.Play(good ? _s.win : _s.lose);
+            _told = true; bool good = _run.Left <= _s.starLeft; MiniGameScores.Keep("solitaire", 33 - _run.Left); _voice.End(good, _s.win, _s.lose);
             _hud.Show(Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Left, 33 - MiniGameScores.Best("solitaire")) : string.Format(_s.starHint, _run.Left, _s.starLeft), _s.againKeys); PlayLog.Tell("marble solitaire: " + _run.Left + " left");
         }
         private void Stop()

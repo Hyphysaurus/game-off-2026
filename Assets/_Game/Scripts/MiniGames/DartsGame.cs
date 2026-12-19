@@ -58,7 +58,7 @@ namespace ShiftJam
         {
             _voice.Play(_run.Worth >= _s.rings[0].points ? _s.bull : _s.stuck); Title(); if (_run.Points >= _s.starPoints) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
             string words = _run.Worth > 0 ? string.Format(_s.hit, _run.Worth) : _s.missed;
-            if (_run.Over) { _voice.Play(_s.done); MiniGameScores.Keep("darts", _run.Points); words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Points, MiniGameScores.Best("darts")) : string.Format(_s.starHint, _run.Points, _s.starPoints); PlayLog.Tell("darts: " + _run.Points + " points"); }
+            if (_run.Over) { _voice.Good(_s.done); MiniGameScores.Keep("darts", _run.Points); words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Points, MiniGameScores.Best("darts")) : string.Format(_s.starHint, _run.Points, _s.starPoints); PlayLog.Tell("darts: " + _run.Points + " points"); }
             if (session.User != null) Toasts.ShowFor(session.User, words);
         }
 

@@ -63,7 +63,7 @@ namespace ShiftJam
             {
                 if (Vector3.Distance(_player.transform.position, transform.position) > half.x * whites * 1.6f + 12f * _player.Shifter.Scale * 0.35f) Close();
                 else if (_listening) Listen();
-                else if (Time.time > _until) { _voice.Play(_s.lost); End(_s.late); }
+                else if (Time.time > _until) { _voice.Bad(_s.lost); End(_s.late); }
                 else _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_until - Time.time)), "{0}");
             }
             for (int i = 0; i < keys.Length; i++)
@@ -99,7 +99,7 @@ namespace ShiftJam
             if (Time.time < _next) return;
             if (++_at < _tune.Length) { Sound(_tune[_at].Key); Light(_tune[_at].Key); _next = Time.time + _tune[_at].Beats * 60f / _s.tempo; return; }
             Light(-1); if (++_tunes < _s.tunes.Length) { Tune(); return; }
-            _voice.Play(_s.done); End(string.Format(_s.all, _s.tunes.Length));
+            _voice.Good(_s.done); End(string.Format(_s.all, _s.tunes.Length));
         }
 
         private void End(string words)

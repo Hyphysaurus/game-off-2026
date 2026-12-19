@@ -47,7 +47,7 @@ namespace ShiftJam
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy || (_player.transform.position - transform.position).magnitude > _far) { Close(); return; }
             bool through = _run.Tick(Time.deltaTime, _player.transform.position); _hud.Seconds(Mathf.FloorToInt(_run.Time), "{0}");
             if (_run.Over) { Finish(); return; }
-            if (through) { _voice.Play(_s.through); Words(); Show(); }
+            if (through) { _voice.Good(_s.through); Words(); Show(); }
             pointer.position = _at[_run.Next] + Vector3.up * (6.2f + Mathf.Sin(Time.time * 4f) * 0.3f);
         }
 
@@ -65,7 +65,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            int time = Mathf.CeilToInt(_run.Time); bool done = _run.Done, good = _run.InTime; _voice.Play(good ? _s.win : _s.lose); if (good) Objectives.AwardStar(_s.star);
+            int time = Mathf.CeilToInt(_run.Time); bool done = _run.Done, good = _run.InTime; _voice.End(good, _s.win, _s.lose); if (good) Objectives.AwardStar(_s.star);
             if (done) MiniGameScores.Keep("hallway", 999 - time);   // the board keeps the highest
             Toasts.ShowFor(_player, !done ? string.Format(_s.gaveUp, _run.Next + 1, gates.Length) : Objectives.HasStar(_s.star) ? string.Format(_s.done, time, 999 - MiniGameScores.Best("hallway")) : string.Format(_s.starHint, time, _run.Star));
             PlayLog.Tell("hallway run: " + (done ? time + " s" : "gave up at gate " + (_run.Next + 1))); Close();

@@ -62,7 +62,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _voice.Play(_s.win); Objectives.AwardStar(_s.star); Toasts.ShowFor(_player, string.Format(_s.done, _run.Moves, _run.Fewest)); PlayLog.Tell("ring tower: " + _run.Moves + " moves"); _player = null; _hud.Hide();
+            _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); Toasts.ShowFor(_player, string.Format(_s.done, _run.Moves, _run.Fewest)); PlayLog.Tell("ring tower: " + _run.Moves + " moves"); _player = null; _hud.Hide();
         }
         private void Close() { if (_player != null) _run = new TowerRun(rings.Length); _player = null; _hud.Hide(); }
     }

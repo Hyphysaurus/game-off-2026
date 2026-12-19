@@ -46,8 +46,8 @@ namespace ShiftJam
             switch (what)
             {
                 case BullRun.Event.Charge: _voice.Play(_s.charge); break;
-                case BullRun.Event.Crash: _voice.Play(_s.crash); Words(); break;
-                case BullRun.Event.Hit: case BullRun.Event.Off: _voice.Play(_s.caught); Toasts.ShowFor(_player, what == BullRun.Event.Hit ? _s.hit : _s.off); Put(_run.Again); Words(); break;
+                case BullRun.Event.Crash: _voice.Bad(_s.crash); Words(); break;
+                case BullRun.Event.Hit: case BullRun.Event.Off: _voice.Bad(_s.caught); Toasts.ShowFor(_player, what == BullRun.Event.Hit ? _s.hit : _s.off); Put(_run.Again); Words(); break;
                 case BullRun.Event.Won: case BullRun.Event.Lost: Finish(); break;
             }
         }
@@ -63,7 +63,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("bull", _run.Dodged * 10 + _run.Lives);
+            bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("bull", _run.Dodged * 10 + _run.Lives);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Dodged, _run.Lives) : string.Format(_s.lost, _run.Dodged, _s.charges)); PlayLog.Tell("bull ring: " + _run.Dodged + " dodged, " + _run.Lives + " lives left"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); if (aim != null) aim.gameObject.SetActive(false); if (bull != null) { bull.localPosition = _home; bull.localRotation = _homeTurn; } }

@@ -77,7 +77,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); int time = Mathf.CeilToInt(_time); _voice.Play(_run.Won ? _s.win : _s.boom); if (_run.Won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("mines", Mathf.Max(1, 999 - time)); }
+            _told = true; cursor.gameObject.SetActive(false); int time = Mathf.CeilToInt(_time); _voice.End(_run.Won, _s.win, _s.boom); if (_run.Won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("mines", Mathf.Max(1, 999 - time)); }
             _hud.Show(_run.Won ? string.Format(_s.won, time) : string.Format(_s.lost, _run.Left), _s.againKeys); PlayLog.Tell("mine field: " + (_run.Won ? "clear in " + time + " s" : _run.Left + " squares left"));
         }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); _told = false; }

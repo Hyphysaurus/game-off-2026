@@ -53,9 +53,9 @@ namespace ShiftJam
             {
                 case MixRun.Event.None: return;
                 case MixRun.Event.Drop: _voice.Play(_s.drop); break;
-                case MixRun.Event.Wrong: _voice.Play(_s.wrong); break;
+                case MixRun.Event.Wrong: _voice.Bad(_s.wrong); break;
                 case MixRun.Event.Emptied: _voice.Play(_s.empty); break;
-                case MixRun.Event.Round: _voice.Play(_s.round); break;
+                case MixRun.Event.Round: _voice.Good(_s.round); break;
                 case MixRun.Event.Won: case MixRun.Event.Lost: Finish(); return;
             }
             Show(_run); Title();
@@ -74,7 +74,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("mixing", _run.Round * 100 + left); _hud.Show(won ? string.Format(_s.won, _run.Round, left) : string.Format(_s.lost, _run.Round, _s.drops.Length), _s.againKeys); PlayLog.Tell("paint mixing: " + _run.Round + " colours, " + left + " s left");
+            _told = true; cursor.gameObject.SetActive(false); bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("mixing", _run.Round * 100 + left); _hud.Show(won ? string.Format(_s.won, _run.Round, left) : string.Format(_s.lost, _run.Round, _s.drops.Length), _s.againKeys); PlayLog.Tell("paint mixing: " + _run.Round + " colours, " + left + " s left");
         }
         private void Stop() { _hud.Hide(); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); foreach (Transform t in pots) if (t != null) { Vector3 p = t.localPosition; p.y = 0f; t.localPosition = p; } }
     }

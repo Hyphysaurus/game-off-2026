@@ -81,7 +81,7 @@ namespace ShiftJam
         {
             _coins = _run.Coins;
             if (_coin != null) Collectible.PopLoose(_coin.position, _s.coinSize);
-            _voice.Play(_s.coin, 1f, 1f + 0.03f * Mathf.Min(_coins, 12));
+            _voice.Good(_s.coin, 1f, 1f + 0.03f * Mathf.Min(_coins, 12));
             PutCoin();
             _hud.Show(string.Format(_s.title, _coins), _s.keys);
             if (_coins == _s.starCoins) Objectives.AwardStar(_s.star);
@@ -102,7 +102,7 @@ namespace ShiftJam
         private void Got()
         {
             MiniGameScores.Keep("clawhunt", _coins);
-            _voice.Play(_s.caught);
+            _voice.Bad(_s.caught);
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, _coins, MiniGameScores.Best("clawhunt")) : string.Format(_s.starHint, _coins, _s.starCoins));
             PlayLog.Tell("claw hunt: caught with " + _coins + " coins");
             game.LentTo(_run.Claw, _run.Depth, true);

@@ -49,7 +49,7 @@ namespace ShiftJam
             if (_player != null) { Vector3 p = transform.InverseTransformPoint(_player.transform.position); toy = new Vector2(p.x, p.z); if (toy.Value.magnitude > _s.half * 2.4f) { Close(); toy = null; } }
             int came = _run.Tick(Time.deltaTime, toy); Show();
             if (_player == null) return;
-            if (came > 0) { _voice.Play(_s.home); Words(); }
+            if (came > 0) { _voice.Good(_s.home); Words(); }
             float left = _s.seconds - _run.Time; _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(left)), "{0}");
             if (_run.All) Finish(true, left); else if (left <= 0f) Finish(false, 0f);
         }
@@ -68,7 +68,7 @@ namespace ShiftJam
 
         private void Finish(bool won, float left)
         {
-            _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("herd", won ? birds.Length * 100 + Mathf.FloorToInt(left) : _run.Homes * 100);
+            _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("herd", won ? birds.Length * 100 + Mathf.FloorToInt(left) : _run.Homes * 100);
             if (won) Objectives.AwardStar(_s.star);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, Mathf.FloorToInt(left)) : string.Format(_s.late, _run.Homes, birds.Length));
             PlayLog.Tell("chicken yard: " + _run.Homes + " of " + birds.Length + (won ? ", " + Mathf.FloorToInt(left) + " s left" : "")); Close();

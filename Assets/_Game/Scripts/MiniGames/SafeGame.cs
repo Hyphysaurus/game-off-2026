@@ -131,8 +131,8 @@ namespace ShiftJam
         {
             Draw();
             mark.gameObject.SetActive(false);
-            if (_run.Open) { Swing(true); _voice.Play(_s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("safe", 11 - _run.Tries.Count); }
-            else _voice.Play(_s.lose);
+            if (_run.Open) { Swing(true); _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("safe", 11 - _run.Tries.Count); }
+            else _voice.End(false, _s.lose, _s.lose);
             _hud.Show(_run.Open ? _s.opened : string.Format(_s.shut, string.Join(" ", _run.Code)), _s.againKeys);
             PlayLog.Tell("safe: " + (_run.Open ? "opened in " + _run.Tries.Count : "not opened"));
         }

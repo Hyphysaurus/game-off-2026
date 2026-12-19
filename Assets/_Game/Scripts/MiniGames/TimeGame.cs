@@ -43,7 +43,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } Hands(1f - Mathf.Exp(-18f * Time.deltaTime)); if (_told) { if (k.Confirm) Begin(); return; }
             _run.Tick(Time.deltaTime); _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_run.Left)), "{0}"); if (_run.Over) { Finish(); return; }
             int steps = k.Step.x + k.Step.y * TimeRun.Hour; if (steps != 0) { _run.Turn(steps); _voice.Play(_s.tick); }
-            if (!k.Confirm) return; bool right = _run.Set(); _voice.Play(right ? _s.right : _s.wrong); if (_run.Over) Finish(); else if (right) Title();
+            if (!k.Confirm) return; bool right = _run.Set(); _voice.Judge(right, _s.right, _s.wrong); if (_run.Over) Finish(); else if (right) Title();
         }
 
         private void Begin() { _run = new TimeRun(_s, System.Environment.TickCount, _run.Shown); _told = false; Title(); }
@@ -52,7 +52,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("clock", _run.Done * 100 + left);
+            _told = true; bool won = _run.Won; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("clock", _run.Done * 100 + left);
             _hud.Show(won ? string.Format(_s.won, _run.Done, left) : string.Format(_s.late, _run.Done, _s.times), _s.againKeys); PlayLog.Tell("set the clock: " + _run.Done + " times, " + left + " s left");
         }
         private void Stop() { _hud.Hide(); _told = false; }

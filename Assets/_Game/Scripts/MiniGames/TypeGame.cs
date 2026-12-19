@@ -69,13 +69,13 @@ namespace ShiftJam
         private void Press(int key)
         {
             _down[key] = 1f; _voice.Play(_s.key); TypeRun.Event what = _run.Press((char)('A' + key)); light_.gameObject.SetActive(false);
-            if (what == TypeRun.Event.Wrong) _voice.Play(_s.wrong); else if (what == TypeRun.Event.Word) _voice.Play(_s.word); if (what == TypeRun.Event.Done) Finish(); else if (what != TypeRun.Event.Wrong) Words();
+            if (what == TypeRun.Event.Wrong) _voice.Bad(_s.wrong); else if (what == TypeRun.Event.Word) _voice.Good(_s.word); if (what == TypeRun.Event.Done) Finish(); else if (what != TypeRun.Event.Wrong) Words();
         }
         private void Words() => _hud.Show(string.Format(_s.title, _run.Words[_run.Word], _run.Next), string.Format(_s.keys, _run.Word + 1, _run.Words.Length));
 
         private void Finish()
         {
-            bool won = _run.Done; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("keyboard", _run.Word * 100 + left);
+            bool won = _run.Done; int left = Mathf.Max(0, Mathf.FloorToInt(_run.Left)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("keyboard", _run.Word * 100 + left);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Words.Length, left) : string.Format(_s.late, _run.Word, _run.Words.Length, Mathf.RoundToInt(_s.seconds))); PlayLog.Tell("keyboard run: " + _run.Word + " words, " + left + " s left"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); if (light_ != null) light_.gameObject.SetActive(false); }

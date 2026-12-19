@@ -80,7 +80,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); int n = _run.Points; bool won = n >= _s.starPoints; if (won) Objectives.AwardStar(_s.star); _voice.Play(won ? _s.win : _s.lose); MiniGameScores.Keep("fivedice", n); _hud.Show(string.Format(won ? _s.won : _s.lost, n, _s.starPoints), _s.againKeys); PlayLog.Tell("five dice: " + n + " points");
+            _told = true; cursor.gameObject.SetActive(false); int n = _run.Points; bool won = n >= _s.starPoints; if (won) Objectives.AwardStar(_s.star); _voice.End(won, _s.win, _s.lose); MiniGameScores.Keep("fivedice", n); _hud.Show(string.Format(won ? _s.won : _s.lost, n, _s.starPoints), _s.againKeys); PlayLog.Tell("five dice: " + n + " points");
         }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); _told = false; }
     }

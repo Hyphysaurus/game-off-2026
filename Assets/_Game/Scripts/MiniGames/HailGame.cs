@@ -43,8 +43,8 @@ namespace ShiftJam
             switch (what)
             {
                 case HailRun.Event.Landed: _voice.Play(_s.land); break;
-                case HailRun.Event.Hit: _voice.Play(_s.bump); Toasts.ShowFor(_player, _s.hit); Words(); break;
-                case HailRun.Event.Off: _voice.Play(_s.bump); Toasts.ShowFor(_player, _s.off); Put(); Words(); break;
+                case HailRun.Event.Hit: _voice.Bad(_s.bump); Toasts.ShowFor(_player, _s.hit); Words(); break;
+                case HailRun.Event.Off: _voice.Bad(_s.bump); Toasts.ShowFor(_player, _s.off); Put(); Words(); break;
                 case HailRun.Event.Won: case HailRun.Event.Lost: Finish(); break;
             }
         }
@@ -65,7 +65,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; int time = Mathf.FloorToInt(_run.Time); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("shower", time * 10 + _run.Lives);
+            bool won = _run.Won; int time = Mathf.FloorToInt(_run.Time); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("shower", time * 10 + _run.Lives);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, time, _run.Lives) : string.Format(_s.lost, time, Mathf.RoundToInt(_s.starSeconds))); PlayLog.Tell("block shower: " + time + " s, " + _run.Lives + " lives left"); Close();
         }
         private void Clear() { foreach (Transform t in blocks) if (t != null) t.gameObject.SetActive(false); foreach (Transform t in shadows) if (t != null) t.gameObject.SetActive(false); }

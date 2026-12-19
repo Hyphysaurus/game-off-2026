@@ -127,7 +127,7 @@ namespace ShiftJam
         {
             _told = true; bool won = _run.Score[0] > _run.Score[1]; arrow.gameObject.SetActive(false);
             if (won) { MiniGameScores.Keep("marbles", _run.Score[0] - _run.Score[1]); Objectives.AwardStar(_s.star); }
-            _voice.Play(won ? _s.win : _s.lose);
+            _voice.End(won, _s.win, _s.lose);
             _hud.Show(string.Format(won ? _s.won : _s.lost, _run.Score[0], _run.Score[1]), _s.againKeys);
             PlayLog.Tell("marbles: " + (won ? "won " : "lost ") + _run.Score[0] + " to " + _run.Score[1]);
         }

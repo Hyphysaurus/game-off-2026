@@ -61,14 +61,14 @@ namespace ShiftJam
             }
             if (!k.ConfirmHeld) _ready = true;
             _run.Tick(Time.deltaTime, k.ConfirmHeld && (_ready || _run.Time > 0.5f));   // the press that began the game is no head start
-            if (_run.Fell >= 0) { _flew[_run.Fell] = Flat(_run.Fell, out Vector3 ahead) + ahead * 3.5f; if (_run.Fell == 0) { _voice.Play(_s.flewOff); if (session.User != null) Toasts.ShowFor(session.User, _s.off); } }
+            if (_run.Fell >= 0) { _flew[_run.Fell] = Flat(_run.Fell, out Vector3 ahead) + ahead * 3.5f; if (_run.Fell == 0) { _voice.Bad(_s.flewOff); if (session.User != null) Toasts.ShowFor(session.User, _s.off); } }
             Title(); _hud.Seconds(Mathf.FloorToInt(_run.Time), "{0}"); Show(); if (_run.First >= 0) Finish();
         }
 
         private void Begin() { _run = new SlotRun(_s, _lanes[0], _lanes[1]); _count = Count; _second = Mathf.CeilToInt(Count); _ready = false; _lap = -1; _hud.Show(_s.ready, _s.keys); _hud.Seconds(_second, "{0}"); _voice.Play(_s.count); Show(); }
         private void Title()
         {
-            int lap = Mathf.Min(_s.laps, (int)_run.Laps(0) + 1); bool lead = _run.Laps(0) >= _run.Laps(1); if (lap == _lap && lead == _lead) return; if (_lap > 0 && lap > _lap) _voice.Play(_s.lap); _lap = lap; _lead = lead;
+            int lap = Mathf.Min(_s.laps, (int)_run.Laps(0) + 1); bool lead = _run.Laps(0) >= _run.Laps(1); if (lap == _lap && lead == _lead) return; if (_lap > 0 && lap > _lap) _voice.Good(_s.lap); _lap = lap; _lead = lead;
             _hud.Show(string.Format(_s.title, lap, _s.laps, lead ? _s.ahead : _s.behind), _s.keys);
         }
 
@@ -87,7 +87,7 @@ namespace ShiftJam
         private void Finish()
         {
             bool won = _run.First == 0; float time = _run.Time; if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("slots", Mathf.Max(1, 1000 - Mathf.RoundToInt(time * 10f))); }
-            _voice.Play(won ? _s.win : _s.lose); _hud.Show(won ? string.Format(_s.won, time.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)) : _s.lost, _s.againKeys); PlayLog.Tell("slot race: " + (won ? "won" : "lost") + ", " + time.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " s, flew off " + _run.Cars[0].Falls);
+            _voice.End(won, _s.win, _s.lose); _hud.Show(won ? string.Format(_s.won, time.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)) : _s.lost, _s.againKeys); PlayLog.Tell("slot race: " + (won ? "won" : "lost") + ", " + time.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " s, flew off " + _run.Cars[0].Falls);
         }
         private void Stop() { _hud.Hide(); if (_lanes == null) return; _run = new SlotRun(_s, _lanes[0], _lanes[1]); if (cars.Length == 2 && cars[0] != null && cars[1] != null) Show(); }
     }

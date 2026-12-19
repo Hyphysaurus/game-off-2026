@@ -83,7 +83,7 @@ namespace ShiftJam
         {
             if (!Running) return;
             _hits++;
-            _voice.Play(_s.hit);
+            _voice.Good(_s.hit);
             _hud.Show(string.Format(_s.title, _hits), _s.keys);
             if (_hits == _s.starHits) Objectives.AwardStar(_s.star);
         }
@@ -92,7 +92,7 @@ namespace ShiftJam
         {
             MiniGameScores.Keep("gallery", _hits);
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, _hits, MiniGameScores.Best("gallery")) : string.Format(_s.starHint, _hits, _s.starHits));
-            _voice.Play(_s.done);
+            _voice.Good(_s.done);
             PlayLog.Tell("gallery: " + _hits + " hits");
             Close();
         }

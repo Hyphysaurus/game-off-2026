@@ -46,9 +46,9 @@ namespace ShiftJam
             if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) Begin(); }
             if (!session.Active || _run == null) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (!_run.Stuck) _angle = Mathf.Repeat(_angle + _s.turn * Time.deltaTime, 36000f); Show(); if (_told) { if (k.Confirm) Begin(); return; }
-            if (_run.WheelSpin != 0f) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Play(_s.round); Lay(); Title(); return; }
+            if (_run.WheelSpin != 0f) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Good(_s.round); Lay(); Title(); return; }
             int was = _at; if (k.Step != Vector2Int.zero) Step(k.Step); bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int p = Pointed(k.Pointer); on = p >= 0; if (on) _at = p; } if (was != _at) Point(); if (!k.Confirm && !(k.Click && on)) return;
-            switch (_run.Choose(_at)) { case GearRun.Event.Take: _voice.Play(_s.take); break; case GearRun.Event.Put: _voice.Play(_s.put); break; case GearRun.Event.Wrong: _voice.Play(_s.wrong); break; case GearRun.Event.Turns: _voice.Play(_s.put); _voice.Play(_s.round); _wait = _s.show; break; }
+            switch (_run.Choose(_at)) { case GearRun.Event.Take: _voice.Play(_s.take); break; case GearRun.Event.Put: _voice.Play(_s.put); break; case GearRun.Event.Wrong: _voice.Bad(_s.wrong); break; case GearRun.Event.Turns: _voice.Play(_s.put); _voice.Good(_s.round); _wait = _s.show; break; }
         }
 
         private Vector2 Spot(int i) => i < _run.Pegs.Count ? _run.Pegs[i] : tray + Vector2.right * ((i - _run.Pegs.Count) * trayStep);
@@ -76,7 +76,7 @@ namespace ShiftJam
         public static Quaternion Turned(float degrees) => Quaternion.Euler(0f, -degrees, 0f);
         private void Title() => _hud.Show(string.Format(_s.title, _run.Round + 1, _s.gears.Length), _s.keys);
 
-        private void Finish() { _told = true; cursor.gameObject.SetActive(false); _voice.Play(_s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("gears", _run.Round); _hud.Show(string.Format(_s.won, _run.Round), _s.againKeys); PlayLog.Tell("gear table: all rounds"); }
+        private void Finish() { _told = true; cursor.gameObject.SetActive(false); _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("gears", _run.Round); _hud.Show(string.Format(_s.won, _run.Round), _s.againKeys); PlayLog.Tell("gear table: all rounds"); }
         private void Stop() { _hud.Hide(); if (_run != null && !_told) PlayLog.Tell("gear table: " + _run.Round + " rounds"); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); }
     }
 }

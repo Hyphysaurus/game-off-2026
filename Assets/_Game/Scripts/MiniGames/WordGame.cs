@@ -66,7 +66,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; pointer.gameObject.SetActive(false); bool won = _run.Now == WordRun.Phase.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("word", _run.Done);
+            _told = true; pointer.gameObject.SetActive(false); bool won = _run.Now == WordRun.Phase.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("word", _run.Done);
             _hud.Show(won ? string.Format(_s.won, _run.Done) : string.Format(_s.lost, _run.Word, _run.Done), _s.againKeys); PlayLog.Tell("guess the word: " + _run.Done + " words");
         }
         private void Stop() { _hud.Hide(); if (pointer != null) pointer.gameObject.SetActive(false); _told = false; }

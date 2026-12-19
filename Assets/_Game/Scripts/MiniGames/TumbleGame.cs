@@ -44,8 +44,8 @@ namespace ShiftJam
             TumbleRun.Event what = _run.Tick(Time.deltaTime, p); _hud.Seconds(Mathf.FloorToInt(_run.Time), "{0}"); for (int i = 0; i < moving.Length; i++) Pose(moving[i], pieces[i], TumbleRun.Angle(_s, pieces[i], _run.Time));
             switch (what)
             {
-                case TumbleRun.Event.Safe: _voice.Play(_s.safe); break;
-                case TumbleRun.Event.Knocked: _voice.Play(_s.knock); Toasts.ShowFor(_player, _s.knocked); Back(); Words(); break;
+                case TumbleRun.Event.Safe: _voice.Good(_s.safe); break;
+                case TumbleRun.Event.Knocked: _voice.Bad(_s.knock); Toasts.ShowFor(_player, _s.knocked); Back(); Words(); break;
                 case TumbleRun.Event.Off: Toasts.ShowFor(_player, _s.off); Back(); break;
                 case TumbleRun.Event.Done: Finish(); break;
             }
@@ -57,7 +57,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            int time = Mathf.CeilToInt(_run.Time); bool good = _run.Time <= _s.starSeconds; _voice.Play(good ? _s.win : _s.lose); if (good) Objectives.AwardStar(_s.star); MiniGameScores.Keep("tumble", 999 - time);   // the board keeps the highest
+            int time = Mathf.CeilToInt(_run.Time); bool good = _run.Time <= _s.starSeconds; _voice.End(good, _s.win, _s.lose); if (good) Objectives.AwardStar(_s.star); MiniGameScores.Keep("tumble", 999 - time);   // the board keeps the highest
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.done, time, 999 - MiniGameScores.Best("tumble")) : string.Format(_s.starHint, time, Mathf.RoundToInt(_s.starSeconds))); PlayLog.Tell("tumble course: " + time + " s, " + _run.Knocks + " knocks"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); }

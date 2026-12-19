@@ -52,7 +52,7 @@ namespace ShiftJam
             switch (what)
             {
                 case LunchRun.Event.Piece: _voice.Play(_s.piece); _fall = 0f; Show(); break;
-                case LunchRun.Event.Wrong: _voice.Play(_s.wrong); break;
+                case LunchRun.Event.Wrong: _voice.Bad(_s.wrong); break;
                 case LunchRun.Event.Order: _voice.Play(_s.order); Show(); Title(); break;
                 case LunchRun.Event.Won: case LunchRun.Event.Lost: Finish(); break;
             }
@@ -74,7 +74,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); cover.SetActive(false); bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Left)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("sandwiches", _run.Done * 100 + left);
+            _told = true; cursor.gameObject.SetActive(false); cover.SetActive(false); bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Left)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("sandwiches", _run.Done * 100 + left);
             _hud.Show(won ? string.Format(_s.won, _run.Done, left) : string.Format(_s.lost, _run.Done, _s.orders), _s.againKeys); PlayLog.Tell("sandwich stand: " + _run.Done + " orders, " + left + " s left");
         }
         private void Stop() { _hud.Hide(); _run = null; _told = false; if (cursor != null) cursor.gameObject.SetActive(false); if (cover != null) cover.SetActive(false); Clear(); }

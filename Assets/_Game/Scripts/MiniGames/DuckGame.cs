@@ -46,7 +46,7 @@ namespace ShiftJam
             switch (what)
             {
                 case DuckRun.Event.Join: _voice.Play(_s.join); Words(); break;
-                case DuckRun.Event.Broke: _voice.Play(_s.broken); Toasts.ShowFor(_player, string.Format(_s.broke, _run.Ran)); Words(); break;
+                case DuckRun.Event.Broke: _voice.Bad(_s.broken); Toasts.ShowFor(_player, string.Format(_s.broke, _run.Ran)); Words(); break;
                 case DuckRun.Event.Won: case DuckRun.Event.Lost: Finish(); break;
             }
         }
@@ -67,7 +67,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("chickline", _run.Best * 100 + Mathf.CeilToInt(Mathf.Max(0f, _run.Left)));
+            bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("chickline", _run.Best * 100 + Mathf.CeilToInt(Mathf.Max(0f, _run.Left)));
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _s.goal, Mathf.CeilToInt(_run.Left)) : string.Format(_s.lost, _run.Best, _s.goal)); PlayLog.Tell("chick line: " + _run.Best + " in line"); Close();
         }
         private void Close() { bool was = _run != null; _run = null; _player = null; _hud.Hide(); if (mark != null) mark.gameObject.SetActive(false); if (was) for (int i = 0; i < chicks.Length; i++) if (chicks[i] != null) { chicks[i].gameObject.SetActive(true); chicks[i].localPosition = _home[i]; chicks[i].localRotation = _homeTurn[i]; } }

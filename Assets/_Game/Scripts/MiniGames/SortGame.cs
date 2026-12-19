@@ -59,10 +59,10 @@ namespace ShiftJam
             // one press, one piece: the stick or key has to be let go, or go another way
             int box = k.Stick.x < -0.5f ? 0 : k.Stick.x > 0.5f ? 2 : k.Stick.y < -0.5f ? 1 : -1; bool fresh = box != _last; _last = box;
             SortRun.Event what = _run.Tick(Time.deltaTime, fresh ? box : -1); if (what == SortRun.Event.None) return;
-            if (what == SortRun.Event.Swap) { _voice.Play(_s.swapped); if (session.User != null) Toasts.ShowFor(session.User, _s.swap); return; }
+            if (what == SortRun.Event.Swap) { _voice.Bad(_s.swapped); if (session.User != null) Toasts.ShowFor(session.User, _s.swap); return; }
             // the front piece flies off, the spare one comes on at the back
             if (_flies >= 0) Away(); _flies = _at[0]; _from = pieces[_flies].position; _to = what == SortRun.Event.Late ? _from - front.up * 2f : boxes[box].position + boxes[box].up * 1.2f; _fly = 0f; for (int i = 1; i < _at.Length; i++) _at[i - 1] = _at[i]; _at[_at.Length - 1] = _spare; _spare = _flies; pieces[_at[_at.Length - 1]].position = back.position; Dress();
-            _voice.Play(what == SortRun.Event.Right ? _s.right : _s.wrong); if (_run.Sorted == _s.starPieces && what == SortRun.Event.Right && !Objectives.HasStar(_s.star)) { Objectives.AwardStar(_s.star); _voice.Play(_s.win); } Title(); if (_run.Over) Finish();
+            _voice.Judge(what == SortRun.Event.Right, _s.right, _s.wrong); if (_run.Sorted == _s.starPieces && what == SortRun.Event.Right && !Objectives.HasStar(_s.star)) { Objectives.AwardStar(_s.star); _voice.End(true, _s.win, _s.win); } Title(); if (_run.Over) Finish();
         }
 
         private void Begin() { _run = new SortRun(_s, System.Environment.TickCount); _told = false; _last = -2; if (_flies >= 0) Away(); Dress(); Show(true); Title(); }
@@ -88,7 +88,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; _voice.Play(_s.done); MiniGameScores.Keep("belt", _run.Sorted); _hud.Show(Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Sorted, MiniGameScores.Best("belt")) : string.Format(_s.starHint, _run.Sorted, _s.starPieces), _s.againKeys); PlayLog.Tell("colour belt: " + _run.Sorted);
+            _told = true; _voice.Good(_s.done); MiniGameScores.Keep("belt", _run.Sorted); _hud.Show(Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Sorted, MiniGameScores.Best("belt")) : string.Format(_s.starHint, _run.Sorted, _s.starPieces), _s.againKeys); PlayLog.Tell("colour belt: " + _run.Sorted);
         }
         private void Stop() { _hud.Hide(); if (_run != null && !_told && _run.Sorted > 0) MiniGameScores.Keep("belt", _run.Sorted); _told = false; }
     }

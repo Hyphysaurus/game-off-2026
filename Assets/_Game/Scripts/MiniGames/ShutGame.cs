@@ -69,7 +69,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; int left = _run.Left; bool good = left <= _s.starLeft; _voice.Play(good ? _s.win : _s.lose); if (good) Objectives.AwardStar(_s.star); MiniGameScores.Keep("shut", 45 - left);
+            _told = true; int left = _run.Left; bool good = left <= _s.starLeft; _voice.End(good, _s.win, _s.lose); if (good) Objectives.AwardStar(_s.star); MiniGameScores.Keep("shut", 45 - left);
             _hud.Show(left == 0 ? _s.shut : string.Format(_s.over, _run.Rolled, left), string.Format(_s.againKeys, _s.starLeft)); PlayLog.Tell("shut the box: " + left + " left");
         }
         private void Stop() { _hud.Hide(); _told = false; _run = null; _roll = 1f; if (pointer != null) pointer.gameObject.SetActive(false); foreach (Transform n in numbers) if (n != null) n.localRotation = Quaternion.identity; if (_rest != null) for (int i = 0; i < 2; i++) if (dice[i] != null) { dice[i].gameObject.SetActive(true); dice[i].localPosition = _rest[i]; dice[i].localRotation = _to[i]; } }

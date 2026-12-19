@@ -66,7 +66,7 @@ namespace ShiftJam
             if (_run.Hand(1) == 0 && _run.At(_at) == 1) { _from = _at; chosen.gameObject.SetActive(true); chosen.localPosition = Spot(_at, chosen.localPosition.y); _voice.Play(_s.put, 0.6f); Title(); return; }
             if (!_run.CanStep(_from, _at)) { _voice.Play(_s.refused); return; } if (!_run.Makes(_from, _at)) { Do(new MillRun.Move { From = _from, To = _at, Take = -1 }); return; }
             // show the stone there already; the move is played once the black one is chosen
-            _target = _at; _to[Next(1, _from)] = Spot(_at, 0f); _voice.Play(_s.mill); chosen.gameObject.SetActive(false); Title();
+            _target = _at; _to[Next(1, _from)] = Spot(_at, 0f); _voice.Good(_s.mill); chosen.gameObject.SetActive(false); Title();
         }
         /// <summary>The stone that goes: from a point, or the next one from beside the board.</summary>
         private int Next(int side, int from) => from >= 0 ? _on[from] : (side - 1) * MillRun.Stones + _placed[side];
@@ -84,7 +84,7 @@ namespace ShiftJam
         {
             string what = _told ? "" : _run.Turn == 2 ? _s.waits : _target >= 0 ? _s.take : _run.Hand(1) > 0 ? string.Format(_s.place, _run.Hand(1)) : _from < 0 ? _s.from : _run.Flies(1) ? _s.fly : _s.to; if (_told) what = _run.Result == 1 ? _s.won : _run.Result == 2 ? _s.lost : _s.drawn; _hud.Show(string.Format(_s.title, _run.Left(1), _run.Left(2)) + what, _told ? _s.againKeys : _s.keys);
         }
-        private void Finish() { _told = true; cursor.gameObject.SetActive(false); bool won = _run.Result == 1; if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("morris", _run.Left(1)); } _voice.Play(won ? _s.win : _s.lose); Title(); PlayLog.Tell("nine men's morris: " + (won ? "won" : _run.Result == 2 ? "lost" : "a draw") + ", " + _run.Left(1) + " to " + _run.Left(2)); }
+        private void Finish() { _told = true; cursor.gameObject.SetActive(false); bool won = _run.Result == 1; if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("morris", _run.Left(1)); } _voice.End(won, _s.win, _s.lose); Title(); PlayLog.Tell("nine men's morris: " + (won ? "won" : _run.Result == 2 ? "lost" : "a draw") + ", " + _run.Left(1) + " to " + _run.Left(2)); }
         /// <summary>The game stays as it is; a row that still waits for its stone to be taken is put back.</summary>
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); if (chosen != null) chosen.gameObject.SetActive(false); if (_run == null || _to == null) return; if (_target >= 0) { int stone = Next(1, _from); _to[stone] = _from >= 0 ? Spot(_from, 0f) : Beside(1, _placed[1], false); } _from = _target = -1; for (int i = 0; i < _to.Length; i++) { Transform t = Stone(i); if (t != null) t.localPosition = _to[i]; } }
     }

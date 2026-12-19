@@ -51,8 +51,8 @@ namespace ShiftJam
             int x = Mathf.Clamp(_x + k.Step.x, 0, Wide - 1), row = Mathf.Clamp(_row + k.Step.y, 0, 2); bool on = false; if (k.HasPointer && (k.PointerMoved || k.Click)) on = Pointed(k.Pointer, ref x, ref row);
             if (x != _x || row != _row) { _x = x; _row = row; _said = ""; Title(); } cursor.position = Under.position; if (!k.Confirm && !(k.Click && on)) return;
             if (_row == 0) { _voice.Play(_s.ask); _said = string.Format(_run.Ask(_x) ? _s.yes : _s.no, _s.questions[_x]); if (_run.Over) Finish(); else Title(); return; }
-            int person = (_row - 1) * Wide + _x; if (!_run.In[person]) { _voice.Play(_s.wrong); return; }
-            if (_run.Name(person)) { _voice.Play(_s.hit); _said = _s.found; if (_run.Over) { Finish(); return; } _pause = 0.9f; Title(); } else { _voice.Play(_s.wrong); _said = _s.notIt; if (_run.Over) Finish(); else Title(); }
+            int person = (_row - 1) * Wide + _x; if (!_run.In[person]) { _voice.Bad(_s.wrong); return; }
+            if (_run.Name(person)) { _voice.Play(_s.hit); _said = _s.found; if (_run.Over) { Finish(); return; } _pause = 0.9f; Title(); } else { _voice.Bad(_s.wrong); _said = _s.notIt; if (_run.Over) Finish(); else Title(); }
         }
 
         /// <summary>The thing or person nearest to the pointer on the screen.</summary>
@@ -71,7 +71,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("who", _run.Found * 10 + (won ? _run.Turns : 0));
+            _told = true; bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("who", _run.Found * 10 + (won ? _run.Turns : 0));
             _hud.Show(won ? string.Format(_s.won, _run.Found, _run.Turns) : string.Format(_s.lost, _run.Found, _s.people), _s.againKeys); PlayLog.Tell("who is it: " + _run.Found + " found, " + _run.Turns + " turns left");
         }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); _told = false; }

@@ -14,6 +14,9 @@ namespace ShiftJam
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Now.Clear();
 
+        /// <summary>Who is in the game whose script sits on this object; null when nobody is, or it was left for another one.</summary>
+        public static Interactor PlayerOf(GameObject game) { foreach (KeyValuePair<Interactor, Turn> t in Now) if (t.Key != null && t.Value.Game != null && t.Value.Game.gameObject == game) return t.Key; return null; }
+
         /// <param name="stop">Ends the game if this player is still in it; nothing otherwise.</param>
         public static void Take(Interactor who, Behaviour game, Action stop)
         {

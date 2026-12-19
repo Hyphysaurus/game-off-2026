@@ -41,8 +41,8 @@ namespace ShiftJam
             switch (what)
             {
                 case CallRun.Event.Call: _voice.Play(_s.call); for (int i = 0; i < tiles.Length; i++) tiles[i].sharedMaterial = colours[_run.Is[i]]; Sign(_run.Called); Title(); break;
-                case CallRun.Event.Safe: _voice.Play(_s.drop); _voice.Play(_s.safe); break;
-                case CallRun.Event.Wrong: _voice.Play(_s.drop); _voice.Play(_s.wrong); Title(); break;
+                case CallRun.Event.Safe: _voice.Play(_s.drop); _voice.Good(_s.safe); break;
+                case CallRun.Event.Wrong: _voice.Play(_s.drop); _voice.Bad(_s.wrong); Title(); break;
                 case CallRun.Event.Won: case CallRun.Event.Lost: Finish(); break;
             }
         }
@@ -54,7 +54,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("colourcall", _run.Round); Toasts.ShowFor(_player, string.Format(won ? _s.won : _s.lost, _run.Round, _s.rounds)); PlayLog.Tell("colour call: round " + _run.Round + ", lives " + _run.Lives); Close();
+            bool won = _run.Won; _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("colourcall", _run.Round); Toasts.ShowFor(_player, string.Format(won ? _s.won : _s.lost, _run.Round, _s.rounds)); PlayLog.Tell("colour call: round " + _run.Round + ", lives " + _run.Lives); Close();
         }
         private void Close() { bool was = _run != null; _run = null; _player = null; _hud.Hide(); if (!was) return; Sign(-1); foreach (MeshRenderer r in tiles) if (r != null) r.transform.localScale = _size; }
     }

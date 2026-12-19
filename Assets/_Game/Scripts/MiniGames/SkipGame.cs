@@ -42,7 +42,7 @@ namespace ShiftJam
             if (what == SkipRun.Event.Hop || what == SkipRun.Event.Turn)
             {
                 _voice.Play(what == SkipRun.Event.Turn ? _s.turn : _s.hop); Words();
-                if (_run.Hops == _s.starHops && !Objectives.HasStar(_s.star)) { _voice.Play(_s.win); Objectives.AwardStar(_s.star); }
+                if (_run.Hops == _s.starHops && !Objectives.HasStar(_s.star)) { _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); }
             }
             else if (_run.Over) Finish(what == SkipRun.Event.Hit);
         }
@@ -50,7 +50,7 @@ namespace ShiftJam
 
         private void Finish(bool hit)
         {
-            if (hit) _voice.Play(_s.hit); MiniGameScores.Keep("skip", _run.Hops);
+            if (hit) _voice.Bad(_s.hit); MiniGameScores.Keep("skip", _run.Hops);
             Toasts.ShowFor(_player, Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Hops, MiniGameScores.Best("skip")) : string.Format(_s.starHint, _run.Hops, _s.starHops));
             PlayLog.Tell("skip bar: " + _run.Hops + (hit ? " hops, hit" : " hops, walked off")); Close();
         }

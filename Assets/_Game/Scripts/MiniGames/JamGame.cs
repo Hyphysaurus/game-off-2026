@@ -95,7 +95,7 @@ namespace ShiftJam
 
         private void Solved()
         {
-            _out = 0f; _held = -1; _voice.Play(_s.done);
+            _out = 0f; _held = -1; _voice.Good(_s.done);
             MiniGameScores.Keep("jam", _board + 1);
             int solved = Mathf.Max(_board + 1, MiniGameScores.Best("jam")); bool had = Objectives.HasStar(_s.star);
             if (solved >= _s.starBoards) Objectives.AwardStar(_s.star);

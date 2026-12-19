@@ -45,7 +45,7 @@ namespace ShiftJam
             switch (what)
             {
                 case TrayRun.Event.Take: _voice.Play(_s.take); Lights(); break;
-                case TrayRun.Event.Gate: _voice.Play(_s.gate); Lights(); break;
+                case TrayRun.Event.Gate: _voice.Good(_s.gate); Lights(); break;
                 case TrayRun.Event.Drop: _voice.Play(_s.drop); Toasts.ShowFor(_player, _s.fell); Lights(); break;
                 case TrayRun.Event.Load: _voice.Play(_s.load); Lights(); Title(); break;
                 case TrayRun.Event.Won: case TrayRun.Event.Lost: Finish(); break;
@@ -69,7 +69,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Left)); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("waiter", _run.Load * 100 + left);
+            bool won = _run.Won; int left = Mathf.CeilToInt(Mathf.Max(0f, _run.Left)); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("waiter", _run.Load * 100 + left);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, _run.Load, left) : string.Format(_s.lost, _run.Load, _s.sway.Length)); PlayLog.Tell("waiter: " + _run.Load + " loads, dropped " + _run.Dropped + ", " + left + " s left"); Close();
         }
         private void Hide() { if (tray != null) tray.gameObject.SetActive(false); foreach (GameObject g in gateLights) if (g != null) g.SetActive(false); foreach (GameObject g in tableLights) if (g != null) g.SetActive(false); }

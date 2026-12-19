@@ -52,7 +52,7 @@ namespace ShiftJam
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 p = middle.InverseTransformPoint(_player.transform.position); if (new Vector2(p.x, p.z).magnitude > far) { Close(); return; }
             SneakRun.Event what = _run.Tick(Time.deltaTime, new Vector2(p.x, p.z)); Show();
-            if (what == SneakRun.Event.Took) { _voice.Play(_s.take); Words(); } else if (what == SneakRun.Event.Seen) { _voice.Play(_s.caught); Toasts.ShowFor(_player, _s.seen); Words(); } else if (what == SneakRun.Event.Won) Finish();
+            if (what == SneakRun.Event.Took) { _voice.Play(_s.take); Words(); } else if (what == SneakRun.Event.Seen) { _voice.Bad(_s.caught); Toasts.ShowFor(_player, _s.seen); Words(); } else if (what == SneakRun.Event.Won) Finish();
         }
 
         private void Show()
@@ -70,7 +70,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _voice.Play(_s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("nightwatch", Mathf.Max(1, 100 - _run.Seens)); Toasts.ShowFor(_player, _run.Seens == 0 ? _s.clean : string.Format(_s.won, _run.Seens)); PlayLog.Tell("night watch: done, seen " + _run.Seens + " times"); Close();
+            _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("nightwatch", Mathf.Max(1, 100 - _run.Seens)); Toasts.ShowFor(_player, _run.Seens == 0 ? _s.clean : string.Format(_s.won, _run.Seens)); PlayLog.Tell("night watch: done, seen " + _run.Seens + " times"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); Beams(false); if (_home != null) for (int i = 0; i < marbles.Length; i++) if (marbles[i] != null) marbles[i].position = _home[i]; }
     }

@@ -95,7 +95,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _voice.Play(_s.done); MiniGameScores.Keep("kicks", _run.Goals); mark.gameObject.SetActive(false); strength.gameObject.SetActive(false);
+            _voice.Good(_s.done); MiniGameScores.Keep("kicks", _run.Goals); mark.gameObject.SetActive(false); strength.gameObject.SetActive(false);
             string words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Goals, MiniGameScores.Best("kicks")) : string.Format(_s.starHint, _run.Goals, _s.starGoals);
             if (session.User != null) Toasts.ShowFor(session.User, words);
             _hud.Show(string.Format(_s.title, _run.Goals, _run.Missed, _s.misses), _s.againKeys);

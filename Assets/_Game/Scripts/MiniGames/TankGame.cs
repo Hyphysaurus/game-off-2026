@@ -154,7 +154,7 @@ namespace ShiftJam
 
         private void OnStruck(TankBattle.Tank t)
         {
-            _voice.Play(_s.hit);
+            _voice.Good(_s.hit);
             if (t.Mine) Title();
             if (t.Alive || !_bodies.TryGetValue(t, out Transform body)) return;
             body.gameObject.SetActive(true);

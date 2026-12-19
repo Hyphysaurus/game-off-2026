@@ -68,7 +68,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            bool won = _run.Won; int time = Mathf.FloorToInt(_run.Time); _voice.Play(won ? _s.win : _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("crumble", time);
+            bool won = _run.Won; int time = Mathf.FloorToInt(_run.Time); _voice.End(won, _s.win, _s.lose); if (won) Objectives.AwardStar(_s.star); MiniGameScores.Keep("crumble", time);
             Toasts.ShowFor(_player, won ? string.Format(_s.won, time) : string.Format(_s.lost, time, Mathf.RoundToInt(_s.starSeconds))); PlayLog.Tell("crumbling floor: " + time + " s"); Close();
         }
         private void Close() { _run = null; _player = null; _hud.Hide(); if (_shown != null) for (int i = 0; i < tiles.Length; i++) if (_shown[i] != CrumbleRun.Tile.Whole && tiles[i] != null) Set(i, CrumbleRun.Tile.Whole); }

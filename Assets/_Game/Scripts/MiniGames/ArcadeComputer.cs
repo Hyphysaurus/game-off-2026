@@ -120,7 +120,7 @@ namespace ShiftJam
         private void Reached()
         {
             MiniGameScores.Keep(Game.Id, Game.Score);
-            if (MiniGameRewards.CoinsOnce("disc-" + Game.Id, _s.targetCoins)) { _voice.Play(_s.win); Notice("TARGET REACHED: " + _s.targetCoins + " COINS"); }
+            if (MiniGameRewards.CoinsOnce("disc-" + Game.Id, _s.targetCoins)) { _voice.End(true, _s.win, _s.win); Notice("TARGET REACHED: " + _s.targetCoins + " COINS"); }
             int reached = 0; foreach (ScreenGame g in _games) if (MiniGameScores.Best(g.Id) >= g.Target) reached++;
             if (reached >= _s.starTargets) Objectives.AwardStar(_s.star);
         }
@@ -133,9 +133,9 @@ namespace ShiftJam
             {
                 case Blip.Hit: _voice.Play(_s.hit); break;
                 case Blip.Bonk: _voice.Play(_s.hit, 0.7f, 0.75f); break;
-                case Blip.Score: _voice.Play(_s.score); break;
-                case Blip.Lose: _voice.Play(_s.lose); break;
-                case Blip.Win: _voice.Play(_s.win); break;
+                case Blip.Score: _voice.Good(_s.score); break;
+                case Blip.Lose: _voice.End(false, _s.lose, _s.lose); break;
+                case Blip.Win: _voice.End(true, _s.win, _s.win); break;
             }
         }
 

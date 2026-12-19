@@ -696,6 +696,22 @@ MonoBehaviour:
     title: Five dice
     room: Garden
     doneWhen: []
+  - id: chick-line
+    title: Chick line
+    room: Playroom
+    doneWhen: []
+  - id: sandwich-stand
+    title: Sandwich stand
+    room: Garden
+    doneWhen: []
+  - id: hurdle-race
+    title: Hurdle race
+    room: Playroom
+    doneWhen: []
+  - id: colour-flood
+    title: Colour flood
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

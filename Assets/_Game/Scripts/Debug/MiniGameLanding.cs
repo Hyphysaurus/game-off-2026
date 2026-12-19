@@ -242,7 +242,7 @@ namespace ShiftJam
 
         /// <summary>Open floor for a game, as near as it goes to a wished place: level, nothing solid over it, and clear of every
         /// other mini game's parts (their roots are named "(D-04..)").</summary>
-        public Vector3 Free(Vector3 wish, Vector2 half, float height, float within)
+        public Vector3 Free(Vector3 wish, Vector2 half, float height, float within, bool must = true)
         {
             Physics.SyncTransforms();
             var taken = new List<Bounds>();
@@ -279,8 +279,8 @@ namespace ShiftJam
                     Say($"ok: open floor at {p}, {r:F0} from the wished place");
                     return p;
                 }
-            Fail($"no open floor of {half * 2f} within {within} of {wish}");
-            return wish;
+            if (must) Fail($"no open floor of {half * 2f} within {within} of {wish}");
+            return must ? wish : Vector3.one * float.NaN;
         }
 
         /// <summary>Every place a toy can walk to from a start, step by step over the real ground (the start first). Flat stretches

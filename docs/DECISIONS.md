@@ -7131,3 +7131,21 @@
   **Checked headless (200 games each):** what each row is worth; a player who weighs the chances gets 142 points and the star 148 times,
   one who keeps what there is most of 74 and 8 times, one who never rolls again 59 and 2 times.
   Also: the cursor of the mine field (D-0502) lay over the number of an opened square; it lies under it now.
+- **D-0512 (18 Dec 2026 21:36, branch `post-jam`) Chick line in the playroom** (star `chick-line`), toy size, at (493, 11): chicks follow the toy's
+  own way; running through the line sends off all behind that place, jumping over it is allowed. 24 in line within 45 seconds win the
+  star. Settings `Resources/DuckSettings`. **Checked headless (100 games each, without jumping):** going round the line at a sprint 80,
+  walking 55, always straight to the next one 16, wandering 0.
+- **D-0513 (18 Dec 2026 21:36, branch `post-jam`) Sandwich stand in the garden** (star `sandwich-stand`), either size, at (370, 188): stack eight
+  orders like the example, from the bottom up, in 55 seconds; from the third order on the example is covered after a moment, a wrong
+  piece costs 4 seconds and shows it again. The pieces differ in shape as well as in colour. Settings `Resources/LunchSettings`.
+  **Checked headless (200 games each):** one who remembers all wins at 1 second a piece too, one who forgets one in twelve 160, one who
+  guesses a third of the covered ones 110, taking anything 0.
+- **D-0514 (18 Dec 2026 21:36, branch `post-jam`) Hurdle race in the playroom** (star `hurdle-race`), toy size, start at (384, -45): three heats of 60
+  units against three food and space figures, each heat quicker; a hurdle that is hit falls and shoves back. Settings
+  `Resources/HurdleSettings` (the others' paces). **Checked headless (200 games each, the toy's real speeds and jump):** good running
+  200, a slow start with late jumps 118, jumping all the time 98, never jumping 0, walking 0.
+  `MiniGameLanding.Free` can now be asked without failing, for landers that try several rooms.
+- **D-0515 (18 Dec 2026 21:36, branch `post-jam`) Colour flood in the bedroom** (star `colour-flood`), either size, at (-80, 68): make a board of 81
+  tiles one colour from the near left corner; three boards with 3, 2 and 1 turns more than the plan of always taking the most needs.
+  Settings `Resources/FloodSettings`. **Checked headless (200 rows of three boards):** the plan itself always wins, with one careless
+  turn in six 132, going round the colours 0, anything 0.

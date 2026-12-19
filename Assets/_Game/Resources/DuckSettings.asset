@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 158eda9a51879b04cbbce00e5fe18c90, type: 3}
+  m_Name: DuckSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.DuckSettings
+  on: 1
+  online: 0
+  star: chick-line
+  goal: 24
+  seconds: 45
+  apart: 1.25
+  touch: 0.8
+  prompt: Lead the chicks
+  title: 'In line: {0} of {1}'
+  keys: They follow your way. Do not run through your own line.
+  broke: '{0} ran off'
+  won: All {0} in line, with {1} seconds left.
+  lost: At most {0} in line. {1} win a star.
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  join:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  broken:
+    clip: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

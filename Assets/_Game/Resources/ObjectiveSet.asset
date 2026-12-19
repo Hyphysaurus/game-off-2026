@@ -604,6 +604,14 @@ MonoBehaviour:
     title: Who is it?
     room: Playroom
     doneWhen: []
+  - id: tumble-course
+    title: Tumble course
+    room: Garden
+    doneWhen: []
+  - id: balloon-landing
+    title: Balloon landing
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

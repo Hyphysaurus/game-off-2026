@@ -7020,3 +7020,13 @@
   (Funny Characters), a new mix of colour, top hat, glasses and moustache every row; ask about a thing or name a person; find three in
   15 turns, a wrong name costs two. Those it cannot be lie down. Settings `Resources/WhoSettings`. **Checked headless (500 games
   each):** asking what halves them always wins, asking anything 20, naming people only 24.
+
+- **D-0488 (18 Dec 2026 19:59, branch `post-jam`) Tumble course in the garden** (star `tumble-course`), toy size, start at (309, 252): 46 long, on
+  the Battle Stadium pack's mats, past three hammers, two axes and two turning bars. A knock, or leaving the mats, puts the toy back
+  on the last green spot (`PlayerMotor.Warp`); the far end in 30 s wins the star. The pieces have no colliders: `TumbleRun.Hits`
+  decides, so nothing shoves the player. Settings `Resources/TumbleSettings`. **Checked headless (60 runs each):** the pictures and
+  the rules agree on every piece; sprinting with good timing 14.9 s and the star 60, walking 53, running blindly never gets there.
+- **D-0489 (18 Dec 2026 19:59, branch `post-jam`) Balloon landing in the living room** (star `balloon-landing`), both sizes, at (249, -75): flame and
+  letting air out move the balloon up and down, four layers of wind blow opposite ways, arrows show them; three soft landings on the
+  gold pad in 90 s. Settings `Resources/BalloonSettings`. **Checked headless (100 games each):** reading the wind wins 100 and 97,
+  going up and down or pressing anything 0.

@@ -6877,3 +6877,10 @@
 - **Fix to D-0446 (18 Dec 2026 17:58):** the console's `game` command did not find games without a `MiniGameSession` (floor piano, statues,
   fruit catch and the ones above). Those now carry the mark `IMiniGameSpot`. A lander no longer saves a game that `game` does not
   find, or one that stands in another room than its star is filed under.
+
+- **D-0459 (18 Dec 2026 18:01, branch `post-jam`) Dance mat in the bedroom** (star `dance-mat`), toy size. At (20, 30): a ring grows
+  on the next of nine pads, be on it on the beat; 49 steps in the first minute of the pack's `Calm_Adventure`, 40 win the star.
+  The beat was measured on the file (131.9 a minute, the first at 0.145 s); another track needs its own two numbers in
+  `Resources/DanceSettings`. The house music is down meanwhile. Rules `MiniGames/DanceRun`. **Checked headless (100 dances
+  each):** going in time or a little late wins the star 100, very late 3, running about or standing 0. How it sounds and feels
+  against the music was not checked.

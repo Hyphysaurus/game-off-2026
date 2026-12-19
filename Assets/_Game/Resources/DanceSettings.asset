@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee08306438fbc934eaaf362524c59a78, type: 3}
+  m_Name: DanceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.DanceSettings
+  on: 1
+  online: 0
+  star: dance-mat
+  starShare: 0.8
+  music:
+    clip: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  beatsAMinute: 131.9
+  firstBeat: 0.145
+  length: 60
+  houseMusic: 0
+  leadIn: 8
+  slow: 4
+  quick: 2
+  quickerFrom: 26
+  shows: 1.5
+  window: 0.16
+  prompt: Dance
+  title: 'On the beat: {0} of {1}'
+  keys: Be on the pad when its ring is full.  <color=#8FE3FF>Walk off</color> to
+    stop
+  over: 'On the beat: {0} of {1}. Best: {2}'
+  starHint: 'On the beat: {0} of {1}. {2} win a star.'
+  hit:
+    clip: {fileID: 8300000, guid: 3b5aaf1fe9211594d87360fe7f7a4ebb, type: 3}
+    volume: 0.35
+    pitchSpread: 0
+  miss:
+    clip: {fileID: 8300000, guid: 8ca48f8284ebc8c4fb67fed0d5f4dd09, type: 3}
+    volume: 0.3
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

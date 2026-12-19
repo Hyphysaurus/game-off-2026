@@ -500,6 +500,10 @@ MonoBehaviour:
     title: Chicken yard
     room: Garden
     doneWhen: []
+  - id: dance-mat
+    title: Dance mat
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

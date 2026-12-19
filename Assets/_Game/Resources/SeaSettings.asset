@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bf44c81ab630a4cb9252f63d9a675f, type: 3}
+  m_Name: SeaSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SeaSettings
+  on: 1
+  online: 0
+  star: sea-battle
+  ships: 04000000030000000300000002000000
+  careless: 0.42
+  shotSeconds: 0.55
+  thinkSeconds: 0.5
+  fieldOfView: 42
+  prompt: Play sea battle
+  yours: 'Your shot. Their ships: {0}   Yours: {1}'
+  theirs: 'They shoot. Their ships: {0}   Yours: {1}'
+  keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> shoot 
+    <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A,
+    B)</color>  Red is a hit, white is water.'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  sunk: Sunk!
+  lostOne: They sank one of yours.
+  won: Won, with {0} ships left.
+  lost: All your ships are sunk.
+  shot:
+    clip: {fileID: 8300000, guid: 58811ba031f296f478e1a28fdb7d1e99, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  hit:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.6
+    pitchSpread: 0.06
+  water:
+    clip: {fileID: 8300000, guid: ae7e06befd29c4e4c97b7061d12646c8, type: 3}
+    volume: 0.4
+    pitchSpread: 0.08
+  sinks:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  refused:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

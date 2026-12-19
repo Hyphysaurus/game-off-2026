@@ -6928,3 +6928,13 @@
 - **D-0467 (18 Dec 2026 18:38, branch `post-jam`) Two more discs for the family PC**: Number Merge (bedroom, target 1500) and Mole Garden
   (kitchen, target 300; Space digs, held it sets a flag). Both in `MiniGames/ScreenGamesFour`. The menu's lines sit closer now
   that there are ten. **Checked headless by robots:** merge 1616 to 5816, moles 744 to 902; stick wagging stays under both targets.
+
+- **D-0468 (18 Dec 2026 18:47, branch `post-jam`) Slot car race in the kitchen** (star `slot-race`), both sizes, at (550, -72). One button:
+  hold E to drive, let go before a bend, too fast and the car flies off for 2.2 s. Four laps against the red car. Rules
+  `MiniGames/SlotRun`; the track's points are in `Resources/SlotSettings` (land it again after changing them, the road is a
+  mesh). **Checked headless (100 races each):** letting go in good time wins 100, a little careful 100, very careful 0, never
+  letting go 0.
+- **D-0469 (18 Dec 2026 18:47, branch `post-jam`) Sea battle in the kitchen** (star `sea-battle`), both sizes, at (610, -100). Four ships a
+  side, one shot each in turn, the game is kept when the player walks off. The computer aims only by what it could know.
+  Rules `MiniGames/SeaRun`, settings `Resources/SeaSettings`. **Checked headless (300 games each):** shooting with sense wins
+  237, finishing only what is hit 87, anywhere 0.

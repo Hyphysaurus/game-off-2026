@@ -532,6 +532,14 @@ MonoBehaviour:
     title: Reversi
     room: Downstairs
     doneWhen: []
+  - id: slot-race
+    title: Slot race
+    room: Downstairs
+    doneWhen: []
+  - id: sea-battle
+    title: Sea battle
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

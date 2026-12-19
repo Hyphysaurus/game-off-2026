@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca5ccb0778b0c8842a0207c1528ffe10, type: 3}
+  m_Name: SlotSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SlotSettings
+  on: 1
+  online: 0
+  star: slot-race
+  laps: 4
+  points:
+  - {x: -14, y: -10}
+  - {x: 0, y: -10}
+  - {x: 13, y: -10}
+  - {x: 18, y: -5}
+  - {x: 14, y: 1}
+  - {x: 5, y: 0}
+  - {x: 0, y: 5}
+  - {x: -7, y: 10}
+  - {x: -15, y: 9}
+  - {x: -19, y: 1}
+  - {x: -18, y: -6}
+  lane: 0.95
+  fastest: 24
+  speedsUp: 13
+  slows: 15
+  grip: 26
+  slides: 5
+  offFor: 2.2
+  rival: 0.8
+  fieldOfView: 42
+  prompt: Race the slot cars
+  ready: Get ready
+  title: Lap {0} of {1}   {2}
+  ahead: You lead
+  behind: You are behind
+  keys: 'hold <color=#8FE3FF>E/Space</color> to drive, let go before a bend  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: A, B)</color>  Yours is the blue car.'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  off: Too fast for that bend.
+  won: Won in {0} seconds.
+  lost: The red car was first.
+  count:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  go:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  flewOff:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.6
+    pitchSpread: 0.08
+  lap:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

@@ -9,7 +9,7 @@ namespace ShiftJam
     /// <summary>Lands the ice slide in the playroom (D-0504). Run GolfLander after it. Re-run safe: replaces its own root.</summary>
     public static class IceLander
     {
-        private const string Figure = "Assets/_Imports/ithappy/Funny_Characters/Prefabs/Full_Body/Banana_001.prefab", Sfx = "Assets/_Imports/ithappy/Playroom/Playroom_Sound_FX/";
+        private const string Figure = "Assets/_Imports/ithappy/Funny_Characters/Prefabs/Full_Body/Snowman_001.prefab", Sfx = "Assets/_Imports/ithappy/Playroom/Playroom_Sound_FX/";
         private const float Step = 1.5f, High = 1.1f;
         private const int N = 9;
 

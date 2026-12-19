@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e87c9ff730aa04eb7c0d16490fc647, type: 3}
+  m_Name: BowlSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BowlSettings
+  on: 1
+  online: 0
+  star: bowling
+  frames: 5
+  starPoints: 70
+  swing: 6
+  swingSeconds: 2.6
+  ballSpeed: 13
+  stepAside: 2.2
+  bend: 0.5
+  fieldOfView: 45
+  prompt: Go bowling
+  title: 'Frame {0} of {1}   Pins: {2}   Points: {3}'
+  keys: '<color=#8FE3FF>A D</color> along the line, and a little while it rolls 
+    <color=#8FE3FF>E/Space/click</color> bowl where the arrow points  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  strike: Strike
+  spare: Spare
+  won: '{0} points.'
+  lost: '{0} points. {1} win a star.'
+  roll:
+    clip: {fileID: 8300000, guid: d9e1bf44e705b07488b60e2e75c397ca, type: 3}
+    volume: 0.6
+    pitchSpread: 0.04
+  hit:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.8
+    pitchSpread: 0.05
+  good:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

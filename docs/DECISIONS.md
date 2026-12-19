@@ -7107,3 +7107,11 @@
 - **D-0505 (18 Dec 2026 20:55, branch `post-jam`) Water the flowers in the garden** (star `water-the-flowers`), either size, at (580, 205): 36 pieces
   of pipe to turn until the water from the tap is everywhere; a new puzzle each time. Settings `Resources/PipeSettings`. **Checked
   headless (300 puzzles):** each can be done, 32 turns on average; none is done at the start; 500 turns at random never did it.
+- **D-0506 (18 Dec 2026 21:02, branch `post-jam`) Bowling in the playroom** (star `bowling`), either size, at (554, -5): the pack's skittles and ball;
+  choose a place on the line, bowl when the swinging arrow points right, bend the ball a little while it rolls; five frames with the
+  points of real bowling, 70 win the star. Settings `Resources/BowlSettings`. **Checked headless (200 games each):** the points against
+  known games; straight balls strike from just off the middle to about 0.4 beside it; a player 0.05 s off wins the star 153 times, 0.12 s
+  off 137, one who bowls at any moment 5.
+- **D-0507 (18 Dec 2026 21:02, branch `post-jam`) Picture by numbers in the bedroom** (star `picture-by-numbers`), either size, at (13, -47): the
+  numbers beside eight by eight squares tell which are painted; four pictures as text in `Resources/PictSettings`. **Checked headless:**
+  each can be found by thinking alone and nothing else fits its numbers.

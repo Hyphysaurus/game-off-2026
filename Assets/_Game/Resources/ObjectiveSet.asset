@@ -672,6 +672,14 @@ MonoBehaviour:
     title: Water the flowers
     room: Garden
     doneWhen: []
+  - id: bowling
+    title: Bowling
+    room: Playroom
+    doneWhen: []
+  - id: picture-by-numbers
+    title: Picture by numbers
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

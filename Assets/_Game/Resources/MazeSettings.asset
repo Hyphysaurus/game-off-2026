@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c752206c01114fb4ea91d978f9549ba4, type: 3}
+  m_Name: MazeSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MazeSettings
+  on: 1
+  online: 0
+  star: marble-maze
+  mazes: 3
+  marbles: 5
+  cell: 2.6
+  tilt: 8
+  tiltEase: 7
+  push: 17
+  drag: 0.55
+  bounce: 0.35
+  marble: 0.3
+  hole: 0.36
+  fieldOfView: 42
+  prompt: Play marble maze
+  title: 'Maze {0} of {1}   Marbles: {2}'
+  keys: '<color=#8FE3FF>W/A/S/D</color> tilt  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    stick, B)</color>'
+  won: All the mazes done
+  lost: No marbles left
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  knock:
+    clip: {fileID: 8300000, guid: 56acbb148fe08c245a772927260b7e4f, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  fall:
+    clip: {fileID: 8300000, guid: 7bbd522f4cffd9143bdb85c94ab74399, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  done:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

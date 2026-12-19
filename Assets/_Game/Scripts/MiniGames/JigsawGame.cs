@@ -31,7 +31,7 @@ namespace ShiftJam
         private int _held = -1, _placed;
         private Interactor _asked, _toy;
         private Vector3 _hand;
-        private bool _wordsOld;
+        private bool _wordsOld, _mixing;
 
         private bool Playable => _s != null && _s.on && _home != null && (!NetSession.InParty || _s.online);
         private bool Done => _placed == pieces.Length;
@@ -47,8 +47,8 @@ namespace ShiftJam
             if (_s.on) Lay(true);
         }
 
-        private void OnEnable() { session.Ended += Stood; }
-        private void OnDisable() { session.Ended -= Stood; Stood(); _toy = null; }
+        private void OnEnable() { session.Ended += Stood; SaveGame.Changed += Relook; }
+        private void OnDisable() { session.Ended -= Stood; SaveGame.Changed -= Relook; Stood(); _toy = null; }
         private void OnDestroy() => _hud.Destroy();
 
         /// <summary>Loose spots round the picture, in the frame's units, never on it.</summary>
@@ -64,6 +64,16 @@ namespace ShiftJam
             return spots;
         }
 
+        private bool Belongs(int i) => i * 7 % pieces.Length < _s.startInPlace || SaveGame.Seen(SaveGame.Slot, Key(i));
+
+        /// <summary>The saves changed: another slot or a New Game while the room is loaded lays the pieces as that slot has them.</summary>
+        private void Relook()
+        {
+            if (_mixing || !Playable) return;
+            for (int i = 0; i < pieces.Length; i++)
+                if (_in[i] != Belongs(i)) { if (_toy != null) _toy = null; Lay(true); return; }
+        }
+
         private void Lay(bool keepSaved)
         {
             int seed = keepSaved ? 7 : System.Environment.TickCount;
@@ -75,6 +85,7 @@ namespace ShiftJam
                 _in[i] = i * 7 % pieces.Length < _s.startInPlace || (keepSaved && SaveGame.Seen(SaveGame.Slot, Key(i)));
                 if (_in[i]) _placed++;
                 Vector3 to = _in[i] ? _home[i] : spots[i % spots.Count];
+                pieces[i].DOKill();
                 if (keepSaved) pieces[i].localPosition = to; else pieces[i].DOLocalJump(to, 4f, 1, 0.5f).SetLink(pieces[i].gameObject);
             }
             _wordsOld = true;
@@ -82,7 +93,9 @@ namespace ShiftJam
 
         private void Mix()
         {
+            _mixing = true;
             for (int i = 0; i < pieces.Length; i++) SaveGame.Forget(SaveGame.Slot, Key(i));
+            _mixing = false;
             _voice.Play(_s.drop);
             Lay(false);
         }

@@ -404,6 +404,22 @@ MonoBehaviour:
     title: Block stack
     room: Living Room
     doneWhen: []
+  - id: claw-hunt
+    title: Claw hunt
+    room: Bedroom
+    doneWhen: []
+  - id: marble-maze
+    title: Marble maze
+    room: Bedroom
+    doneWhen: []
+  - id: drawing-pairs
+    title: Drawing pairs
+    room: Playroom
+    doneWhen: []
+  - id: puck-table
+    title: Puck table
+    room: Living Room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

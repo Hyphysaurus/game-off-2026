@@ -250,7 +250,7 @@ namespace ShiftJam
         // ------------------------------------------------------------------------------------------------ the front (E)
 
         private bool Playable => _ready && _s.on && (!NetSession.InParty || _s.online);
-        private bool Busy => _round != Round.None || Running(_run) || Running(_prizeRun);
+        private bool Busy => Occupied || _lent;
         private static bool Running(Tween t) => t != null && t.IsActive();
 
         private bool AnyLeft
@@ -308,7 +308,69 @@ namespace ShiftJam
         }
 
         /// <summary>A claw round or a prize on its way is running (the toy cannot be let in or out meanwhile).</summary>
-        public bool Occupied => Busy;
+        public bool Occupied => _round != Round.None || Running(_run) || Running(_prizeRun);
+
+        // ------------------------------------------------------------------------------------------------ the claw, lent (D-0432)
+
+        private bool _lent;
+        /// <summary>The claw can be lent to the hunt in the case: nobody plays and nothing holds the machine shut.</summary>
+        public bool CanLend => Playable && !Busy;
+        public bool Lent => _lent;
+        internal Vector4 SteerArea => steerArea;
+        internal Vector2 LentAt => _claw.At;
+
+        internal bool Lend()
+        {
+            if (!CanLend) return false;
+            _lent = true;
+            return true;
+        }
+
+        /// <summary>The lent claw goes here: the machine's own x and z, how deep, its fingers closing or open.</summary>
+        internal void LentTo(Vector2 at, float depth, bool closed)
+        {
+            if (!_lent) return;
+            _claw.At = Clamp(at); _claw.Depth = depth;
+            _claw.Fingers = Mathf.MoveTowards(_claw.Fingers, closed ? _s.fingerClosed : _s.fingerOpen, 260f * Time.deltaTime);
+        }
+
+        /// <summary>How deep it can go where it is; <paramref name="open"/> is false when a prize is under it.</summary>
+        internal float LentFloor(out bool open)
+        {
+            Vector3 grip = _claw.GripWorld;
+            float lowest = FloorUnderClaw(grip, _s.fingerOpen) + _claw.LowestBetween(_s.fingerOpen, _s.fingerClosed) + _s.floorGap;
+            ClawGamePrize under = Under(grip, _claw.TipRadius(_s.fingerOpen, true) * machine.lossyScale.y, out float top, out float _, out float _);
+            open = under == null || top + _s.topGap <= lowest;
+            return Mathf.Max(0.05f, _claw.GripRestY - (open ? lowest : top + _s.topGap));
+        }
+
+        /// <summary>The ring on the floor under the lent claw.</summary>
+        internal void LentMark(Color c, float reach, bool on)
+        {
+            if (_aim == null) _aim = ArcPreview.For(machine);
+            if (_aim == null) return;
+            if (!_lent || !on) { _aim.Hide(); return; }
+            Vector3 grip = _claw.GripWorld, ring = machine.TransformPoint(new Vector3(_claw.At.x, floorY + _s.aimLift, _claw.At.y));
+            _aimLine.Clear(); _aimLine.Add(grip); _aimLine.Add(ring);
+            _aim.Show(_aimLine, _s.aimLineWidth * machine.lossyScale.y, c, _s.aimDashes, ring, machine.up, reach * machine.lossyScale.y, c);
+        }
+
+        /// <summary>A place on the case's floor in the world, and a world place in the machine's own space.</summary>
+        internal Vector3 CasePoint(Vector2 at) => machine.TransformPoint(new Vector3(at.x, floorY, at.y));
+        internal Vector3 InCase(Vector3 world) => machine.InverseTransformPoint(world);
+
+        /// <summary>The hunt is over: up, then home.</summary>
+        internal void TakeBack()
+        {
+            if (!_lent) return;
+            _lent = false;
+            HideAim();
+            if (!isActiveAndEnabled) return;
+            _run = NewRun();
+            _run.Append(DepthTo(0f, Seconds(_claw.Depth, _s.riseSpeed * 2f)));
+            _run.Append(AtTo(_claw.Home, Seconds(Vector2.Distance(_claw.At, _claw.Home), _s.carrySpeed)));
+            _run.Join(FingersTo(0f, Seconds(Mathf.Abs(_claw.Fingers), _s.fingerSpeed)));
+        }
 
         /// <summary>The words beside the E key (ClawGamePlaySpot asks every frame): "Play" for the kid standing in front of
         /// the glass, "Empty" once every prize is won; nothing for the toy, nothing while a round or the claw is busy. No
@@ -830,6 +892,7 @@ namespace ShiftJam
         /// a prize on its way is put where the save says it belongs (out front if it was won, else back in the case).</summary>
         private void StopMachine()
         {
+            _lent = false; HideAim();   // D-0432
             KillRun();
             if (_prizeRun != null) _prizeRun.Kill();
             _prizeRun = null;

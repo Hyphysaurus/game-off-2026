@@ -73,6 +73,14 @@ namespace ShiftJam
             PlayLog.Tell("claw case: the toy slid out of the chute");
         }
 
+        /// <summary>The toy is put out of the chute (the hunt's end, D-0432).</summary>
+        public void PutOut(Interactor who)
+        {
+            if (who == null || !IsToy(who.Shifter) || !Move(who.Shifter, outside)) return;
+            game.SwingFlap();
+            Play(_s.toyIn);
+        }
+
         private bool Move(Shifter shifter, Transform to)
         {
             if (to == null || !shifter.TryGetComponent(out PlayerMotor motor)) return false;

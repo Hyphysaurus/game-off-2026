@@ -189,6 +189,65 @@ namespace ShiftJam
             return b;
         }
 
+        // ---- parts several games are made of
+
+        /// <summary>The pack's wooden cube made one unit in every direction, its pivot in its middle, nothing solid on it.</summary>
+        public Transform Block(string name, Transform parent)
+        {
+            Transform block = Child(name, parent, parent.position, parent.rotation);
+            return Fit("Assets/_Imports/ithappy/Playroom/Prefabs/Wooden_Toys/Wooden_Cube_01.prefab", block, Vector3.one) == null ? null : block;
+        }
+
+        /// <summary>A pack prefab as looks only (no colliders, no bodies), stretched to a size, its middle on the parent.</summary>
+        public GameObject Fit(string prefabPath, Transform parent, Vector3 size)
+        {
+            GameObject go = Place(prefabPath, parent);
+            if (go == null) return null;
+            foreach (Component c in go.GetComponentsInChildren<Component>().Where(c => c is Collider || c is Rigidbody).OrderBy(c => c is Rigidbody ? 1 : 0)) Object.DestroyImmediate(c);
+            Vector3 b = Box(go.transform).size, s = go.transform.localScale;
+            go.transform.localScale = new Vector3(s.x * size.x / b.x, s.y * size.y / b.y, s.z * size.z / b.z);
+            go.transform.position += parent.position - Box(go.transform).center;
+            return go;
+        }
+
+        public Material Paint(string name, Color c, float smooth)
+        {
+            string path = "Assets/_Game/Art/MiniGames/" + name + ".mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", c); m.SetFloat("_Smoothness", smooth);
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
+        /// <summary>Open floor for a game, as near as it goes to a wished place: level, nothing solid over it, and clear of every
+        /// other mini game's parts (their roots are named "(D-04..)").</summary>
+        public Vector3 Free(Vector3 wish, Vector2 half, float height, float within)
+        {
+            Physics.SyncTransforms();
+            var taken = new List<Bounds>();
+            foreach (GameObject g in Scene.GetRootGameObjects())
+                if (g.transform != Root && g.name.Contains("(D-04")) foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) taken.Add(r.bounds);
+            bool Open(Vector3 p)
+            {
+                for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)
+                    if (!Physics.Raycast(p + new Vector3(x * half.x / 2f, height, z * half.y / 2f), Vector3.down, out RaycastHit hit, height + 1f, ~0, QueryTriggerInteraction.Ignore) || Mathf.Abs(hit.point.y - wish.y) > 0.3f) return false;
+                var box = new Bounds(p + Vector3.up * (height * 0.5f), new Vector3(half.x * 2f, height, half.y * 2f));
+                foreach (Bounds b in taken) if (b.Intersects(box)) return false;
+                return !Physics.CheckBox(p + Vector3.up * (height * 0.5f + 0.35f), new Vector3(half.x, height * 0.5f, half.y), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+            }
+            for (float r = 0f; r <= within; r += 5f)
+                for (int i = 0, n = Mathf.Max(1, Mathf.CeilToInt(r * 2f * Mathf.PI / 5f)); i < n; i++)
+                {
+                    float a = i * 2f * Mathf.PI / n; Vector3 p = wish + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
+                    if (!Open(p)) continue;
+                    Say($"ok: open floor at {p}, {r:F0} from the wished place");
+                    return p;
+                }
+            Fail($"no open floor of {half * 2f} within {within} of {wish}");
+            return wish;
+        }
+
         /// <summary>A picture of the place in its own light, for looking at what was landed: Logs/minigames/(name).png.</summary>
         public void Picture(string name, Vector3 eye, Vector3 at, float fov = 50f)
         {

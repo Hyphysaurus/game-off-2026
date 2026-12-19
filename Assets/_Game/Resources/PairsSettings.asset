@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd5151b967afcd4ba8448bd42d4bade, type: 3}
+  m_Name: PairsSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PairsSettings
+  on: 1
+  online: 0
+  star: drawing-pairs
+  starMisses: 10
+  look: 1.1
+  flip: 0.28
+  fieldOfView: 42
+  sitPrompt: Play pairs
+  turnPrompt: Turn over
+  againPrompt: Mix the cards
+  title: 'Pairs: {0} of {1}   Misses: {2}'
+  keys: '<color=#8FE3FF>W/A/S/D or mouse</color> choose  <color=#8FE3FF>E/click</color>
+    turn over  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  toyKeys: Stand on a card and press <color=#8FE3FF>E</color>
+  doneKeys: '<color=#8FE3FF>E</color> mix again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  done: All pairs found, {0} misses.
+  starHint: All pairs found, {0} misses. At most {1} wins a star.
+  turn:
+    clip: {fileID: 8300000, guid: 3b5aaf1fe9211594d87360fe7f7a4ebb, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
+  pair:
+    clip: {fileID: 8300000, guid: 93d34b91992495f4ab913e8a55c06f26, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  finished:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

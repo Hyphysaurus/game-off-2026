@@ -6725,3 +6725,28 @@
   swings over the tower, one button drops it, what hangs over is cut off; an exact drop cuts nothing and gives a little width
   back. 20 blocks win the star. The rules are `MiniGames/StackRun`. **Checked headless:** a player off by about 0.05 s gets
   the star in 59 games of 60, one off by 0.09 s in 9 of 60. Settings `Resources/StackSettings`.
+
+- **D-0432 (18 Dec 2026 16:01, branch `post-jam`) The claw hunts the toy inside the claw machine** (star `claw-hunt`). In the case
+  (D-0421), E on the gold ring starts it: pick up coins while the machine's own claw follows, hangs still, drops. Caught, the
+  toy comes out of the chute. 20 coins win the star; the claw gets quicker with every coin and sometimes aims ahead.
+  `ClawGame` lends its claw (`Lend`, `LentTo`, `TakeBack`); nobody can play the machine meanwhile. Over a toy monster the claw
+  stops on it and catches nobody. The rules are `MiniGames/ClawHuntRun`. **Checked headless:** running 0.3 s after the claw
+  stops wins the star in 59 goes of 60, 0.45 s in 33, never looking up in 6. Settings `Resources/ClawHuntSettings`.
+
+- **D-0433 (18 Dec 2026 16:01, branch `post-jam`) Marble maze in the bedroom** (star `marble-maze`). At (10, -100), both sizes: tilt the
+  board, three mazes, five marbles. Every maze is new; its dead ends are holes. The rules are `MiniGames/MazeRun`. **Checked
+  headless:** 500 mazes all have an open way and 3 to 8 holes; a careful robot always wins, random tilting never gets
+  through. Settings `Resources/MazeSettings`.
+
+- **D-0434 (18 Dec 2026 16:01, branch `post-jam`) Pairs with the kid's drawings, on the playroom floor** (star `drawing-pairs`). At
+  (471, -143). Toy: stand on a card, E turns it. Life size: sit over them. Eight pairs; at most 10 misses win the star.
+  **Checked headless:** remembering five cards wins it in 266 games of 300, two cards in 38. Settings `Resources/PairsSettings`.
+
+- **D-0435 (18 Dec 2026 16:01, branch `post-jam`) Puck table downstairs** (star `puck-table`). At (364, -248), both sizes: first to five
+  against the house, mouse, keys or pad. A puck left lying for 6 seconds goes to the other side. The rules are
+  `MiniGames/HockeyRun`. **Checked headless:** a quick robot wins 40 of 40, a slow one and an idle one lose them all; a game
+  is 2 to 3 minutes. Settings `Resources/HockeySettings`.
+
+- **D-0436 (18 Dec 2026 16:01, branch `post-jam`) Two fixes from reading the code again.** The jigsaw (D-0425) reads the save slot again
+  when it changes (another slot, New Game) while the room is loaded. Copycat (D-0430): standing on the first mat of the row
+  already counts as the first step. `MiniGameLanding.Free` finds open floor clear of every other mini game.

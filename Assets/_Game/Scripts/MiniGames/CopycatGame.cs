@@ -79,7 +79,8 @@ namespace ShiftJam
         {
             if (Time.time < _until) return;
             if (!_gap) { Light(-1); _gap = true; _until = Time.time + _s.between; return; }
-            if (++_at >= _row.Count) { _state = State.Stepping; _at = 0; _until = Time.time + _s.stepSeconds; Ask(); return; }
+            if (++_at >= _row.Count) { _state = State.Stepping; _at = 0; if (_on == _row[0]) _on = -1;   // already on the first mat: that counts
+                 _until = Time.time + _s.stepSeconds; Ask(); return; }
             _gap = false;
             Light(_row[_at]);
             _until = Time.time + Mathf.Lerp(_s.lit.x, _s.lit.y, _row.Count / 10f);

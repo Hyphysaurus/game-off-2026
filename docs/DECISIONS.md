@@ -7099,3 +7099,11 @@
 - **The WebGL player compile fails in the editor project (18 Dec 2026 20:49), not because of the mini games:** its log names three types whose fields
   differ between editor and web player, all from packs: Gaia's `GaiaCharacterSwitcher` and `DepthOfFieldParameters`, Cozy's `VisualFX`.
   There is no C# error. The Windows player compile passes (118 assemblies, run at 20:44, before D-0502).
+- **D-0501 is taken back (18 Dec 2026 20:55):** the board in the living room has had checkers since D-0422, with the same rules; the second one is out
+  of the scene and the project, with its star. The ice slide stands in its place.
+- **D-0504 (18 Dec 2026 20:55, branch `post-jam`) Ice slide in the playroom** (star `ice-slide`), either size, at (605, -190): a figure slides until
+  something stops it and has to get into the hole; five boards as text in `Resources/IceSettings`. **Checked headless:** the fewest
+  slides are 4, 6, 8, 10 and 12; from every place it can stop at there is a way on to the hole.
+- **D-0505 (18 Dec 2026 20:55, branch `post-jam`) Water the flowers in the garden** (star `water-the-flowers`), either size, at (580, 205): 36 pieces
+  of pipe to turn until the water from the tap is everywhere; a new puzzle each time. Settings `Resources/PipeSettings`. **Checked
+  headless (300 puzzles):** each can be done, 32 turns on average; none is done at the start; 500 turns at random never did it.

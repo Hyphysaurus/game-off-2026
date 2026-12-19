@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2b3c80bc6bba0d4bb0c674d1717b986, type: 3}
+  m_Name: IceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.IceSettings
+  on: 1
+  online: 0
+  star: ice-slide
+  boards:
+  - ..#....../#.#....#./.....#.#./........./..P..#.../.#...#..G/#.#....../......#../#........
+  - ........./#..P#..../.#......./........./.#......#/......G../#.#...#../..###..../.......#.
+  - ........./........./P......../....#.#../#....#.../...#.#.../.....#.#./..G.#..../..#......
+  - .#.#..#G./....#.#../........./........./P.....#../..#.###../..#....../##......./......#.#
+  - ...##..../....#.#../...P#..#./...#.#.../..##..G../#..#...../....#..../.#.....#./.........
+  pace: 16
+  fieldOfView: 40
+  prompt: Slide to the hole
+  title: 'Board {0} of {1}   Slides: {2}'
+  keys: 'It slides until something stops it.  <color=#8FE3FF>WASD</color> or click
+    a side  <color=#8FE3FF>Q</color> from the start  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: stick, Y, B)</color>'
+  cleared: In, with {0} slides
+  all: All {0} boards.
+  slide:
+    clip: {fileID: 8300000, guid: 31486a12c4fd93547bee05ecceb53301, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  again:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  board:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

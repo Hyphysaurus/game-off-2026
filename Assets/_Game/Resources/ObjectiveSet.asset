@@ -656,10 +656,6 @@ MonoBehaviour:
     title: Cross the traffic
     room: Playroom
     doneWhen: []
-  - id: checkers
-    title: Checkers
-    room: Playroom
-    doneWhen: []
   - id: mine-field
     title: Mine field
     room: Garden
@@ -667,6 +663,14 @@ MonoBehaviour:
   - id: block-shower
     title: Block shower
     room: Playroom
+    doneWhen: []
+  - id: ice-slide
+    title: Ice slide
+    room: Playroom
+    doneWhen: []
+  - id: water-the-flowers
+    title: Water the flowers
+    room: Garden
     doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40

@@ -91,6 +91,7 @@ namespace ShiftJam
         private void OnLoaded()
         {
             _voice.Play(_s.load); _voice.Play(_s.whistle, 0.7f);
+            if (_run.Delivered >= _s.starDeliveries) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
             Transform platform = _run.Next == 0 ? secondPlatform : firstPlatform;   // the one it stands at now
             // off onto the platform, and the next one on
             cargo.DOKill();
@@ -155,7 +156,6 @@ namespace ShiftJam
             _finished = true; Rolling(0f);
             _voice.Play(_s.done);
             MiniGameScores.Keep("train", _run.Delivered);
-            if (_run.Delivered >= _s.starDeliveries) Objectives.AwardStar(_s.star);
             string words = Objectives.HasStar(_s.star) ? string.Format(_s.over, _run.Delivered, MiniGameScores.Best("train")) : string.Format(_s.starHint, _run.Delivered, _s.starDeliveries);
             if (session.User != null) Toasts.ShowFor(session.User, words);
             _hud.Show(string.Format(_s.againTitle, _run.Delivered), _s.againKeys);

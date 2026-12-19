@@ -440,6 +440,10 @@ MonoBehaviour:
     title: Four in a row
     room: Playroom
     doneWhen: []
+  - id: spinning-tops
+    title: Spinning tops
+    room: Living Room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

@@ -6783,3 +6783,10 @@
   (333, -67), both sizes, you are red against the computer; it looks 4 moves ahead and is careless 15% of the time. The loser
   starts the next game; walking away keeps the game. Rules and computer: `MiniGames/FourRun`.
   **Checked headless:** of 60 games a random player wins 0, one who looks 2 moves ahead 19, one who looks 6 ahead 45.
+
+- **D-0443 (18 Dec 2026 16:47, branch `post-jam`) Spinning tops downstairs** (star `spinning-tops`). A round tray at (420, -128), both
+  sizes: steer the red top, E or Space dashes, push the computer's top off or outlast its spin; first to three rounds. The one
+  that rams takes spin from the one it hits; a dash costs a little. The tops are made of the pack's wooden cone and cylinder,
+  since the pack has no top. Rules: `MiniGames/TopRun`. Settings `Resources/TopSettings`.
+  **Checked headless:** of 50 games a robot that steers well wins 48, one that steers late 43, doing nothing or steering anywhere 0.
+  In the same batch: the toy train now gives its star the moment the last delivery is made, not only at the end of the run.

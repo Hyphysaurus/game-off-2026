@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa7d46d7e19a2044bab1c35ec457e62, type: 3}
+  m_Name: TopSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.TopSettings
+  on: 1
+  online: 0
+  star: spinning-tops
+  rounds: 3
+  tray: 14
+  size: 2.2
+  push: 52
+  drag: 1.1
+  bowl: 1.6
+  kick: 16
+  dash: 16
+  dashWait: 1.1
+  dashCost: 0.03
+  spinSeconds: 45
+  knockCost: 0.14
+  itsPush: 0.87
+  itsDash: 0.4
+  roundPause: 1.6
+  fieldOfView: 44
+  prompt: Play spinning tops
+  title: 'You {0} : {1} Computer'
+  keys: '<color=#8FE3FF>W/A/S/D</color> steer  <color=#8FE3FF>E/Space</color> dash 
+    <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color> 
+    You are red. Push the other one off.'
+  won: 'You win {0} : {1}'
+  lost: 'The computer wins {1} : {0}'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  knock:
+    clip: {fileID: 8300000, guid: 56acbb148fe08c245a772927260b7e4f, type: 3}
+    volume: 0.7
+    pitchSpread: 0.08
+  dashed:
+    clip: {fileID: 8300000, guid: 78f17b27937410840bbb3bee7bf902ca, type: 3}
+    volume: 0.4
+    pitchSpread: 0.05
+  mine:
+    clip: {fileID: 8300000, guid: 93d34b91992495f4ab913e8a55c06f26, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  its:
+    clip: {fileID: 8300000, guid: 7bbd522f4cffd9143bdb85c94ab74399, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

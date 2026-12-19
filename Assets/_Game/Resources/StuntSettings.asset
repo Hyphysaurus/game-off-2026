@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 520adb90000a47244bd209426e01439b, type: 3}
+  m_Name: StuntSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StuntSettings
+  on: 1
+  online: 0
+  star: car-jump
+  cars: 0200000003000000040000000500000006000000
+  crashes: 3
+  speed: {x: 9, y: 24}
+  fill: 1.15
+  gravity: 25
+  ramp: 28
+  tilt: 130
+  kick: 55
+  level: 16
+  fieldOfView: 40
+  prompt: Car jump
+  title: 'Over {0} cars   Crashes: {1} of {2}'
+  keys: 'Hold <color=#8FE3FF>E/Space</color> to wind it up, let go to drive. In the
+    air <color=#8FE3FF>A/D</color> nose up, down.  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, stick, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  shortOf: Not far enough
+  past: Too far
+  nose: Not level
+  won: Over all {0} cars.
+  lost: '{0} of {1} jumps.'
+  go:
+    clip: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  land:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  crash:
+    clip: {fileID: 8300000, guid: 83cb792f1fbec7d4d8288ff102b796ac, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

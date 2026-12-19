@@ -7190,3 +7190,11 @@
   (423, 165): sail the pack's wooden yacht between twelve pairs of buoys, red left, white right; only the next two pairs are out. The
   lander reads the open water from the pond's own mesh (shore, rocks, reeds and lily pads are land) and moves buoys off lily pads.
   Settings `Resources/BoatSettings`. **Checked headless:** once round in 28 s steering early, 34 s steering very late; 38 s win the star.
+- **D-0526 (18 Dec 2026 22:14, branch `post-jam`) Gear table in the bedroom** (star `gear-table`), either size, at (38, 33): a red gear turns by
+  itself; put the gears from the tray on the pegs so that the spinning top on the last gear turns too. Five rounds, 2 to 5 gears, with
+  pegs nobody needs; dealt anew each time, no clock. Settings `Resources/GearSettings`. **Checked headless:** 200 of 200 deals can be
+  solved in every round, the last round has one answer only in 198; 600 presses anywhere never do all rounds.
+- **D-0527 (18 Dec 2026 22:14, branch `post-jam`) Car jump in the playroom** (star `car-jump`), either size, at (458, -114): hold to wind the car up,
+  let go, keep the nose level in the air and land behind the row; 2 to 6 cars, three crashes end it. A red mark shows where the bar
+  stood last time. Settings `Resources/StuntSettings`. **Checked headless (200 games each):** 0.04 s off and tilting 200, 0.08 s off
+  195, never tilting 8, letting go anywhere 10.

@@ -752,6 +752,14 @@ MonoBehaviour:
     title: Toy yacht
     room: Garden
     doneWhen: []
+  - id: gear-table
+    title: Gear table
+    room: Bedroom
+    doneWhen: []
+  - id: car-jump
+    title: Car jump
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

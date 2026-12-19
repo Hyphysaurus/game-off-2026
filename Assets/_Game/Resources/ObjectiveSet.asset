@@ -432,6 +432,14 @@ MonoBehaviour:
     title: Pop-up monsters
     room: Playroom
     doneWhen: []
+  - id: cup-shuffle
+    title: Cup shuffle
+    room: Bedroom
+    doneWhen: []
+  - id: four-in-a-row
+    title: Four in a row
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

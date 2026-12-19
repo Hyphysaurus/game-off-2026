@@ -6774,3 +6774,12 @@
   Moon Drop: land softly on the flat place before the fuel is gone (disc in the playroom at (480, -60), target 400). Seven discs
   now; the menu's rows move closer together as there are more. Code: `MiniGames/ScreenGamesThree`.
   **Checked headless:** every disc game's target is reached by a robot (the lander now fails if not), and every game ends.
+
+- **D-0441 (18 Dec 2026 16:38, branch `post-jam`) Cup shuffle in the bedroom** (star `cup-shuffle`). Three paper cups on a board at
+  (-33, -13), both sizes: the ball goes under one, they change places, quicker every round; three wrong ones end the game, eight
+  right ones win the star. Under its cup the ball is not drawn, so nothing shows through. Rules: `MiniGames/CupRun`.
+  **Checked headless:** a robot that follows the ball wins the star 200 of 200, one that guesses 0 of 200; cups never overlap.
+- **D-0442 (18 Dec 2026 16:38, branch `post-jam`) Four in a row in the playroom** (star `four-in-a-row`). A standing board at
+  (333, -67), both sizes, you are red against the computer; it looks 4 moves ahead and is careless 15% of the time. The loser
+  starts the next game; walking away keeps the game. Rules and computer: `MiniGames/FourRun`.
+  **Checked headless:** of 60 games a random player wins 0, one who looks 2 moves ahead 19, one who looks 6 ahead 45.

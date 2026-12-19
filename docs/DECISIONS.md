@@ -6902,3 +6902,9 @@
   its root lit up 16 of its own pieces. Moved to an empty child (fruit catch, skip bar, sinking blocks, floor lights, chicken
   yard, dance mat, box pushing, ring tower) or given an empty outline target (jigsaw, tanks). Found by reading, not by playing.
   Landers now refuse more than 12 outlined parts.
+
+- **D-0463 (18 Dec 2026 18:17, branch `post-jam`) Treasure detector in the garden** (star `treasure-detector`), toy size. E at the
+  post at (560, 105): beeps get faster near a buried treasure, standing still digs; four in two minutes win the star. They lie
+  at 4 of 1199 places the lander walked to from the post, never inside another game. Rules `MiniGames/DetectRun`, settings
+  `Resources/DetectSettings`. **Checked headless (200 hunts each, open ground):** listening finds all four 200 times, after 40 s
+  on average; listening badly 186; walking about and digging 0.

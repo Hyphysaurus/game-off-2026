@@ -516,6 +516,10 @@ MonoBehaviour:
     title: Darts
     room: Downstairs
     doneWhen: []
+  - id: treasure-detector
+    title: Treasure detector
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

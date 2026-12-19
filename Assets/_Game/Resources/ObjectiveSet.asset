@@ -660,6 +660,14 @@ MonoBehaviour:
     title: Checkers
     room: Playroom
     doneWhen: []
+  - id: mine-field
+    title: Mine field
+    room: Garden
+    doneWhen: []
+  - id: block-shower
+    title: Block shower
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

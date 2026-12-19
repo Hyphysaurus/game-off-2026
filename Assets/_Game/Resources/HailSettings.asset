@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29110dad4c6b61449bc7f4357acdc78d, type: 3}
+  m_Name: HailSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.HailSettings
+  on: 1
+  online: 0
+  star: block-shower
+  lives: 3
+  starSeconds: 40
+  every: {x: 0.75, y: 0.2}
+  warns: {x: 1.3, y: 0.95}
+  aimed: 0.65
+  wide: 1.25
+  prompt: Into the block shower
+  title: 'Lives: {0}'
+  keys: Keep off the shadows, stay on the mat. {0} seconds win a star.
+  hit: Hit
+  off: Stay on the mat
+  won: '{0} seconds, with {1} lives left.'
+  lost: '{0} seconds. {1} win a star.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  land:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.4
+    pitchSpread: 0.08
+  bump:
+    clip: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

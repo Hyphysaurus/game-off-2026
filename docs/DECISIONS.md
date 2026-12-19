@@ -7087,3 +7087,15 @@
   looks one move ahead 10, three ahead 16, five ahead 30; the computer needs 9 ms for a move at most in the editor.
   Also: the star toast drew one pip for every star of a room in one row; 38 of them downstairs were wider than the card. It shows
   those round the new star now, the count says the rest (`ToastHud`).
+
+- **D-0502 (18 Dec 2026 20:49, branch `post-jam`) Mine field in the garden** (star `mine-field`), either size, at (549, 175): eight by eight, nine
+  mines, numbers and flags; the first square opened never has a mine on it or beside it; walking away keeps the game. Settings
+  `Resources/MineSettings`. **Checked headless (300 fields):** a thinking player clears 271, one who looks at one number at a time 243,
+  opening anything 0.
+- **D-0503 (18 Dec 2026 20:49, branch `post-jam`) Block shower in the playroom** (star `block-shower`), toy size, at (519, -5): toy blocks fall where
+  their shadows are, most of them where the toy is heading; 40 seconds with three lives. Settings `Resources/HailSettings`. First the
+  blocks aimed straight ahead and running in circles won 99 of 100; they follow the turn now. **Checked headless (100 games each):**
+  watching the shadows 97, walking 91, leaving a shadow late 100, running in circles 0, standing still 0.
+- **The WebGL player compile fails in the editor project (18 Dec 2026 20:49), not because of the mini games:** its log names three types whose fields
+  differ between editor and web player, all from packs: Gaia's `GaiaCharacterSwitcher` and `DepthOfFieldParameters`, Cozy's `VisualFX`.
+  There is no C# error. The Windows player compile passes (118 assemblies, run at 20:44, before D-0502).

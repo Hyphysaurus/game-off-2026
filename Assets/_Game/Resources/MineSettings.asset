@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2592852b60625df4f8d2484d2e970a79, type: 3}
+  m_Name: MineSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MineSettings
+  on: 1
+  online: 0
+  star: mine-field
+  mines: 9
+  fieldOfView: 40
+  colours:
+  - {r: 0.1, g: 0.3, b: 0.85, a: 1}
+  - {r: 0.1, g: 0.5, b: 0.2, a: 1}
+  - {r: 0.8, g: 0.15, b: 0.15, a: 1}
+  - {r: 0.35, g: 0.1, b: 0.55, a: 1}
+  - {r: 0.55, g: 0.25, b: 0.05, a: 1}
+  - {r: 0.05, g: 0.45, b: 0.5, a: 1}
+  - {r: 0.1, g: 0.1, b: 0.1, a: 1}
+  - {r: 0.4, g: 0.4, b: 0.4, a: 1}
+  prompt: Clear the mine field
+  title: 'Mines: {0}   Flags: {1}'
+  keys: 'A number counts the mines round it.  <color=#8FE3FF>WASD</color> or mouse 
+    <color=#8FE3FF>E/Space/click</color> open  <color=#8FE3FF>Q</color> flag  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, A, Y, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: 'The field is clear: {0} seconds.'
+  lost: That was a mine. {0} squares were left.
+  open:
+    clip: {fileID: 8300000, guid: 31486a12c4fd93547bee05ecceb53301, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  flag:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  boom:
+    clip: {fileID: 8300000, guid: 83cb792f1fbec7d4d8288ff102b796ac, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

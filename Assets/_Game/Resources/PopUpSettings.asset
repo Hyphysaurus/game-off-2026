@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebfbe20b0f8c3e7488d9b753589c2fdd, type: 3}
+  m_Name: PopUpSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PopUpSettings
+  on: 1
+  online: 0
+  star: pop-up-monsters
+  starPoints: 35
+  seconds: 45
+  between: {x: 1, y: 0.5}
+  stay: {x: 1.7, y: 1}
+  mostUp: 3
+  goldChance: 0.1
+  friendChance: 0.18
+  goldStay: 0.7
+  monsterPoints: 1
+  goldPoints: 3
+  friendPoints: -3
+  afterHit: 0.14
+  afterMiss: 0.45
+  rise: 0.12
+  fieldOfView: 46
+  prompt: Play pop-up monsters
+  title: 'Points: {0}'
+  keys: '<color=#8FE3FF>mouse or W/A/S/D</color> aim  <color=#8FE3FF>click/E</color>
+    hit  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color> 
+    Gold counts {0}. Leave the rabbit alone.'
+  over: 'Points: {0}. Best: {1}'
+  starHint: 'Points: {0}. {1} win a star.'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  pop:
+    clip: {fileID: 8300000, guid: ae7e06befd29c4e4c97b7061d12646c8, type: 3}
+    volume: 0.35
+    pitchSpread: 0.08
+  hit:
+    clip: {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+    volume: 0.7
+    pitchSpread: 0.06
+  gold:
+    clip: {fileID: 8300000, guid: 93d34b91992495f4ab913e8a55c06f26, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  friend:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  miss:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

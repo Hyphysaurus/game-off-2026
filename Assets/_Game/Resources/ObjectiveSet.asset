@@ -428,6 +428,10 @@ MonoBehaviour:
     title: Code safe
     room: Living Room
     doneWhen: []
+  - id: pop-up-monsters
+    title: Pop-up monsters
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

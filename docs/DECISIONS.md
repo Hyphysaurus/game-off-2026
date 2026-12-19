@@ -6762,3 +6762,9 @@
   many digits are in place and how many are elsewhere. Walking away keeps the tries. It is its own copy of the pack's safe: the
   playroom's safe is a puzzle piece and was not touched. Rules: `MiniGames/SafeRun`. Settings `Resources/SafeSettings`.
   **Checked headless:** a robot that reasons opens 200 of 200 in 5.6 tries on average, one that guesses opens 0 of 200.
+
+- **D-0439 (18 Dec 2026 16:27, branch `post-jam`) Pop-up monsters in the playroom** (star `pop-up-monsters`). Nine open cardboard
+  boxes at (422, -123), both sizes: mouse or keys to aim, click or E to swing the mallet. A monster counts 1, the gold starfish
+  3, the blue rabbit costs 3; a miss slows the next swing. 45 seconds, 35 points win the star. The monsters are the looks of the
+  game's own monster prefabs, without their scripts. Rules: `MiniGames/PopUpRun`. Settings `Resources/PopUpSettings`.
+  **Checked headless:** quick robots win the star 200 of 200 (mouse and keyboard), a slow one 6 of 200, hammering anywhere 0.

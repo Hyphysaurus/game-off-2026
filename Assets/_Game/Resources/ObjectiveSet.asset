@@ -584,6 +584,18 @@ MonoBehaviour:
     title: Night watch
     room: Bedroom
     doneWhen: []
+  - id: memory-path
+    title: Memory path
+    room: Garden
+    doneWhen: []
+  - id: colour-belt
+    title: Colour belt
+    room: Hallway
+    doneWhen: []
+  - id: push-your-luck
+    title: Push your luck
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

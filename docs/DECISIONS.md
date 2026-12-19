@@ -6995,3 +6995,19 @@
   marbles from between three swinging flashlights; alphabet blocks throw shadows to hide in; seen once and the marbles roll
   back. Rules and beams `MiniGames/SneakRun`, settings `Resources/SneakSettings`. **Checked headless:** a way through unseen
   exists at every one of 40 starting moments, only walking; walking straight through works 13 of 200 times, sprinting 20.
+
+- **D-0482 (18 Dec 2026 19:39, branch `post-jam`) Memory path in the garden** (star `memory-path`), toy size, at (453, 162): a gold path over 5 x 7
+  tiles is shown for 4, 3.5, 3 s, then walked from memory, back and forth; three lives; stepping off shows it again. Paths have at
+  most 14 tiles, the first one green. Settings `Resources/TrailSettings`. **Checked headless (200 games each):** remembering it
+  all always wins, forgetting one step in twelve 161, guessing or running straight 0.
+- **D-0483 (18 Dec 2026 19:39, branch `post-jam`) Colour belt in the hallway** (star `colour-belt`), both sizes, at (-40, -149) by the book
+  stairs: send each piece into the box of its colour (left, near, right), faster and faster; every 8 pieces two boxes swap colours;
+  30 sorted win the star. Settings `Resources/SortSettings`. **Checked headless (200 each):** quick 200, half a second with
+  slips 186, slow 41, anyhow 0. It stands on the way through the hallway, with floor left beside it: look whether it is in the way.
+- **D-0484 (18 Dec 2026 19:39, branch `post-jam`) Game books.** There are 57 games and nothing in the house said where. Four notebooks
+  (bedroom, playroom, living room, garden) list them room by room with their star, and put one beam of light over the chosen game
+  until the player gets there. Nothing is listed by hand: `BookPages` finds the games as the console's `game` command does, so a new
+  one is in the book by itself. The discs are left out, they are for finding. Settings `Resources/BookSettings`.
+- **D-0485 (18 Dec 2026 19:39, branch `post-jam`) Push your luck in the bedroom** (star `push-your-luck`), both sizes, at (-10, 95): one big
+  die against the computer, first to 50; a one loses the turn's points. Settings `Resources/PigSettings`. **Checked headless (1000
+  games each):** keeping at 15 wins 545, at 8 289, after every roll 26, never keeping 0.

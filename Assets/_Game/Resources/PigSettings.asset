@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4bf9a869b5db7445af7ba581f11e068, type: 3}
+  m_Name: PigSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PigSettings
+  on: 1
+  online: 0
+  star: push-your-luck
+  goal: 50
+  holds: 17
+  rollSeconds: 0.75
+  thinks: 0.7
+  fieldOfView: 42
+  prompt: Push your luck
+  title: You {0}   Computer {1}   <color=#FFD54A>+{2}</color>
+  keys: '<color=#8FE3FF>E/Space</color> roll  <color=#8FE3FF>Q</color> keep the points 
+    <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, Y, B)</color>'
+  others: The computer rolls.  <color=#8FE3FF>Esc</color> leave
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  how: Roll as often as you dare. A one loses the turn's points. First to {0}.
+  one: 'A one: the points are gone'
+  won: You win, {0} to {1}.
+  lost: The computer wins, {1} to {0}.
+  roll:
+    clip: {fileID: 8300000, guid: 45dcc27c1c3b1e34e99a6e2cff13f5c4, type: 3}
+    volume: 0.6
+    pitchSpread: 0.06
+  bad:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  keep:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

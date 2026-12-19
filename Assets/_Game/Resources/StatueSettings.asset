@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f98eda904c0485549bc30f6dd70aa76d, type: 3}
+  m_Name: StatueSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StatueSettings
+  on: 1
+  online: 0
+  star: statues
+  starWins: 2
+  away: {x: 1.3, y: 3.4}
+  turn: 0.6
+  look: {x: 1.1, y: 2.4}
+  grace: 0.2
+  quicker: 0.85
+  still: 0.3
+  reach: 6
+  seconds: 60
+  prompt: Play statues
+  title: 'Times reached: {0}'
+  go: Creep up on the bear while he looks away.
+  freeze: Stand still.
+  seen: He saw you move. Back to the line.
+  late: Out of time. Back to the line.
+  won: You reached him. He is quicker next time.
+  starHint: Reach him {0} times for a star.
+  tick:
+    clip: {fileID: 8300000, guid: 68c237a5a71d1d24b94e3fa4f66aeb46, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  turnSound:
+    clip: {fileID: 8300000, guid: ae7e06befd29c4e4c97b7061d12646c8, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+  caught:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

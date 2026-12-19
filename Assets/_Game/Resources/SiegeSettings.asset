@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1170d019a45d8844b908bf51172b49fd, type: 3}
+  m_Name: SiegeSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SiegeSettings
+  on: 1
+  online: 0
+  star: cannon-forts
+  balls: 5
+  widest: 26
+  up: {x: -4, y: 48}
+  aimSpeed: 26
+  speed: 46
+  weight: 5
+  dotSeconds: 0.45
+  tipped: 50
+  lower: 1
+  wait: 4.5
+  fieldOfView: 46
+  prompt: Fire the cannon
+  title: 'Fort {0} of {1}   Soldiers: {2}   Shots: {3}'
+  keys: '<color=#8FE3FF>W/A/S/D</color> aim  <color=#8FE3FF>E/Space</color> fire 
+    <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  fell: Fort {0} has fallen.
+  failed: 'Soldiers still standing: {0}. All {1} forts win a star.'
+  all: Every fort has fallen.
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  fire:
+    clip: {fileID: 8300000, guid: 990868152257ecf44a9aded2a93970cb, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  knock:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.6
+    pitchSpread: 0.1
+  down:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 342e69fe869c6a24da4d65fa561f7281, type: 3}
+  m_Name: FruitSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.FruitSettings
+  on: 1
+  online: 0
+  star: fruit-catch
+  starPoints: 28
+  seconds: 45
+  kinds:
+  - name: Apple
+    points: 1
+    often: 5
+  - name: Berries
+    points: 2
+    often: 3
+  - name: Diamond
+    points: 5
+    often: 0.7
+  - name: Bomb
+    points: -5
+    often: 2.6
+  half: 13
+  from: 24
+  fall: {x: 2.4, y: 1.5}
+  every: {x: 0.95, y: 0.45}
+  reach: 1.9
+  blast: 2.6
+  prompt: Catch the fruit
+  title: 'Points: {0}'
+  keys: Run under what falls. Keep away from the bombs.  <color=#8FE3FF>Walk away</color>
+    to stop
+  over: 'Points: {0}. Best: {1}'
+  starHint: 'Points: {0}. {1} win a star.'
+  caught:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  bomb:
+    clip: {fileID: 8300000, guid: 990868152257ecf44a9aded2a93970cb, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+  drop:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.25
+    pitchSpread: 0.1
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

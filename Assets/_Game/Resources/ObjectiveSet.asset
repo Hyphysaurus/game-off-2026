@@ -472,6 +472,18 @@ MonoBehaviour:
     title: Floor piano
     room: Downstairs
     doneWhen: []
+  - id: statues
+    title: Statues
+    room: Downstairs
+    doneWhen: []
+  - id: cannon-forts
+    title: Cannon forts
+    room: Downstairs
+    doneWhen: []
+  - id: fruit-catch
+    title: Fruit catch
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

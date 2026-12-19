@@ -6843,3 +6843,17 @@
   lit key, hop for the same note twice; other keys on the way only sound. After each tune the piano plays it back. All three in
   one go win the star. One note sample (Feel's `FeelSnakePiano1`, a C), one sound source a key. Tunes are text in
   `Resources/PianoSettings`. **Checked headless:** each tune's walk for a toy takes 45 to 70% of its time.
+
+- **D-0452 (18 Dec 2026 17:44, branch `post-jam`) Statues in the kitchen** (star `statues`), toy size. E on the line at (580, -141):
+  creep up on the big bear while he looks away (green lamp, ticking), stand still when he turns (red lamp). Reaching him twice
+  wins the star; he turns quicker each time. Not in the hallway: no clear lane is long enough there. Rules `MiniGames/StatueRun`,
+  settings `Resources/StatueSettings`. **Checked headless (200 walks each):** stopping in time always gets there, stopping late
+  146, then 76 the second time, never stopping 0.
+- **D-0453 (18 Dec 2026 17:44, branch `post-jam`) Cannon and forts in the kitchen** (star `cannon-forts`), both sizes. At
+  (595, -260): aim, fire, tip every soldier over, five shots a fort, three forts in a row. The blocks are real physics bodies,
+  loose only while it is played. Settings `Resources/SiegeSettings`. **Checked headless** with the same blocks in a physics scene
+  of their own (20 games each): every fort stands by itself; good aim 20, 20, 19; firing anyhow 0, 1, 0.
+- **D-0454 (18 Dec 2026 17:44, branch `post-jam`) Fruit catch in the garden** (star `fruit-catch`), toy size. On the cloth at
+  (540, 150): run under falling fruit, away from the bombs; a shadow shows where each lands. 28 points in 45 seconds win the star
+  (first set to 45, which a quick robot hardly ever reached). Rules `MiniGames/FruitRun`, settings `Resources/FruitSettings`.
+  **Checked headless (200 rounds each):** quick and careful wins the star 148, quick but careless 55, standing or wandering 0.

@@ -45,10 +45,7 @@ namespace ShiftJam
             foreach ((Vector3 at, Vector3 size) in new[] { (new Vector3(0f, 1.5f, 0f), new Vector3(3.3f, 0.3f, 0.1f)), (new Vector3(0f, -1.5f, 0f), new Vector3(3.3f, 0.3f, 0.1f)), (new Vector3(1.5f, 0f, 0f), new Vector3(0.3f, 2.7f, 0.1f)), (new Vector3(-1.5f, 0f, 0f), new Vector3(0.3f, 2.7f, 0.1f)), (Vector3.zero, new Vector3(0.5f, 0.5f, 0.1f)) }) Part("Side", mark, at, size, gold, false);
 
             // the strength: a post beside the ball that fills, red where the ball goes over
-            const float Tall = 5f; Vector3 beside = ball.position + new Vector3(4f, -s.ball, 0f); Transform gauge = l.Child("Gauge", l.Root, beside, Quaternion.identity);
-            Part("Back", gauge, new Vector3(0f, Tall * 0.5f, 0.35f), new Vector3(1.3f, Tall + 0.4f, 0.2f), l.Paint("JamGround", new Color(0.3f, 0.32f, 0.36f), 0.15f), false);
-            Part("Too hard", gauge, new Vector3(0f, Tall * (s.tooHard + 1f) * 0.5f, 0.2f), new Vector3(1.3f, Tall * (1f - s.tooHard), 0.2f), l.Paint("DominoA", new Color(0.93f, 0.3f, 0.27f), 0.35f), false);
-            Transform strength = l.Child("Strength", gauge, beside, Quaternion.identity); Part("Fill", strength, new Vector3(0f, 0.5f, 0f), Vector3.one, gold, false); strength.localScale = new Vector3(0.8f, Tall, 0.25f);
+            Transform strength = l.Gauge(l.Root, ball.position + new Vector3(4f, -s.ball, 0f), Quaternion.identity, 5f, s.tooHard, out _);
 
             Vector3 eye = ball.position + new Vector3(0f, 7f, -13f), aim = goal.position + Vector3.up * 1.5f;
             Transform view = l.Child("View", l.Root, eye, Quaternion.LookRotation(aim - eye));

@@ -464,6 +464,14 @@ MonoBehaviour:
     title: Marble ring
     room: Downstairs
     doneWhen: []
+  - id: koi-pond
+    title: Koi pond
+    room: Garden
+    doneWhen: []
+  - id: floor-piano
+    title: Floor piano
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

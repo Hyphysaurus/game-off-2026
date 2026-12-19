@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2c70a4a1ae55a14ca9242d1eba89d8e, type: 3}
+  m_Name: PianoSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PianoSettings
+  on: 1
+  online: 0
+  star: floor-piano
+  tunes:
+  - name: "Fr\xE8re Jacques"
+    notes: C D E C C D E C E F G- E F G-
+    seconds: 32
+  - name: London Bridge
+    notes: G A G F E F G- D E F- E F G- G A G F E F G- D- G- E C-
+    seconds: 48
+  - name: Twinkle, Twinkle
+    notes: C C G G A A G- F F E E D D C-
+    seconds: 40
+  tempo: 168
+  air: 0.35
+  sink: 0.22
+  prompt: Play a tune
+  title: '{0}   Note {1} of {2}   Tune {3} of {4}'
+  keys: 'Step on the lit key. The same key twice: hop.  <color=#8FE3FF>Walk away</color>
+    to stop'
+  listen: '{0}'
+  next: 'Next: {0}'
+  late: Out of time.
+  starHint: 'Tunes: {0}. All {1} in one go win a star.'
+  all: All {0} tunes played.
+  note:
+    clip: {fileID: 8300000, guid: 57cff1058f5757b45960fef0b09b8e94, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lost:
+    clip: {fileID: 8300000, guid: 8ca48f8284ebc8c4fb67fed0d5f4dd09, type: 3}
+    volume: 0.6
+    pitchSpread: 0

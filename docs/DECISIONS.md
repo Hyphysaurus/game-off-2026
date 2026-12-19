@@ -6831,3 +6831,15 @@
   yours and you shoot again; the first to five wins, a win gives the star. The first shot changes sides every match. The
   computer tries 12 shots in its head (two a frame) and misses its aim by up to 5 degrees. Rules `MiniGames/MarbleRun`, settings
   `Resources/MarbleSettings`. **Checked headless (60 matches each):** good aim wins 39, fair 27, anyhow 3; at most 13 shots.
+
+- **D-0450 (18 Dec 2026 17:32, branch `post-jam`) Koi pond in the garden** (star `koi-pond`). Fishing from the shore at (514, 246),
+  both sizes; six koi (ToonScapes Spring Isles) swim there all the time. Let the float lie still near one, strike when it goes
+  under (not at the nibbles), hold to pull it in, let go while it pulls or the line breaks. It goes back in the water. Three
+  lost end the round, five landed win the star. The lander finds the stretch of shore itself. Rules `MiniGames/KoiRun`, settings
+  `Resources/KoiSettings`. **Checked headless (100 rounds each):** careful hand wins the star 100, slow hand 86, holding on or
+  hammering 0.
+- **D-0451 (18 Dec 2026 17:32, branch `post-jam`) Floor piano downstairs** (star `floor-piano`). At (303, -251): every key sounds
+  under a toy's or a life-size foot, game or not. E starts three old tunes (Frère Jacques, London Bridge, Twinkle): step on the
+  lit key, hop for the same note twice; other keys on the way only sound. After each tune the piano plays it back. All three in
+  one go win the star. One note sample (Feel's `FeelSnakePiano1`, a C), one sound source a key. Tunes are text in
+  `Resources/PianoSettings`. **Checked headless:** each tune's walk for a toy takes 45 to 70% of its time.

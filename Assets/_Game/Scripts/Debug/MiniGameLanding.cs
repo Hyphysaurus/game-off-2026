@@ -212,6 +212,17 @@ namespace ShiftJam
             return go;
         }
 
+        /// <summary>A post that fills from below to show a strength, red from a share of it up. Scale the returned part's y.</summary>
+        public Transform Gauge(Transform parent, Vector3 foot, Quaternion facing, float tall, float red, out GameObject post)
+        {
+            Transform gauge = Child("Gauge", parent, foot, facing); post = gauge.gameObject;
+            void Part(Transform on, string name, Vector3 at, Vector3 size, Material m) { Transform t = Block(name, on); t.localPosition = at; t.localScale = size; t.GetComponentInChildren<Renderer>().sharedMaterial = m; }
+            Part(gauge, "Back", new Vector3(0f, tall * 0.5f, 0.35f), new Vector3(1.3f, tall + 0.4f, 0.2f), Paint("JamGround", new Color(0.3f, 0.32f, 0.36f), 0.15f));
+            Part(gauge, "Too much", new Vector3(0f, tall * (red + 1f) * 0.5f, 0.2f), new Vector3(1.3f, tall * (1f - red), 0.2f), Paint("DominoA", new Color(0.93f, 0.3f, 0.27f), 0.35f));
+            Transform fill = Child("Strength", gauge, foot, facing); Part(fill, "Fill", new Vector3(0f, 0.5f, 0f), Vector3.one, Glow("Assets/_Game/Art/MiniGames/AimLight.mat")); fill.localScale = new Vector3(0.8f, tall, 0.25f);
+            return fill;
+        }
+
         public Material Paint(string name, Color c, float smooth)
         {
             string path = "Assets/_Game/Art/MiniGames/" + name + ".mat";

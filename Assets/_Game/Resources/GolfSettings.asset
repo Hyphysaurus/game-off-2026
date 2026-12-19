@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 258620e46b42a884aa70c883dc6e3fd3, type: 3}
+  m_Name: GolfSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GolfSettings
+  on: 1
+  online: 0
+  star: floor-golf
+  mostStrokes: 8
+  size: 1
+  topSpeed: 95
+  leastSpeed: 9
+  brake: 38
+  bounce: 0.72
+  holeReach: 1.9
+  holeSpeed: 34
+  turn: 70
+  strengthSeconds: 1.3
+  behind: 20
+  above: 11
+  fieldOfView: 56
+  prompt: Play floor golf
+  title: 'Hole {0} of {1}   Par {2}   Strokes: {3}'
+  keys: '<color=#8FE3FF>A/D</color> aim  <color=#8FE3FF>hold and let go E/Space</color>
+    hit  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  inHole: In the hole with {0}, par {1}
+  gaveUp: '{0} strokes: on to the next hole'
+  offFloor: 'Off the floor: back, one stroke more'
+  over: 'The course in {0}, par {1}. Best: {2}'
+  starHint: The course in {0}. Par, {1}, wins a star.
+  againTitle: The course in {0}, par {1}
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  hit:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  wall:
+    clip: {fileID: 8300000, guid: 6e2aaa04b606c0049b416e4fc45c0036, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  hole:
+    clip: {fileID: 8300000, guid: 93d34b91992495f4ab913e8a55c06f26, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lost:
+    clip: {fileID: 8300000, guid: 7bbd522f4cffd9143bdb85c94ab74399, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

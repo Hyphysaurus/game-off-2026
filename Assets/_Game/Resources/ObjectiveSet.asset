@@ -444,6 +444,10 @@ MonoBehaviour:
     title: Spinning tops
     room: Living Room
     doneWhen: []
+  - id: floor-golf
+    title: Floor golf
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

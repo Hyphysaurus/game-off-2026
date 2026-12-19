@@ -6790,3 +6790,10 @@
   since the pack has no top. Rules: `MiniGames/TopRun`. Settings `Resources/TopSettings`.
   **Checked headless:** of 50 games a robot that steers well wins 48, one that steers late 43, doing nothing or steering anywhere 0.
   In the same batch: the toy train now gives its star the moment the last delivery is made, not only at the end of the run.
+
+- **D-0444 (18 Dec 2026 16:51, branch `post-jam`) Floor golf in the playroom** (star `floor-golf`). Five holes on the room's own
+  floor, the furniture and the raceway in the way; tee at (440, -190), both sizes. A/D aims, hold and let go E or Space to hit.
+  Each hole is the next one's tee. Par is the robot's strokes plus one, 14 for the course; par or better wins the star. Off the
+  floor costs a stroke. The lander finds the holes itself and keeps only those a robot can finish: after furniture has moved,
+  run it again. Rules: `MiniGames/GolfRun`. Settings `Resources/GolfSettings`.
+  **Checked headless, in the real room:** courses by robots: steady hand 9 strokes, unsteady 9 to 11, wild 12 to 19.

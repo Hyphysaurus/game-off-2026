@@ -29,7 +29,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && _s.boards.Length > 0 && pegs.Length == PourRun.MostPegs && rings.Length == _to.Length && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = PourSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) Lay(); }
+        private void Awake() { _s = PourSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) Lay(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -42,10 +42,10 @@ namespace ShiftJam
             if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) { cursor.gameObject.SetActive(true); Point(); Title(); if (!Objectives.HasStar(_s.star)) Toasts.ShowFor(who, _s.how); } }
             if (!session.Active) return;
             Glide(); MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) { Next(); cursor.gameObject.SetActive(true); Point(); Title(); } return; }
-            if (k.Alt) { if (_run.Moves > 0 || _held >= 0) { _run.Again(); _held = -1; _voice.Play(_s.take); Place(); Title(); } return; }
+            if (k.Alt) { if (_run.Moves > 0 || _held >= 0) { _run.Again(); _held = -1; _voice.At(cursor).Play(_s.take); Place(); Title(); } return; }
             int was = _at; _at = Mathf.Clamp(_at + k.Step.x, 0, _run.Pegs - 1); bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int p = Pointed(k.Pointer); on = p >= 0; if (on) _at = p; } if (was != _at) Point(); if (!(k.Confirm || (k.Click && on))) return;
-            if (_held < 0) { if (_run.On[_at].Count == 0 || _run.Full(_at)) { _voice.Play(_s.refused); return; } _held = _at; _voice.Play(_s.take); Place(); return; }
-            int from = _held; _held = -1; if (from == _at) _voice.Play(_s.take); else if (_run.Move(from, _at) > 0) { if (_run.Done) Finish(); else { _voice.Play(_s.put); Title(); } } else { _voice.Play(_s.refused); if (_run.On[_at].Count > 0 && !_run.Full(_at)) _held = _at; } Place();
+            if (_held < 0) { if (_run.On[_at].Count == 0 || _run.Full(_at)) { _voice.Play(_s.refused); return; } _held = _at; _voice.At(cursor).Play(_s.take); Place(); return; }
+            int from = _held; _held = -1; if (from == _at) _voice.At(cursor).Play(_s.take); else if (_run.Move(from, _at) > 0) { if (_run.Done) Finish(); else { _voice.At(cursor).Play(_s.put); Title(); } } else { _voice.Play(_s.refused); if (_run.On[_at].Count > 0 && !_run.Full(_at)) _held = _at; } Place();
         }
 
         private void Point() => cursor.localPosition = new Vector3(pegs[_at].localPosition.x, cursor.localPosition.y, cursor.localPosition.z);
@@ -72,7 +72,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); bool last = _board + 1 >= _s.boards.Length; _voice.Play(last ? _s.win : _s.board); MiniGameScores.Keep("rings", _board + 1); Title(); PlayLog.Tell("ring sorting: board " + (_board + 1) + " in " + _run.Moves + " moves"); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.boards.Length));
+            _told = true; cursor.gameObject.SetActive(false); bool last = _board + 1 >= _s.boards.Length; _voice.Next(last, _s.win, _s.board); MiniGameScores.Keep("rings", _board + 1); Title(); PlayLog.Tell("ring sorting: board " + (_board + 1) + " in " + _run.Moves + " moves"); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.boards.Length));
         }
         private void Next() { _board = (_board + 1) % _s.boards.Length; Lay(); }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); if (!Playable || _run == null) return; if (_told) { if (rings[0] != null) Next(); } else if (_held >= 0 && rings[0] != null) { _held = -1; Place(); for (int i = 0; i < rings.Length; i++) rings[i].localPosition = _to[i]; } }

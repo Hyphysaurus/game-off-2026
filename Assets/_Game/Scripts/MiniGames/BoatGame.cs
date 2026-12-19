@@ -43,8 +43,8 @@ namespace ShiftJam
             if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0) { Frame(_home, _homeTurn.eulerAngles.y, out Vector3 p, out Quaternion q); view.SetPositionAndRotation(p, q); if (session.Begin(who, view, _s.fieldOfView, false)) Begin(); } }
             if (!session.Active || _run == null) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_finished) { if (k.Confirm) Begin(); return; }
-            int was = _run.Next; _run.Tick(Time.deltaTime, k.Stick); Pose(); _hud.Seconds(Mathf.FloorToInt(_run.Seconds), "{0}"); if (_run.Bump > 3f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.4f; _voice.Play(_s.shore, Mathf.Clamp01(_run.Bump / 20f)); }
-            if (_run.Next == was) return; _voice.Play(_s.buoy, 1f, 1f + 0.03f * _run.Next); if (_run.Done) Finish(); else { Mark(); Title(); }
+            int was = _run.Next; _run.Tick(Time.deltaTime, k.Stick); Pose(); _hud.Seconds(Mathf.FloorToInt(_run.Seconds), "{0}"); if (_run.Bump > 3f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.4f; _voice.At(body).Play(_s.shore, Mathf.Clamp01(_run.Bump / 20f)); }
+            if (_run.Next == was) return; _voice.Wet(body).Good(_s.buoy, 1f, 1f + 0.03f * _run.Next); if (_run.Done) Finish(); else { Mark(); Title(); }
         }
 
         private void Begin() { _finished = false; _roll = 0f; _run = new BoatRun(_s, water, _gates, new Vector2(_home.x, _home.z), _homeTurn.eulerAngles.y); _voice.Play(_s.start); mark.gameObject.SetActive(true); Mark(); Title(); Frame(_home, _homeTurn.eulerAngles.y, out Vector3 p, out Quaternion q); view.SetPositionAndRotation(p, q); }

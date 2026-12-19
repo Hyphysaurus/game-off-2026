@@ -28,7 +28,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && people.Length == WhoRun.People && things.Length == WhoRun.Things && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = WhoSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); _run = new WhoRun(_s, 1); if (people.Length == WhoRun.People) { Dress(); Fall(1f); } }
+        private void Awake() { _s = WhoSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); _run = new WhoRun(_s, 1); if (people.Length == WhoRun.People) { Dress(); Fall(1f); } }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -51,8 +51,8 @@ namespace ShiftJam
             int x = Mathf.Clamp(_x + k.Step.x, 0, Wide - 1), row = Mathf.Clamp(_row + k.Step.y, 0, 2); bool on = false; if (k.HasPointer && (k.PointerMoved || k.Click)) on = Pointed(k.Pointer, ref x, ref row);
             if (x != _x || row != _row) { _x = x; _row = row; _said = ""; Title(); } cursor.position = Under.position; if (!k.Confirm && !(k.Click && on)) return;
             if (_row == 0) { _voice.Play(_s.ask); _said = string.Format(_run.Ask(_x) ? _s.yes : _s.no, _s.questions[_x]); if (_run.Over) Finish(); else Title(); return; }
-            int person = (_row - 1) * Wide + _x; if (!_run.In[person]) { _voice.Bad(_s.wrong); return; }
-            if (_run.Name(person)) { _voice.Play(_s.hit); _said = _s.found; if (_run.Over) { Finish(); return; } _pause = 0.9f; Title(); } else { _voice.Bad(_s.wrong); _said = _s.notIt; if (_run.Over) Finish(); else Title(); }
+            int person = (_row - 1) * Wide + _x; if (!_run.In[person]) { _voice.At(cursor).Bad(_s.wrong); return; }
+            if (_run.Name(person)) { _voice.Play(_s.hit); _said = _s.found; if (_run.Over) { Finish(); return; } _pause = 0.9f; Title(); } else { _voice.At(cursor).Bad(_s.wrong); _said = _s.notIt; if (_run.Over) Finish(); else Title(); }
         }
 
         /// <summary>The thing or person nearest to the pointer on the screen.</summary>

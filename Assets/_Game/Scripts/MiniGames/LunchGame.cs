@@ -32,7 +32,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && bins.Length == LunchRun.Kinds && example.Length == Most && mine.Length == Most && Mathf.Max(_s.fillings.x, _s.fillings.y) + 2 <= Most && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = LunchSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); cover.SetActive(false); Clear(); }
+        private void Awake() { _s = LunchSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); cover.SetActive(false); Clear(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -51,9 +51,9 @@ namespace ShiftJam
             if (what == LunchRun.Event.None && (k.Confirm || (k.Click && on))) what = _run.Take(_at);
             switch (what)
             {
-                case LunchRun.Event.Piece: _voice.Play(_s.piece); _fall = 0f; Show(); break;
-                case LunchRun.Event.Wrong: _voice.Bad(_s.wrong); break;
-                case LunchRun.Event.Order: _voice.Play(_s.order); Show(); Title(); break;
+                case LunchRun.Event.Piece: _voice.At(cursor).Play(_s.piece); _fall = 0f; Show(); break;
+                case LunchRun.Event.Wrong: _voice.At(cursor).Bad(_s.wrong); break;
+                case LunchRun.Event.Order: _voice.Good(_s.order); Show(); Title(); break;
                 case LunchRun.Event.Won: case LunchRun.Event.Lost: Finish(); break;
             }
         }

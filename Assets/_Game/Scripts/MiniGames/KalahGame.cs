@@ -33,7 +33,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && holes.Length == KalahRun.Holes && marbles.Length == _s.each * 12 && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = KalahSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _to = new Vector3[marbles.Length]; for (int i = 0; i < _in.Length; i++) _in[i] = new List<int>(); if (marbles.Length == _s.each * 12) Lay(); cursor.gameObject.SetActive(false); }
+        private void Awake() { _s = KalahSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _to = new Vector3[marbles.Length]; for (int i = 0; i < _in.Length; i++) _in[i] = new List<int>(); if (marbles.Length == _s.each * 12) Lay(); cursor.gameObject.SetActive(false); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();

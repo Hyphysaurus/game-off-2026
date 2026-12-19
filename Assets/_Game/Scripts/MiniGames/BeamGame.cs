@@ -30,7 +30,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && _s.boards.Length > 0 && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = BeamSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) Lay(); }
+        private void Awake() { _s = BeamSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) Lay(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -44,10 +44,10 @@ namespace ShiftJam
             if (!session.Active) return;
             for (int i = 0; i < BeamRun.Cells; i++) if (_run.Mirror(i)) { Transform m = mirrors[_mirrorAt[i]]; m.localRotation = Quaternion.RotateTowards(m.localRotation, Lean(_run.Is(i)), 720f * Time.deltaTime); }
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) { Next(); cursor.gameObject.SetActive(true); Title(); } return; }
-            if (k.Alt) { if (_run.Turns > 0) { _run.Again(); _voice.Play(_s.turn); Shine(); Title(); } return; }
+            if (k.Alt) { if (_run.Turns > 0) { _run.Again(); _voice.At(cursor).Play(_s.turn); Shine(); Title(); } return; }
             int was = _at; _at = Mathf.Clamp(_at % BeamRun.Side + k.Step.x, 0, BeamRun.Side - 1) + Mathf.Clamp(_at / BeamRun.Side - k.Step.y, 0, BeamRun.Side - 1) * BeamRun.Side;
             bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int cell = Pointed(k.Pointer); on = cell >= 0; if (on) _at = cell; } if (was != _at) Point();
-            if (!(k.Confirm || (k.Click && on))) return; int had = _run.Found; if (!_run.Turn(_at)) return; Shine(); if (_run.Done) Finish(); else { _voice.Play(_run.Found > had ? _s.lit : _s.turn); Title(); }
+            if (!(k.Confirm || (k.Click && on))) return; int had = _run.Found; if (!_run.Turn(_at)) return; Shine(); if (_run.Done) Finish(); else { if (_run.Found > had) _voice.At(cursor).Good(_s.lit); else _voice.At(cursor).Play(_s.turn); Title(); }
         }
 
         /// <summary>A slash runs from near left to far right, so its bar is turned by 45 degrees; the other one the other way.</summary>
@@ -81,7 +81,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); bool last = _board + 1 >= _s.boards.Length; _voice.Play(last ? _s.win : _s.board); MiniGameScores.Keep("mirrors", _board + 1); Title(); PlayLog.Tell("light and mirrors: board " + (_board + 1) + " with " + _run.Turns + " turns"); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.boards.Length));
+            _told = true; cursor.gameObject.SetActive(false); bool last = _board + 1 >= _s.boards.Length; _voice.Next(last, _s.win, _s.board); MiniGameScores.Keep("mirrors", _board + 1); Title(); PlayLog.Tell("light and mirrors: board " + (_board + 1) + " with " + _run.Turns + " turns"); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.boards.Length));
         }
         private void Next() { _board = (_board + 1) % _s.boards.Length; Lay(); }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); if (_told && Playable) Next(); }

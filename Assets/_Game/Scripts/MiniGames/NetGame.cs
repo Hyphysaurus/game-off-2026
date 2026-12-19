@@ -38,7 +38,7 @@ namespace ShiftJam
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 p = middle.InverseTransformPoint(_player.transform.position); if (new Vector2(p.x, p.z).magnitude > NetRun.Round + 14f || Mathf.Abs(p.y) > 15f) { Close(); return; }
             NetRun.Event what = _run.Tick(Time.deltaTime, p, _motor.PlanarVelocity.magnitude); Show(_run); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)), "{0}");
-            if (what == NetRun.Event.Caught) { _voice.Good(_s.caught, 1f, 1f + 0.12f * NetRun.Kind(_run.Last)); Title(); } else if (what != NetRun.Event.None) Finish();
+            if (what == NetRun.Event.Caught) { _voice.At(flyers[_run.Last]).Good(_s.caught, 1f, 1f + 0.12f * NetRun.Kind(_run.Last)); Title(); } else if (what != NetRun.Event.None) Finish();
         }
 
         private void Show(NetRun r)

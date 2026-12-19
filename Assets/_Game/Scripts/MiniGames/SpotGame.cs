@@ -33,7 +33,7 @@ namespace ShiftJam
         private int Kinds => things.Length / Copies;
         private bool Playable => _s.on && _s.rounds.Length > 0 && Kinds * SpotRun.Each >= SpotRun.Places + SpotRun.Each && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = SpotSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _used = new int[Mathf.Max(1, Kinds)]; cursor.gameObject.SetActive(false); foreach (Transform m in marks) m.gameObject.SetActive(false); if (Playable) Lay(new SpotRun(_s, Kinds, 7)); }
+        private void Awake() { _s = SpotSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _used = new int[Mathf.Max(1, Kinds)]; cursor.gameObject.SetActive(false); foreach (Transform m in marks) m.gameObject.SetActive(false); if (Playable) Lay(new SpotRun(_s, Kinds, 7)); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -51,8 +51,8 @@ namespace ShiftJam
             if (what == SpotRun.Event.None && (k.Confirm || (k.Click && on))) what = _run.Choose(_at);
             switch (what)
             {
-                case SpotRun.Event.Found: _voice.Good(_s.found); Mark(); Title(); break;
-                case SpotRun.Event.Wrong: _voice.Bad(_s.wrong); break;
+                case SpotRun.Event.Found: _voice.At(cursor).Good(_s.found); Mark(); Title(); break;
+                case SpotRun.Event.Wrong: _voice.At(cursor).Bad(_s.wrong); break;
                 case SpotRun.Event.Round: _voice.Good(_s.round); Lay(_run); Title(); break;
                 case SpotRun.Event.Won: case SpotRun.Event.Lost: Finish(); break;
             }

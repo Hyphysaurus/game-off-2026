@@ -41,7 +41,7 @@ namespace ShiftJam
             TrafficRun.Event what = _run.Tick(Time.deltaTime, p); for (int lane = 0, n = 0; lane < TrafficRun.Lanes; lane++) for (int c = 0; c < _s.cars[lane]; c++, n++) Pose(cars[n], _s, lane, _run.Car(lane, c));
             switch (what)
             {
-                case TrafficRun.Event.Over: _voice.Play(_s.over); Words(); break;
+                case TrafficRun.Event.Over: _voice.Good(_s.over); Words(); break;
                 case TrafficRun.Event.Bump: _voice.Bad(_s.bump); Toasts.ShowFor(_player, _s.hit); Put(); Words(); break;
                 case TrafficRun.Event.Won: case TrafficRun.Event.Lost: Finish(); break;
             }

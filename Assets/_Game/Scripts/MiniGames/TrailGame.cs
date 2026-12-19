@@ -45,7 +45,7 @@ namespace ShiftJam
             {
                 case TrailRun.Event.Step: _voice.Play(_s.step); break;
                 case TrailRun.Event.Wrong: _voice.Bad(_s.wrong); break;
-                case TrailRun.Event.Across: _voice.Play(_s.across); Toasts.ShowFor(_player, _s.turn); break;
+                case TrailRun.Event.Across: _voice.Good(_s.across); Toasts.ShowFor(_player, _s.turn); break;
                 case TrailRun.Event.Won: case TrailRun.Event.Lost: Finish(); return;
             }
             Show(); Words();

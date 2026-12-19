@@ -33,7 +33,7 @@ namespace ShiftJam
         private int Copies => gears.Length / GearRun.Radius.Length;
         private bool Playable { get { if (!_s.on || _s.gears.Length == 0 || (NetSession.InParty && !_s.online)) return false; for (int i = 0; i < _s.gears.Length; i++) if (_s.gears[i] < 1 || _s.gears[i] > Copies || _s.gears[i] + (i < _s.spare.Length ? _s.spare[i] : 0) > pegs.Length) return false; return true; } }
 
-        private void Awake() { _s = GearSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) { _run = new GearRun(_s, 3); Lay(); Show(); _run = null; } }
+        private void Awake() { _s = GearSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) { _run = new GearRun(_s, 3); Lay(); Show(); _run = null; } }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -48,7 +48,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (!_run.Stuck) _angle = Mathf.Repeat(_angle + _s.turn * Time.deltaTime, 36000f); Show(); if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.WheelSpin != 0f) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Good(_s.round); Lay(); Title(); return; }
             int was = _at; if (k.Step != Vector2Int.zero) Step(k.Step); bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int p = Pointed(k.Pointer); on = p >= 0; if (on) _at = p; } if (was != _at) Point(); if (!k.Confirm && !(k.Click && on)) return;
-            switch (_run.Choose(_at)) { case GearRun.Event.Take: _voice.Play(_s.take); break; case GearRun.Event.Put: _voice.Play(_s.put); break; case GearRun.Event.Wrong: _voice.Bad(_s.wrong); break; case GearRun.Event.Turns: _voice.Play(_s.put); _voice.Good(_s.round); _wait = _s.show; break; }
+            switch (_run.Choose(_at)) { case GearRun.Event.Take: _voice.At(cursor).Play(_s.take); break; case GearRun.Event.Put: _voice.At(cursor).Play(_s.put); break; case GearRun.Event.Wrong: _voice.At(cursor).Bad(_s.wrong); break; case GearRun.Event.Turns: _voice.At(cursor).Play(_s.put); _voice.Good(_s.round); _wait = _s.show; break; }
         }
 
         private Vector2 Spot(int i) => i < _run.Pegs.Count ? _run.Pegs[i] : tray + Vector2.right * ((i - _run.Pegs.Count) * trayStep);

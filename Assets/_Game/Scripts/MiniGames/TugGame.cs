@@ -44,9 +44,9 @@ namespace ShiftJam
             if (_told) { if (!k.Confirm) return; if (_run.Rests) { _run.Next(); _told = false; _shown = 0f; Team(_run.Team); Title(); } else Begin(); return; }
             switch (_run.Tick(Time.deltaTime, k.Confirm || k.Click))
             {
-                case TugRun.Event.Pull: _voice.Play(_s.pull); _heave = 1f; break;
-                case TugRun.Event.Slip: _voice.Play(_s.slip); _heave = -1f; break;
-                case TugRun.Event.Beaten: _told = true; _voice.Play(_s.team); _hud.Show(string.Format(_s.beaten, _run.Team + 1), _s.nextKeys); break;
+                case TugRun.Event.Pull: _voice.At(marker).Play(_s.pull); _heave = 1f; break;
+                case TugRun.Event.Slip: _voice.Bad(_s.slip); _heave = -1f; break;
+                case TugRun.Event.Beaten: _told = true; _voice.Good(_s.team); _hud.Show(string.Format(_s.beaten, _run.Team + 1), _s.nextKeys); break;
                 case TugRun.Event.Won: case TugRun.Event.Lost: Finish(); break;
             }
         }

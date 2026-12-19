@@ -30,7 +30,7 @@ namespace ShiftJam
 
         private bool Playable { get { if (!_s.on || _s.balls.Length == 0 || yarn.Length < YarnRun.MostYarn || (NetSession.InParty && !_s.online)) return false; foreach (int n in _s.balls) if (n < 4 || n > balls.Length) return false; return true; } }
 
-        private void Awake() { _s = YarnSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) Show(new YarnRun(_s, 2), balls, yarn, clear, crossed, lift, high); }
+        private void Awake() { _s = YarnSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) Show(new YarnRun(_s, 2), balls, yarn, clear, crossed, lift, high); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();

@@ -20,10 +20,12 @@ namespace ShiftJam
         [SerializeField, Tooltip("Empty: opens from both sides. Else only for someone on the side this arrow points to.")] private Transform onlyFrom;
         [SerializeField, Tooltip("Placeholder words.")] private string prompt = "Open";
         [SerializeField] private string tooHeavy = "Too heavy for a toy", otherSide = "Opens from the other side";
+        [SerializeField, Range(0f, 15f), Tooltip("It swings so many degrees too far and comes back.")] private float overswing = 7f;
+        [SerializeField, Range(0f, 5f), Tooltip("A toy that pushes it only makes it rattle, by so many degrees.")] private float rattle = 1.6f;
         [SerializeField] private CourseSounds.Cue sound = new CourseSounds.Cue(null, 0.8f, 0.04f);
 
         private MiniGameVoice _voice;
-        private bool _open;
+        private bool _open, _rattles;
         private Quaternion _home;
 
         public bool IsOpen => _open;
@@ -43,7 +45,8 @@ namespace ShiftJam
 
         public void Interact(Interactor who)
         {
-            if (_open || who == null || who.Shifter == null || who.Shifter.Shifting || who.Shifter.Size == ShiftSize.Toy || !RightSide(who)) return;
+            if (_open || who == null || who.Shifter == null || who.Shifter.Shifting) return;
+            if (who.Shifter.Size == ShiftSize.Toy || !RightSide(who)) { if (!_rattles) StartCoroutine(Rattle()); return; }
             if (!NetSession.InParty) SaveGame.MarkSeen(SaveGame.Slot, Key);
             _voice.Play(sound); Open(false); PlayLog.Tell("door opened: " + id);
         }
@@ -56,8 +59,18 @@ namespace ShiftJam
 
         private IEnumerator Swing(Quaternion to)
         {
-            for (float t = 0f; t < 1f; t += Time.deltaTime / seconds) { float k = 1f - (1f - t) * (1f - t) * (1f - t); leaf.localRotation = Quaternion.Slerp(_home, to, k); yield return null; }
+            // slow off the latch, then past its place and back, a little less each time
+            for (float t = 0f; t < 1f; t += Time.deltaTime / seconds) { float k = t * t * (3f - 2f * t); leaf.localRotation = _home * Quaternion.Euler(0f, openAngle * k, 0f); yield return null; }
+            for (float t = 0f; t < 1f; t += Time.deltaTime / (seconds * 1.6f)) { leaf.localRotation = to * Quaternion.Euler(0f, Mathf.Sign(openAngle) * overswing * Mathf.Sin(t * Mathf.PI * 2f) * (1f - t) * (1f - t), 0f); yield return null; }
             leaf.localRotation = to;
+        }
+
+        /// <summary>Somebody who cannot open it pushes: it gives a little and stays shut.</summary>
+        private IEnumerator Rattle()
+        {
+            _rattles = true; _voice.Play(sound, 0.35f, 1.5f);
+            for (float t = 0f; t < 1f && !_open; t += Time.deltaTime / 0.35f) { leaf.localRotation = _home * Quaternion.Euler(0f, rattle * Mathf.Sin(t * Mathf.PI * 6f) * (1f - t), 0f); yield return null; }
+            _rattles = false; if (!_open) leaf.localRotation = _home;
         }
     }
 }

@@ -64,7 +64,7 @@ namespace ShiftJam
                 if (_pulling)
                 {
                     if (k.ConfirmHeld) _strength = Mathf.Min(1f, _strength + Time.deltaTime / _s.strengthSeconds);
-                    else { _pulling = false; _run.Hit(Quaternion.Euler(0f, _aim, 0f) * Vector3.forward, _strength); _voice.Play(_s.hit, 0.4f + 0.6f * _strength); Title(); }
+                    else { _pulling = false; _run.Hit(Quaternion.Euler(0f, _aim, 0f) * Vector3.forward, _strength); _voice.At(ball).Play(_s.hit, 0.4f + 0.6f * _strength); Title(); }
                 }
             }
             if (_finished) return;
@@ -81,7 +81,7 @@ namespace ShiftJam
             ball.position = _run.At;
             if (_run.Wall > 3f) _voice.Play(_s.wall, Mathf.Clamp01(_run.Wall / 50f));
             if (what == GolfRun.Event.None) return;
-            _voice.Play(what == GolfRun.Event.Holed ? _s.hole : _s.lost);
+            _voice.At(ball).Judge(what == GolfRun.Event.Holed, _s.hole, _s.lost);
             string words = what == GolfRun.Event.Lost ? _s.offFloor : what == GolfRun.Event.GaveUp ? string.Format(_s.gaveUp, _run.Last) : string.Format(_s.inHole, _run.Last, pars[_run.Hole - 2]);
             if (session.User != null && !_run.Done) Toasts.ShowFor(session.User, words);
             if (_run.Done) { Finish(); return; }

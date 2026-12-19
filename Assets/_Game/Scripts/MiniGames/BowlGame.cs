@@ -42,7 +42,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
             bool bowl = _ready && (k.Confirm || k.Click); if (!k.ConfirmHeld) _ready = true;   // the press that began the game does not bowl
             BowlRun.Event what = _run.Tick(Time.deltaTime, k.Stick.x, bowl); Show(); if (what == BowlRun.Event.None) return;
-            if ((what & BowlRun.Event.Threw) != 0) _voice.Play(_s.roll); if ((what & BowlRun.Event.Hit) != 0) _voice.Good(_s.hit); if ((what & BowlRun.Event.Ready) == 0) return;
+            if ((what & BowlRun.Event.Threw) != 0) _voice.At(ball).Play(_s.roll); if ((what & BowlRun.Event.Hit) != 0) _voice.At(ball).Good(_s.hit); if ((what & BowlRun.Event.Ready) == 0) return;
             bool strike = (what & BowlRun.Event.Strike) != 0; if (strike || (what & BowlRun.Event.Spare) != 0) { _voice.Good(_s.good); Toasts.ShowFor(session.User, strike ? _s.strike : _s.spare); } if (_run.Over) Finish(); else Title();
         }
 

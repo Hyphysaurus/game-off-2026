@@ -52,8 +52,8 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.Tick(Time.deltaTime)) { if (_run.Over) { Finish(); return; } if (_run.Now == DressRun.Phase.Look) { Wear(guest, _run.Guest); Wear(doll, _run.Mine); } Title(); }
             bool dresses = _run.Now == DressRun.Phase.Dress; if (pointer.gameObject.activeSelf != dresses) pointer.gameObject.SetActive(dresses); if (!dresses) return;
-            if (k.Step.y != 0) _slot = Mathf.Clamp(_slot - k.Step.y, 0, DressRun.Slots - 1); if (k.Step.x != 0) { _run.Change(_slot, k.Step.x); Wear(doll, _run.Mine); _voice.Play(_s.change); } Vector3 p = pointer.localPosition; p.y = heights[_slot]; pointer.localPosition = p;
-            if (!k.Confirm) return; _run.Done(); _voice.Judge(_run.Wrong == 0, _s.good, _s.bad); Title();
+            if (k.Step.y != 0) _slot = Mathf.Clamp(_slot - k.Step.y, 0, DressRun.Slots - 1); if (k.Step.x != 0) { _run.Change(_slot, k.Step.x); Wear(doll, _run.Mine); _voice.At(doll).Play(_s.change); } Vector3 p = pointer.localPosition; p.y = heights[_slot]; pointer.localPosition = p;
+            if (!k.Confirm) return; _run.Done(); _voice.At(doll).Judge(_run.Wrong == 0, _s.good, _s.bad); Title();
         }
 
         private void Begin() { _run = new DressRun(_s, _many, System.Environment.TickCount); _told = false; _slot = 0; Wear(guest, _run.Guest); Wear(doll, _run.Mine); Title(); }

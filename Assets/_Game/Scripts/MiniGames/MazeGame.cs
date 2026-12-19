@@ -119,7 +119,7 @@ namespace ShiftJam
 
         private void Fell()
         {
-            _left--; _voice.Bad(_s.fall);
+            _left--; _voice.At(marble).Bad(_s.fall);
             marble.DOLocalMove(new Vector3(_run.FellAt.x, -_s.cell * 0.2f, _run.FellAt.y), 0.25f).SetEase(Ease.InQuad).SetLink(gameObject);
             marble.DOScale(_size * 0.2f, 0.3f).SetEase(Ease.InQuad).SetLink(gameObject);
             Title();
@@ -130,7 +130,7 @@ namespace ShiftJam
         private void Through()
         {
             if (_maze + 1 >= _s.mazes) { Finish(true); return; }
-            _voice.Good(_s.done);
+            _voice.At(marble).Good(_s.done);
             _wait = 0.8f;
         }
 

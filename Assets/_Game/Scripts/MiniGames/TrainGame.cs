@@ -90,7 +90,7 @@ namespace ShiftJam
 
         private void OnLoaded()
         {
-            _voice.Play(_s.load); _voice.Play(_s.whistle, 0.7f);
+            _voice.At(cargo).Good(_s.load); _voice.Play(_s.whistle, 0.7f);
             if (_run.Delivered >= _s.starDeliveries) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
             Transform platform = _run.Next == 0 ? secondPlatform : firstPlatform;   // the one it stands at now
             // off onto the platform, and the next one on

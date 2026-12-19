@@ -59,7 +59,7 @@ namespace ShiftJam
                 _soundAt = Time.time + 0.06f;
                 if (_run.Hit >= _run.Wall) _voice.Play(_s.hit, Mathf.Clamp01(0.3f + _run.Hit / 60f)); else _voice.Play(_s.wall, Mathf.Clamp01(0.3f + _run.Wall / 60f));
             }
-            if (_run.Goal != 0) { _voice.Play(_run.Goal > 0 ? _s.goal : _s.against); Title(); }
+            if (_run.Goal != 0) { _voice.At(puck).Judge(_run.Goal > 0, _s.goal, _s.against); Title(); }
             if (_run.Over) Finish();
         }
 

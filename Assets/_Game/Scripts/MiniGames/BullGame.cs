@@ -45,9 +45,9 @@ namespace ShiftJam
             BullRun.Event what = _run.Tick(Time.deltaTime, new Vector2(p.x, p.z)); Show();
             switch (what)
             {
-                case BullRun.Event.Charge: _voice.Play(_s.charge); break;
-                case BullRun.Event.Crash: _voice.Bad(_s.crash); Words(); break;
-                case BullRun.Event.Hit: case BullRun.Event.Off: _voice.Bad(_s.caught); Toasts.ShowFor(_player, what == BullRun.Event.Hit ? _s.hit : _s.off); Put(_run.Again); Words(); break;
+                case BullRun.Event.Charge: _voice.At(bull).Play(_s.charge); break;
+                case BullRun.Event.Crash: _voice.At(bull).Bad(_s.crash); Words(); break;
+                case BullRun.Event.Hit: case BullRun.Event.Off: _voice.At(bull).Bad(_s.caught); Toasts.ShowFor(_player, what == BullRun.Event.Hit ? _s.hit : _s.off); Put(_run.Again); Words(); break;
                 case BullRun.Event.Won: case BullRun.Event.Lost: Finish(); break;
             }
         }

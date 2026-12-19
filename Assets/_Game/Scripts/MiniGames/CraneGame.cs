@@ -46,9 +46,9 @@ namespace ShiftJam
             Show(_run); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)), "{0}");
             switch (what)
             {
-                case CraneRun.Event.Hooked: _voice.Play(_s.hook); Title(); break;
-                case CraneRun.Event.Placed: _voice.Good(_s.placed); Title(); break;
-                case CraneRun.Event.Broken: _voice.Bad(_s.broken); Title(); break;
+                case CraneRun.Event.Hooked: _voice.At(crate).Play(_s.hook); Title(); break;
+                case CraneRun.Event.Placed: _voice.At(crate).Good(_s.placed); Title(); break;
+                case CraneRun.Event.Broken: _voice.At(crate).Bad(_s.broken); Title(); break;
                 case CraneRun.Event.Won: case CraneRun.Event.Lost: Finish(); break;
             }
         }

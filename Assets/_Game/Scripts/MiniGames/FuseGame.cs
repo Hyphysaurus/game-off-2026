@@ -45,10 +45,10 @@ namespace ShiftJam
             FuseRun.Event what = _run.Tick(Time.deltaTime, new Vector2(p.x, p.z)); Show(p);
             switch (what)
             {
-                case FuseRun.Event.Mine: _voice.Play(_s.mine); Title(); break;
-                case FuseRun.Event.Passed: _voice.Play(_s.passed); Title(); break;
-                case FuseRun.Event.Tick: _voice.Play(_s.tick); break;
-                case FuseRun.Event.Out: _voice.Play(_s.bang); Toasts.ShowFor(_player, string.Format(_s.pop, others[_run.LastOut - 1].name)); Title(); break;
+                case FuseRun.Event.Mine: _voice.At(bomb).Play(_s.mine); Title(); break;
+                case FuseRun.Event.Passed: _voice.At(bomb).Play(_s.passed); Title(); break;
+                case FuseRun.Event.Tick: _voice.At(bomb).Play(_s.tick); break;
+                case FuseRun.Event.Out: _voice.At(others[_run.LastOut - 1]).Good(_s.bang); Toasts.ShowFor(_player, string.Format(_s.pop, others[_run.LastOut - 1].name)); Title(); break;
                 case FuseRun.Event.Won: case FuseRun.Event.Lost: Finish(); break;
             }
         }

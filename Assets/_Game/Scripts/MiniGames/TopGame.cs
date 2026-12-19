@@ -55,7 +55,7 @@ namespace ShiftJam
             _run.Tick(Time.deltaTime, k.Stick, k.Confirm);
             if (_run.Dashed) _voice.Play(_s.dashed);
             if (_run.Knock > 2f && Time.time > _knockAt) { _knockAt = Time.time + 0.08f; _voice.Play(_s.knock, Mathf.Clamp01(_run.Knock / 25f)); }
-            if (_run.RoundTo >= 0) { _voice.Play(_run.RoundTo == 0 ? _s.mine : _s.its); Title(); }
+            if (_run.RoundTo >= 0) { _voice.Judge(_run.RoundTo == 0, _s.mine, _s.its); Title(); }
             Pose();
             if (_run.Over && !_told) Finish();
         }

@@ -212,7 +212,7 @@ namespace ShiftJam
             if (i < 0) return;
             Vector3 to = fits ? _home[i] : pieces[i].localPosition; to.y = _home[i].y;
             pieces[i].DOLocalMove(to, 0.12f).SetLink(pieces[i].gameObject);
-            _voice.Play(fits ? _s.place : _s.drop);
+            if (fits) _voice.At(hand).Good(_s.place); else _voice.At(hand).Play(_s.drop);
             if (!fits) return;
             _in[i] = true; _placed++; _wordsOld = true;
             SaveGame.MarkSeen(SaveGame.Slot, Key(i));

@@ -53,7 +53,7 @@ namespace ShiftJam
             else if (what == DetectRun.Event.Nothing) { _voice.Play(_s.dig); Toasts.ShowFor(_player, _s.nothing); }
             else if (what == DetectRun.Event.Found)
             {
-                int n = _run.Found.Count - 1; Vector3 at = places[_run.Last]; treasures[n].position = at + Vector3.down * 1.2f; _up[n] = at + Vector3.up * 2.4f; treasures[n].gameObject.SetActive(true); _voice.Good(_s.found); Words();
+                int n = _run.Found.Count - 1; Vector3 at = places[_run.Last]; treasures[n].position = at + Vector3.down * 1.2f; _up[n] = at + Vector3.up * 2.4f; treasures[n].gameObject.SetActive(true); _voice.At(treasures[n]).Good(_s.found); Words();
             }
             if (_run.All) Finish(true); else if (_run.Left <= 0f) Finish(false);
         }

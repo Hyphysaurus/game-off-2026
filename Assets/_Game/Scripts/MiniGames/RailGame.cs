@@ -39,7 +39,7 @@ namespace ShiftJam
 
         private void Awake()
         {
-            _s = RailSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _looks = new MeshRenderer[pieces.Length]; _angle = new float[pieces.Length]; for (int i = 0; i < pieces.Length; i++) _looks[i] = pieces[i].GetComponent<MeshRenderer>();
+            _s = RailSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _looks = new MeshRenderer[pieces.Length]; _angle = new float[pieces.Length]; for (int i = 0; i < pieces.Length; i++) _looks[i] = pieces[i].GetComponent<MeshRenderer>();
             if (pieces.Length > 0) { Material sleepers = _looks[0].sharedMaterials[1]; _grey = new[] { plain, sleepers }; _gold = new[] { joined, sleepers }; } Lay(0, 1); cursor.gameObject.SetActive(false);
         }
         private void OnEnable() { session.Ended += Stop; }
@@ -65,7 +65,7 @@ namespace ShiftJam
             _at = Mathf.Clamp(_at % RailRun.Side + k.Step.x, 0, RailRun.Side - 1) + Mathf.Clamp(_at / RailRun.Side + k.Step.y, 0, RailRun.Side - 1) * RailRun.Side;
             bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int cell = Pointed(k.Pointer); on = cell >= 0; if (on) _at = cell; }
             cursor.localPosition = Square(_at % RailRun.Side, _at / RailRun.Side, cursor.localPosition.y); if (!(k.Confirm || (k.Click && on))) return;
-            _run.TurnOne(_at); _voice.Play(_s.turn); Paint(); if (_run.Done) Depart();
+            _run.TurnOne(_at); _voice.At(cursor).Play(_s.turn); Paint(); if (_run.Done) Depart();
         }
 
         private Vector3 Square(float x, float y, float high) => new Vector3(x * step, high, y * step);

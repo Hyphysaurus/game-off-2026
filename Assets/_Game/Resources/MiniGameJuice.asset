@@ -33,3 +33,25 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: c417e80aa7d4fee4ca655595521e3ca7, type: 3}
     volume: 0.22
     pitchSpread: 0
+  pieceSquash: 0.16
+  piecePop: 0.24
+  pieceShiver: 0.14
+  pieceSeconds: 0.34
+  tap: {fileID: 4303190354213696608, guid: dca1e881251686e478aa9275194cbe2f, type: 3}
+  tapSize: 2
+  sparkle: {fileID: 84093015291930136, guid: 8653dc65560b61f41945212506f8f299, type: 3}
+  sparkleSize: 2
+  puff: {fileID: 198595972869621808, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  puffSize: 0.9
+  splash: {fileID: 559070523850616944, guid: ade152f810abc93439076107c5a46d15, type: 3}
+  splashSize: 2.5
+  jet: {fileID: 6838918814757637767, guid: 8adf62c5adf94734c9b295de304f22a9, type: 3}
+  jetSize: 1
+  widths: {x: 0.25, y: 1.2}
+  walker: 0.5
+  walkerKick: 2.5
+  cursorSpeed: 28
+  step:
+    clip: {fileID: 8300000, guid: c417e80aa7d4fee4ca655595521e3ca7, type: 3}
+    volume: 0.1
+    pitchSpread: 0.04

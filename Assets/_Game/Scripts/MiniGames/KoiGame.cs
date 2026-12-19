@@ -69,10 +69,10 @@ namespace ShiftJam
         {
             KoiRun.Phase from = _was; _was = _run.Now; _pulled = _run.Pulling;
             if (_was == KoiRun.Phase.Over) { Finish(); return; }
-            if (_was == KoiRun.Phase.Bite) _voice.Play(_s.under);
+            if (_was == KoiRun.Phase.Bite) _voice.Wet(bob).Play(_s.under);
             if (_was == KoiRun.Phase.Shown && from != _was)
             {
-                bool got = _run.Last == KoiRun.Word.Landed; _voice.Judge(got, _s.land, _s.lose); if (got) _voice.Play(_s.under);
+                bool got = _run.Last == KoiRun.Word.Landed; _voice.Judge(got, _s.land, _s.lose); if (got) _voice.Wet(bob).Play(_s.under);
                 if (_run.Landed >= _s.starKoi) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
                 Tell(got ? _s.landed : _run.Last == KoiRun.Word.Missed ? _s.missed : _run.Last == KoiRun.Word.Broke ? _s.broke : _s.off);
             }

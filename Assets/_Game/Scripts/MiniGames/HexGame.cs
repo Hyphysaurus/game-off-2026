@@ -31,7 +31,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && cells.Length == HexRun.Cells && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = HexSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _dice = new System.Random(System.Environment.TickCount); cursor.gameObject.SetActive(false); if (Playable) Fresh(); }
+        private void Awake() { _s = HexSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _dice = new System.Random(System.Environment.TickCount); cursor.gameObject.SetActive(false); if (Playable) Fresh(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -50,7 +50,7 @@ namespace ShiftJam
             if (!(k.Confirm || (k.Click && on))) return; if (_run.Is[_at] != 0) _voice.Play(_s.refused); else Put(_at);
         }
 
-        private void Put(int cell) { if (!_run.Put(cell)) return; if (_last >= 0) Level(_last); _last = cell; _since = 0f; _think = _s.answerSeconds; cells[cell].sharedMaterial = _run.Is[cell] == 1 ? red : blue; if (_run.Winner != 0) Finish(); else { _voice.Play(_s.put); Title(); } }
+        private void Put(int cell) { if (!_run.Put(cell)) return; if (_last >= 0) Level(_last); _last = cell; _since = 0f; _think = _s.answerSeconds; cells[cell].sharedMaterial = _run.Is[cell] == 1 ? red : blue; if (_run.Winner != 0) Finish(); else { _voice.At(cells[cell].transform).Play(_s.put); Title(); } }
         private void Level(int cell) { Vector3 p = cells[cell].transform.localPosition; p.y = 0f; cells[cell].transform.localPosition = p; }
         private void Point() { Vector3 p = HexRun.At(_at, wide); p.y = cursor.localPosition.y; cursor.localPosition = p; }
         private int Pointed(Vector2 pixels)

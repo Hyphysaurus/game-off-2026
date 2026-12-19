@@ -48,9 +48,9 @@ namespace ShiftJam
             switch (what)
             {
                 case RaftRun.Event.Go: _voice.Play(_s.go); break;
-                case RaftRun.Event.Left: _swing[0] = 1f; _voice.Play(_s.paddle); break;
-                case RaftRun.Event.Right: _swing[1] = 1f; _voice.Play(_s.paddle); break;
-                case RaftRun.Event.Splash: _voice.Bad(_s.slap); break;
+                case RaftRun.Event.Left: _swing[0] = 1f; _voice.Wet(paddles[0]).Play(_s.paddle); break;
+                case RaftRun.Event.Right: _swing[1] = 1f; _voice.Wet(paddles[1]).Play(_s.paddle); break;
+                case RaftRun.Event.Splash: _voice.Wet(raft).Bad(_s.slap); break;
                 case RaftRun.Event.Won: case RaftRun.Event.Lost: Finish(what == RaftRun.Event.Won); return;
             }
             Title();

@@ -100,7 +100,7 @@ namespace ShiftJam
             DOTween.Sequence().SetLink(mallet.gameObject).SetTarget(mallet)
                 .Append(mallet.DOLocalRotateQuaternion(_raised * Quaternion.Euler(75f, 0f, 0f), 0.05f).SetEase(Ease.InQuad))
                 .Append(mallet.DOLocalRotateQuaternion(_raised, 0.16f).SetEase(Ease.OutQuad));
-            _voice.Play(hit == PopUpRun.Who.Monster ? _s.hit : hit == PopUpRun.Who.Gold ? _s.gold : hit == PopUpRun.Who.Friend ? _s.friend : _s.miss);
+            if (hit == PopUpRun.Who.Monster || hit == PopUpRun.Who.Gold) _voice.At(mark).Good(hit == PopUpRun.Who.Gold ? _s.gold : _s.hit); else if (hit == PopUpRun.Who.Friend) _voice.At(mark).Bad(_s.friend); else _voice.At(mark).Play(_s.miss);
             if (hit != PopUpRun.Who.Nobody) { boxes[_at].DOKill(true); boxes[_at].DOPunchScale(new Vector3(0.08f, -0.14f, 0.08f), 0.2f, 6).SetLink(boxes[_at].gameObject); }
         }
 

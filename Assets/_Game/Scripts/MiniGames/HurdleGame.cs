@@ -47,7 +47,7 @@ namespace ShiftJam
                 case HurdleRun.Event.Go: _voice.Play(_s.go); lamp.sharedMaterial = go; Title(); break;
                 case HurdleRun.Event.Hit: _voice.Bad(_s.hit); _motor.Knock(-start.forward * _s.shove); break;
                 case HurdleRun.Event.Around: ToLine(HurdleRun.Hurdle(_run.Passed) - 3f); break;
-                case HurdleRun.Event.Heat: _voice.Play(_s.first); Toasts.ShowFor(_player, string.Format(_s.heat, _run.Heat + 1)); break;
+                case HurdleRun.Event.Heat: _voice.Good(_s.first); Toasts.ShowFor(_player, string.Format(_s.heat, _run.Heat + 1)); break;
                 case HurdleRun.Event.Won: case HurdleRun.Event.Lost: Finish(what == HurdleRun.Event.Won); break;
             }
         }

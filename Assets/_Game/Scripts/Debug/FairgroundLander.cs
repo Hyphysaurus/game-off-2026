@@ -30,11 +30,18 @@ namespace ShiftJam
                 Sign(l, on, p.game, new Vector3(b.min.x - 2.5f, lawn, front + toPath.z * 2f), toPath);
             }
             if (made == 0) { l.Finish(); return; }
-            foreach (float x in new[] { all.min.x - 14f, all.max.x + 14f }) foreach (float z in new[] { PathZ - 15f, PathZ + 15f }) Stand(l, Flag + (z < PathZ ? "1" : "2") + ".prefab", new Vector3(x, lawn, z), 14f);
+            foreach (float x in new[] { all.min.x - 14f, all.max.x + 14f }) foreach (float z in new[] { PathZ - 15f, PathZ + 15f }) Alive(l, Stand(l, Flag + (z < PathZ ? "1" : "2") + ".prefab", new Vector3(x, lawn, z), 14f), 0f, new Vector3(1.5f, 4f, 1.5f), 3.2f);
             Sign(l, l.Root, "Fairground", new Vector3(all.min.x - 14f, lawn, PathZ - 11f), Vector3.left);
-            GameObject up = Stand(l, Balloon + "1.prefab", new Vector3(all.center.x, lawn + 70f, PathZ), 42f); if (up != null) l.Say($"the balloon over it: {MiniGameLanding.Box(up.transform)}");
+            GameObject up = Stand(l, Balloon + "1.prefab", new Vector3(all.center.x, lawn + 70f, PathZ), 42f); Alive(l, up, 2.2f, new Vector3(1.5f, 14f, 1.5f), 9f); if (up != null) l.Say($"the balloon over it: {MiniGameLanding.Box(up.transform)}");
             l.Picture("fair-in", new Vector3(all.min.x - 45f, lawn + 12f, PathZ - 4f), new Vector3(all.center.x, lawn + 2f, PathZ), 60f); l.Picture("fair-above", new Vector3(all.center.x - 60f, lawn + 95f, all.max.z + 60f), new Vector3(all.center.x, lawn, PathZ), 60f); l.Picture("fair-far", new Vector3(500f, lawn + 10f, 140f), new Vector3(720f, lawn + 25f, 150f), 60f);
             l.Finish();
+        }
+
+        /// <summary>It moves a little in the wind (D-0547).</summary>
+        private static void Alive(MiniGameLanding l, GameObject g, float bob, Vector3 lean, float seconds)
+        {
+            if (g == null) return; foreach (Transform t in g.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(t.gameObject, 0);
+            l.Set(g.AddComponent<GentleMotion>(), ("bob", bob), ("lean", lean), ("seconds", seconds));
         }
 
         private static GameObject Stand(MiniGameLanding l, string prefab, Vector3 foot, float tall)

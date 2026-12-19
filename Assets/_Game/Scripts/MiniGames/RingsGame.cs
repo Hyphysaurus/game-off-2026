@@ -46,7 +46,7 @@ namespace ShiftJam
             switch (what)
             {
                 case RingsRun.Event.Toss: _voice.Play(_s.toss); break;
-                case RingsRun.Event.Ringed: _voice.Good(_s.ringed); Title(0); break;
+                case RingsRun.Event.Ringed: _voice.At(aim).Good(_s.ringed); Title(0); break;
                 case RingsRun.Event.Missed: _voice.Bad(_s.miss); Title(0); break;
                 case RingsRun.Event.Won: case RingsRun.Event.Lost: Finish(); break;
             }

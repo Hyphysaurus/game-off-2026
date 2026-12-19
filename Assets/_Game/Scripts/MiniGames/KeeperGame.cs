@@ -42,8 +42,8 @@ namespace ShiftJam
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 p = line.InverseTransformPoint(_player.transform.position); if (p.magnitude > 32f) { Close(); return; }
             KeeperRun.Event what = _run.Tick(Time.deltaTime, p); bool saved = what == KeeperRun.Event.Save || (what == KeeperRun.Event.Done && !_run.WentIn);
-            if (what == KeeperRun.Event.Kick) _voice.Play(_s.kick);
-            else if (what != KeeperRun.Event.None) { _voice.Judge(saved, _s.save, _s.goal); _bounce = 0.7f; Vector3 w = _run.Way; _off = saved ? new Vector3(Mathf.Sign(_run.At.x - p.x) * 5f, 3f, Mathf.Abs(w.z) * 0.5f) : new Vector3(w.x, 0f, w.z) * 0.12f; Words(); }
+            if (what == KeeperRun.Event.Kick) _voice.At(ball).Play(_s.kick);
+            else if (what != KeeperRun.Event.None) { _voice.At(ball).Judge(saved, _s.save, _s.goal); _bounce = 0.7f; Vector3 w = _run.Way; _off = saved ? new Vector3(Mathf.Sign(_run.At.x - p.x) * 5f, 3f, Mathf.Abs(w.z) * 0.5f) : new Vector3(w.x, 0f, w.z) * 0.12f; Words(); }
             Show(); if (what == KeeperRun.Event.Done) { Finish(); return; } if (_run.Waits != _waited) { _waited = _run.Waits; Words(); }
         }
 

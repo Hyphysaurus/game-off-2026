@@ -115,7 +115,7 @@ namespace ShiftJam
         {
             int what = _run.Turn(place);
             if (what == 0) { Show(); return; }
-            _voice.Play(_s.turn);
+            _voice.At(mark).Play(_s.turn);
             if (what == 3) _closeAt = Time.time + _s.look;
             if (what == 2) _voice.Good(_s.pair, 1f, 1f + 0.05f * _run.Found);
             Show(); Words();

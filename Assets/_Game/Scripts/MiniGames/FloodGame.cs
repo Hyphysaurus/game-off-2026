@@ -30,7 +30,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && _s.spare.Length > 0 && tiles.Length == FloodRun.Cells && buttons.Length == FloodRun.Colours && colours.Length == FloodRun.Colours && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = FloodSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); for (int i = 0; i < _shown.Length; i++) _shown[i] = -1; if (Playable) Lay(); }
+        private void Awake() { _s = FloodSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); for (int i = 0; i < _shown.Length; i++) _shown[i] = -1; if (Playable) Lay(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -44,9 +44,9 @@ namespace ShiftJam
             if (_since < 2f) { _since += Time.deltaTime; Show(false); }
             if (!session.Active) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) { Next(); cursor.gameObject.SetActive(true); Title(); } return; }
-            if (k.Alt) { if (_run.Turns > 0) { _run.Again(); _voice.Play(_s.pick); Show(true); Title(); } return; }
+            if (k.Alt) { if (_run.Turns > 0) { _run.Again(); _voice.At(cursor).Play(_s.pick); Show(true); Title(); } return; }
             int was = _at; _at = Mathf.Clamp(_at + k.Step.x, 0, buttons.Length - 1); bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int c = Pointed(k.Pointer); on = c >= 0; if (on) _at = c; } if (was != _at) Point();
-            if (!(k.Confirm || (k.Click && on)) || !_run.Pick(_at)) return; _since = 0f; if (_run.Done || _run.Lost) Finish(); else { _voice.Play(_s.pick); Title(); }
+            if (!(k.Confirm || (k.Click && on)) || !_run.Pick(_at)) return; _since = 0f; if (_run.Done || _run.Lost) Finish(); else { _voice.At(cursor).Play(_s.pick); Title(); }
         }
 
         private void Point() { Transform b = buttons[_at]; cursor.localPosition = new Vector3(b.localPosition.x, cursor.localPosition.y, b.localPosition.z); }
@@ -65,7 +65,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); bool last = _run.Done && _board + 1 >= _s.spare.Length; _voice.Play(!_run.Done ? _s.lose : last ? _s.win : _s.board); Title(); PlayLog.Tell("colour flood: board " + (_board + 1) + (_run.Done ? " done in " : " lost in ") + _run.Turns + " turns, plan " + _run.Plan); if (!_run.Done) return; MiniGameScores.Keep("flood", _board + 1); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.spare.Length));
+            _told = true; cursor.gameObject.SetActive(false); bool last = _run.Done && _board + 1 >= _s.spare.Length; if (_run.Done) _voice.Next(last, _s.win, _s.board); else _voice.End(false, _s.win, _s.lose); Title(); PlayLog.Tell("colour flood: board " + (_board + 1) + (_run.Done ? " done in " : " lost in ") + _run.Turns + " turns, plan " + _run.Plan); if (!_run.Done) return; MiniGameScores.Keep("flood", _board + 1); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.spare.Length));
         }
         private void Next() { if (_run.Done) { _board = (_board + 1) % _s.spare.Length; Lay(); } else { _told = false; _run.Again(); _since = 99f; Show(true); } }
         private void Stop() { _hud.Hide(); if (cursor != null) cursor.gameObject.SetActive(false); if (_told && Playable) Next(); }

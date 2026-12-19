@@ -54,9 +54,9 @@ namespace ShiftJam
             switch (what)
             {
                 case SkimRun.Event.Toss: _voice.Play(_s.toss); break;
-                case SkimRun.Event.Good: case SkimRun.Event.Clean: _voice.Good(_s.skip); Ripple(); Title(); break;
-                case SkimRun.Event.Gold: _voice.Good(_s.gold); Ripple(); Title(); break;
-                case SkimRun.Event.Sunk: _voice.Bad(_s.sink); Ripple(); Title(); break;
+                case SkimRun.Event.Good: case SkimRun.Event.Clean: _voice.Wet(stone).Good(_s.skip); Ripple(); Title(); break;
+                case SkimRun.Event.Gold: _voice.Wet(stone).Good(_s.gold); Ripple(); Title(); break;
+                case SkimRun.Event.Sunk: _voice.Wet(stone).Bad(_s.sink); Ripple(); Title(); break;
                 case SkimRun.Event.Won: case SkimRun.Event.Lost: Finish(); break;
             }
         }

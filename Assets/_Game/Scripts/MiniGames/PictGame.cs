@@ -34,7 +34,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && _s.pictures.Length > 0 && squares.Length == PictRun.Cells && crosses.Length == PictRun.Cells && rows.Length == PictRun.Side && columns.Length == PictRun.Side && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = PictSettings.Load(); _block = new MaterialPropertyBlock(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) Lay(); }
+        private void Awake() { _s = PictSettings.Load(); _block = new MaterialPropertyBlock(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) Lay(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -49,7 +49,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) { Next(); cursor.gameObject.SetActive(true); Title(); } return; }
             int was = _at; _at = Mathf.Clamp(_at % PictRun.Side + k.Step.x, 0, PictRun.Side - 1) + Mathf.Clamp(_at / PictRun.Side - k.Step.y, 0, PictRun.Side - 1) * PictRun.Side;
             bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int cell = Pointed(k.Pointer); on = cell >= 0; if (on) _at = cell; } if (was != _at) Point();
-            if (k.Alt) { _run.Set(_at, PictRun.Cell.Crossed); _voice.Play(_s.cross); } else if (k.Confirm || (k.Click && on)) { _run.Set(_at, PictRun.Cell.Painted); _voice.Play(_s.paint); } else return;
+            if (k.Alt) { _run.Set(_at, PictRun.Cell.Crossed); _voice.At(cursor).Play(_s.cross); } else if (k.Confirm || (k.Click && on)) { _run.Set(_at, PictRun.Cell.Painted); _voice.At(cursor).Play(_s.paint); } else return;
             Show(); if (_run.Done) Finish();
         }
 
@@ -74,7 +74,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; cursor.gameObject.SetActive(false); Show(); bool last = _picture + 1 >= _s.pictures.Length; _voice.Play(last ? _s.win : _s.picture); MiniGameScores.Keep("pictures", _picture + 1); PlayLog.Tell("picture by numbers: " + _s.pictures[_picture].name);
+            _told = true; cursor.gameObject.SetActive(false); Show(); bool last = _picture + 1 >= _s.pictures.Length; _voice.Next(last, _s.win, _s.picture); MiniGameScores.Keep("pictures", _picture + 1); PlayLog.Tell("picture by numbers: " + _s.pictures[_picture].name);
             _hud.Show(string.Format(_s.found, _s.pictures[_picture].name), _s.nextKeys); if (!last) return; Objectives.AwardStar(_s.star); Toasts.ShowFor(session.User, string.Format(_s.all, _s.pictures.Length));
         }
         private void Next() { _picture = (_picture + 1) % _s.pictures.Length; Lay(); }

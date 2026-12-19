@@ -34,6 +34,29 @@ namespace ShiftJam
         public float clockPunch = 0.35f;
         public CourseSounds.Cue tick = new CourseSounds.Cue(null, 0.22f);
 
+        [Header("The piece it happens to (D-0547)")]
+        [Tooltip("A touched piece gets flatter by this share and springs back.")] public float pieceSquash = 0.16f;
+        [Tooltip("A good one grows by this share.")] public float piecePop = 0.24f;
+        [Tooltip("A wrong one shivers by this share.")] public float pieceShiver = 0.14f;
+        public float pieceSeconds = 0.34f;
+        [Tooltip("A touch. This and the sizes below are for a piece one unit from middle to edge.")] public ParticleSystem tap;
+        public float tapSize = 2f;
+        [Tooltip("Added when it was good.")] public ParticleSystem sparkle;
+        public float sparkleSize = 2f;
+        [Tooltip("A mistake, and the feet of a player who walks about in a game.")] public ParticleSystem puff;
+        public float puffSize = 0.9f;
+        [Tooltip("In place of these on water.")] public ParticleSystem splash;
+        public float splashSize = 2.5f;
+        [Tooltip("Added on water when it was good.")] public ParticleSystem jet;
+        public float jetSize = 1f;
+        [Tooltip("Pieces smaller or wider than this count as this, so that a tiny one still shows and a big one does not hide the board.")] public Vector2 widths = new Vector2(0.25f, 1.2f);
+        [Tooltip("The width that counts for a toy who walks about in a game; a life-size player is as many times wider as taller.")] public float walker = 0.5f;
+        [Tooltip("The walker's view widens by so many degrees at a good moment.")] public float walkerKick = 2.5f;
+
+        [Header("A board's cursor (D-0547)")]
+        [Tooltip("Higher is quicker. 0: it jumps from place to place.")] public float cursorSpeed = 28f;
+        public CourseSounds.Cue step = new CourseSounds.Cue(null, 0.1f, 0.04f);
+
         private static MiniGameJuiceSettings _loaded;
         public static MiniGameJuiceSettings Load()
         {

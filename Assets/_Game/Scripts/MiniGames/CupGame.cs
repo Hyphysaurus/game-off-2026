@@ -61,7 +61,7 @@ namespace ShiftJam
                 if (k.HasPointer && (k.PointerMoved || k.Click)) _at = Pointed(k.Pointer);
                 if ((k.Confirm || k.Click) && _run.Pick(_at))
                 {
-                    _voice.Play(_run.WasRight ? _s.right : _s.wrong);
+                    _voice.Judge(_run.WasRight, _s.right, _s.wrong);
                     if (_run.Right >= _s.starRounds) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
                 }
             }

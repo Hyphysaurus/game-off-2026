@@ -38,7 +38,7 @@ namespace ShiftJam
         private int Kinds => blocks.Length / GuardRun.MostBlocks;
         private bool Playable => _s.on && _s.posts.Length > 0 && posts.Length == _s.posts.Length * PostCopies && Kinds >= 3 && bars.Length == GuardRun.MostBlocks && shots.Length == ShotCopies && bursts.Length == ShotCopies && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = GuardSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _on = new Transform[GuardRun.Wide * GuardRun.Deep]; _shotFor = new float[shots.Length]; _burstFor = new float[bursts.Length]; _used = new int[_s.posts.Length]; Away(); }
+        private void Awake() { _s = GuardSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _on = new Transform[GuardRun.Wide * GuardRun.Deep]; _shotFor = new float[shots.Length]; _burstFor = new float[bursts.Length]; _used = new int[_s.posts.Length]; Away(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -67,7 +67,7 @@ namespace ShiftJam
 
         private void Build()
         {
-            GuardRun.Event what = _used[_post] >= PostCopies && _run.Post[_at] < 0 ? GuardRun.Event.Wrong : _run.Build(_at, _post); if (what == GuardRun.Event.Wrong) { _voice.Bad(_s.wrong); return; } _voice.Play(_s.build);
+            GuardRun.Event what = _used[_post] >= PostCopies && _run.Post[_at] < 0 ? GuardRun.Event.Wrong : _run.Build(_at, _post); if (what == GuardRun.Event.Wrong) { _voice.At(cursor).Bad(_s.wrong); return; } _voice.At(cursor).Play(_s.build);
             if (what == GuardRun.Event.Built) { Transform t = posts[_post * PostCopies + _used[_post]++]; t.gameObject.SetActive(true); t.localPosition = Place(GuardRun.Cell(_at)); t.localRotation = Quaternion.Euler(0f, 180f, 0f); _on[_at] = t; } _on[_at].localScale = Vector3.one * (0.85f + 0.15f * _run.Level[_at]); Point(); Title();
         }
 

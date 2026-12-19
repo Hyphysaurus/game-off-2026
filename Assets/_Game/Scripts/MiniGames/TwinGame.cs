@@ -32,7 +32,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && tiles.Length == TwinRun.Tiles && bodies.Length == tiles.Length && faces.Length == tiles.Length && signs.Length >= TwinRun.Kinds && colours.Length >= TwinRun.Kinds && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = TwinSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) Lay(new TwinRun(_s, 4)); }
+        private void Awake() { _s = TwinSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) Lay(new TwinRun(_s, 4)); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -50,7 +50,7 @@ namespace ShiftJam
             {
                 case TwinRun.Event.Take: case TwinRun.Event.Drop: _voice.Play(_s.take); break;
                 case TwinRun.Event.Pair: _voice.Good(_s.pair); break;
-                case TwinRun.Event.Blocked: _voice.Bad(_s.wrong); break;
+                case TwinRun.Event.Blocked: _voice.At(cursor).Bad(_s.wrong); break;
                 case TwinRun.Event.Dealt: _voice.Play(_s.deal); break;
                 case TwinRun.Event.Won: case TwinRun.Event.Lost: Lay(_run); Finish(); return;
                 default: return;

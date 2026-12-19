@@ -43,7 +43,7 @@ namespace ShiftJam
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 at = transform.InverseTransformPoint(_player.transform.position); if (new Vector2(at.x, at.z).magnitude > _s.half * 2.2f) { Close(); return; }
             FruitRun.Event what = _run.Tick(Time.deltaTime, new Vector2(at.x, at.z));
-            if (what == FruitRun.Event.Caught) _voice.Good(_s.caught); else if (what == FruitRun.Event.Bomb) _voice.Play(_s.bomb); else if (what == FruitRun.Event.Dropped) _voice.Bad(_s.drop);
+            if (what == FruitRun.Event.Caught) _voice.Good(_s.caught); else if (what == FruitRun.Event.Bomb) _voice.Bad(_s.bomb); else if (what == FruitRun.Event.Dropped) _voice.Bad(_s.drop);
             if (_run.Points != _told) { _told = _run.Points; if (_told >= _s.starPoints) Objectives.AwardStar(_s.star); _hud.Show(string.Format(_s.title, _told), _s.keys); }
             _hud.Seconds(Mathf.CeilToInt(_run.Left), "{0}"); Show();
             if (_run.Over) Finish();

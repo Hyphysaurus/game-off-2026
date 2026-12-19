@@ -33,7 +33,7 @@ namespace ShiftJam
 
         private bool Playable { get { if (!_s.on || _s.drops.Length == 0 || pots.Length != _s.paints.Length || (NetSession.InParty && !_s.online)) return false; foreach (int n in _s.drops) if (n < 1 || n > drops.Length) return false; return true; } }
 
-        private void Awake() { _s = MixSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _block = new MaterialPropertyBlock(); _order = new int[drops.Length]; cursor.gameObject.SetActive(false); if (Playable) Show(new MixRun(_s, 3)); }
+        private void Awake() { _s = MixSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _block = new MaterialPropertyBlock(); _order = new int[drops.Length]; cursor.gameObject.SetActive(false); if (Playable) Show(new MixRun(_s, 3)); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -52,9 +52,9 @@ namespace ShiftJam
             switch (what)
             {
                 case MixRun.Event.None: return;
-                case MixRun.Event.Drop: _voice.Play(_s.drop); break;
-                case MixRun.Event.Wrong: _voice.Bad(_s.wrong); break;
-                case MixRun.Event.Emptied: _voice.Play(_s.empty); break;
+                case MixRun.Event.Drop: _voice.At(cursor).Play(_s.drop); break;
+                case MixRun.Event.Wrong: _voice.At(cursor).Bad(_s.wrong); break;
+                case MixRun.Event.Emptied: _voice.At(cursor).Play(_s.empty); break;
                 case MixRun.Event.Round: _voice.Good(_s.round); break;
                 case MixRun.Event.Won: case MixRun.Event.Lost: Finish(); return;
             }

@@ -30,7 +30,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && marbles.Length == 32 && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = PegSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _high = marbles.Length > 0 ? marbles[0].localPosition.y : 0f; _on = new int[PegRun.Cells]; if (marbles.Length == 32) Lay(); cursor.gameObject.SetActive(false); }
+        private void Awake() { _s = PegSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _high = marbles.Length > 0 ? marbles[0].localPosition.y : 0f; _on = new int[PegRun.Cells]; if (marbles.Length == 32) Lay(); cursor.gameObject.SetActive(false); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -53,11 +53,11 @@ namespace ShiftJam
             if (_held >= 0)
             {
                 int way = k.Step.x != 0 ? k.Step.x : k.Step.y * PegRun.Side; if (k.Click && pointed >= 0) { if (pointed == _held) way = 0; else foreach (int w in PegRun.Ways) if (_held + w * 2 == pointed) way = w; }
-                if (way != 0) { if (_run.Can(_held, way)) Jump(way); else _voice.Play(_s.refused); } else if (k.Confirm || k.Click) { _held = -1; Place(_at, 0f); _voice.Play(_s.lift); Title(); }
+                if (way != 0) { if (_run.Can(_held, way)) Jump(way); else _voice.Play(_s.refused); } else if (k.Confirm || k.Click) { _held = -1; Place(_at, 0f); _voice.At(cursor).Play(_s.lift); Title(); }
                 return;
             }
             Step(k.Step); if (pointed >= 0) _at = pointed; cursor.localPosition = Square(_at, cursor.localPosition.y); if (!k.Confirm && !(k.Click && pointed >= 0)) return;
-            bool can = false; foreach (int w in PegRun.Ways) can |= _run.Can(_at, w); if (!can) { _voice.Play(_s.refused); return; } _held = _at; Place(_at, step * 0.7f); _voice.Play(_s.lift); Title();
+            bool can = false; foreach (int w in PegRun.Ways) can |= _run.Can(_at, w); if (!can) { _voice.Play(_s.refused); return; } _held = _at; Place(_at, step * 0.7f); _voice.At(cursor).Play(_s.lift); Title();
         }
 
         /// <summary>One hole on; over a missing corner it stays where it is.</summary>
@@ -81,7 +81,7 @@ namespace ShiftJam
         {
             if (_held >= 0) { _held = -1; Place(_at, 0f); Title(); return; } if (!_run.Back(out PegRun.Jump j)) { _voice.Play(_s.refused); return; }
             _told = false; _on[j.From] = _on[j.To]; _on[j.To] = -1; for (int i = 0; i < marbles.Length; i++) if (!marbles[i].gameObject.activeSelf) { _on[j.Over] = i; marbles[i].gameObject.SetActive(true); break; }
-            Place(j.From, 0f); Place(j.Over, 0f); _at = j.From; cursor.localPosition = Square(_at, cursor.localPosition.y); _voice.Play(_s.lift); Title();
+            Place(j.From, 0f); Place(j.Over, 0f); _at = j.From; cursor.localPosition = Square(_at, cursor.localPosition.y); _voice.At(cursor).Play(_s.lift); Title();
         }
 
         private void Lay() { _run = new PegRun(); _told = false; _held = _flies = _gone = -1; for (int i = 0, n = 0; i < _on.Length; i++) { _on[i] = _run.Full(i) ? n++ : -1; if (_on[i] >= 0) { marbles[_on[i]].gameObject.SetActive(true); Place(i, 0f); } } }

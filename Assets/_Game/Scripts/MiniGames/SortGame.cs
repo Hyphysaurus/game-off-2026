@@ -62,7 +62,7 @@ namespace ShiftJam
             if (what == SortRun.Event.Swap) { _voice.Bad(_s.swapped); if (session.User != null) Toasts.ShowFor(session.User, _s.swap); return; }
             // the front piece flies off, the spare one comes on at the back
             if (_flies >= 0) Away(); _flies = _at[0]; _from = pieces[_flies].position; _to = what == SortRun.Event.Late ? _from - front.up * 2f : boxes[box].position + boxes[box].up * 1.2f; _fly = 0f; for (int i = 1; i < _at.Length; i++) _at[i - 1] = _at[i]; _at[_at.Length - 1] = _spare; _spare = _flies; pieces[_at[_at.Length - 1]].position = back.position; Dress();
-            _voice.Judge(what == SortRun.Event.Right, _s.right, _s.wrong); if (_run.Sorted == _s.starPieces && what == SortRun.Event.Right && !Objectives.HasStar(_s.star)) { Objectives.AwardStar(_s.star); _voice.End(true, _s.win, _s.win); } Title(); if (_run.Over) Finish();
+            _voice.At(front).Judge(what == SortRun.Event.Right, _s.right, _s.wrong); if (_run.Sorted == _s.starPieces && what == SortRun.Event.Right && !Objectives.HasStar(_s.star)) { Objectives.AwardStar(_s.star); _voice.End(true, _s.win, _s.win); } Title(); if (_run.Over) Finish();
         }
 
         private void Begin() { _run = new SortRun(_s, System.Environment.TickCount); _told = false; _last = -2; if (_flies >= 0) Away(); Dress(); Show(true); Title(); }

@@ -54,7 +54,7 @@ namespace ShiftJam
             if (_finished) { if (k.Confirm) { _boards = 0; Board(); } return; }
             if (k.Confirm) { if (_run.Now == DominoRun.Phase.Ready) _run.Begin(); else if (_run.Now == DominoRun.Phase.Laying) _run.Drop(); }
             int what = _run.Tick(Time.deltaTime, k.Stick.x);
-            if (what > 0) { _voice.Play(what == 2 ? _s.pass : _s.lay); Title(); }
+            if (what > 0) { _voice.At(what == 2 ? null : head).Play(what == 2 ? _s.pass : _s.lay); Title(); }
             Show();
             if (_run.Now != DominoRun.Phase.Over) return;
             if (_run.Won)

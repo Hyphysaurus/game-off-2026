@@ -55,7 +55,7 @@ namespace ShiftJam
             Dots(!_flying);
             if (!_flying) { if (k.Confirm) Fire(); return; }
             _since += Time.deltaTime; int standing = forts[_fort].Standing(_s);
-            if (standing < _standing) { _standing = standing; _voice.Play(_s.down); Title(); }
+            if (standing < _standing) { _standing = standing; _voice.Good(_s.down); Title(); }
             if (standing > 0 && (_since < 1f || (_since < _s.wait && !forts[_fort].Still()))) return;
             if (standing > 0 && _shots < _s.balls) { _flying = false; return; }
             if (standing == 0 && _since < 1.2f) return;

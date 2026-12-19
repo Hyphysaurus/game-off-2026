@@ -34,7 +34,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && spots.Length == Across + FiveRun.Rows && dice.Length == FiveRun.Dice && kept.Length == FiveRun.Dice && rows.Length == FiveRun.Rows && _s.rows.Length == FiveRun.Rows && _s.fixedPoints.Length == 4 && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = FiveSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) { _run = new FiveRun(_s.fixedPoints, System.Environment.TickCount); Turn(true); Show(); } }
+        private void Awake() { _s = FiveSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) { _run = new FiveRun(_s.fixedPoints, System.Environment.TickCount); Turn(true); Show(); } }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -51,9 +51,9 @@ namespace ShiftJam
             int was = Spot(_at); if (k.Step != Vector2Int.zero) { _at.x = Mathf.Clamp(_at.x + k.Step.x * (_at.y > 0 ? Across / 2 : 1), 0, Across - 1); _at.y = Mathf.Clamp(_at.y - k.Step.y, 0, Down - 1); }
             bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int spot = Pointed(k.Pointer); on = spot >= 0; if (on) _at = spot < Across ? new Vector2Int(spot, 0) : new Vector2Int((spot - Across) % 2 * (Across / 2) + 1, 1 + (spot - Across) / 2); } if (was != Spot(_at)) Point();
             if (_rolls < 1f || !(k.Confirm || (k.Click && on))) return; int at = Spot(_at);
-            if (at < RollAt) { if (_run.Keep(at)) { _voice.Play(_s.keep); Show(); } else _voice.Play(_s.refused); }
+            if (at < RollAt) { if (_run.Keep(at)) { _voice.At(cursor).Play(_s.keep); Show(); } else _voice.Play(_s.refused); }
             else if (at == RollAt) { if (_run.Roll()) { _voice.Play(_s.dice); Turn(false); Show(); Title(); } else _voice.Play(_s.refused); }
-            else if (_run.Write(at - Across)) { if (_run.Over) { Show(); Finish(); } else { _voice.Play(_s.write); Turn(false); Show(); Title(); _at = Vector2Int.zero; Point(); } } else _voice.Play(_s.refused);
+            else if (_run.Write(at - Across)) { if (_run.Over) { Show(); Finish(); } else { _voice.At(cursor).Play(_s.write); Turn(false); Show(); Title(); _at = Vector2Int.zero; Point(); } } else _voice.Play(_s.refused);
         }
 
         /// <summary>The dice and the button lie in the first row, the sheet below in two columns.</summary>

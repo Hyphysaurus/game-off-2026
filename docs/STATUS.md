@@ -1,4 +1,9 @@
 # STATUS — Shift Jam
+## 19 Dec 2026 08:37 — Juice and feel, second pass (D-0547, branch `post-jam`). LANDED headless, COMMITTED locally, not pushed
+- Pieces squash, pop or shiver with a puff where it happens; board cursors glide and tick; hits, goals and cleared boards that were only a sound now count for streaks and confetti; doors settle and rattle; fairground flags and balloon move.
+- **HIS TEST, in this order:** stone skipping (220, 326) and raft race (360, 285) for the splashes · bell duel (750, 115) and can throw (715, 34) · any board game, for the cursor's glide and tick · the hall doors at both sizes.
+- **Too much or too little?** `Resources/MiniGameJuice.asset`: `tapSize`, `sparkleSize`, `puffSize`, `splashSize`, `cursorSpeed`, and `step` for the tick's loudness. `on` switches all of it off.
+
 ## 19 Dec 2026 07:00 — F1 writes a note to Claude (D-0546, branch `post-jam`). COMMITTED locally, not pushed
 - F1 = picture + note, Enter sends, Esc drops it. F3 = the readout (was F1). Then `/devnotes` in Claude Code fixes the waiting notes, one commit each.
 - Checked in play: F1 opens it, time stops, the controls are off. Typing, saving and closing were not reached (details in D-0546).

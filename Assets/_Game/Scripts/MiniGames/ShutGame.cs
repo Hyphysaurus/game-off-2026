@@ -46,7 +46,7 @@ namespace ShiftJam
             if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.Rolls) { if (k.Confirm) Roll(); return; }
             if (k.Step.x != 0) Go(k.Step.x); if (!k.Confirm) return;
-            if (!_run.Pick(_at)) { _voice.Play(_s.no); return; } _voice.Play(_s.flip); if (_run.Over) Finish(); else Title();
+            if (!_run.Pick(_at)) { _voice.Play(_s.no); return; } _voice.At(pointer).Play(_s.flip); if (_run.Over) Finish(); else Title();
         }
 
         private void Begin() { _run = new ShutRun(System.Environment.TickCount); _told = false; _roll = 1f; _at = 0; Title(); }

@@ -33,7 +33,7 @@ namespace ShiftJam
 
         private void Awake()
         {
-            _s = PipeSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (!Playable) return;
+            _s = PipeSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (!Playable) return;
             _pipes = new MeshRenderer[pieces.Length, 5]; _angle = new float[pieces.Length]; for (int i = 0; i < pieces.Length; i++) for (int k = 0; k < 5; k++) _pipes[i, k] = pieces[i].GetChild(k).GetComponent<MeshRenderer>(); Fresh();
         }
         private void OnEnable() { session.Ended += Stop; }
@@ -51,7 +51,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) { Fresh(); cursor.gameObject.SetActive(true); Title(); } return; }
             int was = _at; _at = Mathf.Clamp(_at % PipeRun.Side + k.Step.x, 0, PipeRun.Side - 1) + Mathf.Clamp(_at / PipeRun.Side + k.Step.y, 0, PipeRun.Side - 1) * PipeRun.Side;
             bool on = true; if (k.HasPointer && (k.PointerMoved || k.Click)) { int cell = Pointed(k.Pointer); on = cell >= 0; if (on) _at = cell; } if (was != _at) Point();
-            int by = k.Alt ? -1 : k.Confirm || (k.Click && on) ? 1 : 0; if (by == 0) return; int had = _run.Watered; _run.Turn(_at, by); Show(); if (_run.Won) Finish(); else { _voice.Play(_run.Watered > had ? _s.flower : _s.turn); Title(); }
+            int by = k.Alt ? -1 : k.Confirm || (k.Click && on) ? 1 : 0; if (by == 0) return; int had = _run.Watered; _run.Turn(_at, by); Show(); if (_run.Won) Finish(); else { if (_run.Watered > had) _voice.At(cursor).Good(_s.flower); else _voice.At(cursor).Play(_s.turn); Title(); }
         }
 
         private void Point() => cursor.localPosition = new Vector3(_at % PipeRun.Side * step, cursor.localPosition.y, _at / PipeRun.Side * step);

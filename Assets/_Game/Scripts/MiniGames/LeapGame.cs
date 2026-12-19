@@ -48,7 +48,7 @@ namespace ShiftJam
             LeapRun.Event what = _run.Tick(Time.deltaTime, p); Hang(_run, false); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Seconds)), "{0}");
             switch (what)
             {
-                case LeapRun.Event.Pop: _voice.Good(_s.pop, 1f, 1f + 0.02f * _run.Popped); balloons[_run.Last].localScale = Vector3.zero; Title(); break;
+                case LeapRun.Event.Pop: _voice.At(balloons[_run.Last]).Good(_s.pop, 1f, 1f + 0.02f * _run.Popped); balloons[_run.Last].localScale = Vector3.zero; Title(); break;
                 case LeapRun.Event.Spike: _voice.Bad(_s.spike); _motor.Knock((p - _run.Spike).normalized * 5f); break;
                 case LeapRun.Event.Won: case LeapRun.Event.Lost: Finish(); break;
             }

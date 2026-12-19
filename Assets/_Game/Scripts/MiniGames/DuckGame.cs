@@ -45,7 +45,7 @@ namespace ShiftJam
             DuckRun.Event what = _run.Tick(Time.deltaTime, new Vector2(p.x, p.z), p.y > jumpOver); Show(false); _hud.Seconds(Mathf.CeilToInt(Mathf.Max(0f, _run.Left)), "{0}");
             switch (what)
             {
-                case DuckRun.Event.Join: _voice.Play(_s.join); Words(); break;
+                case DuckRun.Event.Join: _voice.Good(_s.join); Words(); break;
                 case DuckRun.Event.Broke: _voice.Bad(_s.broken); Toasts.ShowFor(_player, string.Format(_s.broke, _run.Ran)); Words(); break;
                 case DuckRun.Event.Won: case DuckRun.Event.Lost: Finish(); break;
             }

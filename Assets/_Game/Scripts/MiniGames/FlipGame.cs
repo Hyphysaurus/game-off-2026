@@ -34,7 +34,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && discs.Length == FlipRun.Cells && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = FlipSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _flip = new float[discs.Length]; _high = discs.Length > 0 ? discs[0].transform.localPosition.y : 0f; _run = new FlipRun(); Show(); Marks(); }
+        private void Awake() { _s = FlipSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _flip = new float[discs.Length]; _high = discs.Length > 0 ? discs[0].transform.localPosition.y : 0f; _run = new FlipRun(); Show(); Marks(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -71,7 +71,7 @@ namespace ShiftJam
 
         private void Play(int cell)
         {
-            int side = _run.Turn; if (!_run.Play(cell)) return; _voice.Play(_s.put);
+            int side = _run.Turn; if (!_run.Play(cell)) return; _voice.At(discs[cell].transform).Play(_s.put);
             discs[cell].gameObject.SetActive(true); discs[cell].sharedMaterial = side == Me ? black : white; _flip[cell] = 0f;
             foreach (int t in _run.Turned) _flip[t] = 1f + 0.35f * Mathf.Max(Mathf.Abs(t % FlipRun.Side - cell % FlipRun.Side), Mathf.Abs(t / FlipRun.Side - cell / FlipRun.Side));   // those farther off a little later
             _busy = side == Me ? _s.thinkSeconds + _s.flipSeconds : _s.flipSeconds; _told = false;

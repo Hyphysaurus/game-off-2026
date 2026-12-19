@@ -35,7 +35,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && white.Length == MillRun.Stones && black.Length == MillRun.Stones && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = MillSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); chosen.gameObject.SetActive(false); if (Playable) Lay(); }
+        private void Awake() { _s = MillSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); chosen.gameObject.SetActive(false); if (Playable) Lay(); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();

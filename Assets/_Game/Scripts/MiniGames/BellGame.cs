@@ -49,9 +49,9 @@ namespace ShiftJam
             {
                 case BellRun.Event.Ready: _voice.Play(_s.ready); Rival(_run.Beaten); Title(); break;
                 case BellRun.Event.Trick: _voice.Play(_s.trick); break;
-                case BellRun.Event.First: Ring(_s.bell); Say(string.Format(_s.first, Ms(_run.Took), Ms(_s.rivals[_run.Beaten - 1]))); break;
-                case BellRun.Event.Late: Ring(_s.beaten); Say(string.Format(_s.late, Ms(_run.Rival))); break;
-                case BellRun.Event.Early: Ring(_s.beaten); Say(_s.early); break;
+                case BellRun.Event.First: Ring(true, _s.bell); Say(string.Format(_s.first, Ms(_run.Took), Ms(_s.rivals[_run.Beaten - 1]))); break;
+                case BellRun.Event.Late: Ring(false, _s.beaten); Say(string.Format(_s.late, Ms(_run.Rival))); break;
+                case BellRun.Event.Early: Ring(false, _s.beaten); Say(_s.early); break;
                 case BellRun.Event.Won: case BellRun.Event.Lost: Finish(); break;
             }
         }
@@ -59,7 +59,7 @@ namespace ShiftJam
         private static int Ms(float seconds) => Mathf.RoundToInt(seconds * 1000f);
         private void Begin() { _run = new BellRun(_s, System.Environment.TickCount); _told = false; _ring = 9f; bell.localRotation = Quaternion.identity; Home(); Rival(0); Title(); }
         private void Rival(int n) { n = Mathf.Min(n, rivals.Length - 1); if (_shown == n) return; _shown = n; for (int i = 0; i < rivals.Length; i++) rivals[i].gameObject.SetActive(i == n); }
-        private void Ring(CourseSounds.Cue cue) { _voice.Play(cue); _ring = 0f; }
+        private void Ring(bool good, CourseSounds.Cue cue) { _voice.At(bell).Judge(good, cue, cue); _ring = 0f; }
         private void Home() { mine.localPosition = _mineHome; foreach (Transform r in rivals) r.localPosition = _rivalHome; }
         /// <summary>Whoever was first jumps to the bell and back.</summary>
         private void Lunge() { if (_run == null || _run.Last == 0) { Home(); return; } float go = Mathf.Clamp01(1f - Mathf.Abs(_ring - 0.12f) / (_ring < 0.12f ? 0.12f : 0.5f)); bool me = _run.Last > 0; Vector3 home = me ? _mineHome : _rivalHome, to = home * 0.45f; to.y = home.y + 0.9f; (me ? mine : rivals[_shown]).localPosition = Vector3.Lerp(home, to, go); }
@@ -68,7 +68,7 @@ namespace ShiftJam
 
         private void Finish()
         {
-            _told = true; bool won = _run.Won; Ring(won ? _s.win : _s.lose); lamp.sharedMaterial = lights[0]; if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("bell", 1000 - Ms(_run.Best)); }
+            _told = true; bool won = _run.Won; _voice.End(won, _s.win, _s.lose); _ring = 0f; lamp.sharedMaterial = lights[0]; if (won) { Objectives.AwardStar(_s.star); MiniGameScores.Keep("bell", 1000 - Ms(_run.Best)); }
             _hud.Show(won ? string.Format(_s.won, _run.Beaten, Ms(_run.Best)) : string.Format(_s.lost, _run.Beaten, _s.rivals.Length), _s.againKeys); PlayLog.Tell("bell duel: " + _run.Beaten + " beaten, best " + Ms(_run.Best) + " ms");
         }
         private void Stop() { _hud.Hide(); _run = null; _told = false; _ring = 9f; if (lamp == null || bell == null || mine == null) return; lamp.sharedMaterial = lights[0]; bell.localRotation = Quaternion.identity; Home(); }

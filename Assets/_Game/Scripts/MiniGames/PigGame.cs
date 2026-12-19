@@ -50,7 +50,7 @@ namespace ShiftJam
             if (_roll < 1f)
             {
                 _roll = Mathf.Min(1f, _roll + Time.deltaTime / _s.rollSeconds); float left = 1f - _roll; die.localPosition = _rest + Vector3.up * (Mathf.Abs(Mathf.Sin(_roll * Mathf.PI * 2f)) * 2.6f * left); die.localRotation = Quaternion.AngleAxis(left * left * 900f, new Vector3(1f, 0.4f, 0.7f).normalized) * Quaternion.Slerp(_from, _to, _roll);
-                if (_roll < 1f) return; if (_face == 1) { _voice.Bad(_s.bad); if (session.User != null) Toasts.ShowFor(session.User, _s.one); } _think = _s.thinks; Title(); return;
+                if (_roll < 1f) return; if (_face == 1) { _voice.At(die).Bad(_s.bad); if (session.User != null) Toasts.ShowFor(session.User, _s.one); } _think = _s.thinks; Title(); return;
             }
             if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.Turn == 0) { if (k.Confirm) Roll(); else if (k.Alt && _run.Pot > 0) Keep(); return; }
@@ -60,7 +60,7 @@ namespace ShiftJam
         private void Begin() { _run = new PigRun(_s, System.Environment.TickCount); _told = false; _roll = 1f; Title(); }
         private void Roll()
         {
-            _turn = _run.Turn; _was = _run.Pot; _face = _run.Roll(); _from = die.localRotation; _to = Quaternion.AngleAxis(Random.Range(-35f, 35f), Vector3.up) * Quaternion.FromToRotation(Faces[_face - 1], Vector3.up); _roll = 0f; _voice.Play(_s.roll);
+            _turn = _run.Turn; _was = _run.Pot; _face = _run.Roll(); _from = die.localRotation; _to = Quaternion.AngleAxis(Random.Range(-35f, 35f), Vector3.up) * Quaternion.FromToRotation(Faces[_face - 1], Vector3.up); _roll = 0f; _voice.At(die).Play(_s.roll);
         }
         private void Keep() { _run.Keep(); _voice.Play(_s.keep); _think = _s.thinks; if (_run.Over) Finish(); else Title(); }
         private void Title() => _hud.Show(string.Format(_s.title, _run.Points[0], _run.Points[1], _run.Pot), _run.Turn == 0 ? _s.keys : _s.others);

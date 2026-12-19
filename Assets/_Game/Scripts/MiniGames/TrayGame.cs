@@ -46,8 +46,8 @@ namespace ShiftJam
             {
                 case TrayRun.Event.Take: _voice.Play(_s.take); Lights(); break;
                 case TrayRun.Event.Gate: _voice.Good(_s.gate); Lights(); break;
-                case TrayRun.Event.Drop: _voice.Play(_s.drop); Toasts.ShowFor(_player, _s.fell); Lights(); break;
-                case TrayRun.Event.Load: _voice.Play(_s.load); Lights(); Title(); break;
+                case TrayRun.Event.Drop: _voice.Bad(_s.drop); Toasts.ShowFor(_player, _s.fell); Lights(); break;
+                case TrayRun.Event.Load: _voice.Good(_s.load); Lights(); Title(); break;
                 case TrayRun.Event.Won: case TrayRun.Event.Lost: Finish(); break;
             }
         }

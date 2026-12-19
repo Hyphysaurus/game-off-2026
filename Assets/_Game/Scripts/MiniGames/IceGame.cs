@@ -46,7 +46,7 @@ namespace ShiftJam
             if (_run.Done) { if (!_told) In(); else if ((_wait -= Time.deltaTime) <= 0f) Next(); return; }
             if (k.Alt) { if (_run.Slides > 0) { _run.Again(); figure.localPosition = Square(_run.At); _voice.Play(_s.again); Words(); } return; }
             Vector2Int way = k.Step.x != 0 ? new Vector2Int(k.Step.x, 0) : new Vector2Int(0, k.Step.y); if (way == Vector2Int.zero && k.Click && k.HasPointer) way = Pointed(k.Pointer);
-            if (way == Vector2Int.zero || !_run.Slide(way)) return; figure.localRotation = Quaternion.LookRotation(new Vector3(way.x, 0f, way.y)); _voice.Play(_s.slide); Words();
+            if (way == Vector2Int.zero || !_run.Slide(way)) return; figure.localRotation = Quaternion.LookRotation(new Vector3(way.x, 0f, way.y)); _voice.At(figure).Play(_s.slide); Words();
         }
 
         private Vector3 Square(Vector2Int at) => new Vector3(at.x * step, 0f, at.y * step);
@@ -67,7 +67,7 @@ namespace ShiftJam
 
         private void In()
         {
-            _told = true; _wait = 1.2f; figure.gameObject.SetActive(false); bool last = _board + 1 >= _s.boards.Length; _voice.Play(last ? _s.win : _s.board); MiniGameScores.Keep("ice", _board + 1); PlayLog.Tell("ice slide: board " + (_board + 1) + " with " + _run.Slides + " slides");
+            _told = true; _wait = 1.2f; figure.gameObject.SetActive(false); bool last = _board + 1 >= _s.boards.Length; _voice.Next(last, _s.win, _s.board); MiniGameScores.Keep("ice", _board + 1); PlayLog.Tell("ice slide: board " + (_board + 1) + " with " + _run.Slides + " slides");
             Toasts.ShowFor(session.User, last ? string.Format(_s.all, _s.boards.Length) : string.Format(_s.cleared, _run.Slides)); if (last) Objectives.AwardStar(_s.star);
         }
         private void Next() { _board = (_board + 1) % _s.boards.Length; Lay(); Words(); }

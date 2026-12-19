@@ -165,7 +165,7 @@ namespace ShiftJam
         {
             _finished = true;
             foreach (Transform s in _shells) s.gameObject.SetActive(false);
-            _voice.Play(_fight.Won ? _s.win : _s.lose);
+            _voice.End(_fight.Won, _s.win, _s.lose);
             _hud.Show(_fight.Won ? _s.won : _s.lost, _s.againKeys);
             if (_fight.Won) Objectives.AwardStar(_s.star);
             PlayLog.Tell("tanks: " + (_fight.Won ? "won" : "lost in wave " + (_fight.Wave + 1)));

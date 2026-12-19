@@ -57,9 +57,9 @@ namespace ShiftJam
             bool shoot = k.Confirm && _run.Waiting; if (shoot) _ready = false;   // the press that shoots does not lift the flippers
             PinRun.Heard what = _run.Tick(Time.deltaTime, left, right, shoot);
             if ((what & PinRun.Heard.Shot) != 0) _voice.Play(_s.shoot);
-            if ((what & PinRun.Heard.Bump) != 0) { _voice.Play(_s.bump); if (_run.Bumped >= 0) _blink[_run.Bumped] = 1f; }
-            if ((what & PinRun.Heard.All) != 0) _voice.Good(_s.done, 0.7f); else if ((what & PinRun.Heard.Target) != 0) _voice.Play(_s.hit);
-            if ((what & PinRun.Heard.Drained) != 0) _voice.Play(_s.drain);
+            if ((what & PinRun.Heard.Bump) != 0) { _voice.At(ball).Play(_s.bump); if (_run.Bumped >= 0) _blink[_run.Bumped] = 1f; }
+            if ((what & PinRun.Heard.All) != 0) _voice.Good(_s.done, 0.7f); else if ((what & PinRun.Heard.Target) != 0) _voice.At(ball).Play(_s.hit);
+            if ((what & PinRun.Heard.Drained) != 0) _voice.Bad(_s.drain);
             if (_run.Points >= _s.starPoints && _points < _s.starPoints) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
             Title(); Show(); if (_run.Over) Finish();
         }

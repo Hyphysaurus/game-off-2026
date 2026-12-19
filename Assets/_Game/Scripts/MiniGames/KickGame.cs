@@ -55,7 +55,7 @@ namespace ShiftJam
             KickRun.Phase was = _run.Now;
             if (!k.ConfirmHeld) _ready = true;   // the press that began the game does not kick
             if (_run.Tick(Time.deltaTime, k.Stick, k.ConfirmHeld && _ready)) Decided();
-            if (was == KickRun.Phase.Aim && _run.Now == KickRun.Phase.Flight) _voice.Play(_s.kick, 0.5f + 0.5f * _run.Strength);
+            if (was == KickRun.Phase.Aim && _run.Now == KickRun.Phase.Flight) _voice.At(ball).Play(_s.kick, 0.5f + 0.5f * _run.Strength);
             if (was == KickRun.Phase.After && _run.Now == KickRun.Phase.Over) { Finish(); return; }
             Show();
         }
@@ -66,7 +66,7 @@ namespace ShiftJam
 
         private void Decided()
         {
-            _voice.Play(_run.Last == KickRun.End.Goal ? _s.goalSound : _s.miss);
+            _voice.At(ball).Judge(_run.Last == KickRun.End.Goal, _s.goalSound, _s.miss);
             if (_run.Goals >= _s.starGoals) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
             if (session.User != null) Toasts.ShowFor(session.User, _run.Last == KickRun.End.Goal ? _s.scored : _run.Last == KickRun.End.Saved ? _s.saved : _s.wide);
             Title();

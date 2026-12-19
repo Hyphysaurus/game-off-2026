@@ -7289,3 +7289,16 @@
     The helper's claim, commit, ask and skip steps on a throwaway repo. **Not checked:** typing, saving, Esc, the controls coming back, the picture, the build check on a full build.
     With Unity behind other windows F1 did not open it in two runs (the picture waits for a drawn frame; probable cause, not proven).
   - Also fixed: the chess board logged an error each time a play ended (`BoardTable.Slide` moved pieces that were already gone).
+- **D-0547 (19 Dec 2026 08:37, branch `post-jam`) Juice and feel, second pass: the thing you touch answers** (his ask: "examine the newly built designs and apply the juice and feel pass").
+  Found: since D-0541 every game had sounds, a panel and a camera that react, but hardly anything in the world did; about 25 games played a hit, goal or cleared board
+  as a plain sound, so it had no streak and no panel, and some boards ended without confetti; board cursors jumped; nothing at the fairground moved. 75 game scripts changed.
+  - `voice.At(piece)` before a cue (60 games): the piece squashes (touch), pops (good) or shivers (wrong), with a star pop, gold stars or dust in front of it; `voice.Wet(piece)` splashes.
+    Solid pieces keep their shape, since somebody may stand on them. Games the player walks about in, and that name no piece, get it at the player's feet.
+  - `voice.Cursor(cursor)` (24 boards): the cursor glides and ticks. Rules, scores and timings of the games are untouched.
+  - Those plain sounds now count as good or wrong. New to it: hits and misses in can throw, goals, holes, cups, the bell duel, sea battle, tug of war, pop-up, light and mirrors, flowers.
+  - `HouseDoor`: swings past its place and settles; a toy that pushes it, or anyone on the wrong side, makes it rattle. Fairground flags and balloon move (`FX/GentleMotion`).
+  - All numbers and effects: `Resources/MiniGameJuice.asset` (the `on` switch is for all of it; cursor speed 0 = it jumps as before). Empty effects are filled by
+    Shift Jam > Mini Games > Fill The Feel. Effects are his packs' (Polygon Arsenal, Stylized Water 3) and the glider's landing puff.
+  - **Checked headless:** sizes spring back, also after two hits or when the game changes the size meanwhile; the cursor arrives; effects photographed from twelve games'
+    own cameras and resized twice from that (first too small and hidden in the piece, then too big for the raft race and the dress-up doll); Windows scripts compile.
+    **Not checked:** motion and sound in play, the web build's frame rate.

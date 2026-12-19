@@ -29,7 +29,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && _s.pegs.Length > 0 && pegs.Length == MirrorRun.Wide * MirrorRun.Rows && colours.Length >= MirrorRun.Colours && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = MirrorSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); cursor.gameObject.SetActive(false); if (Playable) Show(new MirrorRun(_s, 3), pegs, colours); }
+        private void Awake() { _s = MirrorSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); cursor.gameObject.SetActive(false); if (Playable) Show(new MirrorRun(_s, 3), pegs, colours); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -44,7 +44,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.Clear) { if ((_wait -= Time.deltaTime) > 0f) return; _run.Next(); if (_run.Won) { Finish(); return; } _voice.Good(_s.round); Show(); Title(); return; }
             bool on = true; if (k.Step != Vector2Int.zero) { _at += k.Step; _at.x = Mathf.Clamp(_at.x, MirrorRun.Half, MirrorRun.Wide - 1); _at.y = Mathf.Clamp(_at.y, 0, MirrorRun.Rows - 1); Show(); } if (k.HasPointer && (k.PointerMoved || k.Click)) { on = Pointed(k.Pointer, out Vector2Int p); if (on && p != _at) { _at = p; Show(); } }
-            MirrorRun.Event what = k.Confirm || (k.Click && on) ? _run.Step(_at.x, _at.y) : k.Alt ? _run.Put(_at.x, _at.y, 0) : MirrorRun.Event.None; if (what != MirrorRun.Event.None) { _voice.Play(_s.put); Show(); if (what == MirrorRun.Event.Clear) { _wait = _s.show; cursor.gameObject.SetActive(false); return; } }
+            MirrorRun.Event what = k.Confirm || (k.Click && on) ? _run.Step(_at.x, _at.y) : k.Alt ? _run.Put(_at.x, _at.y, 0) : MirrorRun.Event.None; if (what != MirrorRun.Event.None) { _voice.At(cursor).Play(_s.put); Show(); if (what == MirrorRun.Event.Clear) { _wait = _s.show; cursor.gameObject.SetActive(false); return; } }
             if (_run.Tick(Time.deltaTime) == MirrorRun.Event.Lost) Finish(); else _hud.Seconds(Mathf.CeilToInt(_run.Seconds), "{0}");
         }
 

@@ -48,7 +48,7 @@ namespace ShiftJam
             if (_run == null) return;
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy || (_player.transform.position - transform.position).magnitude > _far) { Close(); return; }
             bool caught = _run.Tick(Time.deltaTime, _player.transform.position); _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_run.Left)), "{0}");
-            if (caught && !_run.Won) { _voice.Good(_s.caught); Words(); } Show(caught); if (_run.Over) Finish();
+            if (caught && !_run.Won) { _voice.At(rabbit).Good(_s.caught); Words(); } Show(caught); if (_run.Over) Finish();
         }
 
         private void Show(bool atOnce)

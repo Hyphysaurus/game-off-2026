@@ -32,7 +32,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && matches.Length == DotRun.Lines && boxes.Length == DotRun.Boxes && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = DotSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _home = new Vector3[matches.Length]; for (int i = 0; i < matches.Length; i++) _home[i] = matches[i].localPosition; Clear(); cursor.gameObject.SetActive(false); }
+        private void Awake() { _s = DotSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); _home = new Vector3[matches.Length]; for (int i = 0; i < matches.Length; i++) _home[i] = matches[i].localPosition; Clear(); cursor.gameObject.SetActive(false); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -47,7 +47,7 @@ namespace ShiftJam
                 Interactor who = _asked; _asked = null;
                 if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) { if (_told) Clear(); Title(); if (!Objectives.HasStar(_s.star)) Toasts.ShowFor(who, _s.how); }
             }
-            if (_falls >= 0) { _high = Mathf.MoveTowards(_high, 0f, 14f * Time.deltaTime); matches[_falls].localPosition = _home[_falls] + Vector3.up * _high; if (_high > 0f) return; _falls = -1; _voice.Play(_s.lay); }
+            if (_falls >= 0) { _high = Mathf.MoveTowards(_high, 0f, 14f * Time.deltaTime); matches[_falls].localPosition = _home[_falls] + Vector3.up * _high; if (_high > 0f) return; Transform laid = matches[_falls]; _falls = -1; _voice.At(laid).Play(_s.lay); }
             if (!session.Active) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; }
             if (_told) { if (k.Confirm) { Clear(); Title(); } return; } if (_run.Over) { Finish(); return; }

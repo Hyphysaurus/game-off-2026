@@ -33,7 +33,7 @@ namespace ShiftJam
         private bool Playable => _s.on && corners.Length == 2 && ships.Length == _s.ships.Length * 2 && pegs.Length == SeaRun.Cells * 2 && (!NetSession.InParty || _s.online);
         private bool Over => _seas[0].Afloat == 0 || _seas[1].Afloat == 0;
 
-        private void Awake() { _s = SeaSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); if (Playable) New(); cursor.gameObject.SetActive(false); shell.gameObject.SetActive(false); }
+        private void Awake() { _s = SeaSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(cursor); if (Playable) New(); cursor.gameObject.SetActive(false); shell.gameObject.SetActive(false); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -72,7 +72,7 @@ namespace ShiftJam
         {
             int sea = _mine ? 1 : 0; float way = Mathf.Clamp01(1f - _busy / _s.shotSeconds); Vector3 from = Square(1 - sea, SeaRun.Side / 2) + corners[0].up * 0.5f;
             shell.position = Vector3.Lerp(from, Square(sea, _to), way) + corners[0].up * (Mathf.Sin(way * Mathf.PI) * 6f); if (_busy > 0f) return;
-            _flying = false; shell.gameObject.SetActive(false); int what = _seas[sea].Shoot(_to); Peg(sea, _to); _voice.Play(what == 2 ? _s.sinks : what == 1 ? _s.hit : _s.water);
+            _flying = false; shell.gameObject.SetActive(false); int what = _seas[sea].Shoot(_to); Peg(sea, _to); CourseSounds.Cue cue = what == 2 ? _s.sinks : _s.hit; if (what == 0) _voice.Wet(shell).Play(_s.water); else if (sea == 1) _voice.At(shell).Good(cue); else _voice.At(shell).Bad(cue);
             if (what == 2) { Ships(); if (session.User != null) Toasts.ShowFor(session.User, sea == 1 ? _s.sunk : _s.lostOne); }
             _mine = !_mine; _busy = Over ? 1f : _mine ? 0.15f : _s.thinkSeconds; if (!Over) Title();
         }

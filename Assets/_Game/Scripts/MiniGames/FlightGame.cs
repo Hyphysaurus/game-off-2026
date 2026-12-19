@@ -80,9 +80,9 @@ namespace ShiftJam
             _run.Tick(Time.deltaTime, k.Stick, k.ConfirmHeld);
             Pose(k.Stick); Spin(1f); Sound(0.8f + 0.35f * Mathf.Clamp01(_run.Speed.magnitude / _s.speed));
             _hud.Seconds(Mathf.FloorToInt(_run.Seconds), "{0}");
-            if (_run.Bump > 0f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.2f; _voice.Bad(_s.bump, Mathf.Clamp01(_run.Bump / 25f)); }
+            if (_run.Bump > 0f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.2f; _voice.At(body).Bad(_s.bump, Mathf.Clamp01(_run.Bump / 25f)); }
             if (_run.Next == was) return;
-            _voice.Play(_s.ring, 1f, 1f + 0.05f * _run.Next);
+            _voice.At(body).Good(_s.ring, 1f, 1f + 0.05f * _run.Next);
             Transform gone = rings[was];
             gone.DOScale(gone.localScale * 1.4f, 0.18f).SetLink(gone.gameObject).OnComplete(() => gone.gameObject.SetActive(false));
             if (_run.Done) Finish(); else { Light(); Title(); }

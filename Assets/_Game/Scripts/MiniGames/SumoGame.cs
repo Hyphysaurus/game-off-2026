@@ -43,9 +43,9 @@ namespace ShiftJam
             if (_player == null || _motor == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }
             Vector3 p = middle.InverseTransformPoint(_player.transform.position); if (new Vector2(p.x, p.z).magnitude > SumoRun.Ring + 14f || Mathf.Abs(p.y) > 20f) { Close(); return; }
             SumoRun.Event what = _run.Tick(Time.deltaTime, new Vector2(p.x, p.z), out Vector2 knock); if (knock != Vector2.zero) _motor.Knock(middle.TransformDirection(new Vector3(knock.x, 0f, knock.y))); Show();
-            if (what == SumoRun.Event.None) return; if ((what & SumoRun.Event.Bump) != 0) _voice.Play(_s.bump); if ((what & SumoRun.Event.Gone) != 0) _voice.Play(_s.gone);
+            if (what == SumoRun.Event.None) return; if ((what & SumoRun.Event.Bump) != 0) _voice.Play(_s.bump); if ((what & SumoRun.Event.Gone) != 0) _voice.Good(_s.gone);
             if (_run.Over) { Finish(); return; }
-            if ((what & SumoRun.Event.Off) != 0) { _voice.Play(_s.fall); Toasts.ShowFor(_player, _s.off); Put(); Fresh(); Words(); }
+            if ((what & SumoRun.Event.Off) != 0) { _voice.Bad(_s.fall); Toasts.ShowFor(_player, _s.off); Put(); Fresh(); Words(); }
             else if ((what & SumoRun.Event.Round) != 0) { Toasts.ShowFor(_player, string.Format(_s.round, _run.Round + 1)); Put(); Fresh(); Words(); }
         }
 

@@ -135,6 +135,7 @@ namespace ShiftJam
                 {
                     case "help":
                         Say("tp list | tp <n> | tp <name> | tp <x> <y> <z>   next / prev (PgDn/PgUp): checkpoints in order");
+                        Say("game (the next mini game) | game prev | game list | game <n> | game <part of its name>: stand at a mini game, at your size now");
                         Say("toy | kid | shift (F8)   fly (F6, WASD + Space/Ctrl, Shift fast)   god (F7: no fall rule)   respawn (F5)   reload");
                         Say("shots (F9): flips between foam darts (fly, fall, stick) and instant shots (land at once on what is under the dot)");
                         Say("time <scale>   tune <MovementSettings field> [value] (no value = read; edits the ASSET in the editor)");
@@ -182,6 +183,7 @@ namespace ShiftJam
                     case "next": case "prev": StepCheckpoint(cmd == "next" ? 1 : -1); break;
                     case "tp": Teleport(a); break;
                     case "tune": Tune(a); break;
+                    case "game": case "games": ToGame(a); break;   // D-0446
                     case "warps":   // D-0393: raise every warp flag in this scene, to try the map's travel without the walk
                         Say("warp flags raised: " + WarpPoint.RaiseAll() + " (of " + WarpPoint.All.Count + " here)");
                         break;
@@ -261,6 +263,25 @@ namespace ShiftJam
             var rs = go.GetComponentsInChildren<Renderer>(); Vector3 p = go.transform.position;
             if (rs.Length > 0) { Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); p = new Vector3(b.center.x, b.max.y + 0.5f, b.center.z); }
             Go(p, _player.transform.rotation, go.name);
+        }
+
+        private int _gameIndex = -1;
+        /// <summary>D-0446: stands the player at a mini game, facing it, where E reaches it.</summary>
+        private void ToGame(string[] a)
+        {
+            var games = GameStops.All(); if (games.Count == 0) { Say("no mini games in this scene"); return; }
+            string what = a.Length < 2 ? "next" : string.Join(" ", a.Skip(1)).ToLowerInvariant();
+            if (what == "list") { for (int i = 0; i < games.Count; i++) Say(i + "  " + GameStops.Name(games[i])); return; }
+            int at;
+            if (what == "next" || what == "prev") at = _gameIndex < 0 && what == "prev" ? games.Count - 1 : _gameIndex + (what == "next" ? 1 : -1);
+            else if (!int.TryParse(what, out at)) at = games.FindIndex(g => GameStops.Name(g).ToLowerInvariant().Contains(what));
+            if (at < 0 && what != "prev") { Say("no mini game called " + what + " (game list)"); return; }
+            _gameIndex = (at % games.Count + games.Count) % games.Count; Component game = games[_gameIndex];
+            string name = _gameIndex + " " + GameStops.Name(game);
+            if (!GameStops.Stand(game, _shifter.Size, _shifter.Scale, _player.transform, out Vector3 p, out Quaternion r)) { Say(name + ": no room to stand there at this size (F8 changes it)"); return; }
+            Go(p, r, name);
+            IInteractable use = game.GetComponent<IInteractable>();
+            if (use != null && string.IsNullOrEmpty(use.PromptFor(_interactor))) Say("it has nothing for this size (F8 changes it), or it is switched off");
         }
 
         private void Go(Vector3 p, Quaternion r, string what)

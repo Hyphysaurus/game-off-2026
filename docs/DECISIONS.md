@@ -6756,3 +6756,9 @@
   room; under 55 seconds wins the star. It bumps off the room's real colliders. The flight is `MiniGames/FlightRun`.
   **Checked headless, in the real room:** every ring hangs in clear air in sight of the one before; robot pilots get through
   all 12 in 35 to 45 seconds. Settings `Resources/FlightSettings`.
+
+- **D-0438 (18 Dec 2026 16:22, branch `post-jam`) A code safe downstairs** (star `code-safe`). At (440, -190), both sizes: E before
+  it, then its own buttons (keys, mouse or pad). Four different digits, nine tries; the screen on top keeps every try with how
+  many digits are in place and how many are elsewhere. Walking away keeps the tries. It is its own copy of the pack's safe: the
+  playroom's safe is a puzzle piece and was not touched. Rules: `MiniGames/SafeRun`. Settings `Resources/SafeSettings`.
+  **Checked headless:** a robot that reasons opens 200 of 200 in 5.6 tries on average, one that guesses opens 0 of 200.

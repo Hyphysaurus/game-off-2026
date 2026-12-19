@@ -424,6 +424,10 @@ MonoBehaviour:
     title: Helicopter rings
     room: Living Room
     doneWhen: []
+  - id: code-safe
+    title: Code safe
+    room: Living Room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

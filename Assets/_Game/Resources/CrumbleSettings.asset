@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab3b96e3c27d2af4893b5bd9b454e795, type: 3}
+  m_Name: CrumbleSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.CrumbleSettings
+  on: 1
+  online: 0
+  star: crumbling-floor
+  starSeconds: 40
+  holds: 1.1
+  back: 8
+  others: {x: 1.2, y: 0.4}
+  warning: 1.6
+  ready: 2
+  prompt: Up onto the crumbling floor
+  title: Stay up
+  keys: A tile drops soon after you step on it. {0} seconds win a star.
+  won: '{0} seconds. You stayed up.'
+  lost: '{0} seconds. {1} win a star.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  drop:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.35
+    pitchSpread: 0.05
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

@@ -628,6 +628,14 @@ MonoBehaviour:
     title: Lost mascots
     room: Playroom
     doneWhen: []
+  - id: crumbling-floor
+    title: Crumbling floor
+    room: Downstairs
+    doneWhen: []
+  - id: odd-ball
+    title: Odd ball
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

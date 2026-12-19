@@ -7052,3 +7052,11 @@
   cactus (670, -132), other robot (673, -192). Garden: green bird (377, 256). Settings `Resources/MascotSettings`. **Checked headless:**
   each place is reached by the landers' walk search for a toy's step; not checked whether a life-size player can reach into each.
   The titles of the game books and who is it? are one line now (the score panel has room for one).
+
+- **D-0494 (18 Dec 2026 20:22, branch `post-jam`) Crumbling floor in the kitchen** (star `crumbling-floor`), toy size, at (545, -92): 49 tiles on
+  posts; one drops 1.1 s after it is stepped on and is back after 8 s, and others crack by themselves, more and more often. Stay up
+  40 s. Settings `Resources/CrumbleSettings`. **Checked headless (100 games each):** watching the floor at a sprint 84, walking 75,
+  moving on late 31, running anywhere or standing still 0.
+- **D-0495 (18 Dec 2026 20:22, branch `post-jam`) Odd ball in the living room** (star `odd-ball`), either size, at (295, -98): nine balls, one heavier
+  or lighter, a pair of scales, two weighings, then point at it; three sets in a row win. Settings `Resources/WeighSettings`.
+  **Checked headless (300 games each):** weighing in threes 300, in fours 51, in twos 135, pointing at any 0.

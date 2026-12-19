@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3154890d215ad854989a63a7a9ca86ce, type: 3}
+  m_Name: TypeSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.TypeSettings
+  on: 1
+  online: 0
+  star: keyboard-run
+  words:
+  - TOY
+  - BOX
+  - CAR
+  - BALL
+  - STAR
+  - GAME
+  - SHIFT
+  - TRAIN
+  - ROBOT
+  - CASTLE
+  - MARBLE
+  - PUZZLE
+  each: 5
+  seconds: 70
+  helpAfter: 2.5
+  jump: 0.55
+  sinks: 0.3
+  prompt: Type with your feet
+  press: Press this key
+  title: '{0}   next: {1}'
+  keys: Jump onto the key, or press <color=#8FE3FF>E</color> on it.  Word {0} of
+    {1}
+  won: All {0} words, with {1} seconds left.
+  late: '{0} of {1} words. All of them in {2} seconds win a star.'
+  key:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.6
+    pitchSpread: 0.06
+  wrong:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  word:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

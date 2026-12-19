@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a207e5cadf76fc840a85ad5a6e9605bf, type: 3}
+  m_Name: SneakSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SneakSettings
+  on: 1
+  online: 0
+  star: night-watch
+  length: 13.5
+  narrow: 13
+  swing: 46
+  swings:
+  - 5.5
+  - 7
+  - 6
+  seenAfter: 0.22
+  reach: 1.5
+  prompt: Fetch the marbles
+  title: 'Marbles: {0} of {1}'
+  keys: Stay out of the light. The blocks hide you.
+  back: 'All of them: now back to the pad.'
+  seen: Seen. The marbles roll back.
+  won: All of them, seen {0} times.
+  clean: All of them, and not seen once.
+  take:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0.04
+  caught:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

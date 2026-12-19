@@ -6985,3 +6985,13 @@
   1324 parts, 220 are drawn from the middle of the bedroom, 262 hallway, 353 playroom, 593 living room, 704 kitchen, 283
   garden. Frame time was not measured. To look at while playing: games popping in at the far end of the garden.
 - **Held press (18 Dec 2026 19:18):** in the penalty kicks and shuffleboard, the press that starts another round no longer begins a shot.
+
+- **D-0480 (18 Dec 2026 19:30, branch `post-jam`) Keyboard run in the front hall** (star `keyboard-run`), toy size, at (91, 35): type five
+  words in 70 s by jumping onto the keys of the pack's keyboard (35 long at its own size), or with E on a key. The key looked
+  for lights up after 2.5 s. Word list and numbers: `Resources/TypeSettings`. **Checked headless (100 games each):** someone who
+  knows the keys always wins, waiting for the light 7, any key 0. Coming down on a key is told from the toy's height, which
+  only play can show: look whether every jump counts.
+- **D-0481 (18 Dec 2026 19:30, branch `post-jam`) Night watch in the bedroom** (star `night-watch`), toy size, pad at (-50, -109): fetch three
+  marbles from between three swinging flashlights; alphabet blocks throw shadows to hide in; seen once and the marbles roll
+  back. Rules and beams `MiniGames/SneakRun`, settings `Resources/SneakSettings`. **Checked headless:** a way through unseen
+  exists at every one of 40 starting moments, only walking; walking straight through works 13 of 200 times, sprinting 20.

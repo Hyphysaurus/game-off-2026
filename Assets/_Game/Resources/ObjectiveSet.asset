@@ -576,6 +576,14 @@ MonoBehaviour:
     title: Keep it up
     room: Garden
     doneWhen: []
+  - id: keyboard-run
+    title: Keyboard run
+    room: Downstairs
+    doneWhen: []
+  - id: night-watch
+    title: Night watch
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

@@ -227,7 +227,11 @@ namespace ShiftJam
             Physics.SyncTransforms();
             var taken = new List<Bounds>();
             foreach (GameObject g in Scene.GetRootGameObjects())
-                if (g.transform != Root && g.name.Contains("(D-04")) foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) taken.Add(r.bounds);
+                if (g.transform != Root && g.name.Contains("(D-04"))
+                {
+                    foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) taken.Add(r.bounds);
+                    foreach (Collider c in g.GetComponentsInChildren<Collider>()) if (c.isTrigger) taken.Add(c.bounds);   // where its E works
+                }
             bool Open(Vector3 p)
             {
                 for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)

@@ -19,7 +19,7 @@ namespace ShiftJam
             l.Cue(s, "hit", Sfx + "Toys/Wooden_Toy_Drop_v1.wav"); l.Cue(s, "wall", Sfx + "Toys/Wooden_Toy_Drop_v2.wav"); l.Cue(s, "goal", Sfx + "UI/UI_Confirm_v1.wav");
             l.Cue(s, "against", Sfx + "UI/Error_v2.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
             l.Star(s.star, "Puck table", "Living Room");
-            l.Root.position = l.Free(new Vector3(350f, -160f, -200f), new Vector2(s.half.x + 5f, s.half.y + 8f), 12f, 200f);
+            l.Root.position = l.Free(new Vector3(350f, -160f, -200f), new Vector2(s.half.x + 6.5f, s.half.y + 7.5f), 12f, 200f);
             Transform table = l.Child("Table", l.Root, l.Root.position + Vector3.up * High, Quaternion.identity);
             Material white = l.Paint("HockeyTop", new Color(0.9f, 0.94f, 0.97f), 0.75f), red = l.Paint("HockeyLine", new Color(0.9f, 0.3f, 0.3f), 0.5f);
             Material wood = AssetDatabase.LoadAssetAtPath<Material>(Art + "Block5.mat"), gold = AssetDatabase.LoadAssetAtPath<Material>(Art + "Block2.mat"), rose = AssetDatabase.LoadAssetAtPath<Material>(Art + "Block1.mat");

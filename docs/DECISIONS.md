@@ -6742,7 +6742,7 @@
   (471, -143). Toy: stand on a card, E turns it. Life size: sit over them. Eight pairs; at most 10 misses win the star.
   **Checked headless:** remembering five cards wins it in 266 games of 300, two cards in 38. Settings `Resources/PairsSettings`.
 
-- **D-0435 (18 Dec 2026 16:01, branch `post-jam`) Puck table downstairs** (star `puck-table`). At (364, -248), both sizes: first to five
+- **D-0435 (18 Dec 2026 16:01, branch `post-jam`) Puck table downstairs** (star `puck-table`). At (376, -124), both sizes: first to five
   against the house, mouse, keys or pad. A puck left lying for 6 seconds goes to the other side. The rules are
   `MiniGames/HockeyRun`. **Checked headless:** a quick robot wins 40 of 40, a slow one and an idle one lose them all; a game
   is 2 to 3 minutes. Settings `Resources/HockeySettings`.

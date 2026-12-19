@@ -18,7 +18,7 @@ namespace ShiftJam
             var l = new MiniGameLanding("Type");
             if (!l.Open("Keyboard Run (D-0480)")) return;
             var s = l.Settings<TypeSettings>(TypeSettings.ResourceName);
-            l.Cue(s, "key", Sfx + "UI/UI_Click_v1.wav"); l.Cue(s, "wrong", Sfx + "UI/Error_v3.wav"); l.Cue(s, "word", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
+            l.Cue(s, "key", Sfx + "Props/Keyboard_Click_v1.wav"); l.Cue(s, "wrong", Sfx + "UI/Error_v3.wav"); l.Cue(s, "word", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
             l.Star(s.star, "Keyboard run", "Downstairs");
             l.Root.position = l.Free(new Vector3(86f, -160f, 35f), new Vector2(19.5f, 8.5f), 14f, 90f); if (!l.Ok) { l.Finish(); return; } Vector3 o = l.Root.position;
 

@@ -41,7 +41,7 @@ MonoBehaviour:
   won: All {0} words, with {1} seconds left.
   late: '{0} of {1} words. All of them in {2} seconds win a star.'
   key:
-    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    clip: {fileID: 8300000, guid: 68c237a5a71d1d24b94e3fa4f66aeb46, type: 3}
     volume: 0.6
     pitchSpread: 0.06
   wrong:

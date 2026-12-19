@@ -16,7 +16,7 @@ namespace ShiftJam
         {
             var l = new MiniGameLanding("Book");
             if (!l.Open("Game Book (D-0484)")) return;
-            var s = l.Settings<BookSettings>(BookSettings.ResourceName); l.Cue(s, "turn", Sfx + "UI/UI_Click_v1.wav"); l.Cue(s, "mark", Sfx + "UI/UI_Confirm_v1.wav");
+            var s = l.Settings<BookSettings>(BookSettings.ResourceName); l.Cue(s, "turn", Sfx + "Props/Book_Page_Turn_v1.wav"); l.Cue(s, "mark", Sfx + "UI/UI_Confirm_v1.wav");
             Material glow = l.Glow("Assets/_Game/Art/MiniGames/BookBeam.mat"); glow.SetColor("_BaseColor", new Color(1f, 0.85f, 0.3f, 0.45f)); EditorUtility.SetDirty(glow);
             Material gold = l.Glow("Assets/_Game/Art/MiniGames/AimLight.mat");
             Transform mark = l.Child("Mark", l.Root, Vector3.zero, Quaternion.identity); GameObject beam = GameObject.CreatePrimitive(PrimitiveType.Cylinder); beam.name = "Beam"; Object.DestroyImmediate(beam.GetComponent<Collider>()); beam.transform.SetParent(mark, false); beam.transform.localPosition = Vector3.up * 35f; beam.transform.localScale = new Vector3(3f, 35f, 3f); var look = beam.GetComponent<MeshRenderer>(); look.sharedMaterial = glow; look.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; look.receiveShadows = false;

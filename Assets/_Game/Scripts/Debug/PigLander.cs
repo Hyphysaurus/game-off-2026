@@ -17,7 +17,7 @@ namespace ShiftJam
             var l = new MiniGameLanding("Pig");
             if (!l.Open("Push Your Luck (D-0485)")) return;
             var s = l.Settings<PigSettings>(PigSettings.ResourceName);
-            l.Cue(s, "roll", Sfx + "Toys/Chess_Drop_In_Box.wav"); l.Cue(s, "bad", Sfx + "UI/Error_v3.wav"); l.Cue(s, "keep", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
+            l.Cue(s, "roll", Sfx + "Toys/Dice_Roll.wav"); l.Cue(s, "bad", Sfx + "UI/Error_v3.wav"); l.Cue(s, "keep", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
             l.Star(s.star, "Push your luck", "Bedroom");
             l.Root.position = l.Free(new Vector3(-10f, 0f, 95f), new Vector2(7f, 6.5f), 14f, 200f); if (!l.Ok) { l.Finish(); return; } Vector3 o = l.Root.position;
 

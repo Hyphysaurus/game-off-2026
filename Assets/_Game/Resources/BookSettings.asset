@@ -28,7 +28,7 @@ MonoBehaviour:
     mark it  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
   marked: '{0} ({1}) has a beam of light over it.'
   turn:
-    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    clip: {fileID: 8300000, guid: 6b29f35331951234db3c7b2952b10eca, type: 3}
     volume: 0.4
     pitchSpread: 0.05
   mark:

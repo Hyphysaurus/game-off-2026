@@ -254,6 +254,12 @@ namespace ShiftJam
                 if (g.transform != Root && !g.name.Contains("(D-04"))
                     foreach (IInteractable other in g.GetComponentsInChildren<IInteractable>())
                         foreach (Collider c in ((Component)other).GetComponentsInChildren<Collider>()) if (c.bounds.min.y < wish.y + 10f && c.bounds.max.y > wish.y - 1f) taken.Add(c.bounds);
+            // nor inside something that is only drawn: the physics below would not notice it (a pedestal in the playroom)
+            foreach (MeshRenderer r in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                Bounds b = r.bounds; if (!r.enabled || b.size.magnitude > 160f || b.max.y < wish.y + 0.3f || b.min.y > wish.y + height || r.transform.root.name.Contains("(D-04") || r.GetComponentInParent<Collider>() != null || r.GetComponentInChildren<Collider>() != null) continue;
+                taken.Add(b);
+            }
             bool Open(Vector3 p)
             {
                 for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)

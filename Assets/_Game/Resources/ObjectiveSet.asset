@@ -612,6 +612,14 @@ MonoBehaviour:
     title: Balloon landing
     room: Downstairs
     doneWhen: []
+  - id: bull-ring
+    title: Bull ring
+    room: Downstairs
+    doneWhen: []
+  - id: sum-run
+    title: Sum run
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb7e5c02e02f404aab68b78df53d850, type: 3}
+  m_Name: BullSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BullSettings
+  on: 1
+  online: 0
+  star: bull-ring
+  charges: 10
+  lives: 3
+  aims: {x: 1.2, y: 0.6}
+  speed: {x: 15, y: 23}
+  turns: 56
+  dizzy: 1.1
+  wide: 1.15
+  prompt: Into the bull ring
+  title: 'Dodged: {0} of {1}   Lives: {2}'
+  keys: Let it run past you. Do not leave the ring.
+  hit: Caught
+  off: Out of the ring
+  won: All {0} dodged, with {1} lives left.
+  lost: '{0} of {1} dodged. All of them win a star.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  charge:
+    clip: {fileID: 8300000, guid: f0bfc647f3e5a094392964132660af58, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
+  crash:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  caught:
+    clip: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

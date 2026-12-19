@@ -7030,3 +7030,13 @@
   letting air out move the balloon up and down, four layers of wind blow opposite ways, arrows show them; three soft landings on the
   gold pad in 90 s. Settings `Resources/BalloonSettings`. **Checked headless (100 games each):** reading the wind wins 100 and 97,
   going up and down or pressing anything 0.
+
+- **D-0490 (18 Dec 2026 20:08, branch `post-jam`) Bull ring in the kitchen** (star `bull-ring`), toy size, at (601, -126): the Battle Stadium bull
+  takes aim (an arrow on the sand shows where), charges and runs into the edge; dodge ten charges with three lives, each quicker than
+  the last. A caught toy is put across the ring. Settings `Resources/BullSettings`. **Checked headless (100 games each):** sprinting
+  aside 100, a little late 95, walking aside 0, running in circles or standing still 0.
+- **D-0491 (18 Dec 2026 20:08, branch `post-jam`) Sum run in the playroom** (star `sum-run`), toy size, at (470, -75): a sum on the board, four answers
+  on four pads; ten sums in 45 s, a wrong pad costs 4 s. Settings `Resources/SumSettings`. **Checked headless (200 games each):** quick
+  at sums always wins, having to count 155, running anywhere 1; 3000 sums checked to have one right answer.
+  The landers' search for open floor now also sees things that are drawn but have no collider (the World Pass pedestal in the
+  playroom); who is it? moved 9 for it, no other game stands in one.

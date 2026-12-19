@@ -32,7 +32,7 @@ MonoBehaviour:
   won: You win, {0} to {1}.
   lost: The computer wins, {1} to {0}.
   roll:
-    clip: {fileID: 8300000, guid: 45dcc27c1c3b1e34e99a6e2cff13f5c4, type: 3}
+    clip: {fileID: 8300000, guid: b1d26cae99a6a904385bb4e37b51e18b, type: 3}
     volume: 0.6
     pitchSpread: 0.06
   bad:

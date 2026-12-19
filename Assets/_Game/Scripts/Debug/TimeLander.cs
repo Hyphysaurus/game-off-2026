@@ -17,7 +17,7 @@ namespace ShiftJam
             var l = new MiniGameLanding("Time");
             if (!l.Open("Set the Clock (D-0486)")) return;
             var s = l.Settings<TimeSettings>(TimeSettings.ResourceName);
-            l.Cue(s, "tick", Sfx + "UI/UI_Click_v1.wav"); l.Cue(s, "right", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "wrong", Sfx + "UI/Error_v3.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
+            l.Cue(s, "tick", Sfx + "Props/Safe_Dial_v1.wav"); l.Cue(s, "right", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "wrong", Sfx + "UI/Error_v3.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
             l.Star(s.star, "Set the clock", "Bedroom");
             l.Root.position = l.Free(new Vector3(10f, 0f, -125f), new Vector2(4f, 4.2f), 9f, 45f); if (!l.Ok) { l.Finish(); return; } Vector3 o = l.Root.position;
 

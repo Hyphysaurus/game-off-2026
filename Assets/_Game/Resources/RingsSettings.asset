@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b23979818fc7ed42ac0071b4f1bab9d, type: 3}
+  m_Name: RingsSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.RingsSettings
+  on: 1
+  online: 0
+  star: ring-toss
+  rings: 10
+  points: 14
+  row: 010000000200000003000000
+  far: {x: 5, y: 14.5}
+  fill: 1.7
+  side: 17
+  turn: 16
+  catches: 0.46
+  fieldOfView: 42
+  prompt: Ring toss
+  title: 'Points: {0} of {1}   Rings: {2}'
+  keys: '<color=#8FE3FF>A/D</color> or mouse aim.  Hold <color=#8FE3FF>E/Space/click</color>
+    for the distance, let go to throw.  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: '{0} points. A star.'
+  lost: '{0} points. {1} win a star.'
+  toss:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  ringed:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  miss:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

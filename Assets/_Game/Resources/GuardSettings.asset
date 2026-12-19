@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d5de9252dc3c24458a9bc795e8b8aa8, type: 3}
+  m_Name: GuardSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GuardSettings
+  on: 1
+  online: 0
+  star: toy-guard
+  posts:
+  - name: Soldier
+    cost: 40
+    range: 2.3
+    damage: 1
+    every: 0.5
+    splash: 0
+    slow: 1
+  - name: Cannon
+    cost: 90
+    range: 2.7
+    damage: 4
+    every: 1.7
+    splash: 0.9
+    slow: 1
+  - name: Wire
+    cost: 50
+    range: 1.6
+    damage: 0
+    every: 0
+    splash: 0
+    slow: 0.55
+  strongerCosts: 0.8
+  stronger: 1.8
+  levels: 3
+  waves: 8
+  coins: 130
+  lives: 8
+  blocks: 7
+  more: 2
+  tough: 3
+  tougher: 1.47
+  pace: 1.15
+  perBlock: 6
+  perWave: 30
+  first: 14
+  between: 7
+  fieldOfView: 42
+  prompt: Guard the castle
+  title: 'Wave {0} of {1}   Coins {2}   Castle {3}   {4}: {5}'
+  keys: '<color=#8FE3FF>WASD</color> or mouse  <color=#8FE3FF>E/Space/click</color>
+    build, or make stronger  <color=#8FE3FF>Q</color> other post  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, A, Y, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: All {0} waves held.
+  lost: The castle fell in wave {0} of {1}
+  build:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  wrong:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  shot:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.18
+    pitchSpread: 0.1
+  boom:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.4
+    pitchSpread: 0.08
+  gone:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.35
+    pitchSpread: 0.08
+  hurt:
+    clip: {fileID: 8300000, guid: 7bbd522f4cffd9143bdb85c94ab74399, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  wave:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

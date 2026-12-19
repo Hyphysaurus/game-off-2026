@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b458c90b5ef6b247aae802282bb01f1, type: 3}
+  m_Name: MixSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MixSettings
+  on: 1
+  online: 0
+  star: paint-mixing
+  drops: 020000000300000003000000040000000500000005000000
+  seconds: 80
+  near: 0.05
+  show: 1.1
+  paints:
+  - {r: 0.93, g: 0.15, b: 0.2, a: 1}
+  - {r: 0.99, g: 0.86, b: 0.12, a: 1}
+  - {r: 0.08, g: 0.4, b: 0.9, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.12, g: 0.12, b: 0.14, a: 1}
+  fieldOfView: 42
+  prompt: Mix the paint
+  title: 'Colour {0} of {1}   Drops: {2} of {3}'
+  keys: 'Make the colour on the left.  <color=#8FE3FF>A/D</color> or mouse  <color=#8FE3FF>E/Space/click</color>
+    one drop  <color=#8FE3FF>Q</color> empty  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    stick, A, Y, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: All {0} colours with {1} seconds left.
+  lost: '{0} of {1} colours.'
+  drop:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.45
+    pitchSpread: 0.08
+  empty:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  wrong:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  round:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

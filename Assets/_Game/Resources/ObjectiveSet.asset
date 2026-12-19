@@ -768,6 +768,22 @@ MonoBehaviour:
     title: Twin tiles
     room: Bedroom
     doneWhen: []
+  - id: paint-mixing
+    title: Paint mixing
+    room: Garden
+    doneWhen: []
+  - id: toy-guard
+    title: Toy guard
+    room: Playroom
+    doneWhen: []
+  - id: yarn
+    title: Yarn
+    room: Playroom
+    doneWhen: []
+  - id: ring-toss
+    title: Ring toss
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

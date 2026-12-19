@@ -7212,3 +7212,20 @@
 - **D-0531 (18 Dec 2026 22:28, branch `post-jam`) Twin tiles in the bedroom** (star `twin-tiles`), either size, at (-67, -13): 48 letter tiles in
   three layers, take two alike that are free (free ones are bright); every deal can be cleared; one new deal when nothing fits.
   Settings `Resources/TwinSettings`. **Checked headless (300 games each):** taking what frees the most 279, any pair it sees 282.
+- **D-0532 (18 Dec 2026 22:43, branch `post-jam`) Paint mixing in the garden** (star in `Resources/MixSettings`), either size, at (565, 140): pour
+  from the pots until the mix has the shown colour, before the time is up. 38 of 1200 colours can be made in more than one way; the
+  colour counts, not the recipe. **Checked headless (200 games each):** a good eye 200, fair 199, poor 154, any pot 0.
+- **D-0533 (18 Dec 2026 22:43, branch `post-jam`) Toy guard in the playroom** (star in `Resources/GuardSettings`), either size, at (413, 13): eight
+  waves of letter blocks roll along a road to a castle; posts (soldiers, cannons) are built beside it and made stronger. The waves'
+  growth `tougher` 1.47 sits on a narrow edge: at 1.44 building anywhere wins 8 of 30, at 1.52 a good plan wins 5 of 12, at 1.56
+  none. **Checked headless:** a good plan 12 of 12, only soldiers 12, only cannons 12 (with less castle left), anywhere 3 of 60,
+  nothing 0 of 12. A game takes about four minutes.
+- **D-0534 (18 Dec 2026 22:43, branch `post-jam`) Yarn in the playroom** (star `yarn`), either size, at (439, 15): five rounds, 5 to 13 balls; move
+  them until no yarn crosses another or runs over a ball (crossed yarn is red, clear is teal). A round is made from an uncrossed
+  layout, so it can always be done. No time limit. **Checked headless (100 games each):** all can be untangled; 300 balls put
+  anywhere get through 1.4 rounds on average, never all.
+- **D-0535 (18 Dec 2026 22:43, branch `post-jam`) Ring toss in the garden** (star `ring-toss`), either size, at (546, 230): ten rings, nine pegs in
+  three rows worth 1, 2, 3; aim, hold for the distance, let go; 14 points win. The bar has a tick in each row's colour. Moved from
+  (469, 155), which was in front of the penalty kicks' goal. `MiniGameInput` has a new field `ClickHeld` (the mouse button held
+  down). **Checked headless (300 games each):** 0.03 s off at the far row 300, 0.06 s off 296, the middle row 234, the near row 0,
+  anywhere 0.

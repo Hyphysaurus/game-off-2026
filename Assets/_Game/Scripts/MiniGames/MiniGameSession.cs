@@ -11,7 +11,7 @@ namespace ShiftJam
     {
         public Vector2 Stick;
         public Vector2Int Step;
-        public bool Confirm, ConfirmHeld, Back, Alt, Click, PointerMoved, HasPointer;
+        public bool Confirm, ConfirmHeld, Back, Alt, Click, ClickHeld, PointerMoved, HasPointer;
         public Vector2 Pointer;
     }
 
@@ -234,7 +234,7 @@ namespace ShiftJam
             if (mouse != null)
             {
                 Vector2 at = mouse.position.ReadValue();
-                _now.HasPointer = true; _now.Pointer = at;
+                _now.HasPointer = true; _now.Pointer = at; _now.ClickHeld = _armed && mouse.leftButton.isPressed;
                 _now.PointerMoved = (at - _lastPointer).sqrMagnitude > 4f;
                 if (_now.PointerMoved) _lastPointer = at;
             }

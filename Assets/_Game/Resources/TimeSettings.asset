@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa28779776711b48951c18ca9c70772, type: 3}
+  m_Name: TimeSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.TimeSettings
+  on: 1
+  online: 0
+  star: set-the-clock
+  times: 8
+  seconds: 50
+  wrongCosts: 3
+  fieldOfView: 42
+  prompt: Set the clock
+  title: '{0}'
+  keys: '<color=#8FE3FF>A/D</color> five minutes  <color=#8FE3FF>W/S</color> an hour 
+    <color=#8FE3FF>E/Space</color> set  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  how: Turn the hands to {0} times, one after the other, in {1} seconds.
+  won: All {0} times, with {1} seconds left.
+  late: '{0} of {1} times. All of them win a star.'
+  hours:
+  - twelve
+  - one
+  - two
+  - three
+  - four
+  - five
+  - six
+  - seven
+  - eight
+  - nine
+  - ten
+  - eleven
+  minutes:
+  - '{0} o''clock'
+  - Five past {0}
+  - Ten past {0}
+  - Quarter past {0}
+  - Twenty past {0}
+  - Twenty-five past {0}
+  - Half past {0}
+  - Twenty-five to {1}
+  - Twenty to {1}
+  - Quarter to {1}
+  - Ten to {1}
+  - Five to {1}
+  tick:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.35
+    pitchSpread: 0.04
+  right:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  wrong:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

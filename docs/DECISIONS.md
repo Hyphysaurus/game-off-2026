@@ -7011,3 +7011,12 @@
 - **D-0485 (18 Dec 2026 19:39, branch `post-jam`) Push your luck in the bedroom** (star `push-your-luck`), both sizes, at (-10, 95): one big
   die against the computer, first to 50; a one loses the turn's points. Settings `Resources/PigSettings`. **Checked headless (1000
   games each):** keeping at 15 wins 545, at 8 289, after every roll 26, never keeping 0.
+
+- **D-0486 (18 Dec 2026 19:47, branch `post-jam`) Set the clock in the bedroom** (star `set-the-clock`), both sizes, at (10, -125): the pack's wall
+  clock; turn its hands to eight times given in words ("quarter to four") in 50 s; a wrong one costs 3 s. Words and numbers:
+  `Resources/TimeSettings`. **Checked headless (200 games each):** someone who reads clocks well always wins with 26 s left, 5 s of
+  thinking each time 74, setting anything 0.
+- **D-0487 (18 Dec 2026 19:47, branch `post-jam`) Who is it? in the playroom** (star `who-is-it`), both sizes, at (543, -110): twelve toy people
+  (Funny Characters), a new mix of colour, top hat, glasses and moustache every row; ask about a thing or name a person; find three in
+  15 turns, a wrong name costs two. Those it cannot be lie down. Settings `Resources/WhoSettings`. **Checked headless (500 games
+  each):** asking what halves them always wins, asking anything 20, naming people only 24.

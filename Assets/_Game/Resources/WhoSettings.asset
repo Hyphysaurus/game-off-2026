@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4017b2b11b874df43b25199a3759008a, type: 3}
+  m_Name: WhoSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.WhoSettings
+  on: 1
+  online: 0
+  star: who-is-it
+  people: 3
+  turns: 15
+  wrongCosts: 2
+  fieldOfView: 42
+  prompt: Who is it?
+  title: '{0}'
+  count: 'Person {0} of {1}   Turns left: {2}'
+  keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> ask,
+    or name a person  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click;
+    pad: stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  how: Someone is missing from the row. Ask about the things in front, then name
+    the person.
+  questions:
+  - Is it a red one?
+  - Is it a blue one?
+  - Is it a yellow one?
+  - A hat?
+  - Glasses?
+  - A moustache?
+  yes: '{0}  Yes.'
+  no: '{0}  No.'
+  person: This one?
+  found: That is the one
+  notIt: Not that one
+  won: All {0} found, with {1} turns left.
+  lost: '{0} of {1} found.'
+  ask:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  wrong:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  hit:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

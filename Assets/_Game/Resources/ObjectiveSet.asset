@@ -596,6 +596,14 @@ MonoBehaviour:
     title: Push your luck
     room: Bedroom
     doneWhen: []
+  - id: set-the-clock
+    title: Set the clock
+    room: Bedroom
+    doneWhen: []
+  - id: who-is-it
+    title: Who is it?
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

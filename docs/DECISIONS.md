@@ -6820,3 +6820,14 @@
   Eight boards, from 3 to 20 moves at best; five solved win the star; it goes on from the last solved one on the save.
   The boards are data in `Resources/JamSettings` (36 letters each); rules `MiniGames/JamRun`. **Checked headless:** each board
   searched completely, its shortest way played through the real rules.
+
+- **D-0448 (18 Dec 2026 17:20, branch `post-jam`) Penalty kicks in the garden** (star `penalty-kicks`). A goal by the pond, the
+  ball at (475, 138), both sizes: aim, hold for strength (it goes up and down; in the red the ball goes over), shoot past the
+  toy bear, who walks his line and dives 0.17 s after the kick, 5% faster for each goal. Three misses end the round, five goals win
+  the star. Rules `MiniGames/KickRun`, settings `Resources/KickSettings`. **Checked headless (200 rounds each):** a shooter who
+  times the keeper wins the star every time, a fair one 101, always the middle / weak / anyhow 0.
+- **D-0449 (18 Dec 2026 17:20, branch `post-jam`) Marble ring downstairs** (star `marble-ring`). A chalk ring at (355, -245), both
+  sizes, nine marbles, against the computer: go round the ring, aim, hold for strength; marbles knocked out of the ring are
+  yours and you shoot again; the first to five wins, a win gives the star. The first shot changes sides every match. The
+  computer tries 12 shots in its head (two a frame) and misses its aim by up to 5 degrees. Rules `MiniGames/MarbleRun`, settings
+  `Resources/MarbleSettings`. **Checked headless (60 matches each):** good aim wins 39, fair 27, anyhow 3; at most 13 shots.

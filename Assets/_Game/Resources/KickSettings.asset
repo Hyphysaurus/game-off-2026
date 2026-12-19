@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68186fead1487364db75488f4254087c, type: 3}
+  m_Name: KickSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.KickSettings
+  on: 1
+  online: 0
+  star: penalty-kicks
+  starGoals: 5
+  misses: 3
+  goal: {x: 22, y: 9}
+  distance: 34
+  ball: 1.3
+  flight: {x: 1.5, y: 0.55}
+  aimSpeed: 13
+  strengthSeconds: 0.8
+  tooHard: 0.88
+  climbs: 8
+  walk: 5.5
+  walkSeconds: 2.6
+  react: 0.17
+  dive: 10
+  faster: 0.05
+  reach: {x: 2.2, y: 7.2}
+  after: 1.3
+  fieldOfView: 48
+  prompt: Take a penalty
+  title: 'Goals: {0}   Missed: {1} of {2}'
+  keys: '<color=#8FE3FF>W/A/S/D</color> aim  hold <color=#8FE3FF>E/Space</color>
+    strength, let go to shoot  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    stick, A, B)</color>'
+  scored: Goal!
+  saved: Saved.
+  wide: Off the mark.
+  over: 'Goals: {0}. Best: {1}'
+  starHint: 'Goals: {0}. {1} in one round win a star.'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  kick:
+    clip: {fileID: 8300000, guid: bc043a22cae738648a699d1d3af6b29e, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  goalSound:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  miss:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.6
+    pitchSpread: 0

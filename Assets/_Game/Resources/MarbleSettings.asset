@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a890a9f4aaea1c4096cbd94dff8695e, type: 3}
+  m_Name: MarbleSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MarbleSettings
+  on: 1
+  online: 0
+  star: marble-ring
+  ring: 13
+  marbles: 9
+  small: 0.85
+  shooter: 1.15
+  gap: 0.35
+  speed: {x: 8, y: 33}
+  friction: 17
+  bounce: 0.93
+  walk: 70
+  turn: 50
+  widest: 60
+  strengthSeconds: 1.1
+  tries: 12
+  shaky: 5
+  thinkSeconds: 0.9
+  fieldOfView: 46
+  prompt: Play marbles
+  title: 'You: {0}   Computer: {1}   First to {2}'
+  yours: '<color=#8FE3FF>A/D</color> aim  <color=#8FE3FF>W/S</color> go round  hold
+    <color=#8FE3FF>E/Space</color> strength, let go to shoot  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  theirs: The computer's turn.  <color=#8FE3FF>Esc</color> leave
+  again: 'Knocked out {0}: shoot again.'
+  won: 'You win. Marbles: {0} to {1}'
+  lost: 'The computer wins. Marbles: {0} to {1}'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  shoot:
+    clip: {fileID: 8300000, guid: 15398db5bf899e54c9ecdcd4f3fa87ad, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  click:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.6
+    pitchSpread: 0.1
+  outside:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

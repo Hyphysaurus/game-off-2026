@@ -456,6 +456,14 @@ MonoBehaviour:
     title: Parking jam
     room: Playroom
     doneWhen: []
+  - id: penalty-kicks
+    title: Penalty kicks
+    room: Garden
+    doneWhen: []
+  - id: marble-ring
+    title: Marble ring
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

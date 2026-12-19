@@ -448,6 +448,10 @@ MonoBehaviour:
     title: Floor golf
     room: Playroom
     doneWhen: []
+  - id: domino-line
+    title: Domino line
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

@@ -6802,3 +6802,9 @@
   "Living Room", but the chart's zone is called "Downstairs", so they counted in the total and were drawn nowhere. The rooms are
   corrected, and a lander now fails when a star's room is no zone. Rooms now hold up to 15 stars: the star toast's pips become
   half as big when a row of them would be wider than its card, and the chart shrinks to fit the screen as it did before.
+
+- **D-0445 (18 Dec 2026 16:57, branch `post-jam`) Domino line in the bedroom** (star `domino-line`). A board at (66, -74), both
+  sizes: steer a line of dominoes past five pawns before they run out; it ends at the edge or at itself, then it all falls.
+  Boards go on until a pawn is left standing, four in a row win the star. The supply is the shortest way times 1.75, down to
+  1.3 on the fourth board. Rules: `MiniGames/DominoRun`. Settings `Resources/DominoSettings`.
+  **Checked headless:** a robot that steers well wins the star 176 of 200, one that steers late 141, straight on 0.

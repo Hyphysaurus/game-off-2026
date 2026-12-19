@@ -6911,3 +6911,12 @@
 - **One game at a time (18 Dec 2026 18:23):** the games the toy walks about in go on until they are left, so starting a second one
   would have laid two panels over each other. `MiniGames/MiniGameTurn` now ends the one before, for each player. Found by
   reading; compiled, not checked in play mode.
+
+- **D-0464 (18 Dec 2026 18:27, branch `post-jam`) Can throw in the garden** (star `can-throw`), both sizes, at the gold line (531, 231). Ten
+  cans, three balls: aim, hold E for strength, let go at the white line. A can falls when it is hit or when one it stands on is
+  gone, so low between two is best. Rules `MiniGames/TinsRun` (no physics), settings `Resources/TinsSettings`. **Checked
+  headless (200 games each):** low and well thrown clears it 200 times, strength off 102, at the top 0, anywhere 2.
+- **D-0465 (18 Dec 2026 18:27, branch `post-jam`) Sliding picture in the bedroom** (star `sliding-picture`), both sizes, at (-20, -63): the red
+  panda poster in nine pieces, one taken out. Left half done it stays as it is until the game is closed. Rules
+  `MiniGames/SlideRun`, settings `Resources/SlideSettings`. **Checked headless:** 200 mixes need 12 to 28 moves, all solvable;
+  random presses solve 1 of 200 in 1000.

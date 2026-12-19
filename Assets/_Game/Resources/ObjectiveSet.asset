@@ -520,6 +520,14 @@ MonoBehaviour:
     title: Treasure detector
     room: Garden
     doneWhen: []
+  - id: can-throw
+    title: Can throw
+    room: Garden
+    doneWhen: []
+  - id: sliding-picture
+    title: Sliding picture
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

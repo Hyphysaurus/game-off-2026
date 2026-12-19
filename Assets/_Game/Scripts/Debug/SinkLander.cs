@@ -27,8 +27,8 @@ namespace ShiftJam
                 if (l.Fit(Wood + ((x + z) % 2 == 0 ? "Wooden_Cube_01.prefab" : "Wooden_Cube_02.prefab"), look, new Vector3(Side - 0.08f, High, Side - 0.08f)) == null) { l.Finish(); return; }
                 var box = t.gameObject.AddComponent<BoxCollider>(); box.center = Vector3.up * (High * 0.5f); box.size = new Vector3(Side, High, Side); blocks[i] = t;
             }
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(half * 2f + 4f, 6f, half * 2f + 4f);
-            l.Set(l.Root.gameObject.AddComponent<SinkGame>(), ("blocks", blocks), ("across", Across), ("side", Side), ("high", High));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(half * 2f + 4f, 6f, half * 2f + 4f);
+            l.Set(play.gameObject.AddComponent<SinkGame>(), ("blocks", blocks), ("across", Across), ("side", Side), ("high", High));
             l.Check(SinkGame.Cell(blocks[19] is Transform b ? b.localPosition.x : 0f, ((Transform)blocks[19]).localPosition.z, Across, Side) == 19, "feet and blocks are counted the same way"); l.Check(High < 1.9f, "the toy can jump up");
 
             string[] names = { "one that looks for room", "one that runs anywhere", "one that stands" }; var stars = new int[3];

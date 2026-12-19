@@ -29,8 +29,8 @@ namespace ShiftJam
                 GameObject Disc(string name, float size, float y, Material m) { var d = GameObject.CreatePrimitive(PrimitiveType.Cylinder); d.name = name; Object.DestroyImmediate(d.GetComponent<Collider>()); d.transform.SetParent(t, false); d.transform.localPosition = Vector3.up * y; d.transform.localScale = new Vector3(size, 0.02f, size); d.GetComponent<MeshRenderer>().sharedMaterial = m; return d; }
                 Disc("Off", 2.1f, High, dark); lights[i] = Disc("On", 2f, High + 0.02f, gold);
             }
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(half * 2f + 2f, 6f, half * 2f + 2f);
-            l.Set(l.Root.gameObject.AddComponent<LightsGame>(), ("plates", plates), ("lights", lights), ("side", Side));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(half * 2f + 2f, 6f, half * 2f + 2f);
+            l.Set(play.gameObject.AddComponent<LightsGame>(), ("plates", plates), ("lights", lights), ("side", Side));
 
             byte[] least = LightsRun.Least; l.Say("boards by fewest presses: " + string.Join(", ", Enumerable.Range(1, 16).Select(n => (n, of: least.Count(x => x == n))).Where(x => x.of > 0).Select(x => $"{x.n}: {x.of}")));
             for (int b = 0; b < s.boards.Length; b++)

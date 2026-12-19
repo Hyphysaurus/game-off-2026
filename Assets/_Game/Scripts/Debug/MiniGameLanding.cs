@@ -298,6 +298,12 @@ namespace ShiftJam
         /// <summary>Saves only when nothing failed, prints the report, and ends a batch run.</summary>
         private string _room;
 
+        /// <summary>For a game whose script sits on top of its whole board: E lights up nothing instead of bits of it.</summary>
+        public void NoOutline(GameObject on) => Set(on.AddComponent<InteractionVisualTarget>(), ("visual", Child("No outline", on.transform, on.transform.position, Quaternion.identity)));
+
+        /// <summary>How many things light up when E points at this.</summary>
+        public static int Outlined(MonoBehaviour b) => b.TryGetComponent(out InteractionVisualTarget v) && v.Visual != null ? v.Visual.GetComponentsInChildren<MeshRenderer>().Length : b.GetComponentsInChildren<MeshRenderer>().Length;
+
         /// <summary>The room on the sticker chart that this place counts as, as the game itself would say it.</summary>
         public static string RoomAt(Vector3 at)
         {
@@ -313,6 +319,8 @@ namespace ShiftJam
             if (Root == null || !Root.GetComponentsInChildren<MonoBehaviour>().Any(b => b is IInteractable)) return;
             Physics.SyncTransforms(); Component game = GameStops.All().FirstOrDefault(g => g.transform.root == Root);
             if (game == null) { Fail("the console's `game` command does not find it: it needs a MiniGameSession or the mark IMiniGameSpot"); return; }
+            // the gold outline is drawn round everything under the thing E works on: a whole board under it lights up in bits
+            foreach (MonoBehaviour b in Root.GetComponentsInChildren<MonoBehaviour>()) if (b is IInteractable && Outlined(b) > 12) { Fail($"{b.GetType().Name} on '{b.name}' has {Outlined(b)} things under it, all of them outlined when E works: put it on an empty child"); return; }
             if (_room == null) return;
             string here = RoomAt(game.transform.position + Vector3.up * 0.9f); if (!string.Equals(here.Trim(), _room.Trim(), System.StringComparison.OrdinalIgnoreCase)) Fail($"it stands in '{here}' but its star is filed under '{_room}'");
         }

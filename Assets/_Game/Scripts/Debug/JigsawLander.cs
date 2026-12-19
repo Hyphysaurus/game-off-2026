@@ -84,6 +84,7 @@ namespace ShiftJam
             view.rotation = Quaternion.LookRotation(l.Root.position - view.position);
             l.Root.gameObject.AddComponent<ClawGameView>();
             var session = l.Root.gameObject.AddComponent<MiniGameSession>();
+            l.NoOutline(l.Root.gameObject);
             l.Set(l.Root.gameObject.AddComponent<JigsawGame>(), ("session", session), ("view", view), ("frame", frame), ("pieces", put.Select(p => (Object)p.piece).ToArray()),
                 ("light_", lit), ("hand", ball.transform), ("cell", Cell), ("columns", cols), ("rows", rows));
 

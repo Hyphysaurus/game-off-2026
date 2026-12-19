@@ -512,6 +512,10 @@ MonoBehaviour:
     title: Ring tower
     room: Bedroom
     doneWhen: []
+  - id: darts
+    title: Darts
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

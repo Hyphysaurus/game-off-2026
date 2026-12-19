@@ -6796,7 +6796,7 @@
   Each hole is the next one's tee. Par is the robot's strokes plus one, 14 for the course; par or better wins the star. Off the
   floor costs a stroke. The lander finds the holes itself and keeps only those a robot can finish: after furniture has moved,
   run it again. Rules: `MiniGames/GolfRun`. Settings `Resources/GolfSettings`.
-  **Checked headless, in the real room:** courses by robots: steady hand 9 or 10 strokes, unsteady 10 or 11, wild 14 to 18. (The holes are found again whenever a game is landed in the playroom: run Land Floor Golf last. With D-0447: par 13, steady 9 to 12, unsteady 10 to 12, wild 12 to 16.)
+  **Checked headless, in the real room:** courses by robots: steady hand 9 to 12 strokes, unsteady 10 to 12, wild 12 to 16, par 13. (The holes are found again whenever a game is landed in the playroom: run Land Floor Golf last. With D-0447: par 13, steady 9 to 12, unsteady 10 to 12, wild 12 to 16.)
 
 - **Fix, 18 Dec 2026 16:53 (branch `post-jam`): the downstairs mini games' eight stars show on the sticker chart.** They were given the room
   "Living Room", but the chart's zone is called "Downstairs", so they counted in the total and were drawn nowhere. The rooms are
@@ -6893,3 +6893,12 @@
   the gold peg one at a time, never a big one on a small one; the toy carries the ring over its head. Rules
   `MiniGames/TowerRun`, settings `Resources/TowerSettings`. **Checked headless:** it can be done in the fewest moves, 15, and a
   big ring does not go on a small one.
+
+- **D-0462 (18 Dec 2026 18:15, branch `post-jam`) Darts downstairs** (star `darts`), both sizes. At the gold line, (322, -192): the hand
+  sways, holding E steadies it for a moment and then it shakes, letting go throws. Nine darts, 260 points win the star. Rules
+  `MiniGames/DartsRun`, settings `Resources/DartsSettings`. **Checked headless (200 games each):** steady and well aimed wins
+  the star 200, badly aimed 28, thrown at once 0, held too long 1, aimed anywhere 0.
+- **Outline fix (18 Dec 2026 18:15):** the gold outline is drawn round everything under the thing E works on, so a game whose script sat on
+  its root lit up 16 of its own pieces. Moved to an empty child (fruit catch, skip bar, sinking blocks, floor lights, chicken
+  yard, dance mat, box pushing, ring tower) or given an empty outline target (jigsaw, tanks). Found by reading, not by playing.
+  Landers now refuse more than 12 outlined parts.

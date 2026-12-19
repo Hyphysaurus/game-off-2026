@@ -61,6 +61,7 @@ namespace ShiftJam
             view.rotation = Quaternion.LookRotation(l.Root.position + Vector3.back * 1.5f - view.position);
             l.Root.gameObject.AddComponent<ClawGameView>();
             var session = l.Root.gameObject.AddComponent<MiniGameSession>();
+            l.NoOutline(l.Root.gameObject);
             l.Set(l.Root.gameObject.AddComponent<TankGame>(), ("session", session), ("view", view), ("field", field), ("half", Half), ("walls", walls.Cast<Object>().ToArray()), ("wallHalf", WallHalf),
                 ("mine", mine), ("standing", still.Cast<Object>().ToArray()), ("driving", drive.Cast<Object>().ToArray()), ("shell", ball.transform));
 

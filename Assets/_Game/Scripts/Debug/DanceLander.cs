@@ -30,8 +30,8 @@ namespace ShiftJam
                 rings[i] = Disc("Ring", Side - 0.3f, High + 0.02f, gold).transform; lights[i] = Disc("Lit", Side - 0.3f, High + 0.04f, white);
             }
             var solid = l.Child("Solid", l.Root, o, Quaternion.identity).gameObject.AddComponent<BoxCollider>(); solid.center = Vector3.up * (High * 0.5f); solid.size = new Vector3(half * 2f, High, half * 2f);
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(half * 2f + 1f, 6f, half * 2f + 1f);
-            l.Set(l.Root.gameObject.AddComponent<DanceGame>(), ("rings", rings), ("lights", lights), ("side", Side));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(half * 2f + 1f, 6f, half * 2f + 1f);
+            l.Set(play.gameObject.AddComponent<DanceGame>(), ("rings", rings), ("lights", lights), ("side", Side));
 
             string[] names = { "goes when the ring shows", "goes late", "goes very late", "runs about", "stands in the middle" }; var stars = new int[names.Length]; int steps = 0, need = 0;
             for (int kind = 0; kind < names.Length; kind++) { float sum = 0f; for (int seed = 0; seed < 100; seed++) { DanceRun r = Play(s, seed, kind); sum += r.Hits / 100f; steps = r.Steps.Count; need = r.Needed; if (r.Hits >= r.Needed) stars[kind]++; } l.Say($"{names[kind]}: {sum:F0} of {steps} steps, the star {stars[kind]} of 100"); }

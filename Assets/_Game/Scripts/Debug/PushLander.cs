@@ -40,8 +40,8 @@ namespace ShiftJam
                 var box = t.gameObject.AddComponent<BoxCollider>(); box.center = Vector3.up * (High * 0.5f); box.size = new Vector3(Side - 0.2f, High, Side - 0.2f); t.gameObject.SetActive(i < first.Boxes.Count); boxes[i] = t;
                 var d = GameObject.CreatePrimitive(PrimitiveType.Cylinder); d.name = "Mark"; Object.DestroyImmediate(d.GetComponent<Collider>()); d.transform.SetParent(l.Root, false); d.transform.position = (i < spots.Length ? Mid(spots[i]) : o) + Vector3.up * 0.09f; d.transform.localScale = new Vector3(2.4f, 0.02f, 2.4f); d.GetComponent<MeshRenderer>().sharedMaterial = gold; d.SetActive(i < spots.Length); marks[i] = d.transform;
             }
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = new Vector3(0f, 3f, -1.5f); area.size = new Vector3(nx * Side, 6f, nz * Side + 3f);
-            l.Set(l.Root.gameObject.AddComponent<PushGame>(), ("boxes", boxes), ("marks", marks), ("side", Side));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = new Vector3(0f, 3f, -1.5f); area.size = new Vector3(nx * Side, 6f, nz * Side + 3f);
+            l.Set(play.gameObject.AddComponent<PushGame>(), ("boxes", boxes), ("marks", marks), ("side", Side));
             l.Picture("push_in", o + new Vector3(3f, 24f, -22f), o, 50f); l.Picture("push_room", o + new Vector3(-30f, 34f, -40f), o, 60f);
             l.Finish();
         }

@@ -38,8 +38,8 @@ namespace ShiftJam
                 d.transform.localPosition = Vector3.up * 0.2f; d.transform.localScale = new Vector3(3f, 0.01f, 3f); var r = d.GetComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; return d.transform;
             }
             Transform shadow = Disc("FruitShadow", new Color(0.05f, 0.08f, 0.2f, 0.55f)), warning = Disc("FruitWarning", new Color(0.1f, 0.02f, 0.02f, 0.85f));
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(side * Squares, 6f, side * Squares);
-            l.Set(l.Root.gameObject.AddComponent<FruitGame>(), ("things", things), ("shadow", shadow), ("warning", warning));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(side * Squares, 6f, side * Squares);
+            l.Set(play.gameObject.AddComponent<FruitGame>(), ("things", things), ("shadow", shadow), ("warning", warning));
 
             string[] names = { "a quick toy that minds the bombs", "one that minds nothing", "one that stands still", "one that wanders" }; var stars = new int[names.Length];
             for (int kind = 0; kind < names.Length; kind++) { float points = 0f; for (int seed = 0; seed < 200; seed++) { int got = Play(s, seed, kind); points += got / 200f; if (got >= s.starPoints) stars[kind]++; } l.Say($"{names[kind]}: {points:F0} points, the star {stars[kind]} of 200"); }

@@ -34,8 +34,8 @@ namespace ShiftJam
                 Transform t = l.Child("Ring " + (i + 1), l.Root, ((Transform)pegs[0]).position + Vector3.up * (Floor + Thick * (Rings - 1 - i + 0.5f)), Quaternion.identity); GameObject g = l.Fit(Wood, t, new Vector3(1.7f + i * 0.75f, Thick - 0.04f, 1.7f + i * 0.75f)); if (g == null) { l.Finish(); return; }
                 foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) r.sharedMaterial = l.Paint("TowerRing" + (i + 1), tones[i], 0.4f); rings[i] = t;
             }
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(Between * 2f + 7f, 6f, 8f);
-            l.Set(l.Root.gameObject.AddComponent<TowerGame>(), ("pegs", pegs), ("rings", rings), ("thick", Thick), ("floor", Floor));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(Between * 2f + 7f, 6f, 8f);
+            l.Set(play.gameObject.AddComponent<TowerGame>(), ("pegs", pegs), ("rings", rings), ("thick", Thick), ("floor", Floor));
 
             var run = new TowerRun(Rings); void Move(int n, int a, int b) { if (n == 0) return; int c = 3 - a - b; Move(n - 1, a, c); run.Take(a); run.Put(b); Move(n - 1, c, b); } Move(Rings, 0, 2);
             l.Say($"done in {run.Moves} moves, the fewest is {run.Fewest}"); l.Check(run.Done && run.Moves == run.Fewest, "the tower can be moved"); var bad = new TowerRun(Rings); bad.Take(0); bad.Put(1); bad.Take(0); l.Check(!bad.CanPut(1) && bad.CanPut(0) && bad.CanPut(2), "never a big ring on a small one"); l.Check(s.reach >= Between * 0.5f, "every place between the pegs belongs to one");

@@ -43,8 +43,8 @@ namespace ShiftJam
                 g.transform.localPosition = Vector3.zero; g.transform.localRotation = Quaternion.identity; Bounds b = MiniGameLanding.Box(g.transform); g.transform.localScale *= 1.5f / b.size.y; b = MiniGameLanding.Box(g.transform); g.transform.position += Vector3.up * (t.position.y - b.min.y); birds[i] = t;
                 var a = g.GetComponentInChildren<Animator>(); if (a == null || a.runtimeAnimatorController == null) { l.Fail("a chicken without animation"); l.Finish(); return; } a.applyRootMotion = false; a.cullingMode = AnimatorCullingMode.CullCompletely;
             }
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(e * 2f, 6f, e * 2f);
-            l.Set(l.Root.gameObject.AddComponent<HerdGame>(), ("birds", birds));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(e * 2f, 6f, e * 2f);
+            l.Set(play.gameObject.AddComponent<HerdGame>(), ("birds", birds));
 
             string[] names = { "one that goes round behind them", "one that runs at them", "one that stands" }; var won = new int[3];
             for (int kind = 0; kind < 3; kind++) { float homes = 0f, time = 0f; for (int seed = 0; seed < 100; seed++) { HerdRun r = Play(s, seed, kind); homes += r.Homes / 100f; if (r.All) { won[kind]++; time += r.Time; } } l.Say($"{names[kind]}: all in {won[kind]} of 100" + (won[kind] > 0 ? $" after {time / won[kind]:F0} s" : "") + $", {homes:F1} on average"); }

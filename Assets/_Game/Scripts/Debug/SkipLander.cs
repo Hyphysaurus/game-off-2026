@@ -26,8 +26,8 @@ namespace ShiftJam
             Transform arm = l.Child("Arm", l.Root, o, Quaternion.identity), bar = l.Child("Bar", arm, o + new Vector3(0f, s.top - s.thick * 0.5f, s.length * 0.5f), Quaternion.identity); l.Fit(Wood + "Wooden_Cylinder_02.prefab", bar, new Vector3(s.thick, s.length, s.thick)); bar.localRotation = Quaternion.Euler(90f, 0f, 0f);
             Transform tip = l.Child("Tip", arm, o + new Vector3(0f, s.top - s.thick * 0.5f, s.length - 0.5f), Quaternion.Euler(90f, 0f, 0f)); var band = GameObject.CreatePrimitive(PrimitiveType.Cylinder); Object.DestroyImmediate(band.GetComponent<Collider>()); band.transform.SetParent(tip, false); band.transform.localScale = new Vector3(s.thick * 1.12f, 0.4f, s.thick * 1.12f); band.GetComponent<MeshRenderer>().sharedMaterial = l.Paint("DominoA", new Color(0.93f, 0.3f, 0.27f), 0.35f);
             arm.localRotation = Quaternion.Euler(0f, 115f, 0f);
-            l.Root.gameObject.layer = 2; var area = l.Root.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(s.length * 2f, 6f, s.length * 2f);
-            l.Set(l.Root.gameObject.AddComponent<SkipGame>(), ("arm", arm));
+            Transform play = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 3f; area.size = new Vector3(s.length * 2f, 6f, s.length * 2f);
+            l.Set(play.gameObject.AddComponent<SkipGame>(), ("arm", arm));
 
             string[] names = { "steady hand", "uneven hand", "one that only hops", "one that stands" }; var stars = new int[4];
             for (int kind = 0; kind < 4; kind++) { float sum = 0f; for (int seed = 0; seed < 200; seed++) { int n = Play(s, seed, kind); sum += n / 200f; if (n >= s.starHops) stars[kind]++; } l.Say($"{names[kind]}: {sum:F0} hops, the star {stars[kind]} of 200"); }

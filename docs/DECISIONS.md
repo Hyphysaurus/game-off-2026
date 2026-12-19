@@ -7123,3 +7123,11 @@
 - **D-0509 (18 Dec 2026 21:16, branch `post-jam`) Steady hand in the bedroom** (star `steady-hand`), either size, at (-40, -72): bring a ring along a
   bent wire; the third touch ends it. Stick, or the mouse once it is on the ring. The wire is made at the start from the bends in
   `Resources/WireSettings`. **Checked headless (200 hands each):** slow and calm 200, quick 16, shaky 10, the straight way 0.
+- **D-0510 (18 Dec 2026 21:21, branch `post-jam`) Light and mirrors in the bedroom** (star `light-and-mirrors`), either size, at (-85, 5): turn the
+  mirrors until the light goes through every crystal; five boards as text in `Resources/BeamSettings`. **Checked headless:** the boards
+  need 2, 3, 4, 5 and 6 mirrors turned, each with one single way to do it with so few.
+- **D-0511 (18 Dec 2026 21:21, branch `post-jam`) Five dice in the garden** (star `five-dice`), either size, at (595, 233): three rolls a turn, keep
+  what you want, eight rows to fill; 130 points win the star; walking away keeps the sheet. Settings `Resources/FiveSettings`.
+  **Checked headless (200 games each):** what each row is worth; a player who weighs the chances gets 142 points and the star 148 times,
+  one who keeps what there is most of 74 and 8 times, one who never rolls again 59 and 2 times.
+  Also: the cursor of the mine field (D-0502) lay over the number of an opened square; it lies under it now.

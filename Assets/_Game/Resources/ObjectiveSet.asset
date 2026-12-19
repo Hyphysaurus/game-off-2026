@@ -688,6 +688,14 @@ MonoBehaviour:
     title: Steady hand
     room: Bedroom
     doneWhen: []
+  - id: light-and-mirrors
+    title: Light and mirrors
+    room: Bedroom
+    doneWhen: []
+  - id: five-dice
+    title: Five dice
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

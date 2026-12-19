@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d47878d77afd41e489a7918930a39960, type: 3}
+  m_Name: BeamSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BeamSettings
+  on: 1
+  online: 0
+  star: light-and-mirrors
+  boards:
+  - 6:1....../2o.o.1./...1..#/......./......./.#.1.../2....#.
+  - 2:.21o.o1/......./.1...../....#../..o..../112.#.#/.1.....
+  - 3:...1#../1....../......2/1...1o1/.#..2.o/1..o..2/.....#1
+  - 4:2o1..../.21o.oo/1.2..#./..#1.../.1#..2./....1../2......
+  - 3:oo1..../1..2.11/1.o..o./..22.1#/#....../..12.../...2..#
+  fieldOfView: 40
+  prompt: Turn the mirrors
+  title: 'Board {0} of {1}   Crystals: {2} of {3}   Turns: {4}'
+  keys: 'Send the light through every crystal.  <color=#8FE3FF>WASD</color> or mouse 
+    <color=#8FE3FF>E/Space/click</color> turn a mirror  <color=#8FE3FF>Q</color>
+    from the start  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick,
+    A, Y, B)</color>'
+  nextKeys: '<color=#8FE3FF>E/Space</color> next board  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: A, B)</color>'
+  all: All {0} boards.
+  turn:
+    clip: {fileID: 8300000, guid: 31486a12c4fd93547bee05ecceb53301, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  lit:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  board:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

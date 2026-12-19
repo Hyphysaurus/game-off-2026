@@ -651,7 +651,9 @@ namespace ShiftJam
             var row = Rect("Stars", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             float x = 0f, rowH = 0f;
             int pipScale = star.roomTotal * (16f * PipScale + PipGap) + 110f > PixMaxText ? 1 : PipScale;   // a room with many stars: smaller, so the row stays on the card
-            for (int k = 0; k < star.roomTotal; k++)
+            // a room with more stars than fit even so: those round the new one, the count says the rest
+            int fit = Mathf.Max(1, Mathf.FloorToInt((PixMaxText - 110f) / (16f * pipScale + PipGap))), first = Mathf.Clamp(star.roomHeld - 1 - fit / 2, 0, Mathf.Max(0, star.roomTotal - fit));
+            for (int k = first; k < Mathf.Min(star.roomTotal, first + fit); k++)
             {
                 var pipRt = Rect("Pip", row, left, left, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
                 bool fresh = k == star.roomHeld - 1;   // the star just earned: its slot starts grey and colours in (D-0407)

@@ -7076,3 +7076,14 @@
   things in the house, letter by letter; a wrong letter takes a block off the tower, seven a word; three words in a row win. The word
   list is in `Resources/WordSettings`. **Checked headless (200 games each):** thinking of things that fit 168, commonest letters first 0,
   any letters 0.
+
+- **D-0500 (18 Dec 2026 20:41, branch `post-jam`) Cross the traffic in the playroom** (star `cross-the-traffic`), toy size, at (421, -63): five lanes
+  of toy cars with a safe strip in the middle; four crossings, each 12 % faster, three lives. It is the walked version of the road
+  game on the PC, hence the name Traffic in the code. Settings `Resources/TrafficSettings`. **Checked headless (200 games each):**
+  looking at every lane 200, also when walking; looking only before the first lane 0; just running 0.
+- **D-0501 (18 Dec 2026 20:41, branch `post-jam`) Checkers in the playroom** (star `checkers`), either size, at (605, -190), against the computer:
+  English rules, jumping is a must, walking away keeps the game. Settings `Resources/DraughtsSettings`. **Checked headless:** as many
+  games of one to seven moves as the rules have (7, 49, 302, 1469, 7361, 36768, 179740); of 40 games a random player wins 0, one who
+  looks one move ahead 10, three ahead 16, five ahead 30; the computer needs 9 ms for a move at most in the editor.
+  Also: the star toast drew one pip for every star of a room in one row; 38 of them downstairs were wider than the card. It shows
+  those round the new star now, the count says the rest (`ToastHud`).

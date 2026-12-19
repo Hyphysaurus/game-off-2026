@@ -652,6 +652,14 @@ MonoBehaviour:
     title: Guess the word
     room: Downstairs
     doneWhen: []
+  - id: cross-the-traffic
+    title: Cross the traffic
+    room: Playroom
+    doneWhen: []
+  - id: checkers
+    title: Checkers
+    room: Playroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

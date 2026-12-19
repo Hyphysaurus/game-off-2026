@@ -18,7 +18,7 @@ namespace ShiftJam
             var s = l.Settings<TopSettings>(TopSettings.ResourceName);
             l.Cue(s, "knock", Sfx + "Toys/Wooden_Toy_Drop_v2.wav"); l.Cue(s, "dashed", Sfx + "Props/Globe_Spin_v1.wav"); l.Cue(s, "mine", Sfx + "UI/UI_Confirm_v2.wav");
             l.Cue(s, "its", Sfx + "UI/Error_v2.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
-            l.Star(s.star, "Spinning tops", "Living Room");
+            l.Star(s.star, "Spinning tops", "Downstairs");
             l.Root.position = l.Free(new Vector3(400f, -160f, -150f), new Vector2(18f, 18f), 30f, 240f);
             Vector3 o = l.Root.position;
 

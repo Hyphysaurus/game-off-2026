@@ -21,7 +21,7 @@ namespace ShiftJam
             var s = l.Settings<FlightSettings>(FlightSettings.ResourceName);
             l.Cue(s, "ring", Sfx + "UI/UI_Confirm_v2.wav"); l.Cue(s, "bump", Sfx + "Toys/Wooden_Toy_Drop_v1.wav"); l.Cue(s, "done", Sfx + "UI/Win_v2.wav");
             l.Cue(s, "engine", Sfx + "Toys/Toy_Helicopter_Loop.wav");
-            l.Star(s.star, "Helicopter rings", "Living Room");
+            l.Star(s.star, "Helicopter rings", "Downstairs");
             l.Root.position = l.Free(new Vector3(330f, -160f, -200f), new Vector2(9f, 9f), 30f, 200f);
 
             // the helicopter on a round pad

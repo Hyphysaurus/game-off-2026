@@ -26,7 +26,7 @@ namespace ShiftJam
             l.Cue(s, "take", Sfx + "Toys/Chess_Fall_v1.wav");
             l.Cue(s, "win", Sfx + "UI/Win_v1.wav");
             l.Cue(s, "lose", Sfx + "UI/Error_v2.wav");
-            l.Star(s.puzzleStar, "Checkmate in one", "Living room");
+            l.Star(s.puzzleStar, "Checkmate in one", "Downstairs");
 
             bool clear = true;
             foreach (Collider c in Physics.OverlapBox(Middle + Vector3.up * 30f, new Vector3(34f, 29f, 34f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore)) { clear = false; l.Say("in the way: " + c.name); }

@@ -24,7 +24,7 @@ namespace ShiftJam
             l.Cue(s, "load", Sfx + "UI/UI_Confirm_v1.wav");
             l.Cue(s, "crash", Sfx + "Toys/Ball_Bounce_v2.wav");
             l.Cue(s, "done", Sfx + "UI/Win_v1.wav");
-            l.Star(s.star, "Train run", "Living Room");
+            l.Star(s.star, "Train run", "Downstairs");
 
             var track = new RailOval { longSide = Long * Piece, shortSide = Short * Piece, radius = Radius };
             float floor = l.TopOf(Middle + Vector3.up * 20f, 40f);

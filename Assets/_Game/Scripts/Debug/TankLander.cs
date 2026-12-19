@@ -25,7 +25,7 @@ namespace ShiftJam
             l.Cue(s, "hit", Sfx + "Toys/Wooden_Toy_Drop_v1.wav");
             l.Cue(s, "win", Sfx + "UI/Win_v1.wav");
             l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
-            l.Star(s.star, "Tank battle", "Living Room");
+            l.Star(s.star, "Tank battle", "Downstairs");
 
             float floor = l.TopOf(Middle + Vector3.up * 20f, 40f);
             l.Check(Mathf.Abs(floor + 160f) < 0.5f, "the floor is under it");

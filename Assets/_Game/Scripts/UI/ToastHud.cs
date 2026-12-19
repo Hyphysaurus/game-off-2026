@@ -650,18 +650,19 @@ namespace ShiftJam
             // The room's stars, then the count.
             var row = Rect("Stars", textBox, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             float x = 0f, rowH = 0f;
+            int pipScale = star.roomTotal * (16f * PipScale + PipGap) + 110f > PixMaxText ? 1 : PipScale;   // a room with many stars: smaller, so the row stays on the card
             for (int k = 0; k < star.roomTotal; k++)
             {
                 var pipRt = Rect("Pip", row, left, left, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
                 bool fresh = k == star.roomHeld - 1;   // the star just earned: its slot starts grey and colours in (D-0407)
-                Image pip = PixelKit.Icon(pipRt, k < star.roomHeld && !fresh ? IconSet.Star : IconSet.StarLocked, PipScale);
+                Image pip = PixelKit.Icon(pipRt, k < star.roomHeld && !fresh ? IconSet.Star : IconSet.StarLocked, pipScale);
                 if (!pip.enabled) { Destroy(pipRt.gameObject); continue; }
                 Vector2 size = pipRt.sizeDelta;
                 pipRt.anchoredPosition = new Vector2(x + size.x * 0.5f, 0f);   // centred pivot: the bump grows from its middle
                 if (fresh)
                 {
                     var fillRt = Rect("Fill", pipRt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
-                    Image fill = PixelKit.Icon(fillRt, IconSet.Star, PipScale);
+                    Image fill = PixelKit.Icon(fillRt, IconSet.Star, pipScale);
                     if (fill.enabled)
                     {
                         Stretch(fillRt);

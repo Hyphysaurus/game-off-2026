@@ -21,7 +21,7 @@ namespace ShiftJam
             l.Cue(s, "drop", Sfx + "Toys/Wooden_Toy_Drop_v1.wav");
             l.Cue(s, "exactDrop", Sfx + "UI/UI_Confirm_v1.wav");
             l.Cue(s, "fall", Sfx + "UI/Defeat.wav");
-            l.Star(s.star, "Block stack", "Living Room");
+            l.Star(s.star, "Block stack", "Downstairs");
             float floor = l.TopOf(Middle + Vector3.up * 20f, 40f);
             l.Check(Mathf.Abs(floor + 160f) < 0.5f, $"the floor is under it (y {floor:F2})");
             foreach (Collider c in Physics.OverlapBox(new Vector3(Middle.x, floor + 45.1f, Middle.z), new Vector3(s.swing + s.width * 0.5f, 45f, s.swing + s.width * 0.5f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))

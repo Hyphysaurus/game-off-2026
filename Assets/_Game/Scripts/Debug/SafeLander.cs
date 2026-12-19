@@ -20,7 +20,7 @@ namespace ShiftJam
             var s = l.Settings<SafeSettings>(SafeSettings.ResourceName);
             l.Cue(s, "press", Sfx + "Props/Safe_Dial_v1.wav"); l.Cue(s, "tried", Sfx + "UI/UI_Notification_v1.wav"); l.Cue(s, "refused", Sfx + "UI/Error_v3.wav");
             l.Cue(s, "open", Sfx + "Props/Safe_Open.wav"); l.Cue(s, "close", Sfx + "Props/Safe_Close_v1.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
-            l.Star(s.star, "Code safe", "Living Room");
+            l.Star(s.star, "Code safe", "Downstairs");
             // room for the safe, its open door and whoever stands before it
             l.Root.position = l.Free(new Vector3(430f, -160f, -190f), new Vector2(14f, 18f), 26f, 220f);
             Transform body = l.Child("Safe", l.Root, l.Root.position + Vector3.forward * 9f, Quaternion.Euler(0f, 180f, 0f));   // its front to the near side

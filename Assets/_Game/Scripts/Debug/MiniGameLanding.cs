@@ -140,6 +140,8 @@ namespace ShiftJam
         {
             var set = Resources.Load<ObjectiveSet>("ObjectiveSet");
             if (set == null) { Fail("no ObjectiveSet"); return; }
+            // a star whose room is no zone is never drawn on the sticker chart
+            if (set.zones == null || !set.zones.Any(z => z != null && string.Equals((z.room ?? "").Trim(), room.Trim(), System.StringComparison.OrdinalIgnoreCase))) { Fail($"star '{id}': no zone for the room '{room}'"); return; }
             var so = new SerializedObject(set);
             SerializedProperty stars = so.FindProperty("stars");
             for (int i = 0; i < stars.arraySize; i++) if (stars.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id) return;

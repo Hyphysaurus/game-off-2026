@@ -6797,3 +6797,8 @@
   floor costs a stroke. The lander finds the holes itself and keeps only those a robot can finish: after furniture has moved,
   run it again. Rules: `MiniGames/GolfRun`. Settings `Resources/GolfSettings`.
   **Checked headless, in the real room:** courses by robots: steady hand 9 strokes, unsteady 9 to 11, wild 12 to 19.
+
+- **Fix, 18 Dec 2026 16:53 (branch `post-jam`): the downstairs mini games' eight stars show on the sticker chart.** They were given the room
+  "Living Room", but the chart's zone is called "Downstairs", so they counted in the total and were drawn nowhere. The rooms are
+  corrected, and a lander now fails when a star's room is no zone. Rooms now hold up to 15 stars: the star toast's pips become
+  half as big when a row of them would be wider than its card, and the chart shrinks to fit the screen as it did before.

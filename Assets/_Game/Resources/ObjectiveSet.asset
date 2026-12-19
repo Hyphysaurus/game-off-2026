@@ -370,7 +370,7 @@ MonoBehaviour:
     doneWhen: []
   - id: chess-mate
     title: Checkmate in one
-    room: Living room
+    room: Downstairs
     doneWhen: []
   - id: hoop-shots
     title: Hoop shots
@@ -386,7 +386,7 @@ MonoBehaviour:
     doneWhen: []
   - id: train-run
     title: Train run
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: gallery
     title: Shooting gallery
@@ -394,7 +394,7 @@ MonoBehaviour:
     doneWhen: []
   - id: tank-battle
     title: Tank battle
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: copycat
     title: Copycat
@@ -402,7 +402,7 @@ MonoBehaviour:
     doneWhen: []
   - id: block-stack
     title: Block stack
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: claw-hunt
     title: Claw hunt
@@ -418,15 +418,15 @@ MonoBehaviour:
     doneWhen: []
   - id: puck-table
     title: Puck table
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: helicopter-rings
     title: Helicopter rings
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: code-safe
     title: Code safe
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: pop-up-monsters
     title: Pop-up monsters
@@ -442,7 +442,7 @@ MonoBehaviour:
     doneWhen: []
   - id: spinning-tops
     title: Spinning tops
-    room: Living Room
+    room: Downstairs
     doneWhen: []
   - id: floor-golf
     title: Floor golf

@@ -6780,7 +6780,7 @@
   right ones win the star. Under its cup the ball is not drawn, so nothing shows through. Rules: `MiniGames/CupRun`.
   **Checked headless:** a robot that follows the ball wins the star 200 of 200, one that guesses 0 of 200; cups never overlap.
 - **D-0442 (18 Dec 2026 16:38, branch `post-jam`) Four in a row in the playroom** (star `four-in-a-row`). A standing board at
-  (333, -67), both sizes, you are red against the computer; it looks 4 moves ahead and is careless 15% of the time. The loser
+  (329, -76), both sizes, you are red against the computer; it looks 4 moves ahead and is careless 15% of the time. The loser
   starts the next game; walking away keeps the game. Rules and computer: `MiniGames/FourRun`.
   **Checked headless:** of 60 games a random player wins 0, one who looks 2 moves ahead 19, one who looks 6 ahead 45.
 

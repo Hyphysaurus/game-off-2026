@@ -234,6 +234,11 @@ namespace ShiftJam
                     foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) taken.Add(r.bounds);
                     foreach (Collider c in g.GetComponentsInChildren<Collider>()) if (c.isTrigger) taken.Add(c.bounds);   // where its E works
                 }
+            // nor where anything else in the house answers E: a ruler to pick up, a switch, a car
+            foreach (GameObject g in Scene.GetRootGameObjects())
+                if (g.transform != Root && !g.name.Contains("(D-04"))
+                    foreach (IInteractable other in g.GetComponentsInChildren<IInteractable>())
+                        foreach (Collider c in ((Component)other).GetComponentsInChildren<Collider>()) if (c.bounds.min.y < wish.y + 10f && c.bounds.max.y > wish.y - 1f) taken.Add(c.bounds);
             bool Open(Vector3 p)
             {
                 for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)

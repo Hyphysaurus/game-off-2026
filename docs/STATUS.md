@@ -4,7 +4,7 @@
 - Every game has a settings asset in `Resources/` with an `On` switch, and a lander under Shift Jam > Mini Games (safe to run again).
 - **HIS TEST, room by room** (T = toy, L = life size; no letter = both):
   - Bedroom: claw machine: hop into the bucket on its roof (T), shove the star out of the corner, then win it with the claw (L); claw hunt: E on the gold ring in the case (T) · copycat mats (-62, 46) · marble maze (10, -100) · cup shuffle (-33, -13) · domino line (66, -74) · Road Hop disc (-60, -100), Hungry Worm disc (80, -100).
-  - Playroom: family PC menu with the discs found · hoop: E at the yellow throw line (L), dunk through it (T) · jigsaw (453, -26) · drawing pairs (471, -143) · pop-up monsters (422, -123) · four in a row (333, -67) · floor golf, yellow tee (440, -190) · shooting gallery (352, -292), needs a weapon · Brick Bounce disc (440, -60), Moon Drop disc (480, -60).
+  - Playroom: family PC menu with the discs found · hoop: E at the yellow throw line (L), dunk through it (T) · jigsaw (453, -26) · drawing pairs (471, -143) · pop-up monsters (422, -123) · four in a row (329, -76) · floor golf, yellow tee (440, -190) · shooting gallery (352, -292), needs a weapon · Brick Bounce disc (440, -60), Moon Drop disc (480, -60).
   - Downstairs: chess, mate in one, checkers (405, -75) · toy train (296, -104) · puck table (376, -124) · spinning tops (420, -128) · helicopter rings (296, -190) · code safe (440, -190) · tanks (420, -275) · block stack (262, -305) · Bug Swarm disc (345, -45), Block Fall disc (230, -310), Crumb Chase disc (470, -300).
 - **Look at first:** does E start each one (nothing else grabs it), does the camera come back after Esc, are the words readable, too easy or too hard.
 

@@ -6768,3 +6768,9 @@
   3, the blue rabbit costs 3; a miss slows the next swing. 45 seconds, 35 points win the star. The monsters are the looks of the
   game's own monster prefabs, without their scripts. Rules: `MiniGames/PopUpRun`. Settings `Resources/PopUpSettings`.
   **Checked headless:** quick robots win the star 200 of 200 (mouse and keyboard), a slow one 6 of 200, hammering anywhere 0.
+
+- **D-0440 (18 Dec 2026 16:33, branch `post-jam`) Two more discs for the family PC: Crumb Chase and Moon Drop.** Crumb Chase: eat
+  every crumb in a maze with three chasers, four sweets turn the chase round (disc downstairs at (470, -300), target 300).
+  Moon Drop: land softly on the flat place before the fuel is gone (disc in the playroom at (480, -60), target 400). Seven discs
+  now; the menu's rows move closer together as there are more. Code: `MiniGames/ScreenGamesThree`.
+  **Checked headless:** every disc game's target is reached by a robot (the lander now fails if not), and every game ends.

@@ -49,6 +49,8 @@ namespace ShiftJam
             Disc(l, "bugs", "Bug Swarm", "CD_01", -160f, new Vector3(345, -160, -45), new Vector3(440, -160, -110), new Vector3(360, -160, -30));
             Disc(l, "road", "Road Hop", "CD_02", 0f, new Vector3(-60, 0, -100), new Vector3(0, 0, -100), new Vector3(-90, 0, -60));
             Disc(l, "fall", "Block Fall", "CD_01", -160f, new Vector3(230, -160, -310), new Vector3(260, -160, -240), new Vector3(440, -160, -60));
+            Disc(l, "crumbs", "Crumb Chase", "CD_02", -160f, new Vector3(470, -160, -300), new Vector3(300, -160, -60), new Vector3(250, -160, -200), new Vector3(400, -160, -330));
+            Disc(l, "moon", "Moon Drop", "CD_01", 0f, new Vector3(480, 0, -300), new Vector3(330, 0, -330), new Vector3(480, 0, -60), new Vector3(300, 0, -60), new Vector3(370, 0, -60));
             Games(l);
             l.Finish();
         }
@@ -110,7 +112,7 @@ namespace ShiftJam
                     best = Mathf.Max(best, game.Score); scores += " " + game.Score + (game.Over ? "" : "+");
                     if (seed == 1) { game.Draw(screen); ArcadeComputer.DrawOver(screen, game, game.Score, true); Save(screen, "arcade_" + id + "_over"); }
                 }
-                l.Check(best > 0 && clumsy == 4, $"{id}: four robot games and four clumsy ones scored{scores} (target {target}; + still going after ten minutes); {clumsy} of the 4 clumsy ones ended");
+                l.Check(best >= target && clumsy == 4, $"{id}: four robot games and four clumsy ones scored{scores} (target {target}; + still going after ten minutes); {clumsy} of the 4 clumsy ones ended");
             }
             ArcadeComputer.DrawMenu(screen, ArcadeComputer.MakeGames(0), 1, id => id != "bugs", id => id == "worm" ? 160 : 45);
             Save(screen, "arcade_menu");

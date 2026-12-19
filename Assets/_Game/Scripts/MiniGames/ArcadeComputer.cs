@@ -34,7 +34,7 @@ namespace ShiftJam
         private bool _reached, _best;
 
         /// <summary>Every disc game there is, in menu order.</summary>
-        public static ScreenGame[] MakeGames(int seed) => new ScreenGame[] { new BrickGame(seed), new WormGame(seed + 1), new BugGame(seed + 2), new RoadGame(seed + 3), new FallGame(seed + 4) };
+        public static ScreenGame[] MakeGames(int seed) => new ScreenGame[] { new BrickGame(seed), new WormGame(seed + 1), new BugGame(seed + 2), new RoadGame(seed + 3), new FallGame(seed + 4), new CrumbGame(seed + 5), new MoonGame(seed + 6) };
 
         private ScreenGame Game => _games[_at - 1];
 
@@ -161,11 +161,12 @@ namespace ShiftJam
             s.Clear(PixelScreen.Night);
             s.Middle("FAMILY PC", 8, PixelScreen.Mint, 2);
             s.Box(10, 22, PixelScreen.Width - 20, 1, PixelScreen.Dim);
+            int row = Mathf.Min(11, 68 / (games.Length + 1));   // closer together as there are more
             for (int i = 0; i <= games.Length; i++)
             {
-                int y = 28 + i * 11;
+                int y = 28 + i * row;
                 bool open = i == 0 || has(games[i - 1].Id);
-                if (i == at) { s.Box(8, y - 2, PixelScreen.Width - 16, 9, new Color32(24, 62, 66, 255)); s.Text(">", 11, y, PixelScreen.Gold); }
+                if (i == at) { s.Box(8, y - 2, PixelScreen.Width - 16, Mathf.Min(9, row), new Color32(24, 62, 66, 255)); s.Text(">", 11, y, PixelScreen.Gold); }
                 s.Text(i == 0 ? "PADDLE RALLY" : open ? games[i - 1].Title : "NO DISC", 19, y, open ? PixelScreen.Ink : PixelScreen.Dim);
                 string right = i == 0 ? "VS COMPUTER" : open ? best(games[i - 1].Id) + "/" + games[i - 1].Target : "?";
                 s.Text(right, PixelScreen.Width - 12 - PixelScreen.WideOf(right), y, !open ? PixelScreen.Dim : i > 0 && best(games[i - 1].Id) >= games[i - 1].Target ? PixelScreen.Gold : PixelScreen.Mint);

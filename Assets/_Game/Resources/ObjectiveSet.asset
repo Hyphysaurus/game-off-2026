@@ -528,6 +528,10 @@ MonoBehaviour:
     title: Sliding picture
     room: Bedroom
     doneWhen: []
+  - id: reversi
+    title: Reversi
+    room: Downstairs
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

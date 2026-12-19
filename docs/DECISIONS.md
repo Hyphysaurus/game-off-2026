@@ -6920,3 +6920,11 @@
   panda poster in nine pieces, one taken out. Left half done it stays as it is until the game is closed. Rules
   `MiniGames/SlideRun`, settings `Resources/SlideSettings`. **Checked headless:** 200 mixes need 12 to 28 moves, all solvable;
   random presses solve 1 of 200 in 1000.
+
+- **D-0466 (18 Dec 2026 18:38, branch `post-jam`) Reversi downstairs** (star `reversi`), both sizes, at (357, -81). Black for the player, small
+  marks where it may go (`showMoves`), the game is kept when the player walks off. Rules `MiniGames/FlipRun`, settings
+  `Resources/FlipSettings`. **Checked headless:** the number of games of 1 to 6 moves matches Reversi's known ones; of 60 games
+  a random player wins 3, one who looks a move ahead 13, five ahead 56.
+- **D-0467 (18 Dec 2026 18:38, branch `post-jam`) Two more discs for the family PC**: Number Merge (bedroom, target 1500) and Mole Garden
+  (kitchen, target 300; Space digs, held it sets a flag). Both in `MiniGames/ScreenGamesFour`. The menu's lines sit closer now
+  that there are ten. **Checked headless by robots:** merge 1616 to 5816, moles 744 to 902; stick wagging stays under both targets.

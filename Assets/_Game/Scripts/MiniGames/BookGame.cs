@@ -53,6 +53,7 @@ namespace ShiftJam
             {
                 BookPage p = _pages[At]; Interactor who = session.User; _voice.Play(_s.mark); mark.Put(p.Game, who, _s); Toasts.ShowFor(who, string.Format(_s.marked, p.Title, p.Room)); PlayLog.Tell("game book: marked " + p.Title); session.End(); return;
             }
+            if (k.Alt) { for (int i = 1; i <= _pages.Count; i++) { int n = (At + i) % _pages.Count; if (_pages[n].Star.Length == 0 || Objectives.HasStar(_pages[n].Star)) continue; Turn(n); break; } return; }   // the next star still to win
             if (k.Step.x != 0) Turn((At + k.Step.x + _pages.Count) % _pages.Count); else if (k.Step.y != 0) Turn(Room(-k.Step.y));
         }
 

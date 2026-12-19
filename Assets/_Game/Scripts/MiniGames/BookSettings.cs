@@ -17,7 +17,7 @@ namespace ShiftJam
         [Tooltip("{0} the game, {1} its room, {2} its place in the room, {3} games in that room, {4} its star.")]
         public string title = "{0}   {1} {2}/{3}   {4}";
         public string star = "Star won", noStar = "Star still to win", without = "";
-        public string keys = "<color=#8FE3FF>A/D</color> game  <color=#8FE3FF>W/S</color> room  <color=#8FE3FF>E/Space</color> mark it  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>";
+        public string keys = "<color=#8FE3FF>A/D</color> game  <color=#8FE3FF>W/S</color> room  <color=#8FE3FF>Q</color> next star to win  <color=#8FE3FF>E/Space</color> mark it  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, Y, A, B)</color>";
         [Tooltip("{0} the game, {1} its room.")] public string marked = "{0} ({1}) has a beam of light over it.";
 
         [Header("Sounds")]

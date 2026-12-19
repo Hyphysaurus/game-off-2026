@@ -7174,3 +7174,12 @@
   turns green, before the rival does; five rivals from 600 down to 340 ms, three lives; from the third on the lamp may flash blue, which
   does not count. Settings `Resources/BellSettings` (`rivals`). **Checked headless (300 games each):** a hand of 0.26 s always wins, 0.30 s
   284, 0.36 s 126, one that takes any light for green 57, hitting all the time 0.
+- **D-0522 (18 Dec 2026 21:58, branch `post-jam`) Hot potato in the playroom** (star `hot-potato`), toy size, at (490, -172): one bomb, the toy and
+  three food figures; a touch passes it on, whoever has it when the fuse ends is out, the last one left wins. Leaving the floor brings
+  the bomb to the toy. The others get quicker with every one that is out. Settings `Resources/FuseSettings`. **Checked headless (200
+  games each):** running away well and hunting the nearest 196, slow to see 82, walking 6, standing still 0, wandering 0.
+- **D-0523 (18 Dec 2026 21:58, branch `post-jam`) Spot the difference in the bedroom** (star `spot-the-difference`), either size, at (20, 60): two
+  trays of twelve of the pack's wooden toys, choose on the right one what is not as on the left; five rounds in 50 seconds, a wrong
+  choice costs 4. Some toys are nearly alike. Settings `Resources/SpotSettings`. **Checked headless (200 games each):** looking at a
+  pair in 0.45 s 199, in 0.6 s 180, choosing anything 0.
+  Also: the game books (D-0484) have a key for the next star still to win (Q, pad Y), as the bedroom alone has over 30 pages.

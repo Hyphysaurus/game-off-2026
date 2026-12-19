@@ -736,6 +736,14 @@ MonoBehaviour:
     title: Bell duel
     room: Garden
     doneWhen: []
+  - id: hot-potato
+    title: Hot potato
+    room: Playroom
+    doneWhen: []
+  - id: spot-the-difference
+    title: Spot the difference
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

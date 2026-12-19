@@ -51,7 +51,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { _player = who; _run = null; _waiting = true; _waited = 0f; _hud.Show(string.Format(_s.title, 0), _s.climb); }
+                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = null; _waiting = true; _waited = 0f; _hud.Show(string.Format(_s.title, 0), _s.climb); }
             }
             if (_player != null && (_player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy)) Close();
             if (_player != null)

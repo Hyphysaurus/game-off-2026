@@ -42,7 +42,7 @@ namespace ShiftJam
             {
                 Interactor who = _asked; _asked = null;
                 // whoever is in the pen already starts outside again
-                if (PromptFor(who).Length > 0) { _player = who; _run = new HerdRun(_s, _run.Birds.Select((b, i) => b.Home ? _start[i] : b.At).ToArray(), System.Environment.TickCount); Words(); }
+                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = new HerdRun(_s, _run.Birds.Select((b, i) => b.Home ? _start[i] : b.At).ToArray(), System.Environment.TickCount); Words(); }
             }
             if (_player != null && (_player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy)) Close();
             Vector2? toy = null;

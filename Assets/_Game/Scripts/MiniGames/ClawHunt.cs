@@ -68,7 +68,7 @@ namespace ShiftJam
 
         private void Begin(Interactor who)
         {
-            _player = who;
+            _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); });
             if (!Inside(out Vector2 toy)) { game.TakeBack(); _player = null; return; }
             _run = new ClawHuntRun(_s, game.SteerArea, spots, game.LentAt, toy, System.Environment.TickCount);
             _coins = 0; _was = _run.Now; _outAt = -1f;

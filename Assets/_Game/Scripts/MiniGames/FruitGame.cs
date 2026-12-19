@@ -37,7 +37,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { _player = who; _run = new FruitRun(_s, System.Environment.TickCount); _told = -1; }
+                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = new FruitRun(_s, System.Environment.TickCount); _told = -1; }
             }
             if (_run == null) return;
             if (_player == null || _player.Shifter == null || _player.Shifter.Size != ShiftSize.Toy) { Close(); return; }

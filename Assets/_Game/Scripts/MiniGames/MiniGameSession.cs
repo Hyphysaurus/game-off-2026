@@ -122,6 +122,7 @@ namespace ShiftJam
             _view.Begin(cam, shot.position, shot.rotation, fov, blendIn);
             _armed = false; _heldStep = Vector2Int.zero; _now = default;
             _active = true;
+            MiniGameTurn.Take(who, this, () => { if (_user == who) End(); });
             return true;
         }
 

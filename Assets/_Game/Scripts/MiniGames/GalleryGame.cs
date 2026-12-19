@@ -62,7 +62,7 @@ namespace ShiftJam
         {
             WeaponHolder gun = who.GetComponentInChildren<WeaponHolder>();
             if (gun == null || gun.Current == null) { Toasts.ShowFor(who, _s.noGun, ToastKind.Refused); return; }
-            _player = who; _hits = 0; _left = _s.seconds; _next = Time.time + 1f;
+            _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _hits = 0; _left = _s.seconds; _next = Time.time + 1f;
             foreach (GalleryTarget t in targets) t.Lie(false);
             _voice.Play(_s.start);
             _hud.Show(string.Format(_s.title, 0), _s.keys);

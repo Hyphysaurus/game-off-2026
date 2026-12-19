@@ -6908,3 +6908,6 @@
   at 4 of 1199 places the lander walked to from the post, never inside another game. Rules `MiniGames/DetectRun`, settings
   `Resources/DetectSettings`. **Checked headless (200 hunts each, open ground):** listening finds all four 200 times, after 40 s
   on average; listening badly 186; walking about and digging 0.
+- **One game at a time (18 Dec 2026 18:23):** the games the toy walks about in go on until they are left, so starting a second one
+  would have laid two panels over each other. `MiniGames/MiniGameTurn` now ends the one before, for each player. Found by
+  reading; compiled, not checked in play mode.

@@ -42,7 +42,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { _player = who; CancelInvoke(); Away(); _run = new DetectRun(_s, _flat, Flat(who), System.Environment.TickCount); Words(); }
+                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); CancelInvoke(); Away(); _run = new DetectRun(_s, _flat, Flat(who), System.Environment.TickCount); Words(); }
             }
             if (_blink > 0f && (_blink -= Time.deltaTime) <= 0f) lamp.SetActive(false);
             for (int i = 0; i < treasures.Length; i++) if (treasures[i].gameObject.activeSelf) { treasures[i].position = Vector3.MoveTowards(treasures[i].position, _up[i], Time.deltaTime * 5f); treasures[i].Rotate(0f, 120f * Time.deltaTime, 0f, Space.World); }

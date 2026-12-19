@@ -38,7 +38,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { _player = who; _run = new StatueRun(_s, _wins, System.Environment.TickCount); _was = StatueRun.Phase.Away; _tick = 0f; Lamp(false); Words(); }
+                if (PromptFor(who).Length > 0) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = new StatueRun(_s, _wins, System.Environment.TickCount); _was = StatueRun.Phase.Away; _tick = 0f; Lamp(false); Words(); }
             }
             float to = _run != null ? _run.Facing : 1f; _facing = _run != null ? to : Mathf.MoveTowards(_facing, to, Time.deltaTime * 2f);
             bear.rotation = _front * Quaternion.Euler(0f, 180f * (1f - Mathf.SmoothStep(0f, 1f, _facing)), 0f);

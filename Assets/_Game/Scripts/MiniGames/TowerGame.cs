@@ -46,7 +46,7 @@ namespace ShiftJam
                 Interactor who = _asked; _asked = null;
                 if (PromptFor(who).Length > 0)
                 {
-                    if (_player == null) { _player = who; _run = new TowerRun(rings.Length); Words(); }
+                    if (_player == null) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _run = new TowerRun(rings.Length); Words(); }
                     else
                     {
                         int peg = Peg(who); if (_run.CanTake(peg)) { _run.Take(peg); _voice.Play(_s.lift); } else { _run.Put(peg); _voice.Play(_s.drop); Words(); if (_run.Done) Finish(); }

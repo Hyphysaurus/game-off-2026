@@ -63,7 +63,7 @@ namespace ShiftJam
                 Interactor who = _asked; _asked = null;
                 if (PromptFor(who).Length > 0)
                 {
-                    if (_player == null) { CancelInvoke(); _player = who; if (_run.Done) Lay(); Words(); }
+                    if (_player == null) { CancelInvoke(); _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); if (_run.Done) Lay(); Words(); }
                     else { int box = Nearest(who, out int to); if (box >= 0) Push(box, to); else { Lay(); _voice.Play(_s.shove); Words(); } }
                 }
             }

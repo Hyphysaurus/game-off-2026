@@ -50,7 +50,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { _player = _near = who; _tunes = 0; Tune(); }
+                if (PromptFor(who).Length > 0) { _player = _near = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); _tunes = 0; Tune(); }
             }
             Interactor feet = _player != null ? _player : _near;
             if (feet != null && (feet.Shifter == null || !feet.isActiveAndEnabled)) { if (feet == _player) Close(); _near = null; feet = null; }

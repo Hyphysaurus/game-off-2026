@@ -47,7 +47,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0) { if (_run == null) { _player = who; Board(0); } else Press(Under(who)); }
+                if (PromptFor(who).Length > 0) { if (_run == null) { _player = who; MiniGameTurn.Take(who, this, () => { if (_player == who) Close(); }); Board(0); } else Press(Under(who)); }
             }
             for (int i = 0; i < plates.Length; i++) if (_press[i] > 0f) { _press[i] = Mathf.Max(0f, _press[i] - Time.deltaTime * 5f); plates[i].localPosition = _home[i] + Vector3.down * (0.12f * Mathf.Sin(_press[i] * Mathf.PI)); }
             if (_run == null) return;

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39d87b93ff1cd74db45a2ca692a737d, type: 3}
+  m_Name: WallSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.WallSettings
+  on: 1
+  online: 0
+  star: sliding-walls
+  walls: 16
+  lives: 3
+  speed: {x: 8, y: 17}
+  apart: 14
+  lowFrom: 3
+  windowFrom: 8
+  gap: 2
+  edge: 0.9
+  shove: 14
+  prompt: Face the walls
+  title: 'Walls: {0} of {1}   Lives: {2}'
+  keys: Stand where the gap comes, jump over the low ones
+  won: Through all {0} walls.
+  lost: '{0} of {1} walls.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  through:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  hit:
+    clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

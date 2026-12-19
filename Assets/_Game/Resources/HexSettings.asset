@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d83887b89e09b45429ada276e0651814, type: 3}
+  m_Name: HexSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.HexSettings
+  on: 1
+  online: 0
+  star: bridges
+  mistakes: 0.6
+  answerSeconds: 0.6
+  fieldOfView: 40
+  prompt: Play bridges
+  how: Red joins the left side to the right side. Blue joins the near side to the
+    far side. One stone a turn.
+  yours: Your turn, red
+  theirs: Blue thinks
+  keys: '<color=#8FE3FF>WASD</color> or mouse  <color=#8FE3FF>E/Space/click</color>
+    put a stone  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A,
+    B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: Red is across
+  lost: Blue is across
+  put:
+    clip: {fileID: 8300000, guid: 31486a12c4fd93547bee05ecceb53301, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  refused:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

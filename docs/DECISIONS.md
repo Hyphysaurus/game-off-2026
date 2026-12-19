@@ -7149,3 +7149,19 @@
   tiles one colour from the near left corner; three boards with 3, 2 and 1 turns more than the plan of always taking the most needs.
   Settings `Resources/FloodSettings`. **Checked headless (200 rows of three boards):** the plan itself always wins, with one careless
   turn in six 132, going round the colours 0, anything 0.
+- **D-0516 (18 Dec 2026 21:46, branch `post-jam`) Bridges in the garden** (star `bridges`), either size, at (344, 197): 49 six-sided cells, red joins
+  left and right, blue near and far, one stone a turn; one of them always gets across. The board plays blue by comparing how many stones
+  each side still needs; `mistakes` in `Resources/HexSettings` makes it weaker. **Checked headless (40 games each):** best play wins 34,
+  the board against itself 28 for red, misjudging by two steps 21, straight across 0, anywhere 0. Its longest thought took 111 ms in the
+  editor, one short stop per turn.
+- **D-0517 (18 Dec 2026 21:46, branch `post-jam`) Waiter in the garden** (star `waiter`), toy size, at (384, 164): carry three stacks of cups from
+  table to table through three gates in 35 seconds; every change of speed or direction makes them sway, more with each load. Settings
+  `Resources/TraySettings` (`sway`). **Checked headless (100 games each):** walking with keys 96 with about four drops, walking with an
+  eased stick 100 without any, sprinting with keys 0, sprinting with an eased stick 23.
+- **D-0518 (18 Dec 2026 21:46, branch `post-jam`) Sliding walls in the playroom** (star `sliding-walls`), toy size, at (439, -169): 16 walls with a
+  gap, a low edge or a window come quicker and quicker, three lives. They have no colliders, the rules decide who is hit. Settings
+  `Resources/WallSettings`. **Checked headless (200 games each):** whoever sees the gap and goes there wins every time, walking too, so
+  the numbers may want to go up after a try; never jumping 0, standing still 0.
+- **D-0519 (18 Dec 2026 21:46, branch `post-jam`) Ring sorting in the bedroom** (star `ring-sorting`), either size, at (0, 30): put each colour on a
+  peg of its own; boards of 3, 4 and 5 colours, new ones each time. Settings `Resources/PourSettings`. **Checked headless:** each of 100
+  boards of every kind can be done, in about 11, 15 and 20 moves.

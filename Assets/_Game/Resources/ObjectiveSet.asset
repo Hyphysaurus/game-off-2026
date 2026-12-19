@@ -712,6 +712,22 @@ MonoBehaviour:
     title: Colour flood
     room: Bedroom
     doneWhen: []
+  - id: bridges
+    title: Bridges
+    room: Garden
+    doneWhen: []
+  - id: waiter
+    title: Waiter
+    room: Garden
+    doneWhen: []
+  - id: sliding-walls
+    title: Sliding walls
+    room: Playroom
+    doneWhen: []
+  - id: ring-sorting
+    title: Ring sorting
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

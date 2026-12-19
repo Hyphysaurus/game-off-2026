@@ -34,7 +34,7 @@ namespace ShiftJam
         private bool _reached, _best;
 
         /// <summary>Every disc game there is, in menu order.</summary>
-        public static ScreenGame[] MakeGames(int seed) => new ScreenGame[] { new BrickGame(seed), new WormGame(seed + 1), new BugGame(seed + 2), new RoadGame(seed + 3), new FallGame(seed + 4), new CrumbGame(seed + 5), new MoonGame(seed + 6), new MergeGame(seed + 7), new MoleGame(seed + 8) };
+        public static ScreenGame[] MakeGames(int seed) => new ScreenGame[] { new BrickGame(seed), new WormGame(seed + 1), new BugGame(seed + 2), new RoadGame(seed + 3), new FallGame(seed + 4), new CrumbGame(seed + 5), new MoonGame(seed + 6), new MergeGame(seed + 7), new MoleGame(seed + 8), new SkyGame(seed + 9), new CaveGame(seed + 10) };
 
         private ScreenGame Game => _games[_at - 1];
 
@@ -161,10 +161,12 @@ namespace ShiftJam
             s.Clear(PixelScreen.Night);
             s.Middle("FAMILY PC", 8, PixelScreen.Mint, 2);
             s.Box(10, 22, PixelScreen.Width - 20, 1, PixelScreen.Dim);
-            int row = Mathf.Min(11, 70 / (games.Length + 1));   // closer together as there are more
-            for (int i = 0; i <= games.Length; i++)
+            const int Shown = 10;   // the list moves when there are more
+            int row = Mathf.Min(11, 70 / Mathf.Min(Shown, games.Length + 1)), first = Mathf.Clamp(at - Shown / 2, 0, Mathf.Max(0, games.Length + 1 - Shown)), end = Mathf.Min(games.Length, first + Shown - 1);
+            if (first > 0) s.Text("-", 11, 26, PixelScreen.Dim); if (end < games.Length) s.Text("+", 11, 26 + (end - first) * row, PixelScreen.Dim);
+            for (int i = first; i <= end; i++)
             {
-                int y = 26 + i * row;
+                int y = 26 + (i - first) * row;
                 bool open = i == 0 || has(games[i - 1].Id);
                 if (i == at) { s.Box(8, y - (row < 9 ? 1 : 2), PixelScreen.Width - 16, Mathf.Min(9, row), new Color32(24, 62, 66, 255)); s.Text(">", 11, y, PixelScreen.Gold); }
                 s.Text(i == 0 ? "PADDLE RALLY" : open ? games[i - 1].Title : "NO DISC", 19, y, open ? PixelScreen.Ink : PixelScreen.Dim);

@@ -7198,3 +7198,10 @@
   let go, keep the nose level in the air and land behind the row; 2 to 6 cars, three crashes end it. A red mark shows where the bar
   stood last time. Settings `Resources/StuntSettings`. **Checked headless (200 games each):** 0.04 s off and tilting 200, 0.08 s off
   195, never tilting 8, letting go anywhere 10.
+- **D-0528 (18 Dec 2026 22:20, branch `post-jam`) Two more discs for the family PC.** Falling Stones (garden, 455, 137): aim and burst stones before
+  they reach six houses, target 900. Cave Flyer (bedroom, -24, 35): hold to rise, let go to sink, the cave gets narrower and faster,
+  target 700. They count towards the star `disc-scores`. Code in `ScreenGamesFive.cs`. **Checked headless (4 robot games each, 4 that
+  only wag the stick):** Falling Stones 1200 to 1368 against 54 to 102, Cave Flyer 1436 to 1902 against 26 to 79.
+- **D-0529 (18 Dec 2026 22:20, branch `post-jam`) The computer's menu moves, and the discs have a second try for a place.** The menu shows ten rows and
+  moves with the choice (- and + say there is more). Newer games stand near two old disc places, so the lander now takes a tighter
+  one when no open floor is left: Brick Bounce is at (440, -60), Moon Drop at (480, -60), Number Merge at (53, 59).

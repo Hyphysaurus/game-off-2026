@@ -53,16 +53,19 @@ namespace ShiftJam
             Disc(l, "moon", "Moon Drop", "CD_01", 0f, new Vector3(480, 0, -300), new Vector3(330, 0, -330), new Vector3(480, 0, -60), new Vector3(300, 0, -60), new Vector3(370, 0, -60));
             Disc(l, "merge", "Number Merge", "CD_02", 0f, l.Free(new Vector3(60, 0, 30), new Vector2(12.5f, 12.5f), 66f, 170f));
             Disc(l, "moles", "Mole Garden", "CD_01", -160f, new Vector3(636, -160, -90), new Vector3(560, -160, -40), new Vector3(640, -160, -50), new Vector3(500, -160, -180));
+            Disc(l, "sky", "Falling Stones", "CD_02", l.TopOf(new Vector3(560f, -100f, 250f), 120f), l.Free(new Vector3(470f, l.TopOf(new Vector3(560f, -100f, 250f), 120f), 150f), new Vector2(12.5f, 12.5f), 66f, 220f));
+            Disc(l, "cave", "Cave Flyer", "CD_01", 0f, l.Free(new Vector3(-40f, 0f, 60f), new Vector2(12.5f, 12.5f), 66f, 200f));
             Games(l);
             l.Finish();
         }
 
         private static void Disc(MiniGameLanding l, string game, string title, string prop, float floor, params Vector3[] spots)
         {
+            foreach (float room in new[] { 12f, 6.5f })   // open floor first, then just room for the beam
             foreach (Vector3 spot in spots)
             {
                 if (!Physics.Raycast(spot + Vector3.up * 60f, Vector3.down, out RaycastHit hit, 70f, ~0, QueryTriggerInteraction.Ignore) || Mathf.Abs(hit.point.y - floor) > 1.5f) continue;
-                if (Physics.CheckBox(hit.point + Vector3.up * 34f, new Vector3(12f, 32.5f, 12f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (Physics.CheckBox(hit.point + Vector3.up * 34f, new Vector3(room, 32.5f, room), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore)) continue;
                 Transform t = l.Child("Disc: " + title, l.Root, hit.point + Vector3.up * 5.4f, Quaternion.identity);
                 t.gameObject.layer = 2;
                 var touch = t.gameObject.AddComponent<SphereCollider>(); touch.isTrigger = true; touch.radius = 5f;
@@ -117,7 +120,7 @@ namespace ShiftJam
                 l.Check(best >= target && (clumsy == 4 || (clumsy > 0 && clumsyBest < target)),   // it can end, and one that goes on goes nowhere
                      $"{id}: four robot games and four clumsy ones scored{scores} (target {target}; + still going after ten minutes); {clumsy} of the 4 clumsy ones ended");
             }
-            ArcadeComputer.DrawMenu(screen, ArcadeComputer.MakeGames(0), 1, id => id != "bugs", id => id == "worm" ? 160 : 45);
+            ArcadeComputer.DrawMenu(screen, ArcadeComputer.MakeGames(0), 9, id => id != "bugs", id => id == "worm" ? 160 : 45);
             Save(screen, "arcade_menu");
         }
 

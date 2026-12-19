@@ -540,6 +540,14 @@ MonoBehaviour:
     title: Sea battle
     room: Downstairs
     doneWhen: []
+  - id: pinball
+    title: Pinball
+    room: Downstairs
+    doneWhen: []
+  - id: catch-rabbit
+    title: Catch the rabbit
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

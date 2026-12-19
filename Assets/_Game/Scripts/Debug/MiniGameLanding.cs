@@ -32,7 +32,7 @@ namespace ShiftJam
             int at = System.Array.IndexOf(args, "-landers");
             foreach (string name in at < 0 ? new string[0] : args[at + 1].Split(','))
             {
-                var land = typeof(MiniGameLanding).Assembly.GetType("ShiftJam." + name)?.GetMethod("Land");
+                var land = name == "Flat" ? typeof(MiniGameLanding).GetMethod(nameof(FlatAll)) : typeof(MiniGameLanding).Assembly.GetType("ShiftJam." + name)?.GetMethod("Land");
                 if (land == null) { Debug.Log("[Landers] FAILED: no " + name + ".Land"); Failed = true; continue; }
                 try { land.Invoke(null, null); } catch (System.Exception e) { Debug.Log("[Landers] FAILED: " + name + ": " + (e.InnerException ?? e)); Failed = true; }
             }
@@ -274,6 +274,25 @@ namespace ShiftJam
             return wish;
         }
 
+        /// <summary>Every place a toy can walk to from a start, step by step over the real ground (the start first). Flat stretches
+        /// only, no more than <paramref name="rise"/> above or below the start, with <paramref name="wide"/> free round each.</summary>
+        public List<Vector3> Walk(Vector3 from, float step, float within, float rise, float wide)
+        {
+            Physics.SyncTransforms(); var seen = new Dictionary<Vector2Int, Vector3> { [Vector2Int.zero] = from }; var open = new Queue<Vector2Int>(); open.Enqueue(Vector2Int.zero); var all = new List<Vector3> { from }; int far = Mathf.RoundToInt(within / step);
+            while (open.Count > 0)
+            {
+                Vector2Int at = open.Dequeue(); Vector3 was = seen[at];
+                foreach (Vector2Int way in new[] { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down })
+                {
+                    Vector2Int to = at + way; if (seen.ContainsKey(to) || to.sqrMagnitude > far * far) continue;
+                    var top = new Vector3(from.x + to.x * step, was.y + 1.6f, from.z + to.y * step); if (!Physics.Raycast(top, Vector3.down, out RaycastHit hit, 3.2f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || hit.normal.y < 0.85f) continue;
+                    if (Mathf.Abs(hit.point.y - was.y) > 0.9f || Mathf.Abs(hit.point.y - from.y) > rise || Physics.CheckCapsule(hit.point + Vector3.up * (wide + 0.1f), hit.point + Vector3.up * 1.5f, wide, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+                    seen[to] = hit.point; open.Enqueue(to); all.Add(hit.point);
+                }
+            }
+            return all;
+        }
+
         /// <summary>A picture of the place in its own light, for looking at what was landed: Logs/minigames/(name).png.</summary>
         public void Picture(string name, Vector3 eye, Vector3 at, float fov = 50f)
         {
@@ -325,11 +344,28 @@ namespace ShiftJam
             string here = RoomAt(game.transform.position + Vector3.up * 0.9f); if (!string.Equals(here.Trim(), _room.Trim(), System.StringComparison.OrdinalIgnoreCase)) Fail($"it stands in '{here}' but its star is filed under '{_room}'");
         }
 
+        /// <summary>Lines, pads and lit squares lie flat on something: their shadows are never seen, so they cast none.</summary>
+        public static int Flat(Transform root)
+        {
+            int n = 0; if (root != null) foreach (MeshRenderer r in root.GetComponentsInChildren<MeshRenderer>(true)) if (r.bounds.size.y < 0.12f && r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.Off) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; n++; }
+            return n;
+        }
+
+        /// <summary>The same for every mini game landed before.</summary>
+        [MenuItem("Shift Jam/Mini Games/Flat parts cast no shadows")]
+        public static void FlatAll()
+        {
+            var l = new MiniGameLanding("Flat"); Scene open = SceneManager.GetActiveScene(); if (!Application.isBatchMode && open.isDirty) { Debug.LogWarning("[Flat] NOT done: the open scene has unsaved changes."); return; }
+            l.Scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single); int n = 0; foreach (GameObject g in l.Scene.GetRootGameObjects()) if (g.name.Contains("(D-04")) n += Flat(g.transform);
+            l.Say(n + " flat parts cast no shadow any more"); l.Finish();
+        }
+
         public void Finish()
         {
             if (Ok) Guard();
             if (Ok)
             {
+                Flat(Root);
                 EditorSceneManager.MarkSceneDirty(Scene);
                 EditorSceneManager.SaveScene(Scene);
                 AssetDatabase.SaveAssets();

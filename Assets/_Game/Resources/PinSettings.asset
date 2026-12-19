@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f61fa14e2c45447a3f6bb3afa13280, type: 3}
+  m_Name: PinSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PinSettings
+  on: 1
+  online: 0
+  star: pinball
+  balls: 3
+  starPoints: 1500
+  bumper: 10
+  sling: 5
+  target: 25
+  allTargets: 100
+  pull: 12
+  bumperKick: 8
+  slingKick: 6
+  plunger: {x: 21, y: 25}
+  flipUp: 18
+  flipDown: 10
+  fieldOfView: 40
+  prompt: Play pinball
+  title: 'Points: {0}   Balls: {1}'
+  launch: '<color=#8FE3FF>E/Space</color> shoot the ball  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: A, B)</color>'
+  keys: '<color=#8FE3FF>A</color> left flipper  <color=#8FE3FF>D</color> right  <color=#8FE3FF>E/Space</color>
+    both  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  over: 'Points: {0}. Best: {1}'
+  starHint: 'Points: {0}. {1} win a star.'
+  shoot:
+    clip: {fileID: 8300000, guid: 58811ba031f296f478e1a28fdb7d1e99, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  flip:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.35
+    pitchSpread: 0.04
+  bump:
+    clip: {fileID: 8300000, guid: 31486a12c4fd93547bee05ecceb53301, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  hit:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.5
+    pitchSpread: 0.04
+  drain:
+    clip: {fileID: 8300000, guid: 7bbd522f4cffd9143bdb85c94ab74399, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

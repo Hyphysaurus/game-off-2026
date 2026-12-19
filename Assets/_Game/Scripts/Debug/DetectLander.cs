@@ -25,18 +25,7 @@ namespace ShiftJam
 
             // walk out from the post, step by step, over ground a toy can stand on
             var games = l.Scene.GetRootGameObjects().Where(g => g.name.Contains("(D-04") && g.transform != l.Root).SelectMany(g => g.GetComponentsInChildren<Collider>()).Where(c => c.isTrigger).Select(c => c.bounds).ToArray();
-            var seen = new Dictionary<(int, int), Vector3> { [(0, 0)] = o }; var open = new Queue<(int, int)>(); open.Enqueue((0, 0)); var places = new List<Vector3>(); int far = Mathf.RoundToInt(Wide / Step);
-            while (open.Count > 0)
-            {
-                var at = open.Dequeue(); Vector3 from = seen[at];
-                foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
-                {
-                    var to = (at.Item1 + dx, at.Item2 + dz); if (seen.ContainsKey(to) || to.Item1 * to.Item1 + to.Item2 * to.Item2 > far * far) continue;
-                    var top = new Vector3(o.x + to.Item1 * Step, from.y + 1.6f, o.z + to.Item2 * Step); if (!Physics.Raycast(top, Vector3.down, out RaycastHit hit, 3.2f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || hit.normal.y < 0.85f) continue;
-                    if (Mathf.Abs(hit.point.y - from.y) > 0.9f || Mathf.Abs(hit.point.y - o.y) > 1.6f || Physics.CheckCapsule(hit.point + Vector3.up * 0.5f, hit.point + Vector3.up * 1.5f, 0.4f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
-                    seen[to] = hit.point; open.Enqueue(to); var box = new Bounds(hit.point + Vector3.up, Vector3.one * 3f); if (MiniGameLanding.RoomAt(hit.point + Vector3.up * 0.9f) == "Garden" && !games.Any(g => g.Intersects(box))) places.Add(hit.point);
-                }
-            }
+            List<Vector3> places = l.Walk(o, Step, Wide, 1.6f, 0.4f).Skip(1).Where(p => MiniGameLanding.RoomAt(p + Vector3.up * 0.9f) == "Garden" && !games.Any(g => g.Intersects(new Bounds(p + Vector3.up, Vector3.one * 3f)))).ToList();
             l.Say($"{places.Count} places the toy can walk to within {Wide} of the post"); l.Check(places.Count >= 120, "room enough for a hunt"); if (!l.Ok) { l.Finish(); return; }
 
             // the post: a detector's dish on a stick, gold so that it is seen from afar

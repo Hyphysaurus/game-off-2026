@@ -6938,3 +6938,14 @@
   side, one shot each in turn, the game is kept when the player walks off. The computer aims only by what it could know.
   Rules `MiniGames/SeaRun`, settings `Resources/SeaSettings`. **Checked headless (300 games each):** shooting with sense wins
   237, finishing only what is hit 87, anywhere 0.
+
+- **D-0470 (18 Dec 2026 18:51, branch `post-jam`) Pinball downstairs** (star `pinball`), both sizes, at (310, -117). A and D flip, E flips both
+  and shoots the ball; three balls, 1500 points win the star. `MiniGames/PinTable` holds the table's shape (the lander builds
+  from it, the ball bounces off it), `PinRun` the ball, without engine physics. Settings `Resources/PinSettings`. **Checked
+  headless (24 games each):** flipping in time wins the star 23 times, late 0, all the time 0, never 0.
+- **D-0471 (18 Dec 2026 18:51, branch `post-jam`) Catch the rabbit in the bedroom** (star `catch-rabbit`), toy size, at (-55, -18). Three
+  catches in a minute; it runs faster than the toy walks but gets out of breath. It runs over 1447 places the lander walked
+  to. Rules `MiniGames/ChaseRun`, settings `Resources/ChaseSettings`. **Checked headless (60 hunts each):** sprinting after it
+  wins 60, with pauses 53, only walking 9, standing 0.
+- **Shadows (18 Dec 2026 18:51):** 339 flat parts of the mini games (lines, pads, lit squares) cast none any more. All the mini games
+  together: 1069 of the scene's 5577 renderers, 0.6 of its 3.0 million triangles. Not measured as frame time.

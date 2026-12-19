@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6371914fe2ae8345a17b1248b2f37d4, type: 3}
+  m_Name: ChaseSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ChaseSettings
+  on: 1
+  online: 0
+  star: catch-rabbit
+  catches: 3
+  seconds: 60
+  runs: 10.5
+  tired: 5.5
+  breath: 3.2
+  rests: 1
+  shy: 14
+  reach: 2
+  away: 24
+  prompt: Catch the rabbit
+  title: 'Caught: {0} of {1}'
+  keys: 'It gets out of breath: that is the moment.'
+  won: Caught {0} times, with {1} seconds left.
+  late: 'Caught: {0} of {1}. All of them in time win a star.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  hop:
+    clip: {fileID: 8300000, guid: ae7e06befd29c4e4c97b7061d12646c8, type: 3}
+    volume: 0.25
+    pitchSpread: 0.1
+  caught:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

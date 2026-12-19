@@ -744,6 +744,14 @@ MonoBehaviour:
     title: Spot the difference
     room: Bedroom
     doneWhen: []
+  - id: tug-of-war
+    title: Tug of war
+    room: Garden
+    doneWhen: []
+  - id: toy-yacht
+    title: Toy yacht
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

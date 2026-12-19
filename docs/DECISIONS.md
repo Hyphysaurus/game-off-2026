@@ -7183,3 +7183,10 @@
   choice costs 4. Some toys are nearly alike. Settings `Resources/SpotSettings`. **Checked headless (200 games each):** looking at a
   pair in 0.45 s 199, in 0.6 s 180, choosing anything 0.
   Also: the game books (D-0484) have a key for the next star still to win (Q, pad Y), as the bedroom alone has over 30 pages.
+- **D-0524 (18 Dec 2026 22:09, branch `post-jam`) Tug of war in the garden** (star `tug-of-war`), either size, at (350, 160): three figures against
+  three; pull when the marker is in the green, one pull for each swing; three teams, each pulls harder with a smaller green. Settings
+  `Resources/TugSettings`. **Checked headless (200 games each):** timing off by 0.03 s 200, by 0.06 s 114, by 0.12 s 0, at any moment 0.
+- **D-0525 (18 Dec 2026 22:09, branch `post-jam`) Toy yacht on the garden pond** (star `toy-yacht`), either size, stand at the flag on the shore
+  (423, 165): sail the pack's wooden yacht between twelve pairs of buoys, red left, white right; only the next two pairs are out. The
+  lander reads the open water from the pond's own mesh (shore, rocks, reeds and lily pads are land) and moves buoys off lily pads.
+  Settings `Resources/BoatSettings`. **Checked headless:** once round in 28 s steering early, 34 s steering very late; 38 s win the star.

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50d3cee7b71387e4eb348ef692131e35, type: 3}
+  m_Name: BoatSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BoatSettings
+  on: 1
+  online: 0
+  star: toy-yacht
+  starSeconds: 38
+  speed: 30
+  push: 16
+  turn: 110
+  grip: 2.2
+  gate: 9
+  fieldOfView: 58
+  back: 15
+  up: 7.5
+  prompt: Sail the yacht
+  title: 'Buoys: {0} of {1}   Star: {2} s'
+  keys: '<color=#8FE3FF>W/S</color> sail, brake  <color=#8FE3FF>A/D</color> steer 
+    <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: Round the pond in {0:F1} seconds
+  slow: '{0:F1} seconds. {1} win a star.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  buoy:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  shore:
+    clip: {fileID: 8300000, guid: 07f8f4cd0ea0b3b4d9ad45660252bf96, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

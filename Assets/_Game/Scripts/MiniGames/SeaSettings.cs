@@ -19,7 +19,7 @@ namespace ShiftJam
         public string prompt = "Play sea battle";
         public string yours = "Your shot. Their ships: {0}   Yours: {1}";
         public string theirs = "They shoot. Their ships: {0}   Yours: {1}";
-        public string keys = "<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> shoot  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A, B)</color>  Red is a hit, white is water.";
+        public string keys = "<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> shoot  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A, B)</color>";
         public string againKeys = "<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
         public string sunk = "Sunk!";
         public string lostOne = "They sank one of yours.";

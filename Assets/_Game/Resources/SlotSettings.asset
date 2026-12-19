@@ -38,12 +38,12 @@ MonoBehaviour:
   rival: 0.8
   fieldOfView: 42
   prompt: Race the slot cars
-  ready: Get ready
+  ready: 'Get ready: yours is the blue car'
   title: Lap {0} of {1}   {2}
   ahead: You lead
   behind: You are behind
   keys: 'hold <color=#8FE3FF>E/Space</color> to drive, let go before a bend  <color=#8FE3FF>Esc</color>
-    leave  <color=#7F8C99>(pad: A, B)</color>  Yours is the blue car.'
+    leave  <color=#7F8C99>(pad: A, B)</color>'
   againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
     <color=#7F8C99>(pad: A, B)</color>'
   off: Too fast for that bend.

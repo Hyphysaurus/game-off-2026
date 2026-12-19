@@ -20,7 +20,8 @@ namespace ShiftJam
         public string prompt = "Play Reversi";
         public string yours = "Your move. Black: {0}   White: {1}";
         public string theirs = "White is thinking. Black: {0}   White: {1}";
-        public string keys = "<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> put down  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A, B)</color>  Shut white in between two blacks to turn it.";
+        public string keys = "<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> put down  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A, B)</color>";
+        public string how = "Shut white in between two blacks and it turns black.";
         public string againKeys = "<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
         public string youPass = "No move for black: white goes again.";
         public string theyPass = "No move for white: you go again.";

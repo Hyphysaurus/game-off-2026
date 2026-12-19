@@ -25,7 +25,7 @@ MonoBehaviour:
   theirs: 'They shoot. Their ships: {0}   Yours: {1}'
   keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> shoot 
     <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick, A,
-    B)</color>  Red is a hit, white is water.'
+    B)</color>'
   againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
     <color=#7F8C99>(pad: A, B)</color>'
   sunk: Sunk!

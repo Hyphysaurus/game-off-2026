@@ -28,10 +28,10 @@ namespace ShiftJam
 
         [Header("Words")]
         public string prompt = "Race the slot cars";
-        public string ready = "Get ready";
+        public string ready = "Get ready: yours is the blue car";
         public string title = "Lap {0} of {1}   {2}";
         public string ahead = "You lead", behind = "You are behind";
-        public string keys = "hold <color=#8FE3FF>E/Space</color> to drive, let go before a bend  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>  Yours is the blue car.";
+        public string keys = "hold <color=#8FE3FF>E/Space</color> to drive, let go before a bend  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
         public string againKeys = "<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
         public string off = "Too fast for that bend.";
         public string won = "Won in {0} seconds.";

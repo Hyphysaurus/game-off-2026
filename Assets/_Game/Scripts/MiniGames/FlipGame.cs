@@ -47,7 +47,7 @@ namespace ShiftJam
             if (_asked != null)
             {
                 Interactor who = _asked; _asked = null;
-                if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) { if (_run.Over) Begin(); else { _busy = 0.4f; Title(); Marks(); } }
+                if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) { if (_run.Over) Begin(); else { _busy = 0.4f; Title(); Marks(); } if (!Objectives.HasStar(_s.star)) Toasts.ShowFor(who, _s.how); }
             }
             Flip(); if (!session.Active) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; }

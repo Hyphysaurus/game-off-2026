@@ -62,7 +62,7 @@ namespace ShiftJam
             if (!k.ConfirmHeld) _ready = true;
             _run.Tick(Time.deltaTime, k.ConfirmHeld && (_ready || _run.Time > 0.5f));   // the press that began the game is no head start
             if (_run.Fell >= 0) { _flew[_run.Fell] = Flat(_run.Fell, out Vector3 ahead) + ahead * 3.5f; if (_run.Fell == 0) { _voice.Play(_s.flewOff); if (session.User != null) Toasts.ShowFor(session.User, _s.off); } }
-            Title(); Show(); if (_run.First >= 0) Finish();
+            Title(); _hud.Seconds(Mathf.FloorToInt(_run.Time), "{0}"); Show(); if (_run.First >= 0) Finish();
         }
 
         private void Begin() { _run = new SlotRun(_s, _lanes[0], _lanes[1]); _count = Count; _second = Mathf.CeilToInt(Count); _ready = false; _lap = -1; _hud.Show(_s.ready, _s.keys); _hud.Seconds(_second, "{0}"); _voice.Play(_s.count); Show(); }

@@ -16,7 +16,7 @@ namespace ShiftJam
     /// failed build puts the old number back. The result, time, size and biggest files go to
     /// Builds/Windows/logs/ShiftJam_vN-build-report.txt, beside the game rather than in it.
     /// Batch: -executeMethod ShiftJam.BuildTools.WindowsBatch [-buildVersion N] [-development] (quits by itself, exit 1 on
-    /// failure). A development build (D-0043) keeps the dev keys (F1 console, F2 Pocket Core, F8 size) for his playtests;
+    /// failure). A development build (D-0043) keeps the dev keys (F1 note, F3 readout, ` console, F2 Pocket Core, F8 size) for his playtests;
     /// the title then reads "vN dev", in ShiftJam_vN_dev. The jam release stays a plain build, and drops Burst's
     /// DoNotShip debug folder. Build, check and upload in one go: docs/tools/ship.ps1.
     /// Check a build with: SHIFTBOX.exe -batchmode -smoketest -logFile smoke.log (SmokeRun).

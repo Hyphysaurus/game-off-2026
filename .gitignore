@@ -232,3 +232,5 @@ Logs/
 /Assets/Resources/DOTweenSettings.asset.meta
 /Assets/Resources.meta
 /Assets/StreamingAssets.meta
+# notes written in the game with F1, their pictures and state (DevNotes, D-0546); the /devnotes skill reads them
+/.devnotes/

@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 namespace ShiftJam
 {
     /// <summary>
-    /// Playtest tools, on screen. F1 = the readout (speed, size, ground, last drop, what E would do); ` (backquote) = the
+    /// Playtest tools, on screen. F1 = a note to Claude (DevNotes), F3 = the readout (speed, size, ground, last drop, what E would do); ` (backquote) = the
     /// console (log tail + commands). Hotkeys: F5 respawn, F6 fly, F7 god (no fall rule), F8 toy/kid, PgUp/PgDn previous
     /// /next checkpoint, F12 mark (a numbered note + a still in the play log, see PlayLog). Spawns itself in the editor and in development
     /// builds, and in a web test build (SHIFTJAM_WEB_TEST, WebBuild -webTest, D-0398); nothing to place in a scene. Type "help" in the console.
@@ -84,7 +84,7 @@ namespace ShiftJam
             var k = Keyboard.current; if (k == null) return;
             if (k.backquoteKey.wasPressedThisFrame) SetOpen(!_open);
             if (_open) return;
-            if (k.f1Key.wasPressedThisFrame) _hud = !_hud;
+            if (k.f3Key.wasPressedThisFrame) _hud = !_hud;
             if (!Bind()) return;
             if (k.f5Key.wasPressedThisFrame) Run("respawn");
             if (k.f6Key.wasPressedThisFrame) Run("fly");
@@ -410,7 +410,7 @@ namespace ShiftJam
                 $"checkpoints {claimed}/{cps.Count}";
             GUI.Box(new Rect(10, 10, 600, 186), GUIContent.none, _box);
             GUI.Label(new Rect(18, 14, 590, 182), text, _mono);
-            GUI.Label(new Rect(18, Screen.height - 26, 900, 22), "F1 hud   ` console   F5 respawn   F6 fly   F7 god   F8 toy/kid   F9 shots   PgUp/PgDn checkpoints   F12 mark", _monoSmall);
+            GUI.Label(new Rect(18, Screen.height - 26, 900, 22), "F1 note to Claude   F3 readout   ` console   F5 respawn   F6 fly   F7 god   F8 toy/kid   F9 shots   PgUp/PgDn checkpoints   F12 mark", _monoSmall);
         }
 
         private void DrawConsole()

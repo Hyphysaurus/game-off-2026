@@ -7276,3 +7276,16 @@
 - **D-0545 (19 Dec 2026 06:09, branch `post-jam`) Raft race on the pond** (star `raft-race`), either size, at (360, 285): A and D in turn paddle a log raft 60 units
   against a rabbit and a bear; too fast only splashes, twice on one side turns. First place wins. **Checked headless (200 races each):** a stroke
   each 0.34 s 200, each 0.42 s 200, each 0.55 s 0, one side only 0, hammering 0.
+- **D-0546 (19 Dec 2026 07:00, branch `post-jam`) Notes to Claude from inside the game (his ask: "an in-game developer chat").** F1 takes a picture of the frame, stops time and opens a
+  small window: Enter or Send saves the note, Esc drops it. Online the game goes on, only the controls stop. Each note is `.devnotes/STAMP.json` + `STAMP.png` (ignored by git):
+  words, scene, position, camera, size, save slot, mini game, what stands under the player and in the middle of the picture, commit, the last 12 errors.
+  - The readout moved from F1 to **F3**. F12 (mark in the play log; "Bug notes" in a shipped game) is unchanged.
+  - Controls: every Input System device is switched off while the window is open, because about 37 scripts read the keyboard directly. They come back once the closing key is up.
+  - `Debug/DevNotes.cs` knows no game (it can go to the other Unity projects as it is); `DevNotesState.cs` is SHIFTBOX's part.
+  - Development only: `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, and `DevNotesBuildCheck` fails a release build whose code still has it.
+  - Processing: he types `/devnotes` in Claude Code (`~/.claude/skills/devnotes`). One note, one commit, his words in the message. Not automatic: changing
+    scripts during a play makes Unity compile and can end it. The repo is public, so the words of a note are too once pushed.
+  - **Checked:** release scripts compile without it, development scripts with it. In play with Unity in front: F1 opens the window, time stops, keyboard and mouse are off.
+    The helper's claim, commit, ask and skip steps on a throwaway repo. **Not checked:** typing, saving, Esc, the controls coming back, the picture, the build check on a full build.
+    With Unity behind other windows F1 did not open it in two runs (the picture waits for a drawn frame; probable cause, not proven).
+  - Also fixed: the chess board logged an error each time a play ended (`BoardTable.Slide` moved pieces that were already gone).

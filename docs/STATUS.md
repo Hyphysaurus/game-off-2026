@@ -1,4 +1,10 @@
 # STATUS — Shift Jam
+## 19 Dec 2026 07:00 — F1 writes a note to Claude (D-0546, branch `post-jam`). COMMITTED locally, not pushed
+- F1 = picture + note, Enter sends, Esc drops it. F3 = the readout (was F1). Then `/devnotes` in Claude Code fixes the waiting notes, one commit each.
+- Checked in play: F1 opens it, time stops, the controls are off. Typing, saving and closing were not reached (details in D-0546).
+- **HIS TEST, two minutes:** F1, write a line, Enter: does "Note saved" show, and can you walk on? F1 again, Esc: does the game go on without the pause menu? Then type `/devnotes`.
+- Next, when he says so: live chat tab, then Hummingbird, then the Godot games, then console upgrades (test saves, sliders, unlock all, camera).
+
 ## 18 Dec 2026 16:15, last change 19 Dec 06:10 — Branch `post-jam`: mini games, upstairs route, fairground (D-0421 to D-0545). LANDED headless, COMMITTED locally, not pushed
 - Nothing here was run in play mode by this session. Checked: the rules (robots in the landers), places and pictures headless, Windows player scripts compile. How each plays, its numbers and checks: docs/DECISIONS.md.
 - Every game has a settings asset in `Resources/` with an `On` switch, and a lander under Shift Jam > Mini Games (safe to run again).

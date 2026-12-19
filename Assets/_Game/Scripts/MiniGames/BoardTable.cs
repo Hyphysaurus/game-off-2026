@@ -483,13 +483,14 @@ namespace ShiftJam
         private void Slide(Piece p, Vector3 to, float lift, float seconds)
         {
             if (p.move != null && p.move.IsActive()) p.move.Kill();
+            if (p.body == null) return;   // the scene is going, and took the piece first
             if (seconds <= 0f || (p.body.localPosition - to).sqrMagnitude < 1e-4f)
             {
                 p.body.localPosition = to;
-                foreach (Collider c in p.solid) c.enabled = true;
+                foreach (Collider c in p.solid) if (c != null) c.enabled = true;
                 return;
             }
-            foreach (Collider c in p.solid) c.enabled = false;
+            foreach (Collider c in p.solid) if (c != null) c.enabled = false;
             p.move = p.body.DOLocalJump(to, lift, 1, seconds).SetEase(Ease.InOutSine).SetLink(p.body.gameObject)
                 .OnComplete(() => { foreach (Collider c in p.solid) if (c != null) c.enabled = true; });
         }

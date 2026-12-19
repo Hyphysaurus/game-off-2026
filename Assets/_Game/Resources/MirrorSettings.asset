@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 757ae4d98ec8fbc40ad2230a9883436c, type: 3}
+  m_Name: MirrorSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MirrorSettings
+  on: 1
+  online: 0
+  star: mirror-picture
+  pegs: 050000000700000008000000090000000a000000
+  turnedFrom: 3
+  seconds: 150
+  show: 1.3
+  fieldOfView: 42
+  prompt: Mirror picture
+  mirrored: Picture {0} of {1}   The right half is the left half in a mirror.
+  turned: Picture {0} of {1}   The right half is mirrored AND upside down.
+  keys: '<color=#8FE3FF>WASD</color> or mouse  <color=#8FE3FF>E/Space/click</color>
+    next colour  <color=#8FE3FF>Q</color> take out  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: stick, A, Y, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: All {0} pictures with {1} seconds left.
+  lost: '{0} of {1} pictures.'
+  put:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  round:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

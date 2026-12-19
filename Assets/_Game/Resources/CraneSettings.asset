@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c30c44e7d39f2441a4fd885a9fd2e15, type: 3}
+  m_Name: CraneSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.CraneSettings
+  on: 1
+  online: 0
+  star: crane
+  seconds: 120
+  trolley: 7
+  rope: 5
+  pull: 14
+  gravity: 14
+  calms: 0.35
+  beside: 0.5
+  drop: 1.6
+  fieldOfView: 42
+  prompt: Toy crane
+  title: 'Crates: {0} of {1}'
+  fetch: Drive the hook back to the left for the next crate.
+  keys: '<color=#8FE3FF>A/D</color> drive  <color=#8FE3FF>W/S</color> rope up, down 
+    <color=#8FE3FF>E/Space</color> let go, low over a stand  <color=#8FE3FF>Esc</color>
+    leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: All crates with {0} seconds left.
+  lost: '{0} of {1} crates.'
+  hook:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.45
+    pitchSpread: 0.05
+  placed:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  broken:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

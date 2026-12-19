@@ -7229,3 +7229,15 @@
   (469, 155), which was in front of the penalty kicks' goal. `MiniGameInput` has a new field `ClickHeld` (the mouse button held
   down). **Checked headless (300 games each):** 0.03 s off at the far row 300, 0.06 s off 296, the middle row 234, the near row 0,
   anywhere 0.
+- **D-0536 (18 Dec 2026 22:53, branch `post-jam`) Butterflies in the garden** (star `butterflies`), for the toy, on foot, at (604, 209): nine over a
+  round meadow, white 1, blue 2, gold 4; 20 points in 40 s win. They flee a walking toy until they tire; a sprinting one (over 9.5)
+  scares them up to where only a jump reaches. Without that rule sprinting won every time, at any flying speed. **Checked headless
+  (200 games each):** walking at the nearest 200 (25 s left), sprinting up and walking the last bit 174, always sprinting 0,
+  running about 0. The test player turns perfectly, so a person has less time left.
+- **D-0537 (18 Dec 2026 22:53, branch `post-jam`) Toy crane in the bedroom** (star `crane`), either size, at (1, 70): trolley, rope and a swinging
+  crate; two crates on each of three stands in 120 s. A crate breaks when it hits a side, is let go from too high, or lands too far
+  beside the middle. **Checked headless (60 games each):** waiting until it hangs still 60 (38 s left), a little hasty 55, letting
+  go at once 0, anywhere 0.
+- **D-0538 (18 Dec 2026 22:53, branch `post-jam`) Mirror picture in the bedroom** (star `mirror-picture`), either size, at (-46, 60): five peg
+  pictures, the right half is the left one mirrored, from the fourth on upside down too; 150 s for all. **Checked headless (200
+  games each):** 2 s a peg 200, 2.8 s with one in ten wrong 200, 4 s a peg 0 (4 pictures), never turning it 0.

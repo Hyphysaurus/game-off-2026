@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d734c9b98c3adfc4b92cdcde5736f186, type: 3}
+  m_Name: NetSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.NetSettings
+  on: 1
+  online: 0
+  star: butterflies
+  points: 20
+  seconds: 40
+  worth: 010000000200000004000000
+  calm:
+  - 2.2
+  - 3
+  - 4
+  flees:
+  - 7
+  - 8.5
+  - 10
+  seesWalking: 2.8
+  seesSprinting: 7.5
+  sprint: 9.5
+  up: 4.4
+  reach: 1.1
+  prompt: Catch butterflies
+  title: 'Points: {0} of {1}'
+  keys: Walk into them. When you sprint they fly up out of reach. White 1, blue 2,
+    gold 4.
+  won: '{0} points with {1} seconds left.'
+  lost: '{0} of {1} points.'
+  start:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  caught:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

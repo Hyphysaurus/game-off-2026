@@ -22,6 +22,7 @@ namespace ShiftJam
         public List<Transform> All { get; private set; }
         public bool Ok { get; private set; } = true;
         private static bool Chained, Failed;
+        private MiniGamePlaces _places;
 
         /// <summary>Several landers in one headless run, one after the other: -landers HoopLander,ArcadeLander. Each opens and saves
         /// the scene by itself, so one that fails does not stop the rest; the run then ends with an error.</summary>
@@ -49,11 +50,13 @@ namespace ShiftJam
                 Debug.LogWarning(Tag + " NOT done: the open scene has unsaved changes (save or revert them first).");
                 return false;
             }
+            // a lander that failed leaves its half-built scene open: without this the next one would save it
+            if (Application.isBatchMode && open.isDirty) EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             foreach (GameObject old in Scene.GetRootGameObjects().Where(g => g.name == rootName).ToList()) Object.DestroyImmediate(old);
             Root = new GameObject(rootName).transform;
             All = Scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).ToList();
-            Physics.SyncTransforms();
+            Physics.SyncTransforms(); _places = MiniGamePlaces.Load();
             return true;
         }
 
@@ -141,6 +144,7 @@ namespace ShiftJam
         /// <summary>Adds the star to Resources/ObjectiveSet once; a title or room he changed is never overwritten.</summary>
         public void Star(string id, string title, string room)
         {
+            if (_places != null && Root != null && _places.Of(Root.name, out MiniGamePlaces.Place own)) room = own.room;
             var set = Resources.Load<ObjectiveSet>("ObjectiveSet");
             if (set == null) { Fail("no ObjectiveSet"); return; }
             // a star whose room is no zone is never drawn on the sticker chart
@@ -167,7 +171,8 @@ namespace ShiftJam
         public float TopOf(Vector3 from, float reach)
         {
             Physics.SyncTransforms();
-            if (Physics.Raycast(from, Vector3.down, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore)) return hit.point.y;
+            // another mini game may stand at the place that is asked for: the ground under it counts
+            float top = Physics.RaycastAll(from, Vector3.down, reach, ~0, QueryTriggerInteraction.Ignore).Where(h => !IsGame(h.collider.transform.root.name)).Select(h => h.point.y).DefaultIfEmpty(float.MinValue).Max(); if (top > float.MinValue) return top;
             Fail("nothing under " + from);
             return from.y - reach;
         }
@@ -244,7 +249,8 @@ namespace ShiftJam
         /// other mini game's parts (their roots are named "(D-04..)").</summary>
         public Vector3 Free(Vector3 wish, Vector2 half, float height, float within, bool must = true)
         {
-            Physics.SyncTransforms();
+            Physics.SyncTransforms(); if (_places != null && Root != null && _places.Of(Root.name, out MiniGamePlaces.Place own)) { wish = own.wish; within = Mathf.Max(within, own.within); }
+            List<Vector3> stops = GameStops.All().Where(g => g.transform.root != Root).Select(g => g.transform.position).Where(p => Mathf.Abs(p.y - wish.y) < 30f).ToList();
             var taken = new List<Bounds>();
             foreach (GameObject g in Scene.GetRootGameObjects())
                 if (g.transform != Root && IsGame(g.name))
@@ -271,14 +277,17 @@ namespace ShiftJam
                 foreach (Bounds b in taken) if (b.Intersects(box)) return false;
                 return !Physics.CheckBox(p + Vector3.up * (height * 0.5f + 0.35f), new Vector3(half.x, height * 0.5f, half.y), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
             }
-            for (float r = 0f; r <= within; r += 5f)
-                for (int i = 0, n = Mathf.Max(1, Mathf.CeilToInt(r * 2f * Mathf.PI / 5f)); i < n; i++)
-                {
-                    float a = i * 2f * Mathf.PI / n; Vector3 p = wish + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
-                    if (!Open(p)) continue;
-                    Say($"ok: open floor at {p}, {r:F0} from the wished place");
-                    return p;
-                }
+            // far from the other games first; a full room takes them closer, and says so
+            foreach (float gap in (_places != null ? _places.apart : new float[0]).Append(0f))
+                for (float r = 0f; r <= within; r += 5f)
+                    for (int i = 0, n = Mathf.Max(1, Mathf.CeilToInt(r * 2f * Mathf.PI / 5f)); i < n; i++)
+                    {
+                        float a = i * 2f * Mathf.PI / n; Vector3 p = wish + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
+                        if (stops.Any(q => new Vector2(q.x - p.x, q.z - p.z).sqrMagnitude < gap * gap) || !Open(p)) continue;
+                        if (_places != null && gap < _places.apart[0]) Say($"CLOSE: no place {_places.apart[0]:F0} from the other games, this one keeps {gap:F0}");
+                        Say($"ok: open floor at {p}, {r:F0} from the wished place");
+                        return p;
+                    }
             if (must) Fail($"no open floor of {half * 2f} within {within} of {wish}");
             return must ? wish : Vector3.one * float.NaN;
         }
@@ -344,7 +353,7 @@ namespace ShiftJam
         /// <summary>A game must be found by the console's `game` command, and stand in the room its star is filed under.</summary>
         private void Guard()
         {
-            if (Root == null || !Root.GetComponentsInChildren<MonoBehaviour>().Any(b => b is IInteractable)) return;
+            if (Root == null || !IsGame(Root.name) || !Root.GetComponentsInChildren<MonoBehaviour>().Any(b => b is IInteractable)) return;
             Physics.SyncTransforms(); Component game = GameStops.All().FirstOrDefault(g => g.transform.root == Root);
             if (game == null) { Fail("the console's `game` command does not find it: it needs a MiniGameSession or the mark IMiniGameSpot"); return; }
             // the gold outline is drawn round everything under the thing E works on: a whole board under it lights up in bits

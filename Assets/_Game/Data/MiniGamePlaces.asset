@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebcf0a03abef704db7ef80799e43b19, type: 3}
+  m_Name: MiniGamePlaces
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MiniGamePlaces
+  apart:
+  - 35
+  - 30
+  - 25
+  places:
+  - game: Twin Tiles
+    room: Games Room
+    wish: {x: 158, y: 0, z: -70}
+    within: 70
+    fair: 0
+  - game: Shut The Box
+    room: Games Room
+    wish: {x: 194, y: 0, z: -70}
+    within: 70
+    fair: 0
+  - game: Mirror Picture
+    room: Games Room
+    wish: {x: 230, y: 0, z: -70}
+    within: 70
+    fair: 0
+  - game: Ring Sorting
+    room: Games Room
+    wish: {x: 264, y: 0, z: -70}
+    within: 70
+    fair: 0
+  - game: Gear Table
+    room: Games Room
+    wish: {x: 158, y: 0, z: -34}
+    within: 70
+    fair: 0
+  - game: Spot The Difference
+    room: Games Room
+    wish: {x: 194, y: 0, z: -34}
+    within: 70
+    fair: 0
+  - game: Nine Mens Morris
+    room: Games Room
+    wish: {x: 230, y: 0, z: -34}
+    within: 70
+    fair: 0
+  - game: Dress Alike
+    room: Games Room
+    wish: {x: 150, y: 0, z: 2}
+    within: 70
+    fair: 0
+  - game: Sliding Picture
+    room: Games Room
+    wish: {x: 183, y: 0, z: 2}
+    within: 70
+    fair: 0
+  - game: Sum Run
+    room: Games Room
+    wish: {x: 230, y: 0, z: 38}
+    within: 70
+    fair: 0
+  - game: Yarn
+    room: Games Room
+    wish: {x: 158, y: 0, z: 38}
+    within: 70
+    fair: 0
+  - game: Guess The Word
+    room: Games Room
+    wish: {x: 264, y: 0, z: 18}
+    within: 70
+    fair: 0
+  - game: Ring Toss
+    room: Garden
+    wish: {x: 690, y: -160, z: 110}
+    within: 60
+    fair: 1
+  - game: Can Throw
+    room: Garden
+    wish: {x: 735, y: -160, z: 110}
+    within: 60
+    fair: 1
+  - game: Bell Duel
+    room: Garden
+    wish: {x: 780, y: -160, z: 110}
+    within: 60
+    fair: 1
+  - game: Tug Of War
+    room: Garden
+    wish: {x: 825, y: -160, z: 110}
+    within: 60
+    fair: 1
+  - game: Sandwich Stand
+    room: Garden
+    wish: {x: 690, y: -160, z: 196}
+    within: 60
+    fair: 1
+  - game: Waiter
+    room: Garden
+    wish: {x: 735, y: -160, z: 196}
+    within: 60
+    fair: 1
+  - game: Balloon Bounce
+    room: Garden
+    wish: {x: 780, y: -160, z: 196}
+    within: 60
+    fair: 1

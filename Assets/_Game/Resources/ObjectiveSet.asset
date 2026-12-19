@@ -526,7 +526,7 @@ MonoBehaviour:
     doneWhen: []
   - id: sliding-picture
     title: Sliding picture
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: reversi
     title: Reversi
@@ -618,11 +618,11 @@ MonoBehaviour:
     doneWhen: []
   - id: sum-run
     title: Sum run
-    room: Playroom
+    room: Games Room
     doneWhen: []
   - id: dress-alike
     title: Dress alike
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: lost-mascots
     title: Lost mascots
@@ -638,7 +638,7 @@ MonoBehaviour:
     doneWhen: []
   - id: shut-the-box
     title: Shut the box
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: musical-chairs
     title: Musical chairs
@@ -650,7 +650,7 @@ MonoBehaviour:
     doneWhen: []
   - id: guess-the-word
     title: Guess the word
-    room: Downstairs
+    room: Games Room
     doneWhen: []
   - id: cross-the-traffic
     title: Cross the traffic
@@ -726,7 +726,7 @@ MonoBehaviour:
     doneWhen: []
   - id: ring-sorting
     title: Ring sorting
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: colour-call
     title: Colour call
@@ -742,7 +742,7 @@ MonoBehaviour:
     doneWhen: []
   - id: spot-the-difference
     title: Spot the difference
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: tug-of-war
     title: Tug of war
@@ -754,7 +754,7 @@ MonoBehaviour:
     doneWhen: []
   - id: gear-table
     title: Gear table
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: car-jump
     title: Car jump
@@ -766,7 +766,7 @@ MonoBehaviour:
     doneWhen: []
   - id: twin-tiles
     title: Twin tiles
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: paint-mixing
     title: Paint mixing
@@ -778,7 +778,7 @@ MonoBehaviour:
     doneWhen: []
   - id: yarn
     title: Yarn
-    room: Playroom
+    room: Games Room
     doneWhen: []
   - id: ring-toss
     title: Ring toss
@@ -794,7 +794,7 @@ MonoBehaviour:
     doneWhen: []
   - id: mirror-picture
     title: Mirror picture
-    room: Bedroom
+    room: Games Room
     doneWhen: []
   - id: barrel-hill
     title: Barrel hill
@@ -802,7 +802,15 @@ MonoBehaviour:
     doneWhen: []
   - id: morris
     title: Nine men's morris
-    room: Bedroom
+    room: Games Room
+    doneWhen: []
+  - id: stone-skipping
+    title: Stone skipping
+    room: Garden
+    doneWhen: []
+  - id: raft-race
+    title: Raft race
+    room: Garden
     doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
@@ -1012,6 +1020,14 @@ MonoBehaviour:
     order: 7
     scene: ColourCorner
     wholeScene: 1
+    fromStart: 0
+    outdoors: 0
+  - id: games-room
+    title: Games Room
+    room: Games Room
+    order: 8
+    scene: Greybox
+    wholeScene: 0
     fromStart: 0
     outdoors: 0
   windowZoneMargin: 4

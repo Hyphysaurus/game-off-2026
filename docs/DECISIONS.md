@@ -7248,3 +7248,31 @@
 - **D-0540 (18 Dec 2026 23:03, branch `post-jam`) Nine men's morris in the bedroom** (star `morris`), either size, at (22, 96), against the
   computer, which looks 2 moves ahead and is careless 15 % of the time; a game waits while you are away. **Checked headless (30 games
   each):** looking 3 ahead wins 30, 2 ahead 22, 1 ahead 9, any move 0.
+- **D-0541 (19 Dec 2026 06:09, branch `post-jam`) Mini games stand apart, and all share one set of juice** (his asks: "spread some of the mini games
+  apart", "add juice and feel to all that we add in"). *Spacing:* a lander looks for floor at least 35 units from every other game's E
+  spot, then 30, then 25, and says so when it had to come closer. `Data/MiniGamePlaces.asset` holds these numbers and can send a game
+  to another room or place; a game that is not listed keeps its lander's wish. Shift Jam > Mini Games > Check Spacing lists the pairs that
+  stand too close. **Checked headless:** 125 E spots, 3 pairs under 35 (29, 32, 32), before it was 83. *Juice:* `MiniGameVoice.Good / Bad / End` is the one
+  place every game calls: the pitch climbs with a streak, the panel springs or rattles, the camera nudges or shakes, a win throws
+  confetti, the last five seconds beat and tick. Numbers and off switch: `Resources/MiniGameJuice.asset`. Sounds and feel: not judged here.
+  `MiniGameLanding.Open` now drops a failed lander's half-built scene (the next lander in the same run had saved it), and `TopOf`
+  ignores other mini games when it reads the lawn's height.
+- **D-0542 (19 Dec 2026 06:09, branch `post-jam`) Upstairs on foot, at life size: hall, games room, two doors** (his ask). The old stairs lead to the toy's
+  well and the Stairway Run, so an adult now turns off at step 18 onto a landing, takes eight steps and stands in a hall on the veranda's
+  roof. Doors to the Bedroom and the Playroom (`Room/HouseDoor`: E at life size, stays open per save slot, always open in a party), an arch
+  to a games room with twelve tabletop games. The landing ends before the playroom window so that the glide out of it stays free. Layout:
+  `Data/House/UpstairsLayout.asset`; builder `CourseBuilder.Upstairs`; lander Shift Jam > House > Land Upstairs, safe to run again. Moved for it:
+  the desk fan and its trampoline (z -13), one poster, the desk's sign. Hidden: the veranda's roof and ceiling, the well's lid and walls, one
+  ceiling tile and one wall piece (own pieces with openings stand there instead). The house shell was laid again. **Checked headless:** a life-size
+  body walks living room to hall, and hall to each of the three rooms, without touching anything (highest step 6.2 of 10.5); nothing new
+  stands on the Stairway Run's road; the window glide is clear. Both rooms are on the house map's list.
+- **D-0543 (19 Dec 2026 06:09, branch `post-jam`) Fairground in the garden**: ring toss, can throw, bell duel, tug of war, sandwich stand, waiter and balloon
+  bounce moved along the stone path, each with a booth and a name sign, flags at both ends and the pack's hot air balloon above.
+  Which games are stalls: the `fair` tick in `MiniGamePlaces`. Run the lander again after moving one of them.
+- **D-0544 (19 Dec 2026 06:09, branch `post-jam`) Stone skipping on the pond** (star `stone-skipping`), either size, at (220, 326): hold for the throw, then press
+  each time the stone touches the water; within 0.05 s is clean, 0.12 s still good; the gold ring counts 3. Five stones, 35 skips win.
+  `Debug/PondShore` finds shore with open water, no reed or rock in the view. Files are called `Skim...`: `Skip...` is the skip bar (D-0455).
+  **Checked headless (300 games each):** 0.04 s off 300, 0.06 s off 202, 0.09 s off 13, hammering 0.
+- **D-0545 (19 Dec 2026 06:09, branch `post-jam`) Raft race on the pond** (star `raft-race`), either size, at (360, 285): A and D in turn paddle a log raft 60 units
+  against a rabbit and a bear; too fast only splashes, twice on one side turns. First place wins. **Checked headless (200 races each):** a stroke
+  each 0.34 s 200, each 0.42 s 200, each 0.55 s 0, one side only 0, hammering 0.

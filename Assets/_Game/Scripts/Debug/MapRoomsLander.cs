@@ -35,6 +35,8 @@ namespace ShiftJam
             new Spec { Id = "bedroom", Title = "Bedroom", Floor = "Upstairs", West = -130f, South = -130f, East = 130f, North = 130f, FloorY = 0f },
             new Spec { Id = "hallway", Title = "Hallway", Floor = "Upstairs", West = -60f, South = -196f, East = 281f, North = -140f, FloorY = 0f, Cut = 13f },
             new Spec { Id = "playroom", Title = "Playroom", Floor = "Upstairs", West = 285f, South = -302.5f, East = 675f, North = 22.5f, FloorY = 0f },
+            new Spec { Id = "upstairs-hall", Title = "Upstairs Hall", Floor = "Upstairs", West = 135f, South = 62f, East = 390f, North = 124f, FloorY = 0f, Tall = 96f },
+            new Spec { Id = "games-room", Title = "Games Room", Floor = "Upstairs", West = 135f, South = -119f, East = 281f, North = 60f, FloorY = 0f, Tall = 96f },
             new Spec { Id = "living-room", Title = "Living Room", Floor = "Downstairs", West = 30f, South = -330f, East = 483.5f, North = 60f, FloorY = -160f },
             new Spec { Id = "front-hall", Title = "Front Hall", Floor = "Downstairs", West = 30f, South = -61.5f, East = 141.5f, North = 60f, FloorY = -160f },
             new Spec { Id = "kitchen", Title = "Kitchen", Floor = "Downstairs", West = 485f, South = -330f, East = 690f, North = 60f, FloorY = -160f },

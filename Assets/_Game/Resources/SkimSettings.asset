@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f00a8ff9d187d24289c7704f125d430, type: 3}
+  m_Name: SkimSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SkimSettings
+  on: 1
+  online: 0
+  star: stone-skipping
+  stones: 5
+  skips: 35
+  ring: 3
+  ringFar: {x: 11, y: 34}
+  ringNear: 1.5
+  pace: {x: 9, y: 15}
+  sinks: 6
+  fill: 1.1
+  clean: 0.05
+  good: 0.12
+  keepClean: 0.94
+  keepGood: 0.85
+  air: 0.05
+  reach: 0.55
+  fieldOfView: 46
+  prompt: Skip stones
+  title: 'Skips: {0} of {1}   Stones: {2}'
+  keys: 'Hold <color=#8FE3FF>E/Space/click</color>, let go to throw. Press again
+    each time the stone touches the water.  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: '{0} skips. A star.'
+  lost: '{0} skips. {1} win a star.'
+  toss:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  skip:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.5
+    pitchSpread: 0.04
+  gold:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  sink:
+    clip: {fileID: 8300000, guid: 07f8f4cd0ea0b3b4d9ad45660252bf96, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

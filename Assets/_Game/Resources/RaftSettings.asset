@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f423f39ac7dec4645b8fbc878f3c86b1, type: 3}
+  m_Name: RaftSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.RaftSettings
+  on: 1
+  online: 0
+  star: raft-race
+  far: 60
+  half: 4
+  stroke: 1.15
+  drag: 0.75
+  most: 5.2
+  rest: 0.3
+  splash: 0.12
+  turn: 7
+  straighten: 0.55
+  wind: 5
+  others:
+  - 2.75
+  - 2.35
+  countdown: 1.5
+  fieldOfView: 50
+  prompt: Raft race
+  title: '{0:0} to go   Place: {1}'
+  ready: Ready
+  keys: '<color=#8FE3FF>A</color> and <color=#8FE3FF>D</color> in turn: paddle left
+    and right. Twice on one side turns the raft.  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: stick, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: First, in {0:0.0} s. A star.
+  lost: Place {0}. The first one wins a star.
+  go:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  paddle:
+    clip: {fileID: 8300000, guid: 07f8f4cd0ea0b3b4d9ad45660252bf96, type: 3}
+    volume: 0.35
+    pitchSpread: 0.08
+  slap:
+    clip: {fileID: 8300000, guid: 8ca48f8284ebc8c4fb67fed0d5f4dd09, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

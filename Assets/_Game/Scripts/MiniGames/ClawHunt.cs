@@ -9,7 +9,7 @@ namespace ShiftJam
     /// comes out of the chute. Numbers, words, sounds: Resources/ClawHuntSettings.
     /// Lander: Shift Jam > Mini Games > Land Claw Hunt (D-0432).
     /// </summary>
-    public sealed class ClawHunt : MonoBehaviour, IInteractable
+    public sealed class ClawHunt : MonoBehaviour, IInteractable, IMiniGameSpot
     {
         [SerializeField] private ClawGame game;
         [SerializeField] private ClawCaseDoor door;

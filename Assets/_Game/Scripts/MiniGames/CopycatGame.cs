@@ -10,7 +10,7 @@ namespace ShiftJam
     /// every step is a new mat. Numbers, words, sounds: Resources/CopycatSettings.
     /// Lander: Shift Jam > Mini Games > Land Copycat (D-0430).
     /// </summary>
-    public sealed class CopycatGame : MonoBehaviour, IInteractable
+    public sealed class CopycatGame : MonoBehaviour, IInteractable, IMiniGameSpot
     {
         private enum State { Idle, Waiting, Showing, Stepping }
 

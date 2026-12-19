@@ -5,7 +5,8 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>Where to stand for each mini game of the open scene, for the debug console's `game` command and the headless
-    /// check (D-0446). Nothing is listed by hand: a new game with a <see cref="MiniGameSession"/> is found by itself.</summary>
+    /// check (D-0446). Nothing is listed by hand: a game with a <see cref="MiniGameSession"/> or the mark
+    /// <see cref="IMiniGameSpot"/> is found by itself, and no lander saves a game that is not found.</summary>
     public static class GameStops
     {
         // the player's body and E's reach at scale 1 (CharacterController and Interactor on the player prefab)
@@ -14,7 +15,7 @@ namespace ShiftJam
         public static List<Component> All()
         {
             var all = new List<Component>();
-            all.AddRange(Find<MiniGameSession>()); all.AddRange(Find<ClawHunt>()); all.AddRange(Find<CopycatGame>()); all.AddRange(Find<GalleryGame>()); all.AddRange(Find<DiscPickup>());
+            all.AddRange(Find<MiniGameSession>()); all.AddRange(Find<MonoBehaviour>().Where(b => b is IMiniGameSpot)); all.AddRange(Find<DiscPickup>());
             return all.Distinct().OrderBy(Name).ToList();
         }
         private static T[] Find<T>() where T : Component => Object.FindObjectsByType<T>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);

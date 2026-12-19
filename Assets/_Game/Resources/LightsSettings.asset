@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a500ce8fb23e4fc4f831ef52a90556f8, type: 3}
+  m_Name: LightsSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.LightsSettings
+  on: 1
+  online: 0
+  star: floor-lights
+  boards: 020000000400000006000000
+  spare: 6
+  pause: 1.4
+  prompt: Put out the lights
+  press: Press
+  title: 'Board {0} of {1}   Lights: {2}   Presses: {3}'
+  keys: A press switches the plate you stand on and the ones next to it.  <color=#8FE3FF>Walk
+    away</color> to stop
+  cleared: Every light is out.
+  again: No presses left. The same board again.
+  all: All {0} boards done.
+  click:
+    clip: {fileID: 8300000, guid: 751d0f0ab5a38864dba0b07ea86cb1f8, type: 3}
+    volume: 0.6
+    pitchSpread: 0.04
+  done:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lost:
+    clip: {fileID: 8300000, guid: 8ca48f8284ebc8c4fb67fed0d5f4dd09, type: 3}
+    volume: 0.6
+    pitchSpread: 0

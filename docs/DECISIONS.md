@@ -6857,3 +6857,23 @@
   (540, 150): run under falling fruit, away from the bombs; a shadow shows where each lands. 28 points in 45 seconds win the star
   (first set to 45, which a quick robot hardly ever reached). Rules `MiniGames/FruitRun`, settings `Resources/FruitSettings`.
   **Checked headless (200 rounds each):** quick and careful wins the star 148, quick but careless 55, standing or wandering 0.
+
+- **D-0455 (18 Dec 2026 17:58, branch `post-jam`) Skip bar in the kitchen** (star `skip-bar`), toy size. On the mat at (515, -285): a bar
+  turns round a post, hop over it each time; it gets faster and from the 8th hop on sometimes turns the other way. It pushes
+  nobody. 25 hops win the star. Rules `MiniGames/SkipRun`, settings `Resources/SkipSettings`. **Checked headless (200 rounds
+  each, the toy's own jump):** steady hand wins the star 200, uneven hand 121, hopping without looking or standing 0.
+- **D-0456 (18 Dec 2026 17:58, branch `post-jam`) Sinking blocks in the kitchen** (star `sinking-blocks`), toy size. At (512, -70): E, jump
+  up, stay up; a block sinks soon after it is stepped on and comes back later, never under somebody. 40 seconds win the star.
+  Rules `MiniGames/SinkRun`, settings `Resources/SinkSettings`. **Checked headless (200 rounds each):** looking for room wins
+  the star 175, running anywhere or standing 0.
+- **D-0457 (18 Dec 2026 17:58, branch `post-jam`) Floor lights in the kitchen** (star `floor-lights`), toy size. At (602, -178): E on a plate
+  switches it and those next to it; put every light out, three boards. Rules `MiniGames/LightsRun`, settings
+  `Resources/LightsSettings`. **Checked headless (200 boards each):** every board can be done in 2, 4 and 6 presses; pressing
+  anywhere does it 3, 0 and 0 times.
+- **D-0458 (18 Dec 2026 17:58, branch `post-jam`) Chicken yard in the garden** (star `chicken-yard`), toy size. At (432, 107): five chickens
+  (ithappy Animals) run away from the toy; drive them all into the pen in 90 seconds. Rules `MiniGames/HerdRun`, settings
+  `Resources/HerdSettings`. **Checked headless (100 rounds each):** going round behind them 100, after 25 s on average; running
+  at them or standing 0.
+- **Fix to D-0446 (18 Dec 2026 17:58):** the console's `game` command did not find games without a `MiniGameSession` (floor piano, statues,
+  fruit catch and the ones above). Those now carry the mark `IMiniGameSpot`. A lander no longer saves a game that `game` does not
+  find, or one that stands in another room than its star is filed under.

@@ -484,6 +484,22 @@ MonoBehaviour:
     title: Fruit catch
     room: Garden
     doneWhen: []
+  - id: skip-bar
+    title: Skip bar
+    room: Downstairs
+    doneWhen: []
+  - id: sinking-blocks
+    title: Sinking blocks
+    room: Downstairs
+    doneWhen: []
+  - id: floor-lights
+    title: Floor lights
+    room: Downstairs
+    doneWhen: []
+  - id: chicken-yard
+    title: Chicken yard
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

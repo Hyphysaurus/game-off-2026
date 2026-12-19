@@ -9,7 +9,7 @@ namespace ShiftJam
     /// hand. The player keeps moving and shooting as always: nothing is taken over. Numbers, words, sounds:
     /// Resources/GallerySettings. Lander: Shift Jam > Mini Games > Land Gallery (D-0427).
     /// </summary>
-    public sealed class GalleryGame : MonoBehaviour, IInteractable
+    public sealed class GalleryGame : MonoBehaviour, IInteractable, IMiniGameSpot
     {
         [SerializeField] private GalleryTarget[] targets = new GalleryTarget[0];
 

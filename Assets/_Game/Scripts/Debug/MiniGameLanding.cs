@@ -144,8 +144,12 @@ namespace ShiftJam
             if (set.zones == null || !set.zones.Any(z => z != null && string.Equals((z.room ?? "").Trim(), room.Trim(), System.StringComparison.OrdinalIgnoreCase))) { Fail($"star '{id}': no zone for the room '{room}'"); return; }
             var so = new SerializedObject(set);
             SerializedProperty stars = so.FindProperty("stars");
-            for (int i = 0; i < stars.arraySize; i++) if (stars.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id) return;
-            stars.arraySize++;
+            for (int i = 0; i < stars.arraySize; i++) if (stars.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id)
+                {
+                    SerializedProperty was = stars.GetArrayElementAtIndex(i).FindPropertyRelative("room"); _room = room; if (was.stringValue == room) return;
+                    Say($"star '{id}' moved from '{was.stringValue}' to '{room}'"); was.stringValue = room; so.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(set); return;
+                }
+            stars.arraySize++; _room = room;
             SerializedProperty e = stars.GetArrayElementAtIndex(stars.arraySize - 1);
             e.FindPropertyRelative("id").stringValue = id;
             e.FindPropertyRelative("title").stringValue = title;
@@ -292,8 +296,30 @@ namespace ShiftJam
         }
 
         /// <summary>Saves only when nothing failed, prints the report, and ends a batch run.</summary>
+        private string _room;
+
+        /// <summary>The room on the sticker chart that this place counts as, as the game itself would say it.</summary>
+        public static string RoomAt(Vector3 at)
+        {
+            foreach (ZoneBox z in Object.FindObjectsByType<ZoneBox>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) ZoneBox.Track(z, z.Id, z.GetComponent<BoxCollider>());
+            foreach (ArrivalCard a in Object.FindObjectsByType<ArrivalCard>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) ZoneBox.Track(a, new SerializedObject(a).FindProperty("id").stringValue, a.GetComponent<BoxCollider>());
+            ChartZone[] zones = Resources.Load<ObjectiveSet>("ObjectiveSet").zones; int scene = SceneManager.GetActiveScene().handle, i = ZoneBox.ZoneAt(at, scene, zones); if (i < 0) i = ZoneBox.Nearest(at, scene, zones);
+            return i < 0 ? "nowhere" : zones[i].room;
+        }
+
+        /// <summary>A game must be found by the console's `game` command, and stand in the room its star is filed under.</summary>
+        private void Guard()
+        {
+            if (Root == null || !Root.GetComponentsInChildren<MonoBehaviour>().Any(b => b is IInteractable)) return;
+            Physics.SyncTransforms(); Component game = GameStops.All().FirstOrDefault(g => g.transform.root == Root);
+            if (game == null) { Fail("the console's `game` command does not find it: it needs a MiniGameSession or the mark IMiniGameSpot"); return; }
+            if (_room == null) return;
+            string here = RoomAt(game.transform.position + Vector3.up * 0.9f); if (!string.Equals(here.Trim(), _room.Trim(), System.StringComparison.OrdinalIgnoreCase)) Fail($"it stands in '{here}' but its star is filed under '{_room}'");
+        }
+
         public void Finish()
         {
+            if (Ok) Guard();
             if (Ok)
             {
                 EditorSceneManager.MarkSceneDirty(Scene);

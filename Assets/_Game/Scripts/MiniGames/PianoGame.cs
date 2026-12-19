@@ -9,7 +9,7 @@ namespace ShiftJam
     /// is taken over. Tunes, numbers, words, sounds: Resources/PianoSettings. Lander: Shift Jam > Mini Games > Land Floor
     /// Piano (D-0451).
     /// </summary>
-    public sealed class PianoGame : MonoBehaviour, IInteractable
+    public sealed class PianoGame : MonoBehaviour, IInteractable, IMiniGameSpot
     {
         [SerializeField, Tooltip("The white keys from the low C up, then the black ones. Each one's pivot is the middle of its top.")] private Transform[] keys = new Transform[0];
         [SerializeField, Tooltip("How many of them are white.")] private int whites = 8;

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beba7f76c7ad014ba14207f1aa84817, type: 3}
+  m_Name: SkipSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SkipSettings
+  on: 1
+  online: 0
+  star: skip-bar
+  starHops: 25
+  length: 9
+  hub: 1.4
+  top: 0.9
+  thick: 0.8
+  slowest: 110
+  faster: 6
+  fastest: 250
+  turnsFrom: 8
+  between: {x: 3, y: 7}
+  turnTime: 1.2
+  prompt: Hop over the bar
+  title: 'Hops: {0}'
+  keys: Jump when the bar comes. It gets faster.  <color=#8FE3FF>Walk off</color>
+    to stop
+  over: 'Hops: {0}. Best: {1}'
+  starHint: 'Hops: {0}. {1} win a star.'
+  hop:
+    clip: {fileID: 8300000, guid: 3b5aaf1fe9211594d87360fe7f7a4ebb, type: 3}
+    volume: 0.35
+    pitchSpread: 0
+  turn:
+    clip: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  hit:
+    clip: {fileID: 8300000, guid: 56acbb148fe08c245a772927260b7e4f, type: 3}
+    volume: 0.8
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

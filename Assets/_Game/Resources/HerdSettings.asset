@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16f7d8353f04c684fbcff70141210df3, type: 3}
+  m_Name: HerdSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.HerdSettings
+  on: 1
+  online: 0
+  star: chicken-yard
+  seconds: 90
+  half: 15
+  penHalf: 4.5
+  penFrom: 7
+  gateHalf: 2.4
+  fear: 6
+  run: 6
+  walk: 0.9
+  pinned: 3
+  dart: 9
+  dartTime: 0.7
+  apart: 1.5
+  prompt: Round up the chickens
+  title: 'In the pen: {0} of {1}'
+  keys: They run away from you. Drive them through the gate.
+  won: All in the pen, with {0} seconds left.
+  late: 'In the pen: {0} of {1}. All of them in time win a star.'
+  scared:
+    clip: {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+    volume: 0.35
+    pitchSpread: 0.12
+  home:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

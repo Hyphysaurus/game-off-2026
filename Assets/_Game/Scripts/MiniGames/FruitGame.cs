@@ -8,7 +8,7 @@ namespace ShiftJam
     /// fruit and away from the bombs. Nothing is taken over. The rules are <see cref="FruitRun"/>. Numbers, words, sounds:
     /// Resources/FruitSettings. Lander: Shift Jam > Mini Games > Land Fruit Catch (D-0454).
     /// </summary>
-    public sealed class FruitGame : MonoBehaviour, IInteractable
+    public sealed class FruitGame : MonoBehaviour, IInteractable, IMiniGameSpot
     {
         [SerializeField, Tooltip("One of each kind, its middle at its pivot; copied as needed.")] private Transform[] things = new Transform[0];
         [SerializeField, Tooltip("Shows where a thing lands, one unit wide; copied as needed.")] private Transform shadow;

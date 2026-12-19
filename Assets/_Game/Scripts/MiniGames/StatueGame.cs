@@ -8,7 +8,7 @@ namespace ShiftJam
     /// looks. Nothing is taken over, the toy walks by itself. The rules are <see cref="StatueRun"/>. Numbers, words, sounds:
     /// Resources/StatueSettings. Lander: Shift Jam > Mini Games > Land Statues (D-0452).
     /// </summary>
-    public sealed class StatueGame : MonoBehaviour, IInteractable
+    public sealed class StatueGame : MonoBehaviour, IInteractable, IMiniGameSpot
     {
         [SerializeField, Tooltip("He faces the line along his +z.")] private Transform bear;
         [SerializeField, Tooltip("Lit while he looks away.")] private GameObject green;

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9c3c281a1b27fe4fa5436df7a9bb4f7, type: 3}
+  m_Name: LeapSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.LeapSettings
+  on: 1
+  online: 0
+  star: balloon-bounce
+  balloons: 22
+  seconds: 40
+  first: 3.5
+  more: 1.2
+  highest: 9.5
+  between: {x: 3, y: 10}
+  spikeCosts: 4
+  prompt: Bounce for balloons
+  title: 'Balloons: {0} of {1}'
+  keys: Steer in the air. Each bounce goes higher. Mind the spiky ball.
+  won: '{0} balloons with {1} seconds left.'
+  lost: '{0} of {1} balloons.'
+  bounce:
+    clip: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  pop:
+    clip: {fileID: 8300000, guid: 47c9ae80ca674624c92f4d9b91dace03, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  spike:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

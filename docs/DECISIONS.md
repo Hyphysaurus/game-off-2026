@@ -7205,3 +7205,10 @@
 - **D-0529 (18 Dec 2026 22:20, branch `post-jam`) The computer's menu moves, and the discs have a second try for a place.** The menu shows ten rows and
   moves with the choice (- and + say there is more). Newer games stand near two old disc places, so the lander now takes a tighter
   one when no open floor is left: Brick Bounce is at (440, -60), Moon Drop at (480, -60), Number Merge at (53, 59).
+- **D-0530 (18 Dec 2026 22:28, branch `post-jam`) Balloon bounce in the garden** (star `balloon-bounce`), toy size, at (408, 133): on the Battle
+  Stadium's round trampoline every bounce goes higher (3.5 to 9.5); steer in the air into 22 balloons in 40 seconds; a spiky ball that
+  goes round costs 4 seconds and starts the bounces low again. The fall rule lets every landing pass. Settings `Resources/LeapSettings`.
+  **Checked headless (200 games each):** steering well 190, slowly 168, not minding the ball 171, never steering 0.
+- **D-0531 (18 Dec 2026 22:28, branch `post-jam`) Twin tiles in the bedroom** (star `twin-tiles`), either size, at (-67, -13): 48 letter tiles in
+  three layers, take two alike that are free (free ones are bright); every deal can be cleared; one new deal when nothing fits.
+  Settings `Resources/TwinSettings`. **Checked headless (300 games each):** taking what frees the most 279, any pair it sees 282.

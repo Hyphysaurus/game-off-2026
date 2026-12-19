@@ -760,6 +760,14 @@ MonoBehaviour:
     title: Car jump
     room: Playroom
     doneWhen: []
+  - id: balloon-bounce
+    title: Balloon bounce
+    room: Garden
+    doneWhen: []
+  - id: twin-tiles
+    title: Twin tiles
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

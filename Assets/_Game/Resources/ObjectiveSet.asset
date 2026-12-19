@@ -680,6 +680,14 @@ MonoBehaviour:
     title: Picture by numbers
     room: Bedroom
     doneWhen: []
+  - id: sumo-ring
+    title: Sumo ring
+    room: Garden
+    doneWhen: []
+  - id: steady-hand
+    title: Steady hand
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

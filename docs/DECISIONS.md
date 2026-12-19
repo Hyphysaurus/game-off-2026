@@ -7115,3 +7115,11 @@
 - **D-0507 (18 Dec 2026 21:02, branch `post-jam`) Picture by numbers in the bedroom** (star `picture-by-numbers`), either size, at (13, -47): the
   numbers beside eight by eight squares tell which are painted; four pictures as text in `Resources/PictSettings`. **Checked headless:**
   each can be found by thinking alone and nothing else fits its numbers.
+- **D-0508 (18 Dec 2026 21:16, branch `post-jam`) Sumo ring in the garden** (star `sumo-ring`), toy size, at (548, 250): three rounds against one, two
+  and three of the food figures; run into them until they are off the ring. One that leans back is about to charge; they brake at the
+  edge, which is the moment to push. They have solid bodies, so only the speed of a run-up counts, not pressing; being hit is the same
+  `PlayerMotor.Knock` as any hit. Settings `Resources/SumoSettings`. **Checked headless (100 games each, a toy with the real speeds and
+  width):** stepping aside and pushing outwards 99, the same walking 96, running at the nearest 34, running in circles 0, standing 0.
+- **D-0509 (18 Dec 2026 21:16, branch `post-jam`) Steady hand in the bedroom** (star `steady-hand`), either size, at (-40, -72): bring a ring along a
+  bent wire; the third touch ends it. Stick, or the mouse once it is on the ring. The wire is made at the start from the bends in
+  `Resources/WireSettings`. **Checked headless (200 hands each):** slow and calm 200, quick 16, shaky 10, the straight way 0.

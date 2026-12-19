@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c7fe5f1d50a2f54aac6dbf06bb9032a, type: 3}
+  m_Name: TowerSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.TowerSettings
+  on: 1
+  online: 0
+  star: ring-tower
+  reach: 3.4
+  prompt: Move the ring tower
+  take: Take the ring
+  put: Put it down
+  title: 'Moves: {0}'
+  keys: Move the tower to the gold peg, one ring at a time. Never a big ring on a
+    small one.  <color=#8FE3FF>Walk away</color> to stop
+  done: The tower is moved, with {0} moves. The fewest is {1}.
+  lift:
+    clip: {fileID: 8300000, guid: 3b5aaf1fe9211594d87360fe7f7a4ebb, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  drop:
+    clip: {fileID: 8300000, guid: 56acbb148fe08c245a772927260b7e4f, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

@@ -6884,3 +6884,12 @@
   `Resources/DanceSettings`. The house music is down meanwhile. Rules `MiniGames/DanceRun`. **Checked headless (100 dances
   each):** going in time or a little late wins the star 100, very late 3, running about or standing 0. How it sounds and feels
   against the music was not checked.
+
+- **D-0460 (18 Dec 2026 18:07, branch `post-jam`) Box pushing in the kitchen** (star `box-pushing`), toy size. At (628, -290): E beside a box
+  pushes it one square, every box on a mark, three boards with the same walls. E in the way in starts the board over. Boards are
+  text in `Resources/PushSettings`, found with a small search and solved again by the lander on the game's own rules
+  (`MiniGames/PushRun`). **Checked headless:** all three can be done, in 4, 12 and 11 pushes at the fewest.
+- **D-0461 (18 Dec 2026 18:07, branch `post-jam`) Ring tower in the bedroom** (star `ring-tower`), toy size. At (-20, 60): move four rings to
+  the gold peg one at a time, never a big one on a small one; the toy carries the ring over its head. Rules
+  `MiniGames/TowerRun`, settings `Resources/TowerSettings`. **Checked headless:** it can be done in the fewest moves, 15, and a
+  big ring does not go on a small one.

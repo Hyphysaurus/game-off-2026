@@ -504,6 +504,14 @@ MonoBehaviour:
     title: Dance mat
     room: Bedroom
     doneWhen: []
+  - id: box-pushing
+    title: Box pushing
+    room: Downstairs
+    doneWhen: []
+  - id: ring-tower
+    title: Ring tower
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

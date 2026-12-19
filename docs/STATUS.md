@@ -1,9 +1,12 @@
 # STATUS — Shift Jam
-## 18 Dec 2026 15:37 — Branch `post-jam`: mini games (D-0421 to D-0428). LANDED headless, COMMITTED locally, not pushed
-- In the house: claw star (both sizes), chess + mate in one + checkers, hoops, disc games on the PC, jigsaw, toy train, shooting gallery, tank battle. Eight new gold stars. Where each is and how it plays: docs/DECISIONS.md.
-- Checked by this session: rules by console tests and robots, places and pictures headless. No play mode by this session.
-- Every game has its own settings asset in `Resources/` with an off switch, and its own lander under Shift Jam > Mini Games.
-- The work goes on this evening (more games after these).
+## 18 Dec 2026 16:15 — Branch `post-jam`: mini games (D-0421 to D-0437). LANDED headless, COMMITTED locally, not pushed
+- Nothing here was run in play mode by this session. Checked: the rules (robots in the landers), places and pictures headless, Windows player scripts compile. How each plays, its numbers and checks: docs/DECISIONS.md.
+- Every game has a settings asset in `Resources/` with an `On` switch, and a lander under Shift Jam > Mini Games (safe to run again).
+- **HIS TEST, room by room** (T = toy, L = life size; no letter = both):
+  - Bedroom: claw machine: hop into the bucket on its roof (T), shove the star out of the corner, then win it with the claw (L); claw hunt: E on the gold ring in the case (T) · copycat mats (-62, 46) · marble maze (10, -100) · Road Hop disc (-60, -100), Hungry Worm disc (80, -100).
+  - Playroom: family PC menu with the discs found · hoop: E at the yellow throw line (L), dunk through it (T) · jigsaw (453, -26) · drawing pairs (471, -143) · shooting gallery (352, -292), needs a weapon · Brick Bounce disc (440, -60).
+  - Downstairs: chess, mate in one, checkers (405, -75) · toy train (296, -104) · puck table (376, -124) · helicopter rings (296, -190) · tanks (420, -275) · block stack (262, -305) · Bug Swarm disc (345, -45), Block Fall disc (230, -310).
+- **Look at first:** does E start each one (nothing else grabs it), does the camera come back after Esc, are the words readable, too easy or too hard.
 
 ## 17 Dec 2026 17:05 — GamePix DROPPED (his call: "too much of a hassle")
 - No more GamePix work: the v35 test, the reply to Shane (Xsolla) and the Massimo thread are closed. The warble stays unsolved; itch web v31 is unaffected (GamePix's own audio caused it).

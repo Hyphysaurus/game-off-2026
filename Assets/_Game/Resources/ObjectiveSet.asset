@@ -420,6 +420,10 @@ MonoBehaviour:
     title: Puck table
     room: Living Room
     doneWhen: []
+  - id: helicopter-rings
+    title: Helicopter rings
+    room: Living Room
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da63ef33a5fdf114a90a60e2db600929, type: 3}
+  m_Name: FlightSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.FlightSettings
+  on: 1
+  online: 0
+  star: helicopter-rings
+  starSeconds: 55
+  speed: 44
+  back: 18
+  quickness: 1.8
+  turn: 115
+  turnQuickness: 6
+  climb: 27
+  sink: 13
+  climbQuickness: 3.5
+  size: 3
+  ringReach: 8.2
+  behind: 23
+  above: 9
+  fieldOfView: 62
+  prompt: Fly the helicopter
+  title: 'Rings: {0} of {1}'
+  keys: '<color=#8FE3FF>W/S</color> fly  <color=#8FE3FF>A/D</color> turn  <color=#8FE3FF>hold
+    Space</color> climb  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick,
+    A, B)</color>'
+  over: 'All the rings in {0:0.0} seconds. Best: {1}'
+  starHint: All the rings in {0:0.0} seconds. {1:0} wins a star.
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  ring:
+    clip: {fileID: 8300000, guid: 93d34b91992495f4ab913e8a55c06f26, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  bump:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  engine:
+    clip: {fileID: 8300000, guid: 0f8f6f3a7c2ff30409793b5359a5a95e, type: 3}
+    volume: 0.3
+    pitchSpread: 0

@@ -6750,3 +6750,9 @@
 - **D-0436 (18 Dec 2026 16:01, branch `post-jam`) Two fixes from reading the code again.** The jigsaw (D-0425) reads the save slot again
   when it changes (another slot, New Game) while the room is loaded. Copycat (D-0430): standing on the first mat of the row
   already counts as the first step. `MiniGameLanding.Free` finds open floor clear of every other mini game.
+
+- **D-0437 (18 Dec 2026 16:15, branch `post-jam`) Fly the toy helicopter through rings downstairs** (star `helicopter-rings`). On a
+  gold pad at (296, -190), both sizes: W/S fly, A/D turn, hold Space to climb, let go to sink. Twelve rings round the living
+  room; under 55 seconds wins the star. It bumps off the room's real colliders. The flight is `MiniGames/FlightRun`.
+  **Checked headless, in the real room:** every ring hangs in clear air in sight of the one before; robot pilots get through
+  all 12 in 35 to 45 seconds. Settings `Resources/FlightSettings`.

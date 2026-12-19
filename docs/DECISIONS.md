@@ -6960,3 +6960,28 @@
   sizes, at (500, 175). Q takes a jump back, and the board stays as it is when you leave. Rules `MiniGames/PegRun`, settings
   `Resources/PegSettings`. **Checked headless:** jumping anyhow wins the star 0 of 400 times, with some care 102 of 400, with
   care and up to thirty tries 40 of 40.
+
+- **D-0474 (18 Dec 2026 19:16, branch `post-jam`) Hallway run** (star `hallway-run`), toy size, from the pad at (26, -145). Eight gates out
+  to the east end and back to the pad; they stand there only during a run, the next one gold. The lander walks the floor, sets
+  the gates on it and measures the way (290); the star's time is that divided by `starSpeed` (36 s). Settings
+  `Resources/GateSettings`. **Checked headless:** sprinting takes 24 s, with pauses 32, only walking 37.
+- **D-0475 (18 Dec 2026 19:16, branch `post-jam`) Shuffleboard in the front hall downstairs** (star `shuffleboard`: win with 6 or more),
+  both sizes, at (106, 0). Four discs each against the computer; discs knock each other. The hallway upstairs has no open floor
+  that long. Rules `MiniGames/ShuffleRun` (own movement, steps of one length), settings `Resources/ShuffleSettings`.
+  **Checked headless (300 games each):** good hands win the star 170, fair hands 158, anyhow 9, always full strength 11.
+- **D-0476 (18 Dec 2026 19:16, branch `post-jam`) Mancala in the front hall** (star `mancala`), both sizes, at (96, -35), Kalah rules with 48
+  marbles. Rules `MiniGames/KalahRun`, settings `Resources/KalahSettings`. **Checked headless (100 games each):** anyhow wins
+  3, one move ahead 32, three ahead 94. 300 games end with no marble lost.
+- **D-0477 (18 Dec 2026 19:16, branch `post-jam`) Matchstick boxes in the kitchen** (star `match-boxes`), both sizes, at (570, -200): dots and
+  boxes, 5 by 3, laid with the pack's matches. Rules `MiniGames/DotRun`, settings `Resources/DotSettings`. **Checked headless
+  (300 games each):** careful play wins 169, closing boxes without looking further 22, anyhow 0.
+- **D-0478 (18 Dec 2026 19:16, branch `post-jam`) Keep it up in the garden** (star `keep-it-up`: 24 hits), toy size, at (556, 205): be under
+  the ball whenever it comes down; a gold mark shows where. Rules `MiniGames/AloftRun`, settings `Resources/AloftSettings`.
+  **Checked headless (200 games each):** sprinting with half a second's delay gets 28 hits, only walking 22, standing 0.
+
+- **D-0479 (18 Dec 2026 19:18, branch `post-jam`) Mini games far away are not drawn.** `MiniGames/MiniGameFar` on every game's root
+  (54; the landers add it) turns `forceRenderingOff` on while every camera is over 300 away, or on another storey and over 90
+  away across. Colliders and rules go on. Off switch and numbers: `Resources/MiniGameFarSettings`. **Checked headless:** of
+  1324 parts, 220 are drawn from the middle of the bedroom, 262 hallway, 353 playroom, 593 living room, 704 kitchen, 283
+  garden. Frame time was not measured. To look at while playing: games popping in at the far end of the garden.
+- **Held press (18 Dec 2026 19:18):** in the penalty kicks and shuffleboard, the press that starts another round no longer begins a shot.

@@ -53,13 +53,15 @@ namespace ShiftJam
             if (k.Back) { session.End(); return; }
             if (_run.Now == KickRun.Phase.Over) { if (k.Confirm) Begin(); return; }
             KickRun.Phase was = _run.Now;
-            if (_run.Tick(Time.deltaTime, k.Stick, k.ConfirmHeld)) Decided();
+            if (!k.ConfirmHeld) _ready = true;   // the press that began the game does not kick
+            if (_run.Tick(Time.deltaTime, k.Stick, k.ConfirmHeld && _ready)) Decided();
             if (was == KickRun.Phase.Aim && _run.Now == KickRun.Phase.Flight) _voice.Play(_s.kick, 0.5f + 0.5f * _run.Strength);
             if (was == KickRun.Phase.After && _run.Now == KickRun.Phase.Over) { Finish(); return; }
             Show();
         }
 
-        private void Begin() { _run = new KickRun(_s, System.Environment.TickCount); Title(); Show(); }
+        private bool _ready;
+        private void Begin() { _ready = false; _run = new KickRun(_s, System.Environment.TickCount); Title(); Show(); }
         private void Title() => _hud.Show(string.Format(_s.title, _run.Goals, _run.Missed, _s.misses), _s.keys);
 
         private void Decided()

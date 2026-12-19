@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d097a74fe62d744857682bf2f4ddc4, type: 3}
+  m_Name: KalahSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.KalahSettings
+  on: 1
+  online: 0
+  star: mancala
+  each: 4
+  thinks: 0.9
+  dropSeconds: 0.17
+  marbleSpeed: 26
+  careless: 0.25
+  fieldOfView: 40
+  prompt: Play mancala
+  title: You {0}   Computer {1}
+  hole: '   This hole: {0}'
+  keys: '<color=#8FE3FF>A/D</color> choose  <color=#8FE3FF>E/Space</color> hand out
+    its marbles  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click;
+    pad: stick, A, B)</color>'
+  waitKeys: The computer plays.  <color=#8FE3FF>Esc</color> leave
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  how: One marble for each hole on the way round. End in your own big hole on the
+    right and you go again.
+  won: You win, {0} to {1}.
+  lost: The computer wins, {1} to {0}.
+  drawn: A draw, {0} each.
+  drop:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.4
+    pitchSpread: 0.1
+  extra:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  refused:
+    clip: {fileID: 8300000, guid: 48b2e021872b29d48b5eb5252fe43fd9, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

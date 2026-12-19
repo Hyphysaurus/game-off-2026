@@ -32,7 +32,7 @@ namespace ShiftJam
             int at = System.Array.IndexOf(args, "-landers");
             foreach (string name in at < 0 ? new string[0] : args[at + 1].Split(','))
             {
-                var land = name == "Flat" ? typeof(MiniGameLanding).GetMethod(nameof(FlatAll)) : typeof(MiniGameLanding).Assembly.GetType("ShiftJam." + name)?.GetMethod("Land");
+                var land = name == "Flat" ? typeof(MiniGameLanding).GetMethod(nameof(FlatAll)) : name == "Far" ? typeof(MiniGameLanding).GetMethod(nameof(FarAll)) : typeof(MiniGameLanding).Assembly.GetType("ShiftJam." + name)?.GetMethod("Land");
                 if (land == null) { Debug.Log("[Landers] FAILED: no " + name + ".Land"); Failed = true; continue; }
                 try { land.Invoke(null, null); } catch (System.Exception e) { Debug.Log("[Landers] FAILED: " + name + ": " + (e.InnerException ?? e)); Failed = true; }
             }
@@ -360,12 +360,25 @@ namespace ShiftJam
             l.Say(n + " flat parts cast no shadow any more"); l.Finish();
         }
 
+        /// <summary>Every mini game gets the part that stops drawing it from far away, and says what that saves from some places.</summary>
+        [MenuItem("Shift Jam/Mini Games/Not drawn from far away (D-0479)")]
+        public static void FarAll()
+        {
+            var l = new MiniGameLanding("Far"); Scene open = SceneManager.GetActiveScene(); if (!Application.isBatchMode && open.isDirty) { Debug.LogWarning("[Far] NOT done: the open scene has unsaved changes."); return; }
+            l.Scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single); var s = l.Settings<MiniGameFarSettings>(MiniGameFarSettings.ResourceName); var all = new List<MiniGameFar>();
+            foreach (GameObject g in l.Scene.GetRootGameObjects()) if (g.name.Contains("(D-04")) { var far = g.GetComponent<MiniGameFar>(); all.Add(far != null ? far : g.AddComponent<MiniGameFar>()); }
+            int whole = all.Sum(f => f.GetComponentsInChildren<Renderer>().Count(r => r.enabled)); l.Say($"{all.Count} games, {whole} parts drawn at once before");
+            foreach (var (where, eye) in new[] { ("bedroom", new Vector3(0f, 20f, 0f)), ("hallway", new Vector3(110f, 10f, -165f)), ("playroom", new Vector3(480f, 20f, -140f)), ("living room", new Vector3(260f, -140f, -135f)), ("kitchen", new Vector3(590f, -140f, -135f)), ("garden", new Vector3(500f, -140f, 250f)), ("bedroom window", new Vector3(0f, 60f, 125f)) }) l.Say($"from the {where}: {all.Sum(f => f.Count(eye, s))}");
+            foreach (MiniGameFar f in all) { Transform t = GameStops.All().Where(g => g.transform.root == f.transform).Select(g => g.transform).FirstOrDefault(); if (t != null && f.Count(t.position + Vector3.up * 6f, s) == 0 && f.GetComponentsInChildren<Renderer>().Length > 0) l.Fail(f.name + " would not be drawn while it is played"); }
+            l.Finish();
+        }
+
         public void Finish()
         {
             if (Ok) Guard();
             if (Ok)
             {
-                Flat(Root);
+                Flat(Root); if (Root != null && Root.GetComponent<MiniGameFar>() == null) Root.gameObject.AddComponent<MiniGameFar>();
                 EditorSceneManager.MarkSceneDirty(Scene);
                 EditorSceneManager.SaveScene(Scene);
                 AssetDatabase.SaveAssets();

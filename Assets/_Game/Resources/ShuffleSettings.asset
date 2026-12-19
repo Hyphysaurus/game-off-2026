@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f1e71412e742684d9edc9a76347b977, type: 3}
+  m_Name: ShuffleSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ShuffleSettings
+  on: 1
+  online: 0
+  star: shuffleboard
+  each: 4
+  starPoints: 6
+  wide: 9
+  lane: 30
+  rings: 24
+  ringRadius:
+  - 1.5
+  - 3
+  - 4.4
+  ringPoints: 050000000300000001000000
+  disc: 0.85
+  slowest: 9
+  fastest: 26
+  drag: 9
+  bounce: 0.92
+  widest: 14
+  turns: 9
+  fills: 1.4
+  thinks: 0.9
+  offAim: 5.5
+  offStrength: 0.22
+  knocks: 0.2
+  fieldOfView: 42
+  prompt: Play shuffleboard
+  title: 'You {0}   Computer {1}   Discs: {2}'
+  keys: '<color=#8FE3FF>A/D</color> aim  hold <color=#8FE3FF>E/Space</color> for
+    strength  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, B)</color>'
+  waitKeys: The computer slides.  <color=#8FE3FF>Esc</color> leave
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  how: Yours are blue. The rings count {0}, {1} and {2} once all discs have been
+    slid.
+  won: You win, {0} to {1}.
+  starHint: You win, {0} to {1}. Winning with {2} or more wins a star.
+  lost: The computer wins, {1} to {0}.
+  drawn: A draw, {0} each.
+  slid:
+    clip: {fileID: 8300000, guid: 45af982ffa569574f98e5094a41618f5, type: 3}
+    volume: 0.5
+    pitchSpread: 0.06
+  knock:
+    clip: {fileID: 8300000, guid: 15398db5bf899e54c9ecdcd4f3fa87ad, type: 3}
+    volume: 0.6
+    pitchSpread: 0.08
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

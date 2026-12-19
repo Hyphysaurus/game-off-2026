@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd51d3cb686987489b461d586bb6690, type: 3}
+  m_Name: DotSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.DotSettings
+  on: 1
+  online: 0
+  star: match-boxes
+  thinks: 0.7
+  careless: 0.3
+  fieldOfView: 40
+  prompt: Play matchstick boxes
+  title: You {0}   Computer {1}
+  keys: '<color=#8FE3FF>Move</color> choose  <color=#8FE3FF>E/Space</color> lay a
+    match  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(mouse: click; pad: stick,
+    A, B)</color>'
+  waitKeys: The computer lays.  <color=#8FE3FF>Esc</color> leave
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  how: Close a box and it is yours, and you go again.
+  won: You win, {0} boxes to {1}.
+  lost: The computer wins, {1} boxes to {0}.
+  lay:
+    clip: {fileID: 8300000, guid: 15398db5bf899e54c9ecdcd4f3fa87ad, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  box:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.5
+    pitchSpread: 0.04
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

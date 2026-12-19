@@ -556,6 +556,26 @@ MonoBehaviour:
     title: Marble solitaire
     room: Garden
     doneWhen: []
+  - id: shuffleboard
+    title: Shuffleboard
+    room: Downstairs
+    doneWhen: []
+  - id: hallway-run
+    title: Hallway run
+    room: Hallway
+    doneWhen: []
+  - id: mancala
+    title: Mancala
+    room: Downstairs
+    doneWhen: []
+  - id: match-boxes
+    title: Matchstick boxes
+    room: Downstairs
+    doneWhen: []
+  - id: keep-it-up
+    title: Keep it up
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

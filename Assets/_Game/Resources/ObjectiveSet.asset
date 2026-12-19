@@ -796,6 +796,14 @@ MonoBehaviour:
     title: Mirror picture
     room: Bedroom
     doneWhen: []
+  - id: barrel-hill
+    title: Barrel hill
+    room: Garden
+    doneWhen: []
+  - id: morris
+    title: Nine men's morris
+    room: Bedroom
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

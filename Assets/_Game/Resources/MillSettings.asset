@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8b110a5ba7a40440ba064dce7b04696, type: 3}
+  m_Name: MillSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MillSettings
+  on: 1
+  online: 0
+  star: morris
+  ahead: 2
+  careless: 0.15
+  drawAfter: 80
+  thinks: 0.7
+  stoneSpeed: 16
+  fieldOfView: 42
+  prompt: Nine men's morris
+  how: 'Put three white stones in a row along a line: then you take a black one.
+    Leave black with two stones, or no move, and you win.'
+  title: 'White (you): {0}   Black: {1}   '
+  place: Put a stone down, {0} left.
+  take: 'Three in a row: take a black stone.'
+  from: Choose a white stone to move.
+  to: Move it along a line to a free point.
+  fly: With three stones left you may move anywhere.
+  waits: Black moves.
+  keys: '<color=#8FE3FF>WASD</color> or mouse  <color=#8FE3FF>E/Space/click</color>
+    choose  <color=#8FE3FF>Esc</color> leave, the game waits  <color=#7F8C99>(pad:
+    stick, A, B)</color>'
+  againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: A, B)</color>'
+  won: You win.
+  lost: Black wins.
+  drawn: A draw.
+  put:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  mill:
+    clip: {fileID: 8300000, guid: 55438aec24ea66b4397d019b4227ba28, type: 3}
+    volume: 0.6
+    pitchSpread: 0
+  taken:
+    clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+    volume: 0.5
+    pitchSpread: 0.05
+  refused:
+    clip: {fileID: 8300000, guid: bf4382c05a219e446b112d110c7c5d27, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  win:
+    clip: {fileID: 8300000, guid: 7cc114ef0771c064fb6e4ec8e9f7994d, type: 3}
+    volume: 0.7
+    pitchSpread: 0
+  lose:
+    clip: {fileID: 8300000, guid: 59536eaef4c4f5f4bbf0d79bad0aa352, type: 3}
+    volume: 0.6
+    pitchSpread: 0

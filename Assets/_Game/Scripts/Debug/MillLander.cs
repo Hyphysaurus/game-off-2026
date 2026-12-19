@@ -1,0 +1,38 @@
+#if UNITY_EDITOR
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+namespace ShiftJam
+{
+    /// <summary>Lands the nine men's morris board (D-0540). Re-run safe: replaces its own root.</summary>
+    public static class MillLander
+    {
+        private const string Sfx = "Assets/_Imports/ithappy/Playroom/Playroom_Sound_FX/";
+        private const float Apart = 1.5f, Beside = 6.1f;
+
+        [MenuItem("Shift Jam/Mini Games/Land Nine Mens Morris (D-0540)")]
+        public static void Land()
+        {
+            var l = new MiniGameLanding("Mill");
+            if (!l.Open("Nine Mens Morris (D-0540)")) return;
+            var s = l.Settings<MillSettings>(MillSettings.ResourceName); l.Cue(s, "put", Sfx + "Toys/Chess_Move_v2.wav"); l.Cue(s, "mill", Sfx + "UI/UI_Confirm_v1.wav"); l.Cue(s, "taken", Sfx + "Toys/Wooden_Toy_Drop_v1.wav"); l.Cue(s, "refused", Sfx + "UI/UI_Click_v1.wav"); l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
+            const float High = 0.8f, Wide = (Beside + 1.1f + 0.9f) * 2f, Deep = Apart * 6f + 2.2f; float lawn = l.TopOf(new Vector3(560f, -100f, 250f), 120f); (string room, Vector3 wish)[] rooms = { ("Bedroom", new Vector3(22f, 0f, 96f)), ("Garden", new Vector3(580f, lawn, 170f)), ("Playroom", new Vector3(560f, 0f, 60f)) }; string room = null; foreach (var r in rooms) { Vector3 at = l.Free(r.wish, new Vector2(Wide * 0.5f + 1.5f, Deep * 0.5f + 1.5f), 18f, 200f, false); l.Say($"{r.room}: {(float.IsNaN(at.x) ? "nothing free" : at.ToString("F0"))}"); if (float.IsNaN(at.x)) continue; l.Root.position = at; room = r.room; break; } if (room == null) { l.Fail("no place for it"); l.Finish(); return; } l.Star(s.star, "Nine men's morris", room); Vector3 o = l.Root.position;
+
+            Material face = l.Paint("MillFace", new Color(0.88f, 0.76f, 0.56f), 0.1f), line = l.Paint("MillLine", new Color(0.33f, 0.2f, 0.12f), 0.1f), white = l.Paint("FlipWhite", new Color(0.96f, 0.95f, 0.91f), 0.5f), black = l.Paint("FlipBlack", new Color(0.07f, 0.08f, 0.1f), 0.5f), tray = l.Paint("MillTray", new Color(0.45f, 0.6f, 0.5f), 0.05f), gold = l.Glow("Assets/_Game/Art/MiniGames/AimLight.mat");
+            GameObject Part(PrimitiveType kind, string name, Transform on, Vector3 at, Vector3 size, Material m) { GameObject g = GameObject.CreatePrimitive(kind); g.name = name; Object.DestroyImmediate(g.GetComponent<Collider>()); g.transform.SetParent(on, false); g.transform.localPosition = at; g.transform.localScale = size; g.GetComponent<MeshRenderer>().sharedMaterial = m; return g; }
+            Transform table = l.Child("Table", l.Root, o, Quaternion.identity), wood = l.Block("Wood", table); wood.localPosition = Vector3.up * (High * 0.5f - 0.1f); wood.localScale = new Vector3(Wide, High, Deep); var solid = table.gameObject.AddComponent<BoxCollider>(); solid.center = Vector3.up * (High * 0.5f); solid.size = new Vector3(Wide, High, Deep);
+            Transform board = l.Child("Board", l.Root, o + Vector3.up * (High + 0.02f), Quaternion.identity); Part(PrimitiveType.Cube, "Face", board, Vector3.down * 0.05f, new Vector3(Apart * 6f + 1.4f, 0.1f, Apart * 6f + 1.4f), face); foreach (int side in new[] { -1, 1 }) Part(PrimitiveType.Cube, "Tray", board, new Vector3(side * (Beside + 0.5f), -0.05f, 0f), new Vector3(2.2f, 0.08f, Apart * 6f + 1.4f), tray);
+            for (int i = 0; i < MillRun.Points; i++) { Vector2 a = MillRun.Where[i]; Part(PrimitiveType.Cylinder, "Point", board, new Vector3(a.x * Apart, 0.008f, a.y * Apart), new Vector3(0.42f, 0.008f, 0.42f), line); for (int k = i + 1; k < MillRun.Points; k++) { if (!MillRun.Joined(i, k)) continue; Vector2 d = (Vector2)MillRun.Where[k] - a, mid = (a + (Vector2)MillRun.Where[k]) * 0.5f; Part(PrimitiveType.Cube, "Line", board, new Vector3(mid.x * Apart, 0.004f, mid.y * Apart), new Vector3(Mathf.Abs(d.x) * Apart + 0.1f, 0.008f, Mathf.Abs(d.y) * Apart + 0.1f), line); } }
+            Transform[] Set(string name, Material m, float x) => Enumerable.Range(0, MillRun.Stones).Select(i => { Transform t = l.Child(name + " " + (i + 1), board, board.TransformPoint(new Vector3(x, 0f, (i - 4) * 1.12f)), Quaternion.identity); Part(PrimitiveType.Cylinder, "Stone", t, Vector3.up * 0.16f, new Vector3(0.96f, 0.14f, 0.96f), m); Part(PrimitiveType.Cylinder, "Rim", t, Vector3.up * 0.31f, new Vector3(0.66f, 0.02f, 0.66f), m); return t; }).ToArray(); Transform[] whites = Set("White", white, -Beside), blacks = Set("Black", black, Beside);
+            GameObject cursor = Part(PrimitiveType.Cylinder, "Cursor", board, Vector3.up * 0.02f, new Vector3(1.4f, 0.01f, 1.4f), gold), chosen = Part(PrimitiveType.Cylinder, "Chosen", board, Vector3.up * 0.03f, new Vector3(1.2f, 0.012f, 1.2f), l.Paint("FourRed", new Color(0.9f, 0.2f, 0.2f), 0.4f));
+
+            Vector3 look = o + Vector3.up * High, eye = look + new Vector3(0f, 14.8f, -6f); Transform view = l.Child("View", l.Root, eye, Quaternion.LookRotation(look - eye)); Transform play = l.Child("Play", l.Root, o, Quaternion.identity); play.gameObject.layer = 2; var area = play.gameObject.AddComponent<BoxCollider>(); area.isTrigger = true; area.center = Vector3.up * 2.5f; area.size = new Vector3(Wide + 3f, 5f, Deep + 3f); play.gameObject.AddComponent<ClawGameView>(); var session = play.gameObject.AddComponent<MiniGameSession>();
+            l.Set(play.gameObject.AddComponent<MillGame>(), ("session", session), ("view", view), ("board", board), ("white", whites.Cast<Object>().ToArray()), ("black", blacks.Cast<Object>().ToArray()), ("cursor", cursor.transform), ("chosen", chosen.transform), ("apart", Apart), ("beside", Beside));
+
+            (string name, int ahead, float careless)[] hands = { ("looks 3 moves ahead", 3, 0f), ("looks 2 moves ahead", 2, 0f), ("looks 1 move ahead", 1, 0.1f), ("moves anyhow", 1, 1f) }; double slow = 0; foreach (var h in hands) { int won = 0, drawn = 0, bad = 0; float moves = 0f; const int Games = 30; for (int seed = 0; seed < Games; seed++) { var r = new MillRun(s.drawAfter); var dice = new System.Random(seed); int n = 0; while (r.Result == 0 && n < 2000) { bool me = r.Turn == 1; var clock = System.Diagnostics.Stopwatch.StartNew(); MillRun.Move m = r.Computer(me ? h.ahead : s.ahead, me ? h.careless : s.careless, dice); if (!me) slow = System.Math.Max(slow, clock.Elapsed.TotalMilliseconds); if (!r.Play(m)) { bad++; break; } n++; } if (r.Result == 1) won++; if (r.Result == 3) drawn++; if (r.Result == 0) bad++; moves += n / (float)Games; } l.Say($"{h.name}: won {won} of {Games}, {drawn} drawn, {moves:F0} moves"); l.Check(bad == 0, "every game ends by the rules"); if (h.ahead == 3) l.Check(won >= 15, "good play mostly wins"); if (h.careless == 1f) l.Check(won <= 1, "that does not"); } l.Say($"the computer's longest thought {slow:F0} ms");
+            Physics.SyncTransforms(); l.Check(!Physics.Linecast(eye, look + Vector3.up, ~0, QueryTriggerInteraction.Ignore), "the view is clear"); cursor.SetActive(false); chosen.SetActive(false); l.Picture("mill_room", o + new Vector3(-10f, 14f, -24f), o + Vector3.up, 60f); int[] w = { 1, 9, 4, 14, 21 }, b = { 0, 3, 10, 12, 19, 23 }; Vector3 P(int i) => new Vector3(MillRun.Where[i].x * Apart, 0f, MillRun.Where[i].y * Apart); var old = whites.Concat(blacks).Select(t => t.localPosition).ToArray(); for (int i = 0; i < w.Length; i++) whites[i].localPosition = P(w[i]); for (int i = 0; i < b.Length; i++) blacks[i].localPosition = P(b[i]); cursor.SetActive(true); cursor.transform.localPosition = P(17) + Vector3.up * 0.02f; l.Picture("mill_view", eye, look, s.fieldOfView); int back = 0; foreach (Transform t in whites.Concat(blacks)) t.localPosition = old[back++]; cursor.SetActive(false); l.Finish();
+        }
+    }
+}
+#endif

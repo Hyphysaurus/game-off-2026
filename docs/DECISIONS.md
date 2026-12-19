@@ -7241,3 +7241,10 @@
 - **D-0538 (18 Dec 2026 22:53, branch `post-jam`) Mirror picture in the bedroom** (star `mirror-picture`), either size, at (-46, 60): five peg
   pictures, the right half is the left one mirrored, from the fourth on upside down too; 150 s for all. **Checked headless (200
   games each):** 2 s a peg 200, 2.8 s with one in ten wrong 200, 4 s a peg 0 (4 pictures), never turning it 0.
+- **D-0539 (18 Dec 2026 23:03, branch `post-jam`) Barrel hill in the garden** (star `barrel-hill`), for the toy, on foot, at (320, 238): a road with
+  five lanes up a hill, barrels roll down it; jump them, reach the flag in 38 s. A hit sends the toy to the last bend, then no barrel
+  hits for 0.6 s (at 1 s a sprinter who never jumps won 74 of 200). Bends count only in their order. **Checked headless (200 games
+  each):** 0.04 s off 200, 0.1 s off 200, 0.2 s off 160, never jumping 0, walking or sprinting.
+- **D-0540 (18 Dec 2026 23:03, branch `post-jam`) Nine men's morris in the bedroom** (star `morris`), either size, at (22, 96), against the
+  computer, which looks 2 moves ahead and is careless 15 % of the time; a game waits while you are away. **Checked headless (30 games
+  each):** looking 3 ahead wins 30, 2 ahead 22, 1 ahead 9, any move 0.

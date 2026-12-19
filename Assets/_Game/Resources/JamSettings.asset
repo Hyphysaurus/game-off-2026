@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 471c3695e9752b44f867183546536cab, type: 3}
+  m_Name: JamSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.JamSettings
+  on: 1
+  online: 0
+  star: parking-jam
+  starBoards: 5
+  boards:
+  - cells: DDFE..BBFEII.AA..HG....HG..CCC......
+    best: 3
+  - cells: CJJ..EC.BBBEAA.HK..FFHK.DG.II.DGLLL.
+    best: 5
+  - cells: BBBDDD.....GAAC..G..C.....FFF....EE.
+    best: 7
+  - cells: LLF...D.FCCCDAAIJHDBBIJH...GGEKKK..E
+    best: 9
+  - cells: DDG.F...G.F.AAG.FB.....B.E..CC.E....
+    best: 11
+  - cells: ..DDI.E...I.EAA.I.E..BBB..H.CCGGHFF.
+    best: 14
+  - cells: .DDDKK..JCI.AAJCI.FHHEE.F...BBGG....
+    best: 17
+  - cells: .GGI....FI.CAAFK.C.EFK.CJEHH..J.DDBB
+    best: 20
+  cell: 3.2
+  drive: 9
+  outSeconds: 0.9
+  fieldOfView: 45
+  prompt: Parking jam
+  title: 'Board {0} of {1}   Moves: {2}   Fewest: {3}'
+  pick: 'Get the lit car out.  <color=#8FE3FF>W/A/S/D or mouse</color> choose  <color=#8FE3FF>E/click</color>
+    take a car  <color=#8FE3FF>Q</color> start over  <color=#8FE3FF>Esc</color> leave 
+    <color=#7F8C99>(pad: stick, A, Y, B)</color>'
+  held: '<color=#8FE3FF>W/A/S/D</color> drive it  <color=#8FE3FF>E</color> let go 
+    or click a free place in its line  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad:
+    stick, A, B)</color>'
+  solved: 'Out in {0} moves. Fewest: {1}'
+  starHint: 'Boards: {0}. {1} win a star.'
+  all: Every board solved.
+  take:
+    clip: {fileID: 8300000, guid: 15398db5bf899e54c9ecdcd4f3fa87ad, type: 3}
+    volume: 0.5
+    pitchSpread: 0
+  move:
+    clip: {fileID: 8300000, guid: a5165f2251110d648abaade7bc182a69, type: 3}
+    volume: 0.4
+    pitchSpread: 0.06
+  stuck:
+    clip: {fileID: 8300000, guid: bc043a22cae738648a699d1d3af6b29e, type: 3}
+    volume: 0.4
+    pitchSpread: 0
+  done:
+    clip: {fileID: 8300000, guid: 2d07935f2515fd443a12eb21d8576a8d, type: 3}
+    volume: 0.7
+    pitchSpread: 0

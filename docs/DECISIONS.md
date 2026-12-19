@@ -6796,7 +6796,7 @@
   Each hole is the next one's tee. Par is the robot's strokes plus one, 14 for the course; par or better wins the star. Off the
   floor costs a stroke. The lander finds the holes itself and keeps only those a robot can finish: after furniture has moved,
   run it again. Rules: `MiniGames/GolfRun`. Settings `Resources/GolfSettings`.
-  **Checked headless, in the real room:** courses by robots: steady hand 9 or 10 strokes, unsteady 10 or 11, wild 14 to 18.
+  **Checked headless, in the real room:** courses by robots: steady hand 9 or 10 strokes, unsteady 10 or 11, wild 14 to 18. (The holes are found again whenever a game is landed in the playroom: run Land Floor Golf last. With D-0447: par 13, steady 9 to 12, unsteady 10 to 12, wild 12 to 16.)
 
 - **Fix, 18 Dec 2026 16:53 (branch `post-jam`): the downstairs mini games' eight stars show on the sticker chart.** They were given the room
   "Living Room", but the chart's zone is called "Downstairs", so they counted in the total and were drawn nowhere. The rooms are
@@ -6813,3 +6813,10 @@
   size they are now, facing it and within E's reach; `game prev`, `game list`, `game <n>`, `game <part of its name>`. The spots
   are worked out by `Debug/GameStops` from the scene (nothing listed by hand). **Checked headless:** at every game and disc
   there is clear floor within E's reach at both sizes.
+
+- **D-0447 (18 Dec 2026 17:12, branch `post-jam`) Parking jam in the playroom** (star `parking-jam`). A yard at (418, -177), both
+  sizes: the pack's toy cars and wagons stand in each other's way and only drive along their own line; the lit car has to
+  get out of the gap. Mouse: click a car, click a free place in its line. Keys: choose, take, drive. Q starts the board over.
+  Eight boards, from 3 to 20 moves at best; five solved win the star; it goes on from the last solved one on the save.
+  The boards are data in `Resources/JamSettings` (36 letters each); rules `MiniGames/JamRun`. **Checked headless:** each board
+  searched completely, its shortest way played through the real rules.

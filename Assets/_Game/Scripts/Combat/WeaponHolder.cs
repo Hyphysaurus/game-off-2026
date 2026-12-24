@@ -80,6 +80,8 @@ namespace ShiftJam
         private Vector3 _handScale = Vector3.one;   // the right hand bone's own scale, put back after a worn weapon
         private bool _folded;                // the right hand is folded away inside a worn weapon
         private Inventory _inventory;        // the slots (D-0108): how many it can carry, and the keys that choose
+        private ToyBox _box;                 // all it has taken (D-0576): what the bar has no room for goes in there
+        private bool _givingBack;            // the box or a door hands back what was already the player's: the bar's limit does not count
         private FlatAim _flat;               // the side view's aim (D-0216): the aim ray while a Flat Zone holds this player
 
         /// <summary>False while the weapon is holstered (X): it is carried but put away, and the hands are empty.</summary>
@@ -178,6 +180,7 @@ namespace ShiftJam
             if (input != null && !TryGetComponent(out HitConfirm _)) gameObject.AddComponent<HitConfirm>();
             // ...and carries what it holds in slots (D-0108): weapons and hand tools in one bar.
             if (input != null && !TryGetComponent(out _inventory)) _inventory = gameObject.AddComponent<Inventory>();
+            if (input != null && !TryGetComponent(out _box)) _box = gameObject.AddComponent<ToyBox>();
             // ...and aims inside a Flat Zone's side view while one holds it (D-0216; its own piece, numbers in Resources/FlatView).
             if (input != null && !TryGetComponent(out _flat)) _flat = gameObject.AddComponent<FlatAim>();
         }
@@ -308,11 +311,23 @@ namespace ShiftJam
         public Weapon Equip(Weapon source)
         {
             if (source == null || !source.AvailableInGame) return null;
+            bool boxed = _box != null && _box.Live && _inventory != null;
+            ToyBox.Thing same = boxed && !_givingBack ? _box.Same(source) : null;
+            if (same != null) return _box.OnlyDarts(source, same);   // one of each kind (D-0576)
             Weapon weapon = source.gameObject.scene.IsValid() ? source : Instantiate(source);
             if (weapon.Holder != null && weapon.Holder != this) return null;
             if (_weapons.Contains(weapon)) { Select(_weapons.IndexOf(weapon)); return weapon; }
-            if (Full && Current == null && _inventory != null) { _inventory.RoomForTool(); return null; }   // every slot holds a tool: nothing to swap
-            if (Full && Current != null) Drop(Current);
+            if (boxed && !_givingBack)
+            {
+                ToyBox.Place place = _box.Welcome(weapon);
+                if (place == ToyBox.Place.Refused) { if (weapon != source) Destroy(weapon.gameObject); return null; }
+                if (place == ToyBox.Place.InTheBox) return weapon;
+            }
+            else if (!_givingBack)
+            {
+                if (Full && Current == null && _inventory != null) { _inventory.RoomForTool(); return null; }   // every slot holds a tool: nothing to swap
+                if (Full && Current != null) Drop(Current);
+            }
             PlayerHands.On(gameObject).MakeRoomFor(weapon);   // a tool that cannot be held with it goes back in its slot (D-0144)
             if (Current != null) { Current.Cancel(); Current.gameObject.SetActive(false); }
 
@@ -332,6 +347,7 @@ namespace ShiftJam
             _current = _weapons.Count - 1;
             Drawn = true;   // a weapon just taken is in the hand
             if (_inventory != null) _inventory.Added(weapon);   // after: it holsters one this size cannot use
+            if (boxed && !_givingBack) _box.Taken();
             ShowCurrent();
             Pose();
             GameEvents.RaiseAmmoChanged(this);
@@ -344,6 +360,7 @@ namespace ShiftJam
         {
             CancelReload();
             foreach (Weapon w in _weapons) if (w is BlasterWeapon b) b.Magazine.Restock();
+            if (_box != null && _box.Live) _box.Restock();
             if (TryGetComponent(out GrenadeThrower grenades)) grenades.Restock();
             GameEvents.RaiseAmmoChanged(this);
         }
@@ -373,11 +390,70 @@ namespace ShiftJam
             return taken;
         }
 
+        /// <summary>This weapon, or another of its kind, is the player's already (D-0576).</summary>
+        public bool Has(Weapon kind) => _box != null && _box.Live && _box.Same(kind) != null;
+
+        /// <summary>The words over a weapon that lies about or stands on a stand; null = nothing to take.</summary>
+        public string TakeWords(Weapon weapon)
+        {
+            return _box == null || !_box.Live ? (Full ? "Swap for " : "Take ") + weapon.DisplayName : _box.TakeWords(weapon);
+        }
+
+        /// <summary>Hands back a weapon that was the player's already (out of the box, through a door): onto the bar whatever
+        /// its limit, and into the hand.</summary>
+        internal Weapon TakeBack(Weapon weapon)
+        {
+            _givingBack = true;
+            try { return Equip(weapon); } finally { _givingBack = false; }
+        }
+
+        /// <summary>Out of the hand and off the bar, switched off, under <paramref name="inside"/> (the toy box). Its rounds stay in it.</summary>
+        internal void PutInBox(Weapon weapon, Transform inside)
+        {
+            int index = _weapons.IndexOf(weapon);
+            if (index >= 0)
+            {
+                weapon.Cancel();
+                if (weapon == Current) { StandDown(); EndReload(); }
+                _weapons.RemoveAt(index);
+                if (_current >= _weapons.Count) _current = _weapons.Count - 1;
+                else if (index < _current) _current--;
+                weapon.SetHolder(null);
+                if (_inventory != null) _inventory.Removed(weapon);
+                SetViewModel(weapon, false);
+            }
+            else
+            {
+                var looks = weapon.GetComponent<WeaponLooks>();
+                if (looks == null) looks = weapon.gameObject.AddComponent<WeaponLooks>();
+                looks.SetLoose(false);
+            }
+            weapon.transform.SetParent(inside, false);
+            weapon.gameObject.SetActive(false);
+            ShowCurrent();
+            GameEvents.RaiseAmmoChanged(this);
+        }
+
         /// <summary>Lets go of a weapon: it falls out of the hand as a loose prop that E takes again.</summary>
         public void Drop(Weapon weapon)
         {
+            if (_weapons.IndexOf(weapon) >= 0) LeaveHere(weapon);
+        }
+
+        /// <summary>As <see cref="Drop"/>, also for one that lies in the toy box and not on the bar (D-0576).</summary>
+        internal void LeaveHere(Weapon weapon)
+        {
             int index = _weapons.IndexOf(weapon);
-            if (index < 0) return;
+            if (index < 0)
+            {
+                if (_box == null || _box.Of(weapon) == null) return;
+                weapon.transform.SetParent(transform, false);   // out of the box, to the player's side
+                weapon.transform.localScale = weapon.GetComponent<WeaponLooks>().BaseScale;
+                weapon.transform.position = transform.position + Vector3.up * (chestHeight * Scale) + transform.forward * (0.5f * Scale);
+                _box.Lost(weapon);
+                Loose(weapon);
+                return;
+            }
             weapon.Cancel();
             if (weapon == Current) StandDown();
             _weapons.RemoveAt(index);
@@ -385,10 +461,16 @@ namespace ShiftJam
             else if (index < _current) _current--;
             weapon.SetHolder(null);
             if (_inventory != null) _inventory.Removed(weapon);
+            if (_box != null) _box.Lost(weapon);
             SetViewModel(weapon, false);
+            if (_fpView != null) weapon.transform.position = _fpView.position + _fpView.forward * (0.6f * Scale);
+            Loose(weapon);
+        }
+
+        private void Loose(Weapon weapon)
+        {
             weapon.gameObject.SetActive(true);
             weapon.transform.SetParent(null, true);
-            if (_fpView != null) weapon.transform.position = _fpView.position + _fpView.forward * (0.6f * Scale);
             var looks = weapon.GetComponent<WeaponLooks>();
             if (looks != null) looks.SetLoose(true);
             if (weapon.TryGetComponent(out Rigidbody rb))

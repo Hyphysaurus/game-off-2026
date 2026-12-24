@@ -74,7 +74,12 @@ namespace ShiftJam
         }
 
         /// <summary>Clears the slot, and what it has seen (reveals play again).</summary>
-        public static void Clear(int slot) { PlayerPrefs.DeleteKey(Key(slot)); PlayerPrefs.DeleteKey(SeenKey(slot)); PlayerPrefs.Save(); NotifyChanged(); }
+        public static void Clear(int slot) { PlayerPrefs.DeleteKey(Key(slot)); PlayerPrefs.DeleteKey(SeenKey(slot)); PlayerPrefs.DeleteKey(BoxKey(slot)); PlayerPrefs.Save(); NotifyChanged(); }
+
+        // D-0576: what lies in the toy box (ToyBox writes and reads it). Its own key, so nothing in a save's format changed for it.
+        private static string BoxKey(int slot) => "ShiftJam.Box.v1." + slot;
+        public static string Box(int slot) => PlayerPrefs.GetString(BoxKey(slot), "");
+        public static void SetBox(int slot, string things) { if (Box(slot) == things) return; PlayerPrefs.SetString(BoxKey(slot), things); PlayerPrefs.Save(); }
 
         private static string SeenKey(int slot) => "ShiftJam.Seen.v1." + slot;
         /// <summary>One-time moments (the playroom reveal) this slot has already played.</summary>

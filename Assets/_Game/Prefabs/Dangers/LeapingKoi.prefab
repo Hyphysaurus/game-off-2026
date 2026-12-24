@@ -1,0 +1,234 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5133532577126364572
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4680928946651477875}
+  - component: {fileID: 2616968331764279318}
+  m_Layer: 0
+  m_Name: Fish
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4680928946651477875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5133532577126364572}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6523848089487172667}
+  m_Father: {fileID: 6473615114241562671}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &2616968331764279318
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5133532577126364572}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1
+  m_Height: 5.4
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &5384358360089594810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6473615114241562671}
+  - component: {fileID: 5974013301423170255}
+  - component: {fileID: 4955167943363970282}
+  m_Layer: 0
+  m_Name: LeapingKoi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6473615114241562671
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384358360089594810}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4680928946651477875}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &5974013301423170255
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384358360089594810}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &4955167943363970282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384358360089594810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f24c4850ad95464c89ec349044ecc08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.LeapingFish
+  hurts: 0
+  damage: 6
+  push: 24
+  lift: 8
+  again: 1.2
+  words: That fish is bigger than ME! And it jumps when the water bubbles.
+  hit:
+  - {fileID: 8300000, guid: a090290ea146d0848b33161f845621c2, type: 3}
+  loud: 0.8
+  fish: {fileID: 4680928946651477875}
+  half: 8.6
+  high: 5.1
+  deep: 1.8
+  seconds: 1.15
+  warn: 1.15
+  every: 4
+  phase: 0
+  splash: {fileID: 559070523850616944, guid: ade152f810abc93439076107c5a46d15, type: 3}
+  splashSize: 2.6
+  bubbleSize: 0.8
+  bubbling:
+  - {fileID: 8300000, guid: f163cd7ba0968cb419dc9c5adfdccf5c, type: 3}
+  plop:
+  - {fileID: 8300000, guid: 07f8f4cd0ea0b3b4d9ad45660252bf96, type: 3}
+  - {fileID: 8300000, guid: 85e9b3fcc878b3e4791fa83d1a00ed48, type: 3}
+--- !u!1001 &6665385737141294277
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4680928946651477875}
+    m_Modifications:
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6.81152
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 6.81152
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 6.81152
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.019012086
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.037898008
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.0426595
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 955529387150486084, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_Name
+      value: TSI_Fish_01A
+      objectReference: {fileID: 0}
+    - target: {fileID: 5830266587038395012, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+--- !u!4 &6523848089487172667 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 434993491680784638, guid: c0868ac2e8134ad4ab26a2897a8787b4, type: 3}
+  m_PrefabInstance: {fileID: 6665385737141294277}
+  m_PrefabAsset: {fileID: 0}

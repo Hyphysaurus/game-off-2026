@@ -120,3 +120,22 @@ MonoBehaviour:
   gotWords: In the air, <b>{0}</b> fires it where you look. Things that twinkle it
     reaches from the ground too. <b>Jump</b> lets go.
   hudWords: Hook
+  hintSeen: I could swing from that, if I had a hook on a rope.
+  hintKey: Nothing to hold on to... I need a hook on a rope.
+  hints:
+  - place: attic
+    words: The pirates up here have one, by their chest.
+    centre: {x: 300, y: 185, z: -120}
+    size: {x: 1600, y: 140, z: 1200}
+  - place: upstairs
+    words: The knights in the playroom have one. It lies under the wall of their
+      castle.
+    centre: {x: 300, y: 54, z: -150}
+    size: {x: 1600, y: 122, z: 1200}
+  - place: the garden, downstairs, and everywhere else
+    words: The toy sailors have one! At the end of their pier, in the pond behind
+      the house.
+    centre: {x: 0, y: 0, z: 0}
+    size: {x: 0, y: 0, z: 0}
+  hintEvery: 200
+  hintNear: 80

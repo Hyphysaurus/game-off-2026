@@ -87,14 +87,17 @@ namespace ShiftJam
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            if (_boxOpen && _boxView != null) { _boxView.Close(); _boxOpen = false; RestorePlayState(); IsOpen = false; }
             if (_foldoutOpen) { HideFoldout(); RestorePlayState(); IsOpen = false; }
         }
 
         /// <summary>A new scene starts unpaused (Back to Title and Restart load one). The model went with the old scene.</summary>
         private void OnSceneLoaded(Scene s, LoadSceneMode m)
         {
-            bool interruptedFoldout = _foldoutOpen;
-            if (interruptedFoldout) { HideFoldout(); RestorePlayState(); }
+            bool interruptedFoldout = _foldoutOpen || _boxOpen;
+            if (_boxOpen) { if (_boxView != null) _boxView.Close(); _boxOpen = false; RestorePlayState(); }
+            if (_foldoutOpen) { HideFoldout(); RestorePlayState(); }
+            _mapFromBox = false;
             if (_options.IsOpen) _options.Close();
             _root.SetActive(false);
             HideModel();
@@ -114,6 +117,8 @@ namespace ShiftJam
             var k = Keyboard.current; var pad = Gamepad.current;
             bool press = (k != null && k.escapeKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame);
             if (_foldoutOpen) { ReadFoldout(k, pad, press); return; }
+            if (_boxOpen) { ReadBox(k, pad); return; }   // D-0576
+            if (AsksForBox(k, pad) && !IsOpen && TryOpenBox()) return;
             bool readMap = k != null && k.mKey.wasPressedThisFrame;
             if (!IsOpen && readMap && HouseMapState.ActiveGameplay && CanReadFoldout() && CanPause(true))
             {
@@ -178,6 +183,7 @@ namespace ShiftJam
             _timeScale = Time.timeScale;
             if (!NetSession.Online) { Time.timeScale = 0f; AudioListener.pause = true; }   // online the game goes on for the others (D-0111)
             MenuKit.EnsureEventSystem();
+            if (directFoldout && _wantsBox) { OpenBox(null); return; }
             if (directFoldout) { OpenFoldout(true); return; }
             _onModel = HaveModel();
             UiAudio.Play(UiAudio.Kind.Open);

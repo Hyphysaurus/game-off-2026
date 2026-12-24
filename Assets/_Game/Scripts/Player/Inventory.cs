@@ -15,7 +15,7 @@ namespace ShiftJam
     ///   right step through the usable ones. X still holsters a weapon or sets a tool down in the world (it leaves the
     ///   bar); Z drops a weapon.
     /// - Picking something up puts it in the first free slot and in the hand. A full bar refuses a tool; a weapon
-    ///   swaps for the one in hand, as before.
+    ///   sends the one in hand into the toy box (D-0576, ToyBox), or swaps for it where there is no box, as before.
     /// - A shift stows a tool in its slot instead of dropping it (it used to fall out of the hand, D-0041).
     /// - Two hands (D-0144, PlayerHands): a left-hand tool (the flashlight) and a right-hand weapon are in hand together,
     ///   both slots lit; what goes with what is PlayerHands' call, not this bar's.
@@ -48,6 +48,21 @@ namespace ShiftJam
         private WeaponHolder _holder;
         private Carrier _carrier;
         private PlayerHands _hands;
+        private ToyBox _box;
+
+        /// <summary>D-0576: all the weapons the player has; the bar is what is at hand.</summary>
+        private ToyBox Box => _box != null ? _box : _box = GetComponent<ToyBox>();
+        /// <summary>The slot the next weapon goes into instead of the end of the bar (the one another just left). -1: the end.</summary>
+        internal int NextSlot { get; set; } = -1;
+        /// <summary>The slot this weapon is in, or -1.</summary>
+        public int SlotOf(Weapon weapon) => weapon == null ? -1 : _items.FindIndex(i => i.Weapon == weapon);
+        /// <summary>Two slots change places.</summary>
+        internal void Swap(int a, int b)
+        {
+            if (a == b || a < 0 || b < 0 || a >= _items.Count || b >= _items.Count) return;
+            (_items[a], _items[b]) = (_items[b], _items[a]);
+            Changed?.Invoke();
+        }
 
         /// <summary>Raised whenever what is in the slots, or which is in hand, may have changed.</summary>
         public event Action Changed;
@@ -104,6 +119,7 @@ namespace ShiftJam
             if (slot < 0 || slot >= _items.Count) return false;
             if (slot >= Usable) return false;
             if (_items[slot].ToyOnly && _shifter != null && _shifter.Size != ShiftSize.Toy) return false;
+            if (_items[slot].Weapon != null && Box != null && Box.OutOfReach(_items[slot].Weapon)) return false;   // it lies in the life-size half (D-0576)
             return !(_items[slot].KidOnly && _shifter != null && _shifter.Size != ShiftSize.Kid);
         }
 
@@ -135,7 +151,8 @@ namespace ShiftJam
         /// <summary>A weapon was taken: into the first free slot (or where the one it swapped for was).</summary>
         public void Added(Weapon w)
         {
-            if (w != null && _items.FindIndex(i => i.Weapon == w) < 0) { _items.Add(new Item { Weapon = w }); Got(w.DisplayName, w.HowTo); }
+            if (w != null && _items.FindIndex(i => i.Weapon == w) < 0) { _items.Insert(NextSlot >= 0 && NextSlot < _items.Count ? NextSlot : _items.Count, new Item { Weapon = w }); Got(w.DisplayName, w.HowTo); }
+            NextSlot = -1;
             int slot = _items.FindIndex(i => i.Weapon == w);
             if (slot >= 0 && !CanUse(slot) && _holder != null) _holder.SetDrawn(false);   // taken at a size that cannot use it (a kid and the Dart Line): carried, not in the hand
             Changed?.Invoke();
@@ -170,7 +187,7 @@ namespace ShiftJam
         {
             if (!KeysAct() || slot < 0 || slot >= _items.Count) return;
             if (IsInHand(slot)) { PutAway(slot); return; }   // pressed again: that one goes away, the other hand keeps its own
-            if (!CanUse(slot)) { Hint(slot >= Usable ? "In the kid's bag: grow to reach it" : _items[slot].ToyOnly ? "A toy's tool: shrink to use it" : tooBigText); return; }
+            if (!CanUse(slot)) { Hint(slot >= Usable ? "In the kid's bag: grow to reach it" : Box != null && Box.OutOfReach(_items[slot].Weapon) ? Box.Settings.toyCannot : _items[slot].ToyOnly ? "A toy's tool: shrink to use it" : tooBigText); return; }
             TakeOut(slot);
         }
 
@@ -217,6 +234,17 @@ namespace ShiftJam
                 _holder.SetDrawn(true);
             }
             Changed?.Invoke();
+        }
+
+        /// <summary>As that slot's key does, but also from the toy box while the game rests (D-0576): out, or away when it is in
+        /// the hand. False when the size cannot use it.</summary>
+        public bool Toggle(int slot)
+        {
+            if (slot < 0 || slot >= _items.Count) return false;
+            if (IsInHand(slot)) { PutAway(slot); return true; }
+            if (!CanUse(slot)) return false;
+            TakeOut(slot);
+            return true;
         }
 
         /// <summary>Puts just that slot's thing away (its key pressed again).</summary>

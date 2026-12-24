@@ -290,10 +290,12 @@ namespace ShiftJam
         /// <summary>True in the frame a room's box starts to open (the screen plays a sound for each).</summary>
         internal bool RevealStartedThisFrame { get; private set; }
 
-        /// <summary>Shows a storey. The rooms of it visited since the map last showed them open their boxes now, one after another.</summary>
-        internal void ShowFloor(int floor)
+        /// <summary>Shows a storey. The rooms of it visited since the map last showed them open their boxes now, one after another
+        /// (<paramref name="reveal"/> false: not yet, nobody looks at it squarely; the toy box's wall seen from the side, D-0576).</summary>
+        internal void ShowFloor(int floor, bool reveal = true)
         {
             _floor = Mathf.Clamp(floor, 0, Mathf.Max(0, _floors.Count - 1));
+            if (!reveal) return;
             float springAt = Time.unscaledTime + FirstReveal;
             foreach (RoomModel model in _rooms)
             {

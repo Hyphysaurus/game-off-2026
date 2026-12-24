@@ -89,6 +89,7 @@ namespace ShiftJam
             if (!SaveGame.TryLoad(slot, out var d)) return false;
             if (TryGetComponent(out Glider glider)) glider.RestoreSlotOwnership(slot);
             if (TryGetComponent(out Grapple hook)) hook.RestoreSlotOwnership(slot);
+            if (TryGetComponent(out ToyBox box)) box.ReadSlot(slot);   // D-0576
             if (_shifter != null) _shifter.SetSizeNow(d.size);
             SetPoint(d.position, Quaternion.Euler(0f, d.yaw, 0f));
             _motor.Warp(d.position + Vector3.up * 0.2f, _facing);
@@ -105,6 +106,7 @@ namespace ShiftJam
             if (TryGetComponent(out ShiftCharge charge)) charge.Drain();   // New Game: the box core gives the first charge
             if (TryGetComponent(out Glider glider)) glider.SetOwned(false);   // the caller cleared the slot; drop any live grant too
             if (TryGetComponent(out Grapple hook)) hook.SetOwned(false);
+            if (TryGetComponent(out ToyBox box)) box.Empty();
             SetPoint(_spawn, _spawnFacing);
             _motor.Warp(_spawn, _spawnFacing);
         }

@@ -45,6 +45,14 @@ namespace ShiftJam
             Reserve = Mathf.Max(0, reserveStart);
         }
 
+        /// <summary>As a save left it (D-0576).</summary>
+        public void Set(int rounds, int reserve)
+        {
+            _filled = true;
+            Rounds = Mathf.Clamp(rounds, 0, Mathf.Max(0, size));
+            Reserve = Mathf.Clamp(reserve, 0, Mathf.Max(0, reserveMax));
+        }
+
         /// <summary>Back from a knock-out (D-0112): a full magazine and at least the starting reserve.</summary>
         public void Restock()
         {

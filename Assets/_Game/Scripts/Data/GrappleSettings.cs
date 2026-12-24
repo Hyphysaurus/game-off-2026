@@ -91,6 +91,22 @@ namespace ShiftJam
         [Tooltip("{0} = the key.")] public string gotWords = "In the air, <b>{0}</b> fires it where you look. Things that twinkle it reaches from the ground too. <b>Jump</b> lets go.";
         public string hudWords = "Hook";
 
+        [Header("Before it is found (HookHint, D-0577): the toy says where one lies. PLACEHOLDERS, his to rewrite")]
+        [TextArea, Tooltip("Said first, when it looks at something made for the hook.")] public string hintSeen = "";
+        [TextArea, Tooltip("Said first, when the hook's key is pressed in the air.")] public string hintKey = "";
+        [Tooltip("Then the first of these whose box holds the toy.")] public Hint[] hints = new Hint[0];
+        [Min(0f), Tooltip("Not again for this many seconds (and once for each thing).")] public float hintEvery = 200f;
+        [Min(0f), Tooltip("How near the thing has to be.")] public float hintNear = 80f;
+
+        /// <summary>Which hook is the nearest from here, in words.</summary>
+        [System.Serializable]
+        public sealed class Hint
+        {
+            [Tooltip("For him, in the Inspector.")] public string place = "";
+            [TextArea] public string words = "";
+            [Tooltip("The box it is said in, in the world. A size of nothing: everywhere else (the last one).")] public Vector3 centre, size;
+        }
+
         private static GrappleSettings _loaded;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => _loaded = null;

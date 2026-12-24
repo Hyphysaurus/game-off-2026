@@ -26,10 +26,64 @@ namespace ShiftJam
             new Place { id = "dunk", name = "Driveway: slam dunk", star = "hook-dunk", title = "Slam dunk", room = "Garden", build = Dunk },
             new Place { id = "balloon", name = "Fair: the balloon", star = "hook-balloon", title = "Hitch a ride", room = "Garden", build = Balloon },
             new Place { id = "lanterns", name = "Garden: up the lanterns", build = Lanterns },
+            new Place { id = "pier", name = "Garden: the sailors' pier", build = Pier },
         };
 
         private static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
         private static Vector3 Dir(float yaw) => Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+
+        // ---------- where a hook is to be found in the garden (D-0577) ----------
+
+        /// <summary>His "i wasnt sure where to find the hookshot": his save sets out in the garden, and both hooks lay in the house. The toy sailors
+        /// whose yacht swims in the pond have one: it lies at the end of their pier, ahead of the garden's checkpoint, among their
+        /// barrels and nets. Koi leap over the pier (the water bubbles first). Over it nods a cattail, for the first swing.</summary>
+        private static void Pier(Transform p)
+        {
+            // from the lawn out over the water, laid by hand: never quite straight
+            Vector3[] way = { V(455.6f, 0f, 175.6f), V(454.8f, 0f, 182.9f), V(453.4f, 0f, 190.1f), V(452.5f, 0f, 197.4f), V(452.4f, 0f, 204.7f), V(453.1f, 0f, 212f), V(454.3f, 0f, 219.2f) };
+            float deck = OnTop(V(way[0].x, -159f, way[0].z)).y + 0.18f;
+            float TopOf(GameObject board) { Physics.SyncTransforms(); return board.GetComponentsInChildren<Collider>().Max(c => c.bounds.max.y); }
+            GameObject Board(Vector3 at, float yaw, float low)
+            {
+                GameObject b = Model(p, "Wooden_Pier_1A", V(at.x, deck, at.z), V(0f, yaw, 0f), 1.86f);
+                b.transform.position += Vector3.up * (deck - low - TopOf(b)); return b;
+            }
+            for (int i = 0; i + 1 < way.Length; i++) { Vector3 d = way[i + 1] - way[i]; Board((way[i] + way[i + 1]) * 0.5f, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, i % 2 * 0.05f); }
+            Board(V(453.6f, 0f, 221.1f), 91f, 0.03f); Board(V(460.9f, 0f, 221.3f), 87f, 0.08f);
+            Physics.SyncTransforms();
+
+            // the sailors' things, where they would be: the mooring post by the water, what comes off the boat stacked behind it
+            Vector3 OnDeck(float x, float z) => V(x, deck, z);
+            Model(p, "TAI_Pier_Bollard_02A", OnDeck(451.4f, 222.3f), V(0f, 20f, 0f), 1.15f);
+            Model(p, "TAI_Wood_Barrel_01A", OnDeck(463.4f, 222.5f), V(0f, 35f, 0f), 1.45f);
+            Model(p, "TAI_Wood_Barrel_03A", OnDeck(462f, 222.9f), V(0f, 110f, 0f), 1.3f);
+            Model(p, "TAI_Wood_Bucket_02A", OnDeck(461.6f, 221.1f), V(0f, -30f, 0f), 1.35f);
+            Model(p, "TAI_Fishing_Net_03A", OnDeck(462.9f, 220.3f), V(0f, 64f, 0f), 0.75f, false);
+            // a net hung up to dry between two posts, at the back
+            Rod(p, "Net post", OnDeck(454.6f, 223.2f) + Vector3.down * 0.4f, OnDeck(454.6f, 223.2f) + Vector3.up * 4.6f, 0.26f, _wood); Rod(p, "Net post", OnDeck(459f, 223.3f) + Vector3.down * 0.4f, OnDeck(459f, 223.3f) + Vector3.up * 4.9f, 0.26f, _wood);
+            Model(p, "TAI_Fishing_Net_01A", OnDeck(456.8f, 223.2f) + Vector3.down * 0.35f, V(0f, 0f, 0f), 1.02f, false);
+
+            // their pennant, to be seen over the reeds from the garden's checkpoint
+            Vector3 mast = OnDeck(450.5f, 220.6f); Rod(p, "Mast", mast + Vector3.down * 3.5f, mast + Vector3.up * 11f, 0.3f, _wood); Ball(p, "Mast top", mast + Vector3.up * 11.1f, 0.6f, _brass);
+            GameObject cloth = Object.Instantiate(Thing("House Homes/Garden/Corner flag").gameObject, p); cloth.name = "Pennant"; cloth.transform.rotation = Quaternion.Euler(0f, 90f, 0f) * cloth.transform.rotation; cloth.transform.localScale *= 2.1f;
+            Bounds sail = Seen(cloth); cloth.transform.position += mast + Vector3.up * 10.8f - new Vector3(sail.min.x, sail.max.y, sail.center.z);
+
+            var hook = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/HookPickup.prefab"), p);
+            hook.name = "Sailors' grappling hook"; hook.transform.SetPositionAndRotation(OnDeck(456.9f, 221.0f), Quaternion.Euler(0f, 150f, 0f)); hook.transform.localScale = Vector3.one * 1.2f;
+
+            // three koi, each with its own time
+            const float water = -163.05f;
+            void Koi(float x, float z, float yaw, float every, float phase) { GameObject k = Trap(p, "LeapingKoi", V(x, water, z), yaw); _l.Set(k.GetComponent<LeapingFish>(), ("every", every), ("phase", phase)); }
+            Koi(453f, 193.6f, 88f, 4.1f, 0.05f); Koi(452.4f, 202.6f, 96f, 3.5f, 0.55f); Koi(453f, 211.6f, 84f, 4.6f, 0.3f);
+
+            // the cattail that leans over the end of the pier: the first thing to swing from
+            Transform reed = Thing("Environment/Zones/R0_Outside/Grounds (D-0280)/Pond").Cast<Transform>().Where(t => t.name.Contains("Reed")).OrderBy(t => (Seen(t.gameObject).center - V(476f, -140f, 203f)).sqrMagnitude).First();
+            GameObjectUtility.SetStaticEditorFlags(reed.gameObject, 0);
+            MeshFilter leaf = reed.GetComponentInChildren<MeshFilter>(); Vector3 tip = leaf.sharedMesh.vertices.Select(v => leaf.transform.TransformPoint(v)).OrderByDescending(v => v.y).First();
+            HookSpot swing = Spot(On(reed, "pier", tip + Vector3.down * 3.2f), "The cattail", tip + Vector3.down * 3.2f, 82f, 33f);   // a long rope: the toy hangs low, letting go hurts nobody
+            _l.Set(swing, ("leans", reed), ("lean", 7f));
+            _l.Say($"pier: deck at {deck:F2}, cattail {reed.name} at {reed.position:F0}, its head {tip:F0}");
+        }
 
         // ---------- the house ----------
 

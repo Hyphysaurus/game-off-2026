@@ -42,7 +42,7 @@ namespace ShiftJam
             if (!Available || who == null) return null;
             var holder = who.GetComponent<WeaponHolder>();
             if (holder == null || !holder.isActiveAndEnabled) return null;
-            return holder.Full ? "Swap for " + weapon.DisplayName : "Take " + weapon.DisplayName;
+            return holder.TakeWords(weapon);
         }
 
         public void Interact(Interactor who)
@@ -56,7 +56,7 @@ namespace ShiftJam
             if (holder == null || !Available) return false;
             // A save's first take of a weapon gets its "how to" message from the Inventory; every later take says its name
             // on the taker's own screen, so a take is never silent (D-0191: the Stadium has no Course Audio to play one).
-            bool toldBefore = Toasts.Told(Inventory.GotId(weapon.DisplayName));
+            bool toldBefore = Toasts.Told(Inventory.GotId(weapon.DisplayName)) && !holder.Has(weapon);   // a second one of a kind says its own words (D-0576)
             if (holder.Equip(weapon) == null) return false;
             GameEvents.RaiseWeaponTaken(holder, weapon);
             if (toldBefore) Toasts.ShowFor(holder, weapon.DisplayName, ToastKind.Got);

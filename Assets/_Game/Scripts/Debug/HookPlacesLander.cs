@@ -76,7 +76,7 @@ namespace ShiftJam
 
         private const string OnThing = "Hook place: ";
         private static IEnumerable<Transform> Elsewhere(string id) => Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.name == OnThing + id);
-        private static bool Lost(string id) => (id == "fan" || id == "hats" || id == "balloon") && !Elsewhere(id).Any();
+        private static bool Lost(string id) => (id == "fan" || id == "hats" || id == "balloon" || id == "pier") && !Elsewhere(id).Any();
         private static Transform On(Transform thing, string id, Vector3 at)
         {
             var go = new GameObject(OnThing + id); go.transform.SetParent(thing, true);

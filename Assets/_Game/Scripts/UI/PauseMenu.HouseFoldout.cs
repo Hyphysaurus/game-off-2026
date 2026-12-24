@@ -35,8 +35,8 @@ namespace ShiftJam
         private bool _dollhouseOpen;
 
         // Also consume the dismissing frame: Esc must not simultaneously leave first person or open another overlay.
-        internal static bool FoldoutOwnsInput => _foldoutOpen || _foldoutClosedFrame == Time.frameCount;
-        private static void ResetFoldoutFocus() { _foldoutOpen = false; _foldoutClosedFrame = NoFoldoutFrame; }
+        internal static bool FoldoutOwnsInput => _foldoutOpen || _boxOpen || _foldoutClosedFrame == Time.frameCount;
+        private static void ResetFoldoutFocus() { _foldoutOpen = false; _boxOpen = false; _foldoutClosedFrame = NoFoldoutFrame; }
 
         private bool CanReadFoldout()
         {
@@ -115,7 +115,7 @@ namespace ShiftJam
             {
                 if (_dollhouse.Read(keys, Mouse.current, pad) != HouseDollhouseView.Ask.Travel) return;
                 WarpPoint to = _dollhouse.TravelTo;
-                _returnToGame = true;
+                _returnToGame = true; _mapFromBox = false;
                 LeaveFoldout();   // resumes the game: the cut and the put need its clock
                 UiAudio.Play(UiAudio.Kind.Confirm);
                 WarpTravel.Go(to);
@@ -215,6 +215,15 @@ namespace ShiftJam
         {
             _dollhouseOpen = false;
             if (MapRoom.All.Count == 0) return false;
+            MakeDollhouse();
+            ShiftSize size = _input.TryGetComponent(out Shifter shifter) ? shifter.Size : ShiftSize.Toy;
+            _dollhouseOpen = _dollhouse.Open(true, _mapPosition, _mapFacing, _padHints, _input.transform, size, FlatZone.Current);
+            if (!_dollhouseOpen) _dollhouse.Close();
+            return _dollhouseOpen;
+        }
+
+        private void MakeDollhouse()
+        {
             if (_dollhouse == null)
             {
                 var host = new GameObject("House Dollhouse", typeof(RectTransform));
@@ -230,10 +239,6 @@ namespace ShiftJam
                 _dollhouse = host.AddComponent<HouseDollhouseView>();
                 _dollhouse.Initialize();
             }
-            ShiftSize size = _input.TryGetComponent(out Shifter shifter) ? shifter.Size : ShiftSize.Toy;
-            _dollhouseOpen = _dollhouse.Open(true, _mapPosition, _mapFacing, _padHints, _input.transform, size, FlatZone.Current);
-            if (!_dollhouseOpen) _dollhouse.Close();
-            return _dollhouseOpen;
         }
 
         private void HideFoldout()
@@ -251,6 +256,8 @@ namespace ShiftJam
         {
             if (!_foldoutOpen) return;
             HideFoldout();
+            if (_mapFromBox && IsOpen && _input != null) { _mapFromBox = false; UiAudio.Play(UiAudio.Kind.Back); OpenBox(ToyBoxView.Side.Map); return; }   // it was opened from the toy box (D-0576)
+            _mapFromBox = false;
             if (_returnToGame) { Resume(); return; }
             UiAudio.Play(UiAudio.Kind.Back);
             UiAudio.Hush();

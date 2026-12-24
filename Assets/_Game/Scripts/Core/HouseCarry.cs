@@ -44,6 +44,7 @@ namespace ShiftJam
             _drawn = false; Bar.Clear(); Tools.Clear(); _toolInHand = null;
             if (player != null)
             {
+                if (player.TryGetComponent(out ToyBox box)) box.PackUp();   // D-0576: what is not on the bar, and where all of it lies
                 // The bar's order and the tools first, while the slots still know them.
                 if (player.TryGetComponent(out Inventory bar))
                     foreach (Inventory.Item item in bar.Items)
@@ -108,7 +109,7 @@ namespace ShiftJam
                     if (w == null) continue;
                     if (holder == null) { Object.Destroy(w.gameObject); continue; }
                     SceneManager.MoveGameObjectToScene(w.gameObject, SceneManager.GetActiveScene());
-                    Weapon taken = holder.Equip(w);
+                    Weapon taken = holder.TakeBack(w);   // whatever the size can use: nothing carried is dropped at a door
                     if (Weapons.IndexOf(w) == _inHand) inHand = taken;
                 }
                 else if (thing is Carryable tool)
@@ -121,7 +122,8 @@ namespace ShiftJam
             // The hands as they were: the gun that was out (or holstered), then the tool in hand (the flashlight in the left).
             if (holder != null)
             {
-                if (inHand != null) holder.Equip(inHand);
+                if (player.TryGetComponent(out ToyBox box)) box.Unpack();
+                if (inHand != null) holder.TakeBack(inHand);
                 holder.SetDrawn(_drawn && inHand != null);
             }
             if (_toolInHand != null && player.TryGetComponent(out Inventory slots) && slots.Holds(_toolInHand)) slots.TakeOut(_toolInHand);

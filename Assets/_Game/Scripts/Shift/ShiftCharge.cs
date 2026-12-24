@@ -111,6 +111,9 @@ namespace ShiftJam
         private void OnPlayerReset(Respawn who) { if (who != null && who.gameObject == gameObject) Refill(RefillFrom.Reset); }
         private void OnShifted(ShiftSize size) => _readyAt = Time.time + (settings != null ? settings.freeShiftWait : 0.5f);
 
+        /// <summary>As the Shift key does (the toy box's button, D-0576).</summary>
+        internal void Press() => OnShiftPressed();
+
         private void OnShiftPressed()
         {
             // Not on foot in Play (driving, a menu, the console, Build Mode, first person): the press is not ours. Silent.

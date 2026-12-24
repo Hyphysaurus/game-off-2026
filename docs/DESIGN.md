@@ -75,6 +75,7 @@ the bed = one kid jump; the shelf top = kid chest. (1:8 was the first guess, bef
 - **Several games make one place.** A fair round a square, a football pitch, a toy farm, the toys' disco, a toy town. Rather one place with five games than five spots.
 - **The same goes for what is not a game:** cores, switches, pickups, launch pads. Ask what it is in this house or this garden before asking where it fits, and what danger belongs there. (Done for cores, weapons, ammo and discs in D-0569; switches and launch pads not yet.)
 - **The hook grabs real things (D-0575).** A lamp's pull cord, a cupboard knob, a candy cane on the tree. A place for it answers three questions: what is it, what is worth reaching there, what is nasty below.
+- **What you carry lies in the toy box (D-0576).** The inventory is a place, not a list: you stand in the box and turn it. Half of it is only for life size, so size counts here too. Things keep their real look and have a back worth turning round.
 - How: `Data/GameHomes.asset`; Shift Jam > House > Game Homes. Drag things in the scene, then "Keep It As It Stands".
 
 ## Kit

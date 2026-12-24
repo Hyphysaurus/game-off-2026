@@ -30,7 +30,7 @@ namespace ShiftJam
 
         // His save data: every key a walk can write, kept in a file before play and put back after (restore by hand: -executeMethod ShiftJam.YardPlaytest.Restore).
         private const string Kept = Dir + "prefs-before.txt";
-        private static readonly string[] Texts = { "ShiftJam.Save.v2.0", "ShiftJam.Save.v2.1", "ShiftJam.Save.v2.2", "ShiftJam.Seen.v1.0", "ShiftJam.Seen.v1.1", "ShiftJam.Seen.v1.2" };
+        private static readonly string[] Texts = { "ShiftJam.Save.v2.0", "ShiftJam.Save.v2.1", "ShiftJam.Save.v2.2", "ShiftJam.Seen.v1.0", "ShiftJam.Seen.v1.1", "ShiftJam.Seen.v1.2", "ShiftJam.Box.v1.0", "ShiftJam.Box.v1.1", "ShiftJam.Box.v1.2" };
 
         private static void BackUp()
         {

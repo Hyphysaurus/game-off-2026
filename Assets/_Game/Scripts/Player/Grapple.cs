@@ -104,6 +104,7 @@ namespace ShiftJam
             _partyPlayer = sceneName == NetSession.PartyScene || GetComponentInParent<NetPlayer>() != null;
             if (_s != null && !TryGetComponent(out GrappleLook _)) gameObject.AddComponent<GrappleLook>();
             if (_s != null && !TryGetComponent(out GrappleHud _)) gameObject.AddComponent<GrappleHud>();
+            if (_s != null && !_free && !_partyPlayer && !TryGetComponent(out HookHint _)) gameObject.AddComponent<HookHint>();
         }
 
         private void Start() => TryGetComponent(out _glider);

@@ -52,6 +52,7 @@ namespace ShiftJam
         private static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
         /// <summary>What it is doing, for how long, what it is after, how far its leap has got: for the pose of its body (AnimalBody).</summary>
         public Mood Now => _mood;
+        protected override float Carries => 170f;   // a big thing, and it means the toy
         public float MoodSeconds => Time.time - _since;
         public Vector3 Prey => _mood == Mood.Listens && Own != null ? FeetOf(Own) : _prey;
         public float LeapShare => _mood == Mood.Leaps ? Mathf.Clamp01((Time.time - _since) / leapSeconds) : 0f;

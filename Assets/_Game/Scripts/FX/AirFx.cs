@@ -50,7 +50,7 @@ namespace ShiftJam
         {
             if (who != _glider || _s == null) return;
             float s = Scale; Vector3 at = transform.position;
-            if (who.Chuting || (!open && who.OpensParachute)) { if (open) Burst(at + Vector3.up * (3.4f * s), Vector3.up, 3.6f * s, 0.4f, _s.air); return; }
+            if (who.Chuting || (!open && who.WasParachute)) { if (open) Burst(at + Vector3.up * (3.4f * s), Vector3.up, 3.6f * s, 0.4f, _s.air); return; }
             Vector3 v = _motor.Velocity, way = new Vector3(v.x, 0f, v.z);
             way = way.sqrMagnitude > 0.01f ? way.normalized : transform.forward;
             if (open) { Burst(at + Vector3.up * (0.6f * s), way, 3.2f * s, 0.34f, _s.air); Bits(_s.bitsOpen, at, v, s); }

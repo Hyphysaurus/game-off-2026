@@ -627,7 +627,8 @@ namespace ShiftJam
                         if (any) _x += 4f;
                         any = true;
                         IconSet set = IconSet.Get();
-                        Sprite glyph = set != null ? set.KeyGlyph(piece) : null;
+                        // Space: its picture is a flat key in a square, 27 pixels wide on his screen with five letters on it. Written out instead (D-0579).
+                        Sprite glyph = set != null && !piece.Equals("Space", StringComparison.OrdinalIgnoreCase) ? set.KeyGlyph(piece) : null;
                         if (glyph != null) GlyphPart(glyph);
                         else CapPart(piece);
                     }

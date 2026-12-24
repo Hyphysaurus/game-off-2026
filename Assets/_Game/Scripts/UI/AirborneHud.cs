@@ -15,7 +15,7 @@ namespace ShiftJam
     /// </summary>
     public sealed class AirborneHud : MonoBehaviour
     {
-        private const int Sorting = 56;                       // over the HUD's panels, under the toasts (60)
+        private const int Sorting = 61;                       // over the HUD's panels, and over the toasts (60): a room's big card lay on the way to save yourself
         private const float Slam = 0.13f, Leave = 0.16f, SavedFor = 0.8f, Bar = 360f;
         private static AirborneHud _instance;
         private static Sprite _stripes;
@@ -157,8 +157,10 @@ namespace ShiftJam
             if (keys)
             {
                 bool held = false;
-                string key = _keys != null ? _keys.JumpKey(out held) : "";
-                if (key.Length > 0) words = key + "  " + (held ? s.airborneAgain : _glider.OpensParachute ? UiPolishSettings.Load().chuteWords : UiPolishSettings.Load().planeWords);
+                string key = _keys != null && _glider.HasParachute ? _keys.ChuteKey() : "";   // each its own button (D-0579)
+                if (key.Length > 0) words = key + "  " + UiPolishSettings.Load().chuteWords;
+                key = _keys != null && _glider.Owned ? _keys.JumpKey(out held) : "";
+                if (key.Length > 0) words += (words.Length > 0 ? "     " : "") + key + "  " + (held ? s.airborneAgain : UiPolishSettings.Load().planeWords);
                 if (_hook != null && _hook.Owned) words += (words.Length > 0 ? "     " : "") + Grapple.KeyName + "  " + _hook.Settings.hudWords;   // D-0572
             }
             else if (_state == State.Saved && _glider != null && _glider.Gliding) words = (DrivingHud.UsingPad() ? "Stick" : "WASD") + "  " + s.airborneSteer;

@@ -139,6 +139,7 @@ namespace ShiftJam
             Line(sb, Kb("Jump"), "Jump (hold for higher)", Pad("Jump"));
             Line(sb, Kb("Jump") + " in the air, by a wall", "Wall kick: off the wall, away and up", Pad("Jump"));   // D-0350
             Line(sb, Kb("Jump") + " in the air", "Glide on the paper plane, once you have it", Pad("Jump"));
+            Line(sb, Kb("Holster") + " in the air", "Parachute, as a toy: open it, let go of it", Pad("Holster"));   // D-0579
             Line(sb, Kb("Sprint"), "Run", Pad("Sprint"));
             Line(sb, Kb("Interact"), "Use, pick up, get in, shift at a core", Pad("Interact"));
             Line(sb, Kb("Shift"), "Shift size with a charge (cores refill it); no growing in toy-sized places", Pad("Shift"));   // D-0366

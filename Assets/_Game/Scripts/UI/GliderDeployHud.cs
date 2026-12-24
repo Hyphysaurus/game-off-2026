@@ -45,8 +45,8 @@ namespace ShiftJam
                 return;
             }
 
-            bool jumpHeld = _input.JumpHeld;
-            InputControl control = FindJumpControl(jumpHeld);
+            bool chute = _glider.OpensParachute, jumpHeld = !chute && _input.JumpHeld;   // no plane yet: the parachute's own button (D-0579)
+            InputControl control = Find(chute ? _input.DropAction : _input.JumpAction, jumpHeld);
             if (control == null) { Hide(); return; }
             string binding = NameOf(control);
             bool held = IsHeldJump(control, jumpHeld);
@@ -93,26 +93,33 @@ namespace ShiftJam
             held = false;
             if (_input == null || !_input.isActiveAndEnabled) return "";
             bool down = _input.JumpHeld;
-            InputControl control = FindJumpControl(down);
+            InputControl control = Find(_input.JumpAction, down);
             if (control == null) return "";
             held = IsHeldJump(control, down);
             return NameOf(control);
         }
 
+        /// <summary>The parachute's button on the device used last (D-0579).</summary>
+        internal string ChuteKey()
+        {
+            InputControl control = _input != null && _input.isActiveAndEnabled ? Find(_input.DropAction, false) : null;
+            return control != null ? NameOf(control) : "";
+        }
+
         /// <summary>The key as it is printed on it. A pad Unity knows no names for says "Button South": the game's other prompts call that one A.</summary>
         private static string NameOf(InputControl control) =>
-            control.device is Gamepad pad && control == pad.buttonSouth && control.displayName == "Button South" ? "A" : control.displayName;
+            control.device is Gamepad pad && control == pad.buttonSouth && control.displayName == "Button South" ? "A" :
+            control.device is Gamepad pad2 && control == pad2.buttonEast && control.displayName == "Button East" ? "B" : control.displayName;
 
-        private InputControl FindJumpControl(bool jumpHeld)
+        private InputControl Find(InputAction action, bool jumpHeld)
         {
             // Use this player's cloned action so device pairing and runtime binding overrides are honored.
-            var jump = _input.JumpAction;
-            if (jump == null) return null;
+            if (action == null) return null;
 
             InputControl best = null;
             double latest = double.NegativeInfinity;
             bool bestHeld = false;
-            var controls = jump.controls;
+            var controls = action.controls;
             for (int i = 0; i < controls.Count; i++)
             {
                 InputControl control = controls[i];

@@ -65,14 +65,19 @@ namespace ShiftJam
             SaveGame.MarkSeen(SaveGame.Slot, key); Toasts.Say(words, SayStyle.Default);
         }
 
+        /// <summary>How far off a toy hears it (D-0578). At life size the ear is higher up: twice as far, if it is a danger to that size at all.</summary>
+        protected virtual float Carries => 90f;
+
         protected void Sound(AudioClip[] any, float share = 1f, float pitch = 1f)
         {
             if (any == null || any.Length == 0) return; AudioClip c = any[Random.Range(0, any.Length)]; if (c == null) return;
             if (_sound == null)
             {
                 _sound = gameObject.AddComponent<AudioSource>(); _sound.playOnAwake = false; _sound.spatialBlend = 0.85f; _sound.dopplerLevel = 0f;
-                _sound.rolloffMode = AudioRolloffMode.Linear; _sound.minDistance = 12f; _sound.maxDistance = 170f;
+                _sound.rolloffMode = AudioRolloffMode.Linear; _sound.minDistance = 12f;
             }
+            Shifter own = Own; _sound.maxDistance = Carries * (hurts != Who.Toy && own != null && own.Size == ShiftSize.Kid ? 2f : 1f);
+            Earshot.Fit(_sound);   // D-0578: a paint can under the garage's ceiling whooshed in the toy box right above it
             _sound.pitch = pitch * Random.Range(0.94f, 1.06f); _sound.PlayOneShot(c, loud * share);
         }
 

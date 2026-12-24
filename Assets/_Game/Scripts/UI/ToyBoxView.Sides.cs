@@ -86,7 +86,7 @@ namespace ShiftJam
             switch (_gear[i].Gear.kind)
             {
                 case ToyBoxSettings.GearKind.Flashlight: return Torch() != null;
-                case ToyBoxSettings.GearKind.Parachute: return _player.TryGetComponent(out Glider g) && (g.OpensParachute || g.Owned);
+                case ToyBoxSettings.GearKind.Parachute: return _player.TryGetComponent(out Glider g) && g.HasParachute;
                 case ToyBoxSettings.GearKind.Plane: return _player.TryGetComponent(out Glider p) && p.Owned;
                 case ToyBoxSettings.GearKind.Hook: return _player.TryGetComponent(out Grapple hook) && hook.Owned;
                 case ToyBoxSettings.GearKind.Map: return HouseMapState.Owned;

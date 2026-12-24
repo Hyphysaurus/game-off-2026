@@ -107,8 +107,8 @@ MonoBehaviour:
     bright: 1.2
   - kind: 1
     title: PARACHUTE
-    key: JUMP
-    padKey: A
+    key: X
+    padKey: B
     words: Opens in the air. The stick steers it.
     missing: It opens by itself the first time you fall far enough.
     clue: 'A washing label: "Property of the attic".'
@@ -119,7 +119,7 @@ MonoBehaviour:
     title: PAPER PLANE
     key: JUMP
     padKey: A
-    words: Takes over from the parachute. Goes a lot further.
+    words: Goes a lot further than the parachute. Change over in the air.
     missing: Somebody folds them. One is on the bed, one on the desk in the playroom,
       one on the garden's window sill.
     clue: It is folded from a letter. You can read the last line.

@@ -45,6 +45,9 @@ namespace ShiftJam
         /// <summary>Raised once per press of the Holster action (X, pad B): put the carried thing down; with empty hands
         /// the WeaponHolder holsters or draws.</summary>
         public event Action Drop;
+        /// <summary>Asked first on that press (D-0579): in the air the same button is the toy's parachute (Glider). True: it was that, and no Drop.</summary>
+        public Func<bool> AirDrop { get; set; }
+        internal InputAction DropAction => _drop;
         /// <summary>True while Attack is held: automatic weapons keep firing.</summary>
         public bool AttackHeld => _use != null && _use.IsPressed();
         /// <summary>True while Crouch is held (C, pad R3): the player crouches, in third and first person.</summary>
@@ -183,7 +186,7 @@ namespace ShiftJam
         private void OnJump(InputAction.CallbackContext _) => Jump?.Invoke();
         private void OnInteract(InputAction.CallbackContext _) => Interact?.Invoke();
         private void OnUse(InputAction.CallbackContext _) => UseHeld?.Invoke();
-        private void OnDrop(InputAction.CallbackContext _) => Drop?.Invoke();
+        private void OnDrop(InputAction.CallbackContext _) { if (AirDrop == null || !AirDrop()) Drop?.Invoke(); }
         private void OnAim(InputAction.CallbackContext _) => AimPressed?.Invoke();
         private void OnDodge(InputAction.CallbackContext _) => Dodge?.Invoke();
         private void OnBlock(InputAction.CallbackContext _) => BlockPressed?.Invoke();

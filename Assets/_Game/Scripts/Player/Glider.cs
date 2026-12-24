@@ -18,7 +18,7 @@ namespace ShiftJam
     public sealed class Glider : MonoBehaviour
     {
         // Placeholder wording (his to change).
-        public const string TakeHint = "<b>Jump</b> in the air to glide (Space / A). A paper plane holds a toy, not a kid.";
+        public const string TakeHint = "<b>Jump</b> in the air to glide (Space / A). The parachute is on <b>X</b> (pad: B). A paper plane holds a toy, not a kid.";
         private const string PaperPlaneKey = "item:paper-plane";   // cleared along with the slot's other finds (SaveGame.Clear)
         private const int NoSlot = -1;
 
@@ -46,10 +46,16 @@ namespace ShiftJam
         public bool Gliding { get; private set; }
         /// <summary>It is the parachute that is open (D-0571).</summary>
         public bool Chuting => Gliding && _worn != null && _worn == _chute;
-        /// <summary>What Jump in the air would open: the plane once it is found, else the parachute.</summary>
+        /// <summary>What was open last was the parachute (it may just have been let go).</summary>
+        public bool WasParachute => _worn != null && _worn == _chute;
+        /// <summary>The toy has a parachute: X in the air, pad B, with the plane or without it (D-0579).</summary>
+        public bool HasParachute => _chute != null;
+        /// <summary>X would open the parachute right now.</summary>
+        public bool CanPull => !Gliding && _chute != null && CanOpen(_chute);
+        /// <summary>No plane yet: Jump in the air pulls the parachute too.</summary>
         public bool OpensParachute => !Owned && _chute != null;
-        /// <summary>Jump would open something right now.</summary>
-        public bool CanSave => !Gliding && CanOpen();
+        /// <summary>A press would open something right now.</summary>
+        public bool CanSave => !Gliding && (CanOpen(_chute) || (Owned && CanOpen(_settings)));
         /// <summary>The camera's pull-back share while gliding.</summary>
         public float PullBack => _settings != null ? _settings.cameraPullBack : 0f;
         /// <summary>Degrees the camera widens its view by now: more with speed, most in a dive (GlideJuice; 0 = none).</summary>
@@ -80,6 +86,7 @@ namespace ShiftJam
         private void OnEnable()
         {
             _motor.AirJump = OnAirJump;
+            if (TryGetComponent(out PlayerInput keys)) keys.AirDrop = OnAirDrop;
             _motor.Landed += OnLanded;
             _motor.Warped += OnWarped;
             SaveGame.Changed += OnSaveChanged;
@@ -90,6 +97,7 @@ namespace ShiftJam
         {
             SaveGame.Changed -= OnSaveChanged;
             if (_motor.AirJump == (System.Func<bool>)OnAirJump) _motor.AirJump = null;
+            if (TryGetComponent(out PlayerInput keys) && keys.AirDrop == (System.Func<bool>)OnAirDrop) keys.AirDrop = null;
             _motor.Landed -= OnLanded;
             _motor.Warped -= OnWarped;
             Fold("stopped", false, true);
@@ -134,21 +142,33 @@ namespace ShiftJam
 
         /// <summary>The motor asks on a Jump press in the air (past the coyote time) and on every press while gliding.
         /// True: the press was the glider's (it opened or folded) and is no jump.</summary>
-        private bool OnAirJump()
+        private bool OnAirJump() => Pull(Owned ? _settings : _chute);
+
+        /// <summary>X in the air, pad B: the parachute (D-0579, his "the parachute and paper airplane buttons conflict with each other": both
+        /// were on Jump, so with the plane found the parachute was out of reach). False: the press is what it is on the ground.</summary>
+        private bool OnAirDrop() => _chute != null && !_motor.Grounded && Pull(_chute);
+
+        /// <summary>One button, one thing: it opens it, lets go of it, and changes over from the other one in the air.</summary>
+        private bool Pull(GlideSettings which)
         {
-            if (Gliding) { Fold("jump", true, false); return true; }
-            if (!CanOpen()) return false;
-            Open();
+            if (Gliding && _worn == which) { Fold("jump", true, false); return true; }
+            if (!CanOpen(which))
+            {
+                if (!Gliding) return false;
+                if (which != _chute) Fold("jump", true, false);   // too low for the plane, or worn out: Jump still lets go of the parachute
+                return true;
+            }
+            if (Gliding) Fold("changed", true, true);
+            Open(which);
             return true;
         }
 
         /// <summary>The deploy cue is for actual freefall in the sprint-gap shaft, not every aerial hop.</summary>
         internal bool CanShowDeployPrompt => isActiveAndEnabled && !Gliding && _motor.InAssistedStairwayDrop
-            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen();
+            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(Owned ? _settings : _chute);
 
-        private bool CanOpen()
+        private bool CanOpen(GlideSettings opens)
         {
-            GlideSettings opens = Owned ? _settings : _chute;
             if (opens == null || !_motor.isActiveAndEnabled || _motor.Grounded) return false;
             // Air Jump is dispatched before the motor clears a stance-locked jump in Update. Don't open through a
             // low ceiling, or while a line or grip has the body. These checks don't prevent folding an open plane.
@@ -157,7 +177,7 @@ namespace ShiftJam
             if (!GameMode.OnFoot || PauseMenu.IsOpen || TitleMenu.IsOpen || Time.timeScale <= 0f) return false;   // on foot in either view (D-0194)
             if (_moves != null && !_moves.Free) return false;
             var stamina = GetComponent<PlayerStamina>();   // worn out (D-0257): no plane until the meter is full again
-            if (Owned && stamina != null && !stamina.CanGlide) return false;   // the parachute asks for no strength
+            if (opens != _chute && stamina != null && !stamina.CanGlide) return false;   // the parachute asks for no strength
             // Not this near the ground: the press stays a jump on landing (the jump buffer).
             float scale = Mathf.Max(1e-4f, _motor.Scale), reach = opens.minOpenHeight * scale;
             int n = Physics.RaycastNonAlloc(transform.position + Vector3.up * (0.2f * scale), Vector3.down, _hits, reach + 0.2f * scale, ~0, QueryTriggerInteraction.Ignore);
@@ -165,12 +185,12 @@ namespace ShiftJam
             return true;
         }
 
-        private void Open()
+        private void Open(GlideSettings which)
         {
             Gliding = true;
             OpenedAt = transform.position; OpenedTime = Time.time;
             if (TryGetComponent(out Carrier hands)) _pocketed = hands.Pocket();   // both hands on the plane (D-0378)
-            _worn = Owned ? _settings : _chute;
+            _worn = which;
             _motor.Glide = _worn;
             if (Chuting)
             {

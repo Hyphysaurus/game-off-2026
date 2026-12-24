@@ -22,9 +22,13 @@ namespace ShiftJam
         [SerializeField, Tooltip("Optional. Shown when nothing is in reach but something is carried.")] private Carrier carrier;
         [SerializeField, Tooltip("A line under the prompt for as long as something is held: how to let go of it.")] private bool heldLine = true;
         // What is in the hands and its words, first how to let go: on the keyboard, on a pad (its letters are the Xbox pad's). PLACEHOLDER words, his to rewrite.
-        private enum InHands { Nothing, Turned, Pushed, Heavy, Arms, Light, LightAndGun, Tool, Gun }
-        private static readonly string[] HeldKeys = { "", "E  Release     A/D  Turn", "E  Release     W/S  Push and pull     Mouse  Turn", "E  Release", "E  Release     Click  Throw     Wheel  Nearer or farther     Hold R  Turn", "X  Release     LMB  Light on or off", "X  Put weapon away     L  Light on or off", "X  Release", "X  Put away     Z  Drop" };
-        private static readonly string[] HeldPad = { "", "Y  Release     Stick  Turn", "Y  Release     Stick  Push and pull     Right stick  Turn", "Y  Release", "Y  Release     X  Throw     LB  Turn", "B  Release     X  Light on or off", "B  Put weapon away     Hold Up  Light on or off", "B  Release", "B  Put away     Down  Drop" };
+        // The last three: what the toy hangs on in the air (D-0579), the plane, the parachute, the parachute with the plane to change over to.
+        private enum InHands { Nothing, Turned, Pushed, Heavy, Arms, Light, LightAndGun, Tool, Gun, Plane, Chute, ChuteOrPlane }
+        private static readonly string[] HeldKeys = { "", "E  Release     A/D  Turn", "E  Release     W/S  Push and pull     Mouse  Turn", "E  Release", "E  Release     Click  Throw     Wheel  Nearer or farther     Hold R  Turn", "X  Release     LMB  Light on or off", "X  Put weapon away     L  Light on or off", "X  Release", "X  Put away     Z  Drop", "Space  Let go     X  Parachute", "X  Let go", "X  Let go     Space  Paper plane" };
+        private static readonly string[] HeldPad = { "", "Y  Release     Stick  Turn", "Y  Release     Stick  Push and pull     Right stick  Turn", "Y  Release", "Y  Release     X  Throw     LB  Turn", "B  Release     X  Light on or off", "B  Put weapon away     Hold Up  Light on or off", "B  Release", "B  Put away     Down  Drop", "A  Let go     B  Parachute", "B  Let go", "B  Let go     A  Paper plane" };
+        // The same in a fall: the key that puts away is the parachute then. Made once from the lines above.
+        private static readonly string[] FallKeys = Falling(HeldKeys, "X  Parachute"), FallPad = Falling(HeldPad, "B  Parachute");
+        private const float FallSeconds = 0.6f;   // not for a hop
 
         private const float ShakeSeconds = 0.6f;
         // The pixel footer (D-0243): its canvas's sorting (over the HUD's panels, under the toasts), its padding inside the
@@ -48,6 +52,9 @@ namespace ShiftJam
         private PixelKit.KeyRow _heldRow;
         private string _held = "";
         private WeaponHolder _holder;
+        private Glider _glider;
+        private PlayerMotor _motor;
+        private float _stoodAt;
         private Interactor _holderOf;
         private float _changedAt = float.NegativeInfinity;
         private bool _bounce;
@@ -100,7 +107,8 @@ namespace ShiftJam
             if (interactor == null || (label == null && _footer == null)) { if (_footer != null) { Show(""); ShowHeld(""); } return; }
             if (Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen) { Show(""); ShowHeld(""); return; }
             InHands hands = heldLine ? Hands() : InHands.Nothing;
-            ShowHeld((DrivingHud.UsingPad() ? HeldPad : HeldKeys)[(int)hands]);
+            bool pad = DrivingHud.UsingPad();
+            ShowHeld((Falls() ? pad ? FallPad : FallKeys : pad ? HeldPad : HeldKeys)[(int)hands]);
             if (Time.unscaledTime < _refusalUntil && !string.IsNullOrEmpty(_refusal)) { Show(_refusal); return; }
             // The grab first: what it holds, or the prop under the aim. Then whatever is in reach. Then why the aimed-at
             // prop can't be grabbed ("Too big"), then the hand-carry hint.
@@ -115,6 +123,20 @@ namespace ShiftJam
             else Show("");
         }
 
+        /// <summary>In a fall, not a hop, and the parachute would open.</summary>
+        private bool Falls()
+        {
+            if (_motor == null || _glider == null || _motor.Grounded) { _stoodAt = Time.time; return false; }
+            return (AirborneHud.Showing || Time.time - _stoodAt > FallSeconds) && _glider.CanPull;   // with the big card at once: both lines say the same
+        }
+
+        private static string[] Falling(string[] held, string first)
+        {
+            var words = (string[])held.Clone();
+            for (int i = (int)InHands.Light; i <= (int)InHands.Gun; i++) { int next = held[i].IndexOf("     ", System.StringComparison.Ordinal); words[i] = first + (next > 0 ? held[i].Substring(next) : ""); }
+            return words;
+        }
+
         /// <summary>What this player holds now, the thing the let-go key acts on first.</summary>
         private InHands Hands()
         {
@@ -122,7 +144,8 @@ namespace ShiftJam
             if (heavy != null) return heavy.TurnsByStick ? InHands.Turned : heavy.Pushes ? InHands.Pushed : InHands.Heavy;
             if (!interactor.isActiveAndEnabled) return InHands.Nothing;   // parked: driving, a mini game, first person (its own hint)
             if (interactor.Grab != null && interactor.Grab.Holding) return InHands.Arms;
-            if (_holderOf != interactor) { _holderOf = interactor; _holder = interactor.GetComponent<WeaponHolder>(); }
+            if (_holderOf != interactor) { _holderOf = interactor; _holder = interactor.GetComponent<WeaponHolder>(); _glider = interactor.GetComponent<Glider>(); _motor = interactor.GetComponent<PlayerMotor>(); }
+            if (_glider != null && _glider.Gliding) return !_glider.Chuting ? InHands.Plane : _glider.Owned ? InHands.ChuteOrPlane : InHands.Chute;
             bool gun = _holder != null && _holder.isActiveAndEnabled && _holder.Armed;
             Carryable tool = carrier != null && carrier.isActiveAndEnabled ? carrier.Held : null;
             if (tool != null) { bool light = tool.GetComponent<Flashlight>() != null; return light ? gun ? InHands.LightAndGun : InHands.Light : InHands.Tool; }

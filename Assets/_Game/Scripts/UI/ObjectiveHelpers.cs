@@ -193,7 +193,8 @@ namespace ShiftJam
         private static bool Held() =>
             PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen || Opening.Playing
             || GameMode.Current == GameMode.Mode.Build || TeamMatch.Running || FlatZone.Current != null
-            || StickerChart.IsOpen || StarGot.TakesScreen || GunSnatch.CameraBusy || ToastHud.Busy || ShiftMoments.Realizing;
+            || StickerChart.IsOpen || StarGot.TakesScreen || GunSnatch.CameraBusy || ToastHud.Busy || ShiftMoments.Realizing
+            || AirborneHud.Showing;   // first how to save yourself, then what the room is called
 
         /// <summary>A room's reveal camera has the screen (the playroom's first look).</summary>
         private bool RevealRunning()

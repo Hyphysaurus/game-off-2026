@@ -559,7 +559,10 @@ namespace ShiftJam
                 found = ZoneBox.ZoneAt(at, scene.handle, _set.zones);
                 // Kept in the zone it is in while within one body height of that zone's box (D-0297): a dip below a room's
                 // floor, or a jump over its top, never flips it into the garden's box round the whole plot.
-                if (found != _zone && _zone >= 0)
+                // Out of doors is not held on to like that (D-0578): the garden's box goes round the house too, so coming in from the
+                // garden every room stayed "the garden", with its music, its wind and its birds.
+                bool cameIn = _zone >= 0 && found >= 0 && _set.zones[_zone].outdoors && !_set.zones[found].outdoors;
+                if (found != _zone && _zone >= 0 && !cameIn)
                 {
                     Shifter shifter = _player.GetComponentInParent<Shifter>();
                     float body = ZoneBox.BodyHeight * (shifter != null ? Mathf.Max(1e-3f, shifter.Scale) : 1f);

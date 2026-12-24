@@ -11,6 +11,8 @@ namespace ShiftJam
     /// THE HOUSE CAN GROW: nothing lists the flags. Each one in the open scene registers itself, so a new room gets one by
     /// dragging in Prefabs/Pieces/Traversal/WarpPoint.prefab and typing an Id (never change it afterwards: saves hold it)
     /// and a Title. Online and in a party it is only a checkpoint: nothing is raised or saved.
+    /// The bedroom's stands at the corner of the box the player wakes in and goes up by itself when they grow out of it
+    /// (D-0580): a new game is saved from its first minutes on, whichever way they walk.
     /// </summary>
     [RequireComponent(typeof(Collider))]
     public sealed class WarpPoint : MonoBehaviour
@@ -22,6 +24,9 @@ namespace ShiftJam
         [SerializeField, Tooltip("Its place in the map's travel list, lowest first.")] private int order;
         [SerializeField, Tooltip("Where a traveller stands and which way they face: this object if empty.")] private Transform arrive;
         [SerializeField, Tooltip("On: only a toy fits here. A kid walking over it claims nothing, and a kid travelling here arrives as the toy.")] private bool toyOnly;
+        [Header("The box beside it (D-0580)")]
+        [SerializeField, Tooltip("The box the player wakes in. Whoever grows out of it raises this flag there and then, without walking to it. Empty: only walking into the flag counts.")] private BoxBurst box;
+        [SerializeField, Min(0f), Tooltip("How far from the flag they may stand then, across the floor.")] private float boxReach = 45f;
         [Header("Look")]
         [SerializeField, Tooltip("The flag: short while asleep, it springs to its full height when raised.")] private Transform visual;
         [SerializeField, Range(0.1f, 1f), Tooltip("The flag's height while asleep, as a share of its full height.")] private float asleepHeight = 0.4f;
@@ -30,7 +35,7 @@ namespace ShiftJam
         [Header("Words (placeholder)")]
         [SerializeField, Tooltip("The toast when it is raised and the house map is owned. {0} = Title.")] private string raisedToast = "{0} flag raised. Open the map (M) to travel between flags.";
         [SerializeField, Tooltip("The toast when it is raised before the house map is found. {0} = Title.")] private string raisedNoMapToast = "{0} flag raised. Find the house map to travel between flags.";
-        [SerializeField] private string toastTitle = "Warp point";
+        [SerializeField] private string toastTitle = "Saved";
 
         private static readonly List<WarpPoint> all = new List<WarpPoint>();
         /// <summary>Every warp point switched on in the loaded scenes, in no order.</summary>
@@ -53,12 +58,27 @@ namespace ShiftJam
 
         private void Awake() { if (visual != null) _fullScale = visual.localScale; }
 
+        private void Start()
+        {
+            // D-0580: a game begun before this flag went up by itself may have no save at all, and the title called its slot
+            // empty (New Game would have wiped it). It gets this one.
+            if (box == null || id.Length == 0) return;
+            for (int slot = 0; slot < SaveGame.Slots; slot++)
+            {
+                if (SaveGame.Has(slot) || !box.OpenedIn(slot)) continue;
+                SaveGame.Save(slot, ArrivePosition, ArriveFacing.eulerAngles.y, ShiftSize.Kid, Title);
+                SaveGame.MarkSeen(slot, SeenPrefix + id);
+                Debug.Log($"[Warp] slot {slot + 1} had a game but no save: it goes on at '{id}'");
+            }
+        }
+
         private void OnEnable()
         {
             foreach (WarpPoint other in all)
                 if (other.id == id) Debug.LogWarning($"[Warp] two warp points share the Id '{id}': {other.name} and {name}. Give each its own.", this);
             all.Add(this);
             SaveGame.Changed += ReadSlot;
+            GameEvents.Shifted += OnShifted;
             ReadSlot();
         }
 
@@ -66,6 +86,7 @@ namespace ShiftJam
         {
             all.Remove(this);
             SaveGame.Changed -= ReadSlot;
+            GameEvents.Shifted -= OnShifted;
         }
 
         // Another slot, a New Game, or this flag's own mark: what the slot says is what shows.
@@ -81,15 +102,29 @@ namespace ShiftJam
         private void OnTriggerEnter(Collider other)
         {
             Shifter shifter = PlayerTouch.Find(other, out _);   // on foot or the first-person body
-            if (shifter == null || shifter.Shifting || id.Length == 0) return;
-            if (toyOnly && shifter.Size != ShiftSize.Toy) return;
+            if (shifter == null || shifter.Shifting) return;
+            Claim(shifter);
+        }
+
+        /// <summary>D-0580: grown out of the box beside this flag (its walls fell as that shift began).</summary>
+        private void OnShifted(Shifter who, ShiftSize size)
+        {
+            if (_raised || box == null || !box.Burst || size != ShiftSize.Kid) return;
+            Vector3 off = who.transform.position - transform.position;
+            off.y = 0f;
+            if (off.magnitude <= boxReach) Claim(who);
+        }
+
+        private void Claim(Shifter shifter)
+        {
+            if (id.Length == 0 || (toyOnly && shifter.Size != ShiftSize.Toy)) return;
             if (!shifter.TryGetComponent(out Respawn respawn)) return;
             Vector3 at = ArrivePosition;
             Quaternion facing = ArriveFacing;
             respawn.SetPoint(at, facing);
             if (!HouseAtlasDiscovery.SoloSession) return;   // online: a checkpoint and no more
             SaveGame.Save(at, facing.eulerAngles.y, shifter.Size, Title);
-            if (_raised) return;
+            if (_raised) { _popStart = Time.time; return; }   // saved again: it ducks and springs up, no words
             Raise(true);
             string words = HouseMapState.Owned ? raisedToast : raisedNoMapToast;
             if (!string.IsNullOrEmpty(words)) Toasts.Show(string.Format(words, Title), ToastKind.Got, toastTitle);

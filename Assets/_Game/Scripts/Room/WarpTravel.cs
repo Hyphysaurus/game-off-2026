@@ -47,6 +47,8 @@ namespace ShiftJam
                 Vector3 at = to.ArrivePosition;
                 Quaternion facing = to.ArriveFacing;
                 motor.Warp(at, facing);
+                ShoulderCamera rig = PlayerSlot.RigFor(motor.transform);
+                if (rig != null) rig.Warp(facing.eulerAngles.y);   // D-0580: he arrives looking into the room
                 respawn.SetPoint(at, facing);
                 SaveGame.Save(at, facing.eulerAngles.y, shifter.Size, to.Title);
                 Debug.Log($"[Warp] travelled to '{to.Id}' ({to.Title})");

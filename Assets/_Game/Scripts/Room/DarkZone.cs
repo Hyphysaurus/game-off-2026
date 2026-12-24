@@ -148,9 +148,9 @@ namespace ShiftJam
             return Contains(l.transform.position) || (reachingIn && Gap(l.transform.position) < l.range);
         }
 
-        /// <summary>The lights that guide the player stay lit: checkpoints, cores (their embers), anything under a KeepLit.</summary>
+        /// <summary>The lights that guide the player stay lit: checkpoints, raised flags (D-0580), cores (their embers), anything under a KeepLit.</summary>
         public static bool Guides(Light l) =>
-            l.GetComponentInParent<Checkpoint>(true) != null || l.GetComponentInParent<ShiftSource>(true) != null || l.GetComponentInParent<KeepLit>(true) != null;
+            l.GetComponentInParent<Checkpoint>(true) != null || l.GetComponentInParent<WarpPoint>(true) != null || l.GetComponentInParent<ShiftSource>(true) != null || l.GetComponentInParent<KeepLit>(true) != null;
 
         /// <summary>True when <paramref name="point"/> (the world) is inside the box.</summary>
         public bool Contains(Vector3 point)

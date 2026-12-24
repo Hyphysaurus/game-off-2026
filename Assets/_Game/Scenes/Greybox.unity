@@ -831,7 +831,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1026,7 +1026,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1221,7 +1221,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -132476,7 +132476,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -200489,7 +200489,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -219575,7 +219575,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -219770,7 +219770,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -219965,7 +219965,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -311559,7 +311559,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -311808,7 +311808,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -312003,7 +312003,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -383000,6 +383000,30 @@ Transform:
   - {fileID: 1949103940}
   m_Father: {fileID: 759486910}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &545734490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GaiaCore::Gaia.NoiseSettings
+  transformSettings:
+    translation: {x: 824.14087, y: -154.50845, z: 1075.4288}
+    scale: {x: 1.4746304, y: 1, z: 1.4746304}
+    rotation: {x: 0, y: 0, z: 0}
+    flipScaleX: 0
+    flipScaleY: 0
+    flipScaleZ: 0
+  domainSettings:
+    noiseTypeName: Perlin
+    fractalTypeName: Fbm
+    noiseTypeParams: 
+    fractalTypeParams: '{"warpOffsets":{"x":-434.1302490234375,"y":-156.00782775878907,"z":778.1393432617188,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.29899999499320986,"frequency":1.0,"persistence":0.5,"lacunarity":0.33000001311302187,"warpIterations":0.33000001311302187,"warpStrength":0.33000001311302187,"warpEnabled":true,"warpExpanded":true}'
 --- !u!1001 &545782826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -393922,7 +393946,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -394117,7 +394141,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -394312,7 +394336,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -467507,7 +467531,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -472504,7 +472528,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -501669,19 +501693,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00000395409
+      value: -0.000001533205
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -75
+      value: -39
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: -0.00000004371139
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalRotation.x
@@ -501689,7 +501713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1579957108326138137, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: m_LocalRotation.z
@@ -501712,8 +501736,36 @@ PrefabInstance:
       value: bedroom
       objectReference: {fileID: 0}
     - target: {fileID: 5337533707434737714, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: box
+      value: 
+      objectReference: {fileID: 2026580372}
+    - target: {fileID: 5337533707434737714, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
       propertyPath: title
       value: Bedroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847823682634008520, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847823682634008520, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847823682634008520, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.38268346
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847823682634008520, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847823682634008520, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.92387956
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847823682634008520, guid: 6205823c34c64a043944d8e5b8ce5f81, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -592791,7 +592843,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 250
     m_zOffSet: 200
@@ -592986,7 +593038,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -713889,7 +713941,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -714084,7 +714136,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -714279,7 +714331,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -765250,7 +765302,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -774935,7 +774987,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -775130,7 +775182,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -775325,7 +775377,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -777557,7 +777609,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -777824,7 +777876,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -778091,7 +778143,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -778358,7 +778410,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -778625,7 +778677,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -778892,7 +778944,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -779159,7 +779211,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -779414,7 +779466,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -779609,7 +779661,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -779804,7 +779856,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -815427,7 +815479,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -851130,7 +851182,7 @@ MonoBehaviour:
       m_warpIterations: 0.33
       m_warpStrength: 0.33
       m_warpOffset: {x: -434.13025, y: -156.00783, z: 778.13934, w: 0}
-    m_noiseSettings: {fileID: 1482462352}
+    m_noiseSettings: {fileID: 545734490}
     m_noiseToolSettings:
       worldHeightRemap: {x: 0, y: 0}
       coordSpace: 0
@@ -917112,7 +917164,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -917307,7 +917359,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -917502,7 +917554,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -917715,7 +917767,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1087030,30 +1087082,6 @@ Transform:
   - {fileID: 1724541787}
   m_Father: {fileID: 1047987316}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1482462352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GaiaCore::Gaia.NoiseSettings
-  transformSettings:
-    translation: {x: 824.14087, y: -154.50845, z: 1075.4288}
-    scale: {x: 1.4746304, y: 1, z: 1.4746304}
-    rotation: {x: 0, y: 0, z: 0}
-    flipScaleX: 0
-    flipScaleY: 0
-    flipScaleZ: 0
-  domainSettings:
-    noiseTypeName: Perlin
-    fractalTypeName: Fbm
-    noiseTypeParams: 
-    fractalTypeParams: '{"warpOffsets":{"x":-434.1302490234375,"y":-156.00782775878907,"z":778.1393432617188,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.29899999499320986,"frequency":1.0,"persistence":0.5,"lacunarity":0.33000001311302187,"warpIterations":0.33000001311302187,"warpStrength":0.33000001311302187,"warpEnabled":true,"warpExpanded":true}'
 --- !u!1001 &1482519951
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1102311,7 +1102339,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1111979,7 +1112007,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1112174,7 +1112202,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1112369,7 +1112397,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1140277,7 +1140305,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1149534,7 +1149562,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1210159,7 +1210187,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1210354,7 +1210382,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1210549,7 +1210577,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1210744,7 +1210772,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1273778,7 +1273806,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1284129,7 +1284157,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1759007282}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.36503688, z: -0, w: 0.9309931}
+  m_LocalRotation: {x: -0, y: 0.5737377, z: -0, w: 0.81903917}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1284282,7 +1284310,7 @@ WindZone:
   m_Enabled: 1
   m_Mode: 0
   m_Radius: 20
-  m_WindMain: 0.023068624
+  m_WindMain: 0.031640932
   m_WindTurbulence: 0.35
   m_WindPulseMagnitude: 0.2
   m_WindPulseFrequency: 0.05
@@ -1467034,7 +1467062,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1495876,6 +1495904,7 @@ MonoBehaviour:
   bounce: 6
   lidAngle: 150
   burstOnShift: 1
+  openedKey: moment:first-shift
   dust: {fileID: 390516242909638377, guid: e51292224f1af1444b28a6b39bc27cd5, type: 3}
   dustScale: 0.35
   dustMaterial: {fileID: 0}

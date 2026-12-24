@@ -74,13 +74,15 @@ MonoBehaviour:
   order: 0
   arrive: {fileID: 7847823682634008520}
   toyOnly: 0
+  box: {fileID: 0}
+  boxReach: 45
   visual: {fileID: 849012821607439922}
   asleepHeight: 0.4
   popSeconds: 0.45
   litWhenRaised: {fileID: 6366767364059450539}
   raisedToast: '{0} flag raised. Open the map (M) to travel between flags.'
   raisedNoMapToast: '{0} flag raised. Find the house map to travel between flags.'
-  toastTitle: Warp point
+  toastTitle: Saved
 --- !u!1 &6077725403067271048
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,8 +157,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.85, b: 0.4, a: 1}
-  m_Intensity: 8
-  m_Range: 22
+  m_Intensity: 150
+  m_Range: 40
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}

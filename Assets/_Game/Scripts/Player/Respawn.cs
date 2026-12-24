@@ -91,8 +91,11 @@ namespace ShiftJam
             if (TryGetComponent(out Grapple hook)) hook.RestoreSlotOwnership(slot);
             if (TryGetComponent(out ToyBox box)) box.ReadSlot(slot);   // D-0576
             if (_shifter != null) _shifter.SetSizeNow(d.size);
+            BoxBurst.OpenFor(slot);   // D-0580
             SetPoint(d.position, Quaternion.Euler(0f, d.yaw, 0f));
             _motor.Warp(d.position + Vector3.up * 0.2f, _facing);
+            ShoulderCamera rig = PlayerSlot.RigFor(transform);
+            if (rig != null) rig.Warp(d.yaw);   // D-0580: the view looks the way the save does, not the way the box did
             if (TryGetComponent(out ShiftCharge charge)) charge.Refill(RefillFrom.Load);   // a loaded save starts charged (D-0045); never the realization (D-0257)
             if (TryGetComponent(out PlayerStamina stamina)) stamina.Fill();   // and rested (D-0257)
             Debug.Log("Loaded slot " + (slot + 1) + ": " + d.room + " as " + d.size);

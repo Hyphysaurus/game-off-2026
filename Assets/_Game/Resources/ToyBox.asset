@@ -120,8 +120,8 @@ MonoBehaviour:
     key: JUMP
     padKey: A
     words: Goes a lot further than the parachute. Change over in the air.
-    missing: Somebody folds them. One is on the bed, one on the desk in the playroom,
-      one on the garden's window sill.
+    missing: 'Somebody folds them. One is on the bed, two are in the playroom: on
+      the desk and on the window sill.'
     clue: It is folded from a letter. You can read the last line.
     model: {fileID: 2789980745514170244, guid: 928b1e83d1c128d41987975074bf465d, type: 3}
     turn: {x: 0, y: 0, z: 0}
@@ -131,8 +131,8 @@ MonoBehaviour:
     key: Q
     padKey: LB
     words: 'In the air: up onto a ledge, or a swing from a wall.'
-    missing: The knights have one at their castle in the playroom, the pirates one
-      by their chest in the attic. One hangs in the garden shed.
+    missing: The knights have one by their castle in the playroom, the pirates one
+      in the attic, the sailors one on their pier in the garden.
     clue: 'Carved in the wood: "Two chests are treasure. One bites."'
     model: {fileID: 919132149155446097, guid: d82f61c60b4d71241b7d5807a7ea829d, type: 3}
     turn: {x: 0, y: 0, z: 0}
@@ -142,7 +142,7 @@ MonoBehaviour:
     key: M
     padKey: 
     words: Every room you have been in.
-    missing: Somebody left a map on the bedroom carpet, by the toy box.
+    missing: Somebody left a map in the bedroom, on the bottom board of the shelf.
     clue: Somebody drew a room here that is not on the front.
     model: {fileID: 1110502258450892441, guid: a5527f274f2c87d48a7922aef697158b, type: 3}
     turn: {x: 0, y: 0, z: 0}

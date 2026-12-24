@@ -22,6 +22,7 @@ namespace ShiftJam
         [SerializeField, Tooltip("Degrees a wall bounces back up after landing.")] private float bounce = 6f;
         [SerializeField] private float lidAngle = 150f;
         [SerializeField, Tooltip("Burst on the first shift to kid size. Off = only BurstNow() fires it.")] private bool burstOnShift = true;
+        [SerializeField, Tooltip("D-0580: in the slot's seen list once the box has burst (the first shift). A save that has it finds the box lying open when it is loaded. Empty: the box is always whole again.")] private string openedKey = "moment:first-shift";
         [SerializeField, Tooltip("A dust puff spawned where each wall lands (the pack's FX_Dust).")] private GameObject dust;
         [SerializeField] private float dustScale = 0.35f;
         [SerializeField, Tooltip("Drawn on the dust puff. The pack's FX_Dust points at a material the pack does not ship, so it renders magenta; empty = Resources/FX/BoxDust.")]
@@ -96,8 +97,30 @@ namespace ShiftJam
             }
         }
 
+        /// <summary>D-0580: a loaded save whose box burst long ago finds it lying open (Respawn.LoadSlot).</summary>
+        public static void OpenFor(int slot)
+        {
+            for (int i = 0; i < Boxes.Count; i++)
+                if (Boxes[i] != null && Boxes[i].OpenedIn(slot)) Boxes[i].LieOpen();
+        }
+
+        /// <summary>D-0580: the player of this save has grown out of the box.</summary>
+        public bool OpenedIn(int slot) => !string.IsNullOrEmpty(openedKey) && SaveGame.Seen(slot, openedKey);
+
+        // As the burst leaves it, at once: no fall, no noise, no dust; the stamped words stay on their walls.
+        private void LieOpen()
+        {
+            if (Burst) return;
+            _falls.Clear();                       // flaps still on their way up (the opening): their walls take them along
+            BurstNow(false);
+            foreach (Fall f in _falls) f.t.RotateAround(f.point, f.axis, f.angle);   // the flaps come first in the list: each turns on its wall before the wall falls
+            Rest();
+        }
+
         /// <summary>Opens the box. Safe to call twice; the second call does nothing.</summary>
-        public void BurstNow()
+        public void BurstNow() => BurstNow(true);
+
+        private void BurstNow(bool show)
         {
             if (Burst) return;
             Burst = true;
@@ -122,7 +145,7 @@ namespace ShiftJam
                     });
                     Off(flap); anyFlap = true;
                 }
-            if (anyFlap) Play(popSound, transform.position + Vector3.up * 20f);
+            if (anyFlap && show) Play(popSound, transform.position + Vector3.up * 20f);
             foreach (Transform panel in panels)
             {
                 if (panel == null || panel == lid) continue;
@@ -144,7 +167,7 @@ namespace ShiftJam
                 _falls.Add(new Fall { t = lid, point = lid.position + back * Extents(lid).z, axis = Vector3.Cross(transform.forward, Vector3.up), angle = lidAngle, seconds = wallSeconds });
                 Off(lid);
             }
-            foreach (var stamp in GetComponentsInChildren<Lettering>()) stamp.Tumble(centre);   // its stamped words fall off (D-0098)
+            if (show) foreach (var stamp in GetComponentsInChildren<Lettering>()) stamp.Tumble(centre);   // its stamped words fall off (D-0098)
             onBurst?.Invoke();
         }
 
@@ -202,9 +225,13 @@ namespace ShiftJam
                 _falls[i] = f;
                 if (k < 1f) done = false;
             }
-            if (!done) return;
-            // Every piece is down: solid again, so the flattened box is something to walk and drive on (19 Nov, his play:
-            // the player and the toy car went through it). They were off only so a swinging wall could not shove anyone.
+            if (done) Rest();
+        }
+
+        // Every piece is down: solid again, so the flattened box is something to walk and drive on (19 Nov, his play:
+        // the player and the toy car went through it). They were off only so a swinging wall could not shove anyone.
+        private void Rest()
+        {
             foreach (var c in _turnedOff) if (c != null) c.enabled = true;
             _turnedOff.Clear();
             _falls.Clear();

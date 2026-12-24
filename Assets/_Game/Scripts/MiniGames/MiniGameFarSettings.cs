@@ -8,7 +8,8 @@ namespace ShiftJam
     {
         public const string ResourceName = "MiniGameFarSettings";
         [Tooltip("The off switch: everything is always drawn.")] public bool on = true;
-        [Tooltip("Farther than this from every camera: not drawn.")] public float far = 300f;
+        [Tooltip("Farther than this from every camera: not drawn. Big parts are drawn from farther, see the next two.")] public float far = 300f;
+        [Tooltip("A part is drawn from this many times its own size away (D-0562: at life size 300 is five steps, and boards sprang up on the lawn), up to the second number.")] public float perSize = 20f, farMost = 1100f;
         [Tooltip("This much higher or lower is another storey; there it is only drawn within the second number, seen from above (the stairs).")] public float storey = 100f, storeyNear = 90f;
         [Tooltip("Drawn again only this much nearer, so that nothing flickers at the edge.")] public float edge = 15f;
         [Tooltip("Seconds between two looks.")] public float every = 0.3f;
@@ -21,10 +22,12 @@ namespace ShiftJam
             return _loaded;
         }
 
-        public bool Near(Vector3 eye, Bounds b, bool drawn)
+        /// <summary>Is a part drawn for an eye there? <paramref name="open"/>: it lies under the open sky, where there are no storeys
+        /// (from the balcony the lawn's games are seen from above).</summary>
+        public bool Near(Vector3 eye, Bounds b, bool drawn, bool open = false)
         {
-            float slack = drawn ? 0f : edge; Vector3 off = b.ClosestPoint(eye) - eye; if (off.magnitude > far - slack) return false;
-            return Mathf.Abs(off.y) <= storey - slack || new Vector2(off.x, off.z).magnitude <= storeyNear - slack;
+            float slack = drawn ? 0f : edge; Vector3 off = b.ClosestPoint(eye) - eye; if (off.magnitude > Mathf.Clamp(b.size.magnitude * perSize, far, Mathf.Max(far, farMost)) - slack) return false;
+            return open || Mathf.Abs(off.y) <= storey - slack || new Vector2(off.x, off.z).magnitude <= storeyNear - slack;
         }
     }
 }

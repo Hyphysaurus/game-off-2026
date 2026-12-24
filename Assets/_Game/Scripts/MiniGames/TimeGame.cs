@@ -42,8 +42,8 @@ namespace ShiftJam
             if (!session.Active) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } Hands(1f - Mathf.Exp(-18f * Time.deltaTime)); if (_told) { if (k.Confirm) Begin(); return; }
             _run.Tick(Time.deltaTime); _hud.Seconds(Mathf.Max(0, Mathf.CeilToInt(_run.Left)), "{0}"); if (_run.Over) { Finish(); return; }
-            int steps = k.Step.x + k.Step.y * TimeRun.Hour; if (steps != 0) { _run.Turn(steps); _voice.Play(_s.tick); }
-            if (!k.Confirm) return; bool right = _run.Set(); _voice.Judge(right, _s.right, _s.wrong); if (_run.Over) Finish(); else if (right) Title();
+            int steps = k.Step.x + k.Step.y * TimeRun.Hour; if (steps != 0) { _run.Turn(steps); _voice.At(big).Play(_s.tick); }
+            if (!k.Confirm) return; bool right = _run.Set(); _voice.At(big).Judge(right, _s.right, _s.wrong); if (_run.Over) Finish(); else if (right) Title();
         }
 
         private void Begin() { _run = new TimeRun(_s, System.Environment.TickCount, _run.Shown); _told = false; Title(); }

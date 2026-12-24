@@ -332,7 +332,9 @@ namespace ShiftJam
             private readonly List<float> _scales = new List<float>();
             private readonly TextMeshProUGUI _label;
             private readonly string _labelText;
-            private readonly PixelKit.KeyRow _keys;
+            private readonly PixelKit.KeyRow _keys, _now;   // _now: what the Shift key does now, in the label's place (D-0570)
+            private string _nowWords = "";
+            private float _nowWide;
             private bool _drawn;
             private int _count, _shown = -1, _popFrom, _popTo;
             private float _popLeft, _rowY;
@@ -351,6 +353,8 @@ namespace ShiftJam
                 _labelText = label ?? "";
                 _label = PixelKit.Text(words, PixelKit.Body, PixelKit.Cyan, true);
                 _label.text = _labelText;
+                _now = new PixelKit.KeyRow(Root, "Now", PixelKit.Body, PixelKit.Cyan, 24f, 6f);
+                _now.Root.anchorMin = _now.Root.anchorMax = new Vector2(0f, 0.5f);
                 _chip = BuildUiKit.Rect("ShiftKeys", panel, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(1f, 0.5f), Vector2.zero, Vector2.zero);
                 PixelKit.Panel(_chip, PixelKit.Frame.Footer);
                 _keys = new PixelKit.KeyRow(_chip, "Keys", PixelKit.Body, PixelKit.Cream);
@@ -390,8 +394,10 @@ namespace ShiftJam
                     _live[i].rectTransform.sizeDelta = size * Mathf.Max(0.5f, s.liveOrbScale);
                     _orbs[i].anchoredPosition = new Vector2(i * (size.x + gap) + size.x * 0.5f, 0f);
                 }
-                float labelW = PixelKit.Wide(_label, _labelText);
+                _nowWide = Mathf.Max(_nowWide, _now.Width);   // GROW and SHRINK take the same room: the panel keeps its size
+                float labelW = Mathf.Max(PixelKit.Wide(_label, _labelText), _nowWide);
                 var words = _label.rectTransform;
+                _now.Root.anchoredPosition = new Vector2(count * (size.x + gap), 0f);
                 words.anchoredPosition = new Vector2(count * (size.x + gap), 0f);
                 words.sizeDelta = new Vector2(labelW, PixelKit.RowHigh);
                 Width = count * size.x + (count - 1) * gap + (labelW > 0f ? gap + labelW : 0f);
@@ -400,6 +406,20 @@ namespace ShiftJam
                 Root.sizeDelta = new Vector2(Width, Height);
                 _rowY = y - Height * 0.5f;
                 if (_shown > count) _shown = count;
+            }
+
+            /// <summary>D-0570 (the jam page: "growing is unclear"): what the Shift key does now ("F  GROW", "RB  SHRINK") in the label's
+            /// place; empty: the label. True when the row has to be laid out again.</summary>
+            public bool Now(string words)
+            {
+                words ??= "";
+                if (words == _nowWords) return false;
+                _nowWords = words;
+                bool any = words.Length > 0;
+                _label.enabled = !any;
+                _now.Root.gameObject.SetActive(any);   // awake first, so its words can be measured
+                if (any) _now.Prompt(words); else _now.Clear();
+                return _now.Width > _nowWide;
             }
 
             /// <summary>Shows <paramref name="charges"/> ready. <paramref name="danger"/>: flash <paramref name="warn"/>

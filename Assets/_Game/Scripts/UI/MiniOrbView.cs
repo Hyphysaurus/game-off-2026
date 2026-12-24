@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace ShiftJam
 {
@@ -20,7 +21,10 @@ namespace ShiftJam
         private static MiniOrbView _instance;
         private static bool _failed;
 
+        private const float LitEvery = 1f / 12f, SpentEvery = 0.5f;   // D-0570: two whole cameras every frame cost 3 ms of it; the orb breathes just as well at 12 pictures a second
         private RenderTexture _lit, _spent;
+        private Camera _litCam, _spentCam;
+        private float _litAt, _spentAt;
         private Transform _litOrb, _spentOrb;
         private Light _litLight;
         private float _litLightBase;
@@ -43,8 +47,8 @@ namespace ShiftJam
 
         private void Build(GameObject prefab)
         {
-            _litOrb = Copy(prefab, StageAt, out _lit, out _litLight);
-            _spentOrb = Copy(prefab, StageAt + Vector3.right * 40f, out _spent, out Light spentLight);
+            _litOrb = Copy(prefab, StageAt, out _lit, out _litLight, out _litCam);
+            _spentOrb = Copy(prefab, StageAt + Vector3.right * 40f, out _spent, out Light spentLight, out _spentCam);
             if (_litLight != null) _litLightBase = _litLight.intensity;
             if (spentLight != null) spentLight.enabled = false;
             _litScale = _litOrb.localScale;
@@ -61,7 +65,7 @@ namespace ShiftJam
         }
 
         /// <summary>A sleeping copy of the orb, stripped to its looks, on the hidden stage, and its camera into a picture.</summary>
-        private Transform Copy(GameObject prefab, Vector3 at, out RenderTexture picture, out Light light)
+        private Transform Copy(GameObject prefab, Vector3 at, out RenderTexture picture, out Light light, out Camera cam)
         {
             var asleep = new GameObject("Asleep");
             asleep.SetActive(false);
@@ -91,7 +95,7 @@ namespace ShiftJam
             camGo.transform.SetParent(transform, false);
             camGo.transform.position = b.center + Vector3.back * size * 3f;
             camGo.transform.rotation = Quaternion.identity;
-            var cam = camGo.AddComponent<Camera>();
+            cam = camGo.AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
             cam.cullingMask = 1 << Layer;
@@ -100,6 +104,9 @@ namespace ShiftJam
             cam.nearClipPlane = size * 0.5f; cam.farClipPlane = size * 6f;
             cam.targetTexture = picture;
             cam.depth = -50f;
+            UniversalAdditionalCameraData look = cam.GetUniversalAdditionalCameraData();
+            look.renderShadows = false; look.renderPostProcessing = false;
+            look.requiresColorOption = look.requiresDepthOption = CameraOverrideOption.Off;
             return orb.transform;
         }
 
@@ -107,6 +114,8 @@ namespace ShiftJam
         {
             if (_litOrb == null) return;
             float t = Time.unscaledTime;
+            _litCam.enabled = t >= _litAt; if (t >= _litAt) _litAt = t + LitEvery;   // a picture keeps what was drawn last
+            _spentCam.enabled = t >= _spentAt; if (t >= _spentAt) _spentAt = t + SpentEvery;
             float breath = 0.5f + 0.5f * Mathf.Sin(t * 3.2f);
             _litOrb.localScale = _litScale * (1f + 0.07f * breath);
             _litOrb.Rotate(Vector3.up, 50f * Time.unscaledDeltaTime, Space.World);

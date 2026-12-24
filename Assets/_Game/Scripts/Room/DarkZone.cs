@@ -125,6 +125,14 @@ namespace ShiftJam
             _veil.sharedMaterial = new Material(shader) { name = "Dark veil", renderQueue = 3100 };   // over the fog and motes behind it
         }
 
+        /// <summary>D-0552: how much of the veil is left (1 = as made, 0 = none): the lamps under the bed thin it.</summary>
+        public void ThinVeil(float share)
+        {
+            if (_veil == null || _veil.sharedMaterial == null) return;
+            Color c = _veil.sharedMaterial.color; share = Mathf.Clamp01(share); if (Mathf.Approximately(c.a, share)) return;
+            c.a = share; _veil.sharedMaterial.color = c;
+        }
+
         private void Take(Light l)
         {
             _lights.Add(l);

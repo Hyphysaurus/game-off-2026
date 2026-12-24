@@ -61,6 +61,8 @@ namespace ShiftJam
         public float Scale => shifter != null ? shifter.Scale : 1f;
         /// <summary>Raised when a jump starts.</summary>
         public event Action Jumped;
+        /// <summary>Raised as a hit shoves the player, before the shove counts (D-0575: whoever holds them on a line lets go).</summary>
+        public event Action<Vector3> Knocked;
         /// <summary>Raised at the end of every Warp (respawn, portal, console tp): whoever holds the player elsewhere (first
         /// person) follows it instead of undoing it.</summary>
         public event Action<Vector3, Quaternion> Warped;
@@ -100,6 +102,9 @@ namespace ShiftJam
         /// <summary>A share of the walk, sprint and crouch speeds: a heavy gun in the hands is a little slower (the
         /// WeaponHolder sets it). 1 = all of it.</summary>
         public float SpeedShare { get; set; } = 1f;
+        /// <summary>Stuck in something (a cobweb, spilled oil: D-0569): for a moment only this share of the speed is left. Whatever holds them says so again every step.</summary>
+        public void Slow(float share) { _slow = Mathf.Clamp(share, 0.02f, 1f); _slowTill = Time.time + 0.12f; }
+        private float _slow = 1f, _slowTill;
         /// <summary>No jump: no headroom over a crouch, or a move is under way. A press meanwhile is dropped.</summary>
         public bool JumpLocked { get; set; }
         /// <summary>True while a Jump press is still remembered and waiting for the ground (the jump buffer). A roll that
@@ -430,7 +435,7 @@ namespace ShiftJam
             {
                 // Horizontal speed eases toward the target instead of snapping: that is the "weight".
                 bool sprint = input.Sprint && !SprintLocked && !SprintTired;
-                float topSpeed = Mathf.Min(sprint ? settings.Sprint : settings.Walk, SpeedCap) * SpeedShare * AimShare * scale;
+                float topSpeed = Mathf.Min(sprint ? settings.Sprint : settings.Walk, SpeedCap) * SpeedShare * AimShare * (Time.time < _slowTill ? _slow : 1f) * scale;
                 Sprinting = sprint && steering && Grounded && !Drive.HasValue && SpeedCap > settings.Walk;
                 float rate = (steering ? settings.acceleration : settings.deceleration) * scale;
                 if (!Grounded) rate *= settings.AirControl;
@@ -505,7 +510,11 @@ namespace ShiftJam
             Vector3 flatFix = Vector3.zero;
             if (flat) { _planar = _flat.Value.Flatten(_planar); flatFix = _flat.Value.Correction(transform.position, dt); }
             Vector3 from = transform.position;
+            bool walking = Grounded && _vertical <= 0f && pivot == 0f && Glide == null && !HoldAt.HasValue;
             CollisionFlags flags = _controller.Move((_planar + Vector3.up * _vertical) * dt + Vector3.up * pivot + flatFix);
+            // D-0565: the controller's step does not grow with the body, so a life-size one steps up and down by itself.
+            if (walking && settings.lifeSizeSteps && !BigStep.Up(_controller, _planar * dt + flatFix - (transform.position - from), scale) && !_controller.isGrounded)
+                BigStep.Down(_controller, scale);
             // The authored sprint-gap drop gets a one-time head start once the toy is below the lip.
             // Use actual motion, not the input or a trigger callback; a jump that clears the gap gets nothing.
             if (_respawn != null)
@@ -632,6 +641,12 @@ namespace ShiftJam
         {
             GlideSettings g = Glide;
             Vector3 flat = new Vector3(_planar.x, 0f, _planar.z);
+            if (g.drifts)
+            {
+                // The parachute (D-0571, his "influence the parachute direction while using it"): no heading to turn, the stick is where it goes.
+                Vector3 to = (steering ? wish * g.glideSpeed : Vector3.zero) * ((GlideDiving ? g.diveSpeed : GlideFloating ? g.floatSpeed : 1f) * scale);
+                return Vector3.MoveTowards(flat, to, (steering ? g.acceleration : g.slowDown) * scale * dt);
+            }
             float speed = flat.magnitude;
             Vector3 heading = speed > 0.05f * scale ? flat / speed : Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             if (_flat.HasValue)
@@ -684,6 +699,7 @@ namespace ShiftJam
         /// lifts the player off the ground like a small launch; the sideways part fades with the usual deceleration.</summary>
         public void Knock(Vector3 velocity)
         {
+            Knocked?.Invoke(velocity);   // the grappling hook lets go first (D-0575)
             _planar += new Vector3(velocity.x, 0f, velocity.z);
             if (velocity.y > 0f)
             {
@@ -704,6 +720,7 @@ namespace ShiftJam
             _controller.enabled = wasEnabled;
             _planar = Vector3.zero;
             _vertical = 0f;
+            _lastScale = Scale;   // at rest at its size as it is now: a hit in this same frame is not blown up by a change of size just before
             _jumpPressedTime = -10f;
             _jumping = false;
             _flung = false;

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace ShiftJam
 {
     /// <summary>
-    /// H (or the pad's View/Select) shows every key, by situation: on foot, driving, first person, Build Mode, and the dev
+    /// H or F1 (or the pad's View/Select) shows every key, by situation: on foot, driving, first person, Build Mode, and the dev
     /// keys in the editor and dev builds. The player's actions (move, jump, E...) are read from the project's input
     /// actions, so a rebind shows here; keys that scripts read directly (the F-keys, Build Mode's, the garage's) are
     /// written below and must be kept in step when one changes. Build Mode keeps its own H sheet. A small "H  Keys" hint
@@ -57,7 +57,7 @@ namespace ShiftJam
             bool typing = focus != null && focus.GetComponent<TMPro.TMP_InputField>() != null && focus.GetComponent<TMPro.TMP_InputField>().isFocused;   // a name box (D-0118)
             if (!DebugConsole.IsOpen && !build && !typing)
             {
-                bool toggle = (k != null && k.hKey.wasPressedThisFrame) || (pad != null && pad.selectButton.wasPressedThisFrame);
+                bool toggle = (k != null && (k.hKey.wasPressedThisFrame || k.f1Key.wasPressedThisFrame)) || (pad != null && pad.selectButton.wasPressedThisFrame);
                 if (toggle) SetOpen(!_open);
                 else if (_open && k != null && k.escapeKey.wasPressedThisFrame) SetOpen(false);
             }
@@ -132,6 +132,7 @@ namespace ShiftJam
             Line(sb, Kb("Crouch"), "Crouch (hold)", Pad("Crouch"));
             Line(sb, Kb("Dodge"), "Dodge roll", Pad("Dodge"));
             Line(sb, Kb("Block"), "Block (hold)", Pad("Block"));
+            Line(sb, Kb("Block") + " in the air", "Grappling hook, once you have it: onto a ledge, or a swing from a wall", Pad("Block"));   // D-0572
             Line(sb, Kb("Holster"), "Put down what you hold; holster or draw the weapon", Pad("Holster"));
             Line(sb, "V", "First person on / off");
             if (HouseMapState.Owned && !NetSession.InParty) Line(sb, "M", "Open the house foldout", "Pause > House Map");
@@ -222,7 +223,8 @@ namespace ShiftJam
             {
                 Header(sb, "DEV (editor and dev builds)");
                 Line(sb, "`", "Console (type help)");
-                Line(sb, "F1", "Debug readout on / off");
+                Line(sb, "F3", "Debug readout on / off");
+                Line(sb, "F4", "A note to Claude, with a picture");
                 Line(sb, "F2", "Pocket Core: call a shift core to you");
                 Line(sb, "F5", "Respawn at the checkpoint");
                 Line(sb, "F6", "Fly: WASD, Space up, C down, Shift fast");

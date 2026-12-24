@@ -13,6 +13,8 @@ namespace ShiftJam
     /// of track crossfades on two players: the old one goes over Music Out while the new one starts from its beginning and
     /// comes in over Music In. While a room reveal's own music swells the track dips to silence, waits in place, and comes
     /// back up after. The fades run on unscaled time (the title stops time); the timings are on CourseSounds.
+    /// D-0553: an area with several tracks plays them in turn, each to its end, with a quiet moment between; coming back to an area
+    /// takes up the track it was at. While the player sits at a mini game its own music plays (AreaSoundSettings > Mini Games).
     /// D-0263: <see cref="Duck"/> dips it part-way for a moment (a gold star's fanfare), without holding it in place.
     /// </summary>
     public sealed class CourseAudio : MonoBehaviour
@@ -78,7 +80,46 @@ namespace ShiftJam
         }
 
         /// <summary>D-0314: the area the player is in now (its track, bed and sprinkles), or null.</summary>
-        private static AreaSoundSettings.Area AreaNow() => AreaSoundSettings.Load().For(Objectives.ZoneNow);
+        private AreaSoundSettings.Area AreaNow() => AreaSoundSettings.Load().At(Objectives.ZoneNow, player != null ? player.transform.position : Vector3.zero);
+
+        // D-0553: the rotation. Which track each list is at; the list playing now; until when it is quiet between two tracks.
+        private readonly System.Collections.Generic.Dictionary<string, int> _turn = new System.Collections.Generic.Dictionary<string, int>();
+        private string _list;
+        private float _quietUntil = -1f;
+        private bool _once;   // the wanted track plays to its end (others wait for their turn)
+
+        /// <summary>The track a list is at now, or null in the quiet moment after one.</summary>
+        private bool Turn(string list, AudioClip first, float firstVolume, AreaSoundSettings.Song[] more, out AudioClip clip, out float volume)
+        {
+            clip = null; volume = 0f; int lead = first != null && firstVolume > 0f ? 1 : 0, all = lead + (more != null ? more.Length : 0); if (all == 0) return false;
+            if (_list != list) { _list = list; _quietUntil = -1f; }
+            _once = all > 1; if (Time.unscaledTime < _quietUntil) return true;
+            if (!_turn.TryGetValue(list, out int at)) _turn[list] = at = lead == 1 ? 0 : Random.Range(0, all);
+            for (int i = 0; i < all; i++, at = (at + 1) % all)
+            {
+                int k = at % all; AudioClip c = k < lead ? first : more[k - lead]?.clip; float v = k < lead ? firstVolume : more[k - lead]?.volume ?? 0f;
+                if (c == null || v <= 0f) continue;
+                _turn[list] = k; clip = c; volume = v; return true;
+            }
+            return false;
+        }
+
+        /// <summary>A track that plays once has come to its end: the next one's turn, after a quiet moment.</summary>
+        private void EndOfTrack()
+        {
+            if (_now.clip == null || _now.source.loop || _now.held || _now.source.isPlaying || _now.source.time > 0f || AudioListener.pause || _now.level < 0.05f) return;
+            _resume.Remove(_now.clip); Free(_now); if (_list == null) return;
+            _turn[_list] = (_turn.TryGetValue(_list, out int at) ? at : 0) + 1;
+            Vector2 quiet = AreaSoundSettings.Load().quiet; _quietUntil = _list == MiniGameList ? -1f : Time.unscaledTime + Random.Range(quiet.x, Mathf.Max(quiet.x, quiet.y));
+        }
+        private const string MiniGameList = "(mini games)";
+
+        /// <summary>A track that plays once goes softly at its end.</summary>
+        private static float Ending(Track t)
+        {
+            float over = AreaSoundSettings.Load().songEnd; if (t.source.loop || t.clip == null || over <= 0f) return 1f;
+            return Mathf.Clamp01((t.clip.length - t.source.time) / over);
+        }
 
         /// <summary>D-0314: the bed fades across to the area's own (or the house's) when the area changes.</summary>
         private void Bed(float dt, AreaSoundSettings.Area area)
@@ -228,6 +269,7 @@ namespace ShiftJam
             // loading) does not jump a fade.
             float dt = Mathf.Min(Time.unscaledDeltaTime, Time.maximumDeltaTime);
 
+            EndOfTrack();
             Wanted(out AudioClip clip, out float volume);
             if (clip != _now.clip) Change(clip);
             _now.volume = volume;
@@ -245,7 +287,7 @@ namespace ShiftJam
             if (_now.clip != null)
             {
                 _now.level = Mathf.MoveTowards(_now.level, 1f, Step(dt, sounds.musicIn));
-                _now.source.volume = _now.volume * Smooth(_now.level) * dip;
+                _now.source.volume = _now.volume * Smooth(_now.level) * Ending(_now) * dip;
                 Hold(_now, swelling && _dip <= 0f);   // all the way down: wait in place, and go on from there after
             }
             if (_going.clip != null)
@@ -259,9 +301,11 @@ namespace ShiftJam
         /// <summary>The track for this moment and its volume; null = silence (an empty clip or a volume of 0 is silence too).</summary>
         private void Wanted(out AudioClip clip, out float volume)
         {
+            _once = false; AreaSoundSettings all = AreaSoundSettings.Load();
             if (TitleMenu.IsOpen) { clip = sounds.titleMusic; volume = sounds.titleMusicVolume; }
             else if (Opening.Playing) { clip = null; volume = 0f; }   // New Game: the title's goes, the scene's waits out the opening
-            else if (AreaNow() is { } area && area.music != null && area.musicVolume > 0f) { clip = area.music; volume = area.musicVolume; }   // D-0314
+            else if (all.on && MiniGameSession.Sitting != null && Turn(MiniGameList, null, 0f, all.miniGames, out clip, out volume)) { }   // D-0553
+            else if (AreaNow() is { } area && Turn(area.zone, area.music, area.musicVolume, area.more, out clip, out volume)) { }   // D-0314, D-0553
             else if (music != null) { clip = music; volume = musicVolume; }
             else { clip = sounds.music; volume = sounds.musicVolume; }
             if (volume <= 0f) clip = null;
@@ -282,6 +326,7 @@ namespace ShiftJam
             _now.level = 0f;
             if (clip == null) return;
             _now.source.clip = clip;
+            _now.source.loop = !_once;
             _now.source.volume = 0f;
             if (resume && _resume.TryGetValue(clip, out float at) && at < clip.length - 1f) _now.source.time = at;
             _now.source.Play();

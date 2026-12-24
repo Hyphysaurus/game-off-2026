@@ -19,6 +19,8 @@ namespace ShiftJam
         public float idleShare = 0.55f;
         [Tooltip("How fast the forward speed moves toward what the stick asks, own units a second per second.")]
         public float acceleration = 18f;
+        [Tooltip("The parachute's steering (D-0571): the stick drifts it straight that way, sideways and back too, and at rest it comes to hang straight down. Off: a plane, which has a heading and turns it.")]
+        public bool drifts = false;
         [Tooltip("Degrees a second the heading turns toward where the stick points.")]
         public float turnRate = 190f;
         [Tooltip("How fast a faster fall (or a rise) is brought to the sink speed once the glider is open, own units a second per second.")]
@@ -112,5 +114,9 @@ namespace ShiftJam
         public float landPuffSize = 0.25f;
 
         public static GlideSettings Load() => Resources.Load<GlideSettings>("Glide");
+
+        /// <summary>The parachute's own numbers and looks (D-0571): Resources/Parachute. Its Plane Prefab is the canopy with its lines,
+        /// its origin where the hands hold them. Null = no parachute (delete or rename the asset to take it out of the game).</summary>
+        public static GlideSettings LoadParachute() => Resources.Load<GlideSettings>("Parachute");
     }
 }

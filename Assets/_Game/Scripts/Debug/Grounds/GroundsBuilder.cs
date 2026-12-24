@@ -66,7 +66,10 @@ namespace ShiftJam
             k.KeepOut(gate.centre, gate.width);
             k.KeepOut(layout.landing, 45f);
             foreach (Vector2 cp in layout.checkpoints) k.KeepOut(cp, 30f);
-            GroundsPorch.KeepOut(k);
+            GroundsPorch.KeepOut(k); GroundsLanterns.KeepOut(k);
+            // nothing grows where a mini game stands
+            foreach (GameObject game in scene.GetRootGameObjects().Where(g => MiniGameLanding.IsGame(g.name)))
+                foreach (Renderer r in game.GetComponentsInChildren<Renderer>()) { Bounds gb = r.bounds; if (!(r is ParticleSystemRenderer) && gb.size.x < 120f && gb.size.z < 120f) k.KeepOut(Rect.MinMaxRect(gb.min.x, gb.min.z, gb.max.x, gb.max.z), 14f); }
 
             GroundsTerrain.Shape(k, house, gate);
             for (int i = 0; i < layout.ponds.Length; i++) GroundsPond.Build(k, layout.ponds[i], i);
@@ -77,8 +80,11 @@ namespace ShiftJam
             for (int i = 0; i < layout.sheds.Length; i++) GroundsShed.Build(k, layout.sheds[i], i);
             for (int i = 0; i < layout.porches.Length; i++) GroundsPorch.Build(k, layout.porches[i], i);
             GroundsPaths.Build(k);
-            GroundsFence.Build(k, gate);
+            GroundsFence.Build(k, gate); GroundsFence.Pen(k, gate);
+            GroundsWoods.Build(k);   // after the paths, ponds and features: it keeps off all of them
             GroundsGreenery.Build(k, gate);
+            GroundsLanterns.Build(k);
+            GroundsSolid.Fit(k);   // D-0561: what stops you is what you see
             GroundsPorch.Climb(k, gameplay, scene);   // before Place: it makes the gate's old Goal the checkpoint Place moves
             b.Append(k.log);
 
@@ -189,7 +195,15 @@ namespace ShiftJam
 
         // ------------------------------------------------------------------ the kit
 
-        private static GaiaYardSettings Kit()
+        /// <summary>The makers' hands on the grounds as they stand (D-0561): nothing is laid again. Null when there are none.</summary>
+        internal static GroundsKit Standing(Scene scene)
+        {
+            GaiaYardSettings kit = Kit(); var layout = AssetDatabase.LoadAssetAtPath<GroundsLayout>(GroundsLayout.AssetPath); if (layout == null) return null;
+            Terrain ground = BackdropBuilder.Wearing(scene, kit.ground); Transform outside = Objectives.Resolve(scene, layout.outsideRoot), root = outside != null ? outside.Find(RootName) : null;
+            return ground == null || root == null ? null : new GroundsKit(kit, layout, ground, root);
+        }
+
+        internal static GaiaYardSettings Kit()
         {
             var s = AssetDatabase.LoadAssetAtPath<GaiaYardSettings>(GaiaYardSettings.AssetPath);
             if (s == null) { s = ScriptableObject.CreateInstance<GaiaYardSettings>(); AssetDatabase.CreateAsset(s, GaiaYardSettings.AssetPath); }
@@ -218,14 +232,19 @@ namespace ShiftJam
             Fill(s.porchRail, HK, "TSP_House_Rail_01A");
             Fill(s.porchBench, SP, "TSP_Bench_01A");
             Fill(s.porchPot, VP, "TSP_Exterior_Flower_Pot_01A", "TSP_Exterior_Flower_Pot_01B");
-            Fill(s.bedFlowers, TNA + "Vegetation/Flowers/", "Flower_3A", "Flower_3B", "Flower_3C", "Flower_3D", "Flower_3E", "Flower_3F", "Flower_3G", "Flower_3H", "Flower_3I", "Flower_3J");
+            Fill(s.bedFlowers, VP, BedFlowers);
             Fill(s.bedBushes, FN + "Vegetation/Plants/", "TFF_Bush_01A", "TFF_Bush_01B", "TFF_Bush_02A", "TFF_Bush_03A");
             Fill(s.wheelbarrow, "Assets/Toon Series/Toon Farm Pack/Prefabs/Market Presets/", "TFP_Wheelbarrow_02A_Preset_1");
+            Fill(s.lamp, FN + "Props/", "TFF_Gas_Lamp_01A");
+            Fill(s.slab, FN + "Rocks/", "TFF_Stone_Slab_01A");
+            Fill(s.mailbox, SP, "TSP_Mailbox_01A");
             Fill(s.shovel, "Assets/Toon Adventure Island/Prefabs/Treasure/", "TAI_Shovel_01A");
             EditorUtility.SetDirty(s);
             AssetDatabase.SaveAssetIfDirty(s);
             return s;
         }
+
+        internal static readonly string[] BedFlowers = { "TSP_Flower_01A", "TSP_Flower_01B", "TSP_Flower_01C", "TSP_Flower_01D", "TSP_Flower_04A", "TSP_Flower_04B", "TSP_Flower_04C", "TSP_Flower_04D", "TSP_Flower_03A", "TSP_Flower_03B", "TSP_Flower_03C", "TSP_Flower_03D", "TSP_Flower_03E", "TSP_Flower_02A", "TSP_Flower_02B", "TSP_Flower_02C", "TSP_Flower_02D" };
 
         private static void Fill(GaiaYardSettings.Piece p, string folder, params string[] names)
         {

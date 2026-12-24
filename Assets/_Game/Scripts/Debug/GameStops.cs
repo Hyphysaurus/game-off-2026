@@ -29,8 +29,8 @@ namespace ShiftJam
 
         private static Collider Spot(Component game) => game.GetComponents<Collider>().OrderByDescending(c => c.isTrigger).FirstOrDefault() ?? game.GetComponentInChildren<Collider>();
 
-        /// <summary>The nearest clear floor from which E reaches the game, facing it. Colliders under
-        /// <paramref name="self"/> are not in the way.</summary>
+        /// <summary>The nearest clear floor from which E reaches the game, facing it: beside a table and not on it, and never through a wall
+        /// (D-0568). Colliders under <paramref name="self"/> are not in the way.</summary>
         public static bool Stand(Component game, ShiftSize size, float scale, Transform self, out Vector3 at, out Quaternion facing)
         {
             at = game.transform.position; facing = Quaternion.identity;
@@ -44,14 +44,28 @@ namespace ShiftJam
                 {
                     if (hit.normal.y < 0.8f || (self != null && hit.transform.IsChildOf(self))) continue;
                     Vector3 p = hit.point, to = b.center - p; to.y = 0f; if (to.sqrMagnitude < 0.0001f) to = Vector3.forward; to.Normalize();
-                    float score = (p - new Vector3(b.center.x, b.min.y, b.center.z)).sqrMagnitude; if (score >= best) continue;
+                    float score = (p - new Vector3(b.center.x, b.min.y, b.center.z)).sqrMagnitude;
+                    if (size == ShiftSize.Kid && p.y > b.min.y - 8f) score += 1e6f; if (p.y > b.min.y + (size == ShiftSize.Kid ? 24f : 1.2f)) score += 1e6f; if (score >= best) continue;
                     if (Blocked(p, body, Tall * k, self)) continue;
                     Vector3 chest = p + Vector3.up * (Chest * k) + to * half, low = p + Vector3.up * Mathf.Min(Chest * k, half * 0.8f) + to * half;
                     if (!Physics.OverlapCapsule(low, chest, half, ~0, QueryTriggerInteraction.Collide).Contains(spot)) continue;
+                    if (!Sees(p + Vector3.up * (1.55f * k), b, game.transform.root) && !Sees(p + Vector3.up * (Chest * k), b, game.transform.root) && !Sees(p + Vector3.up * (0.45f * k), b, game.transform.root)) continue;
                     best = score; at = p; facing = Quaternion.LookRotation(to);
                 }
             }
             return best < float.MaxValue;
+        }
+
+        // nothing between an eye and the game but the game itself
+        private static bool Sees(Vector3 eye, Bounds spot, Transform root)
+        {
+            foreach (float up in new[] { 0f, 0.7f })
+            {
+                Vector3 to = spot.center + Vector3.up * (spot.extents.y * up); bool free = true;
+                foreach (RaycastHit h in Physics.RaycastAll(eye, to - eye, (to - eye).magnitude - 0.05f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) if (!h.collider.transform.IsChildOf(root) && h.collider.GetComponentInParent<CharacterController>() == null) { free = false; break; }
+                if (free) return true;
+            }
+            return false;
         }
 
         private static bool Blocked(Vector3 feet, float radius, float tall, Transform self)

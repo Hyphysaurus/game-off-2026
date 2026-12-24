@@ -173,7 +173,7 @@ namespace ShiftJam
                 string right = i == 0 ? "VS COMPUTER" : open ? best(games[i - 1].Id) + "/" + games[i - 1].Target : "?";
                 s.Text(right, PixelScreen.Width - 12 - PixelScreen.WideOf(right), y, !open ? PixelScreen.Dim : i > 0 && best(games[i - 1].Id) >= games[i - 1].Target ? PixelScreen.Gold : PixelScreen.Mint);
             }
-            s.Middle(at > 0 && has(games[at - 1].Id) ? games[at - 1].Hint : "W/S CHOOSE", 98, PixelScreen.Amber);
+            s.Middle(at == 0 ? "W/S CHOOSE" : has(games[at - 1].Id) ? games[at - 1].Hint : ArcadeSettings.Load().ClueFor(games[at - 1].Id), 98, PixelScreen.Amber);
             s.Middle("SPACE START   ESC LEAVE", 111, PixelScreen.Dim);
         }
 

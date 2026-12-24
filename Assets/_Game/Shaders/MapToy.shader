@@ -5,6 +5,9 @@
 // D-0403: front faces and back faces are two passes. The back faces (a cut wall's inside) are drawn pushed back in depth
 // (Offset), so where one lies flush with another piece's front face (a window sill or frame set into a wall, at the cut)
 // the front face always wins: before, the two tied in depth and showed as dark flickering stripes (z-fighting).
+// D-0554: a cut wall's inside is drawn AT the cut, as a flat lid: the back face seen through the open top takes the depth of
+// the cut's plane along the same ray. All lids lie in one plane in one colour, so walls, frames and blinds that stand inside
+// one another no longer show through each other as speckles and teeth along the wall tops.
 // URP draws both passes for Graphics.RenderMesh: UniversalForward and SRPDefaultUnlit are both in its opaque pass.
 Shader "ShiftJam/MapToy"
 {
@@ -64,9 +67,22 @@ Shader "ShiftJam/MapToy"
             return half4(Shade(input, normalize(input.normalWS)) * _MapTint.rgb, 1);
         }
 
-        half4 fragBack(Varyings input) : SV_Target
+        half4 fragBack(Varyings input, out float depth : SV_Depth) : SV_Target
         {
             half3 shaded = Shade(input, -normalize(input.normalWS));
+            // a sheet of paper: a hair behind its own front face, as the Offset did
+            float own = input.positionCS.z, slope = fwidth(own) + 1e-7;
+            #if UNITY_REVERSED_Z
+            depth = own - slope;
+            #else
+            depth = own + slope;
+            #endif
+            float3 eye = GetCameraPositionWS(), ray = input.positionWS - eye;
+            if (_MapCap > 0.5 && eye.y > _MapCut && ray.y < -1e-4)
+            {
+                float4 lid = TransformWorldToHClip(eye + ray * ((_MapCut + 0.8 - eye.y) / ray.y));   // a hair over the cut: sills and rims that end right at it stay under the lid
+                depth = lid.z / lid.w;
+            }
             return half4(lerp(shaded, _MapInside.rgb, _MapCap) * _MapTint.rgb, 1);
         }
         ENDHLSL
@@ -88,7 +104,6 @@ Shader "ShiftJam/MapToy"
             Name "MapToyBack"
             Tags { "LightMode" = "SRPDefaultUnlit" }
             Cull Front
-            Offset 1, 4
 
             HLSLPROGRAM
             #pragma vertex vert

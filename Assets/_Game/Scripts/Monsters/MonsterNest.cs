@@ -38,6 +38,8 @@ namespace ShiftJam
         public float RespawnSeconds => respawnSeconds;
         public int LightsLit { get { int n = 0; foreach (NestLight l in lights) if (l != null && l.Lit) n++; return n; } }
         public int LightsAll => lights.Length;
+        /// <summary>D-0552: how many of its night-lights are lit, 0 to 1.</summary>
+        public float LitShare => lights.Length == 0 ? 0f : LightsLit / (float)lights.Length;
 
         /// <summary>The awake nest that sends <paramref name="monster"/> out, or null.</summary>
         public static MonsterNest Claiming(DarkMonster monster)

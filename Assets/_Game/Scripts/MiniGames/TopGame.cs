@@ -22,7 +22,7 @@ namespace ShiftJam
         private TopRun _run;
         private Interactor _asked;
         private Vector3[] _home; private Quaternion[] _homeTurn;
-        private readonly float[] _turned = new float[2], _fallen = new float[2];
+        private readonly float[] _turned = new float[2], _fallen = new float[2], _drop = new float[2], _sink = new float[2];
         private bool _told;
         private float _knockAt;
 
@@ -55,7 +55,7 @@ namespace ShiftJam
             _run.Tick(Time.deltaTime, k.Stick, k.Confirm);
             if (_run.Dashed) _voice.Play(_s.dashed);
             if (_run.Knock > 2f && Time.time > _knockAt) { _knockAt = Time.time + 0.08f; _voice.Play(_s.knock, Mathf.Clamp01(_run.Knock / 25f)); }
-            if (_run.RoundTo >= 0) { _voice.Judge(_run.RoundTo == 0, _s.mine, _s.its); Title(); }
+            if (_run.RoundTo >= 0) { _voice.At(tops[_run.RoundTo == 0 ? 0 : 1]).Judge(_run.RoundTo == 0, _s.mine, _s.its); Title(); }
             Pose();
             if (_run.Over && !_told) Finish();
         }
@@ -72,11 +72,20 @@ namespace ShiftJam
                 _turned[i] = Mathf.Repeat(_turned[i] + (t.Out ? 300f : 500f + 900f * Mathf.Clamp01(t.Spin)) * Time.deltaTime, 360f);
                 // it leans into its way, and wobbles more the less it spins
                 float weak = 1f - Mathf.Clamp01(t.Spin), wobble = Time.time * 9f + i * 2f;
-                Vector3 way = new Vector3(t.Speed.x, 0f, t.Speed.y), lean = way * 0.6f + new Vector3(Mathf.Cos(wobble), 0f, Mathf.Sin(wobble)) * (2f + 20f * weak * weak);
+                Vector3 way = middle.rotation * new Vector3(t.Speed.x, 0f, t.Speed.y), lean = way * 0.6f + new Vector3(Mathf.Cos(wobble), 0f, Mathf.Sin(wobble)) * (2f + 20f * weak * weak);
                 if (t.Out && way.sqrMagnitude > 0.01f) lean = Vector3.Lerp(lean, way.normalized * 80f, _fallen[i]);
                 Quaternion tilt = Quaternion.AngleAxis(Mathf.Min(80f, lean.magnitude), Vector3.Cross(Vector3.up, lean).normalized);
-                tops[i].SetPositionAndRotation(middle.position + new Vector3(t.At.x, 0f, t.At.y) + Vector3.up * (t.Out ? (_s.size * 0.8f - 0.9f) * _fallen[i] : 0f), tilt * Quaternion.Euler(0f, _turned[i], 0f));
+                // the tray may stand on something (a drum, D-0568): off its edge it falls to the floor there and rolls on
+                Vector3 at = middle.position + middle.rotation * new Vector3(t.At.x, 0f, t.At.y); float under = t.Out ? Under(at) : 0f; if (!t.Out) _drop[i] = _sink[i] = 0f; else if (_drop[i] < under) { _sink[i] += 250f * Time.deltaTime; _drop[i] = Mathf.Min(under, _drop[i] + _sink[i] * Time.deltaTime); }
+                tops[i].SetPositionAndRotation(at + Vector3.down * _drop[i] + Vector3.up * (t.Out ? (_s.size * 0.8f - 0.9f) * _fallen[i] : 0f), tilt * Quaternion.Euler(0f, _turned[i], 0f));
             }
+        }
+
+        /// <summary>How far down the ground is under a place, this game's own parts left out.</summary>
+        private float Under(Vector3 at)
+        {
+            float near = 60f; foreach (RaycastHit h in Physics.RaycastAll(at + Vector3.up * 2f, Vector3.down, 62f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) if (!h.collider.transform.IsChildOf(transform.root) && h.collider.GetComponentInParent<CharacterController>() == null) near = Mathf.Min(near, h.distance - 2f);
+            return Mathf.Max(0f, near);
         }
 
         private void Finish()

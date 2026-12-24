@@ -1,4 +1,74 @@
 # STATUS — Shift Jam
+**Git (23 Dec 2026, night):** everything from 19 Dec up to D-0575 is one commit on `post-jam`, on his PC only, not pushed (his yes). Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
+
+## 23 Dec 2026, late: places for the grappling hook, the console types again (D-0574, D-0575, branch `post-jam`). Landed without a window, every route flown in Play by script, NOT committed, NO playable build
+- **HIS TEST, Play in `Greybox`:** console `hook`, then look up at the things that twinkle: does the gold mark come where he expects it? Feel of the haul, the swing, the rides · how hard: washing line (lean away from the sheets), the trolley's paint pots, the bats at the crow's nest · looking up 62 degrees with the hook, too much? · the console itself: typing, the place buttons.
+- **Only a real window shows these, still open:** the airborne card's key picture · why card and arrow are missing in the first half minute of a new game · frame rate at life size with and without shadows by room.
+- **Placeholders of mine:** the 12 star titles (Storm the shelf, A walk round Saturn, Over the books, All aboard, Going up, Hats off, Star on top, Out of the frying pan, End of the line, Washing day, Slam dunk, Hitch a ride) in `Resources/ObjectiveSet`, the hook's words in `Resources/Grapple`.
+- **To move a place:** drag it under `Hook Places (D-0575)`. After the builders of the playroom, the downstairs or the fairground: Shift Jam > House > Hook Places > Put In What Is Missing.
+- Checked too: release line with a flashlight and with a tool, parachute off the desk, stroking the cat, the way out of a small and a bigger pocket.
+
+## 23 Dec 2026, evening: homes and dangers, the jam's five points, airborne card, parachute, grappling hook, air effects (D-0569 to D-0573, branch `post-jam`). In his open editor, NOT committed, NO playable build (his wish)
+- The latest playable build is still v35 and has none of this, nor D-0567 and D-0568.
+- **HIS TEST, Play in `Greybox`:** the hook (console `hook`, or by the castle in the playroom): Q / LB in the air · steering the parachute · the plane's new effects, too much or too little? · shrinking on the bed or the desk (feet stay where they are) · growing beside furniture · the first minutes of a new game: is it clear where to go · each danger: fair?
+- **Placeholders of mine, his to rewrite:** the airborne words (`Resources/ShiftMoments`), the hook's (`Resources/Grapple`), the first steps' thoughts (`Resources/ObjectiveSet`), "Phew! I was stuck." (`WiggleFree`).
+- **Still to measure:** shadows by room with and without (`AgentScripts/LagProbe`, `rooms=0`), the first look (`FirstLook`); why card and arrow are missing in the first half minute of a new game. The freeze on the shift itself only shows in a build.
+- **Idea on the table, nothing built:** the inventory as the inside of the toy box (Gear, Weapons as a packed case, House Map, Stickers): https://claude.ai/artifact/9E8NGmXbgyD3Sk9WnfYHCn
+- Git: nothing since 19 Dec is committed (asked, no answer yet).
+
+## 23 Dec 2026 — Every game has a home, house and garden (D-0568, branch `post-jam`). LANDED in his open editor, checked in Play there, NOT committed, NO playable build (his wish: stay in the editor for now)
+- The latest playable build is still v35 and has neither this nor D-0567. Next build when he asks: `ship.ps1 -NoUpload` = v36.
+- **HIS TEST, Play in `Greybox`:** does each game look as if it belonged there, and is it easy to find? Which one still looks put down? · as a toy up the orange tracks and planks to games on furniture · the attic stairs beside the railing · the lantern between pitch and fair (862, 118) · frame rate at the fair.
+- **To move something himself:** drag it in the scene, then Shift Jam > House > Game Homes > Keep It As It Stands. "Look For Rows and Misfits" says what looks laid out.
+- **After the upstairs' builder** always `HouseSolidLander`, then doors, Game Homes, flicker: it takes their work away.
+- Next by the same rule, if he wants it: cores, switches, pickups, launch pads.
+- Also still open: everything under D-0567 below; Git: nothing since 19 Dec is committed (asked, no answer yet).
+
+## 23 Dec 2026 — Four new rooms, an open stair hall, the hoop on the drive (D-0567, branch `post-jam`). LANDED, checked in headless Play, NOT committed, NO playable build (his wish: stay in the editor for now)
+- The latest playable build is still v35 and has none of this. Next build when he asks: `ship.ps1 -NoUpload` = v36.
+- **HIS TEST, Play in `Greybox`:** the stair hall and the arch from the games room into the playroom, at life size · Study (arch in the playroom's west wall), its stairs up to the Attic · Basement (stairs beside the ones that go up) · Tool Room (from the garage; its door opens into the living room) · as a toy, the blue runners: a draught carries you up · the hoop outside the garage door · how the songs of the new rooms sound.
+- Is anything still too full, and which games did he not find again? Every place is in `MiniGamePlaces`; the 38 moves are in D-0567.
+- **Room sizes and heights:** `Data/House/UpstairsLayout` for the hall; the constants at the top of `CourseBuilder.WestWing.cs` and `CourseBuilder.Basement.cs` for the rest. Then run the lander of that part (Shift Jam > House), then Land Map Rooms.
+- **After any change to the house's walls or floors:** Shift Jam > House > No Two Faces in One Plane finds and settles flicker.
+- Also still open: full screen (D-0559), walking the house at life size (D-0565), the flower bed as toy, frame rate in the yard.
+
+## 23 Dec 2026 — The house's doors swing open (D-0566, branch `post-jam`). LANDED, checked in headless Play, NOT committed
+- **v35 built 23 Dec 00:05** (`Builds/Windows/ShiftJam_v35`, 5 scenes headless, 0 errors), not uploaded anywhere.
+- **v34 has the fault he met, use v35:** the bedroom's, the playroom's and the garage's door had a second leaf in the frame that stayed shut.
+- **HIS TEST, at life size:** E at the garage's inner door, the bedroom's door from the hall, the playroom's from both sides (from inside he takes a step back) · does the swing look and feel right? Angle, seconds and overswing are on each door's `HouseDoor`.
+- Also still open: everything under D-0565 below.
+- `HouseDoorLander` can be run again at any time; it saves only if every check passes.
+
+## 22 Dec 2026 23:14 — Inside the house: life size walks the stairs, the upper floor cleared (D-0565, branch `post-jam`). LANDED, checked in headless Play, NOT committed
+- **v34 built 22 Dec 23:13** (`Builds/Windows/ShiftJam_v34`, 5 scenes headless, 0 errors), not uploaded anywhere; replaced by v35 (see above).
+- **v33 has a fault, use v34:** a plain cream block lies across the landing of the inside stairs (D-0562's casing was solid).
+- **HIS TEST, at life size and without jumping:** living room, stairs, landing, hall, then each door and back · does the step feel right among the toys on the playroom floor, or does he climb too much? Off switch: `MovementSettings` > Life Size Steps, console `tune lifeSizeSteps 0` · Puck Table and Tug of War: is the view free.
+- **As the toy:** the boards round the stairwell by the playroom's door · the trampoline at a standing fan (its blades no longer hit).
+- Still open from the last pass: full screen (D-0559), the flower bed (780, -300) as toy, frame rate in the yard.
+- `HouseSolidLander` and `HouseOutsideLander` can be run again at any time; both save only if every check passes.
+
+## 22 Dec 2026 — Outdoors: collisions, the house's outside, flowers, lanterns (D-0561 to D-0564, branch `post-jam`). LANDED, checked in headless Play, NOT committed
+- **v33 built 22 Dec 17:16** (`Builds/Windows/ShiftJam_v33`, 5 scenes headless, 0 errors), not uploaded anywhere; replaced by v34 (see above). First build with the full screen fix (D-0559) and the brick out of the playroom (D-0560): full screen not seen in it yet.
+- **HIS TEST:** walk round the house at both sizes (does anything stop you that you cannot see, can you still get inside anything) · the flower bed (780, -300) as toy · grow and shrink at a lantern: woods (-251, -1112), far meadow (610, -1030), stepping stones (-272, -165), behind the pond (288, 496), gate (1235, 340), swings (28, -717), picnic (856, -621) · frame rate in the yard.
+- Colours of roofs, shutters and boards: `Data/House/Outside_*.mat`. Where the lanterns stand and what a refused shift says: `Data/Garden/GroundsLayout` > Lanterns, `Resources/ObjectiveSet` > Core Places.
+- Earlier on 22 Dec, same branch, not committed either: D-0552 to D-0560 (calmer bedroom, music, garage and its climb, size locks, vehicles, full screen).
+
+## 21 Dec 2026 — Backyard playtest fixes. LANDED headless, NOT committed
+- Ramps on both bridge ends, decks 24 → 40 wide, stream rocks cleared off them; fence panels no longer collide (seals do the blocking; life size could perch on a panel top); grass thinned at the mushrooms and by bridge 2; log sides closed.
+- Retest: both bridges pass as toy and life size; nobody left on the fence at z -300; mushroom chain 8 of 15 timings. The simple mushroom walk-up still fails, as before the fix. Gate posts not tested as ledges; log not photographed from outside.
+
+## 21 Dec 2026 — Mushrooms, gem chest, kitten (D-0551, branch `post-jam`). LANDED headless, NOT committed
+- **HIS TEST:** bounce up the mushrooms (-60, -1050) as toy · gems (-300, 440) (560, 660) (-390, -1160) (-170, -560) (340, -1200), chest (120, -950) · kitten (-437, -1064) to its basket (-60, -620).
+- Mushrooms 002 and 003 have pointed caps; they may need swapping for flat ones. Rocks and logs not photographed.
+
+## 21 Dec 2026 — Backyard mobs, puzzles, stars (D-0550, branch `post-jam`). LANDED headless, NOT committed
+- Not run in play mode. Star titles and toast lines are placeholders for him to rewrite.
+- **HIS TEST:** woods clearing (-350, -1180): do the slimes wake and do the three lanterns fill from the flashlight · camp (-225, -520) · stepping stones from (-300, -180): are the jumps fair, does falling put you back · plate (289, 547) as life size, then the log (430, 570) as toy · mascots (-455, -1215), (-229, 387), (600, 640).
+
+## 21 Dec 2026 — Explorable backyard, stage one (D-0549, branch `post-jam`). LANDED headless, NOT committed
+- Wavy fence, stream with two bridges, woods south-west and round the pond. Games not moved yet; no treehouse or zipline yet.
+- **HIS TEST:** walk and cross the stream and both bridges, as toy and life size · go through the woods to the clearing (-350, -1180) · frame rate among the trees, web build above all.
+
 ## 19 Dec 2026 08:37 — Juice and feel, second pass (D-0547, branch `post-jam`). LANDED headless, COMMITTED locally, not pushed
 - Pieces squash, pop or shiver with a puff where it happens; board cursors glide and tick; hits, goals and cleared boards that were only a sound now count for streaks and confetti; doors settle and rattle; fairground flags and balloon move.
 - **HIS TEST, in this order:** stone skipping (220, 326) and raft race (360, 285) for the splashes · bell duel (750, 115) and can throw (715, 34) · any board game, for the cursor's glide and tick · the hall doors at both sizes.
@@ -4269,6 +4339,7 @@ tutorial room in Greybox.unity, Feel hooks on ShiftSource/Switch/Door, a Core sc
 → STEP 3 room greybox + shift beat → feel pass → commit → v1.
 
 ## Versions
+- v32 — 22 Dec 2026: built and checked headless with ship.ps1 -NoUpload, NOT on itch; a zip for a friend (`Builds/Windows/SHIFTBOX_v32_Windows.zip`). Everything since v31, up to D-0558.
 - v19 — 26 Nov 2026: ON ITCH 09:21 as build #2509219 (his "push, and make this build our live build on itch"; a 71 MB patch
   on v18). Built 5.0 min and checked (5 scenes, 0 errors). Everything since v18 (D-0181 to D-0247); tonight's: the backyard
   ending (D-0239), the breakable gate (D-0240), the start hub's new order (D-0241: the bedroom lock until the monsters are

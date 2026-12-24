@@ -383,8 +383,7 @@ namespace ShiftJam
             // dining: the long table, four chairs round it, the hutch on the north wall under the window, a hanging lamp
             var table = Furniture(f, "Kitchen_Table_001", new Vector3(585f, y, 5f), 0f);
             if (table != null) table.name = "DiningTable";
-            foreach (var (cx, cz, yaw) in new[] { (563f, -30f, 0f), (607f, -30f, 0f), (563f, 40f, 180f), (607f, 40f, 180f) })
-                Furniture(f, "Armchair_02", new Vector3(cx, y, cz), yaw);
+            if (table != null) DiningChairs(f, B(table));
             var hutch = Furniture(f, "Cabinet_001", new Vector3(585f, y, z1 - 15f), 180f); Flush(hutch, Vector3.forward, z1 - 0.2f);
             if (hutch != null) { var b = B(hutch); Furniture(f, "Bowl_001", new Vector3(b.center.x - 15f, b.max.y, b.center.z), 0f); Furniture(f, "Teapot_001", new Vector3(b.center.x + 15f, b.max.y, b.center.z), 0f); }
             var lamp = Furniture(f, "Light_003", new Vector3(585f, y, 5f), 0f, 30f);
@@ -393,6 +392,21 @@ namespace ShiftJam
             var panel = Cube("CeilingPanel", f, new Vector3(580f, DownCeiling - 0.6f, -200f), new Vector3(40f, 1f, 40f), DownMats.LampGlow);
             Object.DestroyImmediate(panel.GetComponent<Collider>());
             Log.AppendLine($"living room: furnished ({f.childCount} pieces), the counter run z {z0}..{runEnd:F0}");
+        }
+
+        /// <summary>Four chairs at the dining table (D-0561): two along its south side, one at either end, tucked a little under it. Four
+        /// armchairs stood there, in the table, in each other and in the hutch.</summary>
+        internal static void DiningChairs(Transform f, Bounds table)
+        {
+            const float Tall = 41f;   // 41.8 wide: two side by side are as long as the table, so the end ones stand just off it
+            foreach (var (x, z, to, under) in new[] { (table.center.x - 21.4f, table.min.z, Vector3.forward, 11f), (table.center.x + 21.4f, table.min.z, Vector3.forward, 11f), (table.max.x, table.center.z, Vector3.left, 0.8f), (table.min.x, table.center.z, Vector3.right, 0.8f) })
+            {
+                GameObject g = Furniture(f, "Chair_01", new Vector3(x, table.min.y, z), 0f, Tall); if (g == null) return; g.name = "Dining Chair"; Bounds b = B(g);
+                // its back is where it is tall: turned away from the table
+                Vector3 back = Vector3.zero; foreach (MeshFilter mf in g.GetComponentsInChildren<MeshFilter>()) foreach (Vector3 v in mf.sharedMesh.vertices) { Vector3 p = mf.transform.TransformPoint(v); if (p.y > b.min.y + b.size.y * 0.7f) back += p - b.center; }
+                back = Mathf.Abs(back.x) > Mathf.Abs(back.z) ? Vector3.right * Mathf.Sign(back.x) : Vector3.forward * Mathf.Sign(back.z); g.transform.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(back, -to, Vector3.up), Vector3.up) * g.transform.rotation; b = B(g);
+                Vector3 at = new Vector3(x, 0f, z) - to * (Mathf.Abs(Vector3.Dot(b.extents, to)) - under); g.transform.position += new Vector3(at.x - b.center.x, table.min.y - b.min.y, at.z - b.center.z);
+            }
         }
 
         /// <summary>Moves <paramref name="go"/> so its bounds touch the plane <paramref name="at"/> on the

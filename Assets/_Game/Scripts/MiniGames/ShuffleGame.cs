@@ -49,7 +49,7 @@ namespace ShiftJam
             if (_told) { if (k.Confirm) Begin(); return; }
             if (!k.ConfirmHeld) _ready = true;   // the press that began the game does not slide a disc
             ShuffleRun.Event what = _run.Tick(Time.deltaTime, k.Stick.x, k.ConfirmHeld && _ready); Show();
-            if ((what & ShuffleRun.Event.Slid) != 0) _voice.Play(_s.slid); if ((what & ShuffleRun.Event.Knock) != 0) _voice.Play(_s.knock);
+            if ((what & ShuffleRun.Event.Slid) != 0) _voice.At(discs[Mathf.Clamp(_run.Thrown - 1, 0, discs.Length - 1)]).Play(_s.slid); if ((what & ShuffleRun.Event.Knock) != 0) _voice.Play(_s.knock);
             if (what != ShuffleRun.Event.None || _yours != _run.Yours) Title(); if (_run.Over) Finish();
         }
 

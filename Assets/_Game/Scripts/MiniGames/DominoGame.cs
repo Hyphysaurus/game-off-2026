@@ -39,7 +39,7 @@ namespace ShiftJam
 
         public string PromptFor(Interactor who) => Playable && who != null && who.Shifter != null && !who.Shifter.Shifting && !session.Active ? _s.prompt : "";
         public void Interact(Interactor who) => _asked = who;
-        private Vector3 On(Vector2 p) => middle.position + new Vector3(p.x, 0f, p.y);
+        private Vector3 On(Vector2 p) => middle.position + middle.rotation * new Vector3(p.x, 0f, p.y);   // the mat may lie at any angle (D-0568)
 
         private void Update()
         {
@@ -69,7 +69,7 @@ namespace ShiftJam
         private void Board()
         {
             _finished = false; _heard = 0; _run = new DominoRun(_s, _boards, System.Environment.TickCount);
-            for (int i = 0; i < pawns.Length; i++) { _down[i] = false; pawns[i].gameObject.SetActive(i < _run.Pawns.Length); if (i < _run.Pawns.Length) pawns[i].SetPositionAndRotation(On(_run.Pawns[i]), Quaternion.identity); }
+            for (int i = 0; i < pawns.Length; i++) { _down[i] = false; pawns[i].gameObject.SetActive(i < _run.Pawns.Length); if (i < _run.Pawns.Length) pawns[i].SetPositionAndRotation(On(_run.Pawns[i]), middle.rotation); }
             foreach (Transform d in _pool) d.gameObject.SetActive(false);
             Title(); Show();
         }
@@ -79,7 +79,7 @@ namespace ShiftJam
         {
             bool steering = _run.Now <= DominoRun.Phase.Laying;
             if (head.gameObject.activeSelf != steering) head.gameObject.SetActive(steering);
-            head.SetPositionAndRotation(On(_run.Head), Quaternion.Euler(0f, _run.Way, 0f));
+            head.SetPositionAndRotation(On(_run.Head), middle.rotation * Quaternion.Euler(0f, _run.Way, 0f));
             for (int i = 0; i < _run.Pieces.Count; i++)
             {
                 if (i == _pool.Count)
@@ -90,14 +90,14 @@ namespace ShiftJam
                 Transform d = _pool[i]; DominoRun.Piece p = _run.Pieces[i]; float over = _run.Fallen(i);
                 if (!d.gameObject.activeSelf) d.gameObject.SetActive(true);
                 // it comes to lie on the next one's foot; the last lies flat
-                d.SetPositionAndRotation(On(p.At), Quaternion.Euler(0f, p.Way, 0f) * Quaternion.Euler((i == _run.Pieces.Count - 1 ? 90f : 68f) * over * over, 0f, 0f));
+                d.SetPositionAndRotation(On(p.At), middle.rotation * Quaternion.Euler(0f, p.Way, 0f) * Quaternion.Euler((i == _run.Pieces.Count - 1 ? 90f : 68f) * over * over, 0f, 0f));
                 if (over > 0f && i >= _heard) { _heard = i + 1; if (i % 3 == 0) _voice.Bad(_s.fall, 1f, 1f + i * 0.004f); }
             }
             for (int i = 0; i < _run.Pawns.Length; i++)
             {
                 int by = _run.PassedAt(i); float over = by < 0 ? 0f : _run.Fallen(by); if (over <= 0f) continue;
                 if (!_down[i]) { _down[i] = true; _voice.Play(_s.pawn); }
-                pawns[i].rotation = Quaternion.Euler(0f, _run.Pieces[by].Way, 0f) * Quaternion.Euler(88f * over * over, 0f, 0f);
+                pawns[i].rotation = middle.rotation * Quaternion.Euler(0f, _run.Pieces[by].Way, 0f) * Quaternion.Euler(88f * over * over, 0f, 0f);
             }
         }
 

@@ -17,14 +17,18 @@ namespace ShiftJam
             if (s != null) { Bounds b = GroundsKit.BoundsOf(s); radius = Mathf.Max(b.extents.x, b.extents.z) + 20f; }
             if (shed.tools)
             {
-                Vector3 front = Quaternion.Euler(0f, shed.facing, 0f) * Vector3.forward, right = Quaternion.Euler(0f, shed.facing, 0f) * Vector3.right;
-                Vector3 w = new Vector3(shed.at.x, 0f, shed.at.y) + front * (radius - 5f) + right * (radius * 0.6f);
-                k.Put(k.kit.wheelbarrow, area, w.x, w.z, 0f, shed.facing + 160f);
-                Vector3 sv = new Vector3(shed.at.x, 0f, shed.at.y) + front * (radius - 10f) - right * (radius * 0.55f);
-                k.Put(k.kit.shovel, area, sv.x, sv.z, 0f, shed.facing + 20f);
+                Tools(k, shed, k.Put(k.kit.wheelbarrow, area, shed.at.x, shed.at.y), k.Put(k.kit.shovel, area, shed.at.x, shed.at.y));
             }
             k.KeepOut(shed.at, radius + 15f);
             k.log.AppendLine($"[Grounds] SHED {index + 1}: at ({shed.at.x:F0}, {shed.at.y:F0}) facing {shed.facing:F0}{(shed.tools ? ", a wheelbarrow and a shovel by it" : "")}.");
+        }
+
+        /// <summary>The barrow under the shed's roof, the shovel by a front post (D-0561: beside the door they stood in the balcony's fan and in the trampoline).</summary>
+        public static void Tools(GroundsKit k, GroundsLayout.Shed shed, GameObject barrow, GameObject shovel)
+        {
+            Quaternion turn = Quaternion.Euler(0f, shed.facing, 0f);
+            void Stand(GameObject g, float right, float front, float yaw) { if (g == null) return; g.transform.rotation = Quaternion.Euler(0f, shed.facing + yaw, 0f); Vector3 p = new Vector3(shed.at.x, 0f, shed.at.y) + turn * new Vector3(right, 0f, front); k.Seat(g, p.x, p.z, 0f); }
+            Stand(barrow, -8f, -6f, 60f); Stand(shovel, 34f, 40f, 20f);
         }
     }
 }

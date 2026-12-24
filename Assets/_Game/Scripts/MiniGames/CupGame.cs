@@ -31,7 +31,7 @@ namespace ShiftJam
 
         private void Awake()
         {
-            _s = CupSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f);
+            _s = CupSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(mark);
             _home = new Vector3[cups.Length]; for (int i = 0; i < cups.Length; i++) _home[i] = cups[i].localPosition;
             _ballHome = ball.localPosition; Tidy();
         }
@@ -61,7 +61,7 @@ namespace ShiftJam
                 if (k.HasPointer && (k.PointerMoved || k.Click)) _at = Pointed(k.Pointer);
                 if ((k.Confirm || k.Click) && _run.Pick(_at))
                 {
-                    _voice.Judge(_run.WasRight, _s.right, _s.wrong);
+                    _voice.At(cups[_at]).Judge(_run.WasRight, _s.right, _s.wrong);
                     if (_run.Right >= _s.starRounds) Objectives.AwardStar(_s.star);   // at once: whoever leaves now keeps it
                 }
             }

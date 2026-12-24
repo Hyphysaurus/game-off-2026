@@ -79,6 +79,7 @@ namespace ShiftJam
             int bare = Bare(house, s, clear, skirtQuads, roofQuads, out int bareRoofs);
             int coverFaces = Covers(s, clear, skirtQuads, roofQuads);
 
+            int opened = Open(s, skirtQuads);
             var holder = new GameObject(RootName).transform;
             holder.SetParent(house, false);
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
@@ -88,8 +89,32 @@ namespace ShiftJam
             b.AppendLine($"{Tag} {skirtQuads.Count} skirt faces ({(s.skirt != null ? s.skirt.name : "NO MATERIAL")}) under {tiles.upper.Count} upper floor tiles; {roofQuads.Count} roof tiles ({RoofMaterial(s).name}); the ground floor's roof at {groundTop:F0}; one-sided, outward.");
             b.AppendLine($"{Tag} kept clear (D-0284): {clear.Boxes} piece(s) under {string.Join(", ", s.keepClear)}; {clear.Cut} face(s) cut round them{(clear.Missing.Length > 0 ? "; NOT found: " + clear.Missing : "")}.");
             b.AppendLine($"{Tag} bare parts (D-0281): {bare} wall face(s) in brick ({string.Join(", ", s.bareWalls)}...), {bareRoofs} roof(s) ({string.Join(", ", s.bareRoofs)}...); {s.covers.Length} cover(s), {coverFaces} brick face(s) and their roofs.");
+            if (s.openings.Length > 0) b.AppendLine($"{Tag} openings (D-0555): {opened} brick face(s) cut round {s.openings.Length} way(s) in.");
             b.Append(solid);
             return b.ToString();
+        }
+
+        /// <summary>D-0555: ways in through the brick (the garage's door): every upright face that crosses an opening is cut round it, so
+        /// neither the picture nor the boxes behind it (made from the picture) are left there.</summary>
+        private static int Open(HouseShellSettings s, List<Vector3[]> quads)
+        {
+            int cut = 0;
+            foreach (Bounds way in s.openings)
+                foreach (Vector3[] q in quads.ToArray())
+                {
+                    Vector3 lo = Vector3.Min(Vector3.Min(q[0], q[1]), Vector3.Min(q[2], q[3])), hi = Vector3.Max(Vector3.Max(q[0], q[1]), Vector3.Max(q[2], q[3]));
+                    if (hi.y - lo.y < 0.05f || lo.x > way.max.x || hi.x < way.min.x || lo.y >= way.max.y || hi.y <= way.min.y || lo.z > way.max.z || hi.z < way.min.z) continue;
+                    int k = hi.x - lo.x < 0.05f ? 2 : hi.z - lo.z < 0.05f ? 0 : -1; if (k < 0 || lo[k] >= way.max[k] - 0.01f || hi[k] <= way.min[k] + 0.01f) continue;
+                    quads.Remove(q); cut++; float a = Mathf.Max(lo[k], way.min[k]), z = Mathf.Min(hi[k], way.max[k]);
+                    void Keep(float u0, float u1, float y0, float y1)
+                    {
+                        if (u1 - u0 < 0.05f || y1 - y0 < 0.05f) return; var n = new Vector3[4];
+                        for (int i = 0; i < 4; i++) { n[i] = q[i]; n[i][k] = q[i][k] - lo[k] < hi[k] - q[i][k] ? u0 : u1; n[i].y = q[i].y - lo.y < hi.y - q[i].y ? y0 : y1; }
+                        quads.Add(n);
+                    }
+                    Keep(lo[k], a, lo.y, hi.y); Keep(z, hi[k], lo.y, hi.y); Keep(a, z, lo.y, way.min.y); Keep(a, z, way.max.y, hi.y);
+                }
+            return cut;
         }
 
         // ------------------------------------------------------------------ what of the roofs is solid

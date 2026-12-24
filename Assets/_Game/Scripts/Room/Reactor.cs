@@ -32,6 +32,8 @@ namespace ShiftJam
         private Vector3 _baseScale, _basePos;
 
         public bool On => _on;
+        /// <summary>Its share of the spin's speed: somebody hangs on it (HookFan, D-0575).</summary>
+        public float Share { get; set; } = 1f;
 
         private void Awake()
         {
@@ -69,7 +71,7 @@ namespace ShiftJam
             {
                 float target = continuous && _on ? 1f : 0f;            // one-shots start at full spin and run down
                 _spin = Mathf.MoveTowards(_spin, target, dt / 1.2f);
-                if (_spin > 0f) part.Rotate(0f, spinSpeed * _spin * dt, 0f, Space.Self);
+                if (_spin > 0f) part.Rotate(0f, spinSpeed * _spin * Share * dt, 0f, Space.Self);
                 return;
             }
             if (_t < 0f) return;

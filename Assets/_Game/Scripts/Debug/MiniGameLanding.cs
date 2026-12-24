@@ -194,6 +194,13 @@ namespace ShiftJam
             return m;
         }
 
+        /// <summary>The framed view of a game that is played sitting down (its serialized "view"), or null.</summary>
+        public static Transform Seat(Transform game)
+        {
+            foreach (MonoBehaviour m in game.GetComponentsInChildren<MonoBehaviour>(true)) { if (m == null) continue; SerializedProperty v = new SerializedObject(m).FindProperty("view"); if (v != null && v.propertyType == SerializedPropertyType.ObjectReference && v.objectReferenceValue is Transform t) return t; }
+            return null;
+        }
+
         public static Bounds Box(Transform t)
         {
             Renderer[] rs = t.GetComponentsInChildren<Renderer>();
@@ -249,7 +256,8 @@ namespace ShiftJam
         /// other mini game's parts (their roots are named "(D-04..)").</summary>
         public Vector3 Free(Vector3 wish, Vector2 half, float height, float within, bool must = true)
         {
-            Physics.SyncTransforms(); if (_places != null && Root != null && _places.Of(Root.name, out MiniGamePlaces.Place own)) { wish = own.wish; within = Mathf.Max(within, own.within); }
+            Physics.SyncTransforms(); if (Root != null && GameHomes.Has(Root.name, out GameHomes.Home home)) return home.position;   // it has a home: no looking for open floor (D-0568)
+            if (_places != null && Root != null && _places.Of(Root.name, out MiniGamePlaces.Place own)) { wish = own.wish; within = Mathf.Max(within, own.within); }
             List<Vector3> stops = GameStops.All().Where(g => g.transform.root != Root).Select(g => g.transform.position).Where(p => Mathf.Abs(p.y - wish.y) < 30f).ToList();
             var taken = new List<Bounds>();
             foreach (GameObject g in Scene.GetRootGameObjects())
@@ -393,10 +401,12 @@ namespace ShiftJam
 
         public void Finish()
         {
+            if (Ok && Root != null && IsGame(Root.name) && GameHomesLander.Home(Root)) Say("back in its home (D-0568)");
             if (Ok) Guard();
             if (Ok)
             {
-                Flat(Root); if (Root != null && Root.GetComponent<MiniGameFar>() == null) Root.gameObject.AddComponent<MiniGameFar>();
+                if (Root != null && Root.name.StartsWith("House ")) HouseFlickerLander.Apart(this, Root);   // the house's builders: no two faces in one plane (D-0567)
+                Flat(Root); if (Root != null && IsGame(Root.name) && Root.GetComponent<MiniGameFar>() == null) Root.gameObject.AddComponent<MiniGameFar>();   // games only: the upstairs and the garage had it too, and were not drawn from the lawn (D-0562)
                 EditorSceneManager.MarkSceneDirty(Scene);
                 EditorSceneManager.SaveScene(Scene);
                 AssetDatabase.SaveAssets();

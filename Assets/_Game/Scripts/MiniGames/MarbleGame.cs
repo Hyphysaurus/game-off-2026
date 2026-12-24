@@ -80,12 +80,12 @@ namespace ShiftJam
             Shoot(_idea.x, _idea.y + ((float)_dice.NextDouble() * 2f - 1f) * _s.shaky, _idea.z);
         }
 
-        private void Shoot(float where, float aim, float strength) { _pulling = false; _voice.Play(_s.shoot, 0.4f + 0.6f * strength); _run.Shoot(where, aim, strength); arrow.gameObject.SetActive(false); }
+        private void Shoot(float where, float aim, float strength) { _pulling = false; _voice.At(marbles[0]).Play(_s.shoot, 0.4f + 0.6f * strength); _run.Shoot(where, aim, strength); arrow.gameObject.SetActive(false); }
 
         private void Roll(float dt)
         {
             bool done = _run.Tick(dt); if (_run.Knock > 1.5f) _voice.Play(_s.click, Mathf.Clamp01(_run.Knock / 30f));
-            for (int i = 1; i < _wasGone.Length; i++) if (_run.Gone[i] && !_wasGone[i]) { _wasGone[i] = true; _voice.Good(_s.outside); }
+            for (int i = 1; i < _wasGone.Length; i++) if (_run.Gone[i] && !_wasGone[i]) { _wasGone[i] = true; _voice.At(marbles[i]).Good(_s.outside); }
             if (!done) return;
             if (_run.Over) { Finish(); return; }
             if (_run.Outs > 0 && _run.Turn == 0 && session.User != null) Toasts.ShowFor(session.User, string.Format(_s.again, _run.Outs));

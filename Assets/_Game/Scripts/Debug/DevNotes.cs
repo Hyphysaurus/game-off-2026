@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 namespace Playtest
 {
     /// <summary>
-    /// F1: a picture of the frame as it is, then a small window to write a line about it. Enter or Send saves both into .devnotes/ in
+    /// F4 (F1 until D-0554: that is the key sheet now): a picture of the frame as it is, then a small window to write a line about it. Enter or Send saves both into .devnotes/ in
     /// the project's folder (STAMP.png and STAMP.json); Esc drops them. While the window is open time stands still and every input
     /// device is off, so nothing in the game hears the typing, and nothing has to know about this window. Knows no game: the game
     /// tells it about itself through <see cref="Describe"/>, <see cref="Player"/> and <see cref="MayPause"/>. Spawns itself.
@@ -26,7 +26,7 @@ namespace Playtest
         public static Func<Transform> Player;
         /// <summary>False while others play on (online).</summary>
         public static Func<bool> MayPause;
-        public static Key Opens = Key.F1;
+        public static Key Opens = Key.F4;
         public static bool IsOpen { get; private set; }
         /// <summary>Told after a note is saved: its words and its file's name.</summary>
         public static event Action<string, string> Saved;

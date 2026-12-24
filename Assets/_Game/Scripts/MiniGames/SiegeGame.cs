@@ -74,7 +74,7 @@ namespace ShiftJam
         private void Fire()
         {
             Rigidbody b = balls[_shots++]; b.gameObject.SetActive(true); b.transform.position = b.position = muzzle.position; b.isKinematic = false; b.mass = _s.weight;
-            b.angularVelocity = Vector3.zero; b.linearVelocity = muzzle.forward * _s.speed; _flying = true; _since = 0f; _voice.Play(_s.fire); Title();
+            b.angularVelocity = Vector3.zero; b.linearVelocity = muzzle.forward * _s.speed; _flying = true; _since = 0f; _voice.At(barrel).Play(_s.fire); Title();
             Invoke(nameof(Knock), Vector3.Distance(muzzle.position, forts[_fort].transform.position) / _s.speed);
         }
         private void Knock() { if (_playing) _voice.Play(_s.knock); }

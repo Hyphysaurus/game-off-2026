@@ -43,7 +43,7 @@ namespace ShiftJam
             Vector2 go = k.Stick * _s.stickSpeed; if (go.sqrMagnitude > 0.01f) _holds = false;
             else if (k.HasPointer && Pointed(k.Pointer, out Vector2 to)) { Vector2 d = to - _run.At; if (!_holds && !_run.Held && k.PointerMoved && d.magnitude < 0.6f) _holds = true; if (_holds && Time.deltaTime > 0f) go = Vector2.ClampMagnitude(d / Time.deltaTime, _s.mouseSpeed); }
             WireRun.Event what = _run.Tick(Time.deltaTime, go); Show(); _hud.Seconds(Mathf.FloorToInt(_run.Time), "{0}");
-            if (what == WireRun.Event.Touch) { _holds = false; _voice.Play(_s.touch); Title(); } else if (what != WireRun.Event.None) Finish();
+            if (what == WireRun.Event.Touch) { _holds = false; _voice.At(ring).Bad(_s.touch); Title(); } else if (what != WireRun.Event.None) Finish();
         }
 
         private bool Pointed(Vector2 pixels, out Vector2 at) { Ray ray = session.View.ScreenPointToRay(pixels); at = Vector2.zero; if (!new Plane(wire.transform.forward, wire.transform.position).Raycast(ray, out float far)) return false; at = wire.transform.InverseTransformPoint(ray.GetPoint(far)); return true; }

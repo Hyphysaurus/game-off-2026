@@ -91,7 +91,7 @@ namespace ShiftJam
                 Collider c = Near[i];
                 if (c == null || c.transform.IsChildOf(transform)) continue;
                 if (c.GetComponentInParent<PlayerMotor>() != null) continue;   // players (and their bodies) are never stomped
-                Vector3 at = c.ClosestPoint(feet);
+                Vector3 at = ColliderPoint.Nearest(c, feet);
                 float share = Mathf.Lerp(1f, _s.edgeShare, Mathf.Clamp01(Vector3.Distance(feet, at) / radius));
                 Vector3 away = at - feet; away.y = 0f;
                 away = (away.sqrMagnitude > 1e-6f ? away.normalized : Vector3.forward) + Vector3.up;

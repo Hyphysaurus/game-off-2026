@@ -152,8 +152,8 @@ Material:
     - _Blend: 0
     - _BumpScale: 1
     - _CROSSPAN_INTERSECTIONOn: 0
-    - _CausticsBrightness: 1
-    - _CausticsChromance: 1
+    - _CausticsBrightness: 0.2
+    - _CausticsChromance: 0
     - _CausticsDistortion: 0.109
     - _CausticsOn: 1
     - _CausticsSpeed: 0.05
@@ -164,11 +164,11 @@ Material:
     - _Cutoff: 0.5
     - _Depth: 0.84
     - _DepthExp: 1
-    - _DepthHorizontal: 0.09
+    - _DepthHorizontal: 0.2
     - _DepthMode: 0
     - _DepthOffset: 0
     - _DepthTexture: 1
-    - _DepthVertical: 0.2
+    - _DepthVertical: 0.35
     - _DisableDepthTexture: 0
     - _DistanceFoamTiling: 0.004
     - _DistanceNormalsOn: 0
@@ -287,8 +287,8 @@ Material:
     - _SunReflectionDistortion: 0.9
     - _SunReflectionPerturbance: 0.707
     - _SunReflectionSharp: 0
-    - _SunReflectionSize: 0.914
-    - _SunReflectionStrength: 10
+    - _SunReflectionSize: 0.4
+    - _SunReflectionStrength: 1
     - _Surface: 0
     - _TEXTURE_INTERSECTIONOn: 1
     - _Texture_IntersectionOn: 0
@@ -321,7 +321,7 @@ Material:
     - _ZClip: 1
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.04, g: 0.26, b: 0.3, a: 0.96}
+    - _BaseColor: {r: 0.03, g: 0.26, b: 0.34, a: 0.97}
     - _Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     - _DepthMapBounds: {r: -402.3, g: -459.43, b: 0.0012693577, a: 0}
     - _Direction: {r: 1, g: 1, b: 0, a: 0}
@@ -335,7 +335,7 @@ Material:
     - _IntersectionColor: {r: 1, g: 1, b: 1, a: 1}
     - _NormalTiling: {r: 0.01, g: 0.01, b: 0, a: 0}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShallowColor: {r: 0.3, g: 0.9, b: 0.8, a: 0}
+    - _ShallowColor: {r: 0.16, g: 0.58, b: 0.6, a: 0.72}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
     - _WaterColor: {r: 0.21176466, g: 0.6745098, b: 1, a: 1}
     - _WaterShallowColor: {r: 0, g: 0.9394503, b: 1, a: 1}

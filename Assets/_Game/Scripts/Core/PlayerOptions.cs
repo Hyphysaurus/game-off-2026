@@ -94,7 +94,7 @@ namespace ShiftJam
         public static bool Fullscreen
         {
             get => Screen.fullScreen;
-            set => Screen.fullScreen = value;
+            set => ScreenFit.Set(value);   // D-0559: at the display's own size, not the window's
         }
 
         /// <summary>A hidden run (the smoke test, or any batch run of a check) makes no sound. 18 Nov: the checks muted

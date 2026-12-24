@@ -142,7 +142,24 @@ namespace ShiftJam
             if (_orbs == null) return;
             if (_charge == null) { _orbs.Root.gameObject.SetActive(false); return; }
             ShiftMomentsSettings ms = ShiftMomentsSettings.Load();
+            if (_orbs.Now(ShiftNow())) LayZelda();
             _orbs.Show(_charge.Charges, ShiftMoments.Danger, ms.warnColour, ms.warnFlashes, ShiftMoments.Realizing, ms.realizeKeys, dt, _hs);
+        }
+
+        private int _nowOf = -1;
+        private string _now = "";
+
+        /// <summary>What the Shift key does now, for the status panel (D-0570): "F  GROW", "RB  SHRINK"; "" while it does nothing (no
+        /// charge, a flat hallway, online). The words: ShiftSettings > Grow Tag, Shrink Tag.</summary>
+        private string ShiftNow()
+        {
+            ShiftSettings s = _charge.Settings;
+            if (s == null || !_charge.Ready) return "";
+            int of = (_charge.Size == ShiftSize.Toy ? 0 : 1) + (DrivingHud.UsingPad() ? 2 : 0);
+            if (of == _nowOf) return _now;
+            _nowOf = of;
+            string tag = of % 2 == 0 ? s.growTag : s.shrinkTag;
+            return _now = string.IsNullOrWhiteSpace(tag) ? "" : (of >= 2 ? "RB  " : "F  ") + tag;
         }
 
         private void OnDestroy()

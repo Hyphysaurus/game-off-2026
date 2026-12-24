@@ -26,14 +26,39 @@ MonoBehaviour:
   climbQuickness: 3.5
   size: 3
   ringReach: 8.2
+  dart: {fileID: 5713214129242039125, guid: afbb0a2c301f7cd49bdd36580013ba56, type: 3}
+  dartsPerSecond: 12
+  dartDamage: 8
+  dartKnock: 5
+  dartSize: 1.4
+  dartSpeed: 2.4
+  spread: 1.6
+  missile: {fileID: 1598468873112339265, guid: deecd64a12f670548be34b8bc5fa7797, type: 3}
+  missileReload: 1.4
+  missileSize: 1.7
+  missileSpeed: 1.6
+  helpAngle: 24
+  helpReach: 120
+  hull: 6
+  hardBump: 18
+  shoot:
+    clip: {fileID: 8300000, guid: 5eabf462fb254281a1e8a28e0bd40466, type: 3}
+    volume: 0.35
+    pitchSpread: 0.08
+  launch:
+    clip: {fileID: 8300000, guid: fec9d8664e3349848bb60c8607f3c8fd, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
   behind: 23
   above: 9
   fieldOfView: 62
   prompt: Fly the helicopter
   title: 'Rings: {0} of {1}'
+  hullWords: '   Hull: {0}'
   keys: '<color=#8FE3FF>W/S</color> fly  <color=#8FE3FF>A/D</color> turn  <color=#8FE3FF>hold
-    Space</color> climb  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick,
-    A, B)</color>'
+    Space</color> climb  <color=#8FE3FF>F/click</color> darts  <color=#8FE3FF>Q</color>
+    missile  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, RT,
+    X, B)</color>'
   over: 'All the rings in {0:0.0} seconds. Best: {1}'
   starHint: All the rings in {0:0.0} seconds. {1:0} wins a star.
   againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 

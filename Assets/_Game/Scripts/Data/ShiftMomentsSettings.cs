@@ -64,6 +64,23 @@ namespace ShiftJam
         [Tooltip("The keys shown beside the orb while it pulses, as the HUD's prompts write them (\"F/RB\": the F key's glyph and the pad's RB). Empty = the orb pulses alone.")]
         public string realizeKeys = "F/RB";
 
+        [Header("Airborne after a shift (D-0571, his \"strong visual toast ... suddenly airborne\")")]
+        [Tooltip("OFF SWITCH: the big AIRBORNE! card, its streaks and its slow motion.")]
+        public bool airborneOn = true;
+        [Tooltip("PLACEHOLDER words, his to rewrite.")] public string airborneTitle = "Airborne!";
+        [Tooltip("Once something opens (the parachute, the plane, a line).")] public string airborneSaved = "Saved!";
+        [Tooltip("While Jump is still held from the jump before.")] public string airborneAgain = "Let go, press again";
+        [Tooltip("Under Saved, while the parachute or the plane is open: the stick steers it.")] public string airborneSteer = "Steer";
+        [Tooltip("The least drop under a toy for it to show, own units (the toy is 1.8 tall and breaks after a fall of 12 to 14).")]
+        public float airborneToyDrop = 5f;
+        [Tooltip("The same under a kid, own units (1.8 tall; a kid never breaks: letters only).")]
+        public float airborneKidDrop = 1.1f;
+        [Range(0.1f, 1f), Tooltip("How slow the world goes, for a toy. 1 = no slow motion. Never online.")]
+        public float airborneSlow = 0.3f;
+        [Tooltip("...for this many seconds, then back to speed in a quarter of one.")]
+        public float airborneSlowSeconds = 0.55f;
+        [Tooltip("With the letters.")] public CourseSounds.Cue airborneSound;
+
         private static ShiftMomentsSettings _loaded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

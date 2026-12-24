@@ -29,7 +29,11 @@ namespace ShiftJam
         private Vector3 _home;
         private Quaternion _homeTurn, _lean = Quaternion.identity;
         private bool _finished;
-        private float _bumpAt;
+        private float _bumpAt, _dartAt, _missileAt, _lookAt, _againAt;
+        private int _hull; private bool _left;
+        private ToyWreck _wreck;
+        private Damageable _mark;
+        private static readonly Collider[] Near = new Collider[256];
 
         private bool Playable => _s.on && rings.Length > 0 && (!NetSession.InParty || _s.online);
 
@@ -75,12 +79,14 @@ namespace ShiftJam
             if (!session.Active || _run == null) return;
             MiniGameInput k = session.Read;
             if (k.Back) { session.End(); return; }
+            if (_againAt > 0f) { if (Time.time >= _againAt) { _againAt = 0f; body.gameObject.SetActive(true); Begin(); } return; }
             if (_finished) { Spin(0.3f); if (k.Confirm) Begin(); return; }
             int was = _run.Next;
             _run.Tick(Time.deltaTime, k.Stick, k.ConfirmHeld);
             Pose(k.Stick); Spin(1f); Sound(0.8f + 0.35f * Mathf.Clamp01(_run.Speed.magnitude / _s.speed));
             _hud.Seconds(Mathf.FloorToInt(_run.Seconds), "{0}");
-            if (_run.Bump > 0f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.2f; _voice.At(body).Bad(_s.bump, Mathf.Clamp01(_run.Bump / 25f)); }
+            if (_run.Bump > 0f && Time.time > _bumpAt) { _bumpAt = Time.time + 0.2f; _voice.At(body).Bad(_s.bump, Mathf.Clamp01(_run.Bump / 25f)); if (_s.hull > 0 && _run.Bump >= _s.hardBump) { _hull--; Title(); if (_hull <= 0) { Crash(); return; } } }
+            Guns(k);
             if (_run.Next == was) return;
             _voice.At(body).Good(_s.ring, 1f, 1f + 0.05f * _run.Next);
             Transform gone = rings[was];
@@ -90,13 +96,58 @@ namespace ShiftJam
 
         private void Begin()
         {
-            _finished = false; _lean = Quaternion.identity;
+            _finished = false; _lean = Quaternion.identity; _hull = _s.hull; _againAt = 0f; _mark = null; if (_wreck == null) _wreck = body.GetComponent<ToyWreck>(); if (_wreck != null) _wreck.Playing(true);
             var at = new Vector3[rings.Length]; var way = new Vector3[rings.Length];
             for (int i = 0; i < rings.Length; i++) { rings[i].DOKill(true); rings[i].localScale = Vector3.one; at[i] = rings[i].position; way[i] = rings[i].forward; }
             _run = new FlightRun(_s, _home, _homeTurn.eulerAngles.y, at, way, Room(_s.size, session.User.transform));
             Light(); Title();
         }
-        private void Title() => _hud.Show(string.Format(_s.title, _run.Next, rings.Length), _s.keys);
+        private void Title() => _hud.Show(string.Format(_s.title, _run.Next, rings.Length) + (_s.hull > 0 ? string.Format(_s.hullWords, Mathf.Max(0, _hull)) : ""), _s.keys);
+
+        /// <summary>D-0557: too many hard bumps: it flies to pieces, and a new one stands on the pad a moment later.</summary>
+        private void Crash()
+        {
+            Sound(0f); _voice.At(body).Bad(_s.bump, 1f, 0.7f); session.Feel(1.08f, 0.6f, 0.3f);
+            ToyPopSettings pop = ToyPopSettings.Load(); if (pop != null) ToyPop.Shatter(body, body.position, _run.Speed * 0.5f + Vector3.up * 5f, _s.size * 2f, pop);
+            body.gameObject.SetActive(false); _againAt = Time.time + 1.3f; PlayLog.Tell("helicopter: broke");
+        }
+
+        /// <summary>D-0557: the miniguns and the missiles. They fire where the nose points, helped onto what can be hit near there.</summary>
+        private void Guns(in MiniGameInput k)
+        {
+            bool darts = _s.dart != null && k.FireHeld && Time.time >= _dartAt, missile = _s.missile != null && k.Alt && Time.time >= _missileAt; if (!darts && !missile) return;
+            Quaternion turn = Quaternion.Euler(0f, _run.Heading, 0f); Vector3 nose = turn * new Vector3(0f, -0.12f, 1f).normalized;
+            if (Time.time >= _lookAt) { _lookAt = Time.time + 0.15f; _mark = Target(nose); }
+            Vector3 Way(Vector3 from) => _mark != null && !_mark.Dead ? (Middle(_mark) - from).normalized : nose;
+            if (darts)
+            {
+                _dartAt = Time.time + 1f / _s.dartsPerSecond; _left = !_left; Vector3 from = _run.At + turn * new Vector3(_left ? -1.7f : 1.7f, -0.8f, _s.size + 0.6f);
+                Projectile.Fire(_s.dart, from, Quaternion.Euler(Random.Range(-_s.spread, _s.spread), Random.Range(-_s.spread, _s.spread), 0f) * Way(from), _s.dartDamage, _s.dartKnock, _s.dartSize, session.User.transform, body, _s.dartSpeed, true);
+                _voice.At(body).Play(_s.shoot);
+            }
+            if (missile)
+            {
+                _missileAt = Time.time + _s.missileReload; Vector3 from = _run.At + turn * new Vector3(0f, -1.6f, _s.size + 0.6f);
+                Projectile.Fire(_s.missile, from, Way(from), 0f, 0f, _s.missileSize, session.User.transform, body, _s.missileSpeed, true);
+                _voice.At(body).Play(_s.launch); session.Feel(1.02f, 0.15f, 0.12f);
+            }
+        }
+
+        private static Vector3 Middle(Damageable d) { var c = d.GetComponentInChildren<Collider>(); return c != null ? c.bounds.center : d.transform.position; }
+
+        /// <summary>What can be hit nearest to the nose's line, in plain sight; never a player.</summary>
+        private Damageable Target(Vector3 nose)
+        {
+            int n = Physics.OverlapSphereNonAlloc(_run.At + nose * (_s.helpReach * 0.5f), _s.helpReach * 0.5f, Near, ~0, QueryTriggerInteraction.Ignore); Damageable best = null; float least = _s.helpAngle;
+            for (int i = 0; i < n; i++)
+            {
+                Damageable d = Damageable.Find(Near[i]); if (d == null || d.Dead || d.transform.IsChildOf(body) || d.GetComponent<PlayerMotor>() != null) continue;
+                Vector3 to = Near[i].bounds.center - _run.At; float off = Vector3.Angle(nose, to); if (off >= least) continue;
+                if (Physics.Raycast(_run.At, to.normalized, out RaycastHit hit, to.magnitude, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && Damageable.Find(hit.collider) != d) continue;
+                least = off; best = d;
+            }
+            return best;
+        }
 
         /// <summary>The next ring bright, the one after it faint, the rest not there yet.</summary>
         private void Light()
@@ -157,9 +208,9 @@ namespace ShiftJam
 
         private void Stop()
         {
-            _hud.Hide(); Sound(0f); _run = null; _finished = false;
+            bool flown = _run != null; _hud.Hide(); Sound(0f); _run = null; _finished = false; _againAt = 0f; _mark = null;
             foreach (Transform r in rings) if (r != null) { r.DOKill(); r.localScale = Vector3.one; r.gameObject.SetActive(false); }
-            if (body != null) body.SetPositionAndRotation(_home, _homeTurn);
+            if (body != null) { body.SetPositionAndRotation(_home, _homeTurn); if (flown) { body.gameObject.SetActive(true); if (_wreck != null) _wreck.Playing(false); } }
         }
     }
 }

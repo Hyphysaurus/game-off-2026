@@ -428,7 +428,7 @@ namespace ShiftJam
             var probe = Label(_root, "Probe", text, CardLetters, Ink, true);
             probe.characterSpacing = CardSpacing;
             probe.textWrappingMode = TextWrappingModes.NoWrap;
-            Vector2 size = probe.GetPreferredValues(text, CardWidest, 0f);
+            Vector2 size = CardSize(probe, text, out bool wraps);
             Destroy(probe.gameObject);
             float w = Mathf.Min(size.x, CardWidest) + CardPadX * 2f, h = size.y + CardPadY * 2f;
 
@@ -439,7 +439,8 @@ namespace ShiftJam
             HudShapes.RoundedImage(Rect("Fill", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(-CardOutline * 2f, -CardOutline * 2f)), fill, CardRound - CardOutline);
             var words = Label(rt, "Words", text, CardLetters, Ink, true);
             words.characterSpacing = CardSpacing;
-            words.textWrappingMode = TextWrappingModes.NoWrap;
+            words.textWrappingMode = wraps ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+            if (wraps) words.margin = new Vector4(CardPadX * 0.9f, 0f, CardPadX * 0.9f, 0f);
             words.alignment = TextAlignmentOptions.Center;
             Stretch(words.rectTransform);
             TextFx.Set(TextFx.On(words), words, TextFx.Bounced(text));
@@ -450,6 +451,14 @@ namespace ShiftJam
             rt.localRotation = Quaternion.Euler(0f, 0f, CardTilt);
         }
 
+        /// <summary>The room the words need, no wider than Card Widest: a longer line wraps and the card grows taller (D-0554, his note
+        /// on PAINT IT BACK: the line ran out of the card on both sides).</summary>
+        private static Vector2 CardSize(TMP_Text probe, string text, out bool wraps)
+        {
+            Vector2 size = probe.GetPreferredValues(text, 100000f, 0f); wraps = size.x > CardWidest; if (!wraps) return size;
+            probe.textWrappingMode = TextWrappingModes.Normal; size = probe.GetPreferredValues(text, CardWidest, 0f); size.x = CardWidest; return size;
+        }
+
         /// <summary>The pixel big card (D-0243): the moment's colour in an ink pixel frame, the words in big bold pixel letters
         /// (96: twelve screen pixels to a font pixel), not tilted.</summary>
         private void AddCardPixel(string text, Color fill)
@@ -458,7 +467,7 @@ namespace ShiftJam
             bool blocks = BlockLetters.ForBigCard;
             var probeRt = Rect("Probe", _root, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             var probe = blocks ? BlockLetters.Text(probeRt, CardBlockPixels, TextAlignmentOptions.Center) : PixelKit.Text(probeRt, (int)CardLetters, Ink, true, TextAlignmentOptions.Center);
-            Vector2 size = probe.GetPreferredValues(text, CardWidest, 0f);
+            Vector2 size = CardSize(probe, text, out bool wraps);
             Destroy(probeRt.gameObject);
             float w = Mathf.Ceil(Mathf.Min(size.x, CardWidest)) + PixCardPadX * 2f, h = Mathf.Ceil(size.y) + PixCardPadY * 2f;
 
@@ -467,6 +476,7 @@ namespace ShiftJam
             PixelKit.Panel(Rect("Frame", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero), PixelKit.Ink, fill);
             var wordsRt = Rect("Words", rt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var words = blocks ? BlockLetters.Text(wordsRt, CardBlockPixels, TextAlignmentOptions.Center) : PixelKit.Text(wordsRt, (int)CardLetters, Ink, true, TextAlignmentOptions.Center);
+            if (wraps) { words.textWrappingMode = TextWrappingModes.Normal; words.margin = new Vector4(PixCardPadX * 0.9f, 0f, PixCardPadX * 0.9f, 0f); }
             TextFx.Set(TextFx.On(words), words, TextFx.Bounced(text));
 
             float now = Time.unscaledTime;

@@ -12,9 +12,10 @@ namespace ShiftJam
         [Header("Floors, at height 0")]
         public Rect hall = Rect.MinMaxRect(135f, 62f, 340f, 124f);
         [Tooltip("From the hall to the playroom's door, over the lower half of the stairs.")] public Rect bridge = Rect.MinMaxRect(285f, 28f, 416f, 62f);
-        [Tooltip("The bridge is whole up to here; past it only a doorstep this deep is left, so a life-size head passes on the stairs.")] public float bridgeEnd = 398.5f, doorstep = 8f;
+        [Tooltip("The bridge is whole up to here; past it only a doorstep this deep is left, so a life-size head passes on the stairs.")] public float bridgeEnd = 398.5f, doorstep = 6.5f;
         public Rect games = Rect.MinMaxRect(135f, -119f, 279.4f, 60f);
-        [Tooltip("The rooms' ceiling, and the low one over the stairs' turn (under the playroom window's sill).")] public float tall = 96f, low = 36f;
+        [Tooltip("The rooms' ceiling. D-0567, his \"still feels a bit cramped upstairs\": it was 96, and 36 over the stairs' turn; the stairs, the hall and the gallery are one open room now.")] public float tall = 120f;
+        [Tooltip("The gallery (D-0567): the hall's floor goes on along the windows, past the steps, to over the landing.")] public Rect gallery = Rect.MinMaxRect(340f, 92f, 456f, 124f);
 
         [Header("The turn on the stairs")]
         [Tooltip("The old step one turns off at: its number and so the landing's height.")] public int turnStep = 18;
@@ -23,20 +24,23 @@ namespace ShiftJam
         [Tooltip("It ends before the playroom window (x 458), so the glide out of that stays free.")] public Rect landing = Rect.MinMaxRect(420f, 65f, 456f, 92f);
         public int steps = 8; public float run = 10f;
         [Tooltip("Steps and landing hang under the veranda's ceiling from here on.")] public float hangsFrom = 388f;
-        public float rail = 20f;
+        [Tooltip("The stairwell beside the playroom's door (D-0565): a railing this long from the steps' own, then a board this high round the doorstep. A toy jumps 2; a life-size body steps over 10.")] public float wellWall = 8f, wellBoard = 3f;
+        [Tooltip("The hall's rug: x and z of its middle.")] public Vector2 rug = new Vector2(240f, 105f);
 
         [Header("Doors: where they open, and how high")]
         public Vector2 bedroomDoor = new Vector2(78f, 117f), playroomDoor = new Vector2(383f, 415f), arch = new Vector2(184f, 232f);
-        public float bedroomHigh = 90f, playroomHigh = 84f, archHigh = 86f;
+        [Tooltip("The wide way from the games room into the playroom (D-0567): z, in the wall between them.")] public Vector2 wideArch = new Vector2(-92f, -44f);
+        public float bedroomHigh = 90f, playroomHigh = 84f, archHigh = 100f, wideHigh = 100f;
 
         [Header("What it changes in the house")]
         public string bedroomWall = "Environment/Zones/R1_Bedroom/Furniture/Wall_East_97.5";
-        public string playroomWalls = "Environment/Zones/R3_Playroom", playroomWall = "Wall_N";
-        public string downstairs = "Environment/Zones/Downstairs", ceiling = "Shell/Ceiling_5_5", northWall = "Shell/Wall_North_6", stairs = "Dressing/Stairs", track = "StairwayRun (D-0265)/Track";
+        public string playroomWalls = "Environment/Zones/R3_Playroom", playroomWall = "Wall_N", playroomWest = "Wall_W";
+        [Tooltip("What stood in the wide arch: the playroom's bookshelf with all that is on it, along the south wall now (the x of its middle).")] public string shelf = "Shelf"; public float shelfX = 425f;
+        public string downstairs = "Environment/Zones/Downstairs", ceiling = "Shell/Ceiling_5_5", northWall = "Shell/Wall_North_6", northWallWest = "Shell/Wall_North_5", stairs = "Dressing/Stairs", track = "StairwayRun (D-0265)/Track";
         public string porch = "Environment/Zones/R0_Outside/Grounds (D-0280)/Porch 2 (Veranda)/Roof/Top", porchUnder = "Environment/Zones/R0_Outside/Grounds (D-0280)/Porch 2 (Veranda)/Roof/Underside";
         public string deskSign = "Environment/Zones/R3_Playroom/ZoneSigns/Zone_Desk"; public float deskSignX = 365f;
         public string poster = "Environment/Zones/R3_Playroom/Poster_10"; public float posterX = 436f;
-        [Tooltip("The desk fan and its trampoline stand this far north, out of the door's way.")] public string[] fan = { "Environment/Zones/R3_Playroom/GlideBoosters/DeskFan", "Trampolines (D-0392)/Trampoline to DeskFan" }; public float fanZ = -13f;
+        [Tooltip("The desk fan and its trampoline stand this far north, out of the door's way.")] public string[] fan = { "Environment/Zones/R3_Playroom/GlideBoosters/DeskFan", "Trampolines (D-0392)/Trampoline to DeskFan" }; public float fanZ = -17f;
     }
 }
 #endif

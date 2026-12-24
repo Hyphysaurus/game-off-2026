@@ -22,7 +22,9 @@ namespace ShiftJam
     [DefaultExecutionOrder(5)]   // after the motor (0) has moved the player this frame, before the animator poses it
     public sealed class RopeBody : MonoBehaviour
     {
-        private RopeRider _rider;
+        private IHangs _rider;             // what holds the body now, or held it last
+        private RopeRider _ropes;
+        private Grapple _hook;             // D-0572: the grappling hook's line
         private PlayerBody _body;
         private RopeSettings _s;
         private Transform _model;
@@ -38,7 +40,7 @@ namespace ShiftJam
 
         private void Awake()
         {
-            _rider = GetComponent<RopeRider>();
+            _ropes = GetComponent<RopeRider>(); _rider = _ropes;
             TryGetComponent(out _body);
             _s = RopeSettings.Load();
         }
@@ -47,6 +49,8 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (_hook == null) TryGetComponent(out _hook);   // the Shifter adds it in its Awake
+            if (_rider == null || !_rider.Riding) _rider = _hook != null && _hook.Riding ? _hook : (IHangs)_ropes;
             if (_rider == null || !_rider.isActiveAndEnabled) { Release(); return; }
             float dt = Time.deltaTime;
             if (dt <= 0f) return;

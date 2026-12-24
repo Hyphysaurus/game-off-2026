@@ -13,19 +13,10 @@ MonoBehaviour:
   m_Name: ShiftMoments
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ShiftMomentsSettings
   firstShiftOn: 1
-  firstShiftLine: Did I just... transform?!
-  firstShiftWobble: transform
   firstShiftLine2: Is this... my childhood bedroom? I must be dreaming...
   firstShiftWobble2: dreaming
-  firstShiftLine3: Monsters under the bed... just like that movie I fell asleep to.
-    Shrinking kids, portals...
-  firstShiftWobble3: portals
   afterSnatchGap: 3
-  firstShiftGap: 3.2
   firstShiftDelay: 2.5
-  realizeDelay: 2
-  realizeAfterLine: 3
-  realizePulse: 8
   warnOn: 1
   warnColour: {r: 1, g: 0.22, b: 0.3, a: 1}
   warnFlashes: 4
@@ -38,3 +29,20 @@ MonoBehaviour:
   bedLine: I'm way too big to fit under there. I need to shift back down.
   bedLineWobble: shift
   bedHintRadius: 45
+  realizeOn: 1
+  realizeDelay: 2
+  realizeAfterLine: 3
+  realizePulse: 8
+  realizeKeys: F/RB
+  airborneOn: 1
+  airborneTitle: Airborne!
+  airborneSaved: Saved!
+  airborneAgain: Let go, press again
+  airborneToyDrop: 5
+  airborneKidDrop: 1.1
+  airborneSlow: 0.3
+  airborneSlowSeconds: 0.55
+  airborneSound:
+    clip: {fileID: 8300000, guid: 7e492ad07b6d548eea10ccbd1962e88f, type: 3}
+    volume: 0.45
+    pitchSpread: 0

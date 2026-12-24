@@ -27,6 +27,9 @@ namespace ShiftJam
         [SerializeField, Min(0.01f), Tooltip("Seconds to fade out as the camera goes in, and back as it leaves.")] private float fade = 0.35f;
         [SerializeField, Range(1, 31), Tooltip("The rendering layer bit the shade works on (the maker names it 'Cave Shade').")] private int shadeLayer = 1;
 
+        [SerializeField, Tooltip("D-0552: the nest whose night-lights thin the shade as they are lit. Empty: the nearest one.")] private MonsterNest nest;
+        [SerializeField, Range(0f, 1f), Tooltip("D-0552: how black it still is with every night-light lit, so their light shows from the room.")] private float litStrength = 0.08f;
+
         private DecalProjector _projector;
         private float _shade = -1f;
 
@@ -44,6 +47,7 @@ namespace ShiftJam
             _projector = GetComponent<DecalProjector>();
             _projector.renderingLayerMask = 1u << shadeLayer;
             Mark();
+            if (nest == null) nest = Nearest();
             _shade = Wanted();
             Show();
         }
@@ -56,7 +60,20 @@ namespace ShiftJam
             Show();
         }
 
-        private float Wanted() => cave != null && cave.Inside ? 0f : strength;
+        private float Wanted()
+        {
+            float lit = nest != null ? nest.LitShare : 0f;
+            if (cave != null) cave.ThinVeil(1f - lit);
+            return cave != null && cave.Inside ? 0f : Mathf.Lerp(strength, Mathf.Min(strength, litStrength), lit);
+        }
+
+        /// <summary>The nest under this bed (the yard's woods have one too).</summary>
+        private MonsterNest Nearest()
+        {
+            MonsterNest best = null; float near = 100f * 100f;
+            foreach (MonsterNest n in FindObjectsByType<MonsterNest>(FindObjectsSortMode.None)) { float d = (n.transform.position - transform.position).sqrMagnitude; if (d < near) { near = d; best = n; } }
+            return best;
+        }
 
         private void Show()
         {

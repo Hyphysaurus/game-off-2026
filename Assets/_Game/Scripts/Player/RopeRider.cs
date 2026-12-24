@@ -24,7 +24,7 @@ namespace ShiftJam
     [DefaultExecutionOrder(-5)]   // after the moves (-10) have said whether the body is free, before the motor (0) moves it
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
-    public sealed class RopeRider : MonoBehaviour, ICarryHands
+    public sealed class RopeRider : MonoBehaviour, ICarryHands, IHangs
     {
         private const float MaxSwingStep = 1f / 60f;   // the swing is worked out in slices no longer than this, so a stalled frame cannot swing it higher than it earned
         private const float FacingStick = 0.2f;        // the stick must be pushed this far before the body turns to it

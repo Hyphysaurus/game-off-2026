@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 701447eb422deb34babdfb2698c6aae6, type: 3}
+  m_Name: Grapple
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GrappleSettings
+  on: 1
+  reach: 56
+  nearest: 3.5
+  assistDegrees: 21
+  ledgeUp: 20
+  wallRise: 12
+  spotDegrees: 16
+  spotDegreesStanding: 12
+  glintMaterial: {fileID: 2100000, guid: c659f388383124d49a5722dcc9fe57f2, type: 2}
+  glintSize: 1.7
+  hookSpeed: 170
+  latchPause: 0.06
+  pullSpeed: 54
+  pullStart: 14
+  pullRamp: 0.2
+  easeIn: 4
+  hopSeconds: 0.3
+  hopRise: 1
+  snagSeconds: 0.28
+  swingRope: 21
+  swingRopeLeast: 5
+  swingFloor: 2.5
+  swingReel: 24
+  swingReelMore: 0.9
+  swingGravity: 1.1
+  swingPush: 14
+  swingDamping: 0.1
+  swingAngle: 82
+  swingMost: 40
+  wallBounce: 0.35
+  letGoCarry: 0.8
+  letGoHop: 9
+  swingHop: 8
+  vaultNear: 6
+  vaultUp: 15
+  vaultAhead: 7
+  flingSteer: 10
+  flingDrag: 0.12
+  coastGravity: 0.35
+  device: {fileID: 919132149155446097, guid: d82f61c60b4d71241b7d5807a7ea829d, type: 3}
+  hook: {fileID: 919132149155446097, guid: d12ad329b7a02ba448ce06c71b1e4301, type: 3}
+  modelEuler: {x: 0, y: 180, z: 0}
+  deviceSize: 1.1
+  hookSize: 1.25
+  ropeMaterial: {fileID: 2100000, guid: e03dea611cfc87c41a82a0a3c2d73add, type: 2}
+  sparkMaterial: {fileID: 2100000, guid: 69d0d83b2d281874a9d6fef8e9fa48f3, type: 2}
+  ropeColour: {r: 0.86, g: 0.7, b: 0.45, a: 1}
+  ropeWidth: {x: 0.1, y: 0.07}
+  ropeTwists: 3
+  ropeSlack: 0.9
+  snapFlash: 2.4
+  snapKink: 0.4
+  snapSeconds: 0.22
+  crankSpin: 900
+  viewWiden: 11
+  shakeFire: 0.12
+  shakeBite: 0.3
+  shakeThud: 0.22
+  fireCrack: {fileID: 8300000, guid: f16f298f4dd95b94b9256b4f6d53a79e, type: 3}
+  fireWhoosh:
+  - {fileID: 8300000, guid: cb26b63a975ed124fa347c9b9c18dd96, type: 3}
+  - {fileID: 8300000, guid: 8420c57f41dbb2143bc020e23766eac6, type: 3}
+  - {fileID: 8300000, guid: 49e531030c75bc44194285c22e35dfdd, type: 3}
+  - {fileID: 8300000, guid: b2725f29f03b2ec459da2abf1baf71e2, type: 3}
+  bite:
+  - {fileID: 8300000, guid: 74d5b017ae4ad044cb15d90fc5221ab6, type: 3}
+  - {fileID: 8300000, guid: 70e7bcdb2f32e9a4096dd443d447f11f, type: 3}
+  - {fileID: 8300000, guid: 8802acb6066fc9c45a176b1140809216, type: 3}
+  - {fileID: 8300000, guid: 512f4d1dbd787bd43ad48fed200c1157, type: 3}
+  - {fileID: 8300000, guid: dc32836977271804b85cce6ca8e9091f, type: 3}
+  miss:
+  - {fileID: 8300000, guid: a1fd218f42570924eaaa8e64e61854d5, type: 3}
+  - {fileID: 8300000, guid: 82f93228b87147549947ef54ad3646ce, type: 3}
+  - {fileID: 8300000, guid: 52958e8c16630134ab1a148dfdc01c72, type: 3}
+  creak:
+  - {fileID: 8300000, guid: 4c56903e9c503e040bac0e6aed5546c5, type: 3}
+  - {fileID: 8300000, guid: fa447adff36f0fc43b969e6883ad3005, type: 3}
+  - {fileID: 8300000, guid: bf7aaa9f161f5944eaf1b9a0cbc0c8d2, type: 3}
+  thud:
+  - {fileID: 8300000, guid: 975407159c3a4444b85459db57d28ad7, type: 3}
+  - {fileID: 8300000, guid: f65d7599c27e4d440be30360bc6d0acf, type: 3}
+  - {fileID: 8300000, guid: 362db4ea39f07b84aaebf6041f3e7434, type: 3}
+  - {fileID: 8300000, guid: 8b720f87c7ef1fd4396dd23a6657603f, type: 3}
+  swingWhoosh:
+  - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+  - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+  - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
+  - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
+  twang: {fileID: 8300000, guid: b18abf48e729d2d4a85f89a5ea79f5f7, type: 3}
+  clack: {fileID: 8300000, guid: 69a17f76e5114f040a7f660bbd5c5300, type: 3}
+  vault: {fileID: 8300000, guid: f7c217662276bb646bbb109eee7d3c0d, type: 3}
+  winch: {fileID: 8300000, guid: 783ff41d9f767b94abea4bb29aca090d, type: 3}
+  wind: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
+  fireVolume: 0.4
+  whooshVolume: 0.4
+  biteVolume: 0.65
+  missVolume: 0.45
+  creakVolume: 0.3
+  thudVolume: 0.5
+  twangVolume: 0.4
+  clackVolume: 0.3
+  winchVolume: 0.3
+  windVolume: 0.4
+  prompt: Take the grappling hook
+  gotTitle: Got the grappling hook!
+  gotWords: In the air, <b>{0}</b> fires it where you look. Things that twinkle it
+    reaches from the ground too. <b>Jump</b> lets go.
+  hudWords: Hook

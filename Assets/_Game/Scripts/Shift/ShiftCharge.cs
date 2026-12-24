@@ -11,8 +11,9 @@ namespace ShiftJam
     /// The shift you carry (D-0045): the Shift action (F, pad RB) grows or shrinks you anywhere and spends a charge.
     /// Cores still shift you as before and also refill the charge (cores are batteries, D-0013); a fall reset or a loaded
     /// save refills it too, so nobody is ever stuck at the wrong size with none. The rules: on foot in Play, a short wait
-    /// after each shift, never inside a NoShiftZone, and growing needs room for a kid-size body ("No room to grow": the
-    /// charge is kept). Shrinking always fits. On the ground the feet stay put, as always. In the air (D-0094) the body
+    /// after each shift, never inside a NoShiftZone, and growing needs room for a kid-size body: beside a wall or a piece of
+    /// furniture the feet slide to the nearest clear spot as the body grows (D-0570); "No room to grow" (the charge is kept)
+    /// only when there is none near. Shrinking always fits. On the ground the feet stay put, as always. In the air (D-0094) the body
     /// changes size round its middle: the toy appears where the kid's chest was, the kid grows round the toy (and stands on
     /// the floor below if the floor is nearer than a kid's half height), and the speed carries over in proportion.
     /// ShiftSettings tunes the charges, wait and refills. A refused press says why on the HUD and plays the "refused"
@@ -125,14 +126,15 @@ namespace ShiftJam
             ShiftSize to = _shifter.Size == ShiftSize.Toy ? ShiftSize.Kid : ShiftSize.Toy;
             // On the ground (with the same short grace that once refused the air): the feet stay put, as always. In the air
             // the body changes round its middle (D-0094).
-            bool inAir = Time.time - _lastGrounded > GroundGrace;
+            bool inAir = Time.time - _lastGrounded > GroundGrace, round = inAir;
+            Vector3 slide = Vector3.zero;
             string refused =
                 settings != null && settings.HeldOnline ? settings.notOnlineWords   // D-0267: no shifting online yet
                 : to == ShiftSize.Kid && TeamMatch.Running ? TeamMatch.NoGrowing   // toy size only in a team match (D-0182)
                 : Charges <= 0 && !Free ? Empty
                 : NoShiftZone.Covering(transform.position) is { } zone ? zone.Message
                 : to == ShiftSize.Kid && ToySizedHere() ? (settings != null && !string.IsNullOrWhiteSpace(settings.noGrowWords) ? settings.noGrowWords : NoRoom)
-                : to == ShiftSize.Kid && !(inAir ? RoomToGrowInAir() : RoomToGrow()) ? NoRoom
+                : to == ShiftSize.Kid && !RoomFor(ref round, out slide) ? NoRoom
                 : null;
             if (refused != null)
             {
@@ -143,14 +145,22 @@ namespace ShiftJam
                 return;
             }
             if (!Free) Charges--;
-            _shifter.ShiftTo(to, inAir);
+            _shifter.ShiftTo(to, round, slide);
             Playtest.PlayLog.Tell("shift by F to " + to + " at " + transform.position);
             if (_hud != null) _hud.Refresh();
         }
 
+        /// <summary>D-0570: a core found no room for the kid: the same words the Shift key says, pointing to where there is some.</summary>
+        public void SayNoRoom() { if (_hud != null) _hud.ShowNotice(RefusalPointer.Point(NoRoom, transform.position, _shifter.Size)); }
+
+        /// <summary>A press would shift now, as far as the charge goes (the status panel's words, D-0570).</summary>
+        public bool Ready => (Charges > 0 || Free) && FlatZone.Current == null && (settings == null || !settings.HeldOnline);
+        public ShiftSettings Settings => settings;
+        public ShiftSize Size => _shifter != null ? _shifter.Size : ShiftSize.Toy;
+
         /// <summary>D-0366: a toy-sized place: a Flat Zone holds this player, or the room it stands in is on Shift Settings >
         /// No Grow Zones (the hallway). Growing there is refused; shrinking never is.</summary>
-        private bool ToySizedHere()
+        public bool ToySizedHere()
         {
             if (FlatZone.Current != null && FlatZone.Current.Holds(_shifter)) return true;
             if (settings == null || settings.noGrowZones == null || settings.noGrowZones.Length == 0 || !Objectives.Live) return false;
@@ -162,15 +172,70 @@ namespace ShiftJam
             return false;
         }
 
-        /// <summary>
-        /// Whether a kid-size body fits where the toy stands: the controller's capsule at kid scale, its bottom lifted half a
-        /// kid step so floor clutter a kid would step over does not count. Loose props (a moving Rigidbody) are pushed aside
-        /// by a growing kid, so they do not count either; walls, furniture, shelves and ceilings do.
-        /// </summary>
-        private bool RoomToGrow()
+        /// <summary>Room for the kid: in the air round the toy's middle (D-0094); else, and always from the ground, at the feet or the
+        /// nearest clear spot (D-0570). <paramref name="round"/> comes back false when the feet are what counts.</summary>
+        private bool RoomFor(ref bool round, out Vector3 slide)
         {
+            slide = Vector3.zero;
+            if (round && RoomToGrowInAir()) return true;
+            round = false;
+            return RoomNear(out slide);
+        }
+
+        /// <summary>Whether a kid-size body fits where the toy stands, or near: <paramref name="slide"/> is how far its feet go to get
+        /// there (<see cref="FindRoom"/>). Always true in a box that bursts. <paramref name="core"/>: the core it grows at, no obstacle.</summary>
+        public bool RoomNear(out Vector3 slide, Transform core = null)
+        {
+            slide = Vector3.zero;
+            if (_controller == null || BoxBurst.Holds(transform.position + Vector3.up * (_controller.center.y * _shifter.Scale))) return true;
             Vector3 feet = transform.position + Vector3.up * ((_controller.center.y - _controller.height * 0.5f) * _shifter.Scale);
-            return KidFits(feet, _controller, _shifter.ScaleOf(ShiftSize.Kid), transform);
+            float reach = settings != null ? settings.roomReach : 0f, drop = settings != null ? settings.roomDrop : 0f;
+            return FindRoom(feet, transform.eulerAngles.y, _controller, _shifter.Scale, _shifter.ScaleOf(ShiftSize.Kid), reach, drop, transform, out slide, core);
+        }
+
+        /// <summary>
+        /// D-0570 (the jam page: "growing is unclear", "stuck in the scenery"): the nearest spot to <paramref name="feet"/> where a
+        /// kid-size body fits: right there, else on rings round it out to <paramref name="reach"/>, the way the toy faces first. A spot
+        /// counts when the toy could go there in a straight line (its own body swept there: never through a wall) and has a floor no
+        /// more than <paramref name="drop"/> lower. False: none.
+        /// </summary>
+        public static bool FindRoom(Vector3 feet, float yaw, CharacterController body, float toy, float kid, float reach, float drop, Transform self, out Vector3 slide, Transform core = null)
+        {
+            slide = Vector3.zero;
+            if (KidFits(feet, body, kid, self)) return true;
+            const int rings = 6, ways = 16;
+            float r = body.radius * toy * 0.9f;
+            Vector3 low = feet + Vector3.up * (r + body.stepOffset * toy), high = feet + Vector3.up * Mathf.Max(r, body.height * toy - r);
+            if (high.y < low.y) high = low;
+            for (int ring = 1; ring <= rings; ring++)
+                for (int i = 0; i < ways; i++)
+                {
+                    float far = reach * ring / rings;
+                    if (far <= 0f) return false;
+                    Vector3 way = Quaternion.Euler(0f, yaw + (i + 1) / 2 * (360f / ways) * (i % 2 == 0 ? 1f : -1f), 0f) * Vector3.forward;
+                    Vector3 over = high + way * far;
+                    if (!Nearest(Physics.RaycastNonAlloc(over, Vector3.down, Below, high.y - feet.y + drop, ~0, QueryTriggerInteraction.Ignore), self, core, out RaycastHit floor)) continue;
+                    var spot = new Vector3(over.x, floor.point.y, over.z);
+                    if (!KidFits(spot, body, kid, self) || NoShiftZone.Covering(spot) != null) continue;
+                    if (Nearest(Physics.CapsuleCastNonAlloc(low, high, r, way, Below, far, ~0, QueryTriggerInteraction.Ignore), self, core, out _)) continue;   // something stands between
+                    slide = spot - feet;
+                    return true;
+                }
+            return false;
+        }
+
+        /// <summary>The nearest solid thing among the first <paramref name="n"/> of Below: not <paramref name="self"/>, the core, a loose prop or a hit shape.</summary>
+        private static bool Nearest(int n, Transform self, Transform core, out RaycastHit hit)
+        {
+            hit = default; bool any = false;
+            for (int i = 0; i < n; i++)
+            {
+                Collider c = Below[i].collider;
+                if ((self != null && c.transform.IsChildOf(self)) || (core != null && c.transform.IsChildOf(core))) continue;
+                if ((c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic) || HitShapes.IsShape(c)) continue;
+                if (!any || Below[i].distance < hit.distance) { hit = Below[i]; any = true; }
+            }
+            return any;
         }
 
         /// <summary>

@@ -23,12 +23,11 @@ namespace ShiftJam
             l.Cue(s, "knock", Sfx + "Toys/Wooden_Toy_Drop_v2.wav"); l.Cue(s, "fall", Sfx + "UI/Error_v2.wav"); l.Cue(s, "done", Sfx + "UI/UI_Confirm_v1.wav");
             l.Cue(s, "win", Sfx + "UI/Win_v1.wav"); l.Cue(s, "lose", Sfx + "UI/Defeat.wav");
             l.Star(s.star, "Marble maze", "Bedroom");
-            float wide = MazeRun.Across * s.cell, deep = MazeRun.Down * s.cell, floor = l.TopOf(Middle + Vector3.up * 40f, 60f);
-            l.Check(Mathf.Abs(floor) < 0.5f, $"the floor is under it (y {floor:F2})");
-            foreach (Collider c in Physics.OverlapBox(new Vector3(Middle.x, floor + 15.1f, Middle.z), new Vector3(wide * 0.5f + 3f, 15f, deep * 0.5f + 3f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+            float wide = MazeRun.Across * s.cell, deep = MazeRun.Down * s.cell; Vector3 place = l.Free(Middle, new Vector2(wide * 0.5f + 4.5f, deep * 0.5f + 4.5f), 30f, 90f); if (!l.Ok) { l.Finish(); return; } float floor = place.y;   // D-0552: MiniGamePlaces says where
+            foreach (Collider c in Physics.OverlapBox(new Vector3(place.x, floor + 15.1f, place.z), new Vector3(wide * 0.5f + 3f, 15f, deep * 0.5f + 3f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
                 l.Fail("in the way: " + c.name + " " + c.bounds);
             l.Check(Mathf.Sin(s.tilt * Mathf.Deg2Rad) * new Vector2(wide, deep).magnitude * 0.5f + 0.9f < High, "a tilted board stays off the floor");
-            l.Root.position = new Vector3(Middle.x, floor, Middle.z);
+            l.Root.position = place;
 
             Transform board = l.Child("Board", l.Root, l.Root.position + Vector3.up * High, Quaternion.identity);
             Transform block = Cube(l, "Block", board); if (block == null) { l.Finish(); return; }
@@ -41,9 +40,8 @@ namespace ShiftJam
             ball.transform.SetParent(board, false); ball.transform.localScale = Vector3.one * (s.marble * s.cell * 2f);
             ball.GetComponent<MeshRenderer>().sharedMaterial = Paint("MazeMarble", new Color(0.15f, 0.5f, 0.95f), 0.9f);
 
-            // one solid box for the toy: the board itself moves
-            Transform solid = l.Child("Solid", l.Root, l.Root.position + Vector3.up * (High + 1f) * 0.5f, Quaternion.identity);
-            solid.gameObject.AddComponent<BoxCollider>().size = new Vector3(wide, High + 1f, deep);
+            // solid for the toy: a slab where the board is (the board itself moves) and its foot. Under the board it walks, as it looks (D-0561)
+            Transform solid = l.Child("Solid", l.Root, l.Root.position, Quaternion.identity); Solids(solid, wide, deep);
             Transform view = l.Child("View", l.Root, board.position + new Vector3(0f, 47f, -27f), Quaternion.identity);
             view.rotation = Quaternion.LookRotation(board.position + Vector3.back * 1.5f - view.position);
             Transform spot = l.Child("Play", l.Root, l.Root.position, Quaternion.identity); spot.gameObject.layer = 2;
@@ -74,6 +72,13 @@ namespace ShiftJam
             board.localRotation = Quaternion.identity;
             foreach (GameObject o in shown) Object.DestroyImmediate(o);
             l.Finish();
+        }
+
+        internal static void Solids(Transform solid, float wide, float deep)
+        {
+            foreach (BoxCollider old in solid.GetComponents<BoxCollider>()) Object.DestroyImmediate(old); solid.localPosition = Vector3.zero;
+            var slab = solid.gameObject.AddComponent<BoxCollider>(); slab.center = Vector3.up * High; slab.size = new Vector3(wide, 2f, deep);
+            var foot = solid.gameObject.AddComponent<BoxCollider>(); foot.center = Vector3.up * (High * 0.5f); foot.size = new Vector3(7f, High, 7f);
         }
 
         private static void Check(MiniGameLanding l, MazeSettings s)

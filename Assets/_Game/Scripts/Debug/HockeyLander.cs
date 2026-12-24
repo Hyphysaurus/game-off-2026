@@ -9,6 +9,8 @@ namespace ShiftJam
     {
         private const string Pack = "Assets/_Imports/ithappy/Playroom/", Sfx = Pack + "Playroom_Sound_FX/", Art = "Assets/_Game/Art/MiniGames/";
         private const float High = 1.4f, Rim = 1.6f;
+        /// <summary>The way round it stands (D-0565): from the other side its seat looked past a leg of the blanket fort's chair.</summary>
+        internal const float Turn = 180f;
 
         [MenuItem("Shift Jam/Mini Games/Land Hockey (D-0435)")]
         public static void Land()
@@ -84,7 +86,7 @@ namespace ShiftJam
             puck.localPosition = new Vector3(3f, 0.45f, -4f); mine.localPosition = new Vector3(1f, 1.1f, -14f); its.localPosition = new Vector3(-2f, 1.1f, 16f);
             l.Picture("hockey_view", view.position, table.position + Vector3.back * 2.5f, s.fieldOfView);
             l.Picture("hockey_room", l.Root.position + new Vector3(36f, 20f, -40f), l.Root.position, 55f);
-            l.Finish();
+            l.Root.rotation = Quaternion.Euler(0f, Turn, 0f); l.Finish();
         }
     }
 }

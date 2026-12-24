@@ -26,6 +26,7 @@ namespace ShiftJam
         public string prompt = "Find the picture";
         public string title = "Picture {0} of {1}";
         public string keys = "The numbers say how many in a row are painted.  <color=#8FE3FF>WASD</color> or mouse  <color=#8FE3FF>E/Space/click</color> paint  <color=#8FE3FF>Q</color> cross out  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, Y, B)</color>";
+        [Tooltip("D-0554: shown on sitting down until the star is won. The first picture then has one row painted as an example.")] public string how = "A number is that many painted squares side by side, for its row or column. 3 1 is three, a gap, then one. The row marked 8 is done for you.";
         public string found = "{0}";
         public string nextKeys = "<color=#8FE3FF>E/Space</color> next picture  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
         public string all = "All {0} pictures.";

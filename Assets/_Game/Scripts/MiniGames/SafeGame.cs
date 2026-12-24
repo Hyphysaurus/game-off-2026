@@ -39,7 +39,7 @@ namespace ShiftJam
 
         private void Awake()
         {
-            _s = SafeSettings.Load(); _voice = new MiniGameVoice(gameObject, 0.2f);
+            _s = SafeSettings.Load(); _voice = new MiniGameVoice(gameObject, 0.2f); _voice.Cursor(mark);
             _rest = new Vector3[buttons.Length]; for (int i = 0; i < buttons.Length; i++) _rest[i] = buttons[i].localPosition;
             _doorShut = door.localRotation; _handleShut = handle.localRotation;
             mark.gameObject.SetActive(false);
@@ -91,14 +91,14 @@ namespace ShiftJam
             Transform b = buttons[button];
             b.DOKill(); b.localPosition = _rest[button];
             b.DOLocalMove(_rest[button] + Vector3.back * 0.14f, 0.06f).SetLoops(2, LoopType.Yoyo).SetLink(b.gameObject);   // in is the door's own -z
-            if (button == Clear) { _run.Clear(); _voice.Play(_s.press, 1f, 0.8f); }
+            if (button == Clear) { _run.Clear(); _voice.At(b).Play(_s.press, 1f, 0.8f); }
             else if (button == Enter)
             {
-                if (!_run.Enter()) { _voice.Play(_s.refused); return; }
+                if (!_run.Enter()) { _voice.At(b).Bad(_s.refused); return; }
                 if (_run.Over) { Finish(); return; }
-                _voice.Play(_s.tried); Title();
+                _voice.At(b).Play(_s.tried); Title();
             }
-            else _voice.Play(_run.Press(button == Zero ? 0 : button + 1) ? _s.press : _s.refused);
+            else _voice.At(b).Play(_run.Press(button == Zero ? 0 : button + 1) ? _s.press : _s.refused);
             Draw();
         }
 
@@ -131,7 +131,7 @@ namespace ShiftJam
         {
             Draw();
             mark.gameObject.SetActive(false);
-            if (_run.Open) { Swing(true); _voice.End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("safe", 11 - _run.Tries.Count); }
+            if (_run.Open) { Swing(true); _voice.At(handle).End(true, _s.win, _s.win); Objectives.AwardStar(_s.star); MiniGameScores.Keep("safe", 11 - _run.Tries.Count); }
             else _voice.End(false, _s.lose, _s.lose);
             _hud.Show(_run.Open ? _s.opened : string.Format(_s.shut, string.Join(" ", _run.Code)), _s.againKeys);
             PlayLog.Tell("safe: " + (_run.Open ? "opened in " + _run.Tries.Count : "not opened"));

@@ -17,6 +17,10 @@ namespace ShiftJam
         [Header("Words")]
         public string prompt = "Use the computer";
         public string discFound = "Disc found: {0}. Play it on the computer in the playroom.";
+        [Tooltip("Where a missing disc is (D-0569), shown when its line is chosen: at most 26 letters, the computer has no more room.")] public Clue[] clues = new Clue[0];
+
+        [System.Serializable] public struct Clue { [Tooltip("The game's id, as on its disc.")] public string game; public string words; }
+        public string ClueFor(string game) { foreach (Clue c in clues) if (c.game == game && !string.IsNullOrEmpty(c.words)) return c.words; return "W/S CHOOSE"; }
 
         [Header("Sounds")]
         public CourseSounds.Cue boot = new CourseSounds.Cue(null, 0.4f);

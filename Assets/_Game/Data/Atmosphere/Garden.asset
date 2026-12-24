@@ -19,10 +19,11 @@ MonoBehaviour:
   fogStart: 0
   fogEnd: 300
   ambientMode: 1
-  skyColor: {r: 0.63529414, g: 0.69411767, b: 0.73333335, a: 0}
-  equatorColor: {r: 0.2627451, g: 0.24013697, b: 0.23921569, a: 0}
-  groundColor: {r: 0.83490556, g: 0.9091981, b: 0.99999994, a: 0}
+  skyColor: {r: 0.64, g: 0.69, b: 0.73, a: 1}
+  equatorColor: {r: 0.56, g: 0.55, b: 0.54, a: 1}
+  groundColor: {r: 0.34, g: 0.36, b: 0.28, a: 1}
   ambientIntensity: 1
   skybox: {fileID: 0}
   reflectionIntensity: 0.2
+  grade: {fileID: 0}
   viewDistance: 6000

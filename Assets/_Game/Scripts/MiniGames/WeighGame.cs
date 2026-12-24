@@ -35,7 +35,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && balls.Length == WeighRun.Balls && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = WeighSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _row = new Vector3[balls.Length]; for (int i = 0; i < balls.Length; i++) _row[i] = balls[i].localPosition; _leftHome = left.localPosition; _rightHome = right.localPosition; pointer.gameObject.SetActive(false); }
+        private void Awake() { _s = WeighSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(pointer); _row = new Vector3[balls.Length]; for (int i = 0; i < balls.Length; i++) _row[i] = balls[i].localPosition; _leftHome = left.localPosition; _rightHome = right.localPosition; pointer.gameObject.SetActive(false); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -53,10 +53,10 @@ namespace ShiftJam
             if (k.Step.x != 0) _ball = (_ball + k.Step.x + balls.Length) % balls.Length;
             if (_run.Now == WeighRun.Phase.Weigh)
             {
-                if (k.Confirm && _run.Move(_ball)) { _wanted = 0f; _voice.Play(_s.put); }
-                else if (k.Alt && _run.CanWeigh) { string l = Names(-1), r = Names(1); int down = _run.Weigh(); _wanted = -down * tips; _seen.AppendFormat(down < 0 ? _s.leftDown : down > 0 ? _s.rightDown : _s.level, l, r); _voice.Play(_s.weigh); Title(); }
+                if (k.Confirm && _run.Move(_ball)) { _wanted = 0f; _voice.At(balls[_ball]).Play(_s.put); }
+                else if (k.Alt && _run.CanWeigh) { string l = Names(-1), r = Names(1); int down = _run.Weigh(); _wanted = -down * tips; _seen.AppendFormat(down < 0 ? _s.leftDown : down > 0 ? _s.rightDown : _s.level, l, r); _voice.At(beam).Play(_s.weigh); Title(); }
             }
-            else if (k.Confirm) { _run.Point(_ball); _voice.Play(_run.Right ? _s.good : _s.bad); _hud.Show(string.Format(_run.Right ? _s.right : _s.wrong, _run.Odd + 1), ""); }
+            else if (k.Confirm) { _run.Point(_ball); _voice.At(balls[_ball]).Judge(_run.Right, _s.good, _s.bad); _hud.Show(string.Format(_run.Right ? _s.right : _s.wrong, _run.Odd + 1), ""); }
         }
 
         private string Names(int side) { var b = new StringBuilder(); for (int i = 0; i < _run.Where.Length; i++) if (_run.Where[i] == side) b.Append(i + 1); return b.ToString(); }

@@ -19,96 +19,546 @@ MonoBehaviour:
   places:
   - game: Twin Tiles
     room: Games Room
-    wish: {x: 158, y: 0, z: -70}
-    within: 70
+    wish: {x: 161, y: 21.609798, z: -49.99997}
+    within: 0
     fair: 0
   - game: Shut The Box
     room: Games Room
-    wish: {x: 194, y: 0, z: -70}
-    within: 70
+    wish: {x: 146.99997, y: 25.787483, z: -9.999991}
+    within: 0
     fair: 0
   - game: Mirror Picture
     room: Games Room
-    wish: {x: 230, y: 0, z: -70}
-    within: 70
+    wish: {x: 267.9999, y: 26.000004, z: -106}
+    within: 0
     fair: 0
   - game: Ring Sorting
-    room: Games Room
-    wish: {x: 264, y: 0, z: -70}
-    within: 70
+    room: Study
+    wish: {x: 86, y: 27.380966, z: -215}
+    within: 0
     fair: 0
   - game: Gear Table
-    room: Games Room
-    wish: {x: 158, y: 0, z: -34}
-    within: 70
+    room: Tool Room
+    wish: {x: -57.99998, y: -125.92616, z: -312.9999}
+    within: 0
     fair: 0
   - game: Spot The Difference
     room: Games Room
-    wish: {x: 194, y: 0, z: -34}
-    within: 70
+    wish: {x: 303.00003, y: 25.940271, z: 105.99999}
+    within: 0
     fair: 0
   - game: Nine Mens Morris
     room: Games Room
-    wish: {x: 230, y: 0, z: -34}
-    within: 70
+    wish: {x: 190, y: 21.609798, z: -51.00001}
+    within: 0
     fair: 0
   - game: Dress Alike
-    room: Games Room
-    wish: {x: 150, y: 0, z: 2}
-    within: 70
+    room: Attic
+    wish: {x: 57.952057, y: 141.40283, z: -315.45206}
+    within: 0
     fair: 0
   - game: Sliding Picture
-    room: Games Room
-    wish: {x: 183, y: 0, z: 2}
-    within: 70
+    room: Attic
+    wish: {x: 16.794117, y: 115.99999, z: -305.32675}
+    within: 0
     fair: 0
   - game: Sum Run
     room: Games Room
-    wish: {x: 230, y: 0, z: 38}
-    within: 70
+    wish: {x: 238.10599, y: -0.000006015279, z: 5.830386}
+    within: 0
     fair: 0
   - game: Yarn
-    room: Games Room
-    wish: {x: 158, y: 0, z: 38}
-    within: 70
+    room: Attic
+    wish: {x: 231, y: 116.31156, z: -284.99997}
+    within: 0
     fair: 0
   - game: Guess The Word
     room: Games Room
-    wish: {x: 264, y: 0, z: 18}
-    within: 70
+    wish: {x: 264.4498, y: 38.69367, z: 30.063213}
+    within: 0
     fair: 0
   - game: Ring Toss
     room: Garden
-    wish: {x: 690, y: -160, z: 110}
-    within: 60
+    wish: {x: 736.19116, y: -160.30305, z: 109.097946}
+    within: 0
     fair: 1
   - game: Can Throw
     room: Garden
-    wish: {x: 735, y: -160, z: 110}
-    within: 60
+    wish: {x: 752.77954, y: -160.30305, z: 57.21725}
+    within: 0
     fair: 1
   - game: Bell Duel
     room: Garden
-    wish: {x: 780, y: -160, z: 110}
-    within: 60
+    wish: {x: 737.4977, y: -160.30305, z: 63.729927}
+    within: 0
     fair: 1
   - game: Tug Of War
     room: Garden
-    wish: {x: 825, y: -160, z: 110}
-    within: 60
+    wish: {x: 731.8563, y: -160.30305, z: 85.84367}
+    within: 0
     fair: 1
   - game: Sandwich Stand
     room: Garden
-    wish: {x: 690, y: -160, z: 196}
-    within: 60
+    wish: {x: 772.1195, y: -160.30305, z: 53.220875}
+    within: 0
     fair: 1
   - game: Waiter
     room: Garden
-    wish: {x: 735, y: -160, z: 196}
-    within: 60
+    wish: {x: 795.3053, y: -160.30305, z: 77.16333}
+    within: 0
     fair: 1
   - game: Balloon Bounce
     room: Garden
-    wish: {x: 780, y: -160, z: 196}
-    within: 60
+    wish: {x: 786.6725, y: -160.30305, z: 106.21516}
+    within: 0
     fair: 1
+  - game: Odd Ball
+    room: Study
+    wish: {x: 156.99995, y: 41.819347, z: -303.9999}
+    within: 0
+    fair: 0
+  - game: Push Your Luck
+    room: Study
+    wish: {x: 213.99997, y: 26.000004, z: -316.99997}
+    within: 0
+    fair: 0
+  - game: Reversi
+    room: Games Room
+    wish: {x: 240.00002, y: 0.7964476, z: 107.00006}
+    within: 0
+    fair: 0
+  - game: Pinball
+    room: Basement
+    wish: {x: 442.06122, y: -244, z: -195.99995}
+    within: 0
+    fair: 0
+  - game: Rail Puzzle
+    room: Attic
+    wish: {x: 146, y: 128.64215, z: -217.00002}
+    within: 0
+    fair: 0
+  - game: Dance Mat
+    room: Basement
+    wish: {x: 206.00002, y: -269.2, z: -59}
+    within: 0
+    fair: 0
+  - game: Ring Tower
+    room: Garden
+    wish: {x: 269.99997, y: -158.30305, z: 113.99999}
+    within: 0
+    fair: 0
+  - game: Domino Line
+    room: Garden
+    wish: {x: 341, y: -158.30305, z: 96.0001}
+    within: 0
+    fair: 0
+  - game: Goalkeeper
+    room: Garden
+    wish: {x: 970, y: -160.30305, z: -24}
+    within: 0
+    fair: 0
+  - game: Crane
+    room: Garden
+    wish: {x: 812, y: -160.19727, z: 19.999989}
+    within: 0
+    fair: 0
+  - game: Balloon Landing
+    room: Garden
+    wish: {x: 870.99976, y: -160.4639, z: -21.999994}
+    within: 0
+    fair: 0
+  - game: Marble Ring
+    room: Garden
+    wish: {x: 800.13434, y: -159.80946, z: -32.531403}
+    within: 0
+    fair: 0
+  - game: Marble Maze
+    room: Garden
+    wish: {x: 926.00006, y: -127.15378, z: 238.00008}
+    within: 0
+    fair: 0
+  - game: Catch the Rabbit
+    room: Garden
+    wish: {x: -196.88255, y: -160, z: 163.90916}
+    within: 0
+    fair: 0
+  - game: Parking Jam
+    room: Garage
+    wish: {x: -21.299994, y: -160.04999, z: -73.799965}
+    within: 0
+    fair: 0
+  - game: Car Jump
+    room: Garage
+    wish: {x: -31.999989, y: -160.04999, z: 50}
+    within: 0
+    fair: 0
+  - game: Cross The Traffic
+    room: Garage
+    wish: {x: -45.53306, y: -160.04999, z: -79.67935}
+    within: 0
+    fair: 0
+  - game: Hurdle Race
+    room: Garage
+    wish: {x: -121.499985, y: -160.04999, z: 119.02496}
+    within: 0
+    fair: 0
+  - game: Block Shower
+    room: Garage
+    wish: {x: -12.500001, y: -160.04999, z: 82}
+    within: 0
+    fair: 0
+  - game: Sliding Walls
+    room: Garage
+    wish: {x: 8, y: -159.94, z: 16}
+    within: 0
+    fair: 0
+  - game: Slot Race
+    room: Garage
+    wish: {x: -42.274597, y: -160.04999, z: 82.343895}
+    within: 0
+    fair: 0
+  - game: Cannon Forts
+    room: Garage
+    wish: {x: -73.81514, y: -160.04999, z: 82.999985}
+    within: 0
+    fair: 0
+  - game: Crumbling Floor
+    room: Garage
+    wish: {x: -112, y: -160.04999, z: -77.00001}
+    within: 0
+    fair: 0
+  - game: Bull Ring
+    room: Garden
+    wish: {x: 392.99997, y: -158.30305, z: 97.00001}
+    within: 0
+    fair: 0
+  - game: Box Pushing
+    room: Garage
+    wish: {x: -32.000004, y: -160.04999, z: -110.99997}
+    within: 0
+    fair: 0
+  - game: Skip Bar
+    room: Tool Room
+    wish: {x: -26.999998, y: -127.86623, z: -204}
+    within: 0
+    fair: 0
+  - game: Board Table
+    room: Study
+    wish: {x: -9.425927, y: 28.008629, z: -303.4619}
+    within: 0
+    fair: 0
+  - game: Drawing Pairs
+    room: Study
+    wish: {x: 109.000015, y: -0.0000077060995, z: -249.99998}
+    within: 0
+    fair: 0
+  - game: Jigsaw
+    room: Study
+    wish: {x: 205.99992, y: 0.34497774, z: -273.9999}
+    within: 0
+    fair: 0
+  - game: Four in a Row
+    room: Games Room
+    wish: {x: 147.20953, y: 25.787483, z: 25.915419}
+    within: 0
+    fair: 0
+  - game: Mancala
+    room: Games Room
+    wish: {x: 406, y: -0.000009043464, z: 109}
+    within: 0
+    fair: 0
+  - game: Toy Guard
+    room: Tool Room
+    wish: {x: -34.999985, y: -125.92616, z: -313.9999}
+    within: 0
+    fair: 0
+  - game: Chick Line
+    room: Garden
+    wish: {x: 476.00003, y: -158.30305, z: 99.00001}
+    within: 0
+    fair: 0
+  - game: Colour Call
+    room: Basement
+    wish: {x: 191.94601, y: -269.2, z: -74.23385}
+    within: 0
+    fair: 0
+  - game: Who Is It
+    room: Study
+    wish: {x: 212, y: 43.027233, z: -215.32498}
+    within: 0
+    fair: 0
+  - game: Code Safe
+    room: Study
+    wish: {x: 183.9859, y: -0.0000055405153, z: -308.6657}
+    within: 0
+    fair: 0
+  - game: Block Stack
+    room: Tool Room
+    wish: {x: -82.59999, y: -155.25, z: -203}
+    within: 0
+    fair: 0
+  - game: Matchstick Boxes
+    room: Tool Room
+    wish: {x: 8.000033, y: -132.29802, z: -193.5328}
+    within: 0
+    fair: 0
+  - game: Train
+    room: Attic
+    wish: {x: 178.4, y: 116, z: -292.5}
+    within: 0
+    fair: 0
+  - game: Tank Battle
+    room: Attic
+    wish: {x: -52, y: 115.99999, z: -288}
+    within: 0
+    fair: 0
+  - game: Helicopter
+    room: Downstairs
+    wish: {x: 293.66138, y: -160, z: -216.71841}
+    within: 0
+    fair: 0
+  - game: Statues
+    room: Attic
+    wish: {x: -51.000195, y: 115.99999, z: -236.99994}
+    within: 0
+    fair: 0
+  - game: Floor Golf
+    room: Basement
+    wish: {x: 220.20862, y: -272, z: -174.7666}
+    within: 0
+    fair: 0
+  - game: Shooting Gallery
+    room: Basement
+    wish: {x: 445.85, y: -272, z: -234.32544}
+    within: 0
+    fair: 0
+  - game: Puck Table
+    room: Basement
+    wish: {x: 373.9999, y: -250, z: -237.99998}
+    within: 0
+    fair: 0
+  - game: Spinning Tops
+    room: Basement
+    wish: {x: 376, y: -245.0973, z: -171.99998}
+    within: 0
+    fair: 0
+  - game: Darts
+    room: Basement
+    wish: {x: 443.65002, y: -238, z: -139.99998}
+    within: 0
+    fair: 0
+  - game: Pop-up Monsters
+    room: Basement
+    wish: {x: 391.5161, y: -272, z: -113.94058}
+    within: 0
+    fair: 0
+  - game: Bowling
+    room: Basement
+    wish: {x: 239.34993, y: -272, z: -8.999996}
+    within: 0
+    fair: 0
+  - game: Musical Chairs
+    room: Basement
+    wish: {x: 241, y: -269.2, z: -68}
+    within: 0
+    fair: 0
+  - game: Hot Potato
+    room: Basement
+    wish: {x: 121.99999, y: -255.15271, z: -111}
+    within: 0
+    fair: 0
+  - game: Sinking Blocks
+    room: Basement
+    wish: {x: 170.00002, y: -272, z: -150}
+    within: 0
+    fair: 0
+  - game: Floor Lights
+    room: Basement
+    wish: {x: 218.99998, y: -269.2, z: -84}
+    within: 0
+    fair: 0
+  - game: Keyboard Run
+    room: Study
+    wish: {x: 130, y: 41.819347, z: -295}
+    within: 0
+    fair: 0
+  - game: Shuffleboard
+    room: Basement
+    wish: {x: 80.999985, y: -243.49805, z: -240.00003}
+    within: 0
+    fair: 0
+  - game: Picture By Numbers
+    room: Bedroom
+    wish: {x: 33.999996, y: 0.00000024209612, z: -88.000015}
+    within: 0
+    fair: 0
+  - game: Colour Flood
+    room: Bedroom
+    wish: {x: 57.000008, y: 0.00000395409, z: -106.000015}
+    within: 0
+    fair: 0
+  - game: Light And Mirrors
+    room: Bedroom
+    wish: {x: -88, y: 0.0000015332243, z: 3.000002}
+    within: 0
+    fair: 0
+  - game: Cup Shuffle
+    room: Bedroom
+    wish: {x: -74.99999, y: 0.0000036313081, z: -50.000015}
+    within: 0
+    fair: 0
+  - game: Steady Hand
+    room: Bedroom
+    wish: {x: -38, y: -0.0000008876407, z: -74}
+    within: 0
+    fair: 0
+  - game: Set the Clock
+    room: Bedroom
+    wish: {x: 86.14343, y: -0.000001855987, z: -76.12914}
+    within: 0
+    fair: 0
+  - game: Copycat
+    room: Bedroom
+    wish: {x: -62, y: -0.0000047610256, z: 46}
+    within: 0
+    fair: 0
+  - game: Night Watch
+    room: Bedroom
+    wish: {x: -109, y: 0, z: -114.00001}
+    within: 0
+    fair: 0
+  - game: Claw Hunt
+    room: Bedroom
+    wish: {x: -86.06258, y: 33.14998, z: 101.09327}
+    within: 0
+    fair: 0
+  - game: Sea Battle
+    room: Downstairs
+    wish: {x: 585, y: -118.6015, z: 6.000046}
+    within: 0
+    fair: 0
+  - game: Floor Piano
+    room: Downstairs
+    wish: {x: 304.82315, y: -160, z: -263.97247}
+    within: 0
+    fair: 0
+  - game: Ice Slide
+    room: Downstairs
+    wish: {x: 616.99994, y: -160, z: -305}
+    within: 0
+    fair: 0
+  - game: Colour Belt
+    room: Hallway
+    wish: {x: -39.924133, y: 0, z: -148.53757}
+    within: 0
+    fair: 0
+  - game: Hallway Run
+    room: Hallway
+    wish: {x: 26.451233, y: 0, z: -145.07986}
+    within: 0
+    fair: 0
+  - game: Sumo Ring
+    room: Garden
+    wish: {x: 828, y: -159.80946, z: -8.999998}
+    within: 0
+    fair: 0
+  - game: Treasure Detector
+    room: Garden
+    wish: {x: 830, y: -159.80946, z: -40.999992}
+    within: 0
+    fair: 0
+  - game: Water The Flowers
+    room: Garden
+    wish: {x: 766, y: -160.83185, z: -83.99997}
+    within: 0
+    fair: 0
+  - game: Butterflies
+    room: Garden
+    wish: {x: 838.00006, y: -160.23395, z: -83.999985}
+    within: 0
+    fair: 0
+  - game: Mine Field
+    room: Garden
+    wish: {x: 714, y: -160.26901, z: -84.000046}
+    within: 0
+    fair: 0
+  - game: Penalty Kicks
+    room: Garden
+    wish: {x: 970, y: -160.30305, z: 66.4}
+    within: 0
+    fair: 0
+  - game: Keep It Up
+    room: Garden
+    wish: {x: 970, y: -160.30305, z: 38}
+    within: 0
+    fair: 0
+  - game: Fruit Catch
+    room: Garden
+    wish: {x: 592, y: -160.30305, z: 163.00003}
+    within: 0
+    fair: 0
+  - game: Five Dice
+    room: Garden
+    wish: {x: 582, y: -128.95749, z: 232.00005}
+    within: 0
+    fair: 0
+  - game: Bridges
+    room: Garden
+    wish: {x: 619, y: -128.95749, z: 245.00003}
+    within: 0
+    fair: 0
+  - game: Marble Solitaire
+    room: Garden
+    wish: {x: 514, y: -144.01054, z: 196.00002}
+    within: 0
+    fair: 0
+  - game: Paint Mixing
+    room: Garden
+    wish: {x: 559.9999, y: -135.30305, z: 139.99994}
+    within: 0
+    fair: 0
+  - game: Chicken Yard
+    room: Garden
+    wish: {x: 430, y: -158.30305, z: 103.99999}
+    within: 0
+    fair: 0
+  - game: Memory Path
+    room: Garden
+    wish: {x: 300.00003, y: -160.30305, z: 170.50002}
+    within: 0
+    fair: 0
+  - game: Tumble Course
+    room: Garden
+    wish: {x: 309, y: -160.53848, z: 252}
+    within: 0
+    fair: 0
+  - game: Barrel Hill
+    room: Garden
+    wish: {x: 322.92245, y: -160.28607, z: 132.03421}
+    within: 0
+    fair: 0
+  - game: Hoop Game
+    room: Garden
+    wish: {x: -174.52065, y: -160.05, z: 90}
+    within: 0
+    fair: 0
+  - game: Koi Pond
+    room: Garden
+    wish: {x: 513.93665, y: -160.35907, z: 246.47339}
+    within: 0
+    fair: 0
+  - game: Raft Race
+    room: Garden
+    wish: {x: 359.57843, y: -162.92506, z: 285.04492}
+    within: 0
+    fair: 0
+  - game: Toy Yacht
+    room: Garden
+    wish: {x: 422.5149, y: -160.40768, z: 165.36877}
+    within: 0
+    fair: 0
+  - game: Stone Skipping
+    room: Garden
+    wish: {x: 219.61987, y: -162.75912, z: 325.63623}
+    within: 0
+    fair: 0

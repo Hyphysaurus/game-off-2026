@@ -81,6 +81,13 @@ namespace ShiftJam
             return true;
         }
 
+        /// <summary>The heavy thing <paramref name="who"/> is holding now, or null: the footer keeps its keys on show (jam feedback, 23 Dec).</summary>
+        public static Grabbable HeldBy(GameObject who) => who != null && Held.TryGetValue(who, out Grabbable g) && g != null ? g : null;
+        /// <summary>Held, it is turned with left and right (a turntable), not by looking.</summary>
+        public bool TurnsByStick => canTurn && steer == Steer.Stick;
+        /// <summary>Held, it is pushed and pulled.</summary>
+        public bool Pushes => canPush && !anchored;
+
         public string PromptFor(Interactor who)
         {
             if (Grabbed) return "";

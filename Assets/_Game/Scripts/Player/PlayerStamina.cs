@@ -87,7 +87,7 @@ namespace ShiftJam
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
 
-            bool gliding = _glider != null && _glider.Gliding;
+            bool gliding = _glider != null && _glider.Gliding && !_glider.Chuting;   // hanging under a parachute costs nothing (D-0571)
             bool hanging = _ledge != null && _ledge.Hanging;   // D-0416: hanging from a ledge (the grip lets go when worn out)
             float use = (gliding ? _s.glideDrain : 0f) + (_motor.Sprinting ? _s.sprintDrain : 0f) + (hanging ? _s.hangDrain : 0f);
             if (use > 0f)

@@ -23,6 +23,9 @@ namespace ShiftJam
         [SerializeField, Tooltip("Using this core refills a KID-size player (it shrinks a kid, toggles, or only fills the charge). Set by the maker from the core's Mode.")]
         private bool refillsKid = true;
 
+        /// <summary>One unit up or down is as far as this many along: a core on another floor is a walk to the stairs away.</summary>
+        private const float StoreyCost = 6f;
+
         private ShiftSource _core;
 
         public string Place => place ?? "";
@@ -47,17 +50,19 @@ namespace ShiftJam
         public static CoreMarker Nearest(Vector3 from, ShiftSize size, ObjectiveSet set)
         {
             CoreMarker best = null;
-            float bestSqr = float.MaxValue;
+            float nearest = float.MaxValue;
             for (int i = 0; i < Marked.Count; i++)
             {
                 CoreMarker m = Marked[i];
                 if (m == null || m._core == null || !m._core.Usable) continue;
-                if (size == ShiftSize.Toy ? !m.refillsToy : !m.refillsKid) continue;
+                if (!(size == ShiftSize.Toy ? m.refillsToy : m.refillsKid) && !m._core.Serves(size)) continue;   // D-0570: most cores serve both sizes now
                 if (string.IsNullOrWhiteSpace(HelperWords.CorePlaceOf(set, m.Place))) continue;
-                float sqr = (m.transform.position - from).sqrMagnitude;
-                if (sqr >= bestSqr) continue;
+                // D-0564: up and down count for more than along: from the flower bed the playroom's core overhead was "the nearest"
+                Vector3 way = m.transform.position - from;
+                float far = new Vector2(way.x, way.z).magnitude + Mathf.Abs(way.y) * StoreyCost;
+                if (far >= nearest) continue;
                 best = m;
-                bestSqr = sqr;
+                nearest = far;
             }
             return best;
         }

@@ -234,3 +234,11 @@ Logs/
 /Assets/StreamingAssets.meta
 # notes written in the game with F1, their pictures and state (DevNotes, D-0546); the /devnotes skill reads them
 /.devnotes/
+
+# The house's cut walls and floor tiles are pieces of the licensed packs' own meshes (D-0567): made again by Shift Jam > House > Land Upstairs / Land West Wing / Land Basement
+**/_Game/Data/House/Cuts/
+**/_Game/Data/House/Cuts.meta
+
+# The grappling hook's sounds (D-0572): cut from bought sound packs, whose licences forbid handing the files on; Audio/Hookshot/SOURCE.txt says which
+**/_Game/Audio/Hookshot/
+**/_Game/Audio/Hookshot.meta

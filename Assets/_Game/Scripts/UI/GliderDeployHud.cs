@@ -48,7 +48,7 @@ namespace ShiftJam
             bool jumpHeld = _input.JumpHeld;
             InputControl control = FindJumpControl(jumpHeld);
             if (control == null) { Hide(); return; }
-            string binding = control.displayName;
+            string binding = NameOf(control);
             bool held = IsHeldJump(control, jumpHeld);
             if (_canvas == null) Build();
             bool appearing = !_canvas.activeSelf;
@@ -68,7 +68,7 @@ namespace ShiftJam
         private void Write(string binding, bool held)
         {
             UiPolishSettings s = UiPolishSettings.Load();
-            string words = held ? s.planeHeldWords : s.planeWords;
+            string words = held ? s.planeHeldWords : _glider.OpensParachute ? s.chuteWords : s.planeWords;
             _row.Prompt(string.IsNullOrEmpty(binding) ? words : binding + "  " + words);
             _panel.sizeDelta = new Vector2(Mathf.Round(_row.Width + 40f), PixelKit.Glyph + 24f);
             _row.Root.anchoredPosition = new Vector2(-Mathf.Round(_row.Width * 0.5f), 0f);
@@ -86,6 +86,22 @@ namespace ShiftJam
             var at = new Vector2(0f, s.planeBottom);
             if (_panel.anchoredPosition != at) _panel.anchoredPosition = at;
         }
+
+        /// <summary>The jump key of the device used last, and whether it is still held from the jump before (AirborneHud, D-0571).</summary>
+        internal string JumpKey(out bool held)
+        {
+            held = false;
+            if (_input == null || !_input.isActiveAndEnabled) return "";
+            bool down = _input.JumpHeld;
+            InputControl control = FindJumpControl(down);
+            if (control == null) return "";
+            held = IsHeldJump(control, down);
+            return NameOf(control);
+        }
+
+        /// <summary>The key as it is printed on it. A pad Unity knows no names for says "Button South": the game's other prompts call that one A.</summary>
+        private static string NameOf(InputControl control) =>
+            control.device is Gamepad pad && control == pad.buttonSouth && control.displayName == "Button South" ? "A" : control.displayName;
 
         private InputControl FindJumpControl(bool jumpHeld)
         {

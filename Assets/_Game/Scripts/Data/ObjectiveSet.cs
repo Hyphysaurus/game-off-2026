@@ -88,6 +88,8 @@ namespace ShiftJam
         [Tooltip("Any one of these finishes it.")] public ObjectiveRule[] doneWhen = new ObjectiveRule[0];
         [Tooltip("The zone it happens in (a Zones row's Room word): its row on the Sticker Chart (D-0224). Empty = the default for its id (wake-box, little-door, through-door: Bedroom; tall-end: Hallway; core-a, safe, core-b, wardrobe: Playroom; core-c: Wardrobe; sill: Window).")]
         public string room = "";
+        [Tooltip("D-0570: what the toy says to itself when this step stalls (a thought, not an order: D-0253), in place of the nudge's tip. Empty = the tip. PLACEHOLDER words, his to rewrite.")]
+        public string thought = "";
     }
 
     /// <summary>A gold star (D-0220): optional, never needed for the ending.</summary>
@@ -178,6 +180,15 @@ namespace ShiftJam
         [Tooltip("Seconds the goal card's pulse takes.")] [Min(0.05f)] public float pulseSeconds = 0.9f;
         [Tooltip("How much the goal card swells at the pulse's top (0.12 = 12% bigger).")] [Min(0f)] public float pulseSwell = 0.12f;
         [Tooltip("Swells in one pulse.")] [Min(1)] public int pulseBeats = 2;
+
+        [Header("The first minutes (D-0570, the jam page: \"players don't know where to go next at the start\")")]
+        [Tooltip("The first this many steps are the start: the card stays up, the nudge comes sooner and the arrow shows. 0 = no start: everything as it was.")]
+        [Min(0)] public int firstSteps = 6;
+        [Tooltip("OFF SWITCH: unticked, the card hides until there is news (D-0224) in the start too.")] public bool cardStaysAtFirst = true;
+        [Tooltip("The nudge's seconds in the start (Nudge Seconds after it).")] [Min(1f)] public float firstNudgeSeconds = 20f;
+        [Tooltip("OFF SWITCH: unticked, no arrow (StepPointer): a small pixel arrow over the place of the step, at the screen's edge when it is out of sight.")] public bool arrowOn = true;
+        [Tooltip("Seconds into a step of the start before the arrow comes.")] [Min(0f)] public float arrowAfter = 8f;
+        [Tooltip("After the start: seconds the arrow shows with a nudge. 0 = never.")] [Min(0f)] public float arrowWithNudge = 12f;
 
         [Header("The downstairs crate and light (D-0221)")]
         [Tooltip("Where the glide down from the hallway's pit comes to the floor (his brother's landing, 25 Nov: 366, -160, -200). The maker stands the ammo box here, on the floor found under it.")]

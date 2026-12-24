@@ -39,7 +39,7 @@ namespace ShiftJam
 
         // The nudge: seconds of quiet play since the last progress, and whether it has spoken since.
         private float _idle;
-        private bool _nudged, _stepsHere;
+        private bool _nudged, _thought, _stepsHere;
 
         private RoomReveal[] _reveals = new RoomReveal[0];
         private Transform _toastCanvas;
@@ -112,7 +112,7 @@ namespace ShiftJam
         private void Progress()
         {
             _idle = 0f;
-            _nudged = false;
+            _nudged = _thought = false;
         }
 
         private void Update()
@@ -166,8 +166,20 @@ namespace ShiftJam
             if (step == null) return;   // after the Goal: nothing left to say
             if (Held() || _card != null || RevealRunning()) return;   // the clock stops (a waiting card speaks first)
             _idle += Time.unscaledDeltaTime;
-            if (_idle < set.nudgeSeconds) return;
+            bool start = Objectives.AtStart, thinks = !string.IsNullOrWhiteSpace(step.thought);
+            if (_idle < (start ? set.firstNudgeSeconds : 0f) + (start && !_thought ? 0f : set.nudgeSeconds)) return;
             if (BigCardUp()) return;   // at the moment it is due: wait for the big card to go
+            StepPointer.Show(set.arrowWithNudge);
+            if (!_thought && (thinks || start))
+            {
+                // D-0570, D-0253: first the toy thinks aloud (sooner in the start); the plain tip comes if that was not enough
+                _thought = true;
+                _nudged = !start;
+                ObjectiveHud.Pulse();
+                if (thinks) Toasts.Say(step.thought, SayStyle.Default);
+                Debug.Log("Objectives: the toy's thought after " + Mathf.RoundToInt(_idle) + " s on '" + step.id + "'");
+                return;
+            }
             _nudged = true;
             ObjectiveHud.Pulse();
             if (!string.IsNullOrWhiteSpace(step.text)) Toasts.Show(HelperWords.Format(set.nudgeFormat, step.text), ToastKind.Tip);

@@ -657,7 +657,7 @@ namespace ShiftJam
             var t = new GameObject(name); t.transform.SetParent(parent, false); t.transform.position = centre;
             var bc = t.AddComponent<BoxCollider>(); bc.isTrigger = true; bc.size = size; return t;
         }
-        static void Checkpoint(string name, Transform parent, Vector3 centre, Vector3 size, ShiftSize? size1 = null)
+        internal static void Checkpoint(string name, Transform parent, Vector3 centre, Vector3 size, ShiftSize? size1 = null)
         {
             var t = Trigger(name, parent, centre, size); var cp = t.AddComponent<Checkpoint>();
             if (size1.HasValue) { Set(cp, "anySize", false); Set(cp, "requiredSize", (int)size1.Value); }
@@ -700,7 +700,7 @@ namespace ShiftJam
             Log.AppendLine("HUD: fade + cards + GameFlow");
             return flow;
         }
-        static Light PointLight(string name, Transform parent, Vector3 pos, float range, float intensity, Color colour, bool shadows = false)
+        internal static Light PointLight(string name, Transform parent, Vector3 pos, float range, float intensity, Color colour, bool shadows = false)
         {
             var go = new GameObject(name); go.transform.SetParent(parent, false); go.transform.position = pos;
             var l = go.AddComponent<Light>(); l.type = LightType.Point; l.range = range; l.intensity = intensity; l.color = colour; l.shadows = shadows ? LightShadows.Soft : LightShadows.None;

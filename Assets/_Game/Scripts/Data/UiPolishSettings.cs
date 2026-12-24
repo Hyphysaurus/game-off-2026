@@ -39,6 +39,8 @@ namespace ShiftJam
         [Header("The paper plane's prompt (D-0299; the pixel look only)")]
         [Tooltip("Beside the jump key while the plane can be opened.")]
         public string planeWords = "Paper plane";
+        [Tooltip("The same while the toy has no plane yet: its parachute (D-0571).")]
+        public string chuteWords = "Parachute";
         [Tooltip("Beside the jump key while it is still held from the jump (let go first).")]
         public string planeHeldWords = "Let go, press again";
         [Tooltip("How high its bottom edge sits over the screen's bottom (the key prompt footer is under it).")]

@@ -39,6 +39,17 @@ namespace ShiftJam
         [Tooltip("D-0366: said when growing is refused in a toy-sized place. PLACEHOLDER words, his to rewrite.")]
         public string noGrowWords = "Too small a place to grow here";
 
+        [Header("Growing (D-0570, the jam page: \"growing is unclear\", \"at the orb on the bed I could shrink but not grow\")")]
+        [Tooltip("Every core works both ways: a toy grows at it, a kid shrinks. Off = each core keeps to its own Mode (Grow Only, Shrink Only) as in the jam version. A core with One Way ticked keeps to its Mode either way, and none grows a toy in a toy-sized place (No Grow Zones).")]
+        public bool coresWorkBothWays = true;
+        [Min(0f), Tooltip("No room for a kid where the toy stands: growing takes the feet to the nearest clear spot this near (world units; a toy walks 7.75 a second), never through a wall. 0 = the old rule: \"No room to grow\".")]
+        public float roomReach = 30f;
+        [Min(0f), Tooltip("That spot's floor may be this far below the toy's feet (off a bed, a shelf). A kid is 63 tall.")]
+        public float roomDrop = 45f;
+        [Tooltip("At a core, for a toy. PLACEHOLDER words, his to rewrite.")] public string growWords = "Grow to life size";
+        [Tooltip("At a core, for a kid. PLACEHOLDER words, his to rewrite.")] public string shrinkWords = "Shrink to toy size";
+        [Tooltip("Beside the charge on the status panel: what the Shift key does now. Empty = the old label.")] public string growTag = "GROW", shrinkTag = "SHRINK";
+
         /// <summary>Shifting is held back now: in an online party with Shift Online off.</summary>
         public bool HeldOnline => !shiftOnline && NetSession.InParty;
     }

@@ -10,6 +10,9 @@ namespace ShiftJam
     /// belongs to its save slot; the Workshop lends a plane without changing the save. Added to every shifting player by
     /// the Shifter: nothing to place. How it feels (the snap open, the view widening with speed, the wing-tip trails, the
     /// flutter, the landing's squash and dust) is GlideJuice, which this adds; it changes nothing of the flight.
+    /// D-0571, his "the player is suddenly airborne ... parachutes": without the plane, Jump in the air pulls the toy's parachute
+    /// out of its backpack: slowly down, the stick drifting it any way (a third as far as the plane goes), no stamina. The plane, once found, takes its place (it goes far).
+    /// Its numbers and looks: Resources/Parachute; the canopy and the hands on its lines: Parachute.cs.
     /// </summary>
     [RequireComponent(typeof(PlayerMotor))]
     public sealed class Glider : MonoBehaviour
@@ -19,7 +22,9 @@ namespace ShiftJam
         private const string PaperPlaneKey = "item:paper-plane";   // cleared along with the slot's other finds (SaveGame.Clear)
         private const int NoSlot = -1;
 
-        private GlideSettings _settings;
+        private GlideSettings _settings;             // the paper plane's
+        private GlideSettings _chute, _worn;         // the parachute's (null = none in the game); the one that is open, or was last
+        private Parachute _canopy;
         private Carryable _pocketed;   // D-0378: the tool put away for the glide, back in the hand when it ends
         private PlayerMotor _motor; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation;
         private bool _free, _partyPlayer, _slotOwned;
@@ -37,8 +42,14 @@ namespace ShiftJam
         /// <summary>The player can use a glider: their slot's plane, a local grant, or the Workshop loan.</summary>
         public bool Owned => _free || (_localOwnership ?? (_slotOwned && UsesSaveSlot));
         private bool UsesSaveSlot => Application.isPlaying && !_free && !_partyPlayer && !NetSession.InParty && PartyJoin.Current == null;
-        /// <summary>True while the plane is open under the toy.</summary>
+        /// <summary>True while the plane, or the parachute, is open.</summary>
         public bool Gliding { get; private set; }
+        /// <summary>It is the parachute that is open (D-0571).</summary>
+        public bool Chuting => Gliding && _worn != null && _worn == _chute;
+        /// <summary>What Jump in the air would open: the plane once it is found, else the parachute.</summary>
+        public bool OpensParachute => !Owned && _chute != null;
+        /// <summary>Jump would open something right now.</summary>
+        public bool CanSave => !Gliding && CanOpen();
         /// <summary>The camera's pull-back share while gliding.</summary>
         public float PullBack => _settings != null ? _settings.cameraPullBack : 0f;
         /// <summary>Degrees the camera widens its view by now: more with speed, most in a dive (GlideJuice; 0 = none).</summary>
@@ -55,6 +66,7 @@ namespace ShiftJam
         private void Awake()
         {
             _settings = GlideSettings.Load();
+            _chute = GlideSettings.LoadParachute();
             _motor = GetComponent<PlayerMotor>();
             TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation);
             string sceneName = gameObject.scene.name;
@@ -117,7 +129,7 @@ namespace ShiftJam
         private void SetLocalOwnership(bool? owned)
         {
             _localOwnership = owned;
-            if (!Owned) Fold("stopped", false, true);
+            if (!Owned && !Chuting) Fold("stopped", false, true);
         }
 
         /// <summary>The motor asks on a Jump press in the air (past the coyote time) and on every press while gliding.
@@ -136,7 +148,8 @@ namespace ShiftJam
 
         private bool CanOpen()
         {
-            if (!Owned || _settings == null || !_motor.isActiveAndEnabled || _motor.Grounded) return false;
+            GlideSettings opens = Owned ? _settings : _chute;
+            if (opens == null || !_motor.isActiveAndEnabled || _motor.Grounded) return false;
             // Air Jump is dispatched before the motor clears a stance-locked jump in Update. Don't open through a
             // low ceiling, or while a line or grip has the body. These checks don't prevent folding an open plane.
             if (_motor.JumpLocked || _motor.Pull.HasValue || _motor.HoldAt.HasValue) return false;
@@ -144,9 +157,9 @@ namespace ShiftJam
             if (!GameMode.OnFoot || PauseMenu.IsOpen || TitleMenu.IsOpen || Time.timeScale <= 0f) return false;   // on foot in either view (D-0194)
             if (_moves != null && !_moves.Free) return false;
             var stamina = GetComponent<PlayerStamina>();   // worn out (D-0257): no plane until the meter is full again
-            if (stamina != null && !stamina.CanGlide) return false;
+            if (Owned && stamina != null && !stamina.CanGlide) return false;   // the parachute asks for no strength
             // Not this near the ground: the press stays a jump on landing (the jump buffer).
-            float scale = Mathf.Max(1e-4f, _motor.Scale), reach = _settings.minOpenHeight * scale;
+            float scale = Mathf.Max(1e-4f, _motor.Scale), reach = opens.minOpenHeight * scale;
             int n = Physics.RaycastNonAlloc(transform.position + Vector3.up * (0.2f * scale), Vector3.down, _hits, reach + 0.2f * scale, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++) if (!_hits[i].transform.IsChildOf(transform)) return false;
             return true;
@@ -157,7 +170,22 @@ namespace ShiftJam
             Gliding = true;
             OpenedAt = transform.position; OpenedTime = Time.time;
             if (TryGetComponent(out Carrier hands)) _pocketed = hands.Pocket();   // both hands on the plane (D-0378)
-            _motor.Glide = _settings;
+            _worn = Owned ? _settings : _chute;
+            _motor.Glide = _worn;
+            if (Chuting)
+            {
+                Vector3 now = _motor.Velocity;
+                _lastYaw = new Vector2(now.x, now.z).sqrMagnitude > 1e-6f ? Mathf.Atan2(now.x, now.z) * Mathf.Rad2Deg : transform.eulerAngles.y;
+                if (_canopy == null) _canopy = gameObject.AddComponent<Parachute>();
+                _canopy.Open(_chute);
+                PlayCue(_chute.open);
+                PlayCue(_chute.openWhoosh);
+                EnsureSound();
+                if (_wind != null && _wind.clip != null && !_wind.isPlaying) _wind.Play();
+                if (_juice != null) _juice.ChuteOpened(_chute);
+                GameEvents.RaiseGlideChanged(this, true);
+                return;
+            }
             EnsureRig();
             if (_rig != null) _rig.gameObject.SetActive(true);
             if (_animation != null) _animation.Ride(true);
@@ -197,16 +225,18 @@ namespace ShiftJam
         private void Fold(string why, bool ease, bool silent)
         {
             if (!Gliding) return;
+            bool chute = Chuting;
             Gliding = false;
             LastFold = why;
             if (_pocketed != null && TryGetComponent(out Carrier hands)) hands.TakeBack(_pocketed);
             _pocketed = null;
             if (_motor != null) _motor.Glide = null;
+            if (chute && _canopy != null) _canopy.Fold(why);
             if (_rig != null) _rig.gameObject.SetActive(false);
-            if (_animation != null) _animation.Ride(false);
+            if (!chute && _animation != null) _animation.Ride(false);
             Transform rider = why == "landed" ? _model : null;   // the landing's squash, before the body is let go
             if (!ease) { _bank = _pitch = 0f; ReleaseModel(); }
-            if (!silent && _settings != null) PlayCue(_settings.fold);
+            if (!silent && _worn != null) PlayCue(_worn.fold);
             if (_juice != null) _juice.Folded(rider);
             GameEvents.RaiseGlideChanged(this, false);
         }
@@ -246,9 +276,9 @@ namespace ShiftJam
             if (Gliding)
             {
                 float turn = Mathf.DeltaAngle(_lastYaw, yaw) / dt;   // degrees a second, + to the right
-                wantBank = -Mathf.Clamp(turn / Mathf.Max(1f, _settings.turnRate), -1f, 1f) * _settings.bankDegrees;
+                wantBank = -Mathf.Clamp(turn / Mathf.Max(1f, _worn.turnRate), -1f, 1f) * _worn.bankDegrees;
                 float path = Mathf.Atan2(-v.y, Mathf.Max(0.01f, flat.magnitude)) * Mathf.Rad2Deg;   // + nose down
-                wantPitch = Mathf.Clamp(path * _settings.pitchShare, -_settings.maxPitch, _settings.maxPitch);
+                wantPitch = Mathf.Clamp(path * _worn.pitchShare, -_worn.maxPitch, _worn.maxPitch);
             }
             _lastYaw = yaw;
             // Folded with no body found to tilt: nothing eases back, so the bank is dropped here (the camera's roll reads it).
@@ -262,7 +292,7 @@ namespace ShiftJam
             float flutter = _juice != null ? _juice.Flutter : 0f;
             if (_rig != null && Gliding) _rig.rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(_pitch, 0f, _bank + flutter);
             if (_plane != null) _plane.localPosition = _planeBase - _settings.rideOffset;   // live: the rider against the plane
-            TiltModel(Gliding ? tilt * Quaternion.Euler(_settings.rideLean, 0f, 0f) : tilt);
+            TiltModel(Gliding ? tilt * Quaternion.Euler(_worn.rideLean, 0f, 0f) : tilt);
         }
 
         private void TiltModel(Quaternion tilt)

@@ -42,6 +42,7 @@ namespace ShiftJam
         private WeaponHolder _holder;        // on the target: a drawn weapon picks the view
         private Carrier _carrier;            // on the target: the flashlight in hand picks the view too (D-0141)
         private PlayerStance _stance;        // on the target: a crouch lowers the pivot
+        private Grapple _grapple; private bool _grappleAsked;   // on the target: the grappling hook widens the view (D-0572)
         private Glider _glider;              // on the target: gliding pulls the camera back (D-0095)
         private PlayerMotor _motor;          // on the target: the way it moves, for following behind (D-0124)
         private CharacterController _capsule;
@@ -328,6 +329,7 @@ namespace ShiftJam
             _stance = target != null ? target.GetComponent<PlayerStance>() : null;
             _capsule = target != null ? target.GetComponent<CharacterController>() : null;
             _glider = target != null ? target.GetComponent<Glider>() : null;
+            _grapple = null; _grappleAsked = false;
             _motor = target != null ? target.GetComponent<PlayerMotor>() : null;
             if (target != null) _yaw = target.eulerAngles.y;
             _viewReady = false; _aimReady = false;
@@ -367,7 +369,7 @@ namespace ShiftJam
                 look *= AimLookScale(fov);
                 _yaw = Mathf.Repeat(_yaw + look.x, 360f);
                 float up = settings.invertY != PlayerOptions.InvertY ? look.y : -look.y;
-                _pitch = Mathf.Clamp(_pitch + up, settings.minPitch, settings.maxPitch);
+                _pitch = Mathf.Clamp(_pitch + up, LeastPitch(kid), settings.maxPitch);
             }
 
             // Which view: wide with empty hands, over the shoulder with a weapon drawn, closer and narrower while aiming.
@@ -397,6 +399,8 @@ namespace ShiftJam
             fov = Mathf.Lerp(Mathf.Lerp(fov, settings.armedFieldOfView, _armedView), settings.aimFieldOfView, _aimView);
             // On the glider the view widens with speed, most in a dive (GlideSettings > Juice; eased by the glider, 0 off it).
             if (_glider != null) fov += _glider.ViewWiden;
+            if (_grapple == null && target != null && !_grappleAsked) { _grappleAsked = true; _grapple = target.GetComponent<Grapple>(); }
+            if (_grapple != null) fov += _grapple.ViewWiden;   // reeled in or swinging, wider with speed (D-0572)
 
             Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
             Quaternion heading = Quaternion.Euler(0f, _yaw, 0f);
@@ -457,6 +461,9 @@ namespace ShiftJam
             _camera.fieldOfView = (_leaveFov > 0f ? Mathf.Lerp(fov, _leaveFov, leaveK) : fov) + FovOffset + PunchNow;
             _camera.nearClipPlane = near;
         }
+
+        /// <summary>How far up the view turns (minus is up): further for a toy with the grappling hook, whose holds are overhead (D-0575).</summary>
+        private float LeastPitch(float kid) => _grapple != null && _grapple.Owned ? Mathf.Lerp(Mathf.Min(settings.minPitch, settings.hookMinPitch), settings.minPitch, kid * 3f) : settings.minPitch;
 
         /// <summary>The share of the look that is kept while the view is narrowed for aim (D-0174; CameraSettings > Aim
         /// Look Match): the narrowed view's half-height over the plain view's (the tangents of half their angles), so a

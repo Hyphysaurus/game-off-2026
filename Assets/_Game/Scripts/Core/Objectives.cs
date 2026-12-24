@@ -129,6 +129,22 @@ namespace ShiftJam
             }
         }
 
+        /// <summary>The current step is one of the first few (ObjectiveSet > First Steps, D-0570).</summary>
+        public static bool AtStart { get { Ensure(); return _current >= 0 && _current < _set.firstSteps; } }
+
+        /// <summary>The object whose event finishes the current step (its first rule's first), whatever its Target says: the arrow goes
+        /// on to it once the Target is in the player's hands (the flashlight, then the core it has to shine on).</summary>
+        public static Transform CurrentGoal
+        {
+            get
+            {
+                Ensure();
+                if (_current < 0 || !Application.isPlaying) return null;
+                ObjectiveRule[] rules = _set.steps[_current].doneWhen;
+                return rules != null && rules.Length > 0 && rules[0] != null && rules[0].objects != null && rules[0].objects.Length > 0 ? Resolve(SceneManager.GetActiveScene(), rules[0].objects[0]) : null;
+            }
+        }
+
         /// <summary>Marks step <paramref name="id"/> done, and every step before it in the route. Unknown ids, online and
         /// batch runs: nothing.</summary>
         public static void MarkStep(string id)

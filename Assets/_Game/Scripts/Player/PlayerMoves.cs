@@ -115,7 +115,7 @@ namespace ShiftJam
         /// <summary>Both hands on something (a prop in the arms, a tool): no roll, punch, kick or block until it is set down.</summary>
         // A left-hand tool (the flashlight) leaves the moves free: roll, block (D-0144).
         // First person's own hands with a prop in them count as the third-person grab does (D-0195).
-        public bool HandsFull => (_carrier != null && _carrier.Held != null && !_carrier.InLeftHand) || (_grab != null && _grab.Holding) || (_holder != null && _holder.HandsBusyInView);
+        public bool HandsFull => (_carrier != null && _carrier.Held != null && !_carrier.InLeftHand) || (_grab != null && _grab.Holding) || (_holder != null && _holder.HandsBusyInView) || Grapple.Holds(gameObject);
         /// <summary>True with no weapon drawn: left and right mouse punch and kick.</summary>
         public bool EmptyHanded => (_holder == null || !_holder.Armed) && (_carrier == null || _carrier.Held == null);   // a click with the light out is the light's
 

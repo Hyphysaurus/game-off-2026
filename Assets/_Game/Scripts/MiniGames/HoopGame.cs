@@ -130,7 +130,7 @@ namespace ShiftJam
                 {
                     Vector3 board = ring.position + ring.right * right + ring.forward * (toBoard - ballRadius) + Vector3.up * 11f;
                     _flight.Append(b.DOJump(board, _s.arc * 0.8f, 1, _s.flySeconds).SetEase(Ease.Linear));
-                    _flight.AppendCallback(() => _voice.Play(_s.rim));
+                    _flight.AppendCallback(() => _voice.At(ring).Play(_s.rim));
                     _flight.Append(b.DOMove(ring.position + Vector3.up * 2f, 0.22f).SetEase(Ease.InSine));
                 }
                 else _flight.Append(b.DOJump(ring.position + (down - ring.position) * 0.3f, _s.arc, 1, _s.flySeconds).SetEase(Ease.Linear));
@@ -160,7 +160,7 @@ namespace ShiftJam
         private void In()
         {
             _baskets++;
-            _voice.Good(_s.score, 1f, 1f + 0.04f * Mathf.Min(_baskets, 8));
+            _voice.At(ring).Good(_s.score, 1f, 1f + 0.04f * Mathf.Min(_baskets, 8));
             _hud.Show(string.Format(_s.title, _baskets), _s.aimKeys);
             if (_baskets == _s.starBaskets) Objectives.AwardStar(_s.star);
         }
@@ -194,7 +194,7 @@ namespace ShiftJam
         public void CameThrough(Shifter toy)
         {
             if (!Playable || session.Active) return;
-            _voice.Good(_s.score);
+            _voice.At(ring).Good(_s.score);
             if (toy == null) { Toasts.Show(_s.basket); return; }
             Toasts.ShowFor(toy, _s.dunk, ToastKind.Got);
             MiniGameRewards.CoinsOnce("dunk", _s.dunkCoins);

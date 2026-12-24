@@ -44,7 +44,7 @@ namespace ShiftJam
 
         private void Update()
         {
-            if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) { cursor.gameObject.SetActive(true); Point(); Title(); } }
+            if (_asked != null) { Interactor who = _asked; _asked = null; if (PromptFor(who).Length > 0 && session.Begin(who, view, _s.fieldOfView, true)) { cursor.gameObject.SetActive(true); Point(); Title(); if (!Objectives.HasStar(_s.star) && _s.how.Length > 0) { Example(); Toasts.ShowFor(who, _s.how); } } }
             if (!session.Active) return;
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) { Next(); cursor.gameObject.SetActive(true); Title(); } return; }
             int was = _at; _at = Mathf.Clamp(_at % PictRun.Side + k.Step.x, 0, PictRun.Side - 1) + Mathf.Clamp(_at / PictRun.Side - k.Step.y, 0, PictRun.Side - 1) * PictRun.Side;
@@ -59,6 +59,13 @@ namespace ShiftJam
             Ray ray = session.View.ScreenPointToRay(pixels); if (!new Plane(corner.up, corner.position).Raycast(ray, out float far)) return -1;
             Vector3 p = corner.InverseTransformPoint(ray.GetPoint(far)) / step; int x = Mathf.RoundToInt(p.x), y = Mathf.RoundToInt(-p.z);
             return x < 0 || y < 0 || x >= PictRun.Side || y >= PictRun.Side ? -1 : y * PictRun.Side + x;
+        }
+
+        /// <summary>D-0554: the first picture's full row painted, if nothing is on the board yet (his note: "not entirely sure how this works here?").</summary>
+        private void Example()
+        {
+            if (_picture != 0 || _told || System.Array.Exists(_run.At, c => c != PictRun.Cell.Empty)) return;
+            for (int y = 0; y < PictRun.Side; y++) { List<int> runs = _run.Runs(true, y, false); if (runs.Count != 1 || runs[0] != PictRun.Side) continue; for (int x = 0; x < PictRun.Side; x++) _run.Set(y * PictRun.Side + x, PictRun.Cell.Painted); Show(); return; }
         }
 
         private void Lay() { _run = new PictRun(_s.pictures[_picture].rows); _told = false; for (int i = 0; i < PictRun.Side; i++) { rows[i].text = Words(_run.Runs(true, i, false), "  "); columns[i].text = Words(_run.Runs(false, i, false), "\n"); } Show(); }

@@ -49,6 +49,8 @@ namespace ShiftJam
 
         [Header("Look")]
         public float minPitch = -25f;
+        [Tooltip("As Min Pitch, for a toy that has the grappling hook (D-0575): what it holds on to is overhead. Life size keeps Min Pitch.")]
+        public float hookMinPitch = -62f;
         public float maxPitch = 70f;
         public float startPitch = 15f;
         [Tooltip("Degrees per mouse pixel.")]

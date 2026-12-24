@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 446239d97daa32f4a947434b6e409bab, type: 3}
+  m_Name: Parachute
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GlideSettings
+  sinkSpeed: 3.4
+  glideSpeed: 9
+  idleShare: 0
+  acceleration: 17
+  drifts: 1
+  turnRate: 260
+  brake: 70
+  minOpenHeight: 1.4
+  slowDown: 9
+  openFallToForward: 0
+  diveSpeed: 1.15
+  diveSink: 2.6
+  floatSpeed: 0.6
+  floatSink: 0.6
+  planePrefab: {fileID: 5192312847545650422, guid: 37b5197f8acd9b1468a67562642c888c, type: 3}
+  planeEuler: {x: 0, y: 0, z: 0}
+  planeLength: 5.4
+  standBack: 0.08
+  sinkIn: 0.04
+  rideOffset: {x: 0, y: 0, z: 0}
+  rideLean: 0
+  bankDegrees: 0
+  pitchShare: 0
+  maxPitch: 0
+  cameraPullBack: 0.45
+  open:
+    clip: {fileID: 8300000, guid: e411ac92fa784ed4ea3245dbd6dec6ef, type: 3}
+    volume: 0.7
+    pitchSpread: 0.05
+  fold:
+    clip: {fileID: 8300000, guid: 876a8d362916e024ba4397b29918fef5, type: 3}
+    volume: 0.35
+    pitchSpread: 0.08
+  windLoop: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
+  windVolume: 0.22
+  juiceOn: 1
+  openWhoosh:
+    clip: {fileID: 8300000, guid: b7289aa3f5674c84f8edfd3cde00e1c0, type: 3}
+    volume: 0.5
+    pitchSpread: 0.08
+  openSquash: 0.3
+  openSquashSeconds: 0.35
+  openKick: -6
+  openKickSeconds: 0.35
+  openShake: 0.16
+  speedFov: 0
+  speedFovResponse: 2.5
+  cameraRoll: 3
+  flutterDegrees: 0
+  flutterFrequency: 9
+  trailMaterial: {fileID: 0}
+  trailAlpha: 0
+  trailSeconds: 0.3
+  trailWidth: 0.1
+  landSquash: 0.22
+  landSquashSeconds: 0.35
+  landPuff: {fileID: 1095767987829304, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  landPuffSize: 0.25

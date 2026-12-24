@@ -22,7 +22,7 @@ namespace ShiftJam
         public string title = "Sorted: {0}   Lives: {1}";
         public string keys = "<color=#8FE3FF>A</color> left  <color=#8FE3FF>S</color> near  <color=#8FE3FF>D</color> right  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, B)</color>";
         public string againKeys = "<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: A, B)</color>";
-        public string how = "Into the box of its colour. The shape does not matter.";
+        public string how = "Into the box with the same colour and the same dots. The shape does not matter.";
         public string swap = "The boxes change places";
         public string over = "{0} sorted. Best: {1}";
         public string starHint = "{0} sorted. {1} win a star.";

@@ -121,7 +121,7 @@ namespace ShiftJam
                 if (pickup != null && pickup.Available && _holder != null) { c.act = Act.Take; c.pickup = pickup; return c; }
                 var rb = col.attachedRigidbody;
                 if (rb != null && !rb.isKinematic && CanLift(rb, out c.why)) { c.act = Act.Lift; c.body = rb; c.point = hit.point; return c; }
-                var aimed = Usable(col.GetComponentInParent<IInteractable>());
+                var aimed = SizeLocks.Check(Usable(col.GetComponentInParent<IInteractable>()), _interactor);
                 if (aimed != null && !(aimed is IHintOnly)) { c.act = Act.Use; c.use = aimed; return c; }
                 hint = aimed;
             }

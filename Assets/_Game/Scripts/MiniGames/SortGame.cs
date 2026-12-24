@@ -32,17 +32,19 @@ namespace ShiftJam
         private Vector3 _from, _to;
         private float _fly;
         private bool _told;
+        private Transform[] _pieceDots, _boxDots;   // D-0554: one, two or three dots for each colour, for those who cannot tell the colours apart
 
         private bool Playable => _s.on && boxes.Length == 3 && colours.Length == SortRun.Colours && pieces.Length == SortRun.Ahead + 1 && (!NetSession.InParty || _s.online);
 
         private void Awake()
         {
             _s = SortSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _spot = new Vector3[SortRun.Ahead + 1]; for (int i = 0; i < _spot.Length; i++) _spot[i] = Vector3.Lerp(front.position, back.position, i / (float)SortRun.Ahead);
+            _pieceDots = new Transform[pieces.Length]; for (int i = 0; i < pieces.Length; i++) _pieceDots[i] = Dots(pieces[i], 0.78f, 0.17f, true); _boxDots = new Transform[boxes.Length]; for (int i = 0; i < boxes.Length; i++) _boxDots[i] = Dots(boxes[i], 0.96f, 0.26f, false);
             _run = new SortRun(_s, 1); for (int i = 0; i < _at.Length; i++) _at[i] = i; _spare = SortRun.Ahead; Show(true);
         }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
-        private void OnDestroy() => _hud.Destroy();
+        private void OnDestroy() { _hud.Destroy(); if (_white != null) Destroy(_white); }
 
         public string PromptFor(Interactor who) => Playable && who != null && who.Shifter != null && !who.Shifter.Shifting && !session.Active ? _s.prompt : "";
         public void Interact(Interactor who) => _asked = who;
@@ -75,6 +77,7 @@ namespace ShiftJam
             {
                 Transform p = pieces[_at[i]]; if (!p.gameObject.activeSelf) p.gameObject.SetActive(true); p.localScale = Vector3.one;
                 for (int s = 0; s < Shapes; s++) { GameObject g = p.GetChild(s).gameObject; bool on = s == _run.Shape[i]; if (g.activeSelf != on) g.SetActive(on); if (on) foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) r.sharedMaterial = colours[_run.Colour[i]]; }
+                Count(_pieceDots[_at[i]], _run.Colour[i] + 1);
             }
         }
 
@@ -84,7 +87,21 @@ namespace ShiftJam
             if (_flies >= 0) { _fly += Time.deltaTime * 4.5f; Transform p = pieces[_flies]; p.position = Vector3.Lerp(_from, _to, _fly) + front.up * (Mathf.Sin(Mathf.Clamp01(_fly) * Mathf.PI) * 2.2f); p.localScale = Vector3.one * Mathf.Lerp(1f, 0.4f, _fly); if (_fly >= 1f) Away(); }
             Paint(); Vector3 c = clock.localScale; c.x = Mathf.Max(0.01f, clockWide * Mathf.Clamp01(_run.Left / _run.Whole)); clock.localScale = c;
         }
-        private void Paint() { for (int i = 0; i < boxes.Length; i++) { Material m = colours[_run.Box[i]]; foreach (Renderer r in boxes[i].GetComponentsInChildren<Renderer>()) if (r.gameObject.name != "Dark" && r.sharedMaterial != m) r.sharedMaterial = m; } }
+        /// <summary>A row of up to three white dots on something, for now all of them; on a piece they lie on a dark plate. Named "Dark": Paint
+        /// leaves those as they are.</summary>
+        private Transform Dots(Transform on, float high, float round, bool plate)
+        {
+            Transform row = new GameObject("Dots").transform; row.SetParent(on, false); row.localPosition = Vector3.up * high;
+            Material white = _white != null ? _white : _white = new Material(clock.GetComponentInChildren<Renderer>().sharedMaterial) { name = "Belt dots", color = Color.white };
+            Renderer Part(PrimitiveType kind, Vector3 at, Vector3 size, Material m) { GameObject g = GameObject.CreatePrimitive(kind); g.name = "Dark"; Destroy(g.GetComponent<Collider>()); g.transform.SetParent(row, false); g.transform.localPosition = at; g.transform.localScale = size; var r = g.GetComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; return r; }
+            Material dark = null; foreach (Renderer r in boxes[0].GetComponentsInChildren<Renderer>()) if (r.name == "Dark") { dark = r.sharedMaterial; break; }
+            for (int i = 0; i < 3; i++) Part(PrimitiveType.Cylinder, new Vector3((i - 1) * round * 2.5f, 0.03f, 0f), new Vector3(round * 2f, 0.02f, round * 2f), white);
+            if (plate) Part(PrimitiveType.Cube, Vector3.zero, new Vector3(round * 7.8f, 0.04f, round * 3f), dark);
+            return row;
+        }
+        private Material _white;
+        private static void Count(Transform row, int n) { for (int i = 0; i < 3; i++) { Transform d = row.GetChild(i); bool on = i < n; if (d.gameObject.activeSelf != on) d.gameObject.SetActive(on); Vector3 at = d.localPosition; at.x = (i - (n - 1) * 0.5f) * d.localScale.x * 1.25f; d.localPosition = at; } }
+        private void Paint() { for (int i = 0; i < boxes.Length; i++) { Count(_boxDots[i], _run.Box[i] + 1); Material m = colours[_run.Box[i]]; foreach (Renderer r in boxes[i].GetComponentsInChildren<Renderer>()) if (r.gameObject.name != "Dark" && r.sharedMaterial != m) r.sharedMaterial = m; } }
 
         private void Finish()
         {

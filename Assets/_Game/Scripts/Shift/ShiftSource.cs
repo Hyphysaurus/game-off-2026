@@ -15,6 +15,7 @@ namespace ShiftJam
         public enum Mode { Toggle, GrowOnly, ShrinkOnly, ChargeOnly }
 
         [SerializeField] private Mode mode = Mode.Toggle;
+        [SerializeField, Tooltip("D-0570: this core keeps to its Mode even while Shift Settings > Cores Work Both Ways is on.")] private bool oneWay;
         [SerializeField, Tooltip("Shown when the player is the wrong size for this source (\"Too big to hold\"). Empty hides the prompt.")]
         private string wrongSizePrompt = "";
         [Header("Power")]
@@ -157,6 +158,31 @@ namespace ShiftJam
         /// (walk check 19 Nov, D-0083).</summary>
         private bool HighEnough(Interactor who) => standWithin <= 0f || transform.position.y - who.transform.position.y <= standWithin;
 
+        /// <summary>D-0570 (the jam page: "at the orb on the bed I could shrink but not grow"): what using it does now: both ways, unless it
+        /// is told to keep to its Mode, or growing here would be in a toy-sized place (D-0366).</summary>
+        private Mode Works(Shifter shifter)
+        {
+            if (mode == Mode.Toggle || mode == Mode.ChargeOnly || oneWay) return mode;
+            ShiftSettings rules = shifter != null && shifter.Settings != null ? shifter.Settings : Rules;
+            if (rules == null || !rules.coresWorkBothWays) return mode;
+            if (mode == Mode.ShrinkOnly && shifter != null && shifter.Size == ShiftSize.Toy)
+            {
+                var charge = shifter.GetComponent<ShiftCharge>();
+                if (charge != null && charge.ToySizedHere()) return mode;
+            }
+            return Mode.Toggle;
+        }
+
+        /// <summary>Using it does something for a player of <paramref name="size"/> (CoreMarker: which core refills whom).</summary>
+        public bool Serves(ShiftSize size)
+        {
+            Mode m = Works(null);
+            return m == Mode.Toggle || m == Mode.ChargeOnly || (m == Mode.GrowOnly) == (size == ShiftSize.Toy);
+        }
+
+        private const string GrowWords = "Grow to life size", ShrinkWords = "Shrink to toy size";
+        private static string Words(string own, string standard) => string.IsNullOrWhiteSpace(own) ? standard : own;
+
         public string PromptFor(Interactor who)
         {
             Shifter shifter = who.Shifter;
@@ -170,13 +196,9 @@ namespace ShiftJam
                 return charge.Charges >= charge.Max ? ChargeFullPrompt : ChargePrompt;
             }
             bool toy = shifter.Size == ShiftSize.Toy;
-            string shift;
-            switch (mode)
-            {
-                case Mode.GrowOnly: shift = toy ? "Shift: grow" : null; break;
-                case Mode.ShrinkOnly: shift = toy ? null : "Shift: shrink"; break;
-                default: shift = toy ? "Shift: grow" : "Shift: shrink"; break;
-            }
+            Mode works = Works(shifter);
+            string grow = Words(shifter.Settings != null ? shifter.Settings.growWords : null, GrowWords), shrink = Words(shifter.Settings != null ? shifter.Settings.shrinkWords : null, ShrinkWords);
+            string shift = works == Mode.GrowOnly ? (toy ? grow : null) : works == Mode.ShrinkOnly ? (toy ? null : shrink) : toy ? grow : shrink;
             if (shift == null) return wrongSizePrompt;
             return HighEnough(who) ? shift : climbPrompt;
         }
@@ -226,13 +248,16 @@ namespace ShiftJam
                 if (Spent) { ApplyLooks(); onSpent?.Invoke(); }
                 return;
             }
-            ShiftSize before = shifter.Size;
-            switch (mode)
+            Mode does = Works(shifter);
+            ShiftSize before = shifter.Size, to = does == Mode.GrowOnly ? ShiftSize.Kid : does == Mode.ShrinkOnly ? ShiftSize.Toy : before == ShiftSize.Toy ? ShiftSize.Kid : ShiftSize.Toy;
+            Vector3 slide = Vector3.zero;
+            if (to != before && to == ShiftSize.Kid)
             {
-                case Mode.GrowOnly: shifter.ShiftTo(ShiftSize.Kid); break;
-                case Mode.ShrinkOnly: shifter.ShiftTo(ShiftSize.Toy); break;
-                default: shifter.Toggle(); break;
+                // D-0570: beside a wall or a piece of furniture the kid came up inside it. Now it steps out to the nearest clear spot.
+                var room = shifter.GetComponent<ShiftCharge>();
+                if (room != null && !room.RoomNear(out slide, transform)) { room.SayNoRoom(); GameEvents.RaiseUseRefused(who, ShiftCharge.NoRoom); return; }
             }
+            shifter.ShiftTo(to, false, slide);
             if (shifter.Size == before) { GameEvents.RaiseUseRefused(who, wrongSizePrompt); return; }
             // A core is a battery: using one also refills the shift the player carries (D-0045).
             if (shifter.TryGetComponent(out ShiftCharge charge)) charge.Refill(RefillFrom.Core);

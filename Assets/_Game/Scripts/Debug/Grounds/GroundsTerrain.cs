@@ -52,7 +52,8 @@ namespace ShiftJam
             GroundsLayout L = k.layout; GaiaYardSettings S = k.kit; float g = S.groundY;
             var p = new Vector2(x, z);
             foreach (Rect r in house) if (Grow(r, 2f).Contains(p)) return g - 1.5f;   // under the floors, out of sight
-            float outside = Distance(plot, p);
+            Vector2[] fence = L.Fence;
+            float signed = GroundsShape.SignedDistance(fence, p), outside = Mathf.Max(0f, signed);
             if (outside > 0f)
             {
                 if (gate.Pen(L).Contains(p)) return g;   // the level patch past the gate, where the Goal stands
@@ -60,22 +61,26 @@ namespace ShiftJam
                 float hills = S.hillHeight * Smooth((outside - 60f) / Mathf.Max(1f, L.margin - 60f)) * (0.55f + 0.45f * Mathf.PerlinNoise(x * 0.006f + 3.1f, z * 0.006f + 7.7f));
                 // The last stretch settles to one edge height, so the mountain backdrop (sampled far more coarsely) meets
                 // this terrain on a flat line and no crack or steep bare slope shows where the two join.
-                float toEdge = Smooth((outside - (L.margin - 70f)) / 60f);
+                float fromRim = Mathf.Min(Mathf.Min(x - (plot.xMin - L.margin), plot.xMax + L.margin - x), Mathf.Min(z - (plot.yMin - L.margin), plot.yMax + L.margin - z));
+                float toEdge = Smooth((70f - fromRim) / 60f);
                 return g + Mathf.Lerp(Mathf.Max(berm, hills), S.edgeLift, toEdge);
             }
             float water = g - WaterBelowLawn;
+            float dug = float.MaxValue;   // where a stream meets a pond, the lower ground wins
             for (int i = 0; i < L.ponds.Length; i++)
             {
                 if (!pondBounds[i].Contains(p)) continue;
                 GroundsLayout.Pond pond = L.ponds[i];
                 float sd = GroundsShape.SignedDistance(pond.outline, p);
-                if (sd < 0f) return water + 0.3f - (0.3f + pond.depth) * Smooth(-sd / 30f);
-                if (sd < pond.bank) return Mathf.Lerp(water + 0.3f, g, Smooth(sd / pond.bank));
+                if (sd < 0f) dug = Mathf.Min(dug, water + 0.3f - (0.3f + pond.depth) * Smooth(-sd / 30f));
+                else if (sd < pond.bank) dug = Mathf.Min(dug, Mathf.Lerp(water + 0.3f, g, Smooth(sd / pond.bank)));
             }
+            if (dug < float.MaxValue) return dug;
             float flat = Smooth((DistanceToAny(house, p) - L.houseClearance) / 40f);
-            float edge = Mathf.Min(Mathf.Min(x - plot.xMin, plot.xMax - x), Mathf.Min(z - plot.yMin, plot.yMax - z));
+            float edge = -signed;
             flat = Mathf.Min(flat, Smooth((edge - 20f) / 30f));
             foreach (GroundsLayout.Path path in L.paths) flat = Mathf.Min(flat, Smooth((PathDistance(path, p) - path.width) / 30f));
+            foreach (GroundsLayout.Field field in L.fields) flat = Mathf.Min(flat, Smooth(Distance(Corners(field.min, field.max), p) / 30f));
             return g + S.lawnBumps * flat * (Mathf.PerlinNoise(x * 0.02f, z * 0.02f) * 2f - 1f);
         }
 
@@ -95,6 +100,7 @@ namespace ShiftJam
                     var p = new Vector2(x, z);
                     float vary = Smooth((Mathf.PerlinNoise(x * 0.012f + 11f, z * 0.012f + 5f) - 0.45f) * 4f) * 0.6f;
                     float w0 = 1f - vary, w1 = vary, w2 = 0f, w3 = 0f, w4 = 0f, w5 = 0f;
+                    foreach (GroundsLayout.Field field in L.fields) Mown(field, p, ref w0, ref w1);
                     float dirt = 0f;
                     foreach (GroundsLayout.Path path in L.paths) dirt = Mathf.Max(dirt, 1f - Smooth((PathDistance(path, p) - path.width * 0.5f + 4f) / 8f));
                     Over(ref w0, ref w1, ref w2, ref w3, ref w4, ref w5, 2, dirt * 0.85f);
@@ -114,6 +120,33 @@ namespace ShiftJam
                     a[iz, ix, 0] = w0; a[iz, ix, 1] = w1; a[iz, ix, 2] = w2; a[iz, ix, 3] = w3; a[iz, ix, 4] = w4; a[iz, ix, 5] = w5;
                 }
             td.SetAlphamaps(0, 0, a);
+        }
+
+        /// <summary>The two kinds of grass in stripes, inside a mown field.</summary>
+        private static void Mown(GroundsLayout.Field f, Vector2 p, ref float w0, ref float w1)
+        {
+            float on = 1f - Smooth(Distance(Corners(f.min, f.max), p) / 4f); if (on <= 0f) return; float both = w0 + w1, light = Mathf.FloorToInt((p.y - f.min.y) / Mathf.Max(1f, f.stripe)) % 2 == 0 ? both : 0f; w0 = Mathf.Lerp(w0, light, on); w1 = Mathf.Lerp(w1, both - light, on);
+        }
+
+        /// <summary>Paths painted, fields mown and both levelled in the ground as it stands, without making the whole garden again (D-0568: the fair's square and the football
+        /// pitch). Making it again does the same from the layout.</summary>
+        public static void Touch(Terrain ground, float lawn, GroundsLayout.Path[] paths, GroundsLayout.Field[] fields)
+        {
+            TerrainData td = ground.terrainData; Vector3 o = ground.transform.position, size = td.size;
+            RectInt Part(Rect r, int n) { int x = Mathf.Clamp(Mathf.FloorToInt((r.xMin - o.x) / size.x * (n - 1)), 0, n - 1), z = Mathf.Clamp(Mathf.FloorToInt((r.yMin - o.z) / size.z * (n - 1)), 0, n - 1); return new RectInt(x, z, Mathf.Clamp(Mathf.CeilToInt((r.xMax - o.x) / size.x * (n - 1)), x, n - 1) - x + 1, Mathf.Clamp(Mathf.CeilToInt((r.yMax - o.z) / size.z * (n - 1)), z, n - 1) - z + 1); }
+            Vector2 At(int x, int z, int n) => new Vector2(o.x + x / (n - 1f) * size.x, o.z + z / (n - 1f) * size.z);
+            void Level(Rect r, System.Func<Vector2, float> keep) { int n = td.heightmapResolution; RectInt b = Part(r, n); float[,] h = td.GetHeights(b.x, b.y, b.width, b.height); for (int i = 0; i < b.height; i++) for (int j = 0; j < b.width; j++) h[i, j] = Mathf.Lerp((lawn - o.y) / size.y, h[i, j], keep(At(b.x + j, b.y + i, n))); td.SetHeights(b.x, b.y, h); }
+            void Colour(Rect r, System.Action<float[,,], int, int, Vector2> with) { int n = td.alphamapResolution; RectInt b = Part(r, n); float[,,] a = td.GetAlphamaps(b.x, b.y, b.width, b.height); for (int i = 0; i < b.height; i++) for (int j = 0; j < b.width; j++) with(a, i, j, At(b.x + j, b.y + i, n)); td.SetAlphamaps(b.x, b.y, a); }
+            foreach (GroundsLayout.Path path in paths)
+            {
+                Rect r = Grow(GroundsShape.Bounds(path.points), path.width * 0.5f); Level(Grow(r, 24f), p => Smooth((PathDistance(path, p) - path.width * 0.5f - 4f) / 18f));
+                Colour(Grow(r, 6f), (a, i, j, p) => { float want = 0.85f * (1f - Smooth((PathDistance(path, p) - path.width * 0.5f + 4f) / 8f)), has = a[i, j, 2]; if (want <= has) return; for (int k = 0; k < a.GetLength(2); k++) if (k != 2) a[i, j, k] *= (1f - want) / (1f - has); a[i, j, 2] = want; });
+            }
+            foreach (GroundsLayout.Field field in fields)
+            {
+                Rect r = Corners(field.min, field.max); Level(Grow(r, 30f), p => Smooth(Distance(r, p) / 30f)); Colour(Grow(r, 5f), (a, i, j, p) => Mown(field, p, ref a[i, j, 0], ref a[i, j, 1]));
+            }
+            EditorUtility.SetDirty(td); AssetDatabase.SaveAssetIfDirty(td);
         }
 
         /// <summary>Lays layer <paramref name="layer"/> over the others at weight <paramref name="w"/> (the sum stays 1).</summary>

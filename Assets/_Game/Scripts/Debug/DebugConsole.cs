@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 namespace ShiftJam
 {
     /// <summary>
-    /// Playtest tools, on screen. F1 = a note to Claude (DevNotes), F3 = the readout (speed, size, ground, last drop, what E would do); ` (backquote) = the
+    /// Playtest tools, on screen. F4 = a note to Claude (DevNotes), F3 = the readout (speed, size, ground, last drop, what E would do); ` (backquote) = the
     /// console (log tail + commands). Hotkeys: F5 respawn, F6 fly, F7 god (no fall rule), F8 toy/kid, PgUp/PgDn previous
     /// /next checkpoint, F12 mark (a numbered note + a still in the play log, see PlayLog). Spawns itself in the editor and in development
     /// builds, and in a web test build (SHIFTJAM_WEB_TEST, WebBuild -webTest, D-0398); nothing to place in a scene. Type "help" in the console.
@@ -32,7 +32,7 @@ namespace ShiftJam
         private readonly List<string> _history = new List<string>();
         private int _historyAt = -1;
         private string _input = "";
-        private bool _hud = true, _open, _fly, _god, _focusNext;
+        private bool _hud = true, _open, _fly, _god;
         private Vector2 _scroll;
         private float _dt = 1f / 60f, _worst, _worstNow, _worstClock, _lastDrop = -1f, _godKeep = 12f;
         private List<Checkpoint> _cpHud; private float _cpHudNext;
@@ -118,7 +118,7 @@ namespace ShiftJam
             _open = open;
             IsOpen = open;
             if (_input2 != null) _input2.enabled = !open;
-            if (open) { _cursorKeep = Cursor.lockState; _cursorVisibleKeep = Cursor.visible; Cursor.lockState = CursorLockMode.None; Cursor.visible = true; _focusNext = true; }
+            if (open) { _cursorKeep = Cursor.lockState; _cursorVisibleKeep = Cursor.visible; Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
             else { Cursor.lockState = _cursorKeep; Cursor.visible = _cursorVisibleKeep; }
         }
 
@@ -134,7 +134,7 @@ namespace ShiftJam
                 switch (cmd)
                 {
                     case "help":
-                        Say("tp list | tp <n> | tp <name> | tp <x> <y> <z>   next / prev (PgDn/PgUp): checkpoints in order");
+                        Say("tp <part of a place's name, as on the buttons> | tp outside | tp list | tp <n> | tp <object> | tp <x> <y> <z>   next / prev (PgDn/PgUp): checkpoints in order");
                         Say("game (the next mini game) | game prev | game list | game <n> | game <part of its name>: stand at a mini game, at your size now");
                         Say("toy | kid | shift (F8)   fly (F6, WASD + Space/Ctrl, Shift fast)   god (F7: no fall rule)   respawn (F5)   reload");
                         Say("shots (F9): flips between foam darts (fly, fall, stick) and instant shots (land at once on what is under the dot)");
@@ -144,6 +144,7 @@ namespace ShiftJam
                         Say("reveal (replays the playroom reveal from wherever you stand)");
                         Say("core (F2): calls the Pocket Core, a shift core you can use anywhere, a step in front of you");
                         Say("glider: gives (or takes back) the paper-plane glider; as a toy, Jump in the air opens it");
+                        Say("hook: gives (or takes back) the grappling hook; as a toy, Q in the air fires it");
                         Say("workshop (load the Workshop sandbox) | course (back to the course scene)");
                         Say("save (here, active slot) | save clear (empties the active slot)");
                         Say("bedroom reset: the slot forgets the bedroom's lights and star lamp; dark room, lamp asleep, the monsters back whole (D-0228)");
@@ -182,6 +183,7 @@ namespace ShiftJam
                     }
                     case "next": case "prev": StepCheckpoint(cmd == "next" ? 1 : -1); break;
                     case "tp": Teleport(a); break;
+                    case "outside": Teleport(new[] { "tp", "outside" }); break;
                     case "tune": Tune(a); break;
                     case "game": case "games": ToGame(a); break;   // D-0446
                     case "warps":   // D-0393: raise every warp flag in this scene, to try the map's travel without the walk
@@ -209,6 +211,14 @@ namespace ShiftJam
                         if (g == null) { Say("no glider on the player"); break; }
                         g.SetOwned(!g.Owned);
                         Say(g.Owned ? "glider ON (as a toy, Jump in the air)" : "glider off");
+                        break;
+                    }
+                    case "hook":
+                    {
+                        var h = _player.GetComponent<Grapple>();
+                        if (h == null) { Say("no grappling hook on the player"); break; }
+                        h.SetOwned(!h.Owned);
+                        Say(h.Owned ? "hook ON (as a toy, Q in the air)" : "hook off");
                         break;
                     }
                     case "shot": Shot(); break;
@@ -249,6 +259,22 @@ namespace ShiftJam
             Go(cps[_cpIndex].transform.position, cps[_cpIndex].transform.rotation, _cpIndex + " " + cps[_cpIndex].name + " (" + cps[_cpIndex].transform.parent.name + ")");
         }
 
+        /// <summary>D-0574: the places on the console's buttons: every warp flag of the scene, raised or not (nothing is saved), and the
+        /// cores' checkpoints where no flag stands.</summary>
+        private List<(string name, Vector3 at, Quaternion facing)> Places()
+        {
+            var list = new List<(string name, Vector3 at, Quaternion facing)>();
+            foreach (WarpPoint w in WarpPoint.All.OrderBy(w => w.Order)) list.Add((w.Title, w.ArrivePosition, w.ArriveFacing));
+            foreach (Checkpoint c in Checkpoints())
+            {
+                string home = c.transform.parent != null ? c.transform.parent.name : "";
+                if (!c.name.StartsWith("CP_") || (home != "Cores" && !home.StartsWith("Lantern "))) continue;
+                string name = c.name.Substring(3).Replace("ToolRoom", "Tool Room");
+                if (!list.Any(p => p.name.Equals(name, StringComparison.OrdinalIgnoreCase))) list.Add((name, c.transform.position, c.transform.rotation));
+            }
+            return list;
+        }
+
         private void Teleport(string[] a)
         {
             if (a.Length < 2 || a[1] == "list")
@@ -258,6 +284,8 @@ namespace ShiftJam
             }
             if (a.Length >= 4) { Go(new Vector3(float.Parse(a[1]), float.Parse(a[2]), float.Parse(a[3])), _player.transform.rotation, "xyz"); return; }
             if (int.TryParse(a[1], out int n)) { var cps = Checkpoints(); _cpIndex = Mathf.Clamp(n, 0, cps.Count - 1); Go(cps[_cpIndex].transform.position, cps[_cpIndex].transform.rotation, cps[_cpIndex].name); return; }
+            string asked = string.Join(" ", a.Skip(1)); if (asked == "outside" || asked == "garden" || asked == "yard") asked = "Backyard";
+            foreach (var place in Places()) if (place.name.IndexOf(asked, StringComparison.OrdinalIgnoreCase) >= 0) { Go(place.at, place.facing, place.name); return; }
             var go = GameObject.Find(a[1]) ?? FindObjectsByType<Transform>(FindObjectsSortMode.None).FirstOrDefault(t => t.name.Equals(a[1], StringComparison.OrdinalIgnoreCase))?.gameObject;
             if (go == null) { Say("nothing named " + a[1]); return; }
             var rs = go.GetComponentsInChildren<Renderer>(); Vector3 p = go.transform.position;
@@ -297,7 +325,7 @@ namespace ShiftJam
             var s = MotorSettings(); if (s == null) { Say("no settings"); return; }
             if (a.Length < 2) { foreach (var fi in typeof(MovementSettings).GetFields()) Say(fi.Name + " = " + fi.GetValue(s)); return; }
             var field = typeof(MovementSettings).GetField(a[1]); if (field == null) { Say("no field " + a[1]); return; }
-            if (a.Length >= 3) field.SetValue(s, float.Parse(a[2]));
+            if (a.Length >= 3) field.SetValue(s, field.FieldType == typeof(bool) ? (object)(a[2] == "1" || a[2] == "on" || a[2] == "true") : field.FieldType == typeof(int) ? int.Parse(a[2]) : float.Parse(a[2]));
             Say(a[1] + " = " + field.GetValue(s));
         }
 
@@ -395,7 +423,7 @@ namespace ShiftJam
             { slope = Vector3.Angle(hit.normal, Vector3.up); ground = hit.collider.name; }
             float fatal = 12f; var f = typeof(Respawn).GetField("fatalFallHeight", BindingFlags.NonPublic | BindingFlags.Instance); if (f != null) fatal = _god ? _godKeep : (float)f.GetValue(_respawn);
             string drop = _lastDrop < 0 ? "-" : $"{_lastDrop:0.0} / {fatal:0}" + (_lastDrop >= fatal && !_god && _shifter.Size == ShiftSize.Toy ? " <color=#ff6666>RESPAWN</color>" : "");
-            string target = _interactor != null && _interactor.Target != null ? ((Component)_interactor.Target).name + ": \"" + _interactor.Target.PromptFor(_interactor) + "\"" : "-";
+            string target = _interactor != null && _interactor.Target != null ? (_interactor.Target is Component thing ? thing.name : _interactor.Target.GetType().Name) + ": \"" + _interactor.Target.PromptFor(_interactor) + "\"" : "-";
             if (_cpHud == null || Time.unscaledTime >= _cpHudNext) { _cpHud = Checkpoints(); _cpHudNext = Time.unscaledTime + 1f; }   // one scene search a second
             var cps = _cpHud; int claimed = cps.Count(c => c != null && c.Claimed);
             string flags = (_fly ? "<color=#7fd4ff>FLY</color> " : "") + (_god ? "<color=#ffd27f>GOD</color> " : "") + (Time.timeScale != 1f ? $"<color=#ff9f7f>x{Time.timeScale:0.##}</color>" : "");
@@ -410,31 +438,55 @@ namespace ShiftJam
                 $"checkpoints {claimed}/{cps.Count}";
             GUI.Box(new Rect(10, 10, 600, 186), GUIContent.none, _box);
             GUI.Label(new Rect(18, 14, 590, 182), text, _mono);
-            GUI.Label(new Rect(18, Screen.height - 26, 900, 22), "F1 note to Claude   F3 readout   ` console   F5 respawn   F6 fly   F7 god   F8 toy/kid   F9 shots   PgUp/PgDn checkpoints   F12 mark", _monoSmall);
+            GUI.Label(new Rect(18, Screen.height - 26, 900, 22), "F1 keys   F4 note to Claude   F3 readout   ` console   F5 respawn   F6 fly   F7 god   F8 toy/kid   F9 shots   PgUp/PgDn checkpoints   F12 mark", _monoSmall);
         }
 
         private void DrawConsole()
         {
-            float h = Screen.height * 0.45f;
+            var e = Event.current;
+            Type(e);
+            float h = Screen.height * 0.45f, low = h - 30f;
+            // the buttons, as many rows as it takes, right above the line
+            if (_places == null || Time.unscaledTime >= _placesNext) { _places = Places(); _placesNext = Time.unscaledTime + 2f; }
+            float x = 8f; int rows = 1;
+            foreach (var place in _places) { float w = GUI.skin.button.CalcSize(new GUIContent(place.name)).x + 10f; if (x + w > Screen.width - 8f) { x = 8f; rows++; } x += w + 4f; }
+            float top = low - rows * 28f - 4f;
             GUI.Box(new Rect(0, 0, Screen.width, h), GUIContent.none, _box);
-            _scroll = GUI.BeginScrollView(new Rect(8, 6, Screen.width - 16, h - 40), _scroll, new Rect(0, 0, Screen.width - 40, _log.Count * 18f));
+            _scroll = GUI.BeginScrollView(new Rect(8, 6, Screen.width - 16, top - 10), _scroll, new Rect(0, 0, Screen.width - 40, _log.Count * 18f));
             for (int i = 0; i < _log.Count; i++)
             {
                 var l = _log[i]; string c = l.type == LogType.Error || l.type == LogType.Exception ? "#ff7f7f" : l.type == LogType.Warning ? "#ffd27f" : l.text.StartsWith("> ") ? "#7fd4ff" : "#dddddd";
                 GUI.Label(new Rect(0, i * 18f, Screen.width - 40, 18), $"<color={c}>{Escape(l.text)}</color>", _monoSmall);
             }
             GUI.EndScrollView();
-            var e = Event.current;
-            if (e.type == EventType.KeyDown)
+            x = 8f; float y = top;
+            foreach (var place in _places)
             {
-                if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { if (_input.Trim().Length > 0) { _history.Add(_input); _historyAt = -1; Run(_input); } _input = ""; e.Use(); }
-                else if (e.keyCode == KeyCode.UpArrow && _history.Count > 0) { _historyAt = _historyAt < 0 ? _history.Count - 1 : Mathf.Max(0, _historyAt - 1); _input = _history[_historyAt]; e.Use(); }
-                else if (e.keyCode == KeyCode.DownArrow && _historyAt >= 0) { _historyAt++; _input = _historyAt < _history.Count ? _history[_historyAt] : ""; if (_historyAt >= _history.Count) _historyAt = -1; e.Use(); }
-                else if (e.keyCode == KeyCode.BackQuote || e.character == '`') { e.Use(); }
+                float w = GUI.skin.button.CalcSize(new GUIContent(place.name)).x + 10f;
+                if (x + w > Screen.width - 8f) { x = 8f; y += 28f; }
+                if (GUI.Button(new Rect(x, y, w, 24f), place.name) && Bind()) { Go(place.at, place.facing, place.name); SetOpen(false); GUIUtility.ExitGUI(); }
+                x += w + 4f;
             }
-            GUI.SetNextControlName("DebugConsoleInput");
-            _input = GUI.TextField(new Rect(8, h - 30, Screen.width - 16, 24), _input.Replace("`", ""), _mono);
-            if (_focusNext) { GUI.FocusControl("DebugConsoleInput"); _focusNext = false; }
+            GUI.Label(new Rect(8, low, Screen.width - 16, 24), "<color=#7fd4ff>></color> " + Escape(_input) + (Time.unscaledTime % 1f < 0.55f ? "_" : ""), _mono);
+        }
+
+        private List<(string name, Vector3 at, Quaternion facing)> _places; private float _placesNext;
+
+        /// <summary>D-0574: the line is typed by hand, not in a GUI text field. WHY: Unity 6's field keeps the old text's selection when a
+        /// script changes the text (Return clears it, the ` that opens the console is taken out), and then threw on every key, so nothing
+        /// could be typed (his "cant enter it into the console"). Backspace, Ctrl+Backspace, Ctrl+V, and Up / Down for the last lines.</summary>
+        private void Type(Event e)
+        {
+            if (e.type != EventType.KeyDown) return;
+            bool ctrl = e.control || e.command;
+            if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { string line = _input.Trim(); _input = ""; _historyAt = -1; if (line.Length > 0) { _history.Add(line); Run(line); } }
+            else if (e.keyCode == KeyCode.UpArrow) { if (_history.Count > 0) { _historyAt = _historyAt < 0 ? _history.Count - 1 : Mathf.Max(0, _historyAt - 1); _input = _history[_historyAt]; } }
+            else if (e.keyCode == KeyCode.DownArrow) { if (_historyAt >= 0) { _historyAt++; _input = _historyAt < _history.Count ? _history[_historyAt] : ""; if (_historyAt >= _history.Count) _historyAt = -1; } }
+            else if (e.keyCode == KeyCode.Backspace) { if (_input.Length > 0) _input = ctrl ? "" : _input.Substring(0, _input.Length - 1); }
+            else if (ctrl && e.keyCode == KeyCode.V) { foreach (char c in GUIUtility.systemCopyBuffer ?? "") if (!char.IsControl(c) && c != '`') _input += c; }
+            else if (!ctrl && e.character != '\0' && e.character != '`' && !char.IsControl(e.character)) _input += e.character;
+            else return;
+            e.Use();
         }
 
         private static string Escape(string s) => s.Replace("<", "‹").Replace(">", "›");

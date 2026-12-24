@@ -412,7 +412,7 @@ namespace ShiftJam
                 var body = col.attachedRigidbody;
                 Object key = health != null ? health : (Object)body;
                 if (key == null || !_struck.Add(key)) continue;
-                Vector3 at = col.ClosestPoint(origin);
+                Vector3 at = ColliderPoint.Nearest(col, origin);
                 Vector3 to = at - origin;
                 if (to.sqrMagnitude > 1e-6f && Vector3.Dot(to.normalized, forward) < minFacing) { _struck.Remove(key); continue; }
                 if (Blocked(origin, at, col)) { _struck.Remove(key); continue; }

@@ -96,7 +96,8 @@ namespace ShiftJam
                 var l = new GameObject("Glow").AddComponent<Light>();
                 l.transform.SetParent(go.transform, false);
                 l.transform.localPosition = Vector3.up * LampTall * 0.55f;
-                l.type = LightType.Point; l.range = 18f; l.intensity = 3f; l.color = new Color(1f, 0.82f, 0.5f); l.shadows = LightShadows.None;
+                l.type = LightType.Point; l.range = 60f; l.intensity = 30f;   // D-0552: "should glow a lot brighter"
+                l.color = new Color(1f, 0.82f, 0.5f); l.shadows = LightShadows.None;
                 var col = go.AddComponent<SphereCollider>(); col.radius = LampTall * 0.5f; col.center = Vector3.up * LampTall * 0.5f;
                 var target = go.AddComponent<LightTarget>();
                 var tso = new SerializedObject(target);
@@ -128,7 +129,8 @@ namespace ShiftJam
             if (lamp != null)
                 foreach (RaycastHit h in Physics.RaycastAll(new Vector3(c.x, c.y + 300f, c.z), Vector3.down, 400f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
                     if (!h.collider.transform.IsChildOf(lamp.transform)) { top = h; found = true; break; }
-            if (lamp != null && found && top.point.y > c.y + size.y * 0.5f)
+            if (lamp != null && lamp.transform.position.y > c.y + 35f) log.AppendLine($"{Tag} the star lamp stays on the shelf (D-0552)");
+            else if (lamp != null && found && top.point.y > c.y + size.y * 0.5f)
             {
                 Undo.RecordObject(lamp.transform, "lamp");
                 lamp.transform.position = top.point;

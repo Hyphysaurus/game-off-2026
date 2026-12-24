@@ -53,7 +53,7 @@ namespace ShiftJam
         [Tooltip("The garden shed (about 2.5 m).")] public Piece shed = new Piece { height = new Vector2(125f, 125f) };
         [Tooltip("The playground's swing set.")] public Piece swing = new Piece { height = new Vector2(110f, 110f) };
         [Tooltip("The playground's trampoline: its WIDTH in world units (a trampoline is wide and low).")] public Piece trampoline = new Piece { height = new Vector2(140f, 140f) };
-        [Tooltip("The flower beds' flowers (a mix of every kind in the list).")] public Piece bedFlowers = new Piece { height = new Vector2(14f, 22f) };
+        [Tooltip("The flower beds' flowers: names alike but for the last letter are one kind in its colours. The first kind stands in front, Height X tall, the last at the back, Height Y tall.")] public Piece bedFlowers = new Piece { height = new Vector2(13f, 25f) };
         [Tooltip("The bushes along the back of each flower bed.")] public Piece bedBushes = new Piece { height = new Vector2(30f, 45f) };
         [Tooltip("Tools by the shed.")] public Piece wheelbarrow = new Piece { height = new Vector2(32f, 32f) };
         public Piece shovel = new Piece { height = new Vector2(52f, 52f) };
@@ -64,6 +64,9 @@ namespace ShiftJam
         [Tooltip("A balcony's rails, stretched along its sides between their ends and openings (Height is not used).")] public Piece porchRail = new Piece();
         [Min(1f)] public float porchRailHeight = 45f;
         [Tooltip("A bench against a porch's back.")] public Piece porchBench = new Piece { height = new Vector2(48f, 48f) };
+        [Tooltip("The lantern over each of the garden's cores (D-0564).")] public Piece lamp = new Piece { height = new Vector2(19f, 19f) };
+        [Tooltip("The flat stone each of those cores stands on (scaled by width).")] public Piece slab = new Piece();
+        [Tooltip("By the garden's gate.")] public Piece mailbox = new Piece { height = new Vector2(46f, 46f) };
         [Tooltip("Flower pots by a porch's front corners.")] public Piece porchPot = new Piece { height = new Vector2(30f, 38f) };
         [Tooltip("A pot's width across (its widest side), which sizes it instead of Height: the pack's flower pots are low square planters (1.8 wide, 0.76 high), so sized by height they came out ~85 across and stood into the posts (30 Nov). 0: by Height.")] [Min(0f)] public float porchPotWidth = 40f;
         [Tooltip("Gap kept between a pot's widest point and the posts (and the porch's open edges): each pot is measured once placed and moved in by its own size plus this.")] [Min(0f)] public float porchPotClearance = 4f;
@@ -75,7 +78,7 @@ namespace ShiftJam
         public Color rope = new Color(0.92f, 0.9f, 0.84f);
         [Tooltip("The laundry on a line: one colour a piece, in turn.")] public Color[] laundry = { new Color(0.97f, 0.96f, 0.92f), new Color(0.55f, 0.75f, 0.95f), new Color(0.98f, 0.82f, 0.35f), new Color(0.95f, 0.6f, 0.68f), new Color(0.6f, 0.85f, 0.7f) };
         [Tooltip("Laundry width and drop ranges in world units (a towel is about 25 wide).")] public Vector2 laundryWidth = new Vector2(16f, 26f), laundryDrop = new Vector2(20f, 32f);
-        [Tooltip("The pack's grass draws white in a plain Lit copy (its colour lives in its shader): this tints the grass copies.")] public Color grassTint = new Color(0.48f, 0.7f, 0.32f);
+        [Tooltip("The pack's grass draws white in a plain Lit copy (its colour lives in its shader): this tints the grass copies.")] public Color grassTint = new Color(0.27f, 0.42f, 0.16f);
         [Tooltip("Smoothness of the URP Lit copies of the pack materials.")] public float swapSmoothness = 0.15f;
     }
 }

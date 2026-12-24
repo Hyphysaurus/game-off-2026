@@ -32,7 +32,7 @@ namespace ShiftJam
 
         private bool Playable => _s.on && word.Length == WordRun.Longest && letters.Length == WordRun.Letters && (!NetSession.InParty || _s.online);
 
-        private void Awake() { _s = WordSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); pointer.gameObject.SetActive(false); }
+        private void Awake() { _s = WordSettings.Load(); _voice = new MiniGameVoice(gameObject, 0f); _voice.Cursor(pointer); pointer.gameObject.SetActive(false); }
         private void OnEnable() { session.Ended += Stop; }
         private void OnDisable() { session.Ended -= Stop; Stop(); }
         private void OnDestroy() => _hud.Destroy();
@@ -47,7 +47,7 @@ namespace ShiftJam
             MiniGameInput k = session.Read; if (k.Back) { session.End(); return; } if (_told) { if (k.Confirm) Begin(); return; }
             if (_run.Tick(Time.deltaTime)) { if (_run.Over) { Finish(); return; } Show(); Title(); } if (_run.Now != WordRun.Phase.Guess) return;
             int x = _at % Across, y = _at / Across; if (k.Step.x != 0) x = (x + k.Step.x + Across) % Across; if (k.Step.y != 0) y = k.Step.y > 0 ? 0 : 1; _at = y * Across + x; pointer.position = letters[_at].transform.position; if (!k.Confirm) return;
-            int what = _run.Try(_at); if (what == 0) return; _voice.Play(what < 0 ? _s.bad : _run.Now == WordRun.Phase.Tell ? _s.done : _s.good); Show(); if (_run.Over) Finish(); else Title();
+            int what = _run.Try(_at); if (what == 0) return; { MiniGameVoice v = _voice.At(letters[_at].transform); if (what < 0) v.Bad(_s.bad); else v.Good(_run.Now == WordRun.Phase.Tell ? _s.done : _s.good); } Show(); if (_run.Over) Finish(); else Title();
         }
 
         private void Begin() { _run = new WordRun(_s, System.Environment.TickCount); _told = false; _at = 0; pointer.gameObject.SetActive(true); Show(); Title(); }

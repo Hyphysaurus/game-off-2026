@@ -20,6 +20,8 @@ namespace ShiftJam
 
         private float _from, _to;
         private float _progress = 1f;
+        private Vector3 _slide;   // D-0570: how far the feet move while the size changes, and the share of it done
+        private float _slid;
 
         public ShiftSize Size { get; private set; }
         /// <summary>The shift settings this player uses (the core rules read them, D-0261).</summary>
@@ -57,6 +59,12 @@ namespace ShiftJam
             if (GetComponent<PlayerMotor>() != null && GetComponent<ShiftMoments>() == null) gameObject.AddComponent<ShiftMoments>();
             // And stamina for sprinting and gliding (D-0257): its wheel shows beside the player played on this PC.
             if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerStamina>() == null) gameObject.AddComponent<PlayerStamina>();
+            // And a way out of a gap it no longer fits through (D-0570).
+            if (GetComponent<PlayerMotor>() != null && GetComponent<WiggleFree>() == null) gameObject.AddComponent<WiggleFree>();
+            // The grappling hook (D-0572): does nothing until it is found.
+            if (GetComponent<PlayerMotor>() != null && GetComponent<Grapple>() == null) gameObject.AddComponent<Grapple>();
+            // The air rushing by, on the plane, the parachute, the hook and a rope (D-0573).
+            if (GetComponent<PlayerMotor>() != null && GetComponent<AirFx>() == null) gameObject.AddComponent<AirFx>();
             Size = startSize;
             Scale = ScaleOf(Size);
             Apply(Scale);
@@ -68,10 +76,15 @@ namespace ShiftJam
 
         /// <summary>Begins growing or shrinking to the given size; <paramref name="aroundMiddle"/>: the body's middle stays
         /// where it is instead of the feet (the carried shift in the air, D-0094). Nothing happens if already that size or mid-shift.</summary>
-        public void ShiftTo(ShiftSize size, bool aroundMiddle)
+        public void ShiftTo(ShiftSize size, bool aroundMiddle) => ShiftTo(size, aroundMiddle, Vector3.zero);
+
+        /// <summary>The same, and the feet end <paramref name="slide"/> from where they are (D-0570: a toy too near a wall or a piece of
+        /// furniture steps out to the nearest spot with room for the kid as it grows, ShiftCharge.RoomNear).</summary>
+        public void ShiftTo(ShiftSize size, bool aroundMiddle, Vector3 slide)
         {
             if (Shifting || size == Size) return;
             AroundMiddle = aroundMiddle;
+            _slide = slide; _slid = 0f;
             Size = size;
             _from = Scale;
             _to = ScaleOf(size);
@@ -83,7 +96,7 @@ namespace ShiftJam
         /// <summary>Becomes the size at once: no shift, no events, no warp. Loading a save uses it.</summary>
         public void SetSizeNow(ShiftSize size)
         {
-            AroundMiddle = false; Size = size; Scale = ScaleOf(size); _progress = 1f; Apply(Scale);
+            AroundMiddle = false; _slide = Vector3.zero; Size = size; Scale = ScaleOf(size); _progress = 1f; Apply(Scale);
         }
 
         public void Toggle() => ShiftTo(Size == ShiftSize.Toy ? ShiftSize.Kid : ShiftSize.Toy);
@@ -99,6 +112,12 @@ namespace ShiftJam
             // Geometric blend: halfway between 0.125 and 1 is 0.35, not 0.56. Growth looks even that way.
             Scale = _from * Mathf.Pow(_to / _from, k);
             Apply(Scale);
+            if (_slide != Vector3.zero) SlideTo(Mathf.SmoothStep(0f, 1f, _progress * 1.6f));   // there before the body is big
+            // D-0570: the character controller keeps its MIDDLE where it was when only the size changes, until it is told to look at the
+            // transform again. A shrinking player's feet left the floor (10 units up, five times the toy's height), and off a bed or a
+            // sofa the fall that followed broke the toy and sent it back to the checkpoint; a growing one's feet went under the floor,
+            // into the net there, and back it went too.
+            Physics.SyncTransforms();
             if (!Shifting)
             {
                 Scale = _to;
@@ -106,6 +125,13 @@ namespace ShiftJam
                 Shifted?.Invoke(Size);
                 GameEvents.RaiseShifted(this, Size);
             }
+        }
+
+        private void SlideTo(float share)
+        {
+            transform.position += _slide * (share - _slid);
+            _slid = share;
+            if (share >= 1f) _slide = Vector3.zero;
         }
 
         private void Apply(float scale) => transform.localScale = Vector3.one * scale;

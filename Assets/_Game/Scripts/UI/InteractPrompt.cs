@@ -9,14 +9,22 @@ namespace ShiftJam
     /// of the screen: each key as its Kenney glyph (or a cream key cap), its words in bold capitals, gold dashes between,
     /// on a dark pixel panel; the scene's label is left empty. The footer keeps clear of the hotbar (bottom left) and the
     /// status panel (bottom right): it sits between them, or over them when there is no room between. A new line pops,
-    /// "Charge full" bounces, a refusal shakes, as before. It hides under the menus, the key sheet and the console.</summary>
+    /// "Charge full" bounces, a refusal shakes, as before. It hides under the menus, the key sheet and the console.
+    /// WHAT IS IN THE HANDS (jam feedback, 23 Dec: "show a Release prompt the whole time the player is holding something, such as
+    /// the flashlight"): a second, smaller line under the first, there for as long as anything is held: the key that lets go
+    /// first, then what else the thing does. The turntable in the toy box used to show nothing at all once it was held, and the
+    /// flashlight's line gave way to whatever stood near. The pad's buttons show after the pad was used last.</summary>
     public sealed class InteractPrompt : MonoBehaviour
     {
         [SerializeField] private Interactor interactor;
         [SerializeField] private TMP_Text label;
         [SerializeField] private string keyName = "E";
         [SerializeField, Tooltip("Optional. Shown when nothing is in reach but something is carried.")] private Carrier carrier;
-        [SerializeField] private string heldHint = "LMB  Light     X  Put down";
+        [SerializeField, Tooltip("A line under the prompt for as long as something is held: how to let go of it.")] private bool heldLine = true;
+        // What is in the hands and its words, first how to let go: on the keyboard, on a pad (its letters are the Xbox pad's). PLACEHOLDER words, his to rewrite.
+        private enum InHands { Nothing, Turned, Pushed, Heavy, Arms, Light, LightAndGun, Tool, Gun }
+        private static readonly string[] HeldKeys = { "", "E  Release     A/D  Turn", "E  Release     W/S  Push and pull     Mouse  Turn", "E  Release", "E  Release     Click  Throw     Wheel  Nearer or farther     Hold R  Turn", "X  Release     LMB  Light on or off", "X  Put weapon away     L  Light on or off", "X  Release", "X  Put away     Z  Drop" };
+        private static readonly string[] HeldPad = { "", "Y  Release     Stick  Turn", "Y  Release     Stick  Push and pull     Right stick  Turn", "Y  Release", "Y  Release     X  Throw     LB  Turn", "B  Release     X  Light on or off", "B  Put weapon away     Hold Up  Light on or off", "B  Release", "B  Put away     Down  Drop" };
 
         private const float ShakeSeconds = 0.6f;
         // The pixel footer (D-0243): its canvas's sorting (over the HUD's panels, under the toasts), its padding inside the
@@ -34,6 +42,13 @@ namespace ShiftJam
         private RectTransform _canvasRt, _panel;
         private CanvasGroup _footerGroup;
         private PixelKit.KeyRow _row;
+        // The held line: its panel under the prompt's, its row, its words now and when they came.
+        private const float HeldGlyph = 24f, HeldPadX = 14f, HeldPadY = 7f, HeldGap = 6f;
+        private RectTransform _heldPanel;
+        private PixelKit.KeyRow _heldRow;
+        private string _held = "";
+        private WeaponHolder _holder;
+        private Interactor _holderOf;
         private float _changedAt = float.NegativeInfinity;
         private bool _bounce;
         private Vector2 _placed = new Vector2(float.NaN, float.NaN);
@@ -82,19 +97,50 @@ namespace ShiftJam
                 var own = GameObject.Find("Player");
                 if (own != null) { own.TryGetComponent(out interactor); if (carrier == null) own.TryGetComponent(out carrier); }
             }
-            if (interactor == null || (label == null && _footer == null)) { if (_footer != null) Show(""); return; }
-            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen) { Show(""); return; }
+            if (interactor == null || (label == null && _footer == null)) { if (_footer != null) { Show(""); ShowHeld(""); } return; }
+            if (Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen) { Show(""); ShowHeld(""); return; }
+            InHands hands = heldLine ? Hands() : InHands.Nothing;
+            ShowHeld((DrivingHud.UsingPad() ? HeldPad : HeldKeys)[(int)hands]);
             if (Time.unscaledTime < _refusalUntil && !string.IsNullOrEmpty(_refusal)) { Show(_refusal); return; }
             // The grab first: what it holds, or the prop under the aim. Then whatever is in reach. Then why the aimed-at
             // prop can't be grabbed ("Too big"), then the hand-carry hint.
             var grab = interactor.Grab;
             bool grabOn = grab != null && grab.isActiveAndEnabled;
+            if (hands == InHands.Arms || hands == InHands.Turned || hands == InHands.Pushed || hands == InHands.Heavy) { Show(""); return; }   // both hands are on it: E lets go, nothing else is offered
             if (grabOn && !string.IsNullOrEmpty(grab.Hint)) { Show(grab.Hint); return; }
             IInteractable target = interactor.Target;
             string words = target != null ? target.PromptFor(interactor) : "";
             if (!string.IsNullOrEmpty(words)) Show(target is IHintOnly || (target is CarSeat seat && !seat.CanDrive(interactor)) ? words : $"{keyName}  {words}");
             else if (grabOn && !string.IsNullOrEmpty(grab.Why)) Show(grab.Why);
-            else Show(carrier != null && carrier.Held != null ? heldHint : "");
+            else Show("");
+        }
+
+        /// <summary>What this player holds now, the thing the let-go key acts on first.</summary>
+        private InHands Hands()
+        {
+            Grabbable heavy = Grabbable.HeldBy(interactor.gameObject);
+            if (heavy != null) return heavy.TurnsByStick ? InHands.Turned : heavy.Pushes ? InHands.Pushed : InHands.Heavy;
+            if (!interactor.isActiveAndEnabled) return InHands.Nothing;   // parked: driving, a mini game, first person (its own hint)
+            if (interactor.Grab != null && interactor.Grab.Holding) return InHands.Arms;
+            if (_holderOf != interactor) { _holderOf = interactor; _holder = interactor.GetComponent<WeaponHolder>(); }
+            bool gun = _holder != null && _holder.isActiveAndEnabled && _holder.Armed;
+            Carryable tool = carrier != null && carrier.isActiveAndEnabled ? carrier.Held : null;
+            if (tool != null) { bool light = tool.GetComponent<Flashlight>() != null; return light ? gun ? InHands.LightAndGun : InHands.Light : InHands.Tool; }
+            return gun ? InHands.Gun : InHands.Nothing;
+        }
+
+        /// <summary>The held line's words (the pixel look only): laid out when they change; empty takes the panel away.</summary>
+        private void ShowHeld(string text)
+        {
+            if (_heldPanel == null || string.Equals(text, _held)) return;
+            _held = text;
+            bool any = text.Length > 0;
+            _heldPanel.gameObject.SetActive(any);
+            if (!any) { _heldRow.Clear(); return; }
+            _heldRow.Prompt(text);
+            _heldPanel.sizeDelta = new Vector2(Mathf.Round(_heldRow.Width + HeldPadX * 2f), HeldGlyph + HeldPadY * 2f);
+            _heldRow.Root.anchoredPosition = new Vector2(-Mathf.Round(_heldRow.Width * 0.5f), 0f);
+            _placed = new Vector2(float.NaN, float.NaN);
         }
 
         private void LateUpdate()
@@ -117,6 +163,10 @@ namespace ShiftJam
             PixelKit.Panel(_panel, PixelKit.Frame.Footer);
             _row = new PixelKit.KeyRow(_panel, "Keys", PixelKit.Body, PixelKit.Cream);
             _panel.gameObject.SetActive(false);
+            _heldPanel = BuildUiKit.Rect("Held", _canvasRt, Vector2.zero, Vector2.zero, new Vector2(0.5f, 0f), new Vector2(960f, PixelKit.Edge), new Vector2(100f, HeldGlyph + HeldPadY * 2f));
+            PixelKit.Panel(_heldPanel, PixelKit.Frame.Footer);
+            _heldRow = new PixelKit.KeyRow(_heldPanel, "Held keys", PixelKit.Body, PixelKit.Cream, HeldGlyph, 8f, 10f, 10f);
+            _heldPanel.gameObject.SetActive(false);
         }
 
         /// <summary>New words for the footer: laid out once, then popped (bounced for "Charge full", shaken when refused).</summary>
@@ -141,13 +191,14 @@ namespace ShiftJam
         {
             bool covered = PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen
                 || Opening.Playing || GunSnatch.CameraBusy || StarGot.TakesScreen;
-            float alpha = covered || !_panel.gameObject.activeSelf ? 0f : 1f;
+            bool main = _panel.gameObject.activeSelf, held = _heldPanel != null && _heldPanel.gameObject.activeSelf;
+            float alpha = covered || !main && !held ? 0f : 1f;
             if (_footerGroup.alpha != alpha) _footerGroup.alpha = alpha;
             if (alpha <= 0f) { PixelKit.FooterTop = 0f; return; }   // hidden: the speech card need not keep above it
 
             // Between the hotbar's right edge and the status panel's left edge, as near the middle as it fits; over both
             // when the room between is too narrow for it.
-            float screen = _canvasRt.rect.width, wide = _panel.sizeDelta.x;
+            float screen = _canvasRt.rect.width, wide = Mathf.Max(main ? _panel.sizeDelta.x : 0f, held ? _heldPanel.sizeDelta.x : 0f);
             float left = PixelKit.HotbarRight > 0f ? PixelKit.HotbarRight + Clear : PixelKit.Edge;
             float right = screen - (PixelKit.StatusWide > 0f ? PixelKit.StatusWide + Clear : PixelKit.Edge);
             float x, y;
@@ -161,6 +212,8 @@ namespace ShiftJam
                 x = Mathf.Clamp(screen * 0.5f, PixelKit.Edge + wide * 0.5f, Mathf.Max(PixelKit.Edge + wide * 0.5f, screen - PixelKit.Edge - wide * 0.5f));
                 y = Mathf.Max(PixelKit.HotbarTop, PixelKit.StatusTop, PixelKit.Edge) + Clear;
             }
+            if (held) { var low = new Vector2(Mathf.Round(x), Mathf.Round(y)); if (_heldPanel.anchoredPosition != low) _heldPanel.anchoredPosition = low; y += _heldPanel.sizeDelta.y + HeldGap; }   // the held line keeps its place; the prompt stands on it
+            if (!main) { PixelKit.FooterTop = y - HeldGap; return; }
             var at = new Vector2(Mathf.Round(x), Mathf.Round(y));
             PixelKit.FooterTop = at.y + _panel.sizeDelta.y;   // its top edge: the toy's speech card keeps above it (26 Nov)
             float t = Time.unscaledTime - _changedAt;

@@ -58,6 +58,8 @@ namespace ShiftJam
         public event Action AimPressed;
         /// <summary>True while Block is held (Q, pad LB).</summary>
         public bool BlockHeld => _block != null && _block.IsPressed();
+        /// <summary>The same button going down (Q, LB): in the air, where there is nothing to block, it fires the grappling hook (D-0572).</summary>
+        public event Action BlockPressed;
         /// <summary>Raised once per press of the Dodge action (Left Ctrl, pad RT): the dodge roll.</summary>
         public event Action Dodge;
         /// <summary>True while the rotate key (R or the right mouse button) is held: the first-person grab turns the held thing.</summary>
@@ -135,6 +137,7 @@ namespace ShiftJam
             _drop.performed += OnDrop;
             _aim.performed += OnAim;
             _dodge.performed += OnDodge;
+            _block.performed += OnBlock;
             _look.performed += OnLook;
             _look.canceled += OnLook;
             _previous.performed += OnPrevious;
@@ -165,6 +168,7 @@ namespace ShiftJam
             _drop.performed -= OnDrop;
             _aim.performed -= OnAim;
             _dodge.performed -= OnDodge;
+            _block.performed -= OnBlock;
             _look.performed -= OnLook;
             _look.canceled -= OnLook;
             _stickLook = Vector2.zero;
@@ -182,6 +186,7 @@ namespace ShiftJam
         private void OnDrop(InputAction.CallbackContext _) => Drop?.Invoke();
         private void OnAim(InputAction.CallbackContext _) => AimPressed?.Invoke();
         private void OnDodge(InputAction.CallbackContext _) => Dodge?.Invoke();
+        private void OnBlock(InputAction.CallbackContext _) => BlockPressed?.Invoke();
         private void OnPrevious(InputAction.CallbackContext ctx) { if (!(ctx.control?.device is Keyboard)) Previous?.Invoke(); }   // 1 is a slot key
         private void OnNext(InputAction.CallbackContext ctx) { if (!(ctx.control?.device is Keyboard)) Next?.Invoke(); }           // 2 is a slot key
         private void OnShift(InputAction.CallbackContext _) => Shift?.Invoke();

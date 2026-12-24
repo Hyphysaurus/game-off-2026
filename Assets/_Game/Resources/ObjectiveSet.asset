@@ -26,7 +26,7 @@ MonoBehaviour:
   steps:
   - id: wake-box
     text: Turn the flashlight toward the core
-    target: 
+    target: Environment/Zones/R1_Bedroom/ToyBox/Turntable
     doneWhen:
     - when: 0
       objects:
@@ -34,6 +34,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Bedroom
+    thought: That flashlight spins round. Maybe I can point it at the dark thing.
   - id: first-grow
     text: Use the glowing core to grow
     target: Environment/Zones/R1_Bedroom/ToyBox/ShiftCore
@@ -44,6 +45,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Bedroom
+    thought: It's humming. I think it wants me to touch it.
   - id: under-bed
     text: Find what's under the bed
     target: 
@@ -54,6 +56,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Bedroom
+    thought: Something just moved under the bed...
   - id: knock-out
     text: Light the three night-lights under the bed
     target: 
@@ -64,6 +67,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Bedroom
+    thought: Three little lamps down here, all fast asleep.
   - id: little-door
     text: 'Open the little door: the switch on the shelf'
     target: 
@@ -74,6 +78,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Bedroom
+    thought: There's a switch way up on that shelf. Easy, if I were big.
   - id: through-door
     text: Go through the little door
     target: Environment/Zones/R1_Bedroom/Goal
@@ -89,6 +94,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Bedroom
+    thought: The little door's open! It's just my size. My small size.
   - id: tall-end
     text: Follow the hallway to its tall end
     target: 
@@ -99,6 +105,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Hallway
+    thought: 
   - id: core-a
     text: 'Grow: the core in the army fort'
     target: 
@@ -109,6 +116,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Playroom
+    thought: 
   - id: safe
     text: Lift the safe off the wardrobe hole
     target: 
@@ -119,6 +127,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Playroom
+    thought: 
   - id: core-b
     text: 'Shrink: the core on the desk'
     target: 
@@ -129,6 +138,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Playroom
+    thought: 
   - id: wardrobe
     text: Go into the hole under the wardrobe
     target: Environment/Zones/R3_Playroom/WardrobeHole
@@ -144,6 +154,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Playroom
+    thought: 
   - id: core-c
     text: 'Grow: the core at the top'
     target: Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
@@ -159,6 +170,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Wardrobe
+    thought: 
   - id: sill
     text: Out the window
     target: Environment/Zones/R3_Playroom/PlayroomWindow/Window
@@ -174,6 +186,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Window
+    thought: 
   - id: window-home
     text: Climb back up to the bedroom window
     target: Environment/Zones/R0_Outside/Garden Gameplay/Window Goal
@@ -184,6 +197,7 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
     room: Garden
+    thought: 
   stars:
   - id: light-bedroom
     title: Light up the bedroom
@@ -374,7 +388,7 @@ MonoBehaviour:
     doneWhen: []
   - id: hoop-shots
     title: Hoop shots
-    room: Playroom
+    room: Garden
     doneWhen: []
   - id: disc-scores
     title: Disc scores
@@ -382,19 +396,19 @@ MonoBehaviour:
     doneWhen: []
   - id: jigsaw
     title: Jigsaw
-    room: Playroom
+    room: Study
     doneWhen: []
   - id: train-run
     title: Train run
-    room: Downstairs
+    room: Attic
     doneWhen: []
   - id: gallery
     title: Shooting gallery
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: tank-battle
     title: Tank battle
-    room: Downstairs
+    room: Attic
     doneWhen: []
   - id: copycat
     title: Copycat
@@ -402,7 +416,7 @@ MonoBehaviour:
     doneWhen: []
   - id: block-stack
     title: Block stack
-    room: Downstairs
+    room: Tool Room
     doneWhen: []
   - id: claw-hunt
     title: Claw hunt
@@ -410,15 +424,15 @@ MonoBehaviour:
     doneWhen: []
   - id: marble-maze
     title: Marble maze
-    room: Bedroom
+    room: Garden
     doneWhen: []
   - id: drawing-pairs
     title: Drawing pairs
-    room: Playroom
+    room: Study
     doneWhen: []
   - id: puck-table
     title: Puck table
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: helicopter-rings
     title: Helicopter rings
@@ -426,11 +440,11 @@ MonoBehaviour:
     doneWhen: []
   - id: code-safe
     title: Code safe
-    room: Downstairs
+    room: Study
     doneWhen: []
   - id: pop-up-monsters
     title: Pop-up monsters
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: cup-shuffle
     title: Cup shuffle
@@ -438,23 +452,23 @@ MonoBehaviour:
     doneWhen: []
   - id: four-in-a-row
     title: Four in a row
-    room: Playroom
+    room: Games Room
     doneWhen: []
   - id: spinning-tops
     title: Spinning tops
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: floor-golf
     title: Floor golf
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: domino-line
     title: Domino line
-    room: Bedroom
+    room: Garden
     doneWhen: []
   - id: parking-jam
     title: Parking jam
-    room: Playroom
+    room: Garage
     doneWhen: []
   - id: penalty-kicks
     title: Penalty kicks
@@ -462,7 +476,7 @@ MonoBehaviour:
     doneWhen: []
   - id: marble-ring
     title: Marble ring
-    room: Downstairs
+    room: Garden
     doneWhen: []
   - id: koi-pond
     title: Koi pond
@@ -474,11 +488,11 @@ MonoBehaviour:
     doneWhen: []
   - id: statues
     title: Statues
-    room: Downstairs
+    room: Attic
     doneWhen: []
   - id: cannon-forts
     title: Cannon forts
-    room: Downstairs
+    room: Garage
     doneWhen: []
   - id: fruit-catch
     title: Fruit catch
@@ -486,15 +500,15 @@ MonoBehaviour:
     doneWhen: []
   - id: skip-bar
     title: Skip bar
-    room: Downstairs
+    room: Tool Room
     doneWhen: []
   - id: sinking-blocks
     title: Sinking blocks
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: floor-lights
     title: Floor lights
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: chicken-yard
     title: Chicken yard
@@ -502,19 +516,19 @@ MonoBehaviour:
     doneWhen: []
   - id: dance-mat
     title: Dance mat
-    room: Bedroom
+    room: Basement
     doneWhen: []
   - id: box-pushing
     title: Box pushing
-    room: Downstairs
+    room: Garage
     doneWhen: []
   - id: ring-tower
     title: Ring tower
-    room: Bedroom
+    room: Garden
     doneWhen: []
   - id: darts
     title: Darts
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: treasure-detector
     title: Treasure detector
@@ -526,15 +540,15 @@ MonoBehaviour:
     doneWhen: []
   - id: sliding-picture
     title: Sliding picture
-    room: Games Room
+    room: Attic
     doneWhen: []
   - id: reversi
     title: Reversi
-    room: Downstairs
+    room: Games Room
     doneWhen: []
   - id: slot-race
     title: Slot race
-    room: Downstairs
+    room: Garage
     doneWhen: []
   - id: sea-battle
     title: Sea battle
@@ -542,15 +556,15 @@ MonoBehaviour:
     doneWhen: []
   - id: pinball
     title: Pinball
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: catch-rabbit
     title: Catch the rabbit
-    room: Bedroom
+    room: Garden
     doneWhen: []
   - id: rail-puzzle
     title: Rail puzzle
-    room: Bedroom
+    room: Attic
     doneWhen: []
   - id: marble-solitaire
     title: Marble solitaire
@@ -558,7 +572,7 @@ MonoBehaviour:
     doneWhen: []
   - id: shuffleboard
     title: Shuffleboard
-    room: Downstairs
+    room: Basement
     doneWhen: []
   - id: hallway-run
     title: Hallway run
@@ -566,11 +580,11 @@ MonoBehaviour:
     doneWhen: []
   - id: mancala
     title: Mancala
-    room: Downstairs
+    room: Games Room
     doneWhen: []
   - id: match-boxes
     title: Matchstick boxes
-    room: Downstairs
+    room: Tool Room
     doneWhen: []
   - id: keep-it-up
     title: Keep it up
@@ -578,7 +592,7 @@ MonoBehaviour:
     doneWhen: []
   - id: keyboard-run
     title: Keyboard run
-    room: Downstairs
+    room: Study
     doneWhen: []
   - id: night-watch
     title: Night watch
@@ -594,7 +608,7 @@ MonoBehaviour:
     doneWhen: []
   - id: push-your-luck
     title: Push your luck
-    room: Bedroom
+    room: Study
     doneWhen: []
   - id: set-the-clock
     title: Set the clock
@@ -602,7 +616,7 @@ MonoBehaviour:
     doneWhen: []
   - id: who-is-it
     title: Who is it?
-    room: Playroom
+    room: Study
     doneWhen: []
   - id: tumble-course
     title: Tumble course
@@ -610,11 +624,11 @@ MonoBehaviour:
     doneWhen: []
   - id: balloon-landing
     title: Balloon landing
-    room: Downstairs
+    room: Garden
     doneWhen: []
   - id: bull-ring
     title: Bull ring
-    room: Downstairs
+    room: Garden
     doneWhen: []
   - id: sum-run
     title: Sum run
@@ -622,7 +636,7 @@ MonoBehaviour:
     doneWhen: []
   - id: dress-alike
     title: Dress alike
-    room: Games Room
+    room: Attic
     doneWhen: []
   - id: lost-mascots
     title: Lost mascots
@@ -630,11 +644,11 @@ MonoBehaviour:
     doneWhen: []
   - id: crumbling-floor
     title: Crumbling floor
-    room: Downstairs
+    room: Garage
     doneWhen: []
   - id: odd-ball
     title: Odd ball
-    room: Downstairs
+    room: Study
     doneWhen: []
   - id: shut-the-box
     title: Shut the box
@@ -642,11 +656,11 @@ MonoBehaviour:
     doneWhen: []
   - id: musical-chairs
     title: Musical chairs
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: goalkeeper
     title: Goalkeeper
-    room: Downstairs
+    room: Garden
     doneWhen: []
   - id: guess-the-word
     title: Guess the word
@@ -654,7 +668,7 @@ MonoBehaviour:
     doneWhen: []
   - id: cross-the-traffic
     title: Cross the traffic
-    room: Playroom
+    room: Garage
     doneWhen: []
   - id: mine-field
     title: Mine field
@@ -662,11 +676,11 @@ MonoBehaviour:
     doneWhen: []
   - id: block-shower
     title: Block shower
-    room: Playroom
+    room: Garage
     doneWhen: []
   - id: ice-slide
     title: Ice slide
-    room: Playroom
+    room: Downstairs
     doneWhen: []
   - id: water-the-flowers
     title: Water the flowers
@@ -674,7 +688,7 @@ MonoBehaviour:
     doneWhen: []
   - id: bowling
     title: Bowling
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: picture-by-numbers
     title: Picture by numbers
@@ -698,7 +712,7 @@ MonoBehaviour:
     doneWhen: []
   - id: chick-line
     title: Chick line
-    room: Playroom
+    room: Garden
     doneWhen: []
   - id: sandwich-stand
     title: Sandwich stand
@@ -706,7 +720,7 @@ MonoBehaviour:
     doneWhen: []
   - id: hurdle-race
     title: Hurdle race
-    room: Playroom
+    room: Garage
     doneWhen: []
   - id: colour-flood
     title: Colour flood
@@ -722,15 +736,15 @@ MonoBehaviour:
     doneWhen: []
   - id: sliding-walls
     title: Sliding walls
-    room: Playroom
+    room: Garage
     doneWhen: []
   - id: ring-sorting
     title: Ring sorting
-    room: Games Room
+    room: Study
     doneWhen: []
   - id: colour-call
     title: Colour call
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: bell-duel
     title: Bell duel
@@ -738,7 +752,7 @@ MonoBehaviour:
     doneWhen: []
   - id: hot-potato
     title: Hot potato
-    room: Playroom
+    room: Basement
     doneWhen: []
   - id: spot-the-difference
     title: Spot the difference
@@ -754,11 +768,11 @@ MonoBehaviour:
     doneWhen: []
   - id: gear-table
     title: Gear table
-    room: Games Room
+    room: Tool Room
     doneWhen: []
   - id: car-jump
     title: Car jump
-    room: Playroom
+    room: Garage
     doneWhen: []
   - id: balloon-bounce
     title: Balloon bounce
@@ -774,11 +788,11 @@ MonoBehaviour:
     doneWhen: []
   - id: toy-guard
     title: Toy guard
-    room: Playroom
+    room: Tool Room
     doneWhen: []
   - id: yarn
     title: Yarn
-    room: Games Room
+    room: Attic
     doneWhen: []
   - id: ring-toss
     title: Ring toss
@@ -790,7 +804,7 @@ MonoBehaviour:
     doneWhen: []
   - id: crane
     title: Toy crane
-    room: Bedroom
+    room: Garden
     doneWhen: []
   - id: mirror-picture
     title: Mirror picture
@@ -810,6 +824,86 @@ MonoBehaviour:
     doneWhen: []
   - id: raft-race
     title: Raft race
+    room: Garden
+    doneWhen: []
+  - id: yard-lanterns
+    title: Lanterns in the woods
+    room: Garden
+    doneWhen: []
+  - id: yard-soldiers
+    title: Break the camp
+    room: Garden
+    doneWhen: []
+  - id: yard-stones
+    title: Stepping stones
+    room: Garden
+    doneWhen: []
+  - id: yard-log
+    title: The hollow log
+    room: Garden
+    doneWhen: []
+  - id: yard-mushrooms
+    title: Mushroom bounce
+    room: Garden
+    doneWhen: []
+  - id: yard-chest
+    title: Five gems
+    room: Garden
+    doneWhen: []
+  - id: yard-kitten
+    title: Kitten home
+    room: Garden
+    doneWhen: []
+  - id: garage-door
+    title: Top of the garage door
+    room: Garage
+    doneWhen: []
+  - id: hook-castle
+    title: Storm the shelf
+    room: Playroom
+    doneWhen: []
+  - id: hook-saturn
+    title: A walk round Saturn
+    room: Playroom
+    doneWhen: []
+  - id: hook-books
+    title: Over the books
+    room: Study
+    doneWhen: []
+  - id: hook-ship
+    title: All aboard
+    room: Attic
+    doneWhen: []
+  - id: hook-lift
+    title: Going up
+    room: Garden
+    doneWhen: []
+  - id: hook-hats
+    title: Hats off
+    room: Downstairs
+    doneWhen: []
+  - id: hook-tree
+    title: Star on top
+    room: Downstairs
+    doneWhen: []
+  - id: hook-stove
+    title: Out of the frying pan
+    room: Downstairs
+    doneWhen: []
+  - id: hook-trolley
+    title: End of the line
+    room: Garage
+    doneWhen: []
+  - id: hook-washing
+    title: Washing day
+    room: Garden
+    doneWhen: []
+  - id: hook-dunk
+    title: Slam dunk
+    room: Garden
+    doneWhen: []
+  - id: hook-balloon
+    title: Hitch a ride
     room: Garden
     doneWhen: []
   arrivalsOn: 1
@@ -849,8 +943,8 @@ MonoBehaviour:
     line: Climb back up to your window
     colour: {r: 0.58431375, g: 0.8352941, b: 0.69803923, a: 1}
     onGround: 1
-    centre: {x: 421, y: -80.3, z: -268.5}
-    size: {x: 1530, y: 160, z: 1955}
+    centre: {x: 409.5, y: -80.3, z: -341.5}
+    size: {x: 2099, y: 160, z: 2435}
   - id: colour-heist
     title: PAINT IT BACK
     line: The monsters stole the colour. Grab a gun and paint the fort back
@@ -887,6 +981,34 @@ MonoBehaviour:
     where: by the little door
   - core: CoreW_LivingRoom
     where: in the middle of the living room
+  - core: CoreY_Meadow
+    where: by the lantern in the far meadow
+  - core: CoreY_Stones
+    where: by the lantern at the stepping stones
+  - core: CoreY_Pond
+    where: by the lantern behind the pond
+  - core: CoreY_Gate
+    where: by the lantern at the garden gate
+  - core: CoreY_Swings
+    where: by the lantern at the swings
+  - core: CoreY_Picnic
+    where: by the lantern past the picnic tables
+  - core: Core_Garden
+    where: on the lawn by the veranda
+  - core: Core_Landing
+    where: by the big cushion in the living room
+  - core: CoreY_Woods
+    where: by the lantern in the woods
+  - core: Core_Study
+    where: at the foot of the attic stairs, in the study
+  - core: Core_ToolRoom
+    where: by the way from the garage into the tool room
+  - core: Core_Attic
+    where: at the top of the attic stairs
+  - core: Core_Basement
+    where: by the foot of the basement stairs
+  - core: CoreY_Fair
+    where: by the lantern at the fair
   growRooms:
   - id: hallway
     words: No room to grow here. The hallway's tall end has room.
@@ -926,6 +1048,12 @@ MonoBehaviour:
   pulseSeconds: 0.9
   pulseSwell: 0.12
   pulseBeats: 2
+  firstSteps: 6
+  cardStaysAtFirst: 1
+  firstNudgeSeconds: 20
+  arrowOn: 1
+  arrowAfter: 8
+  arrowWithNudge: 12
   landingSpot: {x: 366, y: -160, z: -200}
   crateMagazines: 3
   crateRespawnSeconds: 15
@@ -1026,6 +1154,46 @@ MonoBehaviour:
     title: Games Room
     room: Games Room
     order: 8
+    scene: Greybox
+    wholeScene: 0
+    fromStart: 0
+    outdoors: 0
+  - id: garage
+    title: Garage
+    room: Garage
+    order: 9
+    scene: Greybox
+    wholeScene: 0
+    fromStart: 0
+    outdoors: 0
+  - id: study
+    title: Study
+    room: Study
+    order: 10
+    scene: Greybox
+    wholeScene: 0
+    fromStart: 0
+    outdoors: 0
+  - id: tool-room
+    title: Tool Room
+    room: Tool Room
+    order: 11
+    scene: Greybox
+    wholeScene: 0
+    fromStart: 0
+    outdoors: 0
+  - id: attic
+    title: Attic
+    room: Attic
+    order: 12
+    scene: Greybox
+    wholeScene: 0
+    fromStart: 0
+    outdoors: 0
+  - id: basement
+    title: Basement
+    room: Basement
+    order: 13
     scene: Greybox
     wholeScene: 0
     fromStart: 0

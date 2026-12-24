@@ -1,0 +1,2502 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc12446b73473643ab256659a01e1b7, type: 3}
+  m_Name: ThingHomes
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ThingHomes
+  things:
+  - path: 'Arcade (D-0424)/Disc: Road Hop'
+    room: Garage
+    what: on the island of the toy town's roundabout
+    danger: toy cars race round it both ways
+    position: {x: -62, y: -154.4, z: -16}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Brick Bounce'
+    room: Tool Room
+    what: in the corner behind a wall of toy bricks
+    danger: the bricks have to go first, and a paint pot swings before them
+    position: {x: 14, y: -154.65, z: -250}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House West Wing/Cores/Core_ToolRoom
+    room: Tool Room
+    what: on a charger, among the batteries
+    danger: 
+    position: {x: -22, y: -156.58998, z: -141}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House West Wing/Cores/CP_ToolRoom
+    room: Tool Room
+    what: where you come back to
+    danger: 
+    position: {x: -22, y: -155, z: -141}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Moon Drop'
+    room: Attic
+    what: where the rocket should land, by the moon lamp
+    danger: an eye from space floats over it
+    position: {x: 60, y: 121.35591, z: -264}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House West Wing/Cores/Core_Attic
+    room: Attic
+    what: in a ring of fairy lights out of their box
+    danger: 
+    position: {x: 74, y: 119.19999, z: -214}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House West Wing/Cores/CP_Attic
+    room: Attic
+    what: where you come back to
+    danger: 
+    position: {x: 74, y: 121, z: -214}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House Basement/Cores/Core_Basement
+    room: Basement
+    what: plugged in at the foot of the stairs
+    danger: 
+    position: {x: 452, y: -268.53998, z: -66}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House Basement/Cores/CP_Basement
+    room: Basement
+    what: where you come back to
+    danger: 
+    position: {x: 452, y: -267, z: -66}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House West Wing/Cores/Core_Study
+    room: Study
+    what: on somebody's phone charger
+    danger: 
+    position: {x: -80, y: 3.459992, z: -214}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: House West Wing/Cores/CP_Study
+    room: Study
+    what: where you come back to
+    danger: 
+    position: {x: -80, y: 5, z: -214}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Number Merge'
+    room: Games Room
+    what: on the page of a maths book, homework on the floor
+    danger: the book shuts
+    position: {x: 242.8, y: 5.6299996, z: -32.8}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Block Fall'
+    room: Playroom
+    what: among the letter blocks on the green mats
+    danger: the tower over it comes down
+    position: {x: 572, y: 5.930233, z: -252}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: WeaponBench
+    room: Playroom
+    what: the workbench before the armoury's tent
+    danger: 
+    position: {x: 299, y: -0.0000029857242, z: -287}
+    turn: {x: -0, y: 142, z: 0}
+    size: 0
+    off: 0
+  - path: Environment/Zones/R3_Playroom/Hub_Armory/SupplyCrate
+    room: Playroom
+    what: the crate beside the tent
+    danger: 
+    position: {x: 304, y: -0.0000021787691, z: -292.5}
+    turn: {x: -0, y: 130, z: -0}
+    size: 0
+    off: 0
+  - path: Environment/Zones/R3_Playroom/Hub_Armory/Stand_DartPistol
+    room: Playroom
+    what: on a matchbox by the sandbags
+    danger: 
+    position: {x: 306, y: 1.4356422, z: -279.5}
+    turn: {x: -0, y: 150, z: -0}
+    size: 2.2
+    off: 0
+  - path: Environment/Zones/R3_Playroom/Hub_Armory/Stand_DartShotgun
+    room: Playroom
+    what: leaning at the sandbags
+    danger: 
+    position: {x: 303.4, y: -0.0000022756049, z: -282}
+    turn: {x: -0, y: 60.000004, z: -0}
+    size: 2.2
+    off: 0
+  - path: Environment/Zones/R3_Playroom/Hub_Armory/Stand_DartSMG
+    room: Playroom
+    what: before the tent
+    danger: 
+    position: {x: 296.6, y: -0.0000033730619, z: -283}
+    turn: {x: -0, y: 99.99999, z: -0}
+    size: 2.2
+    off: 0
+  - path: Environment/Zones/R3_Playroom/Hub_Armory/Stand_ToyKnife
+    room: Playroom
+    what: stuck in an eraser
+    danger: 
+    position: {x: 297, y: 0.5549329, z: -277}
+    turn: {x: -0, y: 30.000002, z: -0}
+    size: 2.2
+    off: 0
+  - path: Environment/Zones/R3_Playroom/Hub_Armory/Stand_FoamFinger
+    room: Playroom
+    what: behind the tent, where nobody wanted it
+    danger: 
+    position: {x: 301.6, y: -0.0000025661068, z: -296}
+    turn: {x: -0, y: 20.000002, z: -0}
+    size: 2.2
+    off: 0
+  - path: Environment/Zones/R3_Playroom/ArmyBeat/PistolStand
+    room: Playroom
+    what: on a matchbox of darts, first thing after the hallway
+    danger: 
+    position: {x: 304.3, y: 2.2970276, z: -153.5}
+    turn: {x: -0, y: 270, z: 0}
+    size: 0
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Playroom_AmmoBox
+    room: Playroom
+    what: beside the matchbox of darts
+    danger: 
+    position: {x: 307.6, y: 2.297027, z: -157.5}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Living_DartShotgun
+    room: Living Room
+    what: on the hearth, before the fire
+    danger: the fire is hot, and it spits
+    position: {x: 56.5, y: -153.58241, z: -212}
+    turn: {x: -0, y: 90, z: -0}
+    size: 3.2
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Living_DartShotgun/Pedestal
+    room: Living Room
+    what: it lies on the hearth now
+    danger: 
+    position: {x: 56.5, y: -153.31361, z: -212}
+    turn: {x: -0, y: 90, z: -0}
+    size: 0
+    off: 1
+  - path: World Pass (D-0307)/Route (D-0307)/CoreW_LivingRoom
+    room: Living Room
+    what: under the standing lamp, in its light
+    danger: 
+    position: {x: 267, y: -156.54, z: -150}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: Environment/Zones/Downstairs/StairwayRun (D-0265)/Helpers/Core_Landing
+    room: Living Room
+    what: charging by the cushion, beside the controller
+    danger: 
+    position: {x: 212, y: -154.62756, z: -222}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Stairway_DartSMG
+    room: Living Room
+    what: at the pit stop of the race track, between the tyres
+    danger: 
+    position: {x: 176.5, y: -160, z: -104.5}
+    turn: {x: -0, y: 0, z: 0}
+    size: 1.8
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Stairway_DartSMG/Pedestal
+    room: Living Room
+    what: it lies at the pit stop
+    danger: 
+    position: {x: 176.5, y: -159.8488, z: -104.5}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 1
+  - path: World Pass (D-0307)/Route (D-0307)/Stairway_SupplyCrate
+    room: Living Room
+    what: the pit stop's crate
+    danger: 
+    position: {x: 203, y: -160, z: -108}
+    turn: {x: -0, y: 340, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Crumb Chase'
+    room: Kitchen
+    what: in the cat's bowl
+    danger: 'the cat, asleep before the warm oven: crouch'
+    position: {x: 613, y: -153.839, z: -201}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/CoreW_ToyDoor
+    room: Bedroom
+    what: on a charging pad by the toy door
+    danger: 
+    position: {x: -36, y: 3.4599996, z: -98}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Cave Flyer'
+    room: Basement
+    what: 'at the back of a cave: a box on its side in the basement'
+    danger: bats under its roof, a mouse trap at its mouth
+    position: {x: 357, y: -266.4627, z: -98}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Falling Stones'
+    room: Garden
+    what: at the top of the rocks by the pond
+    danger: stones roll down them
+    position: {x: 761.6, y: -141.09058, z: 238.5}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Mole Garden'
+    room: Garden
+    what: in the middle of the mole hills
+    danger: the moles do not like visitors
+    position: {x: 935, y: -154.97702, z: 310}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Hungry Worm'
+    room: Garden
+    what: among the apples that rolled out of the crate
+    danger: the hen thinks they are hers
+    position: {x: 686.5, y: -154.91493, z: 200.5}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: 'Arcade (D-0424)/Disc: Bug Swarm'
+    room: Garden
+    what: before the beehives
+    danger: the bees, whatever size you are
+    position: {x: 987, y: -154.57863, z: -74}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Playroom_FoamFinger
+    room: Garden
+    what: left at the end of the spectators' bench
+    danger: the lawn sprinkler
+    position: {x: 1025, y: -160.36986, z: 3}
+    turn: {x: 0, y: 200, z: 0}
+    size: 0
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Playroom_FoamFinger/Pedestal
+    room: Garden
+    what: it lies in the grass
+    danger: 
+    position: {x: 1025, y: -159.52986, z: 3}
+    turn: {x: 0, y: 200, z: 0}
+    size: 0
+    off: 1
+  - path: World Pass (D-0307)/Route (D-0307)/Garden_ToyKnife
+    room: Garden
+    what: beside the chopping block, somebody was carving there
+    danger: 
+    position: {x: 493, y: -160.30305, z: 155}
+    turn: {x: 0, y: 180, z: 0}
+    size: 4
+    off: 0
+  - path: World Pass (D-0307)/Route (D-0307)/Garden_ToyKnife/Pedestal
+    room: Garden
+    what: it lies by the chopping block
+    danger: 
+    position: {x: 493, y: -159.96706, z: 155}
+    turn: {x: 0, y: 180, z: 0}
+    size: 0
+    off: 1
+  - path: World Pass (D-0307)/Route (D-0307)/Garden_AmmoBox
+    room: Garden
+    what: before the toy barn's door
+    danger: 
+    position: {x: 458, y: -158.30305, z: 96}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: Environment/Zones/R0_Outside/Garden Gameplay/Core_Garden
+    room: Garden
+    what: on a stone by the storm lantern
+    danger: 
+    position: {x: 510, y: -156.87306, z: 140}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  - path: Environment/Zones/Downstairs/StairwayRun (D-0265)/Helpers#1/LandingAmmo
+    room: Living Room
+    what: among the controller's batteries
+    danger: 
+    position: {x: 206.5, y: -158.30037, z: -239}
+    turn: {x: -0, y: 0, z: 0}
+    size: 0
+    off: 0
+  pieces:
+  - room: Playroom
+    name: Leaning tower
+    prefab: {fileID: 6101152118841013815, guid: 46bb69714360d1c43892c83a4dc01ca0, type: 3}
+    position: {x: 584, y: 0.7, z: -253}
+    turn: {x: 0, y: 184, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Block
+    prefab: {fileID: 8772198127438166042, guid: 16f42a40aa9cc6347821e54f6927f099, type: 3}
+    position: {x: 557, y: 0.7, z: -240}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 0.99999887, y: 0.99999887, z: 0.99999887}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Block
+    prefab: {fileID: 1843115232414642513, guid: 754537a207495fe43bda0bdad12cf438, type: 3}
+    position: {x: 562, y: 0.7, z: -268}
+    turn: {x: -0, y: 346, z: 0}
+    scale: {x: 0.99999887, y: 0.99999887, z: 0.99999887}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Block
+    prefab: {fileID: 6753722835969475510, guid: fb1f661515b1a5c41b3c7fb5aa83a482, type: 3}
+    position: {x: 580, y: 0.7, z: -236}
+    turn: {x: -0, y: 61.999996, z: -0}
+    scale: {x: 1.2, y: 1.2, z: 1.2}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Block
+    prefab: {fileID: 829736035739138461, guid: 04934b2fb2b8e8043b4bd4acc6a017c0, type: 3}
+    position: {x: 552, y: 0.7, z: -261}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.5000001, y: 0.5000001, z: 0.5000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Block
+    prefab: {fileID: 2668773797518155164, guid: 966eae2b6972dee4a9f144066a30038f, type: 3}
+    position: {x: 588, y: 0.7, z: -267}
+    turn: {x: -0, y: 48, z: -0}
+    scale: {x: 0.99999887, y: 0.99999887, z: 0.99999887}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Loose bricks
+    prefab: {fileID: 1110237514005809930, guid: 86fc763fc5948a245ad305b70d3af662, type: 3}
+    position: {x: 603, y: 0.0000041154813, z: -228}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Armoury tent
+    prefab: {fileID: 1549250782561150493, guid: 27fc917791c3e2e4aa690712d2ffa6cf, type: 3}
+    position: {x: 294.00003, y: 0.032886505, z: -292.99997}
+    turn: {x: -0, y: 52, z: -0}
+    scale: {x: 2.1309967, y: 2.1309967, z: 2.1309967}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Sandbags
+    prefab: {fileID: 3585407729221164125, guid: fb312d7fd3f1a594baa27153c12e2269, type: 3}
+    position: {x: 308, y: 0, z: -284}
+    turn: {x: -0, y: 64, z: -0}
+    scale: {x: 2.481689, y: 2.481689, z: 2.481689}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Sandbags
+    prefab: {fileID: 3537817800008706691, guid: c1b1a136d26f4984084c5ccacc8ae0f4, type: 3}
+    position: {x: 303.22824, y: -0.0011081696, z: -274.29758}
+    turn: {x: -0, y: 18.000002, z: -0}
+    scale: {x: 1.1276603, y: 1.1276603, z: 1.1276603}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Flag
+    prefab: {fileID: 7157956141043561952, guid: 3c42ab52087c348438367d0b3ea0f22c, type: 3}
+    position: {x: 287.58484, y: -0.25141525, z: -282.6928}
+    turn: {x: -0, y: 90, z: -0}
+    scale: {x: 2.9632275, y: 2.9632275, z: 2.9632275}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Matchbox
+    prefab: {fileID: 264748440592254946, guid: 84717725552a180468df00b5dff4ac4d, type: 3}
+    position: {x: 306, y: 0, z: -279.5}
+    turn: {x: -0, y: 70, z: -0}
+    scale: {x: 1.9801961, y: 1.9801961, z: 1.9801961}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Eraser
+    prefab: {fileID: 7141180290607905809, guid: 8b5e7d03f3a4d4347994b211c31ea13a, type: 3}
+    position: {x: 297, y: 0.27746642, z: -277}
+    turn: {x: -0, y: 340, z: 0}
+    scale: {x: 1.1042482, y: 1.1042482, z: 1.1042482}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Battery
+    prefab: {fileID: 7309728347967376053, guid: dd1a5957f0c28fb4bab6779f1a879685, type: 3}
+    position: {x: 300, y: 0, z: -298}
+    turn: {x: -0, y: 25, z: -0}
+    scale: {x: 2.696629, y: 2.696629, z: 2.696629}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Matchbox
+    prefab: {fileID: 264748440592254946, guid: 84717725552a180468df00b5dff4ac4d, type: 3}
+    position: {x: 305, y: 0, z: -155.5}
+    turn: {x: -0, y: 332, z: 0}
+    scale: {x: 3.1683137, y: 3.1683137, z: 3.1683137}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Playroom
+    name: Knights' grappling hook
+    prefab: {fileID: 8061618267297074344, guid: be29913890de8034ba8fd5812411afd2, type: 3}
+    position: {x: 498, y: -0.0000023401603, z: -246}
+    turn: {x: -0, y: 300, z: 0}
+    scale: {x: 1.25, y: 1.25, z: 1.25}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Roundabout
+    prefab: {fileID: 4444157007902053813, guid: c49ffbc19b1a3ad47a0ba605cd24c829, type: 3}
+    position: {x: -62, y: -160.09999, z: -16}
+    turn: {x: -0, y: 9.000001, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Spilled oil
+    prefab: {fileID: 2292197458158351967, guid: 7fa62d5f71070494196a07188ff26512, type: 3}
+    position: {x: -27, y: -160.09999, z: -17}
+    turn: {x: -0, y: 35, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Oil can
+    prefab: {fileID: 8326201208043130071, guid: aee23ed798959854b943536a9c16a309, type: 3}
+    position: {x: -10.24424, y: -155.25212, z: -12.504968}
+    turn: {x: 300.24088, y: 6.8891816, z: 82.03862}
+    scale: {x: 15.691833, y: 15.691833, z: 15.691833}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint lid
+    prefab: {fileID: 1170047432592625960, guid: fa2832b2913651647893ac54edeb6040, type: 3}
+    position: {x: -7.95, y: -160, z: -84}
+    turn: {x: -0, y: 304, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint lid
+    prefab: {fileID: 1170047432592625960, guid: fa2832b2913651647893ac54edeb6040, type: 3}
+    position: {x: 9, y: -139.90732, z: -119}
+    turn: {x: -0, y: 63, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint lid
+    prefab: {fileID: 1170047432592625960, guid: fa2832b2913651647893ac54edeb6040, type: 3}
+    position: {x: -46.4, y: -116.00732, z: -124.5}
+    turn: {x: -0, y: 35.19997, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint lid
+    prefab: {fileID: 1170047432592625960, guid: fa2832b2913651647893ac54edeb6040, type: 3}
+    position: {x: -86.4, y: -86.4, z: -124.5}
+    turn: {x: -0, y: 115.20002, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint lid
+    prefab: {fileID: 1170047432592625960, guid: fa2832b2913651647893ac54edeb6040, type: 3}
+    position: {x: -46, y: -60, z: 26}
+    turn: {x: -0, y: 37.999996, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint
+    prefab: {fileID: 166547267994711581, guid: bb71ca751540ec1468797a75797d05af, type: 3}
+    position: {x: -13, y: -160, z: -88.5}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 2.3688207, y: 2.3688207, z: 2.3688207}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garage
+    name: Paint
+    prefab: {fileID: 166547267994711581, guid: bb71ca751540ec1468797a75797d05af, type: 3}
+    position: {x: 14.5, y: -139.9, z: -122}
+    turn: {x: -0, y: 80, z: -0}
+    scale: {x: 2.3688207, y: 2.3688207, z: 2.3688207}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave
+    prefab: {fileID: 4451385858254795464, guid: d15e3b13c1f24cf4a9f3e922f45a9cdc, type: 3}
+    position: {x: 367.61804, y: -261.11432, z: -98}
+    turn: {x: -0, y: -0, z: 90}
+    scale: {x: 1.4566134, y: 1.4566134, z: 1.4566134}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Bats
+    prefab: {fileID: 1714249265231431125, guid: c69d81727a4192344a0663a8761b0b9a, type: 3}
+    position: {x: 357, y: -241, z: -98}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Mouse trap
+    prefab: {fileID: 7822408150956169353, guid: 5bfec6c11d4060a499be83b22eecce29, type: 3}
+    position: {x: 336, y: -272, z: -101}
+    turn: {x: -0, y: 172, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave stone
+    prefab: {fileID: 4893796000748656967, guid: 9618a6ddb77f88c43a57a30e7615249e, type: 3}
+    position: {x: 337.1684, y: -271.61783, z: -75.929}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 13.64305, y: 13.64305, z: 13.64305}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave stone
+    prefab: {fileID: 7764396593911530355, guid: 7d91936586d28a04e941ed3dc7cac83c, type: 3}
+    position: {x: 330.85907, y: -271.95935, z: -82.892685}
+    turn: {x: -0, y: 80, z: -0}
+    scale: {x: 6.8126545, y: 6.8126545, z: 6.8126545}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave stone
+    prefab: {fileID: 6774259280301822178, guid: fadc3e28286fafe4bbdaa454339e5ce8, type: 3}
+    position: {x: 337.47714, y: -271.64236, z: -120.48149}
+    turn: {x: -0, y: 140, z: -0}
+    scale: {x: 13.152657, y: 13.152657, z: 13.152657}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave stone
+    prefab: {fileID: 4893796000748656967, guid: 9618a6ddb77f88c43a57a30e7615249e, type: 3}
+    position: {x: 329.9158, y: -271.95892, z: -116.0355}
+    turn: {x: 0, y: 200, z: 0}
+    scale: {x: 6.821525, y: 6.821525, z: 6.821525}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave stone
+    prefab: {fileID: 7764396593911530355, guid: 7d91936586d28a04e941ed3dc7cac83c, type: 3}
+    position: {x: 348.79263, y: -271.89124, z: -79.04678}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 8.175185, y: 8.175185, z: 8.175185}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Cave stone
+    prefab: {fileID: 6774259280301822178, guid: fadc3e28286fafe4bbdaa454339e5ce8, type: 3}
+    position: {x: 350.41794, y: -271.88898, z: -118.19275}
+    turn: {x: 0, y: 300, z: 0}
+    scale: {x: 8.22041, y: 8.22041, z: 8.22041}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Green fizz
+    prefab: {fileID: 100263601435492347, guid: 03ef53da31a3fbb4296ef18671454671, type: 3}
+    position: {x: 127, y: -272, z: -26}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Soda can
+    prefab: {fileID: 2176325921702058319, guid: 82cc3854b29a9a4408ddbf52904f9810, type: 3}
+    position: {x: 144.51147, y: -268.17694, z: -20.24482}
+    turn: {x: 330.02014, y: 1.15431, z: 87.69091}
+    scale: {x: 41.034492, y: 41.034492, z: 41.034492}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Ammo behind the can
+    prefab: {fileID: 4249323215079481255, guid: e7ba2d51e95459846bfeb17041209bfe, type: 3}
+    position: {x: 146, y: -272, z: -14}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Fizz slime 1
+    prefab: {fileID: 2490661815608979459, guid: 938de7f9da57a5b418a494ef5ad7df6c, type: 3}
+    position: {x: 128, y: -272, z: -21}
+    turn: {x: 0, y: 200, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 20
+  - room: Basement
+    name: Fizz slime 2
+    prefab: {fileID: 5616059723409550768, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+    position: {x: 120, y: -272, z: -30}
+    turn: {x: -0, y: 140, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 20
+  - room: Basement
+    name: Fizz slime 3
+    prefab: {fileID: 5616059723409550768, guid: cf1eacff45c9f48429d86b82dc7debb7, type: 3}
+    position: {x: 135, y: -272, z: -33}
+    turn: {x: 0, y: 180, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 20
+  - room: Basement
+    name: Charging pad
+    prefab: {fileID: 7154184260185279496, guid: c755586e794d99b499720ed3466fe9f9, type: 3}
+    position: {x: 452, y: -272, z: -66}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Basement
+    name: Socket
+    prefab: {fileID: 8831927594481408915, guid: 3bb0d174e8d5bc64eb954db2fb59ec59, type: 3}
+    position: {x: 468.88626, y: -257.8, z: -58}
+    turn: {x: -0, y: 270, z: 0}
+    scale: {x: 0.73333335, y: 0.73333335, z: 0.73333335}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Basement
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 459.23608, y: -271.8, z: -62.381966}
+    turn: {x: -0, y: 63.43495, z: -0}
+    scale: {x: 0.34, y: 0.34, z: 6.380338}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Basement
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 465.1, y: -271.8, z: -59.5}
+    turn: {x: -0, y: 64.179054, z: -0}
+    scale: {x: 0.34, y: 0.34, z: 7.087681}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Basement
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 468.40002, y: -264.9, z: -58}
+    turn: {x: 271.66037, y: 90, z: 90.00001}
+    scale: {x: 0.34, y: 0.34, z: 14.005783}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Bedroom
+    name: Charging pad
+    prefab: {fileID: 7154184260185279496, guid: c755586e794d99b499720ed3466fe9f9, type: 3}
+    position: {x: -36, y: -0.00000056485896, z: -98}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Bedroom
+    name: Socket
+    prefab: {fileID: 8831927594481408915, guid: 3bb0d174e8d5bc64eb954db2fb59ec59, type: 3}
+    position: {x: -37, y: 9.2, z: -129.58624}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.73333335, y: 0.73333335, z: 0.73333335}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Bedroom
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -37.12085, y: 0.19999987, z: -105.472336}
+    turn: {x: -0.0000031733362, y: 188.53075, z: -5.088887e-14}
+    scale: {x: 0.34, y: 0.34, z: 5.3118763}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Bedroom
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -37.25, y: 0.2, z: -118.4}
+    turn: {x: -0, y: 178.62296, z: -0}
+    scale: {x: 0.34, y: 0.34, z: 21.006012}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Bedroom
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -37, y: 4.6, z: -129.05}
+    turn: {x: 273.25195, y: 180, z: 0}
+    scale: {x: 0.34, y: 0.34, z: 9.014194}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Games Room
+    name: Maths book
+    prefab: {fileID: 4971130934143626424, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+    position: {x: 249, y: 0, z: -30}
+    turn: {x: -0, y: 336, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Games Room
+    name: Pencil
+    prefab: {fileID: 7499938112186421713, guid: 9f8a99ad800442148b3746ee98013bbc, type: 3}
+    position: {x: 261.98462, y: 0.6809011, z: -13.987083}
+    turn: {x: -0, y: 310, z: 0}
+    scale: {x: 2.26824, y: 2.26824, z: 2.26824}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Games Room
+    name: Eraser
+    prefab: {fileID: 7141180290607905809, guid: 8b5e7d03f3a4d4347994b211c31ea13a, type: 3}
+    position: {x: 231, y: 0.30829602, z: -22}
+    turn: {x: -0, y: 15.000001, z: -0}
+    scale: {x: 1.2269424, y: 1.2269424, z: 1.2269424}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Games Room
+    name: Calculator
+    prefab: {fileID: 8846757495189811419, guid: 69962bf2c8d382544b873bfc9516d525, type: 3}
+    position: {x: 227.94823, y: 0.019048572, z: -38.116295}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 1.4454682, y: 1.4454682, z: 1.4454682}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Fire
+    prefab: {fileID: 4758713209238423823, guid: 8386939508851f247bdaa54eaa5b5081, type: 3}
+    position: {x: 50, y: -153.58241, z: -205}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Firewood
+    prefab: {fileID: 3368688644956956170, guid: 8e2010e0358849549a618800225d83c0, type: 3}
+    position: {x: 72.02233, y: -159.99992, z: -237.98915}
+    turn: {x: -0, y: 64, z: -0}
+    scale: {x: 7.447605, y: 7.447605, z: 7.447605}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Plank
+    prefab: {fileID: 0}
+    position: {x: 69.48546, y: -156.82819, z: -188.70506}
+    turn: {x: 18.902414, y: 80.78897, z: 0.0000027073222}
+    scale: {x: 5, y: 0.9, z: 22.809982}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Batten
+    prefab: {fileID: 0}
+    position: {x: 66.19495, y: -155.12651, z: -189.23866}
+    turn: {x: 18.902414, y: 80.78897, z: 0.0000027073222}
+    scale: {x: 3.8, y: 0.2, z: 0.7}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Batten
+    prefab: {fileID: 0}
+    position: {x: 71.79818, y: -157.07025, z: -188.33002}
+    turn: {x: 18.902414, y: 80.78897, z: 0.0000027073222}
+    scale: {x: 3.8, y: 0.2, z: 0.7}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Charging pad
+    prefab: {fileID: 7154184260185279496, guid: c755586e794d99b499720ed3466fe9f9, type: 3}
+    position: {x: 267, y: -160, z: -150}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 270, y: -159.8, z: -154}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.34, y: 0.34, z: 0.2}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Living Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 270.5, y: -159.70001, z: -155}
+    turn: {x: 354.88898, y: 153.43495, z: -0.000000107147734}
+    scale: {x: 0.34, y: 0.34, z: 2.4449942}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Living Room
+    name: Charging pad
+    prefab: {fileID: 7154184260185279496, guid: c755586e794d99b499720ed3466fe9f9, type: 3}
+    position: {x: 212, y: -158.08757, z: -222}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 208.75975, y: -157.80656, z: -227.67044}
+    turn: {x: 359.28925, y: 209.74495, z: 0.000000013341241}
+    scale: {x: 0.34, y: 0.34, z: 3.2628808}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Living Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: 205.5, y: -157.78757, z: -231}
+    turn: {x: 0, y: 231.34021, z: 0}
+    scale: {x: 0.34, y: 0.34, z: 6.603124}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Living Room
+    name: Controller
+    prefab: {fileID: 4376733411774918939, guid: 26e6326e38f17084596da84ce0eb3e9b, type: 3}
+    position: {x: 200.45277, y: -158.08757, z: -235.06744}
+    turn: {x: -0, y: 35, z: -0}
+    scale: {x: 1.6694518, y: 1.6694518, z: 1.6694518}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Battery
+    prefab: {fileID: 642879930348955445, guid: 83451b3d776e2094dbd9c966715e56ec, type: 3}
+    position: {x: 210, y: -158.08757, z: -243}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 2.3749418, y: 2.3749418, z: 2.3749418}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Battery
+    prefab: {fileID: 642879930348955445, guid: 83451b3d776e2094dbd9c966715e56ec, type: 3}
+    position: {x: 203, y: -158.08757, z: -245}
+    turn: {x: -0, y: 345, z: 0}
+    scale: {x: 2.3749418, y: 2.3749418, z: 2.3749418}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Tyres
+    prefab: {fileID: 874289996681270689, guid: dbf0dd9567dd3834280b9acf0e277e23, type: 3}
+    position: {x: 171, y: -160, z: -101}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 6.868138, y: 6.868138, z: 6.868138}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Tyres
+    prefab: {fileID: 874289996681270689, guid: dbf0dd9567dd3834280b9acf0e277e23, type: 3}
+    position: {x: 174, y: -160, z: -110}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 6.868138, y: 6.868138, z: 6.868138}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Cone
+    prefab: {fileID: 3364949607962613385, guid: 76042316f622af6418bd764fd7f24774, type: 3}
+    position: {x: 180, y: -159.97968, z: -116.00001}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 5.9304667, y: 5.9304667, z: 5.9304667}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Living Room
+    name: Cone
+    prefab: {fileID: 3364949607962613385, guid: 76042316f622af6418bd764fd7f24774, type: 3}
+    position: {x: 200, y: -159.97968, z: -117.00001}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 5.9304667, y: 5.9304667, z: 5.9304667}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cat's box
+    prefab: {fileID: 8719490675070715062, guid: 7e9035d0c5dfc9e4bad3c5df9fdd33c4, type: 3}
+    position: {x: 630, y: -160, z: -216}
+    turn: {x: -0, y: 84, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cat
+    prefab: {fileID: 8298776664692388444, guid: cd45e11c0fb246d4a8edda5d6500dbc6, type: 3}
+    position: {x: 630, y: -159.70001, z: -215.5}
+    turn: {x: -0, y: 264, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cat's bowl
+    prefab: {fileID: 2255539703193592566, guid: 1de81f3fb1f314243b9d8878863a9593, type: 3}
+    position: {x: 613, y: -160, z: -201}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 50.278233, y: 25.139116, z: 50.278233}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Plate
+    prefab: {fileID: 6082102237009211527, guid: 5a9f318808ff1634f81eadfe82e0b92e, type: 3}
+    position: {x: 528, y: -159.95178, z: -118}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 64.557526, y: 38.734516, z: 64.557526}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cookie
+    prefab: {fileID: 9172333150982916547, guid: 07608e1918e2526448c28e6811fd1865, type: 3}
+    position: {x: 527, y: -157.31139, z: -117.00001}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 111.736885, y: 111.736885, z: 111.736885}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cookie
+    prefab: {fileID: 8867775873514341966, guid: 4caf25ec7735b794cba8ea1b443f4c69, type: 3}
+    position: {x: 534, y: -158.59282, z: -125.99996}
+    turn: {x: -0, y: 70, z: -0}
+    scale: {x: 93.11406, y: 93.11406, z: 93.11406}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 5123652026521811095, guid: 52606dc9b1e5b774ca045dc69ee5328a, type: 3}
+    position: {x: 540.95825, y: -159.71289, z: -128.6216}
+    turn: {x: 0, y: 203, z: 0}
+    scale: {x: 28.92358, y: 28.92358, z: 28.92358}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 9172333150982916547, guid: 07608e1918e2526448c28e6811fd1865, type: 3}
+    position: {x: 546.02875, y: -159.70145, z: -136.86926}
+    turn: {x: 0, y: 251, z: 0}
+    scale: {x: 29.681173, y: 29.681173, z: 29.681173}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 8867775873514341966, guid: 4caf25ec7735b794cba8ea1b443f4c69, type: 3}
+    position: {x: 553.1338, y: -159.65771, z: -143.20308}
+    turn: {x: -0, y: 85, z: -0}
+    scale: {x: 32.574833, y: 32.574833, z: 32.574833}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 5123652026521811095, guid: 52606dc9b1e5b774ca045dc69ee5328a, type: 3}
+    position: {x: 561.9179, y: -159.67682, z: -147.67871}
+    turn: {x: 0, y: 281, z: 0}
+    scale: {x: 31.310455, y: 31.310455, z: 31.310455}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 9172333150982916547, guid: 07608e1918e2526448c28e6811fd1865, type: 3}
+    position: {x: 570.3051, y: -159.57312, z: -152.85918}
+    turn: {x: 0, y: 282, z: 0}
+    scale: {x: 38.172157, y: 38.172157, z: 38.172157}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 8867775873514341966, guid: 4caf25ec7735b794cba8ea1b443f4c69, type: 3}
+    position: {x: 577.8361, y: -159.70729, z: -159.00946}
+    turn: {x: 0, y: 240, z: 0}
+    scale: {x: 29.293863, y: 29.293863, z: 29.293863}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 5123652026521811095, guid: 52606dc9b1e5b774ca045dc69ee5328a, type: 3}
+    position: {x: 584.2207, y: -159.789, z: -165.76236}
+    turn: {x: -0, y: 134, z: -0}
+    scale: {x: 23.88669, y: 23.88669, z: 23.88669}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 9172333150982916547, guid: 07608e1918e2526448c28e6811fd1865, type: 3}
+    position: {x: 590.564, y: -159.68347, z: -173.27388}
+    turn: {x: 0, y: 238, z: 0}
+    scale: {x: 30.870108, y: 30.870108, z: 30.870108}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 8867775873514341966, guid: 4caf25ec7735b794cba8ea1b443f4c69, type: 3}
+    position: {x: 595.1736, y: -159.55055, z: -181.78682}
+    turn: {x: -0, y: 14.000001, z: -0}
+    scale: {x: 39.665607, y: 39.665607, z: 39.665607}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 5123652026521811095, guid: 52606dc9b1e5b774ca045dc69ee5328a, type: 3}
+    position: {x: 599.8251, y: -159.76962, z: -186.7432}
+    turn: {x: -0, y: 9.999999, z: -0}
+    scale: {x: 25.16937, y: 25.16937, z: 25.16937}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Crumb
+    prefab: {fileID: 9172333150982916547, guid: 07608e1918e2526448c28e6811fd1865, type: 3}
+    position: {x: 606.3822, y: -159.61563, z: -190.01456}
+    turn: {x: -0, y: 146, z: -0}
+    scale: {x: 35.359474, y: 35.359474, z: 35.359474}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Kitchen
+    name: Cereal box
+    prefab: {fileID: 0}
+    position: {x: 584.3458, y: -157, z: -204.37305}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 0.4, y: 6, z: 17}
+    paint: {fileID: 2100000, guid: 4db9e7671fbbb6c4587751d003f02cab, type: 2}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cereal box
+    prefab: {fileID: 0}
+    position: {x: 591.6542, y: -157, z: -207.62695}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 0.4, y: 6, z: 17}
+    paint: {fileID: 2100000, guid: 4db9e7671fbbb6c4587751d003f02cab, type: 2}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cereal box
+    prefab: {fileID: 0}
+    position: {x: 588, y: -159.88, z: -206}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 8, y: 0.24, z: 17}
+    paint: {fileID: 2100000, guid: 4db9e7671fbbb6c4587751d003f02cab, type: 2}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Cereal box
+    prefab: {fileID: 0}
+    position: {x: 588, y: -154, z: -206}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 8.4, y: 0.4, z: 17}
+    paint: {fileID: 2100000, guid: 4db9e7671fbbb6c4587751d003f02cab, type: 2}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Spilled jam
+    prefab: {fileID: 7232524439170607883, guid: 37f037e7c1204264d86534c578e5d4af, type: 3}
+    position: {x: 566, y: -160, z: -196}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Jam jar
+    prefab: {fileID: 6712452707501122201, guid: a3f194067c9ae1f4291db92e1461b70c, type: 3}
+    position: {x: 559.9781, y: -156.73863, z: -204.04079}
+    turn: {x: -0, y: -0, z: 84}
+    scale: {x: 31.612608, y: 31.612608, z: 31.612608}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Kitchen
+    name: Mouse trap
+    prefab: {fileID: 7822408150956169353, guid: 5bfec6c11d4060a499be83b22eecce29, type: 3}
+    position: {x: 633, y: -160, z: -168}
+    turn: {x: -0, y: 270, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Study
+    name: Letter
+    prefab: {fileID: 7350115548923754113, guid: c8c3d3ffe7570a5468a0575be6cb0e47, type: 3}
+    position: {x: 101.46381, y: 41.819347, z: -298.09122}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 2.4522455, y: 0.07356736, z: 2.4522455}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Study
+    name: Letter
+    prefab: {fileID: 7762091251370189491, guid: efb93b38fa545104489d5f247e6fd23b, type: 3}
+    position: {x: 105.02281, y: 41.96935, z: -296.0891}
+    turn: {x: -0, y: 348, z: 0}
+    scale: {x: 2.29898, y: 0.0459796, z: 2.29898}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Study
+    name: Letter opener
+    prefab: {fileID: 128322773112993851, guid: 6c28aea4e41492b42b79a43dc5187134, type: 3}
+    position: {x: 101.5, y: 38.419346, z: -296.5}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 6, y: 6, z: 6}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Study
+    name: Stapler
+    prefab: {fileID: 6770521645498027147, guid: a60d2ab5cb491214bb3f2b9e9b51d00e, type: 3}
+    position: {x: 103.4, y: 41.819347, z: -306.5}
+    turn: {x: -0, y: 354, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Study
+    name: Charging pad
+    prefab: {fileID: 7154184260185279496, guid: c755586e794d99b499720ed3466fe9f9, type: 3}
+    position: {x: -80, y: -0.000008127963, z: -214}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Study
+    name: Socket
+    prefab: {fileID: 8831927594481408915, guid: 3bb0d174e8d5bc64eb954db2fb59ec59, type: 3}
+    position: {x: -88, y: 12.2, z: -201.88625}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.73333335, y: 0.73333335, z: 0.73333335}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Study
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -84.100464, y: 0.19999854, z: -209.07944}
+    turn: {x: -0.000059546226, y: 320.19434, z: -1.6284438e-12}
+    scale: {x: 0.34, y: 0.34, z: 3.010248}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Study
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -86.5, y: 0.2, z: -205}
+    turn: {x: 0, y: 333.43494, z: 0}
+    scale: {x: 0.34, y: 0.34, z: 6.9082036}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Study
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -88, y: 6.1, z: -201.8}
+    turn: {x: 271.9412, y: 0, z: 180}
+    scale: {x: 0.34, y: 0.34, z: 12.006778}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -232.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -237.85}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -243.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -248.85}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -254.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -259.85}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Green
+    prefab: {fileID: 5370651731440474408, guid: af7d7485149a3f24b89df2be617108a1, type: 3}
+    position: {x: 3.4, y: -160, z: -265.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -230.975}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 0.54}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -235.1}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -240.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -246.1}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -251.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -257.1}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -262.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Yellow
+    prefab: {fileID: 7423677373567249588, guid: 58ab2218b6e19da4f82c51ec2b6af378, type: 3}
+    position: {x: 3.4, y: -157.55, z: -266.725}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 0.54}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -232.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -237.85}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -243.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -248.85}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -254.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -259.85}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Orange
+    prefab: {fileID: 4462126745413127414, guid: 38b67d526a6ee164c87b29aa863bd1cc, type: 3}
+    position: {x: 3.4, y: -155.1, z: -265.35}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -230.975}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 0.54}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -235.1}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -240.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -246.1}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -251.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -257.1}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -262.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 1.08}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Brick Red
+    prefab: {fileID: 6971931964343702755, guid: 890c213cbccd0b24483f661dc1983df1, type: 3}
+    position: {x: 3.4, y: -152.65, z: -266.725}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.6, y: 0.48400003, z: 0.54}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Board
+    prefab: {fileID: 0}
+    position: {x: 13.4, y: -154.7, z: -269.2}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 21.4, y: 10.6, z: 1.3}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Paint shelf
+    prefab: {fileID: 0}
+    position: {x: 14, y: -127, z: -249}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 20, y: 1.4, z: 40}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Bracket
+    prefab: {fileID: 0}
+    position: {x: 22.6, y: -132.3, z: -235}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 2.4, y: 9.5, z: 1.5}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Bracket
+    prefab: {fileID: 0}
+    position: {x: 22.6, y: -132.3, z: -263}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 2.4, y: 9.5, z: 1.5}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Broomstick
+    prefab: {fileID: 0}
+    position: {x: 7.5, y: -125.75, z: -249}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 25, y: 1.1, z: 1.1}
+    paint: {fileID: 2100000, guid: 0fda258a57fe0d04cab9df59a3edb6cc, type: 2}
+    solid: 0
+    reach: 0
+  - room: Tool Room
+    name: Swinging paint
+    prefab: {fileID: 1483300777486138002, guid: 041ce4d9adf9b7240b24197c9faf978c, type: 3}
+    position: {x: -4, y: -126.200005, z: -249}
+    turn: {x: -0, y: 90, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Paint
+    prefab: {fileID: 2466896050625141321, guid: d889ca49e7fd4b04fac51f2acd52e3bc, type: 3}
+    position: {x: 9, y: -126.3, z: -236}
+    turn: {x: -0, y: 9.999999, z: -0}
+    scale: {x: 2.4565547, y: 2.4565547, z: 2.4565547}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Paint
+    prefab: {fileID: 1123057282812583476, guid: 76564049d1a308645aff368fb50a59e0, type: 3}
+    position: {x: 18, y: -126.3, z: -239.5}
+    turn: {x: -0, y: 70, z: -0}
+    scale: {x: 2.4565034, y: 2.4565034, z: 2.4565034}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Paint
+    prefab: {fileID: 8119834468896923045, guid: 09872afad9209b9498fa948defae2ed7, type: 3}
+    position: {x: 12, y: -126.3, z: -243}
+    turn: {x: -0, y: 330, z: 0}
+    scale: {x: 2.4565527, y: 2.4565527, z: 2.4565527}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Paint
+    prefab: {fileID: 8611783667112143957, guid: de077c4e70759d249bb57694a894b3de, type: 3}
+    position: {x: 10, y: -126.3, z: -257}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 2.4565547, y: 2.4565547, z: 2.4565547}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Paint
+    prefab: {fileID: 1271812944392760818, guid: 015fa90ef0ac15f438a5d2c56f6aed7f, type: 3}
+    position: {x: 18, y: -126.3, z: -262}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 2.4565547, y: 2.4565547, z: 2.4565547}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Tent
+    prefab: {fileID: 1549250782561150493, guid: 27fc917791c3e2e4aa690712d2ffa6cf, type: 3}
+    position: {x: -34.000008, y: -159.97403, z: -319.99997}
+    turn: {x: -0, y: 346, z: 0}
+    scale: {x: 1.6823658, y: 1.6823658, z: 1.6823658}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Sandbags
+    prefab: {fileID: 3585407729221164125, guid: fb312d7fd3f1a594baa27153c12e2269, type: 3}
+    position: {x: -58, y: -160, z: -299}
+    turn: {x: -0, y: 6, z: -0}
+    scale: {x: 2.481689, y: 2.481689, z: 2.481689}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Sandbags
+    prefab: {fileID: 3537817800008706691, guid: c1b1a136d26f4984084c5ccacc8ae0f4, type: 3}
+    position: {x: -45.2526, y: -160.00111, z: -300.30597}
+    turn: {x: -0, y: 340, z: 0}
+    scale: {x: 1.1276603, y: 1.1276603, z: 1.1276603}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Barbed wire
+    prefab: {fileID: 5520367100863288404, guid: 9accacebae3d694499f8599bae256367, type: 3}
+    position: {x: -71.00021, y: -160, z: -298.00003}
+    turn: {x: -0, y: 348, z: 0}
+    scale: {x: 2.2056606, y: 2.2056606, z: 2.2056606}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Matchbox
+    prefab: {fileID: 264748440592254946, guid: 84717725552a180468df00b5dff4ac4d, type: 3}
+    position: {x: -50, y: -160, z: -321}
+    turn: {x: -0, y: 24, z: -0}
+    scale: {x: 2.7722745, y: 2.7722745, z: 2.7722745}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Soldiers' crate
+    prefab: {fileID: 7344368403577296176, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+    position: {x: -61, y: -160.04999, z: -320}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: SMG of the tan army
+    prefab: {fileID: 5706754047543203411, guid: 703421a18cf637d48b2bc4373eb62414, type: 3}
+    position: {x: -55, y: -160.04999, z: -317}
+    turn: {x: -0, y: 330, z: 0}
+    scale: {x: 2, y: 2, z: 2}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Tan guard 1
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: -58, y: -156.41106, z: -299.4}
+    turn: {x: -0, y: 7.999999, z: -0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: -1
+  - room: Tool Room
+    name: Tan guard 2
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: -41, y: -160.04999, z: -309}
+    turn: {x: -0, y: 335, z: 0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 3
+  - room: Tool Room
+    name: Tan guard 3
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: -68, y: -160.04999, z: -310}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 5
+  - room: Tool Room
+    name: Charging pad
+    prefab: {fileID: 7154184260185279496, guid: c755586e794d99b499720ed3466fe9f9, type: 3}
+    position: {x: -22, y: -160.04999, z: -141}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Socket
+    prefab: {fileID: 8831927594481408915, guid: 3bb0d174e8d5bc64eb954db2fb59ec59, type: 3}
+    position: {x: -31, y: -147.8, z: -131.08624}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 0.73333335, y: 0.73333335, z: 0.73333335}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Tool Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -25.240324, y: -159.8095, z: -135.32944}
+    turn: {x: 359.64487, y: 330.2552, z: -0.0000000066702355}
+    scale: {x: 0.34, y: 0.34, z: 3.262418}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Tool Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -28.5, y: -159.8, z: -132.6}
+    turn: {x: 0, y: 299.24884, z: 0}
+    scale: {x: 0.34, y: 0.34, z: 5.9306207}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Tool Room
+    name: Cable
+    prefab: {fileID: 0}
+    position: {x: -31, y: -153.9, z: -131}
+    turn: {x: 271.9412, y: 0, z: 180}
+    scale: {x: 0.34, y: 0.34, z: 12.006781}
+    paint: {fileID: 2100000, guid: b2d6c9c675c63234b8823ceaaba17e5c, type: 2}
+    solid: 0
+    reach: 0
+  - room: Tool Room
+    name: Battery
+    prefab: {fileID: 642879930348955445, guid: 83451b3d776e2094dbd9c966715e56ec, type: 3}
+    position: {x: -13.5, y: -160, z: -137}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 2.7707655, y: 2.7707655, z: 2.7707655}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Tool Room
+    name: Battery
+    prefab: {fileID: 642879930348955445, guid: 83451b3d776e2094dbd9c966715e56ec, type: 3}
+    position: {x: -11, y: -160, z: -141}
+    turn: {x: -0, y: 65.00001, z: -0}
+    scale: {x: 2.7707655, y: 2.7707655, z: 2.7707655}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Landing plate
+    prefab: {fileID: 9173079819409955357, guid: 36ad7f3dcb040a347afcbce3e20f8bf0, type: 3}
+    position: {x: 60.03013, y: 116.04385, z: -263.95905}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 78.61715, y: 39.308575, z: 78.61715}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Rocket
+    prefab: {fileID: 6211474420934932664, guid: e425f6cd987c55c469b51b7a34ecab55, type: 3}
+    position: {x: 79, y: 116.003654, z: -273}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 2.0205312, y: 2.0205312, z: 2.0205312}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Box
+    prefab: {fileID: 6874062554217644524, guid: ed4d9e58b2092a74887f9d4e98594efa, type: 3}
+    position: {x: 44.304077, y: 116.00095, z: -280.06525}
+    turn: {x: -0, y: 12, z: -0}
+    scale: {x: 1.1270417, y: 1.1270417, z: 1.1270417}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Moon lamp
+    prefab: {fileID: 6426725849436228335, guid: 73dbc8bec3f48a649995209ecc7cf1e6, type: 3}
+    position: {x: 43.999763, y: 146.39041, z: -279.99997}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 0.36755943, y: 0.36755943, z: 0.36755943}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Moon stone
+    prefab: {fileID: 4893796000748656967, guid: 9618a6ddb77f88c43a57a30e7615249e, type: 3}
+    position: {x: 72.898705, y: 115.97897, z: -252.00684}
+    turn: {x: 0, y: 219, z: 0}
+    scale: {x: 7.579472, y: 7.579472, z: 7.579472}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Moon stone
+    prefab: {fileID: 7764396593911530355, guid: 7d91936586d28a04e941ed3dc7cac83c, type: 3}
+    position: {x: 48.04854, y: 116.07688, z: -250.75679}
+    turn: {x: -0, y: 144, z: -0}
+    scale: {x: 9.537716, y: 9.537716, z: 9.537716}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Moon stone
+    prefab: {fileID: 6774259280301822178, guid: fadc3e28286fafe4bbdaa454339e5ce8, type: 3}
+    position: {x: 88.36112, y: 115.92882, z: -261.92822}
+    turn: {x: 0, y: 264, z: 0}
+    scale: {x: 6.5763283, y: 6.5763283, z: 6.5763283}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Space eye
+    prefab: {fileID: 7018136844064484369, guid: 428c4a2f0f7c62542b18c2044e3f4e9c, type: 3}
+    position: {x: 62, y: 116.154205, z: -262}
+    turn: {x: 0, y: 180, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 15
+  - room: Attic
+    name: Cobweb
+    prefab: {fileID: 750515886187102670, guid: 0647cfab5c6a69d4c9ce3c33986668ac, type: 3}
+    position: {x: 70.5, y: 116, z: -276}
+    turn: {x: -0, y: 328, z: 0}
+    scale: {x: 0.88235295, y: 0.88235295, z: 0.88235295}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Cobweb
+    prefab: {fileID: 750515886187102670, guid: 0647cfab5c6a69d4c9ce3c33986668ac, type: 3}
+    position: {x: 98, y: 116, z: -316}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Pirates' island
+    prefab: {fileID: 6324211974869142087, guid: 51c54f2c7a4e9174589c46e518604de4, type: 3}
+    position: {x: 216, y: 116, z: -242}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Pirates' rifle
+    prefab: {fileID: 9005072383159933790, guid: c45280ecd4fab674f8d8e067652b96a8, type: 3}
+    position: {x: 222, y: 116.28, z: -245}
+    turn: {x: -0, y: 60.000004, z: -0}
+    scale: {x: 3.4, y: 3.4, z: 3.4}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Third chest
+    prefab: {fileID: 3133312771685507199, guid: b943adb512874a942912437f12c4372c, type: 3}
+    position: {x: 213.5, y: 117.440094, z: -247.5}
+    turn: {x: 0, y: 200, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 9
+  - room: Attic
+    name: Cobweb
+    prefab: {fileID: 750515886187102670, guid: 0647cfab5c6a69d4c9ce3c33986668ac, type: 3}
+    position: {x: 252, y: 116, z: -236}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Forgotten ammo
+    prefab: {fileID: 4249323215079481255, guid: e7ba2d51e95459846bfeb17041209bfe, type: 3}
+    position: {x: 254, y: 116.300575, z: -231}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Fairy lights
+    prefab: {fileID: 4649094900664021593, guid: f1927c02ca75aac42af51edbc5953257, type: 3}
+    position: {x: 74, y: 116, z: -214}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Attic
+    name: Pirates' grappling hook
+    prefab: {fileID: 8061618267297074344, guid: be29913890de8034ba8fd5812411afd2, type: 3}
+    position: {x: 212.6, y: 116.28, z: -236.8}
+    turn: {x: -0, y: 70, z: -0}
+    scale: {x: 1.1, y: 1.1, z: 1.1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Rock slide
+    prefab: {fileID: 2506575868097562351, guid: 8ea2e86d8c56b1541a3e9c0a0791c48d, type: 3}
+    position: {x: 768, y: -160.49059, z: 212}
+    turn: {x: 0, y: 180, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 1
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 940, y: -160.1861, z: 318.7}
+    turn: {x: 0, y: 190, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 2
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 943.2, y: -160.23273, z: 304.3}
+    turn: {x: 0, y: 250, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 3
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 929.3, y: -160.2677, z: 301.8}
+    turn: {x: -0, y: 130, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 4
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 926.3, y: -160.21278, z: 315}
+    turn: {x: -0, y: 170, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 5
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 910, y: -160.27437, z: 327}
+    turn: {x: -0, y: 160, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 6
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 957, y: -160.51938, z: 324}
+    turn: {x: 0, y: 215, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Mole hill 7
+    prefab: {fileID: 6586138033852891974, guid: d52d97873f36fcc4cb49021f6e1b481c, type: 3}
+    position: {x: 953, y: -160.41809, z: 288}
+    turn: {x: 0, y: 230.00002, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple crate
+    prefab: {fileID: 1112217936491455457, guid: e9d8b7016360aad4a944ecae2fe0bc15, type: 3}
+    position: {x: 667.5038, y: -152.30676, z: 219.49638}
+    turn: {x: 0.0000017075473, y: 45, z: 278}
+    scale: {x: 38.913345, y: 38.913345, z: 38.913345}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 681989206328987818, guid: 5f32dc692d0d7d346b66442aa6473bfc, type: 3}
+    position: {x: 684, y: -160.38637, z: 205}
+    turn: {x: 0, y: 324.00034, z: 0}
+    scale: {x: 36.576653, y: 36.576653, z: 36.576653}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 210629229893716801, guid: a10e38ba85ab3d049ab8d97519a38503, type: 3}
+    position: {x: 691, y: -160.51082, z: 209.00002}
+    turn: {x: -0, y: 180.9997, z: 0}
+    scale: {x: 33.70993, y: 33.70993, z: 33.70993}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 8638421269762563381, guid: 8b5ab808a7ccc484e997ce39ece97186, type: 3}
+    position: {x: 680, y: -160.35457, z: 197}
+    turn: {x: 0, y: 199.99994, z: 0}
+    scale: {x: 28.401825, y: 28.401825, z: 28.401825}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 5910744676570327065, guid: 39c7eb432c7c3ac478a574bdc9849375, type: 3}
+    position: {x: 694, y: -160.54506, z: 198}
+    turn: {x: -0, y: 274.00043, z: 0}
+    scale: {x: 29.681557, y: 29.681557, z: 29.681557}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 681989206328987818, guid: 5f32dc692d0d7d346b66442aa6473bfc, type: 3}
+    position: {x: 676, y: -160.37843, z: 202}
+    turn: {x: -0, y: 75.99955, z: -0}
+    scale: {x: 30.949478, y: 30.949478, z: 30.949478}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 8638421269762563381, guid: 8b5ab808a7ccc484e997ce39ece97186, type: 3}
+    position: {x: 687, y: -160.40305, z: 192}
+    turn: {x: -0, y: 56.99931, z: 0}
+    scale: {x: 30.673971, y: 30.673971, z: 30.673971}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Apple
+    prefab: {fileID: 210629229893716801, guid: a10e38ba85ab3d049ab8d97519a38503, type: 3}
+    position: {x: 701, y: -160.69545, z: 204.00002}
+    turn: {x: -0, y: 130.9998, z: -0}
+    scale: {x: 32.977104, y: 32.977104, z: 32.977104}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Nest
+    prefab: {fileID: 3131144506094822289, guid: e5126f416b6c51a4fbf804aa14ff3961, type: 3}
+    position: {x: 713.7483, y: -160.80627, z: 215.31776}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 17.815983, y: 17.815983, z: 17.815983}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Hen
+    prefab: {fileID: 764009735674971654, guid: be61f900492455244a11cc5a1b5a9119, type: 3}
+    position: {x: 714, y: -160.80627, z: 215}
+    turn: {x: -0, y: 240, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 4255392436715491207, guid: ea15f15ff8b95aa4c9d0e34d08dcd582, type: 3}
+    position: {x: 984.98456, y: -159.95216, z: -94.01906}
+    turn: {x: -0, y: 3.9999995, z: -0}
+    scale: {x: 25.19242, y: 25.19242, z: 25.19242}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 2961196539364641289, guid: 90ae9f7ea1d7e4f4590639e4bc35ef02, type: 3}
+    position: {x: 985, y: -145.03671, z: -94.000046}
+    turn: {x: -0, y: 3.9999995, z: -0}
+    scale: {x: 23.90428, y: 23.90428, z: 23.90428}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 2961196539364641289, guid: 90ae9f7ea1d7e4f4590639e4bc35ef02, type: 3}
+    position: {x: 985, y: -138.06543, z: -94.000046}
+    turn: {x: -0, y: 3.9999995, z: -0}
+    scale: {x: 23.90428, y: 23.90428, z: 23.90428}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 8077593937040319458, guid: c821601f30cd9204c8b788610544e2e6, type: 3}
+    position: {x: 985.06433, y: -131.18266, z: -94.051865}
+    turn: {x: -0, y: 3.9999995, z: -0}
+    scale: {x: 24.118765, y: 24.118765, z: 24.118765}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 2642505898484420396, guid: bee2bfe20551fc241a9e7560a7893a15, type: 3}
+    position: {x: 1006.9913, y: -160.171, z: -88.02293}
+    turn: {x: -0, y: 346, z: 0}
+    scale: {x: 25.19242, y: 25.19242, z: 25.19242}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 301680595147713398, guid: 494b40d355c38c3428311a1bdfccc185, type: 3}
+    position: {x: 1007, y: -145.25551, z: -88}
+    turn: {x: -0, y: 346, z: 0}
+    scale: {x: 23.90428, y: 23.90428, z: 23.90428}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 7248567606589510969, guid: afacce7a8f172354aa02f65e5bc85f5b, type: 3}
+    position: {x: 1007.0772, y: -138.37273, z: -88.02945}
+    turn: {x: -0, y: 346, z: 0}
+    scale: {x: 24.118765, y: 24.118765, z: 24.118765}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 5759837189907930413, guid: ea8881a02633e6b4198591918acbcde6, type: 3}
+    position: {x: 967.9799, y: -160.31967, z: -107.014114}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 25.19242, y: 25.19242, z: 25.19242}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 1380035280861128043, guid: 2b3c02d8178bd01419ea5fcdc86fb02e, type: 3}
+    position: {x: 967.96216, y: -145.40768, z: -107.01825}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 23.90428, y: 23.90428, z: 23.90428}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Beehive
+    prefab: {fileID: 366200355926055659, guid: 9fe3ab847a09c6c4ea7a0e18153010b3, type: 3}
+    position: {x: 968.04755, y: -138.5215, z: -107.06758}
+    turn: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 24.118765, y: 24.118765, z: 24.118765}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Flowers
+    prefab: {fileID: 8826354705480561022, guid: 2fd98d6864e84db40a330531d4976123, type: 3}
+    position: {x: 974.1376, y: -159.63408, z: -78.60375}
+    turn: {x: -0, y: 62.00008, z: 0}
+    scale: {x: 10.476171, y: 10.476171, z: 10.476171}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Flowers
+    prefab: {fileID: 8826354705480561022, guid: 11a8891e8a0172a42859fb2c9cb4aae8, type: 3}
+    position: {x: 998.8854, y: -159.5402, z: -71.59651}
+    turn: {x: -0, y: 26.999937, z: -0}
+    scale: {x: 10.476171, y: 10.476171, z: 10.476171}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Flowers
+    prefab: {fileID: 8826354705480561022, guid: 268f5c8d84e285f49ae0e85bdce5cbd0, type: 3}
+    position: {x: 1016.7409, y: -159.85373, z: -76.32987}
+    turn: {x: 0, y: 261.00024, z: 0}
+    scale: {x: 10.476171, y: 10.476171, z: 10.476171}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Flowers
+    prefab: {fileID: 8826354705480561022, guid: 31695ec91881c594ea4a93e4c7717d56, type: 3}
+    position: {x: 961.7132, y: -159.84314, z: -90.30604}
+    turn: {x: 0, y: 265.99988, z: 0}
+    scale: {x: 10.476171, y: 10.476171, z: 10.476171}
+    paint: {fileID: 0}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Bees
+    prefab: {fileID: 6706066580991380716, guid: c78942b8e9c8a6242ae01b6a63e0818b, type: 3}
+    position: {x: 987, y: -159.74515, z: -80}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Rake
+    prefab: {fileID: 3865935815527589977, guid: 3d5824c96fa8b9041b593fdd789a6f9f, type: 3}
+    position: {x: 951, y: -160.47386, z: -62}
+    turn: {x: -0, y: 298, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Spectators' bench
+    prefab: {fileID: 4324653745873812935, guid: e54cbacab834b7542a91a4f429b7aebb, type: 3}
+    position: {x: 1026.0255, y: -157.86781, z: 40.959152}
+    turn: {x: -0, y: 90, z: -0}
+    scale: {x: 40.005375, y: 24.803333, z: 40.005375}
+    paint: {fileID: 2100000, guid: fe347a13cba68104c9ebafed7e136568, type: 2}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Sprinkler
+    prefab: {fileID: 2858506389880162922, guid: e8c7ac866abedcb42acd4cb665df13cf, type: 3}
+    position: {x: 1019, y: -160.39783, z: -15}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Chopping block
+    prefab: {fileID: 4097399031614375005, guid: 987fc8d49400dfe4794097c043f5eb7c, type: 3}
+    position: {x: 498.6298, y: -160.2767, z: 158.35126}
+    turn: {x: -0, y: 61.999996, z: -0}
+    scale: {x: 14.53985, y: 14.53985, z: 14.53985}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 495, y: -153.59679, z: 155.5}
+    turn: {x: -0, y: -0, z: 7.999999}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 497, y: -153.70695, z: 157.1}
+    turn: {x: -0, y: 53, z: 7.999999}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 499, y: -153.81714, z: 158.7}
+    turn: {x: -0, y: 106, z: 8}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 498.9, y: -153.92734, z: 156.3}
+    turn: {x: -0, y: 159, z: 7.999999}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 500.9, y: -160.20305, z: 157.9}
+    turn: {x: 0.00000021344341, y: 212, z: 7.999999}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 502.9, y: -160.20305, z: 155.5}
+    turn: {x: -0, y: 265, z: 7.999999}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Shaving
+    prefab: {fileID: 0}
+    position: {x: 502.8, y: -160.20305, z: 157.1}
+    turn: {x: -0, y: 318, z: 7.999999}
+    scale: {x: 1.1, y: 0.12, z: 0.4}
+    paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
+    solid: 0
+    reach: 0
+  - room: Garden
+    name: Stone slab
+    prefab: {fileID: 0}
+    position: {x: 510, y: -161.02306, z: 140}
+    turn: {x: -0, y: 14.000001, z: -0}
+    scale: {x: 9.5, y: 1.9, z: 8.5}
+    paint: {fileID: 2100000, guid: 811082e1fdc21e242a69e024b88a1b72, type: 2}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Storm lantern
+    prefab: {fileID: 7811697826075271052, guid: 3a6d79b16eb9385498099cea5d86f797, type: 3}
+    position: {x: 519.5, y: -160.30305, z: 145}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Tent
+    prefab: {fileID: 2005595377212279284, guid: 560ab7e99fdb96a4e8d9a311ed49cad5, type: 3}
+    position: {x: 1006, y: -160.10161, z: 364.99997}
+    turn: {x: 0, y: 215, z: 0}
+    scale: {x: 2.2431545, y: 2.2431545, z: 2.2431545}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Sandbags
+    prefab: {fileID: 3585407729221164125, guid: fb312d7fd3f1a594baa27153c12e2269, type: 3}
+    position: {x: 968, y: -160.81535, z: 334}
+    turn: {x: -0, y: 30.000002, z: -0}
+    scale: {x: 3.0331755, y: 3.0331755, z: 3.0331755}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Sandbags
+    prefab: {fileID: 6999758057779404750, guid: f882cb2c9fa8e1a4a8b88ba2a582025d, type: 3}
+    position: {x: 984.02515, y: -160.80399, z: 328.55927}
+    turn: {x: -0, y: 354, z: 0}
+    scale: {x: 2.7531593, y: 2.7531593, z: 2.7531593}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Barbed wire
+    prefab: {fileID: 5520367100863288404, guid: 9accacebae3d694499f8599bae256367, type: 3}
+    position: {x: 1002.99976, y: -160.48474, z: 331.9999}
+    turn: {x: -0, y: 336, z: 0}
+    scale: {x: 2.6467927, y: 2.6467927, z: 2.6467927}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Hedgehog
+    prefab: {fileID: 69733055592417, guid: 54fab7ee5415c26429f5a62e87e5dfff, type: 3}
+    position: {x: 958.3065, y: -160.53145, z: 346.16052}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 3.0756927, y: 3.0756927, z: 3.0756927}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Flag
+    prefab: {fileID: 7157956141043561952, guid: 3c42ab52087c348438367d0b3ea0f22c, type: 3}
+    position: {x: 1017.1852, y: -160.45868, z: 356.09616}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 3.3583245, y: 3.3583245, z: 3.3583245}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Camp's crate
+    prefab: {fileID: 7344368403577296176, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+    position: {x: 999, y: -160.36264, z: 356}
+    turn: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 1, y: 1, z: 1}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 0
+  - room: Garden
+    name: Tan guard 1
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: 968, y: -156.45044, z: 334}
+    turn: {x: 0, y: 205, z: 0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: -1
+  - room: Garden
+    name: Tan guard 2
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: 984.5, y: -156.39641, z: 328}
+    turn: {x: 0, y: 180, z: 0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: -1
+  - room: Garden
+    name: Tan guard 3
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: 1002, y: -160.33144, z: 344}
+    turn: {x: -0, y: 160, z: -0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 5
+  - room: Garden
+    name: Tan guard 4
+    prefab: {fileID: 5718253839723687478, guid: 3564e88770f345b4e9e55794cc4f40f0, type: 3}
+    position: {x: 996, y: -152.29225, z: 362}
+    turn: {x: 0, y: 200, z: 0}
+    scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    paint: {fileID: 0}
+    solid: 1
+    reach: 4

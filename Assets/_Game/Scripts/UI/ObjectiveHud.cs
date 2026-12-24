@@ -21,6 +21,7 @@ namespace ShiftJam
     /// the step (<see cref="Show"/>). While it shows, its star line is the CURRENT ZONE's ("1 / 2  Hallway"; all the stars
     /// outside every zone) and a small last line says where the Sticker Chart is ("Tab: Sticker Chart", or the pad's way,
     /// by the device used last). Hidden while the chart is open.
+    /// THE START (D-0570, the jam page: "players don't know where to go next at the start"): through the first steps it stays up.
     /// It only reads Objectives. One for the whole game, made at the first scene; built in code like the other
     /// HUDs; nothing is made or changed per frame unless something moves.
     /// Words and timings: Resources/ObjectiveSet. OFF SWITCHES: untick On there (no card at all); tick Card Always On (the
@@ -314,7 +315,7 @@ namespace ShiftJam
 
             bool content = _stepsHere ? _shown != null || _phase == Phase.Tick : Objectives.StarTotal > 0;
             if (ToastHud.Busy || StarGot.TakesScreen || GunSnatch.CameraBusy) _showUntil += dt;
-            bool news = set.cardAlwaysOn || now < _showUntil || _phase != Phase.Still;
+            bool news = set.cardAlwaysOn || now < _showUntil || _phase != Phase.Still || (_stepsHere && set.cardStaysAtFirst && Objectives.AtStart);   // D-0570: it stays through the first steps
             bool want = content && news && CanShow() && !StickerChart.IsOpen;
             _group.alpha = Mathf.MoveTowards(_group.alpha, want ? 1f : 0f, dt / Mathf.Max(0.01f, set.fadeSeconds));
             if (_group.alpha <= 0f) { _y = -1f; return; }   // placed afresh when it shows again

@@ -1,12 +1,14 @@
 #if UNITY_EDITOR
+using System.Linq;
 using UnityEngine;
 
 namespace ShiftJam
 {
     /// <summary>
-    /// A flower bed of the layout (D-0280): its soil patch (the terrain paints the soil), a cottage mix of every flower in the
-    /// kit's Bed Flowers list set out in loose rows with seeded jitter, and bushes along the bed's long side nearest the
-    /// house (the back of the bed, as seen from the garden), with a low brick edge round it.
+    /// A flower bed of the layout (D-0280): its soil patch (the terrain paints the soil), rows of flowers, and bushes along the bed's long
+    /// side nearest the house (the back of the bed, as seen from the garden), with a low brick edge round it. Each kind of flower in the
+    /// kit's Bed Flowers list (names alike but for the last letter: its colours) has its own rows, the list's first kind in front and low,
+    /// the last at the back and tall; along a row the colour changes every few plants (D-0563: they were single stems strewn about).
     /// </summary>
     public static class GroundsFlowerBed
     {
@@ -24,17 +26,22 @@ namespace ShiftJam
                 Vector2 p = Vector2.Lerp(backA, backB, bed.bushes == 1 ? 0.5f : i / (bed.bushes - 1f));
                 k.Put(k.kit.bedBushes, area, p.x, p.y, -1f, k.Range(0f, 360f));
             }
-            int rows = Mathf.Max(1, Mathf.RoundToInt(Mathf.Sqrt(bed.flowers * (longX ? r.height / Mathf.Max(1f, r.width) : r.width / Mathf.Max(1f, r.height)))));
-            int perRow = Mathf.Max(1, Mathf.CeilToInt(bed.flowers / (float)rows));
+            // the rows run along the bed, in front of the bushes
+            const float Strip = 40f, Rim = 10f; bool low = longX ? backA.y < r.center.y : backA.x < r.center.x; Rect soil = r; if (bed.bushes > 0) { if (longX) { if (low) soil.yMin += Strip; else soil.yMax -= Strip; } else if (low) soil.xMin += Strip; else soil.xMax -= Strip; }
+            var kinds = k.kit.bedFlowers.prefabs.Where(p => p != null).GroupBy(p => p.name.Substring(0, p.name.Length - 1)).Select(g => g.ToArray()).ToArray();
+            float across = longX ? soil.height : soil.width, along = longX ? soil.width : soil.height; int rows = kinds.Length == 0 ? 0 : Mathf.Max(1, Mathf.RoundToInt(Mathf.Sqrt(bed.flowers * across / Mathf.Max(1f, along))));
+            int perRow = Mathf.Max(1, Mathf.CeilToInt(bed.flowers / (float)Mathf.Max(1, rows)));
             int placed = 0;
-            for (int row = 0; row < rows && placed < bed.flowers; row++)
+            for (int row = 0; row < rows; row++)
+            {
+                float v = rows == 1 ? 0.5f : row / (rows - 1f), front = low ? 1f - v : v, tall = Mathf.Lerp(k.kit.bedFlowers.height.x, k.kit.bedFlowers.height.y, v); GameObject[] kind = kinds[Mathf.Min(kinds.Length - 1, row * kinds.Length / rows)]; int colour = row, left = 0;
                 for (int i = 0; i < perRow && placed < bed.flowers; i++, placed++)
                 {
-                    float u = (i + 0.5f) / perRow, v = (row + 0.5f) / rows;
-                    float x = longX ? Mathf.Lerp(r.xMin + 8f, r.xMax - 8f, u) : Mathf.Lerp(r.xMin + 8f, r.xMax - 8f, v);
-                    float z = longX ? Mathf.Lerp(r.yMin + 8f, r.yMax - 8f, v) : Mathf.Lerp(r.yMin + 8f, r.yMax - 8f, u);
-                    k.Put(k.kit.bedFlowers, area, x + k.Range(-5f, 5f), z + k.Range(-5f, 5f), -0.5f, k.Range(0f, 360f));
+                    if (left-- <= 0) { colour++; left = 3 + k.rng.Next(4); }
+                    float u = (i + (row % 2 == 0 ? 0.3f : 0.7f)) / perRow, x = longX ? Mathf.Lerp(soil.xMin + Rim, soil.xMax - Rim, u) : Mathf.Lerp(soil.xMin + Rim, soil.xMax - Rim, front), z = longX ? Mathf.Lerp(soil.yMin + Rim, soil.yMax - Rim, front) : Mathf.Lerp(soil.yMin + Rim, soil.yMax - Rim, u);
+                    k.Put(new GaiaYardSettings.Piece { prefabs = new[] { kind[colour % kind.Length] }, height = new Vector2(tall * 0.92f, tall * 1.08f) }, area, x + k.Range(-2f, 2f), z + k.Range(-2f, 2f), -0.6f, k.Range(0f, 360f));
                 }
+            }
             Material brick = k.Plain("Garden_Bed_Edge", new Color(0.62f, 0.33f, 0.26f));
             Edge(k, area, brick, new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin));
             Edge(k, area, brick, new Vector2(r.xMax, r.yMin), new Vector2(r.xMax, r.yMax));

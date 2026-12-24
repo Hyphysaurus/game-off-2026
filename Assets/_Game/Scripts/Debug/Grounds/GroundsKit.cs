@@ -165,7 +165,8 @@ namespace ShiftJam
             Texture tex = Saved(src, "_MainTex") ?? Saved(src, "_Texture") ?? Saved(src, "_BaseMap") ?? Saved(src, "_TextureSample");
             m.SetTexture("_BaseMap", tex);
             bool grassy = src.name.IndexOf("Grass", StringComparison.OrdinalIgnoreCase) >= 0;
-            m.SetColor("_BaseColor", grassy ? kit.grassTint : SavedColor(src, "_Color", Color.white));
+            Color tint = grassy ? kit.grassTint : SavedColor(src, "_Color", Color.white); tint.a = 1f;   // the toon shader's own alpha (0 to 0.2) is no opacity: the cut-out took every flower away with it (D-0563)
+            m.SetColor("_BaseColor", tint);
             m.SetFloat("_Smoothness", kit.swapSmoothness);
             m.SetFloat("_Metallic", 0f);
             if (Leafy.Any(w => src.name.IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0))

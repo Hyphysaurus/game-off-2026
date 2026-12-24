@@ -136,7 +136,7 @@ namespace ShiftJam
             {
                 Colourable thing = Colourable.Find(Near[i]);
                 if (thing == null || !Painted.Add(thing)) continue;
-                float k = 1f - 0.6f * Mathf.Clamp01(Vector3.Distance(Near[i].ClosestPoint(point), point) / Mathf.Max(0.01f, r));
+                float k = 1f - 0.6f * Mathf.Clamp01(Vector3.Distance(ColliderPoint.Nearest(Near[i], point), point) / Mathf.Max(0.01f, r));
                 thing.TakePaint(blastPaint * k);
             }
             // splats thrown out over the surfaces round it, each its own colour

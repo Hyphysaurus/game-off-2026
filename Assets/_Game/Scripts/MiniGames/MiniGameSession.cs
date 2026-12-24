@@ -12,6 +12,8 @@ namespace ShiftJam
         public Vector2 Stick;
         public Vector2Int Step;
         public bool Confirm, ConfirmHeld, Back, Alt, Click, ClickHeld, PointerMoved, HasPointer;
+        /// <summary>D-0557: held for guns, with or without a pointer: F or the left mouse button, the pad's right trigger.</summary>
+        public bool FireHeld;
         public Vector2 Pointer;
     }
 
@@ -35,10 +37,12 @@ namespace ShiftJam
         private const float FirstRepeat = 0.3f, NextRepeat = 0.13f, DeadZone = 0.45f, HideAt = 0.5f;
 
         private static int _escFrame = -1;
+        /// <summary>D-0553: the mini game somebody on this PC sits at now, for its music (the game book is no game), or null.</summary>
+        public static MiniGameSession Sitting { get; private set; }
         /// <summary>True for the rest of the frame in which a mini game took Esc, so first person does not leave on it too.</summary>
         public static bool TookEsc => _escFrame == Time.frameCount;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { _escFrame = -1; }
+        private static void ResetStatics() { _escFrame = -1; Sitting = null; }
 
         private ClawGameView _view;
         private Interactor _user, _parked;
@@ -122,6 +126,7 @@ namespace ShiftJam
             _view.Begin(cam, shot.position, shot.rotation, fov, blendIn);
             _armed = false; _heldStep = Vector2Int.zero; _now = default;
             _active = true;
+            if (GetComponent<BookGame>() == null) Sitting = this;
             MiniGameTurn.Take(who, this, () => { if (_user == who) End(); });
             return true;
         }
@@ -140,6 +145,7 @@ namespace ShiftJam
         {
             if (!_active) return;
             _active = false;
+            if (Sitting == this) Sitting = null;
             if (atOnce) _view.Stop(); else _view.End(blendOut);
             if (atOnce) ShowBody();
             if (_hands != null) { _hands.enabled = true; _hands = null; }
@@ -228,6 +234,7 @@ namespace ShiftJam
             if (_now.Back) _escFrame = Time.frameCount;
 
             _now.Stick = Vector2.ClampMagnitude(stick, 1f);
+            if (_armed) { if (paired != null) foreach (InputDevice d in paired) _now.FireHeld |= Firing(d); else foreach (InputDevice d in InputSystem.devices) _now.FireHeld |= Firing(d); }
             var step = new Vector2Int(stick.x > DeadZone ? 1 : stick.x < -DeadZone ? -1 : 0, stick.y > DeadZone ? 1 : stick.y < -DeadZone ? -1 : 0);
             if (step == Vector2Int.zero) _heldStep = step;
             else if (step != _heldStep) { _heldStep = step; _now.Step = step; _repeatAt = Time.unscaledTime + FirstRepeat; }
@@ -242,6 +249,8 @@ namespace ShiftJam
                 if (_now.PointerMoved) _lastPointer = at;
             }
         }
+
+        private static bool Firing(InputDevice d) => d != null && d.added && (d is Keyboard k ? k.fKey.isPressed : d is Gamepad p ? p.rightTrigger.isPressed || p.rightShoulder.isPressed : d is Mouse m && m.leftButton.isPressed);
 
         private static Mouse MouseOf(PlayerInput input)
         {

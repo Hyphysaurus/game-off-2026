@@ -97,7 +97,7 @@ namespace ShiftJam
             Put(_moving, _run.Blocks[level], level);
             _exact = _run.Exact ? _exact + 1 : 0;
             if (_run.Exact) { _moving.DOPunchScale(_moving.localScale * 0.06f, 0.2f, 2).SetLink(_moving.gameObject); _voice.Good(_s.exactDrop, 1f, 1f + 0.08f * Mathf.Min(_exact, 8)); }
-            else _voice.Play(_s.drop);
+            else _voice.At(foot).Play(_s.drop);
             _moving = Make(level + 1);
             _hud.Show(string.Format(_s.title, _run.Count), _s.keys);
             if (_run.Count == _s.starBlocks) Objectives.AwardStar(_s.star);

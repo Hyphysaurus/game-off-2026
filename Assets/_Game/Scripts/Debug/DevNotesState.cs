@@ -27,7 +27,7 @@ namespace ShiftJam
             if (player == null) return;
             if (player.TryGetComponent(out Shifter shifter)) add("size", shifter.Size.ToString());
             if (player.TryGetComponent(out PlayerMotor motor)) { add("velocity", motor.Velocity.ToString("F1")); add("on the ground", motor.Grounded ? "yes" : "no"); }
-            if (player.TryGetComponent(out Interactor hand) && hand.Target != null) add("E would use", ((Component)hand.Target).name);
+            if (player.TryGetComponent(out Interactor hand) && hand.Target != null) add("E would use", hand.Target is Component thing ? thing.name : hand.Target.GetType().Name);
             if (Physics.Raycast(player.transform.position + Vector3.up * 0.5f, Vector3.down, out RaycastHit under, 60f, ~0, QueryTriggerInteraction.Ignore)) add("standing on", Path(under.collider.transform));
             Camera view = Camera.main; if (view != null && Physics.Raycast(view.transform.position, view.transform.forward, out RaycastHit seen, 2000f, ~0, QueryTriggerInteraction.Ignore)) add("middle of the picture", $"{Path(seen.collider.transform)} at {seen.point:F1}");
         }

@@ -33,6 +33,14 @@ namespace ShiftJam
         private bool Carries(PlayerMotor motor) => anySize || Carries(motor.GetComponent<Shifter>());
         private bool Carries(FirstPersonBody body) => anySize || Carries(body.Owner != null ? body.Owner.GetComponentInParent<Shifter>() : null);
 
+        /// <summary>Still in the column? A body that is put somewhere else (a checkpoint, a warp) has its collider off for that moment, and Unity then never says
+        /// that it left: the wind went with it through the whole house (D-0567).</summary>
+        private bool Reaches(Vector3 feet, float scale)
+        {
+            Vector3 middle = feet + Vector3.up * (0.9f * scale);
+            return (_box.ClosestPoint(middle) - middle).sqrMagnitude <= 1.44f * scale * scale;
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             var body = other.GetComponentInParent<FirstPersonBody>();
@@ -63,14 +71,14 @@ namespace ShiftJam
             for (int i = _inside.Count - 1; i >= 0; i--)
             {
                 var motor = _inside[i];
-                if (motor == null || !motor.isActiveAndEnabled) { _inside.RemoveAt(i); continue; }
+                if (motor == null || !motor.isActiveAndEnabled || !Reaches(motor.transform.position, motor.Scale)) { _inside.RemoveAt(i); continue; }
                 if (!Carries(motor)) continue;
                 motor.Blow(transform.up * (windSpeed * motor.Scale), windAcceleration * motor.Scale);
             }
             for (int i = _bodies.Count - 1; i >= 0; i--)
             {
                 var body = _bodies[i];
-                if (body == null || !body.isActiveAndEnabled) { _bodies.RemoveAt(i); continue; }
+                if (body == null || !body.isActiveAndEnabled || !Reaches(body.transform.position, body.Scale)) { _bodies.RemoveAt(i); continue; }
                 if (!Carries(body)) continue;
                 // the body has no wind of its own: bend its velocity toward the column's, as the motor's Blow does
                 Vector3 v = body.Velocity;

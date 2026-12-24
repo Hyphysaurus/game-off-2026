@@ -25,15 +25,20 @@ MonoBehaviour:
     width: 131
     height: 34
   bridgeEnd: 398.5
-  doorstep: 8
+  doorstep: 6.5
   games:
     serializedVersion: 2
     x: 135
     y: -119
     width: 144.4
     height: 179
-  tall: 96
-  low: 36
+  tall: 120
+  gallery:
+    serializedVersion: 2
+    x: 340
+    y: 92
+    width: 116
+    height: 32
   turnStep: 18
   openFrom: 355
   stairsSouth: 28
@@ -47,19 +52,27 @@ MonoBehaviour:
   steps: 8
   run: 10
   hangsFrom: 388
-  rail: 20
+  wellWall: 8
+  wellBoard: 3
+  rug: {x: 240, y: 105}
   bedroomDoor: {x: 78, y: 117}
   playroomDoor: {x: 383, y: 415}
   arch: {x: 184, y: 232}
+  wideArch: {x: -92, y: -44}
   bedroomHigh: 90
   playroomHigh: 84
-  archHigh: 86
+  archHigh: 100
+  wideHigh: 100
   bedroomWall: Environment/Zones/R1_Bedroom/Furniture/Wall_East_97.5
   playroomWalls: Environment/Zones/R3_Playroom
   playroomWall: Wall_N
+  playroomWest: Wall_W
+  shelf: Shelf
+  shelfX: 425
   downstairs: Environment/Zones/Downstairs
   ceiling: Shell/Ceiling_5_5
   northWall: Shell/Wall_North_6
+  northWallWest: Shell/Wall_North_5
   stairs: Dressing/Stairs
   track: StairwayRun (D-0265)/Track
   porch: Environment/Zones/R0_Outside/Grounds (D-0280)/Porch 2 (Veranda)/Roof/Top
@@ -71,4 +84,4 @@ MonoBehaviour:
   fan:
   - Environment/Zones/R3_Playroom/GlideBoosters/DeskFan
   - Trampolines (D-0392)/Trampoline to DeskFan
-  fanZ: -13
+  fanZ: -17

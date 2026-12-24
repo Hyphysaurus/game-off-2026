@@ -15,9 +15,33 @@ MonoBehaviour:
   on: 1
   online: 0
   targetCoins: 10
+  starTargets: 3
   star: disc-scores
   prompt: Use the computer
   discFound: 'Disc found: {0}. Play it on the computer in the playroom.'
+  clues:
+  - game: crumbs-1
+    words: In the cat's food bowl
+  - game: moles-1
+    words: Where the lawn has lumps
+  - game: merge-1
+    words: In a maths book upstairs
+  - game: sky-1
+    words: Up the rocks by the pond
+  - game: bricks-1
+    words: Behind a wall of bricks
+  - game: moon-1
+    words: Where the rocket landed
+  - game: fall-1
+    words: Under a leaning tower
+  - game: cave-1
+    words: In a cave below the house
+  - game: worm-1
+    words: The hen guards the apples
+  - game: road-1
+    words: On a toy town roundabout
+  - game: bugs-1
+    words: Ask the bees. Carefully.
   boot:
     clip: {fileID: 8300000, guid: 76ab27ad9be2aa944a7732349dd4a53a, type: 3}
     volume: 0.4

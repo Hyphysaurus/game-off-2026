@@ -20,6 +20,8 @@ namespace ShiftJam
         public float steerTurnSpeed = 720f;
         [Range(0f, 180f), Tooltip("A change of direction sharper than this many degrees is a turn-about, not a corner: the body brakes through a stop and comes back, as it always did (D-0179).")]
         public float steerReverseAngle = 135f;
+        [Tooltip("A life-size body walks up and down anything no higher than its shin: a stair, a rug, a low toy (the controller's Step Offset times the body's size, 10.5 at life size, as the toy does with its own 0.3). Off: as it was before D-0565, stopped dead by anything over 0.3 and jumping every stair.")]
+        public bool lifeSizeSteps = true;
 
         [Header("Air")]
         public float jumpHeight = 1.2f;

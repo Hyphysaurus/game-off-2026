@@ -40,8 +40,30 @@ namespace ShiftJam
         /// <summary>The top flaps were opened on their own, before the burst (the opening, D-0097): the burst leaves them.</summary>
         public bool FlapsOpen { get; private set; }
 
-        private void OnEnable() { GameEvents.ShiftStarted += OnShiftStarted; }
-        private void OnDisable() { GameEvents.ShiftStarted -= OnShiftStarted; }
+        private static readonly List<BoxBurst> Boxes = new List<BoxBurst>();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => Boxes.Clear();
+
+        private void OnEnable() { GameEvents.ShiftStarted += OnShiftStarted; Boxes.Add(this); }
+        private void OnDisable() { GameEvents.ShiftStarted -= OnShiftStarted; Boxes.Remove(this); }
+
+        /// <summary>D-0570: <paramref name="point"/> is inside a box that has not burst: growing there needs no room, the walls give way.</summary>
+        public static bool Holds(Vector3 point)
+        {
+            for (int i = 0; i < Boxes.Count; i++)
+            {
+                BoxBurst b = Boxes[i];
+                if (b == null || b.Burst || !b.burstOnShift || b.panels == null) continue;
+                Bounds all = default; bool any = false;
+                foreach (Transform t in b.panels)
+                {
+                    if (t == null) continue;
+                    foreach (Renderer r in t.GetComponentsInChildren<Renderer>()) { if (any) all.Encapsulate(r.bounds); else { all = r.bounds; any = true; } }
+                }
+                if (any && all.Contains(point)) return true;
+            }
+            return false;
+        }
 
         private void OnShiftStarted(Shifter who, ShiftSize size)
         {

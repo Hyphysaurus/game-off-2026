@@ -17,12 +17,16 @@ namespace ShiftJam
         [SerializeField, Tooltip("Lit, its colours are brightened this much (a lamp glowing from inside).")] private Color litTint = new Color(1.5f, 1.3f, 1f, 1f);
         [SerializeField, Tooltip("D-0382: lit, it glows its own colours this strongly (emission over its own picture), so it reads as ON in the dark under the bed.")] private float litGlow = 1.6f;
         [SerializeField, Tooltip("D-0382: lit, its light is this many times as bright as placed.")] private float litLight = 4f;
+        [SerializeField, Min(0f), Tooltip("D-0552: before it is lit, a faint light round it, so it can be found in the dark. 0 = none.")] private float faintLight = 3f;
+        [SerializeField, Min(0f), Tooltip("D-0552: how far that faint light reaches.")] private float faintRange = 16f;
+        [SerializeField, Range(0f, 1f), Tooltip("D-0552: before it is lit, its body glows by this share of its lit glow.")] private float faintBody = 0.08f;
         private Renderer[] _renderers;
         private MaterialPropertyBlock _block;
         private Vector3 _orbScale = Vector3.one;
         private Quaternion _orbTurn = Quaternion.identity;
         private float _litAt = -1f;
-        private float _glowBase = 2f;
+        private float _glowBase = -1f;   // read once from the light as placed (D-0552: the nest may show it before its own Awake)
+        private Light _faint;
 
         public bool Lit { get; private set; }
 
@@ -31,8 +35,18 @@ namespace ShiftJam
             _renderers = orb != null ? orb.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
             _block = new MaterialPropertyBlock();
             if (orb != null) { _orbScale = orb.localScale; _orbTurn = orb.localRotation; }
-            if (glow != null) _glowBase = glow.intensity;
+            Faint();
             Show(Lit);   // the nest may have shown it lit already (a slot that put it to sleep)
+        }
+
+        /// <summary>D-0552: the faint light that shows it before it is lit. It keeps its brightness in a Dark Zone.</summary>
+        private void Faint()
+        {
+            if (faintLight <= 0f || !Application.isPlaying) return;
+            var go = new GameObject("Faint glow"); go.transform.SetParent(transform, false); go.AddComponent<KeepLit>();
+            if (glow != null) go.transform.position = glow.transform.position;
+            _faint = go.AddComponent<Light>(); _faint.type = LightType.Point; _faint.shadows = LightShadows.None;
+            _faint.color = glow != null ? glow.color : new Color(1f, 0.82f, 0.5f); _faint.range = faintRange; _faint.intensity = faintLight;
         }
 
         /// <summary>The flashlight filled it (its LightTarget's On Filled).</summary>
@@ -52,6 +66,7 @@ namespace ShiftJam
         }
 
         private bool _glowing;
+        private static readonly Color Body = new Color(1f, 0.8f, 0.5f);   // times its own picture
 
         /// <summary>D-0382: its own materials (copies) set to glow their own colours, once.</summary>
         private void Glow()
@@ -77,8 +92,10 @@ namespace ShiftJam
         public void Show(bool lit)
         {
             Lit = lit;
+            if (glow != null && _glowBase < 0f) _glowBase = glow.intensity;
+            if (_faint != null) _faint.enabled = !lit;
             if (glow != null) { glow.enabled = lit; glow.intensity = _glowBase * (lit ? litLight : 1f); }
-            if (lit && Application.isPlaying) Glow();
+            if (Application.isPlaying && _renderers != null) Glow();
             if (_renderers == null) return;
             foreach (Renderer r in _renderers)
             {
@@ -88,12 +105,13 @@ namespace ShiftJam
                 {
                     _block.SetColor("_BaseColor", litTint);
                     _block.SetColor("_Color", litTint);
+                    _block.SetColor("_EmissionColor", Body * litGlow);   // D-0552: the dark look's black stayed in the block and hid the glow
                     r.SetPropertyBlock(_block);
                     continue;
                 }
                 _block.SetColor("_BaseColor", new Color(0.22f, 0.2f, 0.28f, 1f));
                 _block.SetColor("_Color", new Color(0.22f, 0.2f, 0.28f, 1f));
-                _block.SetColor("_EmissionColor", Color.black);
+                _block.SetColor("_EmissionColor", Body * (litGlow * faintBody));
                 r.SetPropertyBlock(_block);
             }
         }

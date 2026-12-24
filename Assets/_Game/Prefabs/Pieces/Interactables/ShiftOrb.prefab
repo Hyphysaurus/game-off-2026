@@ -69,6 +69,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ShiftSource
   mode: 0
+  oneWay: 0
   wrongSizePrompt: 
   startDormant: 0
   dormantPrompt: Dark
@@ -88,7 +89,6 @@ MonoBehaviour:
   onUsed:
     m_PersistentCalls:
       m_Calls: []
-  awakeToast: The core woke up. Use it to shift (E).
   onAwaken:
     m_PersistentCalls:
       m_Calls: []

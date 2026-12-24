@@ -126,6 +126,7 @@ namespace ShiftJam
                     if (!string.IsNullOrEmpty(part.PromptFor(this))) { candidate = part; break; }
                 }
                 if (candidate == null) continue;   // nothing to say = not a target
+                candidate = SizeLocks.Check(candidate, this);   // D-0556: made for the other size: words only
                 var hit = _hits[i];
                 bool exact = hit is BoxCollider || hit is SphereCollider || hit is CapsuleCollider || (hit is MeshCollider mc && mc.convex);
                 if (ReferenceEquals(candidate, Target) && !(candidate is IHintOnly) && (!kid || Visible(candidate, hit, exact))) _targetStillValid = true;

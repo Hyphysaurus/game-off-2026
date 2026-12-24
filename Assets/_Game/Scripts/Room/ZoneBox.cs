@@ -59,6 +59,21 @@ namespace ShiftJam
             Boxes.Add(new Box { owner = owner, id = zoneId, bounds = new Bounds(t.TransformPoint(box.center), extents * 2f), scene = owner.gameObject.scene.handle, zone = -2 });
         }
 
+        /// <summary>The boxes of the rooms indoors in the scene <paramref name="sceneHandle"/>, each with its zone's id (D-0570: which lamp
+        /// shines on what). A zone out of doors is left out.</summary>
+        public static void Rooms(int sceneHandle, List<(string id, Bounds box)> into)
+        {
+            into.Clear();
+            ChartZone[] zones = Objectives.Set != null ? Objectives.Set.zones : null;
+            foreach (Box b in Boxes)
+            {
+                if (b.scene != sceneHandle || b.owner == null) continue;
+                int row = zones != null ? RowOf(b.id, zones) : -1;
+                if (row >= 0 && zones[row].outdoors) continue;
+                into.Add((b.id, b.bounds));
+            }
+        }
+
         /// <summary>Takes <paramref name="owner"/>'s box out of the list.</summary>
         public static void Untrack(Component owner)
         {

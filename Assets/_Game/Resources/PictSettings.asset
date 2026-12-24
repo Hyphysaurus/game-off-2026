@@ -35,6 +35,8 @@ MonoBehaviour:
     or mouse  <color=#8FE3FF>E/Space/click</color> paint  <color=#8FE3FF>Q</color>
     cross out  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, A, Y,
     B)</color>'
+  how: A number is that many painted squares side by side, for its row or column. 3
+    1 is three, a gap, then one. The row marked 8 is done for you.
   found: '{0}'
   nextKeys: '<color=#8FE3FF>E/Space</color> next picture  <color=#8FE3FF>Esc</color>
     leave  <color=#7F8C99>(pad: A, B)</color>'

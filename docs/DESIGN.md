@@ -64,6 +64,19 @@ Toy = 1, kid = 35 (D-0008). The Playroom pack is built at 1 unit ≈ 2 cm with a
 the figure at scale 1 is the pack's own toy and the kid at 35 is a 1.3 m child. One book = one toy jump;
 the bed = one kid jump; the shelf top = kid chest. (1:8 was the first guess, before the pack was measured.)
 
+## Every game has a home (his direction, 23 Dec 2026, D-0568)
+"i think a key design focus as we iterate is to focus on how each specific game and interactable interfaces within the environment itself."
+
+- **A place somebody would really play it at.** Chess on the round table by the window with the bear across from you; the typing game is the study computer's keyboard; penalty kicks at
+  the pitch's own goal. The test: say in a few words why it is there. If the words are only "there was room", it has no home yet.
+- **Never laid out.** No rows, no grids, nothing set down square on open floor. Turn it, lean it, let things lie round it that belong to it (cups, markers, cones, a spade).
+- **Furniture is the child's, the floor is the toy's.** On a table or a shelf a game is for life size, unless a toy has a way up: an orange track, a plank. Toy games lie on floors, on a
+  stage, in a sandpit.
+- **Several games make one place.** A fair round a square, a football pitch, a toy farm, the toys' disco, a toy town. Rather one place with five games than five spots.
+- **The same goes for what is not a game:** cores, switches, pickups, launch pads. Ask what it is in this house or this garden before asking where it fits, and what danger belongs there. (Done for cores, weapons, ammo and discs in D-0569; switches and launch pads not yet.)
+- **The hook grabs real things (D-0575).** A lamp's pull cord, a cupboard knob, a candy cane on the tree. A place for it answers three questions: what is it, what is worth reaching there, what is nasty below.
+- How: `Data/GameHomes.asset`; Shift Jam > House > Game Homes. Drag things in the scene, then "Keep It As It Stands".
+
 ## Kit
 ithappy Playroom (room, furniture, toys), Funny Characters (the figure, modular; Full_Body costumes share
 the rig), Feel for juice, Shapes for UI lines, TextMesh Pro. Battle Stadium and Cyber Racing Cars held for

@@ -19,6 +19,11 @@ MonoBehaviour:
   - zone: bedroom
     music: {fileID: 8300000, guid: a2074b6fe4d032149853d0d3dbca4c94, type: 3}
     musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 2ffbfc03f6794c3eb2f8a24f72f9b005, type: 3}
+      volume: 0.18
+    - clip: {fileID: 8300000, guid: fe187c8722354ed6b43def5fcc3cdb1c, type: 3}
+      volume: 0.14
     ambience: {fileID: 0}
     ambienceVolume: 0.5
     sprinkles: []
@@ -27,6 +32,9 @@ MonoBehaviour:
   - zone: hallway
     music: {fileID: 8300000, guid: ee626f8facb669a498453fcc1f68e9b5, type: 3}
     musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 90dcaa1e038a4b46a031972c8f85f932, type: 3}
+      volume: 0.3
     ambience: {fileID: 0}
     ambienceVolume: 0.5
     sprinkles: []
@@ -35,6 +43,11 @@ MonoBehaviour:
   - zone: downstairs
     music: {fileID: 8300000, guid: 141ceffbddae9b04db51032748bc62cf, type: 3}
     musicVolume: 0.28
+    more:
+    - clip: {fileID: 8300000, guid: be15dca230af4ce7853db02f6bd96e50, type: 3}
+      volume: 0.26
+    - clip: {fileID: 8300000, guid: 2f8ebd5ccf3b4438aaf6895a7d04db20, type: 3}
+      volume: 0.21
     ambience: {fileID: 0}
     ambienceVolume: 0.5
     sprinkles: []
@@ -43,6 +56,9 @@ MonoBehaviour:
   - zone: playroom
     music: {fileID: 8300000, guid: dce3b50c6abf49543a71109d2fe1dcfe, type: 3}
     musicVolume: 0.28
+    more:
+    - clip: {fileID: 8300000, guid: bf45f58b76b34654bb88439fbd31da55, type: 3}
+      volume: 0.27
     ambience: {fileID: 0}
     ambienceVolume: 0.5
     sprinkles: []
@@ -51,6 +67,9 @@ MonoBehaviour:
   - zone: wardrobe
     music: {fileID: 8300000, guid: 2154be2ee16d46441aba532d9242e47a, type: 3}
     musicVolume: 0.28
+    more:
+    - clip: {fileID: 8300000, guid: 5e8ca5d9d32a4d8198630a7c1b83b5a3, type: 3}
+      volume: 0.33
     ambience: {fileID: 0}
     ambienceVolume: 0.5
     sprinkles: []
@@ -59,6 +78,15 @@ MonoBehaviour:
   - zone: garden
     music: {fileID: 8300000, guid: bfa99cd32e446df43b7dbb9c28b83ca8, type: 3}
     musicVolume: 0.32
+    more:
+    - clip: {fileID: 8300000, guid: 087c76ad757fcfc44a96e0adf4045ced, type: 3}
+      volume: 0.31
+    - clip: {fileID: 8300000, guid: 3bf7887d0c2145079fee4bc87a31f65f, type: 3}
+      volume: 0.17
+    - clip: {fileID: 8300000, guid: a9abba5a64e44c4183126203c243eb8d, type: 3}
+      volume: 0.18
+    - clip: {fileID: 8300000, guid: 03d42f2123684a879038a763422f440c, type: 3}
+      volume: 0.36
     ambience: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
     ambienceVolume: 0.3
     sprinkles:
@@ -69,3 +97,154 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 03dad8e9ad8ecd943a4f23db525430ec, type: 3}
     sprinkleVolume: 0.25
     sprinkleGap: {x: 6, y: 14}
+  - zone: games-room
+    music: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 1e0933697b7b4f2cb96a8df86c3de4e1, type: 3}
+      volume: 0.55
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: garage
+    music: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: c1f6378d3f9380345ad4286bd1b7d57b, type: 3}
+      volume: 0.21
+    - clip: {fileID: 8300000, guid: 2154be2ee16d46441aba532d9242e47a, type: 3}
+      volume: 0.26
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: study
+    music: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 1e0933697b7b4f2cb96a8df86c3de4e1, type: 3}
+      volume: 0.5
+    - clip: {fileID: 8300000, guid: 36085652e5de4e2db982828658d8ff15, type: 3}
+      volume: 0.26
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: tool-room
+    music: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 2154be2ee16d46441aba532d9242e47a, type: 3}
+      volume: 0.26
+    - clip: {fileID: 8300000, guid: 03d42f2123684a879038a763422f440c, type: 3}
+      volume: 0.34
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: attic
+    music: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 5e8ca5d9d32a4d8198630a7c1b83b5a3, type: 3}
+      volume: 0.32
+    - clip: {fileID: 8300000, guid: fe187c8722354ed6b43def5fcc3cdb1c, type: 3}
+      volume: 0.15
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  - zone: basement
+    music: {fileID: 8300000, guid: 6e41a2921e193354c9100f2c081d36de, type: 3}
+    musicVolume: 0.3
+    more:
+    - clip: {fileID: 8300000, guid: 0d46b5a89ce45774785b73f58fb5fe38, type: 3}
+      volume: 0.19
+    - clip: {fileID: 8300000, guid: ed90c2ab65317f24181d11dd7514e991, type: 3}
+      volume: 0.17
+    - clip: {fileID: 8300000, guid: dce3b50c6abf49543a71109d2fe1dcfe, type: 3}
+      volume: 0.24
+    ambience: {fileID: 0}
+    ambienceVolume: 0.5
+    sprinkles: []
+    sprinkleVolume: 0.35
+    sprinkleGap: {x: 6, y: 14}
+  parts:
+  - inZone: downstairs
+    middle: {x: 587.5, y: -95, z: -135}
+    size: {x: 205, y: 131, z: 390}
+    sound:
+      zone: kitchen
+      music: {fileID: 0}
+      musicVolume: 0.4
+      more:
+      - clip: {fileID: 8300000, guid: 36085652e5de4e2db982828658d8ff15, type: 3}
+        volume: 0.28
+      - clip: {fileID: 8300000, guid: 2154be2ee16d46441aba532d9242e47a, type: 3}
+        volume: 0.26
+      ambience: {fileID: 0}
+      ambienceVolume: 0.5
+      sprinkles: []
+      sprinkleVolume: 0.35
+      sprinkleGap: {x: 6, y: 14}
+  - inZone: garden
+    middle: {x: -280, y: -60, z: -1050}
+    size: {x: 740, y: 260, z: 1000}
+    sound:
+      zone: woods
+      music: {fileID: 0}
+      musicVolume: 0.4
+      more:
+      - clip: {fileID: 8300000, guid: f12ca33c423d460c869b7904366696ba, type: 3}
+        volume: 0.34
+      - clip: {fileID: 8300000, guid: 1b3cf4fde53b4dc186eb466c792f8d72, type: 3}
+        volume: 0.17
+      - clip: {fileID: 8300000, guid: 5b1276a3f7594a1f84690752655ae152, type: 3}
+        volume: 0.21
+      ambience: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
+      ambienceVolume: 0.3
+      sprinkles:
+      - {fileID: 8300000, guid: ce068ba47b414c94aaa071aafd6d692e, type: 3}
+      - {fileID: 8300000, guid: 223d5b77c8e1f8d4fbef2d5405f05610, type: 3}
+      - {fileID: 8300000, guid: 67ccf13d54b65374181fd0643ad68d77, type: 3}
+      - {fileID: 8300000, guid: c72d90901e735124397876dba1331547, type: 3}
+      - {fileID: 8300000, guid: 03dad8e9ad8ecd943a4f23db525430ec, type: 3}
+      sprinkleVolume: 0.25
+      sprinkleGap: {x: 6, y: 14}
+  - inZone: garden
+    middle: {x: 780, y: -60, z: 100}
+    size: {x: 270, y: 260, z: 400}
+    sound:
+      zone: fairground
+      music: {fileID: 0}
+      musicVolume: 0.4
+      more:
+      - clip: {fileID: 8300000, guid: 889837f4632349547add3a9b5a4a738d, type: 3}
+        volume: 0.2
+      - clip: {fileID: 8300000, guid: ed90c2ab65317f24181d11dd7514e991, type: 3}
+        volume: 0.17
+      ambience: {fileID: 8300000, guid: c835372ae07e27c46a6657643e2409c7, type: 3}
+      ambienceVolume: 0.3
+      sprinkles:
+      - {fileID: 8300000, guid: ce068ba47b414c94aaa071aafd6d692e, type: 3}
+      - {fileID: 8300000, guid: 223d5b77c8e1f8d4fbef2d5405f05610, type: 3}
+      - {fileID: 8300000, guid: 67ccf13d54b65374181fd0643ad68d77, type: 3}
+      - {fileID: 8300000, guid: c72d90901e735124397876dba1331547, type: 3}
+      - {fileID: 8300000, guid: 03dad8e9ad8ecd943a4f23db525430ec, type: 3}
+      sprinkleVolume: 0.25
+      sprinkleGap: {x: 6, y: 14}
+  quiet: {x: 8, y: 20}
+  songEnd: 2.5
+  miniGames:
+  - clip: {fileID: 8300000, guid: 0d46b5a89ce45774785b73f58fb5fe38, type: 3}
+    volume: 0.2
+  - clip: {fileID: 8300000, guid: c1f6378d3f9380345ad4286bd1b7d57b, type: 3}
+    volume: 0.21
+  - clip: {fileID: 8300000, guid: dce3b50c6abf49543a71109d2fe1dcfe, type: 3}
+    volume: 0.25

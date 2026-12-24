@@ -268,7 +268,7 @@ namespace ShiftJam
         {
             _chosen = at; _cursor = at;
             _game.Targets(at, _targets);
-            foreach (Collider c in _on[at].solid) c.enabled = false;   // in hand it must not push whoever holds it
+            foreach (Collider c in _on[at].solid) if (c != null) c.enabled = false;   // in hand it must not push whoever holds it
             _voice.Play(_s.pick);
         }
 

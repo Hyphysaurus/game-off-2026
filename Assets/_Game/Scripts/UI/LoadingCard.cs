@@ -12,6 +12,8 @@ namespace ShiftJam
     /// live mini orb, MiniOrbView) and a line, over the whole screen. It shows as a scene loads and stays until the frames
     /// have run smooth for a moment (Settle Frames under Smooth Ms), then fades out; never longer than Most Seconds. One for
     /// the whole game, made before the first scene and kept. Words: placeholders (his to rewrite).
+    /// D-0570: "smooth" is measured against the PC's own usual frame: on a slow one no frame is ever under Smooth Ms, and it looked
+    /// at this card for the whole 30 seconds. And while it is up, FirstLook draws the house once, so growing later has nothing to wait for.
     /// </summary>
     public sealed class LoadingCard : MonoBehaviour
     {
@@ -25,6 +27,7 @@ namespace ShiftJam
         private RawImage _orb;
         private float _shownAt;
         private int _smooth;
+        private float _usual;
         private bool _showing;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -36,7 +39,7 @@ namespace ShiftJam
             _card = go.AddComponent<LoadingCard>();
             _card.Build();
             _card.Show();
-            SceneManager.sceneLoaded += (s, m) => { if (_card != null) _card.Show(); };
+            SceneManager.sceneLoaded += (s, m) => { if (_card == null) return; _card.Show(); if (m == LoadSceneMode.Single) _card.StartCoroutine(FirstLook.Run(s)); };
         }
 
         private void Build()
@@ -60,7 +63,7 @@ namespace ShiftJam
         {
             _showing = true;
             _shownAt = Time.realtimeSinceStartup;
-            _smooth = 0;
+            _smooth = 0; _usual = 0f;
             if (_group != null) { _group.alpha = 1f; _group.gameObject.SetActive(true); }
         }
 
@@ -75,7 +78,9 @@ namespace ShiftJam
             if (_showing)
             {
                 float ms = Time.unscaledDeltaTime * 1000f;
-                _smooth = ms < SmoothMs ? _smooth + 1 : 0;
+                bool steady = ms < Mathf.Max(SmoothMs, _usual * 1.5f);
+                _usual = _usual <= 0f ? ms : Mathf.Lerp(_usual, ms, 0.2f);
+                _smooth = steady && !FirstLook.Busy ? _smooth + 1 : 0;
                 float shown = Time.realtimeSinceStartup - _shownAt;
                 if ((shown >= LeastSeconds && _smooth >= SettleFrames) || shown >= MostSeconds) _showing = false;
                 return;

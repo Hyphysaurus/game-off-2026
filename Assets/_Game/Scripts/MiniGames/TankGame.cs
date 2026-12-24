@@ -35,6 +35,7 @@ namespace ShiftJam
         private readonly Dictionary<Transform, Vector3> _size = new Dictionary<Transform, Vector3>();
         private readonly Dictionary<Transform, (Vector3 at, Quaternion turn)> _parked = new Dictionary<Transform, (Vector3, Quaternion)>();
         private bool _finished, _mouse;
+        private ToyWreck[] _wrecks;
 
         private bool Playable => _s.on && (!NetSession.InParty || _s.online);
 
@@ -108,7 +109,7 @@ namespace ShiftJam
 
         private void Begin()
         {
-            _finished = false; _mouse = false;
+            _finished = false; _mouse = false; Wrecks(true);
             _fight = new TankBattle(_s, half, WallBoxes(field, walls, wallHalf), System.Environment.TickCount);
             _fight.Fired += _ => _voice.Play(_s.fire);
             _fight.Bounced += _ => _voice.Play(_s.bounce);
@@ -154,11 +155,14 @@ namespace ShiftJam
 
         private void OnStruck(TankBattle.Tank t)
         {
-            _voice.Good(_s.hit);
+            _voice.At(_bodies.TryGetValue(t, out Transform struck) ? struck : null).Good(_s.hit);
             if (t.Mine) Title();
             if (t.Alive || !_bodies.TryGetValue(t, out Transform body)) return;
             body.gameObject.SetActive(true);
-            body.DOPunchScale(Vector3.one * 0.4f, 0.15f, 2).SetLink(gameObject).OnComplete(() => body.DOScale(0f, 0.25f).SetEase(Ease.InBack).SetLink(gameObject));
+            // D-0557: to pieces, as his other toys
+            ToyPopSettings pop = ToyPopSettings.Load();
+            if (pop != null) ToyPop.Shatter(body, body.position + field.up * 1.5f, field.up * 6f, 5f, pop);
+            body.gameObject.SetActive(false);
         }
 
         private void Finish()
@@ -171,9 +175,12 @@ namespace ShiftJam
             PlayLog.Tell("tanks: " + (_fight.Won ? "won" : "lost in wave " + (_fight.Wave + 1)));
         }
 
+        /// <summary>D-0557: parked, they can be shot; in the battle only the rules count.</summary>
+        private void Wrecks(bool playing) { if (_wrecks == null) _wrecks = GetComponentsInChildren<ToyWreck>(true); foreach (ToyWreck w in _wrecks) if (w != null) w.Playing(playing); }
+
         private void Stop()
         {
-            _hud.Hide();
+            _hud.Hide(); bool played = _fight != null;
             _fight = null; _bodies.Clear();
             foreach (Transform s in _shells) if (s != null) s.gameObject.SetActive(false);
             foreach (var (t, at) in _parked)
@@ -182,6 +189,7 @@ namespace ShiftJam
                 t.DOKill(); t.localScale = _size[t]; t.localPosition = at.at; t.localRotation = at.turn; t.gameObject.SetActive(true);
                 if (_towers.TryGetValue(t, out Transform tower)) tower.localRotation = Quaternion.identity;
             }
+            if (played) Wrecks(false);
         }
     }
 }

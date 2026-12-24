@@ -29,7 +29,7 @@ MonoBehaviour:
     right  <color=#8FE3FF>Esc</color> leave  <color=#7F8C99>(pad: stick, B)</color>'
   againKeys: '<color=#8FE3FF>E/Space</color> again  <color=#8FE3FF>Esc</color> leave 
     <color=#7F8C99>(pad: A, B)</color>'
-  how: Into the box of its colour. The shape does not matter.
+  how: Into the box with the same colour and the same dots. The shape does not matter.
   swap: The boxes change places
   over: '{0} sorted. Best: {1}'
   starHint: '{0} sorted. {1} win a star.'

@@ -103,6 +103,15 @@ namespace ShiftJam
             }
         }
 
+        /// <summary>The parachute has opened (D-0571): the jerk of it in this player's own view.</summary>
+        public void ChuteOpened(GlideSettings chute)
+        {
+            ShoulderCamera view = chute != null && chute.juiceOn ? View() : null;
+            if (view == null) return;
+            if (chute.openKick != 0f) view.PunchFov(chute.openKick, Mathf.Max(0.05f, chute.openKickSeconds));
+            if (chute.openShake > 0f) view.Shake(chute.openShake, ShakeSeconds);
+        }
+
         /// <summary>The plane has folded. <paramref name="landedRider"/>: the rider's model when it folded by landing (it
         /// squashes and the dust puffs at the feet); null for any other fold (Jump, grew, stopped).</summary>
         public void Folded(Transform landedRider)
@@ -135,7 +144,7 @@ namespace ShiftJam
         {
             float dt = Time.deltaTime;
             if (dt <= 0f) return;   // paused or a hit-stop: everything holds as it is
-            bool on = On && _glider != null && _glider.Gliding && _motor != null;
+            bool on = On && _glider != null && _glider.Gliding && !_glider.Chuting && _motor != null;
             float share = 0f, scale = _motor != null ? Mathf.Max(1e-4f, _motor.Scale) : 1f;
             if (on)
             {

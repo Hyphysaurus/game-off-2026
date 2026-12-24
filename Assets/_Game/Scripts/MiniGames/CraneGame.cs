@@ -47,6 +47,7 @@ namespace ShiftJam
             switch (what)
             {
                 case CraneRun.Event.Hooked: _voice.At(crate).Play(_s.hook); Title(); break;
+                case CraneRun.Event.Bumped: _voice.At(crate).Play(_s.hook); break;
                 case CraneRun.Event.Placed: _voice.At(crate).Good(_s.placed); Title(); break;
                 case CraneRun.Event.Broken: _voice.At(crate).Bad(_s.broken); Title(); break;
                 case CraneRun.Event.Won: case CraneRun.Event.Lost: Finish(); break;

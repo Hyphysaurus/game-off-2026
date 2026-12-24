@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66ad3cd9a785ddc42b0a8ea3056b47bc, type: 3}
+  m_Name: AirFx
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.AirFxSettings
+  on: 1
+  ribbons: 0.75
+  curls: 0.4
+  ribbonWidth: 0.09
+  ribbonEvery: {x: 0.34, y: 0.055}
+  streaks: 0.32
+  ring: 0.7
+  bitsOpen: 16
+  bitsFold: 7
+  bitsDive: 3
+  ribbonMaterial: {fileID: 2100000, guid: 1b030f1759839064bb75782be1586675, type: 2}
+  bitMaterial: {fileID: 2100000, guid: ad0d27744320a7b4b9b2970fcbc34297, type: 2}
+  air: {r: 1, g: 1, b: 1, a: 1}
+  spark: {r: 1, g: 0.84, b: 0.45, a: 1}

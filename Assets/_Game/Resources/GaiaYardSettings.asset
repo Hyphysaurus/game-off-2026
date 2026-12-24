@@ -130,17 +130,24 @@ MonoBehaviour:
     height: {x: 140, y: 140}
   bedFlowers:
     prefabs:
-    - {fileID: 3385293883237682374, guid: 5fea0b580f7f71c409ea295a9b8ab19b, type: 3}
-    - {fileID: 7991569545315756561, guid: 3e4aacacd5379384581cbbcee62311a5, type: 3}
-    - {fileID: 7224812390758565487, guid: ae68da086d1652c41b55d125f9381b77, type: 3}
-    - {fileID: 8233320376483315617, guid: d96b445a92da6fc4595f23ed67fdc422, type: 3}
-    - {fileID: 3058524053371603356, guid: e70f8aad3bf9c9c49bff2a36e3f210b4, type: 3}
-    - {fileID: 9220462421769726860, guid: af7b94239f6cf0d4bbfbd1afecc5d1e7, type: 3}
-    - {fileID: 7659101101940238839, guid: dd1246c02e67e7c41a7ecdf15ed4a7bc, type: 3}
-    - {fileID: 1212775430056635258, guid: d6f4e48b3e6d6884aa1465808366f43d, type: 3}
-    - {fileID: 6413627532423060845, guid: 938d2d17f90ae5c449523f048a7c9f10, type: 3}
-    - {fileID: 8904530796702226354, guid: 3e79980a80867e34db4d5f157e3d2b92, type: 3}
-    height: {x: 14, y: 22}
+    - {fileID: 8280901694868928824, guid: 443292f156162be4f916d17a366babec, type: 3}
+    - {fileID: 6326200387136015183, guid: cd5543212a9dd084884b0f4b05485bac, type: 3}
+    - {fileID: 4273114026084625407, guid: 6afbd87e9eab9ad43b3cdfed6fe90e2d, type: 3}
+    - {fileID: 8975806065945594455, guid: 7cc72325ff1ebe3419be7b5bcfa513a7, type: 3}
+    - {fileID: 5981586302091741397, guid: e54357fca8e6ec442b040fb12c2da120, type: 3}
+    - {fileID: 7664170730877252289, guid: f20c0cd26e10cd646a15fe3e389343e5, type: 3}
+    - {fileID: 4343457520834771617, guid: 6d468243480304f4795651868344af9f, type: 3}
+    - {fileID: 8909474597454293577, guid: 594a2fb13a3d33b4a952ee0502060f9d, type: 3}
+    - {fileID: 1652072990110640227, guid: 9d094dddebe87844a80c05b22610d351, type: 3}
+    - {fileID: 2489476776295623430, guid: 2c15b1a95eef6394986219e2ca09aa71, type: 3}
+    - {fileID: 4425393028951774964, guid: d24668e5dfcb58b42b56843109bb5f07, type: 3}
+    - {fileID: 5498941164898464281, guid: eac751d465d460646bfb050661e3867a, type: 3}
+    - {fileID: 3112697339843398888, guid: a48ab56c386f1ac4fa3177551c7c5ae2, type: 3}
+    - {fileID: 440224610753537003, guid: 179d3bfebf670b54399144f107d37a94, type: 3}
+    - {fileID: 1065848376123769254, guid: b0d1cebf3aad54c4687593a5e575518f, type: 3}
+    - {fileID: 5176020775450537691, guid: 19727cfdb66d656448f4567530d7ecae, type: 3}
+    - {fileID: 5478593527482222355, guid: a9529e36a931bad4daf7d9807a3c6c6e, type: 3}
+    height: {x: 13, y: 25}
   bedBushes:
     prefabs:
     - {fileID: 3443626255250016760, guid: df8e5e284fd16154f8312093c6310f81, type: 3}
@@ -170,11 +177,25 @@ MonoBehaviour:
     prefabs:
     - {fileID: 2377187982569918886, guid: 0e683deca8680434c99498caf67d1dc0, type: 3}
     height: {x: 48, y: 48}
+  lamp:
+    prefabs:
+    - {fileID: 585254840559764138, guid: 29895fc68bf1a914bacf5c4b16099cf0, type: 3}
+    height: {x: 19, y: 19}
+  slab:
+    prefabs:
+    - {fileID: 2184874480338919190, guid: 7a1ba496be1afb54e929ae8dafda3ab6, type: 3}
+    height: {x: 40, y: 40}
+  mailbox:
+    prefabs:
+    - {fileID: 2044530861218078020, guid: b018c290e08ef53409fde7333e733ceb, type: 3}
+    height: {x: 46, y: 46}
   porchPot:
     prefabs:
     - {fileID: 1069538234006982385, guid: 7651e2fa69401424a80bed987dd7d438, type: 3}
     - {fileID: 2833125727225137352, guid: 25efb19ca53200341911cdb537b60bb8, type: 3}
     height: {x: 30, y: 38}
+  porchPotWidth: 40
+  porchPotClearance: 4
   porchDeck: {r: 0.6, g: 0.43, b: 0.29, a: 1}
   porchCeiling: {r: 0.74, g: 0.87, b: 0.9, a: 1}
   porchFascia: {r: 0.95, g: 0.94, b: 0.9, a: 1}
@@ -189,5 +210,5 @@ MonoBehaviour:
   - {r: 0.6, g: 0.85, b: 0.7, a: 1}
   laundryWidth: {x: 16, y: 26}
   laundryDrop: {x: 20, y: 32}
-  grassTint: {r: 0.48, g: 0.7, b: 0.32, a: 1}
+  grassTint: {r: 0.27, g: 0.42, b: 0.16, a: 1}
   swapSmoothness: 0.15

@@ -49,6 +49,7 @@ namespace ShiftJam
             {
                 floor = ground + p.deck;
                 Plate("Deck", root, new Vector3(f.center.x, (ground - 3f + floor) * 0.5f, f.center.y), new Vector3(f.width, floor - ground + 3f, f.height), k.Plain("Porch_Deck", k.kit.porchDeck), true);
+                Steps(k, root, p);
             }
 
             int posts = 0;
@@ -88,6 +89,29 @@ namespace ShiftJam
             g.GetComponent<Renderer>().sharedMaterial = m;
             if (!solid) Object.DestroyImmediate(g.GetComponent<Collider>());
             return g;
+        }
+
+        /// <summary>A step along a deck's open sides, half as high as the deck (D-0561): a toy jumps 2, and the decks stand 2 and over from the
+        /// lawn: it could not get up on the bedroom's porch at all.</summary>
+        public static int Steps(GroundsKit k, Transform area, GroundsLayout.Porch p)
+        {
+            for (int i = area.childCount - 1; i >= 0; i--) if (area.GetChild(i).name == "Deck Step") Object.DestroyImmediate(area.GetChild(i).gameObject);
+            Transform deck = area.Find("Deck"); if (deck == null) return 0; Bounds d = GroundsKit.BoundsOf(deck.gameObject); Material m = deck.GetComponent<Renderer>().sharedMaterial; const float Deep = 3.5f; int made = 0;
+            void Step(Sides side, Vector3 a, Vector3 b, Vector3 outward)
+            {
+                if ((p.back & side) != 0) return; float low = float.MaxValue; for (int i = 0; i <= 8; i++) { Vector3 q = Vector3.Lerp(a, b, i / 8f) + outward * Deep; low = Mathf.Min(low, k.GroundAt(q.x, q.z)); }
+                float top = (d.max.y + low) * 0.5f, foot = low - 1f, length = Vector3.Distance(a, b); Vector3 along = (b - a) / length; Physics.SyncTransforms();
+                // not through a mini game that stands at the deck's edge: a step on either side of it
+                bool Taken(float at) { Vector3 c = a + along * at + outward * (Deep * 0.5f); c.y = top + 1f; foreach (Collider hit in Physics.OverlapBox(c, new Vector3(1.6f, 1.6f, 1.6f), Quaternion.identity, ~0, QueryTriggerInteraction.Collide)) if (MiniGameLanding.IsGame(hit.transform.root.name) && hit.bounds.size.magnitude < 60f) return true; return false; }
+                float from = 0f; for (float at = 0f; at <= length + 0.01f; at += 1f)
+                {
+                    bool end = at > length - 0.5f; if (!end && !Taken(at)) continue; float to = end && !Taken(at) ? length : at - 1.6f;
+                    if (to - from > 6f) { Vector3 mid = a + along * ((from + to) * 0.5f) + outward * (Deep * 0.5f), size = new Vector3(Mathf.Abs(along.x) * (to - from) + Mathf.Abs(outward.x) * Deep, top - foot, Mathf.Abs(along.z) * (to - from) + Mathf.Abs(outward.z) * Deep); Plate("Deck Step", area, new Vector3(mid.x, (top + foot) * 0.5f, mid.z), size, m, true); made++; }
+                    from = at + 1.6f;
+                }
+            }
+            Vector3 nw = new Vector3(d.min.x, 0f, d.max.z), ne = new Vector3(d.max.x, 0f, d.max.z), sw = new Vector3(d.min.x, 0f, d.min.z), se = new Vector3(d.max.x, 0f, d.min.z);
+            Step(Sides.North, nw, ne, Vector3.forward); Step(Sides.South, sw, se, Vector3.back); Step(Sides.East, se, ne, Vector3.right); Step(Sides.West, sw, nw, Vector3.left); return made;
         }
 
         /// <summary>The highest ground under a footprint (a 5 x 5 look), so a deck never sinks into a bump.</summary>
@@ -237,10 +261,17 @@ namespace ShiftJam
                 GameObject g = k.Put(k.kit.porchPot, parent, f.center.x, f.center.y, 0f, potYaw, k.kit.porchPotWidth, floor);
                 if (g == null) continue;
                 Vector2 at = PotSpot(p, k.kit.porchPostWidth, PotRadius(g), k.kit.porchPotClearance, corner);
-                k.Seat(g, at.x, at.y, 0f, floor);
+                k.Seat(g, at.x, at.y, 0f, floor); ClearOfBench(bench, g);
                 pots++;
             }
             return $", {(bench != null ? "a bench" : "no bench (kit > Porch Bench is empty)")}, {pots} pot(s)";
+        }
+
+        /// <summary>D-0561: a pot never stands in the bench; it moves out to its own side of the porch until it is clear.</summary>
+        public static void ClearOfBench(GameObject bench, GameObject pot)
+        {
+            if (bench == null || pot == null) return; Bounds a = GroundsKit.BoundsOf(bench), b = GroundsKit.BoundsOf(pot); a.Expand(1.5f); if (!a.Intersects(b)) return;
+            int axis = a.size.x >= a.size.z ? 0 : 2; Vector3 p = pot.transform.position; p[axis] += b.center[axis] > a.center[axis] ? a.max[axis] - b.min[axis] : a.min[axis] - b.max[axis]; pot.transform.position = p;
         }
 
         /// <summary>The way a porch faces, away from its back: the house side (south or north) counts first, so a porch

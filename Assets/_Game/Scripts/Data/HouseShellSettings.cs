@@ -30,6 +30,7 @@ namespace ShiftJam
         [Tooltip("How far a roof stands above its room's highest wall, so it never flickers with the wall tops.")] public float roofLift = 0.6f;
         [Tooltip("D-0389: the roofs are solid (a mesh collider on the Roofs part). Off: drawn only, as before, and a player on the roof falls in wherever the room below has no solid ceiling (his fall into the kitchen).")] public bool roofsSolid = true;
         [Tooltip("D-0419: the shell's brick walls are solid (the skirts under the upper rooms, the bare walls' brick, the covers' sides): a box behind each brick face, Wall Thickness deep into the house, never into what is Kept Clear. Off: drawn only, as before, and a player walks through the brick from the garden (his 7 Dec play).")] public bool wallsSolid = true;
+        [Tooltip("D-0555: ways in through the brick (boxes in the world): the garage's door.")] public Bounds[] openings = new Bounds[0];
         [Tooltip("How deep each brick face's box reaches in behind it. Thick enough that a sprinting toy or a car cannot step through it in one frame.")] public float wallThickness = 1f;
 
         [Header("Ways down through the roofs (D-0390)")]

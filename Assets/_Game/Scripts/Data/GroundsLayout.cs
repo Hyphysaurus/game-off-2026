@@ -104,6 +104,16 @@ namespace ShiftJam
             [Tooltip("The core's height over the ground.")] public float coreHeight = 3f;
         }
 
+        /// <summary>A shift core out in the garden with a checkpoint beside it, under a lantern on a post to find it by (D-0564).</summary>
+        [Serializable]
+        public sealed class Lantern
+        {
+            [Tooltip("The core's object name, and its name on ObjectiveSet > Core Places.")] public string core = "CoreY_";
+            [Tooltip("Where the core stands (x, z).")] public Vector2 at;
+            [Tooltip("The side of the core its post stands on: degrees from north, clockwise.")] public float post;
+            [Tooltip("Where it is, read after \"The nearest core is\" when a shift is refused.")] public string where = "";
+        }
+
         [Serializable]
         public sealed class Path
         {
@@ -112,11 +122,44 @@ namespace ShiftJam
             [Tooltip("Stepping stones along it (else only the worn ground).")] public bool stones = true;
         }
 
+        /// <summary>A mown field (D-0568: the football pitch): level, in stripes of the two kinds of grass.</summary>
+        [Serializable]
+        public sealed class Field
+        {
+            [Tooltip("Two opposite corners (x, z).")] public Vector2 min, max;
+            [Tooltip("How wide a mown stripe is, along z.")] public float stripe = 13f;
+        }
+
         [Tooltip("The house's outside zone (a scene path): the grounds and the garden's gameplay pieces live under it.")] public string outsideRoot = "Environment/Zones/R0_Outside";
 
         [Header("Plot")]
         [Tooltip("The fenced plot: two opposite corners (x, z). The house stands inside it.")] public Vector2 plotMin = new Vector2(-344f, -1246f);
         public Vector2 plotMax = new Vector2(1186f, 709f);
+        [Tooltip("The fence's line round the plot when it is not a rectangle (D-0549): points in order. Empty: the rectangle above. Plot Min/Max must hold its bounds.")] public Vector2[] outline = new Vector2[0];
+        public Wood[] woods = new Wood[0];
+        public Bridge[] bridges = new Bridge[0];
+        [Tooltip("No grass or flowers inside these circles: x, z, radius. Round things the player must see.")]
+        public Vector3[] bare = { new Vector3(-60f, -1050f, 55f), new Vector3(-438f, -932f, 70f), new Vector3(-273f, 390f, 60f) };
+
+        /// <summary>The fence's line, going round counter-clockwise.</summary>
+        public Vector2[] Fence => outline != null && outline.Length > 2 ? outline : new[] { plotMin, new Vector2(plotMax.x, plotMin.y), plotMax, new Vector2(plotMin.x, plotMax.y) };
+
+        [Serializable]
+        public sealed class Wood
+        {
+            public string name = "Woods";
+            [Tooltip("Its edge, as points round it (x, z).")] public Vector2[] outline = new Vector2[0];
+            [Tooltip("About one tree each way this far.")] public float spacing = 60f;
+            public Vector2 clearing;
+            [Tooltip("No trees this close to the clearing's middle.")] public float clearingRadius;
+        }
+
+        [Serializable]
+        public sealed class Bridge
+        {
+            public Vector2 from, to;
+            public float width = 22f;
+        }
         [Tooltip("Terrain past the fence: berms, then hills, before the mountain backdrop.")] public float margin = 220f;
         [Tooltip("Flat lawn kept round the house's walls.")] public float houseClearance = 10f;
 
@@ -134,10 +177,14 @@ namespace ShiftJam
         public FlowerBed[] flowerBeds = new FlowerBed[0];
         public Shed[] sheds = new Shed[0];
         public Path[] paths = new Path[0];
+        public Field[] fields = new Field[0];
 
         [Header("Porches and the climb home (D-0281)")]
         public Porch[] porches = new Porch[0];
         public Climb climb = new Climb();
+
+        [Header("Lanterns: the garden's shift cores (D-0564)")]
+        public Lantern[] lanterns = new Lantern[0];
 
         [Header("Greenery")]
         [Tooltip("Trees round the outside of the fence: one every this many units of fence.")] public float treeSpacing = 160f;

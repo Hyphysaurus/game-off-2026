@@ -24,9 +24,9 @@ namespace ShiftJam
 
         /// <summary>Is a part drawn for an eye there? <paramref name="open"/>: it lies under the open sky, where there are no storeys
         /// (from the balcony the lawn's games are seen from above).</summary>
-        public bool Near(Vector3 eye, Bounds b, bool drawn, bool open = false)
+        public bool Near(Vector3 eye, Bounds b, bool drawn, bool open = false, float most = 0f)
         {
-            float slack = drawn ? 0f : edge; Vector3 off = b.ClosestPoint(eye) - eye; if (off.magnitude > Mathf.Clamp(b.size.magnitude * perSize, far, Mathf.Max(far, farMost)) - slack) return false;
+            float slack = drawn ? 0f : edge; Vector3 off = b.ClosestPoint(eye) - eye; if (off.magnitude > Mathf.Clamp(b.size.magnitude * perSize, far, Mathf.Max(far, most > 0f ? most : farMost)) - slack) return false;
             return open || Mathf.Abs(off.y) <= storey - slack || new Vector2(off.x, off.z).magnitude <= storeyNear - slack;
         }
     }

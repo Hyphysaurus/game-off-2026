@@ -85,6 +85,12 @@ namespace ShiftJam
         /// <summary>D-0350: asked first on a Jump press in the air (before the glider): true = the press kicked off a wall
         /// (WallKick) and is no jump and no glide.</summary>
         public Func<bool> WallJump { get; set; }
+        /// <summary>D-0582: asked on a Jump press in the air after the wall kick and before the glider (not while gliding): true = the
+        /// spring shoes jumped once more (SpringShoes) and the press is not the glider's.</summary>
+        public Func<bool> DoubleJump { get; set; }
+        /// <summary>D-0582: asked before the wall kick, with the stick's way: true = something low stands there and the spring shoes get over
+        /// it, so the press is theirs. Off a high wall it stays the wall kick's.</summary>
+        public Func<Vector3, bool> HopsOver { get; set; }
         /// <summary>D-0350: the movement numbers in use (the wall kick reads its own from them).</summary>
         public MovementSettings Settings => settings;
         /// <summary>Seconds since the feet were last on the ground.</summary>
@@ -311,6 +317,15 @@ namespace ShiftJam
             Jumped?.Invoke();
         }
 
+        /// <summary>D-0582: a jump in the air, so many own units high. The fall there was is gone, the sideways speed stays as it is (a
+        /// fling's stays its own); letting Jump go early cuts it short, as on the ground, and whatever listens for a jump hears it.</summary>
+        public void AirHop(float height)
+        {
+            _vertical = Mathf.Max(_vertical, Mathf.Sqrt(2f * Gravity * Mathf.Max(0.01f, height * Scale)));
+            _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = false;
+            Jumped?.Invoke();
+        }
+
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
@@ -354,8 +369,12 @@ namespace ShiftJam
         {
             // On a line whose owner takes Jump (a rope lets go on it, D-0170): no jump is remembered and the glider is not asked.
             if (Pull.HasValue && PullOwnsJump) { _jumpPressedTime = -10f; return; }
+            // D-0582: pushed against a step or a box the springs get over: over it, not off it.
+            if (PastCoyoteTime && !Pull.HasValue && Glide == null && !JumpLocked && HopsOver != null && DoubleJump != null && HopsOver(Stick(input.Move)) && DoubleJump()) { _jumpPressedTime = -10f; return; }
             // D-0350: in the air beside a wall (not gliding, not on a line), the press kicks off it.
             if (!Grounded && !Pull.HasValue && Glide == null && !JumpLocked && WallJump != null && WallJump()) { _jumpPressedTime = -10f; return; }
+            // D-0582: the spring shoes' second jump, before the plane.
+            if (PastCoyoteTime && !Pull.HasValue && Glide == null && !JumpLocked && DoubleJump != null && DoubleJump()) { _jumpPressedTime = -10f; return; }
             // In the air past the coyote time, or while gliding, the press may be the glider's (it opens or folds it): no jump then.
             if ((PastCoyoteTime || Glide != null) && AirJump != null && AirJump()) { _jumpPressedTime = -10f; return; }
             _jumpPressedTime = Time.time;

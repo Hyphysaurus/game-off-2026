@@ -32,7 +32,7 @@ namespace ShiftJam
             k.log.AppendLine($"[Grounds] LANTERNS: {made} cores with a checkpoint under a lantern: {string.Join(", ", k.layout.lanterns.Select(n => $"{n.core} ({n.at.x:F0}, {n.at.y:F0})"))}"); return made;
         }
 
-        private static void One(GroundsKit k, Transform area, GroundsLayout.Lantern n)
+        internal static void One(GroundsKit k, Transform area, GroundsLayout.Lantern n)
         {
             Transform on = k.Group("Lantern " + n.core, area); float turn = n.post * Mathf.Deg2Rad; Vector2 to = new Vector2(Mathf.Sin(turn), Mathf.Cos(turn)), side = new Vector2(to.y, -to.x); (Vector2 foot, Vector2 hang) = Post(n.at, n.post);
 

@@ -54,7 +54,7 @@ namespace ShiftJam
         private static void Bare(Transform t) { foreach (Collider c in t.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c); }
 
         /// <summary>The meshes that are drawn, as they are drawn, less every part made of leaves.</summary>
-        private static List<MeshCollider> Drawn(Transform t)
+        internal static List<MeshCollider> Drawn(Transform t)
         {
             Bare(t); var made = new List<MeshCollider>();
             foreach (MeshRenderer r in Near(t))

@@ -23,3 +23,4 @@ content (TextMesh Pro essentials under the Unity Companion License).
 
 ## Generated from the packs (git-ignored)
 - `Assets/_Game/Art/Thumbs/` and `Assets/_Game/Resources/BuildCatalog.asset`: Build Mode catalogue thumbnails rendered from the ithappy packs. Rebuild with Shift Jam > Workshop > Build Catalog after importing the packs.
+- `Assets/_Imports/Generated/`: pieces of the packs put together as single meshes (the treehouse, the street's houses and yards, things in the kitchen). Rebuild with Shift Jam > House > Treehouse / Street / High Road > Build It Again.

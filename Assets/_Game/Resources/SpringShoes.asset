@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d8e8e0814e9a1544a535eab35cb8389, type: 3}
+  m_Name: SpringShoes
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SpringShoesSettings
+  on: 1
+  height: 3.4
+  after: 0.1
+  tooFast: 20
+  coil: {fileID: 4300000, guid: e10e2fe221c989b4eb779fd0920d42a3, type: 2}
+  coilMaterial: {fileID: 2100000, guid: 58c0a66ef24397448b842a55131691d9, type: 2}
+  soleMaterial: {fileID: 2100000, guid: ed234413d95effc4abab450c63997acc, type: 2}
+  wide: 0.2
+  shootsOut: 0.62
+  walks: 0.05
+  seconds: 0.42
+  puff: 1.1
+  puffEffect: {fileID: 0}
+  boings:
+  - {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+  loud: 0.55
+  prompt: Take the spring shoes
+  tooBig: Far too small for these feet
+  gotTitle: Got the spring shoes!
+  gotWords: Press <b>{0}</b> again in the air. Then again for the plane.

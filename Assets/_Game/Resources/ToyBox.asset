@@ -168,16 +168,16 @@ MonoBehaviour:
     model: {fileID: 5422718753503786271, guid: e5a88e5f2b07fea4aac57236270a892d, type: 3}
     turn: {x: 0, y: 0, z: 0}
     bright: 1.6
-  - kind: 7
-    title: ???
-    key: 
-    padKey: 
-    words: 
-    missing: Something goes here. You have not found it yet.
-    clue: 
-    model: {fileID: 0}
+  - kind: 8
+    title: SPRING SHOES
+    key: JUMP
+    padKey: A
+    words: Jump, and jump once more in the air. The next press opens the plane.
+    missing: Somebody in the street behind the garden gate sells a pair. Cheap.
+    clue: 'Written under the left one: "Too bouncy for school."'
+    model: {fileID: 7488243213776811046, guid: b24ea7efeb323ca49bb43f79594c718b, type: 3}
     turn: {x: 0, y: 0, z: 0}
-    bright: 1.2
+    bright: 1.3
   dartModel: {fileID: 4249323215079481255, guid: e7ba2d51e95459846bfeb17041209bfe, type: 3}
   pixel: {fileID: 2100000, guid: 4907d879c891dc646ad1cb64a2d9f54e, type: 2}
   turnSeconds: 0.5

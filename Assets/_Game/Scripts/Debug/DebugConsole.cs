@@ -145,6 +145,7 @@ namespace ShiftJam
                         Say("core (F2): calls the Pocket Core, a shift core you can use anywhere, a step in front of you");
                         Say("glider: gives (or takes back) the paper-plane glider; as a toy, Jump in the air opens it");
                         Say("hook: gives (or takes back) the grappling hook; as a toy, Q in the air fires it");
+                        Say("springs: gives (or takes back) the spring shoes; as a toy, Jump again in the air");
                         Say("workshop (load the Workshop sandbox) | course (back to the course scene)");
                         Say("save (here, active slot) | save clear (empties the active slot)");
                         Say("bedroom reset: the slot forgets the bedroom's lights and star lamp; dark room, lamp asleep, the monsters back whole (D-0228)");
@@ -219,6 +220,14 @@ namespace ShiftJam
                         if (h == null) { Say("no grappling hook on the player"); break; }
                         h.SetOwned(!h.Owned);
                         Say(h.Owned ? "hook ON (as a toy, Q in the air)" : "hook off");
+                        break;
+                    }
+                    case "springs":
+                    {
+                        var shoes = _player.GetComponent<SpringShoes>();
+                        if (shoes == null) { Say("no spring shoes on the player"); break; }
+                        shoes.SetOwned(!shoes.Owned);
+                        Say(shoes.Owned ? "spring shoes ON (as a toy, Jump again in the air)" : "spring shoes off");
                         break;
                     }
                     case "shot": Shot(); break;

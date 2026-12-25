@@ -27,7 +27,7 @@ namespace ShiftJam
         private sealed class Place { public string id, name, star, title, room; public Action<Transform> build; }
 
         private static MiniGameLanding _l;
-        private static Material _brass, _iron, _wood, _cord, _gold;
+        internal static Material _brass, _iron, _wood, _cord, _gold;
         private static Mesh _ring;
         private static string _trail; private static int _coin;
 
@@ -72,6 +72,10 @@ namespace ShiftJam
             return Tag + (_l.Ok ? $" LANDED {built} places and saved.\n" : " FAILED, the scene was not saved.\n") + _l.Log;
         }
 
+        /// <summary>For the other landers that build with the same pieces (D-0581: the treehouse, the street): their log, their coins' trail.</summary>
+        internal static void Begin(MiniGameLanding l, string trail) { _l = l; _trail = trail; _coin = 0; Materials(); }
+        internal static int CoinsLaid => _coin;
+
         // ---------- what belongs to a place but hangs on something else ----------
 
         private const string OnThing = "Hook place: ";
@@ -85,9 +89,9 @@ namespace ShiftJam
         }
 
         /// <summary>Its own size is one, whatever it hangs on.</summary>
-        private static void Unscale(Transform t) { t.localScale = Vector3.one; Vector3 s = t.lossyScale; t.localScale = new Vector3(1f / s.x, 1f / s.y, 1f / s.z); }
+        internal static void Unscale(Transform t) { t.localScale = Vector3.one; Vector3 s = t.lossyScale; t.localScale = new Vector3(1f / s.x, 1f / s.y, 1f / s.z); }
 
-        private static Transform Thing(string path)
+        internal static Transform Thing(string path)
         {
             GameObject g = GameObject.Find(path);
             if (g == null) throw new Exception("there is no " + path);
@@ -96,7 +100,7 @@ namespace ShiftJam
 
         // ---------- the pieces they are made of ----------
 
-        private static HookSpot Spot(Transform on, string name, Vector3 at, float reach, float rope)
+        internal static HookSpot Spot(Transform on, string name, Vector3 at, float reach, float rope)
         {
             var go = new GameObject(name); go.transform.SetParent(on, true); go.transform.SetPositionAndRotation(at, Quaternion.identity); Unscale(go.transform);
             var s = go.AddComponent<HookSpot>();
@@ -104,7 +108,7 @@ namespace ShiftJam
             return s;
         }
 
-        private static HookSpot Up(Transform on, string name, Vector3 at, Vector3 land, float reach, bool anySide = false)
+        internal static HookSpot Up(Transform on, string name, Vector3 at, Vector3 land, float reach, bool anySide = false)
         {
             HookSpot s = Spot(on, name, at, reach, 0f);
             var feet = new GameObject("Land").transform; feet.SetParent(s.transform, true); feet.position = OnTop(land);
@@ -125,12 +129,12 @@ namespace ShiftJam
             return s;
         }
 
-        private static void GivesWay(HookSpot s, Transform what, float after, float back) => _l.Set(s, ("givesWay", after), ("falls", what), ("backAfter", back));
+        internal static void GivesWay(HookSpot s, Transform what, float after, float back) => _l.Set(s, ("givesWay", after), ("falls", what), ("backAfter", back));
 
         /// <summary>The first solid top under a point (no more than 6 down); the point itself when there is none.</summary>
-        private static Vector3 OnTop(Vector3 at) => Physics.Raycast(at + Vector3.up * 1.5f, Vector3.down, out RaycastHit h, 7.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ? h.point : at;
+        internal static Vector3 OnTop(Vector3 at) => Physics.Raycast(at + Vector3.up * 1.5f, Vector3.down, out RaycastHit h, 7.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ? h.point : at;
 
-        private static GameObject Shape(PrimitiveType kind, Transform on, string name, Vector3 at, Quaternion turn, Vector3 size, Material m, bool solid)
+        internal static GameObject Shape(PrimitiveType kind, Transform on, string name, Vector3 at, Quaternion turn, Vector3 size, Material m, bool solid)
         {
             GameObject go = GameObject.CreatePrimitive(kind); go.name = name;
             if (!solid) Object.DestroyImmediate(go.GetComponent<Collider>());
@@ -139,22 +143,22 @@ namespace ShiftJam
             return go;
         }
 
-        private static GameObject Box(Transform on, string name, Vector3 at, Vector3 size, Material m, bool solid = false, float yaw = 0f) => Shape(PrimitiveType.Cube, on, name, at, Quaternion.Euler(0f, yaw, 0f), size, m, solid);
-        private static GameObject Ball(Transform on, string name, Vector3 at, float size, Material m) => Shape(PrimitiveType.Sphere, on, name, at, Quaternion.identity, Vector3.one * size, m, false);
+        internal static GameObject Box(Transform on, string name, Vector3 at, Vector3 size, Material m, bool solid = false, float yaw = 0f) => Shape(PrimitiveType.Cube, on, name, at, Quaternion.Euler(0f, yaw, 0f), size, m, solid);
+        internal static GameObject Ball(Transform on, string name, Vector3 at, float size, Material m) => Shape(PrimitiveType.Sphere, on, name, at, Quaternion.identity, Vector3.one * size, m, false);
 
         /// <summary>A straight rod from a to b.</summary>
-        private static GameObject Rod(Transform on, string name, Vector3 a, Vector3 b, float thick, Material m)
+        internal static GameObject Rod(Transform on, string name, Vector3 a, Vector3 b, float thick, Material m)
             => Shape(PrimitiveType.Cylinder, on, name, (a + b) * 0.5f, Quaternion.FromToRotation(Vector3.up, (b - a).normalized), new Vector3(thick, (b - a).magnitude * 0.5f, thick), m, false);
 
         /// <summary>A rope between two things that move.</summary>
-        private static void Cord(Transform on, string name, Transform from, Transform to, float thick, Material m)
+        internal static void Cord(Transform on, string name, Transform from, Transform to, float thick, Material m)
         {
             GameObject go = Shape(PrimitiveType.Cylinder, on, name, from.position, Quaternion.identity, Vector3.one, m, false);
             var c = go.AddComponent<HookCord>(); _l.Set(c, ("from", from), ("to", to), ("thick", thick)); c.Fit();
         }
 
         /// <summary>A brass ring; its hole looks along <paramref name="through"/>.</summary>
-        private static GameObject Ring(Transform on, Vector3 at, float radius, Vector3 through, Material m = null)
+        internal static GameObject Ring(Transform on, Vector3 at, float radius, Vector3 through, Material m = null)
         {
             var go = new GameObject("Ring", typeof(MeshFilter), typeof(MeshRenderer)); go.transform.SetParent(on, true);
             go.transform.SetPositionAndRotation(at, Quaternion.LookRotation(through)); Unscale(go.transform); go.transform.localScale *= radius;
@@ -163,7 +167,7 @@ namespace ShiftJam
         }
 
         /// <summary>One of the packs' models, by name.</summary>
-        private static GameObject Model(Transform on, string prefab, Vector3 at, Vector3 turn, float size, bool solid = true)
+        internal static GameObject Model(Transform on, string prefab, Vector3 at, Vector3 turn, float size, bool solid = true)
         {
             string path = AssetDatabase.FindAssets(prefab + " t:Prefab").Select(AssetDatabase.GUIDToAssetPath).FirstOrDefault(p => Path.GetFileNameWithoutExtension(p) == prefab && !p.Contains("_Game/Prefabs"));
             var asset = path != null ? AssetDatabase.LoadAssetAtPath<GameObject>(path) : null;
@@ -176,14 +180,14 @@ namespace ShiftJam
             return go;
         }
 
-        private static Bounds Seen(GameObject go)
+        internal static Bounds Seen(GameObject go)
         {
             Renderer[] all = go.GetComponentsInChildren<Renderer>().Where(r => r.enabled && !(r is ParticleSystemRenderer)).ToArray();
             Bounds b = all[0].bounds; foreach (Renderer r in all) b.Encapsulate(r.bounds);
             return b;
         }
 
-        private static GameObject Trap(Transform on, string prefab, Vector3 at, float yaw, float size = 1f)
+        internal static GameObject Trap(Transform on, string prefab, Vector3 at, float yaw, float size = 1f)
         {
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>(Dangers + prefab + ".prefab");
             if (asset == null) throw new Exception("no danger " + prefab);
@@ -192,9 +196,9 @@ namespace ShiftJam
             return go;
         }
 
-        private static void Star(Transform on, string id, Vector3 at) => YardQuestLander.Star(on, id, at, YardQuestLander.StarMesh(), _gold);
+        internal static void Star(Transform on, string id, Vector3 at) => YardQuestLander.Star(on, id, at, YardQuestLander.StarMesh(), _gold);
 
-        private static void Coins(Transform on, params Vector3[] at)
+        internal static void Coins(Transform on, params Vector3[] at)
         {
             foreach (Vector3 p in at)
             {
@@ -254,8 +258,8 @@ namespace ShiftJam
             if (set != null && set.glintMaterial == null) { set.glintMaterial = glint; EditorUtility.SetDirty(set); }
         }
 
-        private static Material Mat(string name) => AssetDatabase.LoadAssetAtPath<Material>(Art + name + ".mat");
-        private static AudioClip Sound(string name) => AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Game/Audio/Hookshot/" + name + ".wav");
+        internal static Material Mat(string name) => AssetDatabase.LoadAssetAtPath<Material>(Art + name + ".mat");
+        internal static AudioClip Sound(string name) => AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Game/Audio/Hookshot/" + name + ".wav");
 
         private static Mesh Torus(float wide, float thick, int round, int sides)
         {

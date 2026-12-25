@@ -29,8 +29,8 @@ namespace ShiftJam
             new Place { id = "pier", name = "Garden: the sailors' pier", build = Pier },
         };
 
-        private static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
-        private static Vector3 Dir(float yaw) => Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+        internal static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
+        internal static Vector3 Dir(float yaw) => Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
 
         // ---------- where a hook is to be found in the garden (D-0577) ----------
 
@@ -416,13 +416,13 @@ namespace ShiftJam
 
         // ---------- small helpers of the places ----------
 
-        private static Transform Child(Transform on, string name, Vector3 at)
+        internal static Transform Child(Transform on, string name, Vector3 at)
         {
             var t = new GameObject(name).transform; t.SetParent(on, true); t.SetPositionAndRotation(at, Quaternion.identity); Unscale(t);
             return t;
         }
 
-        private static void Way(Component on, params Vector3[] way)
+        internal static void Way(Component on, params Vector3[] way)
         {
             var so = new SerializedObject(on); SerializedProperty p = so.FindProperty("way"); p.arraySize = way.Length;
             Transform t = on is Patroller ? on.transform.parent : on.transform;
@@ -431,14 +431,14 @@ namespace ShiftJam
         }
 
         /// <summary>A star with a wider reach; without its look where something else already is the star.</summary>
-        private static void Wide(Transform goal, float radius, bool seen)
+        internal static void Wide(Transform goal, float radius, bool seen)
         {
             goal.GetComponentInChildren<SphereCollider>().radius = radius;
             if (!seen) foreach (Renderer r in goal.GetComponentsInChildren<Renderer>()) r.enabled = false;
         }
 
         /// <summary>A hat from the characters' wardrobe (they are made round a head, not round themselves), its middle at <paramref name="at"/>.</summary>
-        private static void Wear(Transform on, string hat, Vector3 at, Vector3 turn, float size)
+        internal static void Wear(Transform on, string hat, Vector3 at, Vector3 turn, float size)
         {
             string path = "Assets/_Imports/ithappy/Funny_Characters/Meshes/Hats/" + hat + ".fbx"; var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (asset == null) { _l.Say("no " + path); return; }
@@ -447,7 +447,7 @@ namespace ShiftJam
         }
 
         /// <summary>A chain down from the ceiling with a ring on its end.</summary>
-        private static void Chained(Transform p, Vector3 top, float ringY, string name)
+        internal static void Chained(Transform p, Vector3 top, float ringY, string name)
         {
             float tall = top.y - ringY - 1.4f;
             Model(p, "SM_Gen_Prop_Chain_01", top, Vector3.zero, tall / 2.29f, false);
@@ -455,13 +455,13 @@ namespace ShiftJam
             Spot(p, name, V(top.x, ringY - (name.Contains("bucket") ? 2.8f : 1.2f), top.z), 88f, 8f);
         }
 
-        private static Material Tint(string name, Color c)
+        internal static Material Tint(string name, Color c)
         {
             string path = Art + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path); if (m != null) return m;
             m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", c); m.SetFloat("_Smoothness", 0.12f); AssetDatabase.CreateAsset(m, path); return m;
         }
 
-        private static Object[] Sounds(string stem) => AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/_Game/Audio/Hookshot" }).Select(AssetDatabase.GUIDToAssetPath).Where(q => System.IO.Path.GetFileName(q).StartsWith(stem)).OrderBy(q => q).Select(q => (Object)AssetDatabase.LoadAssetAtPath<AudioClip>(q)).ToArray();
+        internal static Object[] Sounds(string stem) => AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/_Game/Audio/Hookshot" }).Select(AssetDatabase.GUIDToAssetPath).Where(q => System.IO.Path.GetFileName(q).StartsWith(stem)).OrderBy(q => q).Select(q => (Object)AssetDatabase.LoadAssetAtPath<AudioClip>(q)).ToArray();
 
         private static ParticleSystem Steam(Transform on)
         {

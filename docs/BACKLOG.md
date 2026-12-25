@@ -57,6 +57,7 @@ The jam entry (submit 30 Nov) is a snapshot of this, not the end of it. One buil
    (the paper plane as the toy's glider) to come down from height, TotK / Fortnite style.
 3. **Dart hookshot + zip lines:** a device that fires a foam dart with a line; on a bespoke target (anchor) the line
    becomes a zip line or a pull-up. Targets placed for verticality (wardrobe, shelves, desk, bed).
+   BUILT 23 and 24 Dec: the grappling hook and its places (D-0575), lines to ride on for both sizes (D-0581 to D-0585).
 4. **Modular 3D Text** once imported: one information service (prompts, refusals, hints, toasts, end card) and
    in-world signs for the hallway lessons and the hub doors.
 5. Then, in his order of interest: the toy train as the hub's ride (stops at the lab doors), ladders and ropes

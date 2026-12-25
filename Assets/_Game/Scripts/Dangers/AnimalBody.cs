@@ -13,12 +13,13 @@ namespace ShiftJam
     [DefaultExecutionOrder(60)]
     public sealed class AnimalBody : MonoBehaviour
     {
-        public enum Kind { Cat, Hen }
+        public enum Kind { Cat, Hen, Dog }
 
         [SerializeField] private Kind kind;
         [SerializeField, Tooltip("The node its model hangs on: moved and tipped.")] private Transform look;
         [SerializeField, Tooltip("How far it lies down while asleep, in units.")] private float sleepsLow = 4.9f;
         [SerializeField, Tooltip("How low it goes before a leap.")] private float crouchesLow = 3.2f;
+        [SerializeField, Min(0.1f), Tooltip("How many times the cat's height it stands: a dog about 1.8 (D-0583). The cat's own poses, that much bigger.")] private float size = 1f;
         [SerializeField, Tooltip("Which side it curls up to: 1 its right, -1 its left.")] private float side = 1f;
         [SerializeField, Tooltip("Its eyelids, as they are when shut: each hangs from the top of its eye and is drawn down over it by its scale.")] private Transform[] lids = new Transform[0];
 
@@ -46,12 +47,19 @@ namespace ShiftJam
             _lidSize = new Vector3[lids.Length]; for (int i = 0; i < lids.Length; i++) if (lids[i] != null) _lidSize[i] = lids[i].localScale;
             var all = new List<Transform>(); foreach (Transform t in look.GetComponentsInChildren<Transform>(true)) { if (t == look || t.GetComponent<Renderer>() != null || t.GetComponent<ParticleSystem>() != null) continue; all.Add(t); _bones[t.name] = t; }
             _all = all.ToArray(); _before = new Quaternion[_all.Length]; _after = new Quaternion[_all.Length]; for (int i = 0; i < _all.Length; i++) _before[i] = _after[i] = _all[i].localRotation;
-            var legs = new List<Leg>(); foreach (string s in new[] { "L", "R" }) { Add(legs, "thigh." + s, "shin." + s, "foot." + s); if (kind == Kind.Cat) Add(legs, "front_thigh." + s, "front_shin." + s, "front_foot." + s); } _legs = legs.ToArray();
+            var legs = new List<Leg>(); foreach (string s in new[] { "L", "R" }) { Add(legs, "thigh." + s, "shin." + s, "foot." + s); if (kind != Kind.Hen) Add(legs, "front_thigh." + s, "front_shin." + s, "front_foot." + s); } _legs = legs.ToArray();
         }
 
         private void Add(List<Leg> legs, string hip, string knee, string foot) { if (_bones.TryGetValue(hip, out Transform a) && _bones.TryGetValue(knee, out Transform b) && _bones.TryGetValue(foot, out Transform c)) legs.Add(new Leg { hip = a, knee = b, foot = c }); }
-        private void Bend(string bone, float x, float y = 0f, float z = 0f) { if (_bones.TryGetValue(bone, out Transform t)) t.localRotation *= Quaternion.Euler(x, y, z); }
-        private void Turn(string bone, Quaternion world) { if (_bones.TryGetValue(bone, out Transform t)) t.rotation = world * t.rotation; }
+        /// <summary>The dog's spine is the cat's with one bone less in the tail: the same place, another number.</summary>
+        private string Named(string bone)
+        {
+            if (kind != Kind.Dog) return bone;
+            switch (bone) { case "spine.008": return "spine.007"; case "spine.007": return "spine.006"; case "spine.006": return "spine.005"; case "spine.004": return "spine.003"; case "spine.003": return "spine.002"; case "spine.002": return "spine.001"; case "spine.001": return "spine"; case "spine": return ""; default: return bone; }
+        }
+
+        private void Bend(string bone, float x, float y = 0f, float z = 0f) { if (_bones.TryGetValue(Named(bone), out Transform t)) t.localRotation *= Quaternion.Euler(x, y, z); }
+        private void Turn(string bone, Quaternion world) { if (_bones.TryGetValue(Named(bone), out Transform t)) t.rotation = world * t.rotation; }
 
         private void LateUpdate()
         {
@@ -61,15 +69,15 @@ namespace ShiftJam
             for (int i = 0; i < _all.Length; i++) if (_all[i].localRotation.Equals(_after[i])) _all[i].localRotation = _before[i]; else _before[i] = _all[i].localRotation;
             look.SetLocalPositionAndRotation(_lookAt, _lookTurn); look.localScale = _lookScale;
 
-            float dt = Time.deltaTime, t = _animal.MoodSeconds; Pose want = kind == Kind.Cat ? Cat(_animal.Now, t, out float quick) : Hen(_animal.Now, t, out quick); _now = _began ? Pose.Between(_now, want, 1f - Mathf.Exp(-quick * dt)) : want; _began = true; Pose p = _now;
+            float dt = Time.deltaTime, t = _animal.MoodSeconds; Pose want = kind != Kind.Hen ? Cat(_animal.Now, t, out float quick) : Hen(_animal.Now, t, out quick); _now = _began ? Pose.Between(_now, want, 1f - Mathf.Exp(-quick * dt)) : want; _began = true; Pose p = _now;
             foreach (Leg l in _legs) { l.at = l.foot.position; l.turn = l.foot.rotation; }
 
             // the whole body: down, tipped about the front feet (or the middle), wriggling
-            Vector3 pivot = new Vector3(0f, 0f, kind == Kind.Cat ? 2.4f : -1.2f); float hips = p.wriggle * Mathf.Sin(Time.time * 26f) * 5f;
-            Quaternion tip = Quaternion.Euler(-p.pitch, hips, hips * 0.5f); look.localRotation = tip * _lookTurn; look.localPosition = _lookAt + pivot - tip * pivot + Vector3.down * p.low;
+            Vector3 pivot = new Vector3(0f, 0f, kind != Kind.Hen ? 2.4f * size : -1.2f); float hips = p.wriggle * Mathf.Sin(Time.time * 26f) * 5f;
+            Quaternion tip = Quaternion.Euler(-p.pitch, hips, hips * 0.5f); look.localRotation = tip * _lookTurn; look.localPosition = _lookAt + pivot - tip * pivot + Vector3.down * (p.low * size);
             float breath = Mathf.Sin(Time.time * Mathf.PI * 2f / (p.breath > 0.6f ? 3.4f : 1.5f)); look.localScale = Vector3.Scale(_lookScale, new Vector3(1f + 0.012f * breath, 1f + 0.026f * p.breath * breath, 1f));
             if (Time.time >= _twitchAt) { _twitchAt = Time.time + Random.Range(2.5f, 7f); _twitch = 1f; } _twitch = Mathf.MoveTowards(_twitch, 0f, dt * 3.5f);
-            _swing += dt * p.rate * Mathf.PI * 2f; Lids(p, dt); Head(p, dt); if (kind == Kind.Cat) CatBones(p, breath); else HenBones(p, breath);
+            _swing += dt * p.rate * Mathf.PI * 2f; Lids(p, dt); Head(p, dt); if (kind != Kind.Hen) CatBones(p, breath); else HenBones(p, breath);
 
             if (p.feet > 0.01f) foreach (Leg l in _legs) { Reach(l.hip, l.knee, l.foot, Vector3.Lerp(l.foot.position, l.at, p.feet)); l.foot.rotation = Quaternion.Slerp(l.foot.rotation, l.turn, p.feet); }
             for (int i = 0; i < _all.Length; i++) _after[i] = _all[i].localRotation;
@@ -92,7 +100,7 @@ namespace ShiftJam
             if (kind == Kind.Hen) { if (Time.time >= _jerkAt) { _jerkAt = Time.time + Random.Range(0.18f, 0.55f); _jerkYaw = Random.Range(-22f, 22f); } yaw += _jerkYaw * p.aim; }   // a hen looks in jerks
             float pace = (kind == Kind.Hen ? 900f : 260f) * dt; _yaw = Mathf.MoveTowards(_yaw, yaw * p.aim, pace); _nod = Mathf.MoveTowards(_nod, nod * p.aim, pace);
             Vector3 up = transform.up, right = transform.right; Quaternion neck = Quaternion.AngleAxis(_yaw * 0.4f, up) * Quaternion.AngleAxis(-_nod * 0.35f, right), head = Quaternion.AngleAxis(_yaw * 0.6f, up) * Quaternion.AngleAxis(-_nod * 0.65f - p.pitch * 0f, right);
-            if (kind == Kind.Cat) { Turn("spine.008", neck); Turn("scull", Quaternion.AngleAxis(p.pitch * 0.8f, right) * head); } else { Turn("spine.006", neck); Turn("scull", head); }
+            if (kind != Kind.Hen) { Turn("spine.008", neck); Turn("scull", Quaternion.AngleAxis(p.pitch * 0.8f, right) * head); } else { Turn("spine.006", neck); Turn("scull", head); }
         }
 
         // ---- the cat

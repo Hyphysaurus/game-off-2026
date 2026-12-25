@@ -18,6 +18,9 @@ namespace ShiftJam
         [SerializeField, Min(0f), Tooltip("It rolls, and this is its radius. 0 = it drives, its front ahead.")] private float rolls;
         [SerializeField, Tooltip("It stops for life size and sounds its horn.")] private bool stops = true;
         [SerializeField] private AudioClip[] horn = new AudioClip[0];
+        [SerializeField, Min(0f), Tooltip("How far ahead of its middle it looks for life size, and how wide: a toy car 9 and 6, a real van more (D-0583).")] private float looksAhead = 9f, looksWide = 6f;
+        [SerializeField, Tooltip("What turns as it drives, and how big they are (D-0583).")] private Transform[] wheels = new Transform[0];
+        [SerializeField, Min(0.01f)] private float wheelRadius = 1f;
 
         private float[] _at; private float _all, _gone, _rest, _look; private int _sign = 1; private bool _held; private Vector3 _heading = Vector3.forward;
         private static readonly Collider[] Near = new Collider[12];
@@ -51,12 +54,16 @@ namespace ShiftJam
             Vector3 p = Vector3.Lerp(a, b, (_gone - _at[i]) / leg), d = (b - a) * _sign; if (on != null) { p = on.TransformPoint(p); d = on.TransformDirection(d); }
             transform.position = p; if (d.sqrMagnitude < 0.0001f) return; _heading = d.normalized;
             if (rolls > 0f) transform.Rotate(Vector3.Cross(Vector3.up, _heading), step / rolls * Mathf.Rad2Deg, Space.World);
-            else transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(_heading), step <= 0f ? 1f : Mathf.Clamp01(Time.deltaTime * 9f));
+            else foreach (Transform w in wheels) if (w != null) w.Rotate(transform.right, step / wheelRadius * Mathf.Rad2Deg, Space.World);
+            if (rolls <= 0f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(_heading), step <= 0f ? 1f : Mathf.Clamp01(Time.deltaTime * 9f));
         }
 
         private bool Foot()
         {
-            int n = Physics.OverlapSphereNonAlloc(transform.position + _heading * 9f, 6f, Near, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            // the one who plays, straight away: a van's look takes in more things than the list below can hold (D-0583)
+            Vector3 there = transform.position + _heading * looksAhead; Shifter own = Own;
+            if (own != null && own.Size == ShiftSize.Kid && own.TryGetComponent(out CharacterController me) && (me.bounds.ClosestPoint(there) - there).sqrMagnitude < looksWide * looksWide) return true;
+            int n = Physics.OverlapSphereNonAlloc(there, looksWide, Near, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++) if (Near[i] is CharacterController c && c.TryGetComponent(out Shifter s) && s.Size == ShiftSize.Kid) return true;
             return false;
         }

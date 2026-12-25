@@ -92,6 +92,7 @@ namespace ShiftJam
                 case ToyBoxSettings.GearKind.Map: return HouseMapState.Owned;
                 case ToyBoxSettings.GearKind.Charge: return _player.TryGetComponent(out ShiftCharge _);
                 case ToyBoxSettings.GearKind.Grenades: return _player.TryGetComponent(out GrenadeThrower _);
+                case ToyBoxSettings.GearKind.Springs: return _player.TryGetComponent(out SpringShoes springs) && springs.Owned;
                 default: return false;
             }
         }

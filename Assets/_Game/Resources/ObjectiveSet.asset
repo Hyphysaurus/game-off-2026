@@ -906,6 +906,66 @@ MonoBehaviour:
     title: Hitch a ride
     room: Garden
     doneWhen: []
+  - id: tree-climb
+    title: Up the old oak
+    room: Garden
+    doneWhen: []
+  - id: tree-club
+    title: The clubhouse
+    room: Garden
+    doneWhen: []
+  - id: tree-shelf
+    title: The top shelf
+    room: Garden
+    doneWhen: []
+  - id: tree-zip
+    title: Over the fence
+    room: Garden
+    doneWhen: []
+  - id: street-roof
+    title: On top of the bin lorry
+    room: Cul-de-sac
+    doneWhen: []
+  - id: street-race
+    title: Chalk champion
+    room: Cul-de-sac
+    doneWhen:
+    - when: 15
+      objects: []
+      scene: Cul-de-sac
+      needed: 1
+  - id: street-spring
+    title: Spring in your step
+    room: Cul-de-sac
+    doneWhen: []
+  - id: street-lemon
+    title: Fresh lemonade
+    room: Cul-de-sac
+    doneWhen: []
+  - id: street-dog
+    title: Let sleeping dogs lie
+    room: Cul-de-sac
+    doneWhen: []
+  - id: street-line
+    title: The way home
+    room: Cul-de-sac
+    doneWhen: []
+  - id: kitchen-cake
+    title: Midnight snack
+    room: Downstairs
+    doneWhen: []
+  - id: lights-ride
+    title: String of lights
+    room: Downstairs
+    doneWhen: []
+  - id: floor-lava
+    title: The floor is lava
+    room: Downstairs
+    doneWhen: []
+  - id: balcony-ride
+    title: Off the balcony
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6
@@ -952,6 +1012,13 @@ MonoBehaviour:
     onGround: 0
     centre: {x: 365, y: -132.04726, z: -219.09464}
     size: {x: 149.4242, y: 97.17447, z: 175.58926}
+  - id: cul-de-sac
+    title: THE CUL-DE-SAC
+    line: Bin day, a yard sale and a dog
+    colour: {r: 1, g: 0.72, b: 0.38, a: 1}
+    onGround: 0
+    centre: {x: 1862.5, y: 10, z: 261}
+    size: {x: 635, y: 400, z: 1158}
   refusalsPoint: 1
   emptyPointFormat: No charge. The nearest core is {0}.
   corePlaces:
@@ -1009,6 +1076,8 @@ MonoBehaviour:
     where: by the foot of the basement stairs
   - core: CoreY_Fair
     where: by the lantern at the fair
+  - core: CoreS_Street
+    where: by the lantern where the lane meets the street
   growRooms:
   - id: hallway
     words: No room to grow here. The hallway's tall end has room.
@@ -1194,6 +1263,14 @@ MonoBehaviour:
     title: Basement
     room: Basement
     order: 13
+    scene: Greybox
+    wholeScene: 0
+    fromStart: 0
+    outdoors: 0
+  - id: cul-de-sac
+    title: Cul-de-sac
+    room: Cul-de-sac
+    order: 14
     scene: Greybox
     wholeScene: 0
     fromStart: 0

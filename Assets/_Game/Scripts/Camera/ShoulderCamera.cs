@@ -43,6 +43,7 @@ namespace ShiftJam
         private Carrier _carrier;            // on the target: the flashlight in hand picks the view too (D-0141)
         private PlayerStance _stance;        // on the target: a crouch lowers the pivot
         private Grapple _grapple; private bool _grappleAsked;   // on the target: the grappling hook widens the view (D-0572)
+        private LineRider _line;   // the same for a zipline (D-0581)
         private Glider _glider;              // on the target: gliding pulls the camera back (D-0095)
         private PlayerMotor _motor;          // on the target: the way it moves, for following behind (D-0124)
         private CharacterController _capsule;
@@ -329,7 +330,7 @@ namespace ShiftJam
             _stance = target != null ? target.GetComponent<PlayerStance>() : null;
             _capsule = target != null ? target.GetComponent<CharacterController>() : null;
             _glider = target != null ? target.GetComponent<Glider>() : null;
-            _grapple = null; _grappleAsked = false;
+            _grapple = null; _grappleAsked = false; _line = null;
             _motor = target != null ? target.GetComponent<PlayerMotor>() : null;
             if (target != null) _yaw = target.eulerAngles.y;
             _viewReady = false; _aimReady = false;
@@ -401,6 +402,8 @@ namespace ShiftJam
             if (_glider != null) fov += _glider.ViewWiden;
             if (_grapple == null && target != null && !_grappleAsked) { _grappleAsked = true; _grapple = target.GetComponent<Grapple>(); }
             if (_grapple != null) fov += _grapple.ViewWiden;   // reeled in or swinging, wider with speed (D-0572)
+            if (_motor != null && _motor.Pull.HasValue && _line == null) _line = target.GetComponent<LineRider>();
+            if (_line != null) fov += _line.ViewWiden;   // down a zipline (D-0581)
 
             Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
             Quaternion heading = Quaternion.Euler(0f, _yaw, 0f);

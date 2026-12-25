@@ -45,7 +45,7 @@ namespace ShiftJam
         public enum Mood { Sleeps, Listens, Chases, Crouches, Leaps, Rests, GoesHome, Calm }
         private static readonly int Vert = Animator.StringToHash("Vert"), State = Animator.StringToHash("State");
         private CharacterController _body; private MonsterMark _mark; private Mood _mood; private Vector3 _home, _prey, _from, _to, _heardAt; private Quaternion _homeTurn; private Transform _spotOf;
-        private float _since, _lastSeen, _fall, _stuck, _side, _sideTill, _nextLook, _pace, _toyPace, _purr, _lookY; private bool _plays, _posed;
+        private float _since, _lastSeen, _fall, _stuck, _side, _sideTill, _nextLook, _pace, _toyPace, _paceBefore, _heardWhen, _purr, _lookY; private bool _plays, _posed;
 
         private void Awake() { _body = GetComponent<CharacterController>(); _home = transform.position; _homeTurn = transform.rotation; if (look != null) _lookY = look.localPosition.y; _posed = TryGetComponent(out AnimalBody _); }
         private void To(Mood next) { _mood = next; _since = Time.time; if (zzz != null && zzz.activeSelf != (next == Mood.Sleeps)) zzz.SetActive(next == Mood.Sleeps); }
@@ -65,7 +65,8 @@ namespace ShiftJam
         {
             if (_mood == Mood.Sleeps && Unseen(320f)) return;
             float t = Time.time - _since; Shifter s = Own; bool toy = s != null && Fits(s); Vector3 at = s != null ? FeetOf(s) : transform.position; _pace = 0f;
-            if (Time.time >= _nextLook) { float dt = 0.15f; _nextLook = Time.time + dt; _toyPace = Flat(at - _heardAt).magnitude / dt; _heardAt = at; }
+            // how fast the toy goes: the slower of two looks, by the time that really passed. One long frame made a walk sound like a run
+            if (Time.time >= _nextLook) { _nextLook = Time.time + 0.15f; float now = Flat(at - _heardAt).magnitude / Mathf.Max(0.1f, Time.time - _heardWhen); _toyPace = Mathf.Min(now, _paceBefore); _paceBefore = now; _heardAt = at; _heardWhen = Time.time; }
             // a light on the floor comes before everything
             if (light && _mood != Mood.Calm && _mood != Mood.Crouches && _mood != Mood.Leaps && Spot(out Vector3 spot)) { _prey = spot; _lastSeen = Time.time; if (!_plays || _mood != Mood.Chases) { _plays = true; To(Mood.Chases); } } else if (_plays && _mood == Mood.Chases) { _plays = false; To(Mood.Rests); }
             switch (_mood)

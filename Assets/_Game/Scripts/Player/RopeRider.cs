@@ -77,6 +77,10 @@ namespace ShiftJam
 
         /// <summary>True while <paramref name="who"/> swings on a rope (both hands are on it: the gun is hidden).</summary>
         public static bool Holds(GameObject who) => who != null && Riders.Contains(who);
+        /// <summary>The same for a line that is no rope (a HandLine, D-0581): both hands are on it.</summary>
+        internal static void Lend(GameObject who, bool on) { if (on) Riders.Add(who); else Riders.Remove(who); }
+        /// <summary>Both fists closed this far, for whoever has the hands on a bar or a rung.</summary>
+        internal void CloseFists(float weight) { if (_fistRight == null || _fistLeft == null || settings == null) return; Vector3 c = settings.gripCurl; _fistRight.Close(weight, c.x, c.y, c.z); _fistLeft.Close(weight, c.x, c.y, c.z); }
 
         /// <summary>True while on a rope.</summary>
         public bool Riding { get; private set; }

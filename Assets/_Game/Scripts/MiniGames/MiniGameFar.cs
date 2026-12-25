@@ -10,6 +10,9 @@ namespace ShiftJam
     /// </summary>
     public sealed class MiniGameFar : MonoBehaviour
     {
+        [SerializeField, Tooltip("Children that are always drawn: what shows over a fence or from the balcony (D-0581).")] private Transform[] always = new Transform[0];
+        [SerializeField, Min(0f), Tooltip("Big parts are drawn no farther than this. 0: as far as the settings say.")] private float most;
+
         private sealed class Part { public Transform On; public Renderer[] Looks; public Bounds Box; public Vector3 Was; public bool Drawn = true; public bool? Open; }
         private static Camera[] _eyes = new Camera[8];
         private readonly List<Part> _parts = new List<Part>();
@@ -24,6 +27,7 @@ namespace ShiftJam
             _parts.Clear();
             foreach (Transform child in transform)
             {
+                if (System.Array.IndexOf(always, child) >= 0) continue;
                 Renderer[] looks = child.GetComponentsInChildren<Renderer>(true); if (looks.Length == 0) continue;
                 Bounds b = looks[0].bounds; foreach (Renderer r in looks) b.Encapsulate(r.bounds); _parts.Add(new Part { On = child, Looks = looks, Box = b, Was = child.position });
             }
@@ -39,13 +43,13 @@ namespace ShiftJam
             foreach (Part p in _parts)
             {
                 if (p.On == null) continue; Bounds b = p.Box; b.center += p.On.position - p.Was;   // it may have been moved since
-                bool near = !_s.on; for (int i = 0; i < n && !near; i++) near = _s.Near(_eyes[i].transform.position, b, p.Drawn, p.Open ??= Sky(p.Box)); Draw(p, near);
+                bool near = !_s.on; for (int i = 0; i < n && !near; i++) near = _s.Near(_eyes[i].transform.position, b, p.Drawn, p.Open ??= Sky(p.Box), most); Draw(p, near);
             }
         }
 
         private static void Draw(Part p, bool yes) { if (p.Drawn == yes) return; p.Drawn = yes; foreach (Renderer r in p.Looks) if (r != null) r.forceRenderingOff = !yes; }
 
         /// <summary>For the check: how many active parts would be drawn for an eye there.</summary>
-        public int Count(Vector3 eye, MiniGameFarSettings s) { Collect(); int n = 0; foreach (Part p in _parts) if (s.Near(eye, p.Box, true, Sky(p.Box))) foreach (Renderer r in p.Looks) if (r.enabled && r.gameObject.activeInHierarchy) n++; return n; }
+        public int Count(Vector3 eye, MiniGameFarSettings s) { Collect(); int n = 0; foreach (Part p in _parts) if (s.Near(eye, p.Box, true, Sky(p.Box), most)) foreach (Renderer r in p.Looks) if (r.enabled && r.gameObject.activeInHierarchy) n++; return n; }
     }
 }

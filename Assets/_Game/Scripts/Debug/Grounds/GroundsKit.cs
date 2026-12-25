@@ -135,7 +135,7 @@ namespace ShiftJam
 
         // ------------------------------------------------------------------ materials
 
-        private void Swap(GameObject g)
+        internal void Swap(GameObject g)
         {
             Shader lit = Shader.Find(Lit);
             foreach (Renderer r in g.GetComponentsInChildren<Renderer>(true))
@@ -153,6 +153,9 @@ namespace ShiftJam
                 if (changed) r.sharedMaterials = mats;
             }
         }
+
+        /// <summary>The copy of a pack's material that this renderer draws right (what is URP already stays what it is).</summary>
+        internal Material Worn(Material m) => m == null || m.shader != null && m.shader.name.StartsWith("Universal Render Pipeline") ? m : _swaps.TryGetValue(m, out Material to) ? to : _swaps[m] = LitCopy(m, Shader.Find(Lit));
 
         private Material LitCopy(Material src, Shader lit)
         {

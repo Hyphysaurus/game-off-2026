@@ -108,6 +108,10 @@ namespace ShiftJam
                     case Vector4 v4: p.vector4Value = v4; break;
                     case Color c: p.colorValue = c; break;
                     case System.Enum e: p.intValue = System.Convert.ToInt32(e); break;
+                    case Vector3[] vs:
+                        p.arraySize = vs.Length;
+                        for (int i = 0; i < vs.Length; i++) p.GetArrayElementAtIndex(i).vector3Value = vs[i];
+                        break;
                     case Object[] os:
                         p.arraySize = os.Length;
                         for (int i = 0; i < os.Length; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = os[i];

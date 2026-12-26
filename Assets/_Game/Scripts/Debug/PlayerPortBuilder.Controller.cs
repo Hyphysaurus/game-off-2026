@@ -150,6 +150,8 @@ namespace ShiftJam
             Layer(c, "Arms", ArmMask, HoldPose, "Hold", ik: false);
             Layer(c, "Carry", CarryMask, CarryPoseClip, "Carry", ik: true);
 
+            FeetLander.Pass(c);   // the feet are put on the ground in the base layer (D-0614)
+
             c.name = Path.GetFileNameWithoutExtension(spec.controller);   // the name the file will have
             EditorUtility.SetDirty(c);
             AssetDatabase.SaveAssets();

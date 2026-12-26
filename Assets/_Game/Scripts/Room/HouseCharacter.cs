@@ -166,6 +166,7 @@ namespace ShiftJam
             FitCapsule();
             ScheduleLookAround(Time.time);
             CharacterFlop.On(this);   // knocked over, it gets up again (D-0608)
+            CharacterFeet.On(this);   // its feet on the kerb, the grass, the step (D-0614)
         }
 
         private void Update()

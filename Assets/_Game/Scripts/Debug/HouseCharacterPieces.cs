@@ -277,6 +277,7 @@ namespace ShiftJam
             if (clips.fall != null) State(sm, CharacterFlop.GetUpState, clips.fall, -(0.9f * clips.fall.length / GetUpSeconds));
             if (clips.punch != null) Back(State(sm, CharacterFlop.BumpState, clips.punch, 1f), idle, clips.punch, 1f, 1f);
 
+            FeetLander.Pass(c);   // the feet are put on the ground in the base layer (D-0614)
             c.name = Path.GetFileNameWithoutExtension(ControllerPath);
             EditorUtility.SetDirty(c);
             AssetDatabase.SaveAssets();

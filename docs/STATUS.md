@@ -1,6 +1,16 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 13:06 — Feet on the ground, with Unity's own IK (D-0614)
+
+Player and street neighbours: each foot finds the ground, lies along a slope, and the hips sink so both reach. A standing foot stays put while the body turns, then takes a small step. Feet go back to the animation toward a sprint, and in the air, on ropes, riding, swimming and in first person.
+
+- Pieces: `FootPlant` (any human body), `PlayerFeet`, `CharacterFeet`, numbers on `Resources/Feet`. IK pass on in the base layer of three controllers (`FeetLander`; the builders keep it). Spring shoe coils use each foot's own ground.
+- Checked in the editor, not in Play: compiles, scene not changed, before/after stills and gaps (`Shift Jam/Check/Pictures Of The Feet`, to `Logs/scene-check/feet`). Standing feet within about 0.02 of the ground on stairs, slopes, a book and an edge. Not checked by the tool: jump and landing, crouch, rope, dragon, plane, spring shoes, a neighbour knocked over.
+- Known: at full walk up stairs the hips still go up in steps (0.24 in a frame, 0.26 before) and the legs bend more than before. Tune `hipsSinkWalking` and `hipsFollow`. The running foot slide is not touched. Not for other players online.
+- HIS TEST: stand across stairs, on a book, on a slope, at an edge, toy and life size; turn on the spot; walk up and down stairs; then jump, crouch, rope, dragon, plane, spring shoes.
+- OFF SWITCH: `Resources/Feet` > On, or Neighbours.
+
 ## 26 Dec 2026, 12:35 — The toy box is the pause menu now, with a Stars side (D-0612, D-0613, branch `post-jam`). Committed locally, NOT pushed
 - **New, the lid:** Esc or Start opens the toy box on its lid: Resume, Options, Keys, I am stuck, Title screen, Quit, and a card with the slot, place, stars and last flag. Title screen and Quit ask once more. Options holds the settings the game already had, on four pages.
 - **New, the Stars side:** a room list with counts and each room's stars. A quick tap of Tab opens it; holding Tab is still the look at the current goal.

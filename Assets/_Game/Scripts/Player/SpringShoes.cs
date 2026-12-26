@@ -93,10 +93,11 @@ namespace ShiftJam
         {
             if (_s == null || _s.coil == null || _s.coilMaterial == null) return;
             bool on = Owned && (_shifter == null || _shifter.Size == ShiftSize.Toy) && Feet(); Show(on); if (!on) return; if (_coils == null) Make();
-            float s = Mathf.Max(1e-4f, _motor.Scale), t = (Time.time - _at) / Mathf.Max(0.05f, _s.seconds), up = transform.position.y;
+            float s = Mathf.Max(1e-4f, _motor.Scale), t = (Time.time - _at) / Mathf.Max(0.05f, _s.seconds);
             float out_ = t < 1f ? Mathf.Lerp(_s.walks, _s.shootsOut, Mathf.Sin(Mathf.Clamp01(t * 1.15f) * Mathf.PI)) + Mathf.Sin(t * 34f) * 0.05f * (1f - t) : _s.walks;
             for (int i = 0; i < 2; i++)
             {
+                float up = _plant != null && _plant.Ground(i == 0, out float under) ? under : transform.position.y;   // a foot on a lower stair has its coil there (D-0614)
                 Transform foot = i == 0 ? _left : _right; Vector3 at = foot.position; at.y = Mathf.Max(up + 0.03f * s, at.y - 0.085f * s);
                 // on the ground the coil is squeezed flat under the sole, in the air it hangs out
                 float long_ = _motor.Grounded ? Mathf.Min(out_, Mathf.Max(0.02f, (at.y - up) / s)) : out_;
@@ -104,10 +105,12 @@ namespace ShiftJam
             }
         }
 
+        private FootPlant _plant;
+
         private bool Feet()
         {
             Animator body = _body != null && _body.Animator != null ? _body.Animator : _boned != null ? _boned : GetComponentInChildren<Animator>(); if (body == null || !body.isHuman) return false;
-            if (body != _boned || _left == null) { _boned = body; _left = body.GetBoneTransform(HumanBodyBones.LeftFoot); _right = body.GetBoneTransform(HumanBodyBones.RightFoot); }
+            if (body != _boned || _left == null) { _boned = body; body.TryGetComponent(out _plant); _left = body.GetBoneTransform(HumanBodyBones.LeftFoot); _right = body.GetBoneTransform(HumanBodyBones.RightFoot); }
             return _left != null && _right != null && body.isActiveAndEnabled;
         }
 

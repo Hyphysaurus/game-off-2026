@@ -74,6 +74,8 @@ namespace ShiftJam
             if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerVoice>() == null) gameObject.AddComponent<PlayerVoice>();
             // Its feet on wood, carpet, tiles, grass (D-0596).
             if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerSteps>() == null) gameObject.AddComponent<PlayerSteps>();
+            // And on stairs, slopes and books: each foot on what is under it (D-0614).
+            if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerFeet>() == null) gameObject.AddComponent<PlayerFeet>();
             Size = startSize;
             Scale = ScaleOf(Size);
             Apply(Scale);

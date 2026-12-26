@@ -195,6 +195,13 @@ Logs/
 **/KINEMATION.meta
 **/MagicaCloth2/
 **/MagicaCloth2.meta
+# Possible packs, 26 Dec: Scene Streamer (Pixel Crushers), Ragdoll Animator 2 (FImpossible)
+**/Pixel Crushers/
+**/Pixel Crushers.meta
+**/Scene Streamer/
+**/Scene Streamer.meta
+**/FImpossible Creations/
+**/FImpossible Creations.meta
 # Grabbit 2's baked collision shapes (D-0232): made from the licensed toy meshes, so they stay out of the public repo
 /Assets/Grabbit Baked Colliders/
 /Assets/Grabbit Baked Colliders.meta

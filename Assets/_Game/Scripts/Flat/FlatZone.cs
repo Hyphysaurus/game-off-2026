@@ -156,10 +156,6 @@ namespace ShiftJam
         private bool _done;         // the active save slot has gone out through this zone's exit (read when the saves change)
         private string _doneKey;    // its name in the seen list, made once (an object's name is a new string each time it is asked)
 
-        // The pixel pass's numbers are globals (PixelShift.shader), so playing never writes its material asset.
-        private static readonly int PixelWeightId = Shader.PropertyToID("_PixelShiftWeight"), PixelRowsId = Shader.PropertyToID("_PixelShiftRows"),
-            PixelDitherId = Shader.PropertyToID("_PixelShiftDither"), PixelPaletteId = Shader.PropertyToID("_PixelShiftPalette");
-
         // Onto the lane (D-0217): one buffer each for the sweep, the spot's ray and its room check (no allocation).
         private static readonly RaycastHit[] LaneHits = new RaycastHit[16];
         private static readonly Collider[] LaneOverlaps = new Collider[16];
@@ -761,12 +757,8 @@ namespace ShiftJam
             _pixelShare = Mathf.MoveTowards(_pixelShare, want ? 1f : 0f, Time.unscaledDeltaTime / Mathf.Max(0.01f, v.blendSeconds));
             float weight = _pixelShare * _pixelShare * (3f - 2f * _pixelShare);
             if (weight <= 0f) { StopPixel(); return; }
-            Shader.SetGlobalFloat(PixelWeightId, weight);
-            Shader.SetGlobalFloat(PixelRowsId, v.pixelRows);
-            Shader.SetGlobalFloat(PixelDitherId, v.dither);
-            Shader.SetGlobalFloat(PixelPaletteId, v.paletteStrength);
             _pixelDriving = true;
-            if (!pixelFeature.isActive) pixelFeature.SetActive(true);
+            PixelLook.Show(pixelFeature, weight, v);   // the game's own picture only: the menu and the maps stay sharp (D-0615)
         }
 
         /// <summary>The pixel look off at once (weight 0, the feature off), if this zone had it on.</summary>
@@ -775,8 +767,7 @@ namespace ShiftJam
             _pixelShare = 0f;
             if (!_pixelDriving) return;
             _pixelDriving = false;
-            Shader.SetGlobalFloat(PixelWeightId, 0f);
-            if (pixelFeature != null && pixelFeature.isActive) pixelFeature.SetActive(false);
+            PixelLook.Stop();
         }
 
         // ------------------------------------------------------------------ to check without Play

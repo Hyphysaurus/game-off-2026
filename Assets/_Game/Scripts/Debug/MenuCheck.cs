@@ -48,6 +48,7 @@ namespace ShiftJam
                 Right(); Shot("4-gear"); Right(); Shot("5-weapons"); Right(); Shot("6-map"); Right(); Shot("7-stars-rooms");
                 Hand(new ToyBoxView.Hands { Ok = true }); Shot("8-stars"); Hand(new ToyBoxView.Hands { Ok = true }); Shot("9-stars-more");
                 Right(); _view.Now(new ToyBoxView.Here { Lid = true, Online = true }); Shot("10-party");
+                Hallway();
                 Debug.Log("MenuCheck: pictures in " + Folder + " at " + _view.Picture.width + " x " + _view.Picture.height);
             }
             finally
@@ -57,6 +58,44 @@ namespace ShiftJam
                     if (g != null && !before.Contains(g) && !EditorUtility.IsPersistent(g) && g.transform.parent == null) UnityEngine.Object.DestroyImmediate(g);
                 if (SceneManager.GetActiveScene().isDirty) Debug.LogWarning("MenuCheck: the scene says it was changed. Nothing in it should be: do not save it.");
             }
+        }
+
+        /// <summary>The menu while the 2D hallway's pixel look is on (his note of 26 Dec: its words were dashes). It must come out as without it.
+        /// The fault itself is made too, to show that this can see it, and the game's own view, which must still get the look.</summary>
+        private static void Hallway()
+        {
+            ScriptableRendererFeature pass = null;
+            foreach (FlatZone zone in UnityEngine.Object.FindObjectsByType<FlatZone>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (new SerializedObject(zone).FindProperty("pixelFeature").objectReferenceValue is ScriptableRendererFeature found) pass = found;
+            FlatViewSettings look = Resources.Load<FlatViewSettings>("FlatView"); Camera view = Camera.main; int weight = Shader.PropertyToID("_PixelShiftWeight");
+            if (pass == null || look == null || view == null || !view.TryGetComponent(out ViewSource game)) { Debug.LogWarning("MenuCheck: no pixel look in this scene."); return; }
+            var plain = new RenderTexture(480, 270, 24); var looked = new RenderTexture(480, 270, 24);
+            try
+            {
+                Shot("11-plain"); Shoot(plain);
+                GameView.Add(game); PixelLook.Show(pass, 1f, look);
+                Shot("11-in-the-hallway"); Shoot(looked);
+                PixelLook.Stop(); pass.SetActive(true); Shader.SetGlobalFloat(weight, 1f);
+                Shot("11-the-fault");
+                Debug.Log($"MenuCheck: pixel look on: the menu changes by {Apart("11-plain", "11-in-the-hallway"):0.0000} (must be 0; the fault makes {Apart("11-plain", "11-the-fault"):0.0000}), the game's view by {Apart(Read(plain), Read(looked)):0.0000} (must not be 0)");
+            }
+            finally
+            {
+                PixelLook.Stop(); pass.SetActive(false); Shader.SetGlobalFloat(weight, 0f); GameView.Remove(game);
+                UnityEngine.Object.DestroyImmediate(plain); UnityEngine.Object.DestroyImmediate(looked);
+            }
+        }
+
+        private static float Apart(string a, string b) => Apart(Load(a), Load(b));
+        private static Texture2D Load(string name) { var t = new Texture2D(2, 2); t.LoadImage(File.ReadAllBytes(Folder + name + ".png")); return t; }
+        private static Texture2D Read(RenderTexture from) { RenderTexture was = RenderTexture.active; RenderTexture.active = from; var t = new Texture2D(from.width, from.height, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, from.width, from.height), 0, 0); RenderTexture.active = was; return t; }
+
+        /// <summary>How far apart two pictures are, 0..1 a pixel. It takes them away after.</summary>
+        private static float Apart(Texture2D a, Texture2D b)
+        {
+            Color32[] p = a.GetPixels32(), q = b.GetPixels32(); double sum = 0;
+            for (int i = 0; i < p.Length; i++) sum += Mathf.Abs(p[i].r - q[i].r) + Mathf.Abs(p[i].g - q[i].g) + Mathf.Abs(p[i].b - q[i].b);
+            UnityEngine.Object.DestroyImmediate(a); UnityEngine.Object.DestroyImmediate(b); return (float)(sum / p.Length / 765.0);
         }
 
         private static void Right() => Hand(new ToyBoxView.Hands { Right = true });

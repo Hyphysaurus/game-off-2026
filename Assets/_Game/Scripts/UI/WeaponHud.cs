@@ -32,7 +32,7 @@ namespace ShiftJam
     /// solid while aiming, for a moment after a shot or a reload, and whenever it is low. Numbers on Resources/UiPolish.
     /// The corner box is compact there too (UiPolish > Compact Corner): narrower, the count in big letters, not huge.
     /// </summary>
-    public sealed class WeaponHud : MonoBehaviour
+    public sealed partial class WeaponHud : MonoBehaviour
     {
         private const string NumberFont = "HUD/Teko SDF", LabelFont = "HUD/Fredoka SDF";
         private static readonly Color PanelColour = new Color(0f, 0f, 0f, 0.35f), DotDark = new Color(0f, 0f, 0f, 0.75f), TickDark = new Color(0f, 0f, 0f, 0.6f);
@@ -229,6 +229,7 @@ namespace ShiftJam
             // the light aimed. A gun hanging at the side does not point at it.
             _dot.SetActive(!side && ((show && _holder.Aiming) || lightAim) && !_holder.FirstPerson);
             ShowReticle(reticle, aimAt);
+            TickBloom(show && free, side);
             TickAimAmmo(show && free, side && reticle, aimAt);
             if (show && _stale) Refresh();
             // The hit marker: big and solid as the shot lands, back to its size and gone over the flash.

@@ -1,6 +1,13 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 10:21 — Shooting feels heavier (D-0607, branch `post-jam`). Committed
+- **New:** the crosshair kicks open as you fire and snaps shut on a hit; a spent foam cap hops out; a pale wisp of smoke after a burst; the last three rounds sound thinner and click; a miss sounds like what it hit (soft, metal, stone, toy, wood); a knock-down holds the picture for a blink (solo only).
+- **Checked this session, editor not in Play:** compiles; stills of the caps and the smoke next to the pistol. Not watched or heard in play.
+- **HIS TEST:** a few single shots, then hold the SMG down and let go (smoke). Empty a magazine. Shoot a pillow, a wall, something metal, a wooden shelf. Knock a soldier down. Is the crosshair too jumpy, are the caps too much?
+- **All numbers:** `Resources/GunFeel`. Each piece goes off at 0: Bloom and Heat per gun, Caps, Last Shots, Down Freeze.
+- **Plain walls and ceilings** match no material word, so there only the dart's own sound plays, as before.
+
 ## 26 Dec 2026 — The glide error is fixed (`GlideJuice`, branch `post-jam`). Compiled, committed locally, NOT pushed
 - **Cause:** Feel's restore ran on a squash that had no target yet, and threw. **Also:** landing any jump before the first glide left the plane's snap open without a target for good, so it was skipped. Both squashes now get their target just before they play.
 - **HIS TEST:** jump and land once, then glide: the plane snaps open, and the play log shows no `MMF_SquashAndStretch` errors.

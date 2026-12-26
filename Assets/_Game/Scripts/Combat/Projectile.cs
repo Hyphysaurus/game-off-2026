@@ -369,7 +369,7 @@ namespace ShiftJam
             if (health != null) counted = health.Hit(new DamageInfo(_damage, shove, point, _owner, loose));
             else Knockback.Apply(hit.collider.gameObject, shove, point, loose);
             Landed(hit, point, dir, counted);
-            if (_owner != null && !(this is PaintBall) && _owner.TryGetComponent(out GunFeel feel)) feel.Landed(point - dir * (0.05f * _scale), counted, counted && health.Dead, _scale);   // the star where it lands (D-0591)
+            if (_owner != null && !(this is PaintBall) && _owner.TryGetComponent(out GunFeel feel)) feel.Landed(point - dir * (0.05f * _scale), counted, counted && health.Dead, _scale, hit.collider);   // the star where it lands (D-0591)
             // Whoever fired it is told that it landed on something with health, and whether that finished it.
             if (counted && _owner != null && _owner.TryGetComponent(out WeaponHolder holder)) GameEvents.RaiseShotLanded(holder, health.Dead);
             OnLanded(hit, point);

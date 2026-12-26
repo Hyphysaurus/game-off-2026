@@ -23,6 +23,9 @@ namespace ShiftJam
             [Tooltip("Over 1: a smaller gun than the one that was recorded.")] public float shotPitch = 1.3f;
             [Tooltip("Of the light below.")] public float light = 1f;
             [Tooltip("On a pad.")] [Range(0f, 1f)] public float rumble = 0.25f;
+            [Tooltip("How far one shot opens the crosshair, of all the way.")] [Range(0f, 1f)] public float bloom = 0.3f;
+            [Tooltip("How hot one shot makes the barrel: at 1 it smokes once you let go.")] public float heat = 0.15f;
+            [Tooltip("A spent foam cap hops out (a pumped gun's as it is worked).")] public bool caps = true;
             [Header("Worked after the shot (a pump, a bolt)")]
             public AudioClip after;
             [Tooltip("Seconds after the shot; it must be done before the next.")] public float afterDelay = 0.34f;
@@ -33,6 +36,17 @@ namespace ShiftJam
             [Header("Where it lands")]
             [Tooltip("On something with health.")] public ParticleSystem hit;
             public float hitSize = 0.8f;
+        }
+
+        /// <summary>What a missed shot sounds like on one kind of thing.</summary>
+        [Serializable]
+        public sealed class Surface
+        {
+            public string name = "Wood";
+            [Tooltip("Parts of the thing's name, its parent's or its material's. The first kind that fits is taken; none: only the dart's own sound.")] public string[] words = new string[0];
+            public AudioClip[] clips = new AudioClip[0];
+            [Range(0f, 1f)] public float volume = 0.35f;
+            public float pitch = 1f;
         }
 
         [Tooltip("OFF SWITCH: unticked, every gun sounds and looks as it did.")] public bool on = true;
@@ -46,10 +60,44 @@ namespace ShiftJam
         public float lightRange = 7f, lightStrength = 2.2f, lightSeconds = 0.06f;
         [Tooltip("At the eye, down the sight, the flash is this much of its size.")] [Range(0f, 1f)] public float flashAtSight = 0.55f;
 
+        [Header("The crosshair opens (D-0607)")]
+        [Tooltip("Its strokes' distance from the middle at rest and wide open, and how long and thick they are, pixels.")] public Vector2 bloomGap = new Vector2(9f, 30f);
+        public Vector2 bloomStroke = new Vector2(11f, 4f);
+        [Tooltip("How fast it shuts, and how much of it is left when a shot hits something with health.")] public float bloomShuts = 7f;
+        [Range(0f, 1f)] public float bloomOnHit = 0.15f;
+        [Tooltip("The side view's reticle grows by this much instead.")] public float bloomReticle = 0.45f;
+        [Header("A hot barrel smokes")]
+        public ParticleSystem smoke;
+        [Min(0.1f), Tooltip("Seconds one puff lives, with our own look on (the pack's live 6).")] public float smokeLives = 1.3f;
+        [Tooltip("In place of the pack's own look, which is dark in the shade.")] public Material smokeLook;
+        public float smokeSize = 0.3f, smokeSeconds = 0.9f;
+        [Header("Spent foam caps")]
+        public Mesh capMesh; public Material capLook;
+        [Tooltip("Own units: how big, how fast it is thrown, how hard it falls; and seconds it lies about.")] public float capSize = 0.07f;
+        public float capSpeed = 1.9f, capGravity = 12f, capSeconds = 1.6f;
+        public LayerMask capsLandOn = 1;
+        [Tooltip("Heard after a pumped gun's: the clip, its volume, seconds after the cap is thrown.")] public AudioClip capLands;
+        [Range(0f, 1f)] public float capLandsVolume = 0.12f; public float capLandsAfter = 0.42f;
+        [Header("The last rounds of a magazine")]
+        [Tooltip("How many; they are higher (up to this pitch) and click.")] public int lastShots = 3;
+        public float lastPitch = 1.22f; public AudioClip lastClick; [Range(0f, 1f)] public float lastClickVolume = 0.45f;
+        [Header("A miss sounds like what it hit")]
+        public Surface[] surfaces = new Surface[0];
+        [Tooltip("Heard this far off, own units.")] public float surfaceReach = 70f;
+        [Header("A knock-down")]
+        [Tooltip("The game holds still, seconds (never online). 0: not. What pops has its own.")] public float downFreeze = 0.045f;
+
         private static GunFeelSettings _loaded;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Forget() => _loaded = null;
         /// <summary>Null without the asset, or switched off.</summary>
         public static GunFeelSettings Load() { if (_loaded == null) _loaded = Resources.Load<GunFeelSettings>("GunFeel"); return _loaded != null && _loaded.on ? _loaded : null; }
+
+        /// <summary>The first kind of surface one of whose words is in <paramref name="name"/>, or -1.</summary>
+        public int SurfaceOf(string name)
+        {
+            for (int i = 0; i < surfaces.Length; i++) foreach (string w in surfaces[i].words) if (!string.IsNullOrEmpty(w) && name.IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0) return i;
+            return -1;
+        }
 
         public Gun Of(string weapon) { foreach (Gun g in guns) if (!string.IsNullOrEmpty(g.prefab) && weapon.StartsWith(g.prefab, StringComparison.Ordinal)) return g; return null; }
     }

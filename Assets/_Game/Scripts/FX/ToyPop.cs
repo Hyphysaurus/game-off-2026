@@ -210,7 +210,7 @@ namespace ShiftJam
 
         /// <summary>May the whole game freeze now? Never online or in a party (time is everyone's there), never over a menu
         /// or the console, only while time runs at 1, and once a frame (MonsterJuice's rule for its hit-stops).</summary>
-        private static bool MayStop()
+        internal static bool MayStop()
         {
             if (NetSession.Online || NetSession.InParty) return false;
             if (!Mathf.Approximately(Time.timeScale, 1f)) return false;

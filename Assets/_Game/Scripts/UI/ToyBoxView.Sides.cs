@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace ShiftJam
 {
-    /// <summary>The four walls of the toy box (D-0576): gear, weapons, his 3D map, the stickers.</summary>
+    /// <summary>Three walls of the toy box (D-0576): gear, weapons, his 3D map. The lid and the stars have files of their own.</summary>
     public sealed partial class ToyBoxView
     {
         private const float PlateWide = 189.5f;
@@ -46,7 +46,7 @@ namespace ShiftJam
 
         // ------------------------------------------------------------------ gear
 
-        private sealed class Hollow { public ToyBoxSettings.Gear Gear; public Image Plate; public TextMeshProUGUI Key, Name; public RawImage Look; }
+        private sealed class Hollow { public ToyBoxSettings.Gear Gear; public Image Plate, Face; public TextMeshProUGUI Key, Name; public RawImage Look; }
         private Hollow[] _gear = new Hollow[0];
         private readonly Dictionary<int, PixelStage.Model> _gearModels = new Dictionary<int, PixelStage.Model>();
         private int _gearPick;
@@ -63,7 +63,7 @@ namespace ShiftJam
             for (int i = 0; i < _gear.Length; i++)
             {
                 Rect at = HollowAt(i); var h = _gear[i] = new Hollow { Gear = shown[i] };
-                h.Plate = Cut(Box(wall, shown[i].title, at.x, at.y, at.width, at.height), Deep);
+                h.Plate = Framed(Box(wall, shown[i].title, at.x, at.y, at.width, at.height), TealLit, TealDark, 5f, out h.Face);
                 RectTransform on = h.Plate.rectTransform;
                 h.Look = Picture4(Box(on, "Look", (PlateWide - 128f) * 0.5f, 30f, 128f, 128f), GearPx(i));
                 h.Key = Text(Box(on, "Key", 12f, 7f, 160f, 24f), 16, Gold);
@@ -102,12 +102,12 @@ namespace ShiftJam
             for (int i = 0; i < _gear.Length; i++)
             {
                 Hollow h = _gear[i]; bool found = Found(i), picked = i == _gearPick && _side == Side.Gear;
-                h.Plate.color = picked ? Lit : found ? Deep : Dark;
-                h.Name.text = found ? h.Gear.title : _s.unknown; h.Name.color = found ? Cream : Soft;
+                h.Plate.color = picked ? Gold : found ? TealLit : Teal; h.Face.color = picked ? Teal : TealDark;
+                h.Name.text = found ? h.Gear.title : _s.unknown; h.Name.color = found ? Cream : Mist;
                 h.Name.characterSpacing = 0f; float wide = h.Name.GetPreferredValues(h.Name.text).x; if (wide > PlateWide - 10f) h.Name.characterSpacing = -Mathf.Min(12f, (wide - PlateWide + 10f) / Mathf.Max(1, h.Name.text.Length) / 16f * 100f);
-                h.Key.text = found ? Key(h.Gear.key, h.Gear.padKey) + (InSlot(h.Gear.kind) ? "  " + _s.inSlot : "") : ""; h.Key.color = picked ? Cream : Gold;
+                h.Key.text = found ? Key(h.Gear.key, h.Gear.padKey) + (InSlot(h.Gear.kind) ? "  " + _s.inSlot : "") : ""; h.Key.color = Gold;
                 h.Look.enabled = GearModel(i) != null;
-                h.Look.color = found ? Color.white : new Color(0.13f, 0.05f, 0.22f, 1f);   // a dark shape: something goes here
+                h.Look.color = found ? Color.white : new Color(0.01f, 0.05f, 0.07f, 1f);   // a dark shape: something goes here
             }
         }
 
@@ -120,7 +120,7 @@ namespace ShiftJam
             if (found && g.kind == ToyBoxSettings.GearKind.Grenades && _player.TryGetComponent(out GrenadeThrower thrower)) words = With(words, thrower.Carried, thrower.MostCarried);
             if (found && g.kind == ToyBoxSettings.GearKind.Plane && _player.TryGetComponent(out Glider paper)) words = paper.Flights > 0 ? With(words, paper.FlightsLeft, paper.Flights) : With(words, "all", "its");   // the Workshop's is never worn out
             string ok = !found ? "" : Slotted(g.kind, out _) ? InSlot(g.kind) ? "" : _s.putInSlot : g.kind == ToyBoxSettings.GearKind.Flashlight ? (_bar.IsInHand(TorchSlot()) ? _s.putAway : _s.putInHand) : g.kind == ToyBoxSettings.GearKind.Map ? _s.openMap : "";
-            Say(found ? g.title : _s.unknown, words, found && GearModel(_gearPick) != null, false, ok.Length > 0 ? Key("ENTER", "A") + "  " + ok + "   -   " : "");
+            Say(found ? g.title : _s.unknown, words, found && GearModel(_gearPick) != null, false, "", ok);
         }
 
         private Ask ActGear(Hands h)
@@ -204,7 +204,7 @@ namespace ShiftJam
         private void BuildWeapons(RectTransform wall)
         {
             Flat(Box(wall, "Board", BoardX - 8f, BoardY - 8f, 652f, 332f), Ink);
-            for (int y = 0; y < ToyBoxSettings.High; y++) for (int x = 0; x < ToyBoxSettings.Wide; x++) Flat(Box(wall, "Square", BoardX + x * Cell, BoardY + y * Cell, 60f, 60f), Deep);
+            for (int y = 0; y < ToyBoxSettings.High; y++) for (int x = 0; x < ToyBoxSettings.Wide; x++) Flat(Box(wall, "Square", BoardX + x * Cell, BoardY + y * Cell, 60f, 60f), x < ToyBoxSettings.ToyWide ? Berry : BerryDark);
             _plateHolder = Box(wall, "Plates", BoardX, BoardY, Cell * 10f, Cell * 5f);
             Picture4(Box(wall, "Weapons", BoardX - 2f, BoardY - 2f, Cell * 10f, Cell * 5f), new Rect(0f, 0f, PixelStage.SheetWide, PixelStage.BoardHigh));
             _cover = Flat(Box(wall, "Life size half", BoardX + Cell * 5f, BoardY, Cell * 5f - 4f, Cell * 5f - 4f), Color.white);
@@ -214,7 +214,7 @@ namespace ShiftJam
             Text(Box(wall, "In hand", 698f, 52f, 140f, 24f), 16, Cream).text = _s.inHand;
             for (int i = 0; i < 4; i++)
             {
-                _slots[i] = Cut(Box(wall, "Slot " + (i + 1), 698f, 88f + i * 76f, 132f, 64f), Deep);
+                _slots[i] = Cut(Box(wall, "Slot " + (i + 1), 698f, 88f + i * 76f, 132f, 64f), BerryDark);
                 _slotLooks[i] = Picture4(Box(_slots[i].rectTransform, "Look", 0f, 0f, 10f, 10f), new Rect(0f, 0f, 1f, 1f));
                 _slotKeys[i] = Text(Box(_slots[i].rectTransform, "Key", 10f, 4f, 24f, 24f), 16, Gold);
                 _slotKeys[i].text = (i + 1).ToString();
@@ -255,8 +255,9 @@ namespace ShiftJam
                     _slotLooks[i].uvRect = Uv(px); _slotLooks[i].rectTransform.sizeDelta = size; _slotLooks[i].rectTransform.anchoredPosition = new Vector2((132f - size.x) * 0.5f + 6f, -(64f - size.y) * 0.5f);
                     _slotLooks[i].color = _bar.CanUse(i) ? Color.white : new Color(1f, 1f, 1f, 0.35f);
                 }
-                _slots[i].color = !reach ? Darker : has && _bar.IsInHand(i) ? Lit : Deep;
-                _slotKeys[i].color = reach ? Gold : Soft;
+                bool held = reach && has && _bar.IsInHand(i);
+                _slots[i].color = !reach ? BerryDark : held ? Gold : has ? Card : Berry;
+                _slotKeys[i].color = !reach ? Rose : has ? Ink : Gold;
             }
         }
 
@@ -280,7 +281,7 @@ namespace ShiftJam
         {
             _flash = Mathf.Max(0f, _flash - dt);
             int n = _lying.Count + (_carried != null ? 1 : 0);
-            while (_plates.Count < n) { Image edge = Flat(Box(_plateHolder, "Plate", 0f, 0f, 10f, 10f), Cream); _plates.Add((edge, Flat(Box(edge.rectTransform, "Face", 0f, 0f, 10f, 10f), Plate))); }
+            while (_plates.Count < n) { Image edge = Flat(Box(_plateHolder, "Plate", 0f, 0f, 10f, 10f), Cream); _plates.Add((edge, Flat(Box(edge.rectTransform, "Face", 0f, 0f, 10f, 10f), Card))); }
             for (int i = 0; i < _plates.Count; i++)
             {
                 (Image edge, Image face) = _plates[i];
@@ -293,8 +294,8 @@ namespace ShiftJam
                 float w = l.Wide * Cell - 4f, h = l.High * Cell - 4f, rim = picked || ghost ? 4f : 0f;
                 edge.rectTransform.anchoredPosition = new Vector2(l.X * Cell, -l.Y * Cell); edge.rectTransform.sizeDelta = new Vector2(w, h);
                 face.rectTransform.anchoredPosition = new Vector2(rim, -rim); face.rectTransform.sizeDelta = new Vector2(w - rim * 2f, h - rim * 2f);
-                edge.color = ghost ? (fits ? Cyan : No) : _flash > 0f && picked ? No : Cream;
-                face.color = ghost ? (fits ? Hex(0x1F7C8C) : Hex(0x7A1F3C)) : picked ? Purple : _carried != null && l.Thing == _carried ? Fill : l.Darts ? Deep : Plate;
+                edge.color = ghost ? (fits ? Cyan : No) : _flash > 0f && picked ? No : Ink;
+                face.color = ghost ? (fits ? Hex(0x1F7C8C) : Hex(0x7A1F3C)) : picked ? Gold : _carried != null && l.Thing == _carried ? Berry : l.X >= ToyBoxSettings.ToyWide ? Rose : Card;
             }
         }
 
@@ -491,8 +492,8 @@ namespace ShiftJam
 
         private void MapWords()
         {
-            if (_house == null) { Say(HouseMapState.Owned ? _s.sides[(int)Side.Map] : _s.unknown, "", false, false, ""); return; }
-            Say(_house.FloorName(_house.Floor).ToUpperInvariant(), _s.mapWords, false, false, (_house.FloorCount > 1 ? Key("UP / DOWN", "UP / DOWN") + "  " + _s.otherFloor + "   -   " : "") + Key("ENTER", "A") + "  " + _s.openMap + "   -   ");
+            if (_house == null) { Say(HouseMapState.Owned ? SideName(Side.Map) : _s.unknown, "", false, false, ""); return; }
+            Say(_house.FloorName(_house.Floor).ToUpperInvariant(), _s.mapWords, false, false, (_house.FloorCount > 1 ? Key("UP / DOWN", "UP / DOWN") + "  " + _s.otherFloor + "   -   " : ""), _s.openMap);
         }
 
         private Ask ActMap(Hands h, float dt)
@@ -584,85 +585,6 @@ namespace ShiftJam
         {
             float half = _rooms[i].chip.sizeDelta.x * 0.5f + 4f;   // all of the name on the map
             return new Vector2(Mathf.Clamp(at.x, half, MapWide - half), Mathf.Clamp(at.y, 18f - MapHigh, -18f));
-        }
-
-        // ------------------------------------------------------------------ stickers
-
-        private const float StickerHigh = 122f;
-        private sealed class Sticker { public Image Plate, Star; public TextMeshProUGUI Name; }
-        private readonly Sticker[] _stickers = new Sticker[12];
-        private readonly List<(int zone, int from, int count)> _pages = new List<(int, int, int)>();
-        private int _page, _starPick;
-
-        private static Rect StickerAt(int i) => new Rect(30f + i % 4 * (PlateWide + 14f), 26f + i / 4 * (StickerHigh + 11f), PlateWide, StickerHigh);
-
-        private void BuildStickers(RectTransform wall)
-        {
-            for (int i = 0; i < 12; i++)
-            {
-                Rect at = StickerAt(i); var s = _stickers[i] = new Sticker { Plate = Cut(Box(wall, "Sticker", at.x, at.y, at.width, at.height), Deep) };
-                s.Star = Box(s.Plate.rectTransform, "Star", (PlateWide - 48f) * 0.5f, 12f, 48f, 48f).gameObject.AddComponent<Image>(); s.Star.sprite = Star; s.Star.raycastTarget = false;
-                s.Name = Text(Box(s.Plate.rectTransform, "Name", 8f, 64f, PlateWide - 16f, 50f), 16, Cream, TextAlignmentOptions.Center);
-                s.Name.textWrappingMode = TextWrappingModes.Normal; s.Name.overflowMode = TextOverflowModes.Truncate; s.Name.characterSpacing = -6f;
-            }
-        }
-
-        // Room by room, twelve to a page; it opens on the room the player is in.
-        private void EnterStickers()
-        {
-            _pages.Clear(); int here = 0;
-            foreach (int zone in Objectives.ZoneOrder)
-            {
-                int n = Objectives.ZoneStars(zone).Count;
-                if (zone == Objectives.CurrentZone && n > 0) here = _pages.Count;
-                for (int from = 0; from < n; from += 12) _pages.Add((zone, from, Mathf.Min(12, n - from)));
-            }
-            _page = here; _starPick = 0;
-        }
-
-        private int StarOn(int i) { (int zone, int from, int count) = _pages[_page]; return i >= 0 && i < count ? Objectives.ZoneStars(zone)[from + i] : -1; }
-
-        private void FillStickers()
-        {
-            for (int i = 0; i < 12; i++)
-            {
-                int star = _pages.Count > 0 ? StarOn(i) : -1; Sticker s = _stickers[i];
-                s.Plate.gameObject.SetActive(star >= 0);
-                if (star < 0) continue;
-                bool got = Objectives.StarHeldAt(star), known = got || Objectives.ZoneVisited(_pages[_page].zone), picked = i == _starPick && _side == Side.Stickers;
-                s.Plate.color = picked ? Lit : got ? Deep : Dark;
-                s.Star.color = got ? Gold : Darker;
-                s.Name.text = known && Objectives.StarAt(star) != null ? Objectives.StarAt(star).title : _s.unknown;
-                s.Name.color = got ? Cream : Soft;
-            }
-        }
-
-        private void StickerWords()
-        {
-            if (_pages.Count == 0) { Say("", "", false, false, ""); return; }
-            int zone = _pages[_page].zone, star = StarOn(_starPick), held = Objectives.ZoneStarCount(zone, out int total);
-            bool got = Objectives.StarHeldAt(star), known = got || Objectives.ZoneVisited(zone);
-            ChartZone z = Objectives.ZoneAt(zone); string room = z == null ? "" : (string.IsNullOrWhiteSpace(z.title) ? z.room : z.title).ToUpperInvariant();
-            Say(known && Objectives.StarAt(star) != null ? Objectives.StarAt(star).title.ToUpperInvariant() : _s.unknown,
-                (got ? _s.starGot : known ? _s.starOut : _s.starHidden) + "  " + With(_s.starsIn, room, held, total) + ".  " + With(_s.starsAll, Objectives.StarCount, Objectives.StarTotal) + ".", false, false,
-                _pages.Count > 1 ? Key("UP / DOWN", "UP / DOWN") + "  " + _s.otherRoom + "  " + (_page + 1) + " / " + _pages.Count + "   -   " : "");
-        }
-
-        private Ask ActStickers(Hands h)
-        {
-            if (_pages.Count == 0) return Ask.Nothing;
-            int page = _page, pick = _starPick, count = _pages[_page].count, over = Over(h.Mouse, count, StickerAt);
-            if ((h.MouseMoved || h.Pressed) && over >= 0) pick = over;
-            if (h.X != 0) { pick += h.X; if (pick < 0) { page--; pick = 99; } else if (pick >= count) { page++; pick = 0; } }
-            if (h.Y != 0) { pick += h.Y * 4; if (pick < 0) { page--; pick = 99; } else if (pick >= count) { if (pick / 4 > (count - 1) / 4) { page++; pick = 0; } else pick = count - 1; } }
-            if (h.Wheel != 0f) { page -= (int)h.Wheel; pick = 0; }
-            page = (page + _pages.Count) % _pages.Count;
-            pick = Mathf.Clamp(pick, 0, _pages[page].count - 1);
-            if (page == _page && pick == _starPick) return Ask.Nothing;
-            UiAudio.Play(page != _page ? UiAudio.Kind.Select : UiAudio.Kind.Move);
-            _page = page; _starPick = pick;
-            FillStickers(); StickerWords();
-            return Ask.Nothing;
         }
     }
 }

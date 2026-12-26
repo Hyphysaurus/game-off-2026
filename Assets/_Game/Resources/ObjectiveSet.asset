@@ -1153,9 +1153,9 @@ MonoBehaviour:
   cardAlwaysOn: 0
   showSeconds: 5
   zoneCounterFormat: '{0} / {1}  {2}'
-  hintKeys: 'Tab: Sticker Chart'
+  hintKeys: 'Tab: your stars'
   hintPad: 'D-pad up: Sticker Chart'
-  hintPadPause: 'Start: Sticker Chart'
+  hintPadPause: 'Start: your stars'
   chartOn: 1
   padPeek: 0
   chartTitle: STICKER CHART

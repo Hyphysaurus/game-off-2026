@@ -25,6 +25,10 @@ namespace ShiftJam
         private CanvasGroup _hint;
         private float _hintUntil;
         private bool _open;
+        private const int Sorting = 60;
+        private static KeyHelp _live;
+        private Canvas _canvas;
+        private bool _over;   // it lies over the toy box (its Keys): only there it is read while the box has the hands
 
         /// <summary>The sheet is up (PauseMenu leaves Esc to close it).</summary>
         public static bool IsOpen { get; private set; }
@@ -40,6 +44,7 @@ namespace ShiftJam
 
         private void Awake()
         {
+            _live = this;
             BuildCanvas();
             _hintUntil = Time.unscaledTime + HintSeconds;
         }
@@ -50,7 +55,7 @@ namespace ShiftJam
 
         private void Update()
         {
-            if (PauseMenu.FoldoutOwnsInput) return;
+            if (PauseMenu.FoldoutOwnsInput && !_over) return;
             bool build = GameMode.Current == GameMode.Mode.Build;   // Build Mode's H is its own sheet
             var k = Keyboard.current; var pad = Gamepad.current;
             var focus = UnityEngine.EventSystems.EventSystem.current != null ? UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject : null;
@@ -59,7 +64,7 @@ namespace ShiftJam
             {
                 bool toggle = (k != null && (k.hKey.wasPressedThisFrame || k.f1Key.wasPressedThisFrame)) || ViewAsks(pad);
                 if (toggle) SetOpen(!_open);
-                else if (_open && k != null && k.escapeKey.wasPressedThisFrame) SetOpen(false);
+                else if (_open && ((k != null && k.escapeKey.wasPressedThisFrame) || (_over && LetGo(k, pad)))) SetOpen(false);
             }
             if (_open && build) SetOpen(false);
             if (_hint != null) _hint.alpha = _open ? 0f : Mathf.Clamp01((_hintUntil - Time.unscaledTime) / 1.5f);
@@ -81,8 +86,24 @@ namespace ShiftJam
         }
         private float _viewAt = -1f;
 
+        /// <summary>The sheet over the toy box (D-0612): Esc, B, Start, Enter or a click shuts it, and the box is there again.</summary>
+        internal static void OpenOver(int sorting)
+        {
+            if (_live == null || _live._open) return;
+            _live._over = true; _live._overFrame = Time.frameCount;
+            _live._canvas.sortingOrder = sorting;
+            _live.SetOpen(true);
+        }
+        private int _overFrame;
+
+        // Not the press that opened it: the box reads its hands earlier in the same frame.
+        private bool LetGo(Keyboard k, Gamepad pad) => Time.frameCount != _overFrame
+            && ((k != null && (k.enterKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame)) || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                || (pad != null && (pad.buttonEast.wasPressedThisFrame || pad.startButton.wasPressedThisFrame)));
+
         private void SetOpen(bool open)
         {
+            if (!open && _over) { _over = false; _canvas.sortingOrder = Sorting; }
             _open = open; IsOpen = open;
             if (open) Fill();
             _sheet.SetActive(open);
@@ -95,7 +116,7 @@ namespace ShiftJam
         {
             var canvasGo = new GameObject("KeyHelpCanvas", typeof(RectTransform));
             canvasGo.transform.SetParent(transform, false);
-            var canvas = canvasGo.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 60;
+            var canvas = _canvas = canvasGo.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = Sorting;
             var scaler = canvasGo.AddComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f); scaler.matchWidthOrHeight = 0.5f;
 
@@ -153,9 +174,9 @@ namespace ShiftJam
             Line(sb, Kb("Block") + " in the air", "Grappling hook, when it is in your slot: onto a ledge, or a swing from a wall", Pad("Block"));   // D-0572
             Line(sb, Kb("Holster"), "Put down what you hold; holster or draw the weapon", Pad("Holster"));
             Line(sb, "V", "First person on / off");
-            if (!NetSession.InParty) Line(sb, "I", "The toy box: gear, weapons, map, stickers", "View");   // D-0576
-            if (HouseMapState.Owned && !NetSession.InParty) Line(sb, "M", "The house map", "Pause > House Map");
-            Line(sb, "Tab", "Sticker Chart (hold); online: scores (hold)");   // D-0118, D-0224 (a pad opens the chart from the pause menu)
+            if (!NetSession.InParty) Line(sb, "I", "The toy box: gear, weapons, map, stars", "View");   // D-0576
+            if (HouseMapState.Owned && !NetSession.InParty) Line(sb, "M", "The house map (M again: in full)", "Start, then LB / RB");
+            Line(sb, "Tab", "Your stars (tap); what to do now (hold); online: scores (hold)", "Start, then LB");   // D-0118, D-0224, D-0612
             if (!Application.isEditor) Line(sb, "F12", "Save a bug note with a screenshot (to send the developer)");
             sb.Append('\n');
             Header(sb, "GRAB (aim at a prop)");
@@ -170,7 +191,7 @@ namespace ShiftJam
             Line(sb, "T", "Next ammo: darts, paint (Colour Corner)", "D-pad up");
             Line(sb, "R", "Reload the gun in hand (an empty gun reloads by itself)", "Y, with nothing to use");
             Line(sb, "G", "Throw a grenade (free hand; a supply crate refills them)", "Hold R3, press L3");
-            Line(sb, "Esc", "Pause: resume, options, back to the title, quit", "Start");
+            Line(sb, "Esc", "Pause: resume, options, keys, I am stuck, title, quit", "Start");
             Line(sb, "H", "This list", "Hold View");
             Set(0, sb);
 

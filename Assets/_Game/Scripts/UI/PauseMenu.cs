@@ -7,6 +7,8 @@ using UnityEngine.UI;
 namespace ShiftJam
 {
     /// <summary>
+    /// D-0612: the toy box is what pausing shows (PauseMenu.ToyBox); the slabs told of below are what it was, kept behind
+    /// ToyBoxSettings > Lid Is Pause, and what shows should the box not open.
     /// Esc or the pad's Start pauses (D-0044): Resume, Options, Back to Title, Quit. Time stops, sounds pause, the player's
     /// input and the camera switch off and the mouse is freed; Resume puts each back as it was. It only opens on foot or
     /// driving in Play mode: Esc keeps its other jobs first (leaving Build Mode or first person, closing the H sheet, the
@@ -94,6 +96,7 @@ namespace ShiftJam
         /// <summary>A new scene starts unpaused (Back to Title and Restart load one). The model went with the old scene.</summary>
         private void OnSceneLoaded(Scene s, LoadSceneMode m)
         {
+            if (_leaving) { CloseBox(); _leaving = false; }   // back to the title: it starts with a clock and a mouse of its own
             bool interruptedFoldout = _foldoutOpen || _boxOpen;
             if (_boxOpen) { if (_boxView != null) _boxView.Close(); _boxOpen = false; RestorePlayState(); }
             if (_foldoutOpen) { HideFoldout(); RestorePlayState(); }
@@ -118,7 +121,7 @@ namespace ShiftJam
             bool press = (k != null && k.escapeKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame);
             if (_foldoutOpen) { ReadFoldout(k, pad, press); return; }
             if (_boxOpen) { ReadBox(k, pad); return; }   // D-0576
-            if (AsksForBox(k, pad) && !IsOpen && TryOpenBox()) return;
+            if (ReadBoxKeys(k, pad)) return;
             bool readMap = k != null && k.mKey.wasPressedThisFrame;
             if (!IsOpen && readMap && HouseMapState.ActiveGameplay && CanReadFoldout() && CanPause(true))
             {
@@ -154,7 +157,7 @@ namespace ShiftJam
                 }
                 return;
             }
-            if (press && CanPause()) Open();
+            if (press && CanPause()) { if (LidIsPause) OpenAt(ToyBoxView.Side.Paused); else Open(); }
         }
 
         private static bool CanPause(bool forFoldout = false)
@@ -173,6 +176,7 @@ namespace ShiftJam
             _cursorWasVisible = Cursor.visible;
             _audioWasPaused = AudioListener.pause;
             var player = GameObject.Find("Player");
+            _boxPlayer = player;
             _input = player != null ? player.GetComponent<PlayerInput>() : null;
             _camera = PlayerSlot.RigFor(player != null ? player.transform : null);   // that player's own rig (D-0276)
             _inputWasOn = _input != null && _input.enabled;
@@ -183,8 +187,13 @@ namespace ShiftJam
             _timeScale = Time.timeScale;
             if (!NetSession.Online) { Time.timeScale = 0f; AudioListener.pause = true; }   // online the game goes on for the others (D-0111)
             MenuKit.EnsureEventSystem();
-            if (directFoldout && _wantsBox) { OpenBox(null); return; }
-            if (directFoldout) { OpenFoldout(true); return; }
+            if (_wantsBox.HasValue)
+            {
+                bool pause = _wantsBox.Value == ToyBoxView.Side.Paused;
+                if (OpenBox(_wantsBox.Value, !pause)) return;
+                if (!pause) { Resume(); return; }   // the pause itself must open: the slabs, then
+            }
+            else if (directFoldout) { OpenFoldout(true); return; }
             _onModel = HaveModel();
             UiAudio.Play(UiAudio.Kind.Open);
             UiAudio.Hush();

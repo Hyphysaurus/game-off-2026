@@ -44,6 +44,55 @@ namespace ShiftJam
             [Range(0.5f, 3f)] public float bright = 1.2f;
         }
 
+        /// <summary>One side of the box: what it is made of (D-0612).</summary>
+        [Serializable]
+        public sealed class SideLook
+        {
+            [Tooltip("The wall, and the gaps between its planks (the same colour: no planks).")] public Color wall = Color.black, seam = Color.black;
+            [Tooltip("The edge of the wall, and the heading with the words' frame.")] public Color rim = Color.white, tint = Color.white;
+            public SideLook() { }
+            public SideLook(int wall, int seam, int rim, int tint) { this.wall = Hex(wall); this.seam = Hex(seam); this.rim = Hex(rim); this.tint = Hex(tint); }
+            private static Color Hex(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+        }
+
+        public enum LidItem { Resume, Options, Keys, Stuck, Title, Quit }
+
+        /// <summary>One slab of the lid.</summary>
+        [Serializable]
+        public sealed class LidRow
+        {
+            public LidItem what;
+            public string title = "";
+            [TextArea] public string words = "";
+            [TextArea, Tooltip("Asked once more before it is done, with these words. Empty: done at once.")] public string sure = "";
+            public LidRow() { }
+            public LidRow(LidItem what, string title, string words, string sure = "") { this.what = what; this.title = title; this.words = words; this.sure = sure; }
+        }
+
+        public enum Option { Volume, Fullscreen, Graphics, LookSpeed, InvertY, Shots, Outlines, Body, Credits }
+
+        /// <summary>One row of the options; what it does is in PlayerOptionRows.</summary>
+        [Serializable]
+        public sealed class OptionRow
+        {
+            public Option what;
+            public string title = "";
+            [TextArea] public string words = "";
+            [Tooltip("The words for its choices, in order. A bar and Body have none.")] public string[] values = new string[0];
+            public OptionRow() { }
+            public OptionRow(Option what, string title, string words, params string[] values) { this.what = what; this.title = title; this.words = words; this.values = values; }
+        }
+
+        [Serializable]
+        public sealed class OptionPage
+        {
+            public string title = "";
+            public OptionRow[] rows = new OptionRow[0];
+            public OptionPage() { }
+            public OptionPage(string title, params OptionRow[] rows) { this.title = title; this.rows = rows; }
+        }
+
+        [Tooltip("OFF SWITCH (D-0612): unticked, Esc opens the pause menu of slabs as before, M the map in full, and the box has no lid side.")] public bool lidIsPause = true;
         [Tooltip("OFF SWITCH: unticked, weapons are swapped and dropped as before and the box does not open.")] public bool on = true;
         [Tooltip("What is in the box is kept in the save slot (only in the house itself).")] public bool keepInSave = true;
         [Tooltip("Magazines a second gun of a kind gives instead of itself.")] [Min(0)] public int spareMagazines = 2;
@@ -55,9 +104,44 @@ namespace ShiftJam
         [Tooltip("Makes the models' pictures into pixels with an outline (shader ShiftJam/PixelToy).")] public Material pixel;
         [Tooltip("Seconds a turn of the box takes, and in how many jumps.")] [Min(0.05f)] public float turnSeconds = 0.5f;
         [Min(1)] public int turnJumps = 9;
+        [Tooltip("Tab let go sooner than this opens the stars; held longer it is the quick look at the goal. Seconds.")] [Range(0.1f, 0.6f)] public float tabTap = 0.25f;
+
+        [Tooltip("The five sides in order: the lid, gear, weapons, map, stars.")]
+        public SideLook[] looks =
+        {
+            new SideLook(0xB8642F, 0x8F4820, 0xFFE9C4, 0xFF9B4A), new SideLook(0x0F5266, 0x0F5266, 0x73F1FF, 0x73F1FF), new SideLook(0x8A2247, 0x8A2247, 0xFF72CC, 0xFF72CC),
+            new SideLook(0xFFE9C4, 0xFFE9C4, 0xF5C84C, 0xF5C84C), new SideLook(0x17357A, 0x17357A, 0xC98AFF, 0xC98AFF),
+        };
+
+        [Header("The lid (D-0612)")]
+        public LidRow[] lid =
+        {
+            new LidRow(LidItem.Resume, "RESUME", "Close the lid and go on."),
+            new LidRow(LidItem.Options, "OPTIONS", "Sound, picture, controls and comfort."),
+            new LidRow(LidItem.Keys, "KEYS", "Every key and button, on one page."),
+            new LidRow(LidItem.Stuck, "I AM STUCK", "Back to your last checkpoint. You keep everything."),
+            new LidRow(LidItem.Title, "TITLE SCREEN", "Back to the title. You carry on from your last flag.", "You carry on from your last flag. Stars and finds are kept."),
+            new LidRow(LidItem.Quit, "QUIT", "Closes the game. You carry on from your last flag.", "You carry on from your last flag. Stars and finds are kept."),
+        };
+        public OptionPage[] options =
+        {
+            new OptionPage("SOUND", new OptionRow(Option.Volume, "EVERYTHING", "All sound together.")),
+            new OptionPage("PICTURE", new OptionRow(Option.Fullscreen, "WINDOW", "Fill the screen, or a window you can move.", "WINDOWED", "FULL SCREEN"), new OptionRow(Option.Graphics, "GRAPHICS", "Low runs faster: softer shadows, no extra glow.", "LOW", "HIGH")),
+            new OptionPage("CONTROLS", new OptionRow(Option.LookSpeed, "LOOK SPEED", "Mouse and stick."), new OptionRow(Option.InvertY, "INVERT UP AND DOWN", "Pull back to look up.", "OFF", "ON"), new OptionRow(Option.Shots, "DARTS", "Foam darts fly and drop. Instant ones hit at once.", "INSTANT", "FOAM")),
+            new OptionPage("COMFORT", new OptionRow(Option.Outlines, "GOLD OUTLINES", "The edge round what you can use.", "THIN", "THICK"), new OptionRow(Option.Body, "BODY", "Who you are. It changes the next time a place loads."), new OptionRow(Option.Credits, "CREDITS", "Everybody whose work is in here.")),
+        };
+        public string optionsTitle = "OPTIONS", nextPage = "ANOTHER PAGE", backToLid = "BACK TO THE LID", choose = "CHOOSE", yes = "YES", change = "CHANGE", show = "SHOW";
+        [Tooltip("Added to an option that does nothing in the editor.")] public string builtOnly = " (Only in the built game.)";
+        [Tooltip("I Am Stuck, when it cannot be done.")] public string stuckCar = "Get out of the car first.", stuckNot = "Not just now.";
+        [Tooltip("Title Screen, in a party.")] public string leaveParty = "LEAVE PARTY", leavePartyWords = "Leave the others and go back to the title.", leavePartySure = "The others play on without you.";
+        [Tooltip("{0} = the slot's number.")] public string slot = "SLOT {0}";
+        [Tooltip("{0} = the room, {1} = the size.")] public string slotNow = "{0}, {1}";
+        public string asToy = "as a toy", asKid = "life size", inParty = "PLAYING TOGETHER", inPartyWords = "The game goes on while this is open.";
+        [Tooltip("{0} of {1}.")] public string slotStars = "{0} / {1} stars";
+        [Tooltip("{0} = when.")] public string slotSaved = "Last flag: {0}", slotEmpty = "No flag reached yet.";
 
         [Header("Words")]
-        public string[] sides = { "GEAR", "WEAPONS", "HOUSE MAP", "STICKERS" };
+        [Tooltip("The five sides in order: the lid, gear, weapons, map, stars.")] public string[] sides = { "PAUSED", "GEAR", "WEAPONS", "MAP", "STARS" };
         public string unknown = "???";
         [Tooltip("The item slot (D-0610).")] public string putInSlot = "PUT IN THE SLOT", inSlot = "IN SLOT";
         public string putInHand = "PUT IN HAND", putAway = "PUT AWAY", lookCloser = "LOOK CLOSER", move = "MOVE", setDown = "SET DOWN", openMap = "OPEN THE MAP", turnBox = "TURN THE BOX", closeLid = "CLOSE THE LID",
@@ -76,7 +160,8 @@ namespace ShiftJam
         [Tooltip("{0} = the room, {1} = stars held, {2} = stars there.")] public string starsIn = "{0}: {1} of {2}";
         public string mapWords = "Your map, as it is now. It opens in full from here, and with M.", mapElsewhere = "The map is of the house, and you are somewhere else just now.", otherFloor = "ANOTHER FLOOR", otherRoom = "ANOTHER ROOM";
         public string starGot = "Got it.", starOut = "Still out there.", starHidden = "You have not been there yet.";
-        [Tooltip("{0} of {1}.")] public string starsAll = "{0} of {1} gold stars";
+        [Tooltip("{0} of {1}.")] public string starsAll = "{0} of {1} gold stars", starsHere = "{0} of {1} found here.";
+        public string itsStars = "ITS STARS", backToRooms = "THE ROOMS", more = "MORE";
 
         private static ToyBoxSettings _asked;
         /// <summary>The asset, or null (no box: everything as it was before D-0576).</summary>

@@ -209,10 +209,12 @@ namespace ShiftJam
         }
 
         /// <summary>Tab held (the keyboard), or the pad's D-pad up held while Pad Peek is ticked.</summary>
+        private static float _tabDown, _tabWait;
         private static bool Held(ObjectiveSet set)
         {
             Keyboard keys = Keyboard.current;
-            if (keys != null && keys.tabKey.isPressed) return true;
+            if (keys != null && keys.tabKey.wasPressedThisFrame) { _tabDown = Time.unscaledTime; _tabWait = PauseMenu.TabTap; }
+            if (keys != null && keys.tabKey.isPressed && Time.unscaledTime - _tabDown >= _tabWait) return true;   // a tap is the toy box's stars (D-0612)
             Gamepad pad = Gamepad.current;
             return set.padPeek && pad != null && pad.dpad.up.isPressed;
         }

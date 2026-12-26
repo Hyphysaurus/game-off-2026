@@ -151,9 +151,11 @@ namespace ShiftJam
 
         private void Away(Model m)
         {
-            foreach (Material material in m.Made) if (material != null) Destroy(material);
-            if (m.Pivot != null) Destroy(m.Pivot.gameObject);
+            foreach (Material material in m.Made) Drop(material);
+            if (m.Pivot != null) Drop(m.Pivot.gameObject);
         }
+
+        private static void Drop(Object made) { if (made == null) return; if (Application.isPlaying) Destroy(made); else DestroyImmediate(made); }   // MenuCheck takes its pictures outside play
 
         private Model Copy(Transform look, Vector3 turn, float bright)
         {

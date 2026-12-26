@@ -1,7 +1,8 @@
 # The toy box as the one menu (design, 26 Dec 2026)
 
 Status: look and the three choices approved 26 Dec 2026 ("this is good for now, and yes, follow your suggestions").
-This document waits for his yes. Nothing is built.
+Design approved the same day ("yes, build the lid and the stars side"). Steps 1 and 2 are built; steps 3 and 4 wait for
+his play.
 Mockup: `docs/menu/2026-12-26-toy-box-menu-mockup.html`.
 
 ## Why

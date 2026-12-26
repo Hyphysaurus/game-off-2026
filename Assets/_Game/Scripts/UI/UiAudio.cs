@@ -23,7 +23,7 @@ namespace ShiftJam
         public static void Play(Kind kind)
         {
             var sounds = UiSounds.Load();
-            if (sounds == null || kind == Kind.None) return;
+            if (sounds == null || kind == Kind.None || !Application.isPlaying) return;
             if (kind == _last && Time.unscaledTime - _lastAt < 0.08f) return;   // one event heard twice (a hint and a refill together) plays once
             _last = kind; _lastAt = Time.unscaledTime;
             CourseSounds.Cue cue;

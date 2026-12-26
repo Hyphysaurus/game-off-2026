@@ -1,6 +1,15 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 12:35 — The toy box is the pause menu now, with a Stars side (D-0612, D-0613, branch `post-jam`). Committed locally, NOT pushed
+- **New, the lid:** Esc or Start opens the toy box on its lid: Resume, Options, Keys, I am stuck, Title screen, Quit, and a card with the slot, place, stars and last flag. Title screen and Quit ask once more. Options holds the settings the game already had, on four pages.
+- **New, the Stars side:** a room list with counts and each room's stars. A quick tap of Tab opens it; holding Tab is still the look at the current goal.
+- **New, five sides:** Paused, Gear, Weapons, Map, Stars, each in its own colour. Other scenes and cars show only the sides that work there. Online shows the lid only.
+- **Checked this session, editor not in Play:** compiles, 0 errors; stills of every side and options page, looked at one by one (`Logs/scene-check/menu`, from Shift Jam > Check > Pictures Of The Menu). Keys, pad, mouse, the turning, changing an option, the real map, cars, other scenes and online were not tried in play.
+- **HIS TEST:** Esc, then Q and E all the way round. Each option: does it change, and is it kept after a restart? Keys, then Esc back. I am stuck. Title screen: asked once, then the title loads. I opens gear. M opens the map, M again the full map, M a third time closes all. Tab tapped, Tab held. Esc in a car, and in the Raceway. Pad: Start, bumpers. Online: does the game go on behind the lid?
+- **OFF SWITCH:** `Resources/ToyBox` > Lid Is Pause (off = the old slabs you shoot at). **Placeholders for him to rewrite:** all words in the same file.
+- **Next, after his play:** new settings (music and sound apart, resolution, frame limit), then key changes.
+
 ## 26 Dec 2026, 12:10 — One in-game menu designed: the toy box (D-0612, branch `post-jam`). NOT built
 - **Designed:** mockup `docs/menu/2026-12-26-toy-box-menu-mockup.html`, design `docs/superpowers/specs/2026-12-26-toy-box-menu-design.md`. He approved the look and the three choices; the written design waits for his yes.
 - **Next, in order:** lid and options, Stars side, new Steam settings, key changes. Then the zone maps and the compass (own design, approved).

@@ -110,7 +110,11 @@ namespace ShiftJam
             if (_foldoutOpenedFrame == Time.frameCount) return;
             if (!HouseAtlasDiscovery.SoloSession || !HouseMapState.Owned || _input == null || back ||
                 (keys != null && keys.mKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame))
-            { LeaveFoldout(); return; }
+            {
+                if (LidIsPause && keys != null && keys.mKey.wasPressedThisFrame) _mapFromBox = false;   // M a third time: out of the map and the box
+                LeaveFoldout();
+                return;
+            }
             if (_dollhouseOpen)
             {
                 if (_dollhouse.Read(keys, Mouse.current, pad) != HouseDollhouseView.Ask.Travel) return;
@@ -256,7 +260,7 @@ namespace ShiftJam
         {
             if (!_foldoutOpen) return;
             HideFoldout();
-            if (_mapFromBox && IsOpen && _input != null) { _mapFromBox = false; UiAudio.Play(UiAudio.Kind.Back); OpenBox(ToyBoxView.Side.Map); return; }   // it was opened from the toy box (D-0576)
+            if (_mapFromBox && IsOpen && _input != null) { _mapFromBox = false; UiAudio.Play(UiAudio.Kind.Back); if (!OpenBox(ToyBoxView.Side.Map, false)) Resume(); return; }   // it was opened from the toy box (D-0576)
             _mapFromBox = false;
             if (_returnToGame) { Resume(); return; }
             UiAudio.Play(UiAudio.Kind.Back);

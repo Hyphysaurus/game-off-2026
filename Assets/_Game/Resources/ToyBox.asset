@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a4974597734d864db0c6efa00730b3d, type: 3}
   m_Name: ToyBox
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ToyBoxSettings
+  lidIsPause: 1
   on: 1
   keepInSave: 1
   spareMagazines: 2
@@ -183,12 +184,139 @@ MonoBehaviour:
   pixel: {fileID: 2100000, guid: 4907d879c891dc646ad1cb64a2d9f54e, type: 2}
   turnSeconds: 0.5
   turnJumps: 9
+  tabTap: 0.25
+  looks:
+  - wall: {r: 0.72156864, g: 0.39215687, b: 0.18431373, a: 1}
+    seam: {r: 0.56078434, g: 0.28235295, b: 0.1254902, a: 1}
+    rim: {r: 1, g: 0.9137255, b: 0.76862746, a: 1}
+    tint: {r: 1, g: 0.60784316, b: 0.2901961, a: 1}
+  - wall: {r: 0.05882353, g: 0.32156864, b: 0.4, a: 1}
+    seam: {r: 0.05882353, g: 0.32156864, b: 0.4, a: 1}
+    rim: {r: 0.4509804, g: 0.94509804, b: 1, a: 1}
+    tint: {r: 0.4509804, g: 0.94509804, b: 1, a: 1}
+  - wall: {r: 0.5411765, g: 0.13333334, b: 0.2784314, a: 1}
+    seam: {r: 0.5411765, g: 0.13333334, b: 0.2784314, a: 1}
+    rim: {r: 1, g: 0.44705883, b: 0.8, a: 1}
+    tint: {r: 1, g: 0.44705883, b: 0.8, a: 1}
+  - wall: {r: 1, g: 0.9137255, b: 0.76862746, a: 1}
+    seam: {r: 1, g: 0.9137255, b: 0.76862746, a: 1}
+    rim: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
+    tint: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
+  - wall: {r: 0.09019608, g: 0.20784314, b: 0.47843137, a: 1}
+    seam: {r: 0.09019608, g: 0.20784314, b: 0.47843137, a: 1}
+    rim: {r: 0.7882353, g: 0.5411765, b: 1, a: 1}
+    tint: {r: 0.7882353, g: 0.5411765, b: 1, a: 1}
+  lid:
+  - what: 0
+    title: RESUME
+    words: Close the lid and go on.
+    sure: 
+  - what: 1
+    title: OPTIONS
+    words: Sound, picture, controls and comfort.
+    sure: 
+  - what: 2
+    title: KEYS
+    words: Every key and button, on one page.
+    sure: 
+  - what: 3
+    title: I AM STUCK
+    words: Back to your last checkpoint. You keep everything.
+    sure: 
+  - what: 4
+    title: TITLE SCREEN
+    words: Back to the title. You carry on from your last flag.
+    sure: You carry on from your last flag. Stars and finds are kept.
+  - what: 5
+    title: QUIT
+    words: Closes the game. You carry on from your last flag.
+    sure: You carry on from your last flag. Stars and finds are kept.
+  options:
+  - title: SOUND
+    rows:
+    - what: 0
+      title: EVERYTHING
+      words: All sound together.
+      values: []
+  - title: PICTURE
+    rows:
+    - what: 1
+      title: WINDOW
+      words: Fill the screen, or a window you can move.
+      values:
+      - WINDOWED
+      - FULL SCREEN
+    - what: 2
+      title: GRAPHICS
+      words: 'Low runs faster: softer shadows, no extra glow.'
+      values:
+      - LOW
+      - HIGH
+  - title: CONTROLS
+    rows:
+    - what: 3
+      title: LOOK SPEED
+      words: Mouse and stick.
+      values: []
+    - what: 4
+      title: INVERT UP AND DOWN
+      words: Pull back to look up.
+      values:
+      - OFF
+      - ON
+    - what: 5
+      title: DARTS
+      words: Foam darts fly and drop. Instant ones hit at once.
+      values:
+      - INSTANT
+      - FOAM
+  - title: COMFORT
+    rows:
+    - what: 6
+      title: GOLD OUTLINES
+      words: The edge round what you can use.
+      values:
+      - THIN
+      - THICK
+    - what: 7
+      title: BODY
+      words: Who you are. It changes the next time a place loads.
+      values: []
+    - what: 8
+      title: CREDITS
+      words: Everybody whose work is in here.
+      values: []
+  optionsTitle: OPTIONS
+  nextPage: ANOTHER PAGE
+  backToLid: BACK TO THE LID
+  choose: CHOOSE
+  yes: YES
+  change: CHANGE
+  show: SHOW
+  builtOnly: ' (Only in the built game.)'
+  stuckCar: Get out of the car first.
+  stuckNot: Not just now.
+  leaveParty: LEAVE PARTY
+  leavePartyWords: Leave the others and go back to the title.
+  leavePartySure: The others play on without you.
+  slot: SLOT {0}
+  slotNow: '{0}, {1}'
+  asToy: as a toy
+  asKid: life size
+  inParty: PLAYING TOGETHER
+  inPartyWords: The game goes on while this is open.
+  slotStars: '{0} / {1} stars'
+  slotSaved: 'Last flag: {0}'
+  slotEmpty: No flag reached yet.
   sides:
+  - PAUSED
   - GEAR
   - WEAPONS
-  - HOUSE MAP
-  - STICKERS
+  - MAP
+  - STARS
   unknown: ???
+  putInSlot: PUT IN THE SLOT
+  inSlot: IN SLOT
   putInHand: PUT IN HAND
   putAway: PUT AWAY
   lookCloser: LOOK CLOSER
@@ -226,3 +354,7 @@ MonoBehaviour:
   starOut: Still out there.
   starHidden: You have not been there yet.
   starsAll: '{0} of {1} gold stars'
+  starsHere: '{0} of {1} found here.'
+  itsStars: ITS STARS
+  backToRooms: THE ROOMS
+  more: MORE

@@ -79,7 +79,7 @@ namespace ShiftJam
                 Mesh mesh = part.mesh;
                 if (part.skin != null)
                 {
-                    part.skin.BakeMesh(part.baked);
+                    part.skin.BakeMesh(part.baked, true);   // with its scale taken out: the matrix below puts it on, once
                     mesh = part.baked;
                 }
                 if (mesh == null) continue;

@@ -1,6 +1,11 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 11:33 — His play of `77240b7` (13:47 in Greybox, 0 errors), one note
+- **Fixed:** "why does the chicken mesh end up so massive here?" The gold outline put an animal's scale on twice (`InteractionOutline`): the hen's was drawn 654 tall, she is 17. The cat had it too. Measured in the editor before and after the change to the bake; not looked at in play.
+- **His next wish:** "we need to begin designing a proper in game menu". Being talked over, nothing decided.
+- **Seen in the play log:** the plane crumpled after its flights and said so. Shift was refused 5 times for want of a charge, 3 of them up in the tree house within half a minute. About 37 frames a second on average in the editor, 20 in the garden when he took the note.
+
 ## 26 Dec 2026, 10:49 — An item slot, and paper planes that wear out (D-0610, D-0611, branch `post-jam`). Committed locally, NOT pushed
 - **New, item slot:** a square right of the weapons shows the parachute or the hook, its key, and cyan while in use. Only what is in it answers its key. **B** swaps, in the air too (pad: hold D-pad down; a tap still drops a weapon). The toy box's gear wall swaps too. A hook just found goes straight in. The other one's key shakes the slot and says so.
 - **New, paper planes:** three flights, then the plane crumples. Gold pips beside the slot count them. The four places a plane lay are paper stacks now and give a fresh one as often as wanted. A flight under 0.6 s is not counted, nor one ended by a menu, a car or a respawn. Old saves with a plane start with a full one. The Workshop's plane never wears out.

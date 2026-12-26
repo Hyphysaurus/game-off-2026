@@ -18,8 +18,9 @@ namespace ShiftJam
     public sealed class Glider : MonoBehaviour
     {
         // Placeholder wording (his to change).
-        public const string TakeHint = "<b>Jump</b> in the air to glide (Space / A). The parachute is on <b>X</b> (pad: B). A paper plane holds a toy, not a kid.";
+        public const string TakeHint = "<b>Jump</b> in the air to glide (Space / A). Three flights, then the paper is worn out.";
         private const string PaperPlaneKey = "item:paper-plane";   // cleared along with the slot's other finds (SaveGame.Clear)
+        private const string UsedKey = "item:paper-plane-used:";   // and how many of its flights are gone (D-0611)
         private const int NoSlot = -1;
 
         private GlideSettings _settings;             // the paper plane's
@@ -42,7 +43,19 @@ namespace ShiftJam
 
         /// <summary>The player can use a glider: their slot's plane, a local grant, or the Workshop loan.</summary>
         public bool Owned => _free || (_localOwnership ?? (_slotOwned && UsesSaveSlot));
-        private bool UsesSaveSlot => Application.isPlaying && !_free && !_partyPlayer && !NetSession.InParty && PartyJoin.Current == null;
+        internal bool UsesSaveSlot => Application.isPlaying && !_free && !_partyPlayer && !NetSession.InParty && PartyJoin.Current == null;
+        /// <summary>Flights in a fresh plane (D-0611); 0 = it is never worn out.</summary>
+        public int Flights => _free || _settings == null ? 0 : _settings.flights;
+        /// <summary>Flights this one still has (0 when there is none, or it is never worn out).</summary>
+        public int FlightsLeft => Owned && Flights > 0 ? Mathf.Clamp(_left, 1, Flights) : 0;
+        /// <summary>A paper stack has something for this player: no plane yet, or a used one.</summary>
+        public bool WantsPaper => !Owned || (Flights > 0 && FlightsLeft < Flights);
+        private int _left;
+        private ItemSlot _slot;
+        /// <summary>The parachute is in the item slot, so its button opens it (D-0610).</summary>
+        public bool ChuteReady => _chute != null && (_slot == null || _slot.Wears(ItemSlot.Item.Parachute));
+        /// <summary>What Jump in the air opens: the plane, without one the parachute if it is in the slot, or nothing.</summary>
+        private GlideSettings OnJump => Owned ? _settings : ChuteReady ? _chute : null;
         /// <summary>True while the plane, or the parachute, is open.</summary>
         public bool Gliding { get; private set; }
         /// <summary>It is the parachute that is open (D-0571).</summary>
@@ -52,11 +65,11 @@ namespace ShiftJam
         /// <summary>The toy has a parachute: X in the air, pad B, with the plane or without it (D-0579).</summary>
         public bool HasParachute => _chute != null;
         /// <summary>X would open the parachute right now.</summary>
-        public bool CanPull => !Gliding && _chute != null && CanOpen(_chute);
+        public bool CanPull => !Gliding && ChuteReady && CanOpen(_chute);
         /// <summary>No plane yet: Jump in the air pulls the parachute too.</summary>
-        public bool OpensParachute => !Owned && _chute != null;
+        public bool OpensParachute => !Owned && ChuteReady;
         /// <summary>A press would open something right now.</summary>
-        public bool CanSave => !Gliding && (CanOpen(_chute) || (Owned && CanOpen(_settings)));
+        public bool CanSave => !Gliding && ((ChuteReady && CanOpen(_chute)) || (Owned && CanOpen(_settings)));
         /// <summary>The camera's pull-back share while gliding.</summary>
         public float PullBack => _settings != null ? _settings.cameraPullBack : 0f;
         /// <summary>Degrees the camera widens its view by now: more with speed, most in a dive (GlideJuice; 0 = none).</summary>
@@ -75,7 +88,7 @@ namespace ShiftJam
             _settings = GlideSettings.Load();
             _chute = GlideSettings.LoadParachute();
             _motor = GetComponent<PlayerMotor>();
-            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation);
+            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _slot);
             string sceneName = gameObject.scene.name;
             _free = sceneName == TitleMenu.WorkshopScene;   // his sandbox: yours from the start
             _partyPlayer = sceneName == NetSession.PartyScene || GetComponentInParent<NetPlayer>() != null;
@@ -105,13 +118,17 @@ namespace ShiftJam
             ReleaseModel();
         }
 
-        private void Start() => TryGetComponent(out _ropeBody);   // the RopeRider adds it in its Awake
+        private void Start() { TryGetComponent(out _ropeBody); TryGetComponent(out _slot); }   // the RopeRider adds the first in its Awake
 
         /// <summary>The paper plane is taken: record a solo pickup in the active slot and show how to fly it.</summary>
         public void Give()
         {
-            if (Owned) return;
+            if (!WantsPaper) return;
+            bool refill = Owned;
+            _left = Flights;
+            if (refill) { SaveFlights(); PlayCue(_settings.fresh); return; }   // a fresh sheet for a used one: the HUD's pips say it
             SetOwned(true);
+            SaveFlights();
             if (UsesSaveSlot) SaveGame.MarkSeen(SaveGame.Slot, PaperPlaneKey);
             PlayCue(_settings != null ? _settings.open : default);
             if (TryGetComponent(out ShiftCharge charge)) charge.ShowHint(TakeHint, ToastKind.Got, "Got a paper plane!");
@@ -134,22 +151,55 @@ namespace ShiftJam
             if (!force && _restoredSlot == slot && _slotOwned == owned) return;
             _restoredSlot = slot;
             _slotOwned = owned;
+            _left = Flights;
+            for (int used = 1; used < Flights; used++) if (SaveGame.Seen(slot, UsedKey + used)) _left = Flights - used;   // an old save has none of these: a full plane
             SetLocalOwnership(null);
         }
 
         private void SetLocalOwnership(bool? owned)
         {
             _localOwnership = owned;
+            if (Owned && _left <= 0) _left = Flights;
             if (!Owned && !Chuting) Fold("stopped", false, true);
         }
 
         /// <summary>The motor asks on a Jump press in the air (past the coyote time) and on every press while gliding.
         /// True: the press was the glider's (it opened or folded) and is no jump.</summary>
-        private bool OnAirJump() => Pull(Owned ? _settings : _chute);
+        private bool OnAirJump() => Pull(OnJump);
 
         /// <summary>X in the air, pad B: the parachute (D-0579, his "the parachute and paper airplane buttons conflict with each other": both
         /// were on Jump, so with the plane found the parachute was out of reach). False: the press is what it is on the ground.</summary>
-        private bool OnAirDrop() => _chute != null && !_motor.Grounded && Pull(_chute);
+        private bool OnAirDrop()
+        {
+            if (_chute == null || _motor.Grounded) return false;
+            if (ChuteReady) return Pull(_chute);
+            if (!CanOpen(_chute)) return Gliding;
+            _slot.Missed(ItemSlot.Item.Parachute);   // it is in the bag: the slot says which key gets it (D-0610)
+            return true;
+        }
+
+        /// <summary>A flight is over: one less in the plane, and after the last one it crumples (D-0611).</summary>
+        private void Spend()
+        {
+            if (Flights <= 0 || !Owned || Time.time - OpenedTime < _settings.countsAfter) return;
+            _left = FlightsLeft - 1;
+            if (_left > 0) { SaveFlights(); return; }
+            SetLocalOwnership(false);
+            SaveFlights();
+            if (UsesSaveSlot) SaveGame.Forget(SaveGame.Slot, PaperPlaneKey);
+            PlayCue(_settings.crumple);
+            float scale = Mathf.Max(1e-4f, _motor.Scale);
+            PaperBits.Crumple(transform.position + Vector3.up * (0.3f * scale) - transform.forward * (0.6f * scale), _motor.Velocity, 0.8f * scale, _settings.ballLook);
+            if (TryGetComponent(out ShiftCharge charge) && charge.HasHud) Toasts.ShowFor(this, _settings.crumpledWords);
+        }
+
+        private void SaveFlights()
+        {
+            if (!UsesSaveSlot) return;
+            int now = Flights - _left;   // kept apart: each change to the save is heard here too
+            for (int used = 1; used < Flights; used++) if (used != now) SaveGame.Forget(SaveGame.Slot, UsedKey + used);
+            if (now > 0 && now < Flights) SaveGame.MarkSeen(SaveGame.Slot, UsedKey + now);
+        }
 
         /// <summary>One button, one thing: it opens it, lets go of it, and changes over from the other one in the air.</summary>
         private bool Pull(GlideSettings which)
@@ -168,7 +218,7 @@ namespace ShiftJam
 
         /// <summary>The deploy cue is for actual freefall in the sprint-gap shaft, not every aerial hop.</summary>
         internal bool CanShowDeployPrompt => isActiveAndEnabled && !Gliding && _motor.InAssistedStairwayDrop
-            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(Owned ? _settings : _chute);
+            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(OnJump);
 
         private bool CanOpen(GlideSettings opens)
         {
@@ -262,6 +312,7 @@ namespace ShiftJam
             if (!silent && _worn != null) PlayCue(_worn.fold);
             if (_juice != null) _juice.Folded(rider);
             GameEvents.RaiseGlideChanged(this, false);
+            if (!chute && why != "stopped") Spend();   // not when a menu, a car or a respawn ended it
         }
 
         private void OnLanded(float speed) { if (Gliding) Fold("landed", false, false); }

@@ -1,6 +1,14 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 10:49 — An item slot, and paper planes that wear out (D-0610, D-0611, branch `post-jam`). Committed locally, NOT pushed
+- **New, item slot:** a square right of the weapons shows the parachute or the hook, its key, and cyan while in use. Only what is in it answers its key. **B** swaps, in the air too (pad: hold D-pad down; a tap still drops a weapon). The toy box's gear wall swaps too. A hook just found goes straight in. The other one's key shakes the slot and says so.
+- **New, paper planes:** three flights, then the plane crumples. Gold pips beside the slot count them. The four places a plane lay are paper stacks now and give a fresh one as often as wanted. A flight under 0.6 s is not counted, nor one ended by a menu, a car or a respawn. Old saves with a plane start with a full one. The Workshop's plane never wears out.
+- **For him to place:** `Prefabs/Pieces/Traversal/PaperStack`, wherever a route needs a plane.
+- **Checked this session, editor not in Play:** compiles; stills of the slots, a stack and the crumpled ball (`Logs/scene-check/item-slot.png`, `paper-stack.png`). Swapping, the save, the pad's hold and the crumple were not tried in play.
+- **HIS TEST:** old save with the hook: parachute is in the slot, press B, hook something, B in the air, parachute. Press Q with the parachute in. Glide four times: gone after the third? Take a fresh one with one flight used. Leave and come back: same item, same flights. Pad: tap and hold D-pad down.
+- **OFF SWITCHES:** `Resources/ItemSlot` > Must Equip; `Resources/Glide` > Flights 0. **Placeholders for him to rewrite:** the words in both.
+
 ## 26 Dec 2026, 10:34 — Signs share one look; neighbours talk on the speech card (D-0609, branch `post-jam`). Committed locally, NOT pushed
 - **New:** 26 signs restyled (cream on purple, gold first line). The star gates' front and back words no longer show through each other. The race gates' numbers are no longer pulled wide. The "!" over a head is pixels now. Neighbours' names stand on the speech card.
 - **Checked this session, editor not in Play:** compiles; stills before and after (`Logs/scene-check/signs-*.png`). The speech card and the "!" were not watched in play.

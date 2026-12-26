@@ -53,6 +53,8 @@ namespace ShiftJam
             charge.Init(settings);
             // His yellow bolts mark the end of a shift that no core started (D-0062): they ride along the same way.
             if (!TryGetComponent(out ShiftEndBolts _)) gameObject.AddComponent<ShiftEndBolts>();
+            // The item slot (D-0610): before the parachute and the hook, which ask it.
+            if (GetComponent<PlayerMotor>() != null && GetComponent<ItemSlot>() == null) gameObject.AddComponent<ItemSlot>();
             // So does the paper-plane glider (D-0095), on a player that has a motor to fly.
             if (GetComponent<PlayerMotor>() != null && GetComponent<Glider>() == null) gameObject.AddComponent<Glider>();   // plain form for Fast Script Reload
             // And the toy's moments round shifting (D-0251): the first shift's line, the shrink-in-the-air warning.

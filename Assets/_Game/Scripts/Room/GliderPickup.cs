@@ -2,7 +2,8 @@ using UnityEngine;
 
 namespace ShiftJam
 {
-    /// <summary>A folded paper plane. The desk, bed and sill use Interact; the sprint-gap approach gives it on contact.</summary>
+    /// <summary>A folded paper plane on a small stack of paper (D-0611): it gives a plane, or a fresh one for a used one, as often as
+    /// wanted. The desk, bed and sill use Interact; the sprint-gap approach gives it on contact.</summary>
     public sealed class GliderPickup : MonoBehaviour, IInteractable
     {
         private const string ApproachName = "Paper plane - sprint approach";
@@ -12,14 +13,19 @@ namespace ShiftJam
         private const float PlayerLookupSeconds = 1f;
 
         [SerializeField, Tooltip("Shown next to Interact on optional pickups.")] private string prompt = "Take the paper plane";
-        [SerializeField, Tooltip("Hidden while the player has a glider.")] private GameObject display;
+        [SerializeField, Tooltip("The folded plane: hidden while the player has a fresh one. The sheets under it stay.")] private GameObject display;
 
         private Glider _player;
         private float _nextLook;
         private bool _collectOnContact;
         public bool CollectOnContact => _collectOnContact;
 
-        private void Start() => PickupCue.Attach(this, display != null ? display.transform : transform);
+        private void Start()
+        {
+            GlideSettings s = GlideSettings.Load();
+            if (display != null && s != null && s.flights > 0) PaperBits.Stack(transform, display.transform, s.sheetLook);
+            PickupCue.Attach(this, display != null ? display.transform : transform);
+        }
 
         /// <summary>Put the folded plane on the checkpoint floor, pointing at the gap. The separate full-height trigger
         /// covers the approach even if the player jumps over the model; it never changes the checkpoint or blocks a body.</summary>
@@ -68,7 +74,7 @@ namespace ShiftJam
         public string PromptFor(Interactor who)
         {
             if (_collectOnContact || who == null || !who.TryGetComponent(out Glider glider)) return null;
-            return glider.Owned ? null : prompt;
+            return glider.WantsPaper ? prompt : null;
         }
 
         /// <summary>Take a manual pickup using the same ownership path as the checkpoint grant.</summary>
@@ -85,12 +91,12 @@ namespace ShiftJam
         {
             if (!_collectOnContact || TitleMenu.IsOpen || PauseMenu.IsOpen || GameFlow.ShowingCard || Opening.Playing) return;
             Shifter player = PlayerTouch.Find(other, out _);
-            if (player != null && player.TryGetComponent(out Glider glider) && !glider.Owned) Collect(glider);
+            if (player != null && player.TryGetComponent(out Glider glider) && glider.WantsPaper && !glider.Gliding) Collect(glider);
         }
 
         private void Collect(Glider glider)
         {
-            if (glider.Owned) return;
+            if (!glider.WantsPaper) return;
             glider.Give();
             _player = glider;
             Show();
@@ -104,7 +110,7 @@ namespace ShiftJam
 
         private void Show()
         {
-            bool show = _player == null || !_player.Owned;
+            bool show = _player == null || _player.WantsPaper;
             if (display != null && display.activeSelf != show) display.SetActive(show);
         }
     }

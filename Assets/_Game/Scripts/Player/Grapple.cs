@@ -50,6 +50,7 @@ namespace ShiftJam
         private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves;
         private PlayerStance _stance; private PlayerAnimation _animation; private Glider _glider; private RopeRider _rope; private Carrier _carrier;
         private Carryable _pocketed;
+        private ItemSlot _slot;
         private bool _free, _partyPlayer, _slotOwned; private bool? _localOwnership; private int _restoredSlot = -1;
 
         private State _state;
@@ -93,6 +94,8 @@ namespace ShiftJam
 
         /// <summary>The player has one: their slot's, or a local grant (the console, a party, the Workshop's loan).</summary>
         public bool Owned => _s != null && (_free || (_localOwnership ?? (_slotOwned && UsesSaveSlot)));
+        /// <summary>It is in the item slot, so its button fires it (D-0610).</summary>
+        public bool Worn => Owned && (_slot == null || _slot.Wears(ItemSlot.Item.Hook));
         private bool UsesSaveSlot => Application.isPlaying && !_free && !_partyPlayer && !NetSession.InParty && PartyJoin.Current == null;
 
         private void Awake()
@@ -108,7 +111,7 @@ namespace ShiftJam
             if (_s != null && !_free && !_partyPlayer && !TryGetComponent(out HookHint _)) gameObject.AddComponent<HookHint>();
         }
 
-        private void Start() => TryGetComponent(out _glider);
+        private void Start() { TryGetComponent(out _glider); TryGetComponent(out _slot); }
 
         private void OnEnable()
         {
@@ -141,6 +144,7 @@ namespace ShiftJam
             if (_s == null || Owned) return;
             SetOwned(true);
             if (UsesSaveSlot) SaveGame.MarkSeen(SaveGame.Slot, SaveKey);
+            if (_slot != null && _slot.Settings.newHookGoesIn) _slot.Wear(ItemSlot.Item.Hook);
             if (TryGetComponent(out ShiftCharge charge)) charge.ShowHint(string.Format(_s.gotWords, KeyName), ToastKind.Got, _s.gotTitle);
         }
 
@@ -161,7 +165,12 @@ namespace ShiftJam
 
         // ---------- the presses ----------
 
-        private void OnFire() { if (Time.timeScale > 0f && Owned) _pressedAt = Time.time; }
+        private void OnFire()
+        {
+            if (Time.timeScale <= 0f || !Owned) return;
+            if (Worn) _pressedAt = Time.time;
+            else if (!_motor.Grounded && InTheAir && (_glider == null || !_glider.Gliding) && CanUse) _slot.Missed(ItemSlot.Item.Hook);
+        }
         private void OnJump() { if (Time.timeScale > 0f && (Riding || _state == State.Over || _carried)) _jump = true; }
         private void OnWarped(Vector3 at, Quaternion facing) { Stop(Moment.Dropped, Vector3.zero, false); PutAway(); }
         /// <summary>A hit that shoves it knocks it off the line, the way it was shoved.</summary>
@@ -170,7 +179,8 @@ namespace ShiftJam
 
         private bool Mine => Riding || _state == State.Over || _carried;   // the motor's pull is ours
         private bool InTheAir => Mine || (!_motor.Grounded && !_motor.HoldAt.HasValue && (!_motor.Pull.HasValue || (_rope != null && _rope.Riding)));
-        private bool Able => isActiveAndEnabled && Owned && _motor.isActiveAndEnabled && _cc.enabled && (_shifter == null || (_shifter.Size == ShiftSize.Toy && (!_shifter.Shifting || _shifter.Progress > 0.6f)))
+        private bool Able => Worn && CanUse;
+        private bool CanUse => isActiveAndEnabled && _motor.isActiveAndEnabled && _cc.enabled && (_shifter == null || (_shifter.Size == ShiftSize.Toy && (!_shifter.Shifting || _shifter.Progress > 0.6f)))
             && GameMode.OnFoot && !PauseMenu.IsOpen && !TitleMenu.IsOpen && !_motor.InFlat && (_moves == null || _moves.Free || _moves.Current == PlayerMoves.Move.Block) && !Grabbable.Holds(gameObject);
 
         // ---------- every frame ----------

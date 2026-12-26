@@ -22,6 +22,19 @@ MonoBehaviour:
   minOpenHeight: 3
   slowDown: 3.5
   openFallToForward: 0.35
+  flights: 3
+  countsAfter: 0.6
+  sheetLook: {fileID: 2100000, guid: e625b24fc210431428cee6301177ee9a, type: 2}
+  ballLook: {fileID: 2100000, guid: 8a31d96d6254c3c4dabfb206b79e579c, type: 2}
+  crumple:
+    clip: {fileID: 8300000, guid: b7289aa3f5674c84f8edfd3cde00e1c0, type: 3}
+    volume: 0.8
+    pitchSpread: 0.05
+  fresh:
+    clip: {fileID: 8300000, guid: 876a8d362916e024ba4397b29918fef5, type: 3}
+    volume: 0.6
+    pitchSpread: 0.05
+  crumpledWords: That plane is worn out. Any stack of paper has another.
   diveSpeed: 1.8
   diveSink: 3.2
   floatSpeed: 0.5

@@ -222,7 +222,7 @@ namespace ShiftJam
             // Between the hotbar's right edge and the status panel's left edge, as near the middle as it fits; over both
             // when the room between is too narrow for it.
             float screen = _canvasRt.rect.width, wide = Mathf.Max(main ? _panel.sizeDelta.x : 0f, held ? _heldPanel.sizeDelta.x : 0f);
-            float left = PixelKit.HotbarRight > 0f ? PixelKit.HotbarRight + Clear : PixelKit.Edge;
+            float left = PixelKit.LeftRight > 0f ? PixelKit.LeftRight + Clear : PixelKit.Edge;
             float right = screen - (PixelKit.StatusWide > 0f ? PixelKit.StatusWide + Clear : PixelKit.Edge);
             float x, y;
             if (right - left >= wide)
@@ -233,7 +233,7 @@ namespace ShiftJam
             else
             {
                 x = Mathf.Clamp(screen * 0.5f, PixelKit.Edge + wide * 0.5f, Mathf.Max(PixelKit.Edge + wide * 0.5f, screen - PixelKit.Edge - wide * 0.5f));
-                y = Mathf.Max(PixelKit.HotbarTop, PixelKit.StatusTop, PixelKit.Edge) + Clear;
+                y = Mathf.Max(PixelKit.LeftTop, PixelKit.StatusTop, PixelKit.Edge) + Clear;
             }
             if (held) { var low = new Vector2(Mathf.Round(x), Mathf.Round(y)); if (_heldPanel.anchoredPosition != low) _heldPanel.anchoredPosition = low; y += _heldPanel.sizeDelta.y + HeldGap; }   // the held line keeps its place; the prompt stands on it
             if (!main) { PixelKit.FooterTop = y - HeldGap; return; }

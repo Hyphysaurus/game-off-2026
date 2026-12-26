@@ -49,7 +49,7 @@ namespace ShiftJam
         public bool Available(Interactor viewer, Glider glider)
         {
             if (!isActiveAndEnabled || !Loose || viewer == null) return false;
-            return _plane != null ? glider != null && !glider.Owned : _light != null && _light.isActiveAndEnabled;
+            return _plane != null ? glider != null && glider.WantsPaper : _light != null && _light.isActiveAndEnabled;
         }
 
         public string Caption(Interactor viewer) => IsPlane

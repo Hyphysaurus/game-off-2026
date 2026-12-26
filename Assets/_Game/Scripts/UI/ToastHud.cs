@@ -421,7 +421,7 @@ namespace ShiftJam
             float wide = 0f;
             for (int i = 0; i < _cards.Count; i++) if (_cards[i].kind == ToastKind.Say) wide = Mathf.Max(wide, _cards[i].rt.sizeDelta.x);
             float screen = _root.rect.width, left = (screen - wide) * 0.5f, right = (screen + wide) * 0.5f;
-            if (PixelKit.HotbarRight > 0f && left < PixelKit.HotbarRight) b = Mathf.Max(b, PixelKit.HotbarTop + Gap);
+            if (PixelKit.LeftRight > 0f && left < PixelKit.LeftRight) b = Mathf.Max(b, PixelKit.LeftTop + Gap);
             if (PixelKit.StatusWide > 0f && right > screen - PixelKit.StatusWide) b = Mathf.Max(b, PixelKit.StatusTop + Gap);
             return Mathf.Round(b);
         }

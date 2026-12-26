@@ -109,7 +109,7 @@ MonoBehaviour:
     title: PARACHUTE
     key: X
     padKey: B
-    words: Opens in the air. The stick steers it.
+    words: Goes in your slot. Opens in the air, and the stick steers it.
     missing: It opens by itself the first time you fall far enough.
     clue: 'A washing label: "Property of the attic".'
     model: {fileID: 5192312847545650422, guid: 37b5197f8acd9b1468a67562642c888c, type: 3}
@@ -119,7 +119,8 @@ MonoBehaviour:
     title: PAPER PLANE
     key: JUMP
     padKey: A
-    words: Goes a lot further than the parachute. Change over in the air.
+    words: '{0} of {1} flights left. Goes a lot further than the parachute. Any stack
+      of paper gives a fresh one.'
     missing: 'Somebody folds them. One is on the bed, two are in the playroom: on
       the desk and on the window sill.'
     clue: It is folded from a letter. You can read the last line.
@@ -130,7 +131,7 @@ MonoBehaviour:
     title: GRAPPLING HOOK
     key: Q
     padKey: LB
-    words: 'In the air: up onto a ledge, or a swing from a wall.'
+    words: 'Goes in your slot. In the air: up onto a ledge, or a swing from a wall.'
     missing: The knights have one by their castle in the playroom, the pirates one
       in the attic, the sailors one on their pier in the garden.
     clue: 'Carved in the wood: "Two chests are treasure. One bites."'

@@ -121,12 +121,16 @@ namespace ShiftJam
         /// pixels: the key prompt footer keeps clear of both. Set by those HUDs when they change. FooterTop: the footer's top
         /// edge while it shows (0 hidden): the toy's speech card keeps above it (26 Nov).</summary>
         public static float HotbarRight, HotbarTop, StatusWide, StatusTop, FooterTop;
+        /// <summary>The same for the item slot beside the hotbar (D-0610), and how far the two reach together.</summary>
+        public static float ItemsRight, ItemsTop;
+        public static float LeftRight => Mathf.Max(HotbarRight, ItemsRight);
+        public static float LeftTop => Mathf.Max(HotbarTop, ItemsTop);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _loaded = null; _looked = false; _regular = _bold = null;
-            HotbarRight = HotbarTop = StatusWide = StatusTop = FooterTop = 0f;
+            HotbarRight = HotbarTop = StatusWide = StatusTop = FooterTop = ItemsRight = ItemsTop = 0f;
         }
 
         /// <summary>Resources/PixelKit, or null (the pixel look is off).</summary>

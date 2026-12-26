@@ -25,7 +25,7 @@ namespace ShiftJam
         private InputActionMap _extras;   // the actions made in code below: their own map, so pairing reaches them too
         private InputAction _move, _look, _jump, _sprint, _interact, _use, _drop, _previous, _next, _shift, _crouch, _aim, _dodge, _block;
         // Workshop extras the asset has no actions for: made here so this stays the only script that knows devices.
-        private InputAction _dropWeapon, _scroll, _rotate, _reload, _grenade, _grenadePad, _grenadePadHold, _light;
+        private InputAction _dropWeapon, _swapItem, _scroll, _rotate, _reload, _grenade, _grenadePad, _grenadePadHold, _light;
         private int _mouseReadFrame = -1;   // the frame the mouse's movement was last handed out in: once a frame
         private readonly InputAction[] _slots = new InputAction[4];   // 1 to 4: the inventory slots
         private Vector2 _stickLook;   // current right-stick value, -1..1
@@ -78,6 +78,8 @@ namespace ShiftJam
         public event Action Shift;
         /// <summary>Raised on Z (pad: D-pad down): drop the weapon in hand.</summary>
         public event Action DropWeapon;
+        /// <summary>Raised on B, and on the pad's D-pad down held: swap what is in the item slot (D-0610).</summary>
+        public event Action SwapItem;
         /// <summary>Raised on R, and on the pad's Y: reload the gun in hand. The bool is true when the press came from
         /// the button that is also Interact (the pad has no button to spare): the listener leaves it alone when there
         /// is something to use.</summary>
@@ -109,7 +111,11 @@ namespace ShiftJam
             _shift = _player.FindAction("Shift", true);
             _extras = new InputActionMap("Extras");
             _dropWeapon = _extras.AddAction("DropWeapon", InputActionType.Button, "<Keyboard>/z");
-            _dropWeapon.AddBinding("<Gamepad>/dpad/down");
+            string hold = PadHoldSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            _dropWeapon.AddBinding("<Gamepad>/dpad/down").WithInteraction("tap(duration=" + hold + ")");   // a tap drops, held it swaps the item (D-0610)
+            _swapItem = _extras.AddAction("SwapItem", InputActionType.Button, "<Keyboard>/b");
+            _swapItem.AddBinding("<Gamepad>/dpad/down").WithInteraction("hold(duration=" + hold + ")");
+            _swapItem.performed += _ => SwapItem?.Invoke();
             _scroll = _extras.AddAction("Scroll", InputActionType.Value, "<Mouse>/scroll/y");
             _rotate = _extras.AddAction("RotateHeld", InputActionType.Button, "<Keyboard>/r");
             _rotate.AddBinding("<Mouse>/rightButton");

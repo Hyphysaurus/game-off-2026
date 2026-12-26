@@ -59,6 +59,7 @@ namespace ShiftJam
         [Header("Words")]
         public string[] sides = { "GEAR", "WEAPONS", "HOUSE MAP", "STICKERS" };
         public string unknown = "???";
+        [Tooltip("The item slot (D-0610).")] public string putInSlot = "PUT IN THE SLOT", inSlot = "IN SLOT";
         public string putInHand = "PUT IN HAND", putAway = "PUT AWAY", lookCloser = "LOOK CLOSER", move = "MOVE", setDown = "SET DOWN", openMap = "OPEN THE MAP", turnBox = "TURN THE BOX", closeLid = "CLOSE THE LID",
             putBack = "PUT IT BACK", turnRound = "TURN IT ROUND", beBig = "BE LIFE SIZE", beToy = "BE A TOY", inHand = "IN HAND", bigOnly = "LIFE SIZE ONLY";
         [Tooltip("{0} x {1} = squares.")] public string squares = "{0} x {1} squares. ";

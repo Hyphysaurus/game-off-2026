@@ -157,11 +157,12 @@ namespace ShiftJam
             if (keys)
             {
                 bool held = false;
-                string key = _keys != null && _glider.HasParachute ? _keys.ChuteKey() : "";   // each its own button (D-0579)
+                string key = _keys != null && _glider.ChuteReady ? _keys.ChuteKey() : "";   // each its own button (D-0579)
                 if (key.Length > 0) words = key + "  " + UiPolishSettings.Load().chuteWords;
                 key = _keys != null && _glider.Owned ? _keys.JumpKey(out held) : "";
                 if (key.Length > 0) words += (words.Length > 0 ? "     " : "") + key + "  " + (held ? s.airborneAgain : UiPolishSettings.Load().planeWords);
-                if (_hook != null && _hook.Owned) words += (words.Length > 0 ? "     " : "") + Grapple.KeyName + "  " + _hook.Settings.hudWords;   // D-0572
+                if (_hook != null && _hook.Worn) words += (words.Length > 0 ? "     " : "") + Grapple.KeyName + "  " + _hook.Settings.hudWords;   // D-0572
+                if (_glider.HasParachute && !_glider.ChuteReady) words += (words.Length > 0 ? "     " : "") + ItemSlot.KeyName + "  " + ItemSlotSettings.Load().airborneSwap;   // D-0610
             }
             else if (_state == State.Saved && _glider != null && _glider.Gliding) words = (DrivingHud.UsingPad() ? "Stick" : "WASD") + "  " + s.airborneSteer;
             if (words != _shownKeys)

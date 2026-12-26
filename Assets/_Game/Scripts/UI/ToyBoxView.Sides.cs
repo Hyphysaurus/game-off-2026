@@ -105,7 +105,7 @@ namespace ShiftJam
                 h.Plate.color = picked ? Lit : found ? Deep : Dark;
                 h.Name.text = found ? h.Gear.title : _s.unknown; h.Name.color = found ? Cream : Soft;
                 h.Name.characterSpacing = 0f; float wide = h.Name.GetPreferredValues(h.Name.text).x; if (wide > PlateWide - 10f) h.Name.characterSpacing = -Mathf.Min(12f, (wide - PlateWide + 10f) / Mathf.Max(1, h.Name.text.Length) / 16f * 100f);
-                h.Key.text = found ? Key(h.Gear.key, h.Gear.padKey) : ""; h.Key.color = picked ? Cream : Gold;
+                h.Key.text = found ? Key(h.Gear.key, h.Gear.padKey) + (InSlot(h.Gear.kind) ? "  " + _s.inSlot : "") : ""; h.Key.color = picked ? Cream : Gold;
                 h.Look.enabled = GearModel(i) != null;
                 h.Look.color = found ? Color.white : new Color(0.13f, 0.05f, 0.22f, 1f);   // a dark shape: something goes here
             }
@@ -118,7 +118,8 @@ namespace ShiftJam
             string words = found ? g.words : g.missing;
             if (found && g.kind == ToyBoxSettings.GearKind.Charge && _player.TryGetComponent(out ShiftCharge charge)) words = With(words, charge.Charges, charge.Max);
             if (found && g.kind == ToyBoxSettings.GearKind.Grenades && _player.TryGetComponent(out GrenadeThrower thrower)) words = With(words, thrower.Carried, thrower.MostCarried);
-            string ok = !found ? "" : g.kind == ToyBoxSettings.GearKind.Flashlight ? (_bar.IsInHand(TorchSlot()) ? _s.putAway : _s.putInHand) : g.kind == ToyBoxSettings.GearKind.Map ? _s.openMap : "";
+            if (found && g.kind == ToyBoxSettings.GearKind.Plane && _player.TryGetComponent(out Glider paper)) words = paper.Flights > 0 ? With(words, paper.FlightsLeft, paper.Flights) : With(words, "all", "its");   // the Workshop's is never worn out
+            string ok = !found ? "" : Slotted(g.kind, out _) ? InSlot(g.kind) ? "" : _s.putInSlot : g.kind == ToyBoxSettings.GearKind.Flashlight ? (_bar.IsInHand(TorchSlot()) ? _s.putAway : _s.putInHand) : g.kind == ToyBoxSettings.GearKind.Map ? _s.openMap : "";
             Say(found ? g.title : _s.unknown, words, found && GearModel(_gearPick) != null, false, ok.Length > 0 ? Key("ENTER", "A") + "  " + ok + "   -   " : "");
         }
 
@@ -145,9 +146,22 @@ namespace ShiftJam
                     FillAll();
                     return Ask.Nothing;
                 case ToyBoxSettings.GearKind.Map: return Ask.Map;
-                default: LookAtGear(); return Ask.Nothing;
+                default:
+                    if (!Slotted(_gear[_gearPick].Gear.kind, out ItemSlot.Item item) || InSlot(_gear[_gearPick].Gear.kind)) { LookAtGear(); return Ask.Nothing; }
+                    UiAudio.Play(_player.TryGetComponent(out ItemSlot slot) && slot.Wear(item) ? UiAudio.Kind.Confirm : UiAudio.Kind.Denied);
+                    FillAll();
+                    return Ask.Nothing;
             }
         }
+
+        /// <summary>It is one of the things that go in the item slot (D-0610).</summary>
+        private bool Slotted(ToyBoxSettings.GearKind kind, out ItemSlot.Item item)
+        {
+            item = kind == ToyBoxSettings.GearKind.Hook ? ItemSlot.Item.Hook : ItemSlot.Item.Parachute;
+            return (kind == ToyBoxSettings.GearKind.Hook || kind == ToyBoxSettings.GearKind.Parachute) && ItemSlotSettings.Load().mustEquip;
+        }
+
+        private bool InSlot(ToyBoxSettings.GearKind kind) => Slotted(kind, out ItemSlot.Item item) && _player.TryGetComponent(out ItemSlot slot) && slot.Worn == item;
 
         private void LookAtGear()
         {

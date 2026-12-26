@@ -138,8 +138,9 @@ namespace ShiftJam
             Line(sb, Kb("Look"), "Look around", Pad("Look"));
             Line(sb, Kb("Jump"), "Jump (hold for higher)", Pad("Jump"));
             Line(sb, Kb("Jump") + " in the air, by a wall", "Wall kick: off the wall, away and up", Pad("Jump"));   // D-0350
-            Line(sb, Kb("Jump") + " in the air", "Glide on the paper plane, once you have it", Pad("Jump"));
-            Line(sb, Kb("Holster") + " in the air", "Parachute, as a toy: open it, let go of it", Pad("Holster"));   // D-0579
+            Line(sb, Kb("Jump") + " in the air", "Glide on the paper plane, while you have one", Pad("Jump"));
+            Line(sb, Kb("Holster") + " in the air", "Parachute, as a toy, when it is in your slot: open it, let go of it", Pad("Holster"));   // D-0579
+            Line(sb, "B", "Swap what is in your slot: parachute or grappling hook", "D-pad down (hold)");   // D-0610
             Line(sb, Kb("Sprint"), "Run", Pad("Sprint"));
             Line(sb, Kb("Interact"), "Use, pick up, get in, shift at a core", Pad("Interact"));
             Line(sb, Kb("Shift"), "Shift size with a charge (cores refill it); no growing in toy-sized places", Pad("Shift"));   // D-0366
@@ -149,7 +150,7 @@ namespace ShiftJam
             Line(sb, Kb("Crouch"), "Crouch (hold)", Pad("Crouch"));
             Line(sb, Kb("Dodge"), "Dodge roll", Pad("Dodge"));
             Line(sb, Kb("Block"), "Block (hold)", Pad("Block"));
-            Line(sb, Kb("Block") + " in the air", "Grappling hook, once you have it: onto a ledge, or a swing from a wall", Pad("Block"));   // D-0572
+            Line(sb, Kb("Block") + " in the air", "Grappling hook, when it is in your slot: onto a ledge, or a swing from a wall", Pad("Block"));   // D-0572
             Line(sb, Kb("Holster"), "Put down what you hold; holster or draw the weapon", Pad("Holster"));
             Line(sb, "V", "First person on / off");
             if (!NetSession.InParty) Line(sb, "I", "The toy box: gear, weapons, map, stickers", "View");   // D-0576

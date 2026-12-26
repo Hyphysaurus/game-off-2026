@@ -2,7 +2,7 @@
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
 ## 26 Dec 2026 — 169 finished placer scripts removed (D-0602, branch `post-jam`). Compiled, scene-checked and play-tested without a window, committed locally, NOT pushed
-- **Removed:** the scripts that put mini games, rooms and fix-ups into the scene. The things themselves stay. About 19,000 lines. List: `docs/retire-list.md` (groups 1 and 2).
+- **Removed:** the scripts that put mini games, rooms and fix-ups into the scene. The things themselves stay. 17,381 lines. List: `docs/retire-list.md` (groups 1 and 2).
 - **Kept on purpose:** the placers for the street, treehouse, high road, high finds and dragons (to retire after his playtest), and `SpringShoesLander` (the street placer uses it).
 - **To get one back:** `git log --diff-filter=D -- "Assets/_Game/Scripts/Debug/NameLander.cs"`, then restore it from the commit before.
 - Older entries and docs that name a removed menu item were true when written.

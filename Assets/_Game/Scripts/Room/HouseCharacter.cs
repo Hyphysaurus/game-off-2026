@@ -56,6 +56,11 @@ namespace ShiftJam
         [SerializeField, Tooltip("The words next to the E key while a player can talk to it. Placeholder wording.")]
         private string prompt = "Talk";
 
+        [SerializeField, Tooltip("A star's id. Once the player holds it, the lines below are said instead. Empty = the same lines always.")]
+        private string doneStar = "";
+        [SerializeField, Tooltip("What it says once the player holds that star. Placeholder wording.")]
+        private string[] doneLines = new string[0];
+
         [Header("Noticing players")]
         [SerializeField, Tooltip("How near a player must be for it to notice them and turn to them, in its own body's units (a character scaled up notices further). Measured to the edge of the player's body.")]
         private float noticeRange = 9f;
@@ -144,6 +149,11 @@ namespace ShiftJam
         /// <summary>The player it is turned to now, or null.</summary>
         public Transform Target => _target;
 
+        /// <summary>The way it faces when nobody has its attention (CharacterStroll turns it the way it walks).</summary>
+        public Quaternion Facing { set { _restRotation = value; _restSet = true; } }
+
+        private string[] Lines => doneLines != null && doneLines.Length > 0 && !string.IsNullOrEmpty(doneStar) && Objectives.HasStar(doneStar) ? doneLines : lines;
+
         private float Scale => Mathf.Abs(transform.lossyScale.y);
 
         private void Awake()
@@ -211,8 +221,9 @@ namespace ShiftJam
         {
             get
             {
-                if (lines == null) return false;
-                for (int i = 0; i < lines.Length; i++) if (!string.IsNullOrWhiteSpace(lines[i])) return true;
+                string[] said = Lines;
+                if (said == null) return false;
+                for (int i = 0; i < said.Length; i++) if (!string.IsNullOrWhiteSpace(said[i])) return true;
                 return false;
             }
         }
@@ -253,7 +264,7 @@ namespace ShiftJam
             }
             string own = NextLine();
             bool more = false;
-            for (int i = _nextLine; lines != null && i < lines.Length; i++) if (!string.IsNullOrWhiteSpace(lines[i])) { more = true; break; }
+            for (int i = _nextLine; Lines != null && i < Lines.Length; i++) if (!string.IsNullOrWhiteSpace(Lines[i])) { more = true; break; }
             if (!more) { _stepTurn = 0; _nextLine = 0; }   // its own lines came round: the step's again
             return own;
         }
@@ -276,12 +287,13 @@ namespace ShiftJam
         /// <summary>The next line that has words, moving on past it; null when there is none.</summary>
         private string NextLine()
         {
-            if (lines == null || lines.Length == 0) return null;
-            for (int tries = 0; tries < lines.Length; tries++)
+            string[] said = Lines;
+            if (said == null || said.Length == 0) return null;
+            for (int tries = 0; tries < said.Length; tries++)
             {
-                int i = ((_nextLine % lines.Length) + lines.Length) % lines.Length;
+                int i = ((_nextLine % said.Length) + said.Length) % said.Length;
                 _nextLine = i + 1;
-                if (!string.IsNullOrWhiteSpace(lines[i])) return lines[i];
+                if (!string.IsNullOrWhiteSpace(said[i])) return said[i];
             }
             return null;
         }

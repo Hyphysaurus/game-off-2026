@@ -41,6 +41,7 @@ namespace ShiftJam
         private const string GestureSources = "Assets/ithappy/Christmas_Pack_FREE/Animations/Other_Animations/";
         private const string WaveSource = GestureSources + "Santa_WaveHello.anim";
         private const string TalkSource = GestureSources + "Santa_TalkGestureActive.anim";
+        private const string WalkClipPath = "Assets/_Imports/ShiftJam/PlayerClips/Male/Walk_Forward.anim";
         private const string ClipCopies = "Assets/_Imports/ShiftJam/CharacterClips";
 
         // ---- the controller
@@ -108,7 +109,7 @@ namespace ShiftJam
         /// <summary>The clips the controller is made from; any may be null (missing), the controller leaves its state out.</summary>
         public struct Clips
         {
-            public AnimationClip idle, lookAround, wave, talk;
+            public AnimationClip idle, lookAround, wave, talk, walk;
         }
 
         // =====================================================================================
@@ -146,6 +147,7 @@ namespace ShiftJam
             var clips = new Clips
             {
                 idle = Existing(IdleClipPath, "idle"),
+                walk = Existing(WalkClipPath, "walk"),
                 lookAround = Existing(LookAroundClipPath, "look-round"),
                 wave = CopyGesture(WaveSource, "wave"),
                 talk = CopyGesture(TalkSource, "talking gesture"),
@@ -253,6 +255,18 @@ namespace ShiftJam
             {
                 float played = clips.talk.length > 0f ? Mathf.Min(1f, TalkSeconds / clips.talk.length) : 1f;
                 OneShot(c, sm, idle, HouseCharacter.TalkTrigger, clips.talk, 1f, played);
+            }
+
+            if (clips.walk != null)
+            {
+                c.AddParameter(CharacterStroll.WalkingBool, AnimatorControllerParameterType.Bool);
+                AnimatorState walk = State(sm, "Walk", clips.walk, 1f);
+                AnimatorStateTransition go = idle.AddTransition(walk);
+                Quick(go);
+                go.AddCondition(AnimatorConditionMode.If, 0f, CharacterStroll.WalkingBool);
+                AnimatorStateTransition stop = walk.AddTransition(idle);
+                Quick(stop);
+                stop.AddCondition(AnimatorConditionMode.IfNot, 0f, CharacterStroll.WalkingBool);
             }
 
             c.name = Path.GetFileNameWithoutExtension(ControllerPath);

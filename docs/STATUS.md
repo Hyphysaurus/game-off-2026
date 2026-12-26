@@ -1,6 +1,17 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 09:45 — Four neighbours stand on the street (D-0606, branch `post-jam`). Committed locally, NOT pushed
+- **Who:** Yard Seller (driveway of the yard sale), Lemonade Kid (by the stand), Private Plastic (toy soldier, near the dog), Bin Collector (by the lorry). All as tall as the toy player. Each walks between two or three spots, stops for a player who comes near, waves, talks on E, and says something else once the star by their place is won.
+- **Checked this session, editor not in Play:** compiles; scene check 0 missing scripts, 0 missing paths, 175 stars; the ways between their spots are clear; stills of all four. The walking itself was not watched.
+- **HIS TEST:** go to the Cul-de-sac flag, find each of the four, watch them walk, talk to them, win a star and talk again. Is toy size right, or too small to notice on a street this big?
+- **Placeholders for him to rewrite:** all four names and every line (on each character under `Street Neighbours` in `Scenes/House/Street`). The outfits are rolled, except two hats.
+- **NEXT:** more neighbours elsewhere if these feel alive; the Yard Seller hands over the street's map once maps exist.
+- **PAUSED: zone maps and compass (D-0605).** He approved the design; defaults: three nearest stars, strip always on. Done: the tool that finds where each star is (Shift Jam > Stars > Gather Star Places), 171 of 175. No place yet: `raceway`, `colour`, `lost-toy`, `street-race`. 48 stars lie in another zone's box than the one they are listed under: look at those before the maps use them (list in `Logs/scene-check/stars.txt`).
+
+## 26 Dec 2026, 09:13 — His play of D-0604 (`e15d0d3`): "these feel good, dragon riding feels fairly good too"
+- Said of the HIS TEST lists below (weapons, monsters, street). The play log shows 3:23 in `Greybox`, with 5 errors: Feel squash with no target in `GlideJuice` when the glide first opens (also in older logs). Not fixed yet.
+
 ## 26 Dec 2026 — `DarkMonster` is in five files (D-0604, branch `post-jam`). Compiled and play-tested without a window, committed locally, NOT pushed
 - **Files:** `DarkMonster.cs` (settings, setup, Update), `.Life`, `.Mind`, `.Hits`, `.Body`, all in `Scripts/Monsters/`. Code moved only. Still one class.
 - **HIS TEST:** the monsters under the bed: a light on them, being chased and bumped, hitting one until it pops, the room's wall switch.

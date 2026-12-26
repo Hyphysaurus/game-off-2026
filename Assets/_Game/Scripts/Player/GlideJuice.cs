@@ -90,7 +90,7 @@ namespace ShiftJam
             EnsureTrails();
             foreach (TrailRenderer t in _trails) if (t != null) t.Clear();
             EnsureFeel();
-            if (_openSquash != null && _rig != null && _s.openSquash > 0f)
+            if (_s.openSquash > 0f && Bind(_openFeel, _openSquash, _rig))   // the rig: its up is the world's, so the snap flattens and widens
             {
                 Shape(_openSquash, _s.openSquash, _s.openSquashSeconds);
                 _openFeel.PlayFeedbacks();
@@ -133,7 +133,7 @@ namespace ShiftJam
         {
             EnsureFeel();
             bool any = false;
-            if (squash > 0f && Bind(landedRider))
+            if (squash > 0f && Bind(_landFeel, _landSquash, landedRider))
             {
                 Shape(_landSquash, squash, _s.landSquashSeconds);
                 _landSquash.Active = true;
@@ -239,8 +239,6 @@ namespace ShiftJam
 
             _openFeel = NewPlayer(root, "Glide Open");
             _openSquash = NewSquash(_openFeel, "Plane Snap");
-            _openSquash.SquashAndStretchTarget = _rig;   // the rig: its up is the world's, so the snap flattens and widens
-            _openFeel.Initialization();
 
             _landFeel = NewPlayer(root, "Glide Land");
             _landSquash = NewSquash(_landFeel, "Rider Squash");
@@ -253,7 +251,7 @@ namespace ShiftJam
             _puffPlay.StopSystemOnReset = true;       // a second landing restarts it
             _puffPlay.StopSystemOnStopFeedback = false;
             _puffPlay.RandomParticleSystems = new List<ParticleSystem>();   // Feel reads the list on play; built from code it would be null
-            // Initialised when the rider is bound (Bind): the squash takes its target's true size then.
+            // Both are initialised when their target is bound (Bind): a squash takes its target's true size then.
         }
 
         private static MMF_Player NewPlayer(Transform parent, string name)
@@ -262,7 +260,7 @@ namespace ShiftJam
             go.transform.SetParent(parent, false);
             var p = go.AddComponent<MMF_Player>();
             p.InitializationMode = MMF_Player.InitializationModes.Script;   // initialised here, once its targets are set
-            p.RestoreInitialValuesOnDisable = true;   // parked mid-squash (a scene change, first person): the true size back
+            p.RestoreInitialValuesOnDisable = false;  // until Bind: with no target yet, Feel's restore throws
             return p;
         }
 
@@ -287,15 +285,17 @@ namespace ShiftJam
             squash.AnimateScaleDuration = Mathf.Max(0.05f, seconds);
         }
 
-        /// <summary>Points the landing squash at <paramref name="rider"/> (the first time, or a new body), and initialises the
-        /// landing player then, with the rider at its true size.</summary>
-        private bool Bind(Transform rider)
+        /// <summary>Points a squash at <paramref name="target"/> (the first time, or a new one), and initialises its player then,
+        /// with the target at its true size. False with nothing to squash.</summary>
+        private static bool Bind(MMF_Player feel, MMF_SquashAndStretch squash, Transform target)
         {
-            if (_landSquash == null) return false;
-            if (_landSquash.SquashAndStretchTarget == rider) return true;
-            if (_landFeel.IsPlaying) { _landFeel.StopFeedbacks(); _landFeel.RestoreInitialValues(); }
-            _landSquash.SquashAndStretchTarget = rider;
-            _landFeel.Initialization();
+            if (squash == null || target == null) return false;
+            if (squash.SquashAndStretchTarget == target) return true;
+            if (feel.IsPlaying) { feel.StopFeedbacks(); if (squash.SquashAndStretchTarget != null) feel.RestoreInitialValues(); }
+            squash.SquashAndStretchTarget = target;
+            squash.Active = true;   // an inactive one does not read its target's size
+            feel.Initialization();
+            feel.RestoreInitialValuesOnDisable = true;   // parked mid-squash (a scene change, first person): the true size back
             return true;
         }
 

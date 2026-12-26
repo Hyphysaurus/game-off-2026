@@ -1,6 +1,10 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026 — The glide error is fixed (`GlideJuice`, branch `post-jam`). Compiled, committed locally, NOT pushed
+- **Cause:** Feel's restore ran on a squash that had no target yet, and threw. **Also:** landing any jump before the first glide left the plane's snap open without a target for good, so it was skipped. Both squashes now get their target just before they play.
+- **HIS TEST:** jump and land once, then glide: the plane snaps open, and the play log shows no `MMF_SquashAndStretch` errors.
+
 ## 26 Dec 2026, 09:45 — Four neighbours stand on the street (D-0606, branch `post-jam`). Committed locally, NOT pushed
 - **Who:** Yard Seller (driveway of the yard sale), Lemonade Kid (by the stand), Private Plastic (toy soldier, near the dog), Bin Collector (by the lorry). All as tall as the toy player. Each walks between two or three spots, stops for a player who comes near, waves, talks on E, and says something else once the star by their place is won.
 - **Checked this session, editor not in Play:** compiles; scene check 0 missing scripts, 0 missing paths, 175 stars; the ways between their spots are clear; stills of all four. The walking itself was not watched.

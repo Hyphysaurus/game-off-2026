@@ -35,7 +35,7 @@ namespace ShiftJam
         }
 
         private Animator _animator; private IFooted _who; private FeetSettings _s; private Foot _left, _right;
-        private float _weight, _hips, _floorWas; private bool _set, _floorKnown;
+        private float _weight, _hips, _smooth, _climb, _floorWas; private bool _set, _floorKnown;
 
         /// <summary>For the editor's check: the seconds one Animator update stands for; 0 = the game's own time.</summary>
         internal static float CheckStep;
@@ -78,7 +78,7 @@ namespace ShiftJam
 
         private void Loose()
         {
-            _hips = 0f; _floorKnown = false;
+            _hips = 0f; _smooth = 0f; _climb = 0f; _floorKnown = false;
             Loose(_left); Loose(_right);
         }
 
@@ -97,7 +97,7 @@ namespace ShiftJam
             }
             _set = true;
             float floor = transform.position.y; bool stands = pace < _s.still;
-            StepUp(floor, size, pace, dt);
+            StepUp(floor, size, pace, stands, dt);
 
             Read(_left, floor, size); Read(_right, floor, size);
             Stand(stands, dt, size);
@@ -105,8 +105,8 @@ namespace ShiftJam
 
             // the hips go down with the lower foot; a foot with nothing under it has no say
             float low = _left.Found && _right.Found ? Mathf.Min(_left.Want, _right.Want) : _left.Found ? _left.Want : _right.Found ? _right.Want : 0f;
-            _hips = Ease(_hips, Mathf.Clamp(low, stands ? -_s.hipsSink : -_s.hipsSinkWalking, _s.hipsRise), _s.hipsFollow, dt);
-            _animator.bodyPosition += Vector3.up * (_hips * size * _weight);
+            _hips = Ease(_hips, Mathf.Clamp(low - _smooth, stands ? -_s.hipsSink : -_s.hipsSinkWalking, _s.hipsRise), _s.hipsFollow, dt);
+            _animator.bodyPosition += Vector3.up * ((_smooth + _hips) * size * _weight);
 
             Put(_left, size); Put(_right, size);
         }
@@ -119,12 +119,20 @@ namespace ShiftJam
 
         private static float Ease(float now, float to, float seconds, float dt) => Mathf.Lerp(now, to, 1f - Mathf.Exp(-dt / Mathf.Max(1e-3f, seconds)));
 
-        /// <summary>The capsule goes up and down a stair in one frame. The feet and the hips were on the ground before it, and ease from there.</summary>
-        private void StepUp(float floor, float size, float pace, float dt)
+        /// <summary>The capsule goes up and down a stair in one frame. The feet were on the ground before it, and ease from there. The hips go by
+        /// the way the stairs climb: a floor evened out in height and in speed, so on a long flight they neither jerk nor lag behind.</summary>
+        private void StepUp(float floor, float size, float pace, bool stands, float dt)
         {
             float rose = _floorKnown ? (floor - _floorWas) / size : 0f; _floorWas = floor; _floorKnown = true;
-            if (pace < _s.still || Mathf.Abs(rose) <= pace * dt * 1.3f + 0.02f || Mathf.Abs(rose) > _s.reachUp + _s.reachDown) return;
-            _hips = Mathf.Clamp(_hips - rose, -_s.hipsSinkWalking, _s.hipsSinkWalking); _left.Floor -= rose; _right.Floor -= rose;
+            if (Mathf.Abs(rose) > _s.reachUp + _s.reachDown) { _smooth = 0f; _climb = 0f; return; }   // put somewhere else
+            if (stands || _s.stairsEven <= 0f) { _smooth = Ease(_smooth, 0f, _s.hipsFollow, dt); _climb = 0f; }
+            else if (dt > 0f)
+            {
+                float keep = Mathf.Exp(-dt / _s.stairsEven), at = _smooth - rose + _climb * dt;   // where the evened floor would be, above the real one
+                _smooth = Mathf.Clamp(at * keep * keep, -_s.hipsSink, _s.hipsRise); _climb -= at * (1f - keep) * (1f - keep) / dt;
+            }
+            if (stands || Mathf.Abs(rose) <= pace * dt * 1.3f + 0.02f) return;
+            _left.Floor -= rose; _right.Floor -= rose;
         }
 
         /// <summary>Where the animation wants the foot.</summary>

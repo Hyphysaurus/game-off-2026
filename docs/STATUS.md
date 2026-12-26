@@ -1,6 +1,13 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 15:13 — The menu stays sharp in the 2D hallway (D-0615); stairs walked without the squat
+
+- **His notes 14:02 ("major text issues"):** he stood in the 2D hallway, whose Pixel Look also ran over the menu, its small pictures and the maps. `Flat/PixelLook` now gives it to the game's own view only.
+- **Stairs (D-0614):** the hips follow the way the flight climbs (`Resources/Feet` > Stairs Even), not each step. At full walk they move 0.10 in a frame at most (0.26 without the feet) and stand at 0.59 (0.63 on the flat).
+- Checked in a hidden editor run, not in Play: `CheckRun.FeetAndMenu` (both picture checks, editor closed). With the look on, the menu's picture does not change; the game's view does.
+- HIS TEST: the toy box in the 2D hallway; walk up and down the stairs.
+
 ## 26 Dec 2026, 13:06 — Feet on the ground, with Unity's own IK (D-0614)
 
 Player and street neighbours: each foot finds the ground, lies along a slope, and the hips sink so both reach. A standing foot stays put while the body turns, then takes a small step. Feet go back to the animation toward a sprint, and in the air, on ropes, riding, swimming and in first person.

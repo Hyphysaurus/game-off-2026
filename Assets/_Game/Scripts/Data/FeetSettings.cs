@@ -33,6 +33,7 @@ namespace ShiftJam
         public float hipsRise = 0.06f;
         [Tooltip("The same while it walks: less, or it goes up stairs in a squat. The back foot hangs a little instead.")] public float hipsSinkWalking = 0.14f;
         [Tooltip("Seconds the hips take to follow.")] public float hipsFollow = 0.09f;
+        [Tooltip("Seconds over which the jolts of stairs are evened out while it walks. 0: the hips go up with every stair.")] public float stairsEven = 0.12f;
 
         [Header("Standing")]
         [Tooltip("Own units a second: slower than this a body stands, and its feet stay where they are.")] public float still = 0.15f;

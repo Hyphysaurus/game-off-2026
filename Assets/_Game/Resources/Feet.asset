@@ -28,6 +28,7 @@ MonoBehaviour:
   hipsRise: 0.06
   hipsSinkWalking: 0.14
   hipsFollow: 0.09
+  stairsEven: 0.12
   still: 0.15
   stepsAt: 0.16
   turnsAt: 32

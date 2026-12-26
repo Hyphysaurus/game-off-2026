@@ -1,6 +1,10 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026 — `DarkMonster` is in five files (D-0604, branch `post-jam`). Compiled and play-tested without a window, committed locally, NOT pushed
+- **Files:** `DarkMonster.cs` (settings, setup, Update), `.Life`, `.Mind`, `.Hits`, `.Body`, all in `Scripts/Monsters/`. Code moved only. Still one class.
+- **HIS TEST:** the monsters under the bed: a light on them, being chased and bumped, hitting one until it pops, the room's wall switch.
+
 ## 26 Dec 2026 — `WeaponHolder` is in five files (D-0603, branch `post-jam`). Compiled and play-tested without a window, committed locally, NOT pushed
 - **Files:** `WeaponHolder.cs` (state, setup, trigger, Update), `.Carry`, `.Ammo`, `.Pose`, `.Puppet`, all in `Scripts/Combat/`. Code moved only; every line accounted for.
 - **It is still one class.** Giving aiming and posing classes of their own is the next step for it, after his playtest.

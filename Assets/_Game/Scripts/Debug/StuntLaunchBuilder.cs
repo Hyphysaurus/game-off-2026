@@ -67,7 +67,7 @@ namespace ShiftJam
             Transform pillowArt = cushion != null ? cushion.transform.Find("Pillow") : null;
             Transform carArt = car != null ? car.transform.Find("Body") : null;
             var keys = AssetDatabase.LoadAssetAtPath<InputActionAsset>(AssetsPath + "Input/InputSystem_Actions.inputactions");
-            var signMaterial = AssetDatabase.LoadAssetAtPath<Material>(AssetsPath + "Data/SignCard.mat");
+            var signMaterial = AssetDatabase.LoadAssetAtPath<Material>(SignLook.PlatePath);
             var signFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(AssetsPath + "Resources/HUD/Fredoka SDF.asset");
             if (cannonArt == null || cannonMuzzle == null || pillowArt == null || carArt == null || keys == null
                 || signMaterial == null || signFont == null)

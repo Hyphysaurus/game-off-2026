@@ -831,7 +831,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1026,7 +1026,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1221,7 +1221,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -42759,6 +42759,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 92171298}
     m_Modifications:
     - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -53830,7 +53834,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: aed33da145b5c8a4ebb64f80cad70571, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -63527,30 +63531,6 @@ Transform:
   - {fileID: 1930366041}
   m_Father: {fileID: 759486910}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &101236910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GaiaCore::Gaia.NoiseSettings
-  transformSettings:
-    translation: {x: 824.14087, y: -154.50845, z: 1075.4288}
-    scale: {x: 1.4746304, y: 1, z: 1.4746304}
-    rotation: {x: 0, y: 0, z: 0}
-    flipScaleX: 0
-    flipScaleY: 0
-    flipScaleZ: 0
-  domainSettings:
-    noiseTypeName: Perlin
-    fractalTypeName: Fbm
-    noiseTypeParams: 
-    fractalTypeParams: '{"warpOffsets":{"x":-434.1302490234375,"y":-156.00782775878907,"z":778.1393432617188,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.29899999499320986,"frequency":1.0,"persistence":0.5,"lacunarity":0.33000001311302187,"warpIterations":0.33000001311302187,"warpStrength":0.33000001311302187,"warpEnabled":true,"warpExpanded":true}'
 --- !u!1 &101293279
 GameObject:
   m_ObjectHideFlags: 0
@@ -77417,14 +77397,14 @@ MonoBehaviour:
   m_text: 10 STARS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
-  m_sharedMaterial: {fileID: 1514172458}
+  m_sharedMaterial: {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1514172458}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284076543
-  m_fontColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+    rgba: 4283222261
+  m_fontColor: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -77514,7 +77494,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1514172458}
+  - {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101061,7 +101041,7 @@ RectTransform:
   m_GameObject: {fileID: 150752361}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   m_LocalPosition: {x: 0, y: 0, z: 0.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23281546, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 215877836}
@@ -101093,8 +101073,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -101191,7 +101171,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133250,7 +133230,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -205392,7 +205372,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -225462,7 +225442,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -225657,7 +225637,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -225852,7 +225832,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -239962,6 +239942,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1408153942}
     m_Modifications:
     - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -248202,19 +248186,20 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'RACEWAY
+  m_text: '<color=#F5C84C>RACEWAY</color>
 
-    <b>E</b>  go in'
+    <color=#F5C84C><b>E</b></color>  go
+    in'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279901993
-  m_fontColor: {r: 0.16, g: 0.12, b: 0.1, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -248231,7 +248216,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10.05
+  m_fontSize: 10.35
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -248304,7 +248289,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -248388,14 +248373,14 @@ MonoBehaviour:
   m_text: 10 STARS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
-  m_sharedMaterial: {fileID: 1957972816}
+  m_sharedMaterial: {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1957972816}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284076543
-  m_fontColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+    rgba: 4283222261
+  m_fontColor: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -248485,7 +248470,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1957972816}
+  - {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -260826,6 +260811,30 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 374154665}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &374197239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GaiaCore::Gaia.NoiseSettings
+  transformSettings:
+    translation: {x: 824.14087, y: -154.50845, z: 1075.4288}
+    scale: {x: 1.4746304, y: 1, z: 1.4746304}
+    rotation: {x: 0, y: 0, z: 0}
+    flipScaleX: 0
+    flipScaleY: 0
+    flipScaleZ: 0
+  domainSettings:
+    noiseTypeName: Perlin
+    fractalTypeName: Fbm
+    noiseTypeParams: 
+    fractalTypeParams: '{"warpOffsets":{"x":-434.1302490234375,"y":-156.00782775878907,"z":778.1393432617188,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.29899999499320986,"frequency":1.0,"persistence":0.5,"lacunarity":0.33000001311302187,"warpIterations":0.33000001311302187,"warpStrength":0.33000001311302187,"warpEnabled":true,"warpExpanded":true}'
 --- !u!1 &374253584
 GameObject:
   m_ObjectHideFlags: 0
@@ -292640,6 +292649,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 52038040}
     m_Modifications:
+    - target: {fileID: 44600949826482312, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
     - target: {fileID: 94355193573426308, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.62
@@ -292697,21 +292710,57 @@ PrefabInstance:
       value: MathsBook
       objectReference: {fileID: 0}
     - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4283182630
+      value: 4281542950
       objectReference: {fileID: 0}
     - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4283182630
+      value: 4281542950
       objectReference: {fileID: 0}
     - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 8975621881423389101, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -293177,6 +293226,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1283877521}
     m_Modifications:
+    - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
     - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -320108,7 +320161,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -320357,7 +320410,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -320552,7 +320605,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -404365,7 +404418,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -404560,7 +404613,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -404755,7 +404808,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -479035,7 +479088,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -484279,7 +484332,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -564277,19 +564330,20 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'PAPER PLANE
+  m_text: '<color=#F5C84C>PAPER PLANE</color>
 
-    <b>E</b>  take it'
+    <color=#F5C84C><b>E</b></color> 
+    take it'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279901993
-  m_fontColor: {r: 0.16, g: 0.12, b: 0.1, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -564306,7 +564360,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 5.25
+  m_fontSize: 5.55
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -564379,7 +564433,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -590076,6 +590130,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 25311765830569583, guid: 74a3f827480a0174da1bbf1f8dbf822c, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
+    - target: {fileID: 25311765830569583, guid: 74a3f827480a0174da1bbf1f8dbf822c, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -609579,7 +609637,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 250
     m_zOffSet: 200
@@ -609774,7 +609832,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -616580,14 +616638,14 @@ MonoBehaviour:
   m_text: 6 STARS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
-  m_sharedMaterial: {fileID: 1806208965}
+  m_sharedMaterial: {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1806208965}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284076543
-  m_fontColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+    rgba: 4283222261
+  m_fontColor: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -616677,7 +616735,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1806208965}
+  - {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -720416,7 +720474,7 @@ RectTransform:
   m_GameObject: {fileID: 963684545}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23281552, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1576028194}
@@ -720448,8 +720506,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -720546,7 +720604,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -729890,26 +729948,27 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<b>RACEWAY</b>
+  m_text: '<color=#F5C84C><b>RACEWAY</b></color>
 
     <size=75%>Shift to toy size
 
-    E / Interact: enter
-    a car
+    E
+    / Interact: enter a car
 
     R / LB: race the rivals
 
-    Hold R / LB: recover during a race</size>'
+    Hold R / LB: recover
+    during a race</size>'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4285586431
-  m_fontColor: {r: 1, g: 0.86, b: 0.44, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -729999,7 +730058,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -742383,7 +742442,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -742578,7 +742637,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -742773,7 +742832,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -796274,7 +796333,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -801149,7 +801208,7 @@ RectTransform:
   m_GameObject: {fileID: 1080048548}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   m_LocalPosition: {x: 0, y: 0, z: 0.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23281552, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1576028194}
@@ -801181,8 +801240,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -801279,7 +801338,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -805802,7 +805861,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -805997,7 +806056,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -806192,7 +806251,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -808480,7 +808539,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -808747,7 +808806,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -809014,7 +809073,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -809281,7 +809340,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -809548,7 +809607,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -809815,7 +809874,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -810082,7 +810141,7 @@ MonoBehaviour:
       m_imageMaskLocation: 1
       m_strength: 1
       m_seaLevel: 0
-      m_maxWorldHeight: 1478.5504
+      m_maxWorldHeight: 1486.3638
       m_minWorldHeight: 9.98703
       m_xOffSet: 0
       m_zOffSet: 0
@@ -810337,7 +810396,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -810532,7 +810591,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -810727,7 +810786,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -846916,7 +846975,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -862200,6 +862259,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1755806758}
     m_Modifications:
+    - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
     - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -884369,7 +884432,7 @@ MonoBehaviour:
       m_warpIterations: 0.33
       m_warpStrength: 0.33
       m_warpOffset: {x: -434.13025, y: -156.00783, z: 778.13934, w: 0}
-    m_noiseSettings: {fileID: 101236910}
+    m_noiseSettings: {fileID: 374197239}
     m_noiseToolSettings:
       worldHeightRemap: {x: 0, y: 0}
       coordSpace: 0
@@ -922453,7 +922516,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 82932628f617d3b4086e982319390979, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -924053,6 +924116,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1636169829}
     m_Modifications:
+    - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
     - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -952871,7 +952938,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -953066,7 +953133,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -953261,7 +953328,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -953474,7 +953541,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1021914,7 +1021981,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: aed33da145b5c8a4ebb64f80cad70571, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1026519,6 +1026586,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 97763897}
     m_Modifications:
+    - target: {fileID: 44600949826482312, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
     - target: {fileID: 94355193573426308, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 249
@@ -1026564,21 +1026635,57 @@ PrefabInstance:
       value: Maths book
       objectReference: {fileID: 0}
     - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4283182630
+      value: 4281542950
       objectReference: {fileID: 0}
     - target: {fileID: 6965749736264665666, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+    - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4283182630
+      value: 4281542950
       objectReference: {fileID: 0}
     - target: {fileID: 8291571023045036441, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 8975621881423389101, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1076679,14 +1076786,14 @@ MonoBehaviour:
   m_text: 10 STARS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
-  m_sharedMaterial: {fileID: 2115259360}
+  m_sharedMaterial: {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 2115259360}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284076543
-  m_fontColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+    rgba: 4283222261
+  m_fontColor: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1076776,7 +1076883,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2115259360}
+  - {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1087946,22 +1088053,23 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<b>ARMORY</b>
+  m_text: '<color=#F5C84C><b>ARMORY</b></color>
 
-    <b>E</b> take a weapon   <b>Z</b> drop it
+    <color=#F5C84C><b>E</b></color>
+    take a weapon   <color=#F5C84C><b>Z</b></color> drop it
 
-    The
-    crate refills darts and grenades'
+    The crate refills
+    darts and grenades'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279901993
-  m_fontColor: {r: 0.16, g: 0.12, b: 0.1, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1087978,7 +1088086,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 7.4
+  m_fontSize: 7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1088051,7 +1088159,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1120918,7 +1121026,7 @@ RectTransform:
   m_GameObject: {fileID: 1474066347}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23281549, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 803123556}
@@ -1120950,8 +1121058,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 2
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1121048,7 +1121156,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1122999,7 +1123107,7 @@ RectTransform:
   m_GameObject: {fileID: 1476196848}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   m_LocalPosition: {x: 0, y: 0, z: 0.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23281549, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 803123556}
@@ -1123031,8 +1123139,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 2
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1123129,7 +1123237,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1138712,14 +1138820,14 @@ MonoBehaviour:
   m_text: 6 STARS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
-  m_sharedMaterial: {fileID: 257459329}
+  m_sharedMaterial: {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 257459329}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284076543
-  m_fontColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+    rgba: 4283222261
+  m_fontColor: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1138809,7 +1138917,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 257459329}
+  - {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1142727,7 +1142835,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1152673,7 +1152781,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1152868,7 +1152976,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1153063,7 +1153171,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1165595,7 +1165703,7 @@ RectTransform:
   m_GameObject: {fileID: 1537758529}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23281546, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 215877836}
@@ -1165627,8 +1165735,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1165725,7 +1165833,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1182147,7 +1182255,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1192241,7 +1192349,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1255605,7 +1255713,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1255800,7 +1255908,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1255995,7 +1256103,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1256190,7 +1256298,7 @@ MonoBehaviour:
     m_imageMaskLocation: 0
     m_strength: 1
     m_seaLevel: 0
-    m_maxWorldHeight: 1478.5504
+    m_maxWorldHeight: 1486.3638
     m_minWorldHeight: 9.98703
     m_xOffSet: 0
     m_zOffSet: 0
@@ -1322434,7 +1322542,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1324794,15 +1324902,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: HOUSE MAP
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281477670
-  m_fontColor: {r: 0.14901961, g: 0.16470589, b: 0.19607843, a: 1}
+    rgba: 4281542950
+  m_fontColor: {r: 0.15, g: 0.16, b: 0.2, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1324892,7 +1325000,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1332969,7 +1333077,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1759007282}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.4358091, z: -0, w: 0.90003914}
+  m_LocalRotation: {x: -0, y: 0.57582545, z: -0, w: 0.81757265}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1333122,7 +1333230,7 @@ WindZone:
   m_Enabled: 1
   m_Mode: 0
   m_Radius: 20
-  m_WindMain: 0.06336678
+  m_WindMain: 0.037849344
   m_WindTurbulence: 0.35
   m_WindPulseMagnitude: 0.2
   m_WindPulseFrequency: 0.05
@@ -1357802,7 +1357910,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: aed33da145b5c8a4ebb64f80cad70571, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1359243,7 +1359351,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: aed33da145b5c8a4ebb64f80cad70571, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1381178,15 +1381286,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: ARMORY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279901993
-  m_fontColor: {r: 0.16, g: 0.12, b: 0.1, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1381203,7 +1381311,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 69.05
+  m_fontSize: 73.35
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1381276,7 +1381384,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1409024,7 +1409132,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: aed33da145b5c8a4ebb64f80cad70571, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1435446,7 +1435554,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: aed33da145b5c8a4ebb64f80cad70571, type: 2}
+  - {fileID: 2100000, guid: 201b5614617be9d48a441333bd91286d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1475253,6 +1475361,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 89526872}
     m_Modifications:
+    - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294766847
+      objectReference: {fileID: 0}
     - target: {fileID: 6524211961872282997, guid: 43f19b101835d4c45ad59d68605afb98, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -1516715,14 +1516827,14 @@ MonoBehaviour:
   m_text: 10 STARS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
-  m_sharedMaterial: {fileID: 1963105468}
+  m_sharedMaterial: {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1963105468}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284076543
-  m_fontColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+    rgba: 4283222261
+  m_fontColor: {r: 0.9607843, g: 0.78431374, b: 0.29803923, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1516812,7 +1516924,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1963105468}
+  - {fileID: 2100000, guid: 2473564f3189d84429b66bff87ab0647, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1523700,7 +1523812,7 @@ MonoBehaviour:
   m_spawnRuleStampsToggleAllState: 1
   m_drawPreview: 0
   m_previewRuleIds: 
-  m_maxWorldHeight: 1478.5504
+  m_maxWorldHeight: 1486.3638
   m_minWorldHeight: 9.98703
   m_showSeaLevelinStampPreview: 1
   m_terrainGeneratorPanelUnfolded: 1
@@ -1622546,15 +1622658,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: RACEWAY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
+  m_sharedMaterial: {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279901993
-  m_fontColor: {r: 0.16, g: 0.12, b: 0.1, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1622571,7 +1622683,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60.5
+  m_fontSize: 62.1
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1622644,7 +1622756,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1042504806633383890, guid: bb4b64dbc89e1544ca7314d7b307abd6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1636273,7 +1636385,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'STAIRWAY STUNT
+  m_text: '<color=#F5C84C>STAIRWAY STUNT</color>
 
     Aim the spare car'
   m_isRightToLeft: 0
@@ -1636284,8 +1636396,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4282067236
-  m_fontColor: {r: 0.14, g: 0.16, b: 0.23, a: 1}
+    rgba: 4294766847
+  m_fontColor: {r: 1, g: 0.9411765, b: 0.9882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

@@ -1,6 +1,18 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 10:34 — Signs share one look; neighbours talk on the speech card (D-0609, branch `post-jam`). Committed locally, NOT pushed
+- **New:** 26 signs restyled (cream on purple, gold first line). The star gates' front and back words no longer show through each other. The race gates' numbers are no longer pulled wide. The "!" over a head is pixels now. Neighbours' names stand on the speech card.
+- **Checked this session, editor not in Play:** compiles; stills before and after (`Logs/scene-check/signs-*.png`). The speech card and the "!" were not watched in play.
+- **HIS TEST:** walk up to the 10 STARS gate, the armory, the desk's paper plane, a race gate. Talk to a neighbour. Is purple right, or too much?
+- **Two Raceway signs** (`Hub_RACEWAY/Sign_Title`, `Sign_Toy`) are switched off in the scene; restyled, left off.
+
+## 26 Dec 2026, 10:34 — Neighbours flop and get up, and fist-bump (D-0608, branch `post-jam`). Committed locally, NOT pushed
+- **New:** punch = fist bump; dart, kick or blast = they go down, get up, complain, walk back. No damage. A hard knock-out now flings the funny soldiers.
+- **Checked this session, editor not in Play:** compiles; the ragdoll run in a separate physics scene (settles in about 3 s, bones stay together); stills of lying, kneeling, standing. The blend, the bump and the lines were not watched in play.
+- **HIS TEST:** on the street, punch a neighbour, dart them, kick them, throw a grenade near one, try to talk while they lie there (nothing should happen). Do they get back to their walk?
+- **Placeholders for him to rewrite:** the lines in `Resources/CharacterFlop`. **LATER:** the player's own flop on very hard falls.
+
 ## 26 Dec 2026, 10:21 — Shooting feels heavier (D-0607, branch `post-jam`). Committed
 - **New:** the crosshair kicks open as you fire and snaps shut on a hit; a spent foam cap hops out; a pale wisp of smoke after a burst; the last three rounds sound thinner and click; a miss sounds like what it hit (soft, metal, stone, toy, wood); a knock-down holds the picture for a blink (solo only).
 - **Checked this session, editor not in Play:** compiles; stills of the caps and the smoke next to the pistol. Not watched or heard in play.

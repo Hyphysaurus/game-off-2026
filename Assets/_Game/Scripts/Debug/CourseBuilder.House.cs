@@ -40,8 +40,6 @@ namespace ShiftJam
         const float HallHoleZ = -150f, HallShelfCoreZ = -162f;
 
         const string SkittlePiece = "Assets/_Game/Prefabs/Pieces/Interactables/PracticeSkittle.prefab";
-        const string SignFontPath = "Assets/_Game/Resources/HUD/Fredoka SDF.asset";
-        const string SignCardPath = "Assets/_Game/Data/SignCard.mat";
         const string DoorPiece = "Door_01";
 
         // =====================================================================================
@@ -176,25 +174,14 @@ namespace ShiftJam
             root.transform.SetPositionAndRotation(centre, Quaternion.LookRotation(-toViewer));   // TMP reads from its -Z side
             var card = GameObject.CreatePrimitive(PrimitiveType.Cube); card.name = "Card"; Object.DestroyImmediate(card.GetComponent<Collider>());
             card.transform.SetParent(root.transform, false); card.transform.localPosition = new Vector3(0f, 0f, 0.08f); card.transform.localScale = new Vector3(width + height * 0.12f, height * 1.12f, 0.1f);
-            card.GetComponent<Renderer>().sharedMaterial = SignCard();
+            card.GetComponent<Renderer>().sharedMaterial = SignLook.PlateLook;   // D-0609: the one look
             var tgo = new GameObject("Text", typeof(RectTransform)); tgo.transform.SetParent(root.transform, false);
             var tmp = tgo.AddComponent<TextMeshPro>();
-            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(SignFontPath); if (font != null) tmp.font = font;
+            if (SignLook.Font != null) tmp.font = SignLook.Font;
             tmp.rectTransform.sizeDelta = new Vector2(width, height); tmp.rectTransform.localPosition = Vector3.zero;
             tmp.text = text; tmp.enableAutoSizing = true; tmp.fontSizeMin = 0.2f; tmp.fontSizeMax = 200f;
-            tmp.alignment = TextAlignmentOptions.Center; tmp.color = new Color(0.16f, 0.12f, 0.1f); tmp.enableWordWrapping = true;
+            tmp.alignment = TextAlignmentOptions.Center; tmp.color = PixelKit.Cream; tmp.enableWordWrapping = true;
             return root;
-        }
-
-        static Material SignCard()
-        {
-            var m = AssetDatabase.LoadAssetAtPath<Material>(SignCardPath);
-            if (m != null) return m;
-            var dark = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/Greybox_Dark.mat");
-            m = dark != null ? new Material(dark) : new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            m.name = "SignCard"; m.SetColor("_BaseColor", new Color(0.93f, 0.88f, 0.76f)); if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.1f);
-            AssetDatabase.CreateAsset(m, SignCardPath);
-            return m;
         }
 
         // =====================================================================================

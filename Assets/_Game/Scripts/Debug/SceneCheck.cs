@@ -46,7 +46,7 @@ namespace ShiftJam
         }
 
         /// <summary>The house as the game has it: every part brought in, in memory only.</summary>
-        private static void MergeParts(Scene scene)
+        internal static void MergeParts(Scene scene)
         {
             foreach (HouseParts parts in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<HouseParts>(true)).ToArray())
                 foreach (string name in parts.Parts)

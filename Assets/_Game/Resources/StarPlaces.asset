@@ -1,0 +1,699 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c487b529181a54d41a84899f5ed46d1c, type: 3}
+  m_Name: StarPlaces
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StarPlaces
+  places:
+  - id: light-bedroom
+    position: {x: 0, y: 0, z: 0}
+    source: ObjectiveHook on Star light-bedroom #1 LightsOn
+    byHand: 0
+  - id: monsters
+    position: {x: 0, y: 0, z: 0}
+    source: GunSnatch (BedroomGateSettings) on GunSnatch
+    byHand: 0
+  - id: claw-champ
+    position: {x: -96.77071, y: 0.010000403, z: 96.53559}
+    source: ClawGame (ClawGameSettings) on ClawMachine
+    byHand: 0
+  - id: skittles
+    position: {x: 0, y: 0, z: 0}
+    source: ObjectiveHook on Star skittles #1 KnockedDown
+    byHand: 0
+  - id: shift-letters
+    position: {x: 0, y: 0, z: 0}
+    source: ObjectiveHook on Star shift-letters #1 LettersFound
+    byHand: 0
+  - id: fort
+    position: {x: 0, y: 0, z: 0}
+    source: ObjectiveHook on Star fort #1 KnockedDown
+    byHand: 0
+  - id: tan-splinter
+    position: {x: 0, y: 0, z: 0}
+    source: ObjectiveHook on Star tan-splinter #1 SquadRouted
+    byHand: 0
+  - id: rings
+    position: {x: 0, y: 0, z: 0}
+    source: ObjectiveHook on Star rings #1 RingPassed
+    byHand: 0
+  - id: top-shelf
+    position: {x: 457.5, y: 82.5, z: -385.5}
+    source: rule SourceAwakened on CoreC_Grow
+    byHand: 0
+  - id: sill
+    position: {x: 480, y: -138.30305, z: 135}
+    source: rule CheckpointClaimed on CP_landing
+    byHand: 0
+  - id: bedside-books
+    position: {x: -21.1, y: 0, z: 121.8}
+    source: BedsideBookRun on Bedside Book Run
+    byHand: 0
+  - id: back-fence
+    position: {x: 1365, y: -154.80305, z: 300}
+    source: rule CheckpointClaimed on CP_gate
+    byHand: 0
+  - id: hall-wayback
+    position: {x: 81, y: 1.6, z: -150}
+    source: WayBackStar on WayBackStar
+    byHand: 0
+  - id: stairway-sprint
+    position: {x: 0, y: 0, z: 0}
+    source: StairwayRivals on Stairway Rivals (D-0335)
+    byHand: 0
+  - id: claw-summit
+    position: {x: -95, y: 86.61001, z: 95}
+    source: WayBackStar on Summit Star
+    byHand: 0
+  - id: lamp-ride
+    position: {x: -12, y: 79, z: 12}
+    source: WayBackStar on Lamp Star
+    byHand: 0
+  - id: couch-dive
+    position: {x: 116, y: -92, z: -150}
+    source: WayBackStar on Dive Star
+    byHand: 0
+  - id: couch-run
+    position: {x: 228.5, y: -108.5, z: -142}
+    source: WayBackStar on Couch Run Star
+    byHand: 0
+  - id: kitchen-raid
+    position: {x: 600, y: -158.4, z: -150}
+    source: WayBackStar on Kitchen Star
+    byHand: 0
+  - id: front-hall
+    position: {x: 85, y: -158.4, z: 0}
+    source: WayBackStar on Front Hall Star
+    byHand: 0
+  - id: peek-star
+    position: {x: 54.19396, y: -108.71938, z: -180.87392}
+    source: WayBackStar on Peek Star
+    byHand: 0
+  - id: claw-inside
+    position: {x: -82.58894, y: 34.32998, z: 101.5354}
+    source: ClawStar on Star in the case
+    byHand: 0
+  - id: chess-mate
+    position: {x: -9.425927, y: 28.008629, z: -303.4619}
+    source: BoardTable (BoardTableSettings) on Board Table (D-0422)
+    byHand: 0
+  - id: hoop-shots
+    position: {x: -174.52065, y: -160.05, z: 90}
+    source: HoopGame (HoopSettings) on Hoop Game (D-0423)
+    byHand: 0
+  - id: disc-scores
+    position: {x: 305.04926, y: 18.36, z: -46.576607}
+    source: ArcadeComputer (ArcadeSettings) on Game menu
+    byHand: 0
+  - id: jigsaw
+    position: {x: 205.99992, y: 0.34497774, z: -273.9999}
+    source: JigsawGame (JigsawSettings) on Jigsaw (D-0425)
+    byHand: 0
+  - id: train-run
+    position: {x: 178.4, y: 116, z: -292.5}
+    source: TrainGame (TrainSettings) on Drive
+    byHand: 0
+  - id: gallery
+    position: {x: 445.85, y: -272, z: -234.32544}
+    source: GalleryGame (GallerySettings) on Start
+    byHand: 0
+  - id: tank-battle
+    position: {x: -52, y: 115.99999, z: -288}
+    source: TankGame (TankSettings) on Tank Battle (D-0428)
+    byHand: 0
+  - id: copycat
+    position: {x: -62, y: -0.0000047610256, z: 46}
+    source: CopycatGame (CopycatSettings) on Copycat (D-0430)
+    byHand: 0
+  - id: block-stack
+    position: {x: -82.59999, y: -155.25, z: -203}
+    source: StackGame (StackSettings) on Play
+    byHand: 0
+  - id: claw-hunt
+    position: {x: -86.06258, y: 33.14998, z: 101.09327}
+    source: ClawHunt (ClawHuntSettings) on Claw Hunt (D-0432)
+    byHand: 0
+  - id: marble-maze
+    position: {x: 926.00006, y: -127.15378, z: 238.00008}
+    source: MazeGame (MazeSettings) on Play
+    byHand: 0
+  - id: drawing-pairs
+    position: {x: 109.000015, y: -0.0000077060995, z: -249.99998}
+    source: PairsGame (PairsSettings) on Play
+    byHand: 0
+  - id: puck-table
+    position: {x: 373.9999, y: -250, z: -237.99998}
+    source: HockeyGame (HockeySettings) on Play
+    byHand: 0
+  - id: helicopter-rings
+    position: {x: 293.66138, y: -160, z: -216.71841}
+    source: FlightGame (FlightSettings) on Play
+    byHand: 0
+  - id: code-safe
+    position: {x: 183.9859, y: -0.0000055405153, z: -308.6657}
+    source: SafeGame (SafeSettings) on Play
+    byHand: 0
+  - id: pop-up-monsters
+    position: {x: 391.5161, y: -272, z: -113.94058}
+    source: PopUpGame (PopUpSettings) on Play
+    byHand: 0
+  - id: cup-shuffle
+    position: {x: -74.99999, y: 0.0000036313081, z: -50.000015}
+    source: CupGame (CupSettings) on Play
+    byHand: 0
+  - id: four-in-a-row
+    position: {x: 147.20953, y: 25.787483, z: 25.915419}
+    source: FourGame (FourSettings) on Play
+    byHand: 0
+  - id: spinning-tops
+    position: {x: 376, y: -245.0973, z: -171.99998}
+    source: TopGame (TopSettings) on Play
+    byHand: 0
+  - id: floor-golf
+    position: {x: 220.20862, y: -272, z: -174.7666}
+    source: GolfGame (GolfSettings) on Play
+    byHand: 0
+  - id: domino-line
+    position: {x: 341, y: -158.30305, z: 96.0001}
+    source: DominoGame (DominoSettings) on Play
+    byHand: 0
+  - id: parking-jam
+    position: {x: -21.299994, y: -160.04999, z: -73.799965}
+    source: JamGame (JamSettings) on Play
+    byHand: 0
+  - id: penalty-kicks
+    position: {x: 970, y: -160.30305, z: 66.4}
+    source: KickGame (KickSettings) on Play
+    byHand: 0
+  - id: marble-ring
+    position: {x: 800.13434, y: -159.80946, z: -32.531403}
+    source: MarbleGame (MarbleSettings) on Play
+    byHand: 0
+  - id: koi-pond
+    position: {x: 513.93665, y: -160.35907, z: 246.47339}
+    source: KoiGame (KoiSettings) on Play
+    byHand: 0
+  - id: floor-piano
+    position: {x: 304.82315, y: -160, z: -263.97247}
+    source: PianoGame (PianoSettings) on Play
+    byHand: 0
+  - id: statues
+    position: {x: -51.000195, y: 115.99999, z: -236.99994}
+    source: StatueGame (StatueSettings) on Play
+    byHand: 0
+  - id: cannon-forts
+    position: {x: -73.81514, y: -160.04999, z: 82.999985}
+    source: SiegeGame (SiegeSettings) on Play
+    byHand: 0
+  - id: fruit-catch
+    position: {x: 592, y: -160.30305, z: 163.00003}
+    source: FruitGame (FruitSettings) on Play
+    byHand: 0
+  - id: skip-bar
+    position: {x: -26.999998, y: -127.86623, z: -204}
+    source: SkipGame (SkipSettings) on Play
+    byHand: 0
+  - id: sinking-blocks
+    position: {x: 170.00002, y: -272, z: -150}
+    source: SinkGame (SinkSettings) on Play
+    byHand: 0
+  - id: floor-lights
+    position: {x: 218.99998, y: -269.2, z: -84}
+    source: LightsGame (LightsSettings) on Play
+    byHand: 0
+  - id: chicken-yard
+    position: {x: 430, y: -158.30305, z: 103.99999}
+    source: HerdGame (HerdSettings) on Play
+    byHand: 0
+  - id: dance-mat
+    position: {x: 206.00002, y: -269.2, z: -59}
+    source: DanceGame (DanceSettings) on Play
+    byHand: 0
+  - id: box-pushing
+    position: {x: -32.000004, y: -160.04999, z: -110.99997}
+    source: PushGame (PushSettings) on Play
+    byHand: 0
+  - id: ring-tower
+    position: {x: 269.99997, y: -158.30305, z: 113.99999}
+    source: TowerGame (TowerSettings) on Play
+    byHand: 0
+  - id: darts
+    position: {x: 443.65002, y: -238, z: -139.99998}
+    source: DartsGame (DartsSettings) on Play
+    byHand: 0
+  - id: treasure-detector
+    position: {x: 830, y: -159.80946, z: -40.999992}
+    source: DetectGame (DetectSettings) on Play
+    byHand: 0
+  - id: can-throw
+    position: {x: 752.77954, y: -160.30305, z: 57.21725}
+    source: TinsGame (TinsSettings) on Play
+    byHand: 0
+  - id: sliding-picture
+    position: {x: 16.794117, y: 115.99999, z: -305.32675}
+    source: SlideGame (SlideSettings) on Play
+    byHand: 0
+  - id: reversi
+    position: {x: 240, y: 0.7964476, z: 145}
+    source: FlipGame (FlipSettings) on Play
+    byHand: 0
+  - id: slot-race
+    position: {x: -42.274597, y: -160.04999, z: 82.343895}
+    source: SlotGame (SlotSettings) on Play
+    byHand: 0
+  - id: sea-battle
+    position: {x: 585, y: -118.6015, z: 6.000046}
+    source: SeaGame (SeaSettings) on Play
+    byHand: 0
+  - id: pinball
+    position: {x: 442.06122, y: -244, z: -195.99995}
+    source: PinGame (PinSettings) on Play
+    byHand: 0
+  - id: catch-rabbit
+    position: {x: -196.88255, y: -160, z: 163.90916}
+    source: ChaseGame (ChaseSettings) on Play
+    byHand: 0
+  - id: rail-puzzle
+    position: {x: 146, y: 128.64215, z: -217.00002}
+    source: RailGame (RailSettings) on Play
+    byHand: 0
+  - id: marble-solitaire
+    position: {x: 514, y: -144.01054, z: 196.00002}
+    source: PegGame (PegSettings) on Play
+    byHand: 0
+  - id: shuffleboard
+    position: {x: 80.999985, y: -243.49805, z: -240.00003}
+    source: ShuffleGame (ShuffleSettings) on Play
+    byHand: 0
+  - id: hallway-run
+    position: {x: 26.451233, y: 0, z: -145.07986}
+    source: GateGame (GateSettings) on Play
+    byHand: 0
+  - id: mancala
+    position: {x: 171, y: -0.000009043464, z: 139}
+    source: KalahGame (KalahSettings) on Play
+    byHand: 0
+  - id: match-boxes
+    position: {x: 8.000033, y: -132.29802, z: -193.5328}
+    source: DotGame (DotSettings) on Play
+    byHand: 0
+  - id: keep-it-up
+    position: {x: 970, y: -160.30305, z: 38}
+    source: AloftGame (AloftSettings) on Play
+    byHand: 0
+  - id: keyboard-run
+    position: {x: 130, y: 41.819347, z: -295}
+    source: TypeGame (TypeSettings) on Play
+    byHand: 0
+  - id: night-watch
+    position: {x: -109, y: 0, z: -114.00001}
+    source: SneakGame (SneakSettings) on Play
+    byHand: 0
+  - id: memory-path
+    position: {x: 300.00003, y: -160.30305, z: 170.50002}
+    source: TrailGame (TrailSettings) on Play
+    byHand: 0
+  - id: colour-belt
+    position: {x: -39.924133, y: 0, z: -148.53757}
+    source: SortGame (SortSettings) on Play
+    byHand: 0
+  - id: push-your-luck
+    position: {x: 213.99997, y: 26.000004, z: -316.99997}
+    source: PigGame (PigSettings) on Play
+    byHand: 0
+  - id: set-the-clock
+    position: {x: 86.14343, y: -0.000001855987, z: -76.12914}
+    source: TimeGame (TimeSettings) on Play
+    byHand: 0
+  - id: who-is-it
+    position: {x: 212, y: 43.027233, z: -215.32498}
+    source: WhoGame (WhoSettings) on Play
+    byHand: 0
+  - id: tumble-course
+    position: {x: 309, y: -160.53848, z: 252}
+    source: TumbleGame (TumbleSettings) on Play
+    byHand: 0
+  - id: balloon-landing
+    position: {x: 870.99976, y: -160.4639, z: -21.999994}
+    source: BalloonGame (BalloonSettings) on Play
+    byHand: 0
+  - id: bull-ring
+    position: {x: 392.99997, y: -158.30305, z: 97.00001}
+    source: BullGame (BullSettings) on Play
+    byHand: 0
+  - id: sum-run
+    position: {x: 238.10599, y: -0.000006015279, z: 5.830386}
+    source: SumGame (SumSettings) on Play
+    byHand: 0
+  - id: dress-alike
+    position: {x: 57.952057, y: 141.40283, z: -315.45206}
+    source: DressGame (DressSettings) on Play
+    byHand: 0
+  - id: lost-mascots
+    position: {x: 0, y: 0, z: 0}
+    source: LostMascots (MascotSettings) on Finder
+    byHand: 0
+  - id: crumbling-floor
+    position: {x: -112, y: -160.04999, z: -77.00001}
+    source: CrumbleGame (CrumbleSettings) on Play
+    byHand: 0
+  - id: odd-ball
+    position: {x: 156.99995, y: 41.819347, z: -303.9999}
+    source: WeighGame (WeighSettings) on Play
+    byHand: 0
+  - id: shut-the-box
+    position: {x: 146.99997, y: 25.787483, z: -9.999991}
+    source: ShutGame (ShutSettings) on Play
+    byHand: 0
+  - id: musical-chairs
+    position: {x: 241, y: -269.2, z: -68}
+    source: ChairsGame (ChairsSettings) on Play
+    byHand: 0
+  - id: goalkeeper
+    position: {x: 970, y: -160.30305, z: -24}
+    source: KeeperGame (KeeperSettings) on Play
+    byHand: 0
+  - id: guess-the-word
+    position: {x: 264.4498, y: 38.69367, z: 30.063213}
+    source: WordGame (WordSettings) on Play
+    byHand: 0
+  - id: cross-the-traffic
+    position: {x: -45.53306, y: -160.04999, z: -79.67935}
+    source: TrafficGame (TrafficSettings) on Play
+    byHand: 0
+  - id: mine-field
+    position: {x: 714, y: -160.26901, z: -84.000046}
+    source: MineGame (MineSettings) on Play
+    byHand: 0
+  - id: block-shower
+    position: {x: -12.500001, y: -160.04999, z: 82}
+    source: HailGame (HailSettings) on Play
+    byHand: 0
+  - id: ice-slide
+    position: {x: 616.99994, y: -160, z: -305}
+    source: IceGame (IceSettings) on Play
+    byHand: 0
+  - id: water-the-flowers
+    position: {x: 766, y: -160.83185, z: -83.99997}
+    source: PipeGame (PipeSettings) on Play
+    byHand: 0
+  - id: bowling
+    position: {x: 239.34993, y: -272, z: -8.999996}
+    source: BowlGame (BowlSettings) on Play
+    byHand: 0
+  - id: picture-by-numbers
+    position: {x: 33.999996, y: 0.00000024209612, z: -88.000015}
+    source: PictGame (PictSettings) on Play
+    byHand: 0
+  - id: sumo-ring
+    position: {x: 828, y: -159.80946, z: -8.999998}
+    source: SumoGame (SumoSettings) on Play
+    byHand: 0
+  - id: steady-hand
+    position: {x: -38, y: -0.0000008876407, z: -74}
+    source: WireGame (WireSettings) on Play
+    byHand: 0
+  - id: light-and-mirrors
+    position: {x: -88, y: 0.0000015332243, z: 3.000002}
+    source: BeamGame (BeamSettings) on Play
+    byHand: 0
+  - id: five-dice
+    position: {x: 582, y: -128.95749, z: 232.00005}
+    source: FiveGame (FiveSettings) on Play
+    byHand: 0
+  - id: chick-line
+    position: {x: 476.00003, y: -158.30305, z: 99.00001}
+    source: DuckGame (DuckSettings) on Play
+    byHand: 0
+  - id: sandwich-stand
+    position: {x: 772.1195, y: -160.30305, z: 53.220875}
+    source: LunchGame (LunchSettings) on Play
+    byHand: 0
+  - id: hurdle-race
+    position: {x: -121.499985, y: -160.04999, z: 119.02496}
+    source: HurdleGame (HurdleSettings) on Play
+    byHand: 0
+  - id: colour-flood
+    position: {x: 57.000008, y: 0.00000395409, z: -106.000015}
+    source: FloodGame (FloodSettings) on Play
+    byHand: 0
+  - id: bridges
+    position: {x: 619, y: -128.95749, z: 245.00003}
+    source: HexGame (HexSettings) on Play
+    byHand: 0
+  - id: waiter
+    position: {x: 795.3053, y: -160.30305, z: 77.16333}
+    source: TrayGame (TraySettings) on Play
+    byHand: 0
+  - id: sliding-walls
+    position: {x: 8, y: -159.94, z: 16}
+    source: WallGame (WallSettings) on Play
+    byHand: 0
+  - id: ring-sorting
+    position: {x: 86, y: 27.380966, z: -215}
+    source: PourGame (PourSettings) on Play
+    byHand: 0
+  - id: colour-call
+    position: {x: 191.94601, y: -269.2, z: -74.23385}
+    source: CallGame (CallSettings) on Play
+    byHand: 0
+  - id: bell-duel
+    position: {x: 737.4977, y: -160.30305, z: 63.729927}
+    source: BellGame (BellSettings) on Play
+    byHand: 0
+  - id: hot-potato
+    position: {x: 121.99999, y: -255.15271, z: -111}
+    source: FuseGame (FuseSettings) on Play
+    byHand: 0
+  - id: spot-the-difference
+    position: {x: 332, y: 25.940271, z: 45.8}
+    source: SpotGame (SpotSettings) on Play
+    byHand: 0
+  - id: tug-of-war
+    position: {x: 731.8563, y: -160.30305, z: 85.84367}
+    source: TugGame (TugSettings) on Play
+    byHand: 0
+  - id: toy-yacht
+    position: {x: 422.5149, y: -160.40768, z: 165.36877}
+    source: BoatGame (BoatSettings) on Play
+    byHand: 0
+  - id: gear-table
+    position: {x: -57.99998, y: -125.92616, z: -312.9999}
+    source: GearGame (GearSettings) on Play
+    byHand: 0
+  - id: car-jump
+    position: {x: -31.999989, y: -160.04999, z: 50}
+    source: StuntGame (StuntSettings) on Play
+    byHand: 0
+  - id: balloon-bounce
+    position: {x: 786.6725, y: -160.30305, z: 106.21516}
+    source: LeapGame (LeapSettings) on Play
+    byHand: 0
+  - id: twin-tiles
+    position: {x: 161, y: 21.609798, z: -49.99997}
+    source: TwinGame (TwinSettings) on Play
+    byHand: 0
+  - id: paint-mixing
+    position: {x: 559.9999, y: -135.30305, z: 139.99994}
+    source: MixGame (MixSettings) on Play
+    byHand: 0
+  - id: toy-guard
+    position: {x: -34.999985, y: -125.92616, z: -313.9999}
+    source: GuardGame (GuardSettings) on Play
+    byHand: 0
+  - id: yarn
+    position: {x: 231, y: 116.31156, z: -284.99997}
+    source: YarnGame (YarnSettings) on Play
+    byHand: 0
+  - id: ring-toss
+    position: {x: 736.19116, y: -160.30305, z: 109.097946}
+    source: RingsGame (RingsSettings) on Play
+    byHand: 0
+  - id: butterflies
+    position: {x: 838.00006, y: -160.23395, z: -83.999985}
+    source: NetGame (NetSettings) on Play
+    byHand: 0
+  - id: crane
+    position: {x: 812, y: -160.19727, z: 19.999989}
+    source: CraneGame (CraneSettings) on Play
+    byHand: 0
+  - id: mirror-picture
+    position: {x: 267.9999, y: 26.000004, z: -106}
+    source: MirrorGame (MirrorSettings) on Play
+    byHand: 0
+  - id: barrel-hill
+    position: {x: 322.92245, y: -160.28607, z: 132.03421}
+    source: BarrelGame (BarrelSettings) on Play
+    byHand: 0
+  - id: morris
+    position: {x: 190, y: 21.609798, z: -51.00001}
+    source: MillGame (MillSettings) on Play
+    byHand: 0
+  - id: stone-skipping
+    position: {x: 219.61987, y: -162.75912, z: 325.63623}
+    source: SkimGame (SkimSettings) on Play
+    byHand: 0
+  - id: raft-race
+    position: {x: 359.57843, y: -162.92506, z: 285.04492}
+    source: RaftGame (RaftSettings) on Play
+    byHand: 0
+  - id: yard-lanterns
+    position: {x: 0, y: 0, z: 0}
+    source: YardQuest on Fights
+    byHand: 0
+  - id: yard-soldiers
+    position: {x: 0, y: 0, z: 0}
+    source: YardQuest on Fights
+    byHand: 0
+  - id: yard-stones
+    position: {x: -358.9926, y: -157.90001, z: -224.02942}
+    source: YardStar on Star yard-stones
+    byHand: 0
+  - id: yard-log
+    position: {x: 430, y: -159.19531, z: 577}
+    source: YardStar on Star yard-log
+    byHand: 0
+  - id: yard-mushrooms
+    position: {x: -53.99994, y: -142.30347, z: -1050}
+    source: YardStar on Star yard-mushrooms
+    byHand: 0
+  - id: yard-chest
+    position: {x: 120, y: -158.35503, z: -956.00006}
+    source: YardStar on Star yard-chest
+    byHand: 0
+  - id: yard-kitten
+    position: {x: -436.92816, y: -161.1987, z: -1064}
+    source: YardKitten on Lost kitten
+    byHand: 0
+  - id: garage-door
+    position: {x: -76, y: -56.999996, z: 38}
+    source: YardStar on Star garage-door
+    byHand: 0
+  - id: hook-castle
+    position: {x: 601, y: 43.4, z: -290}
+    source: YardStar on Star hook-castle
+    byHand: 0
+  - id: hook-saturn
+    position: {x: 353.4, y: 97.3, z: -40}
+    source: YardStar on Star hook-saturn
+    byHand: 0
+  - id: hook-books
+    position: {x: 60.5, y: 94.6, z: -213.5}
+    source: YardStar on Star hook-books
+    byHand: 0
+  - id: hook-ship
+    position: {x: 146.60007, y: 187.68576, z: -261.99994}
+    source: YardStar on Star hook-ship
+    byHand: 0
+  - id: hook-lift
+    position: {x: 102.799995, y: -62, z: 211}
+    source: YardStar on Star hook-lift
+    byHand: 0
+  - id: hook-hats
+    position: {x: 50, y: -57.809128, z: 40}
+    source: YardStar on Star hook-hats
+    byHand: 0
+  - id: hook-tree
+    position: {x: 76, y: -46, z: -100}
+    source: YardStar on Star hook-tree
+    byHand: 0
+  - id: hook-stove
+    position: {x: 668, y: -80.4, z: -319}
+    source: YardStar on Star hook-stove
+    byHand: 0
+  - id: hook-trolley
+    position: {x: -27, y: -53.4, z: 124.6}
+    source: YardStar on Star hook-trolley
+    byHand: 0
+  - id: hook-washing
+    position: {x: 628, y: -88.5, z: -724}
+    source: YardStar on Star hook-washing
+    byHand: 0
+  - id: hook-dunk
+    position: {x: -146, y: -126.5, z: 90}
+    source: YardStar on Star hook-dunk
+    byHand: 0
+  - id: hook-balloon
+    position: {x: 846, y: -58, z: -64}
+    source: YardStar on Star hook-balloon
+    byHand: 0
+  - id: tree-climb
+    position: {x: 1138, y: -16.09999, z: 447}
+    source: YardStar on Star tree-climb
+    byHand: 0
+  - id: tree-club
+    position: {x: 1077, y: 19.300003, z: 448}
+    source: YardStar on Star tree-club
+    byHand: 0
+  - id: tree-shelf
+    position: {x: 1077, y: 18.600006, z: 477.6}
+    source: YardStar on Star tree-shelf
+    byHand: 0
+  - id: tree-zip
+    position: {x: 1694.1813, y: -90.411446, z: 323.13684}
+    source: YardStar on Star tree-zip
+    byHand: 0
+  - id: street-roof
+    position: {x: 1794, y: -35.497665, z: -236}
+    source: YardStar on Star street-roof
+    byHand: 0
+  - id: street-spring
+    position: {x: 2210.3176, y: -95.34, z: 249.9912}
+    source: YardStar on Star street-spring
+    byHand: 0
+  - id: street-lemon
+    position: {x: 1978.7421, y: -102.29006, z: 625.7979}
+    source: YardStar on Star street-lemon
+    byHand: 0
+  - id: street-dog
+    position: {x: 2253.2004, y: -143.89006, z: -120.738464}
+    source: YardStar on Star street-dog
+    byHand: 0
+  - id: street-line
+    position: {x: 946.23566, y: -130.57573, z: 155.30154}
+    source: YardStar on Star street-line
+    byHand: 0
+  - id: kitchen-cake
+    position: {x: 655.9998, y: -92.93242, z: -262.50015}
+    source: YardStar on Star kitchen-cake
+    byHand: 0
+  - id: lights-ride
+    position: {x: 127.525955, y: -95.11139, z: -179.09985}
+    source: YardStar on Star lights-ride
+    byHand: 0
+  - id: floor-lava
+    position: {x: 189, y: -133.6, z: -205}
+    source: YardStar on Star floor-lava
+    byHand: 0
+  - id: balcony-ride
+    position: {x: 359.41696, y: -106.3839, z: 219.27498}
+    source: YardStar on Star balcony-ride
+    byHand: 0
+  - id: island-wreck
+    position: {x: 669.9001, y: -146.18207, z: 424.49994}
+    source: YardStar on Star island-wreck
+    byHand: 0
+  - id: island-cave
+    position: {x: 711.4, y: -158.7, z: 427.4}
+    source: YardStar on Star island-cave
+    byHand: 0
+  - id: island-tower
+    position: {x: 710, y: -120.700005, z: 427.5}
+    source: YardStar on Star island-tower
+    byHand: 0
+  - id: high-wardrobe
+    position: {x: 642.5999, y: 115.13846, z: -241.30037}
+    source: YardStar on Star high-wardrobe
+    byHand: 0
+  - id: high-van
+    position: {x: 1753.4852, y: -49.9, z: 207.20181}
+    source: YardStar on Star high-van
+    byHand: 0

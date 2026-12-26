@@ -1,0 +1,92 @@
+<title>Shiftbox compass mockup</title>
+<meta name="claude:search" content="A clickable mockup of a compass and zone map for a toy-sized adventure game. Turn the view, switch the map and compass on or off, and watch star markers appear on a heading strip and a map. The layout and star positions are invented examples.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<style>
+/* layout: game screen with heading strip on top, then map page beside the switches */
+:root{--bg:#eef1f4;--panel:#fff;--fg:#1f2a37;--dim:#5b6877;--line:#c9d1da;--accent:#b4570f;
+--sky:#9fd0ee;--far:#8fbf6a;--near:#6fa64e;--strip:#23303fdd;--ink:#fff;--star:#ffd23f;--flag:#ff6b4a;
+--card:#c99a66;--card2:#b4844f;--grass:#8dbf67;--pale:#d9dfd2;--water:#5fb0d6;--path:#d9b98a;--wood:#a8714a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a21;--panel:#1d252f;--fg:#e8edf2;--dim:#9aa7b5;--line:#37424f;--accent:#f09a52;--pale:#4b5647;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a21;--panel:#1d252f;--fg:#e8edf2;--dim:#9aa7b5;--line:#37424f;--accent:#f09a52;--pale:#4b5647;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Nunito,system-ui,sans-serif;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:24px}h2{font-size:17px}p{margin:4px 0 0;color:var(--dim)}
+svg{display:block;width:100%;height:auto}
+.screen{border:3px solid var(--fg);border-radius:6px;overflow:hidden;touch-action:none;cursor:ew-resize}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.map{flex:2 1 420px}.side{flex:1 1 220px;display:grid;gap:14px}
+.head{display:flex;justify-content:space-between;align-items:baseline}
+.head b{font:600 20px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:700;padding:0;margin-bottom:4px}
+input{accent-color:var(--accent)}label{display:flex;gap:8px;align-items:center;cursor:pointer}
+input[type=range]{width:100%}
+text{font-family:Fredoka,system-ui,sans-serif}
+</style>
+<main>
+<header><h1>Compass and zone map</h1><p>Drag the game view to turn. Flip the switches to see each stage. The lawn layout and star spots are made up.</p></header>
+<div class="screen" id="screen"><svg id="view" viewBox="0 0 800 340" role="img" aria-label="Game view with heading strip"></svg></div>
+<label for="turn">Turn</label><input type="range" id="turn" min="0" max="359" value="20" aria-label="Turn the view">
+<div class="row">
+  <section class="box map"><div class="head"><h2>Lawn</h2><b id="count">3 / 8</b></div><svg id="map" viewBox="0 0 480 340" role="img" aria-label="Map of the lawn"></svg><p id="mapNote"></p></section>
+  <div class="side">
+    <div class="box"><fieldset><legend>Found in this zone</legend>
+      <label><input type="checkbox" id="hasMap" checked> Map chest</label>
+      <label><input type="checkbox" id="hasCompass" checked> Compass chest</label></fieldset></div>
+    <div class="box"><fieldset><legend>Stars on the strip</legend>
+      <label><input type="radio" name="n" value="3" checked> Three nearest</label>
+      <label><input type="radio" name="n" value="1"> Nearest only</label></fieldset></div>
+    <div class="box"><fieldset><legend>Strip shows</legend>
+      <label><input type="radio" name="s" value="always" checked> Always</label>
+      <label><input type="radio" name="s" value="compass"> Only with a compass</label></fieldset></div>
+  </div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const me={x:250,y:210};
+const stars=[[90,70,0],[170,250,-1],[330,80,1],[420,230,0],[300,290,0]]; // the five not yet held: x, y, level
+const flag={x:200,y:110};
+const bearing=p=>(Math.atan2(p.x-me.x,me.y-p.y)*180/Math.PI+360)%360;
+const dist=p=>Math.hypot(p.x-me.x,p.y-me.y);
+const starPath=(x,y,r)=>{let d="";for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;d+=(i?"L":"M")+(x+Math.cos(a)*k).toFixed(1)+" "+(y+Math.sin(a)*k).toFixed(1)}return `<path d="${d}Z" fill="var(--star)" stroke="#5a3d00" stroke-width="1.5"/>`};
+const level=(x,y,l,c)=>l?`<text x="${x}" y="${y}" fill="${c}" font-size="18" font-weight="600" text-anchor="middle">${l>0?"↑":"↓"}</text>`:"";
+function draw(){
+  const h=+$("turn").value, compass=$("hasCompass").checked, map=$("hasMap").checked;
+  const n=+document.querySelector("[name=n]:checked").value, always=document.querySelector("[name=s]:checked").value==="always";
+  const X=deg=>{const d=((deg-h+540)%360)-180;return Math.abs(d)<=90?400+d*3.6:null};
+  const hill=400-((h*4)%800);
+  let v=`<rect width="800" height="340" fill="var(--sky)"/>`;
+  for(const o of [-800,0,800,1600]) v+=`<ellipse cx="${hill+o}" cy="215" rx="260" ry="80" fill="var(--far)"/><ellipse cx="${hill+o+400}" cy="235" rx="200" ry="60" fill="var(--far)"/>`;
+  v+=`<rect y="215" width="800" height="125" fill="var(--near)"/><circle cx="400" cy="275" r="17" fill="var(--flag)" stroke="#000" stroke-width="2"/><rect x="386" y="291" width="28" height="30" rx="6" fill="#4c78d0" stroke="#000" stroke-width="2"/>`;
+  if(always||compass){
+    v+=`<rect x="70" y="14" width="660" height="46" rx="6" fill="var(--strip)"/><path d="M394 8h12l-6 10z" fill="var(--ink)"/>`;
+    for(let d=0;d<360;d+=15){const x=X(d);if(x===null)continue;const name={0:"N",90:"E",180:"S",270:"W"}[d];
+      v+=name?`<text x="${x}" y="45" fill="var(--ink)" font-size="22" font-weight="600" text-anchor="middle">${name}</text>`:`<path d="M${x} 32v10" stroke="var(--ink)" opacity=".55" stroke-width="2"/>`}
+    const fx=X(bearing(flag));if(fx!==null)v+=`<path d="M${fx} 50V24l14 6-14 6" fill="var(--flag)" stroke="var(--ink)" stroke-width="1.5"/>`;
+    if(compass)for(const s of [...stars].sort((a,b)=>dist({x:a[0],y:a[1]})-dist({x:b[0],y:b[1]})).slice(0,n)){
+      const x=X(bearing({x:s[0],y:s[1]}));if(x===null)continue;v+=starPath(x,37,13)+level(x+19,43,s[2],"var(--star)")}
+  }
+  $("view").innerHTML=v;
+  let m="";
+  if(!map&&!compass){
+    m=`<path d="M110 120l40-50h180l40 50z" fill="var(--card2)"/><rect x="110" y="120" width="260" height="170" fill="var(--card)" stroke="#6b4a26" stroke-width="3"/><rect x="225" y="120" width="30" height="170" fill="var(--card2)"/><text x="240" y="205" font-size="34" font-weight="600" text-anchor="middle" fill="#3a2611">LAWN</text><text x="240" y="245" font-size="20" text-anchor="middle" fill="#3a2611">8 stars inside</text>`;
+  }else{
+    if(map)m+=`<rect x="20" y="20" width="440" height="300" rx="10" fill="var(--grass)"/><rect x="260" y="20" width="200" height="300" fill="var(--pale)"/><ellipse cx="135" cy="255" rx="75" ry="45" fill="var(--water)"/><path d="M20 190C120 170 190 230 260 205S380 150 460 165" fill="none" stroke="var(--path)" stroke-width="20"/><rect x="295" y="55" width="90" height="65" fill="var(--wood)" stroke="#000" stroke-width="2"/><text x="340" y="94" font-size="16" text-anchor="middle" fill="#fff">Shed</text>`;
+    else m+=`<rect x="20" y="20" width="440" height="300" rx="10" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 6"/>`;
+    m+=`<path d="M${flag.x} ${flag.y+14}v-30l18 8-18 8" fill="var(--flag)" stroke="#000" stroke-width="1.5"/>`;
+    if(compass)for(const s of stars)m+=starPath(s[0],s[1],13)+level(s[0]+20,s[1]+6,s[2],"var(--fg)");
+    m+=`<path d="M0-16L10 11 0 5-10 11Z" transform="translate(${me.x} ${me.y}) rotate(${h})" fill="#4c78d0" stroke="#fff" stroke-width="2.5"/>`;
+  }
+  $("map").innerHTML=m;
+  $("mapNote").textContent=!map&&!compass?"Not uncovered yet.":!map?"Compass only: stars on a blank page.":compass?"Pale ground is not visited yet. Arrows mean above or below you.":"Map only: the layout, no stars.";
+}
+let drag=null;
+$("screen").onpointerdown=e=>{drag={x:e.clientX,h:+$("turn").value};$("screen").setPointerCapture(e.pointerId)};
+$("screen").onpointermove=e=>{if(!drag)return;$("turn").value=((drag.h-(e.clientX-drag.x)*.5)%360+360)%360;draw()};
+$("screen").onpointerup=$("screen").onpointercancel=()=>drag=null;
+document.addEventListener("input",draw);
+draw();
+</script>

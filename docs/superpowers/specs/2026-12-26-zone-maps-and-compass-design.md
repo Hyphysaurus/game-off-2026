@@ -1,6 +1,6 @@
 # Zone maps and compass (design, 26 Dec 2026)
 
-Status: waiting for his approval. Nothing built.
+Status: approved 26 Dec 2026 (three nearest stars, strip always on). Star places gathered, 171 of 175; the rest is not built. Paused for the neighbours (D-0606).
 
 ## Why
 Stars are the main focus of the game (175 today). The player needs to see, place by place, what is there, what is

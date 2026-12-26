@@ -1,6 +1,11 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 12:10 — One in-game menu designed: the toy box (D-0612, branch `post-jam`). NOT built
+- **Designed:** mockup `docs/menu/2026-12-26-toy-box-menu-mockup.html`, design `docs/superpowers/specs/2026-12-26-toy-box-menu-design.md`. He approved the look and the three choices; the written design waits for his yes.
+- **Next, in order:** lid and options, Stars side, new Steam settings, key changes. Then the zone maps and the compass (own design, approved).
+- **Found while reading:** the game saves only at flags and save points, not when you leave. The menu will say so. The Steam settings still missing today: resolution, music and sound apart, frame limit, key changes. `companyName` is still DefaultCompany.
+
 ## 26 Dec 2026, 11:33 — His play of `77240b7` (13:47 in Greybox, 0 errors), one note
 - **Fixed:** "why does the chicken mesh end up so massive here?" The gold outline put an animal's scale on twice (`InteractionOutline`): the hen's was drawn 654 tall, she is 17. The cat had it too. Measured in the editor before and after the change to the bake; not looked at in play.
 - **His next wish:** "we need to begin designing a proper in game menu". Being talked over, nothing decided.

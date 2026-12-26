@@ -23,7 +23,7 @@ namespace ShiftJam
             public Component owner;
             public string id;
             public Bounds bounds;
-            public int scene, zone;
+            public int zone;
         }
 
         private static readonly List<Box> Boxes = new List<Box>();
@@ -56,7 +56,7 @@ namespace ShiftJam
                 Mathf.Abs(turn.m00) * half.x + Mathf.Abs(turn.m01) * half.y + Mathf.Abs(turn.m02) * half.z,
                 Mathf.Abs(turn.m10) * half.x + Mathf.Abs(turn.m11) * half.y + Mathf.Abs(turn.m12) * half.z,
                 Mathf.Abs(turn.m20) * half.x + Mathf.Abs(turn.m21) * half.y + Mathf.Abs(turn.m22) * half.z);
-            Boxes.Add(new Box { owner = owner, id = zoneId, bounds = new Bounds(t.TransformPoint(box.center), extents * 2f), scene = owner.gameObject.scene.handle, zone = -2 });
+            Boxes.Add(new Box { owner = owner, id = zoneId, bounds = new Bounds(t.TransformPoint(box.center), extents * 2f), zone = -2 });
         }
 
         /// <summary>The boxes of the rooms indoors in the scene <paramref name="sceneHandle"/>, each with its zone's id (D-0570: which lamp
@@ -67,7 +67,7 @@ namespace ShiftJam
             ChartZone[] zones = Objectives.Set != null ? Objectives.Set.zones : null;
             foreach (Box b in Boxes)
             {
-                if (b.scene != sceneHandle || b.owner == null) continue;
+                if (b.owner == null || b.owner.gameObject.scene.handle != sceneHandle) continue;
                 int row = zones != null ? RowOf(b.id, zones) : -1;
                 if (row >= 0 && zones[row].outdoors) continue;
                 into.Add((b.id, b.bounds));
@@ -90,7 +90,7 @@ namespace ShiftJam
             for (int i = 0; i < Boxes.Count; i++)
             {
                 Box b = Boxes[i];
-                if (b.scene != sceneHandle || b.owner == null || !b.bounds.Contains(point)) continue;
+                if (b.owner == null || b.owner.gameObject.scene.handle != sceneHandle || !b.bounds.Contains(point)) continue;
                 if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
                 if (b.zone < 0) continue;
                 if (zones[b.zone].outdoors && (!OpenSky(point) || UnderARoom(point, sceneHandle, zones))) continue;   // D-0323, D-0334: indoors, whatever its box says
@@ -121,7 +121,7 @@ namespace ShiftJam
             for (int i = 0; i < Boxes.Count; i++)
             {
                 Box b = Boxes[i];
-                if (b.scene != sceneHandle || b.owner == null) continue;
+                if (b.owner == null || b.owner.gameObject.scene.handle != sceneHandle) continue;
                 if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
                 if (b.zone < 0 || zones[b.zone].outdoors) continue;
                 Bounds r = b.bounds;
@@ -146,7 +146,7 @@ namespace ShiftJam
             for (int i = 0; i < Boxes.Count; i++)
             {
                 Box b = Boxes[i];
-                if (b.scene != sceneHandle || b.owner == null) continue;
+                if (b.owner == null || b.owner.gameObject.scene.handle != sceneHandle) continue;
                 if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
                 if (b.zone != row) continue;
                 Bounds grown = b.bounds;
@@ -165,7 +165,7 @@ namespace ShiftJam
             for (int i = 0; i < Boxes.Count; i++)
             {
                 Box b = Boxes[i];
-                if (b.scene != sceneHandle || b.owner == null) continue;
+                if (b.owner == null || b.owner.gameObject.scene.handle != sceneHandle) continue;
                 if (b.zone == -2) { b.zone = RowOf(b.id, zones); Boxes[i] = b; }
                 if (b.zone < 0) continue;
                 float gap = b.bounds.SqrDistance(point);

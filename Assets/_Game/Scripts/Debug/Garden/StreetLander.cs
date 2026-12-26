@@ -39,6 +39,7 @@ namespace ShiftJam
             else if (scene.isDirty && !Application.isBatchMode) return Tag + " Greybox has unsaved changes: nothing done (save or revert them first).";
             _l = new MiniGameLanding("Street"); _k = GroundsBuilder.Standing(scene); if (_k == null) return Tag + " the grounds do not stand.";
             Begin(_l, "street"); _glass = _k.Plain("Street_Glass", new Color(0.2f, 0.3f, 0.4f)); _glass.SetFloat("_Smoothness", 0.85f); _glass.SetFloat("_SpecularHighlights", 0f); _glass.EnableKeyword("_SPECULARHIGHLIGHTS_OFF"); _concrete = _k.Plain("Street_Concrete", new Color(0.62f, 0.6f, 0.56f));
+            if (HouseSplit.IsSplit("Street")) return Tag + " the street has its own scene now (" + HouseParts.PathOf("Street") + "): building it here would make a second one. Nothing done.";
             GameObject root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName); bool some = only != null && only.Length > 0 && root != null;
             if (!some) { foreach (GameObject old in scene.GetRootGameObjects().Where(g => g.name == RootName).ToList()) Object.DestroyImmediate(old); root = new GameObject(RootName); SceneManager.MoveGameObjectToScene(root, scene); }
             Transform p = root.transform;

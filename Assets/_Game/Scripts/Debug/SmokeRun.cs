@@ -52,6 +52,7 @@ namespace ShiftJam
             {
                 if (i > 0)
                 {
+                    if (SceneUtility.GetScenePathByBuildIndex(i).Contains(HouseParts.Folder)) continue;   // a part of the house: loaded with it, never alone
                     AsyncOperation load = SceneManager.LoadSceneAsync(i);
                     while (load != null && !load.isDone) yield return null;
                 }

@@ -275,3 +275,13 @@ flat dark purple backdrop with toy silhouettes, a cyan selection frame and arrow
 - The mock-up's title (an arrow for the I) is not his pixel title (D-0189).
 - In his Asset Library: Kenney Input Prompts (button icons), Pixel UI pack 3 (frames), pixel fonts under `Fonts/`;
   licences not read yet.
+
+## Where it is going, 25 Dec 2026 (his words from the morning, then proposals; only D-0587 and D-0588 of it is built)
+**His:** "dragon battles, horseback battles, this can really be a hit game on steam" · "a new device, the shift key or shift lantern or Shift SOMETHING will be what will allow permanent shifting between states" · "the shifting has to connect to the storyline" · "keep Shiftbox for now and go with the original nested box ideas with elements of moving on and moving away but with some cosmic or mystical elements" · "A major influence is the Wood Between the Worlds" · "ALL of my aseprite art should be in shift box in some place or another, as well as all of my other art" · rest points as in Bananza: spend something, change clothes · he likes sets that work together; cheap comes first.
+
+**Proposed, nothing decided:**
+- **Each dragon opens something with its breath:** fire burns cobwebs, ice freezes water to walk on, lightning starts dead toys, earth breaks walls, wind turns mills and fills sails, grass grows vines to climb, water fills and floods, Star opens rifts. Then finding the eight is a course through the whole garden, and battles use the same breath.
+- **Earned, not found:** Meadow from the start; the others wake when something is done at their home.
+- **The place between the boxes:** open shoeboxes in a wood, each lit from inside with one of his painted worlds in paper layers. Shifting comes from the family's moving box, which kept a bit of the in-between. The key is a keycap the kid stuck on the lid.
+- **Riding, grinding, hand over hand:** a horse for the street and the race, rails on the train tracks and shelf edges, bars under the table for the arms.
+- **Water still to do:** a plug on the lake's floor that only life size can pull, a run down the stream, a cannon between pier and island.

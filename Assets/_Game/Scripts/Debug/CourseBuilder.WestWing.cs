@@ -184,7 +184,7 @@ namespace ShiftJam
 
             // ---- Attic: what a house puts away
             const float A = AtticY; int n = 0; foreach (var (box, x, z, yaw, size) in new[] { ("04", -112f, -314f, 12f, 34f), ("03", 262f, -218f, 10f, 34f), ("04", 226f, -216f, -16f, 32f), ("05", 268f, -242f, 40f, 15f), ("06", -86f, -318f, 30f, 15f) }) { GameObject b = Put(P + "Boxes/Cardboard_Box_" + box + ".prefab", "Box " + ++n, x, A, z, yaw, size); if (n == 1) Put(P + "Boxes/Cardboard_Box_05.prefab", "Box", x + 2f, TopOf(b), z + 2f, -20f, 16f); }
-            Put(P + "Furniture/Scratching_Post_01.prefab", "Scratching post", 264f, A, -316f, 0f, 50f); Put(F + "Decorations/ExerciseBike_01.prefab", "Exercise bike", 94f, A, -312f, 70f, 46f); Put(P + "Furniture/Chair_01.prefab", "Chair", -60f, A, -216f, 130f, 26f);
+            Put(P + "Furniture/Scratching_Post_01.prefab", "Scratching post", 264f, A, -316f, 0f, 50f); Put(F + "Decorations/ExerciseBike_01.prefab", "Exercise bike", 200f, A, -316.5f, 12f, 46f); Put(P + "Furniture/Chair_01.prefab", "Chair", -60f, A, -216f, 130f, 26f);
             foreach (var (present, x, z) in new[] { ("001", 178f, -218f), ("003", 192f, -222f), ("005", 184f, -230f) }) Put("Assets/ithappy/Christmas_Pack_FREE/Prefabs/Present_" + present + ".prefab", "Present", x, A, z, x, present == "001" ? 14f : 9f);
         }
 

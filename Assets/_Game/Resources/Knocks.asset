@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a640b6a4b005544b375ef91f60255a, type: 3}
+  m_Name: Knocks
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.KnockSettings
+  on: 1
+  volume: 0.7
+  kinds:
+  - name: Soft
+    words:
+    - Balloon
+    - Pillow
+    - Cushion
+    - Bear
+    - Plush
+    - Bunny
+    - Teddy
+    - Doll
+    - Blanket
+    - Cloth
+    - Sock
+    - Slipper
+    bits:
+    - clip: {fileID: 8300000, guid: f35c236fc97db4309b80d8b34da60785, type: 3}
+      from: 0
+      seconds: 0
+    - clip: {fileID: 8300000, guid: e6a455d6479c94839a0ef45a30089b17, type: 3}
+      from: 0
+      seconds: 0
+    - clip: {fileID: 8300000, guid: cfb3f31a3e4974faab3ecce1e8eb035f, type: 3}
+      from: 0.06
+      seconds: 0
+    volume: 0.22
+    pitch: 0.86
+  - name: Ball
+    words:
+    - Ball
+    - Marble
+    bits:
+    - clip: {fileID: 8300000, guid: ad75df6220de31542bd531cd86e47e20, type: 3}
+      from: 0.07
+      seconds: 0.24
+    - clip: {fileID: 8300000, guid: ad75df6220de31542bd531cd86e47e20, type: 3}
+      from: 0.33
+      seconds: 0.18
+    - clip: {fileID: 8300000, guid: 6e2aaa04b606c0049b416e4fc45c0036, type: 3}
+      from: 0.55
+      seconds: 0.16
+    - clip: {fileID: 8300000, guid: 0bf0a631a8d2f604785988f043874ffb, type: 3}
+      from: 0.43
+      seconds: 0.18
+    volume: 0.6
+    pitch: 1
+  - name: Rubber
+    words:
+    - Tyre
+    - Tire
+    - Wheel
+    - Boot
+    bits:
+    - clip: {fileID: 8300000, guid: cfb3f31a3e4974faab3ecce1e8eb035f, type: 3}
+      from: 0.06
+      seconds: 0
+    - clip: {fileID: 8300000, guid: f35c236fc97db4309b80d8b34da60785, type: 3}
+      from: 0
+      seconds: 0
+    - clip: {fileID: 8300000, guid: e6a455d6479c94839a0ef45a30089b17, type: 3}
+      from: 0
+      seconds: 0
+    volume: 0.3
+    pitch: 1.05
+  - name: Metal
+    words:
+    - Tin_
+    - Can_
+    - Dumbbell
+    - Pan_
+    - Pot_
+    - Kettle
+    - Spoon
+    - Fork
+    - Key_
+    - Bucket
+    - Turntable
+    bits:
+    - clip: {fileID: 8300000, guid: cafd91303a9ae4c378d26b3c26979091, type: 3}
+      from: 0
+      seconds: 0
+    - clip: {fileID: 8300000, guid: a582528a989a849d8b089b8bd4398298, type: 3}
+      from: 0.04
+      seconds: 0.5
+    - clip: {fileID: 8300000, guid: bc8f06db2fa92474897cd8a7fed1fd07, type: 3}
+      from: 0.04
+      seconds: 0
+    volume: 0.3
+    pitch: 1.1
+  - name: Small
+    words:
+    - Pencil
+    - Chalk
+    - Eraser
+    - Crayon
+    - Pen_
+    - Clip
+    - Dice
+    - Chess
+    - Flag
+    - Constructor
+    - Brick
+    - Cone
+    - Card
+    bits:
+    - clip: {fileID: 8300000, guid: 6f519dac1caed294c967af571ddbba50, type: 3}
+      from: 0
+      seconds: 0.3
+    - clip: {fileID: 8300000, guid: bc043a22cae738648a699d1d3af6b29e, type: 3}
+      from: 0.04
+      seconds: 0
+    - clip: {fileID: 8300000, guid: 45dcc27c1c3b1e34e99a6e2cff13f5c4, type: 3}
+      from: 0.05
+      seconds: 0.3
+    - clip: {fileID: 8300000, guid: b1d26cae99a6a904385bb4e37b51e18b, type: 3}
+      from: 0.05
+      seconds: 0.14
+    volume: 0.42
+    pitch: 1.08
+  - name: Everything else
+    words: []
+    bits:
+    - clip: {fileID: 8300000, guid: 7a1a2eee05f0d4891a7a693b1866521b, type: 3}
+      from: 0.02
+      seconds: 0
+    - clip: {fileID: 8300000, guid: f2df404e0aa2343fda3a088cbae0ec1a, type: 3}
+      from: 0.03
+      seconds: 0
+    - clip: {fileID: 8300000, guid: 1ecf85b167cc547beb5e448c3084fd7f, type: 3}
+      from: 0.04
+      seconds: 0
+    - clip: {fileID: 8300000, guid: b2d32d40898777c4faa6254bd0381c4a, type: 3}
+      from: 0.08
+      seconds: 0.16
+    - clip: {fileID: 8300000, guid: 56acbb148fe08c245a772927260b7e4f, type: 3}
+      from: 0.2
+      seconds: 0.16
+    - clip: {fileID: 8300000, guid: 69d9826adbfa3484f87c7b1d0bbddf56, type: 3}
+      from: 0.13
+      seconds: 0.18
+    - clip: {fileID: 8300000, guid: 395f45017cdc3de4499222c1e9137d80, type: 3}
+      from: 0.16
+      seconds: 0.24
+    volume: 0.5
+    pitch: 1
+  soft: 5
+  hard: 60
+  smallPitch: 1.18
+  bigPitch: 0.78
+  wait: 0.11
+  atOnce: 6
+  reachSmall: 60
+  reachBig: 260
+  quietStart: 5

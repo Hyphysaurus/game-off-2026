@@ -50,6 +50,8 @@ namespace ShiftJam
         private MagazinePart _part;     // the magazine on the model, found once
         private WeaponHoldSettings _feel;   // what a kick of 1 is
         private WeaponAmmoSettings _shared; // the puff at the barrel
+        private WeaponHolder _feelsOf; private GunFeel _feels;   // this gun's own flash, crack and star (D-0591)
+        private GunFeel Feels { get { if (_feelsOf != Holder) { _feelsOf = Holder; _feels = null; if (Holder != null) Holder.TryGetComponent(out _feels); } return _feels; } }
 
         /// <summary>The rounds in this gun and in reserve for it. They stay with the gun when it is put away or dropped.</summary>
         public Magazine Magazine { get { magazine.Fill(); return magazine; } }   // filled the first time anyone looks
@@ -72,8 +74,9 @@ namespace ShiftJam
         public float ShotSpeed => shotSpeed;
 
         // The kick: the barrel flips up and the gun jumps back along its barrel, then settles (the test room's rule).
-        public override Quaternion PoseRotation => Quaternion.Euler(-Feel.recoilUpDegrees * recoil * _kick, 0f, 0f);
-        public override Vector3 PosePosition => Vector3.back * (Feel.recoilBack * recoil * _kick);
+        // After it, a shotgun is pumped and a sniper's bolt worked (GunFeel, D-0591).
+        public override Quaternion PoseRotation => Quaternion.Euler(-Feel.recoilUpDegrees * recoil * _kick, 0f, 0f) * (Feels != null ? _feels.Tip(this) : Quaternion.identity);
+        public override Vector3 PosePosition => Vector3.back * (Feel.recoilBack * recoil * _kick) + (Feels != null ? _feels.Draw(this) : Vector3.zero);
 
         public override Vector3 MuzzleOffset => muzzle != null ? Quaternion.Inverse(transform.rotation) * (muzzle.position - transform.position) : Vector3.zero;
 
@@ -173,8 +176,9 @@ namespace ShiftJam
             AudioClip own = ammoClip == null ? shot.FireClip() : null;
             if (own != null) Holder.PlayClip(own, Mathf.Pow(Mathf.Max(1f, _shared.firePitchSpread), Random.Range(-1f, 1f)));   // a little higher or lower each shot, as the test room's
             else Holder.PlayClip(ammoClip != null ? ammoClip : fireClip, Random.Range(1.05f, 1.25f));
-            // A puff at the barrel, so each shot can be seen leaving.
-            if (_shared.puffAmount > 0)
+            // This gun's own flash and crack (D-0591); without one, a puff at the barrel, so each shot can be seen leaving.
+            bool flashed = ammoClip == null && Feels != null && _feels.Shot(this, muzzle != null ? muzzle : transform, dir, scale);
+            if (!flashed && _shared.puffAmount > 0)
                 PaintSplats.InScene().Puff(from + dir * (0.03f * scale), dir, _shared.puffColour, _shared.puffAmount, _shared.puffSpeed * scale, _shared.puffSize * scale, 0f, _shared.puffSeconds);
             Holder.AmmoChanged();
             return true;

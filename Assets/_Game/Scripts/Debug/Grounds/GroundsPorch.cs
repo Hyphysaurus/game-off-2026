@@ -323,7 +323,7 @@ namespace ShiftJam
             if (c == null) return;
             var parts = new List<string>();
 
-            // The trampoline: the kit's, with a pad on its bed that throws a kid (a toy bounces nowhere: it is the kid's).
+            // The trampoline: the kit's, with a pad on its bed that throws a kid on to the balcony, and one that lets a toy hop (D-0598).
             GameObject tramp = k.Put(k.kit.trampoline, k.Group("Climb"), c.trampoline.x, c.trampoline.y, 0f, 0f, c.trampolineWidth);
             if (tramp != null)
             {
@@ -341,6 +341,7 @@ namespace ShiftJam
                 so.FindProperty("height").floatValue = c.launchHeight;
                 so.FindProperty("visual").objectReferenceValue = tramp.transform;
                 so.ApplyModifiedPropertiesWithoutUndo();
+                ToyHopLander.ForToys(bed.transform);   // D-0598
                 parts.Add($"a trampoline {tb.size.x:F0} wide at ({c.trampoline.x:F0}, {c.trampoline.y:F0}) throwing a kid {c.launchHeight} of its units ({c.launchHeight * 35f:F0})");
             }
             else parts.Add("NO trampoline (kit > Trampoline is empty)");

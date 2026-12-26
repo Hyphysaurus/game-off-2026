@@ -73,7 +73,8 @@ namespace ShiftJam
         public bool Reeling => _state == State.Back || _state == State.Pulling || (_state == State.Swinging && _ropeLength > _ropeWant + 0.01f);
         public Vector3 Tip => _tip;
         public Vector3 Velocity => _velocity;
-        public Vector3 HandPoint => transform.TransformPoint(new Vector3(0f, 1.5f, 0.32f));
+        public Vector3 HandPoint => transform.TransformPoint(Hands);
+        private static readonly Vector3 Hands = new Vector3(0f, 1.68f, 0.24f);   // overhead, so the body hangs from them (D-0590; before, in front of the face)
         public Vector3 Line { get; private set; } = Vector3.down;
         public Vector3 Push { get; private set; }
         public bool Climbing => false;
@@ -282,8 +283,9 @@ namespace ShiftJam
             _at = Time.time;
             _expected = HandPoint;
             Aim();
-            _posed = _animation != null && _animation.Has(PlayerAnimation.RopeHang);
-            if (_posed) _animation.Play(PlayerAnimation.RopeHang, 1f);
+            int hang = _animation != null && _animation.Has(PlayerAnimation.HookSwing) ? PlayerAnimation.HookSwing : PlayerAnimation.RopeHang;   // D-0590: the body swings (RopeBody says how far)
+            _posed = _animation != null && _animation.Has(hang);
+            if (_posed) _animation.Play(hang, 1f);
             if (!_to.stands) { StartSwing(s); return; }
             FindEdge(s);
             _pullFrom = Mathf.Clamp(Vector3.Dot(came, (Goal(s) - transform.position).normalized), _s.pullStart * s, _s.pullSpeed * s);
@@ -394,7 +396,7 @@ namespace ShiftJam
                 under = Mathf.Max(under, Cast(clear, Vector3.down, 200f * s, out RaycastHit floor) ? tip.y - floor.point.y : 200f * s);
             }
             float most = _to.spot != null && _to.spot.Rope > 0f ? _to.spot.Rope : _s.swingRope;
-            _ropeWant = Mathf.Clamp(under - (_s.swingFloor + 1.5f) * s, Mathf.Min(_s.swingRopeLeast, most) * s, most * s);
+            _ropeWant = Mathf.Clamp(under - (_s.swingFloor + Hands.y) * s, Mathf.Min(_s.swingRopeLeast, most) * s, most * s);
             Vector3 v = new Vector3(_velocity.x, 0f, _velocity.z);
             if (v.sqrMagnitude < s * s) v = new Vector3(tip.x - transform.position.x, 0f, tip.z - transform.position.z);
             if (v.sqrMagnitude > 1e-4f) _yaw = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg;

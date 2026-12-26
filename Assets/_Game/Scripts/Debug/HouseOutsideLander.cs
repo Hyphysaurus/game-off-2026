@@ -29,7 +29,7 @@ namespace ShiftJam
         private static readonly Rect Bed = Rect.MinMaxRect(-135f, -135f, 135f, 135f), Garage = Rect.MinMaxRect(-130f, -130f, 130f, 130f), Play = Rect.MinMaxRect(280f, -308f, 680f, 28f), Down = Rect.MinMaxRect(25f, -335f, 685f, 65f), Wing = Rect.MinMaxRect(279f, -490f, 476f, -368f), West = Rect.MinMaxRect(-135f, -335f, 280f, -200f);   // West: the upper floors of the west wing (D-0567); its ground floor ends at the garage's own west face
         private const float WingTop = 171f, BedRise = 88f, PlayRise = 88f, WingRise = 42f, WestTop = 176f, WestRise = 48.5f, AlleyLow = -14f, AlleyPitch = 0.1f;
         private const float LeanSouth = -341f, LeanLow = -28.5f, LeanPitch = 0.3267f;   // the low roof: its eave, its height there, how steep
-        private const float HallEast = 457f, HallNorth = 124f, HallTop = 121.2f;   // the stair hall over the veranda (D-0567): one box from the bedroom to past the landing, its own flat roof
+        private const float HallEast = 457f, HallNorth = 162f, HallTop = 121.2f;   // the stair hall over the veranda (D-0567): one box from the bedroom to past the landing, its own flat roof
         private const float BayWest = -84f, HoodWest = 10f, HoodSouth = -199f, HallSouth = -161f;
         private static float Lean(float z) => LeanLow + (z - LeanSouth) * LeanPitch;
         private static float PlayPitch => PlayRise / (Play.height * 0.5f);
@@ -37,11 +37,11 @@ namespace ShiftJam
         // no piece may reach into these: west, east, floor, top, south, north
         private static readonly (string name, Bounds inside)[] Rooms =
         {
-            In("bedroom", -130f, 130f, 0f, 130f, -130f, 130f), In("playroom", 285f, 675f, 0f, 130f, -302f, 22f), In("games room", 135f, 281f, 0f, 120f, -119f, 60f), In("upstairs hall", 135f, 456f, 0f, 120f, 62f, 124f), In("hallway", -60f, 232f, 0f, 27f, -160f, -140f),
+            In("bedroom", -130f, 130f, 0f, 130f, -130f, 130f), In("playroom", 285f, 675f, 0f, 130f, -302f, 22f), In("games room", 135f, 281f, 0f, 120f, -119f, 60f), In("upstairs hall", 135f, 456f, 0f, 120f, 62f, 161f), In("hallway", -60f, 232f, 0f, 27f, -160f, -140f),
             In("hallway's tall end", 232f, 281f, 0f, 130f, -196f, -140f), In("wardrobe", 280f, 475f, 0f, 170f, -489f, -369f), In("tunnel", 60f, 231f, -27f, 11f, -186f, -174f), In("downstairs", 30f, 680f, -160f, -30f, -330f, 60f), In("garage", -128f, 24f, -160f, -31f, -128f, 128f),
             In("tool room", -128f, 24f, -160f, -31f, -330f, -131f), In("study", -130f, 279f, 0f, 110f, -330f, -202f), In("attic", -130f, 279f, 116f, 176f, -330f, -202f), In("attic's middle", -130f, 279f, 176f, 206f, -284f, -248f),
         };
-        private static readonly (string name, Bounds inside)[] Stairs = { In("stairs", 272f, 456f, -152f, -8f, 8f, 59f), In("stairs' landing", 420f, 456f, -48f, 0f, 62f, 92f), In("upper flight's lower half", 380f, 420f, -20f, 0f, 62f, 92f), In("bridge and turn", 286f, 456f, 0f, 120f, 28f, 62f) };
+        private static readonly (string name, Bounds inside)[] Stairs = { In("stairs", 272f, 456f, -152f, -8f, 8f, 59f), In("stairs' landing", 400f, 456f, -48f, 0f, 62f, 161f), In("upper flight's lower half", 360f, 400f, -20f, 0f, 112f, 161f), In("bridge and turn", 286f, 456f, 0f, 120f, 28f, 62f) };
         private static (string, Bounds) In(string name, float x0, float x1, float y0, float y1, float z0, float z1) { var b = new Bounds(); b.SetMinMax(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1)); return (name, b); }
 
         // ------------------------------------------------------------------ what is being made
@@ -228,9 +228,13 @@ namespace ShiftJam
                 if (side > 0f) { Poly(Skin.Brick, "wing over the roof", way, V(x, High + Lift - 1f, Play.yMin), V(x, WingTop + 2f, Meets(WingTop + 2f)), V(x, WingTop + 2f, Play.yMin)); continue; }
                 float end = Meets(WingTop + 2f); Poly(Skin.Brick, "wing over the roof", way, V(x, High - 2f, Play.yMin), V(x, High - 2f, end), V(x, WingTop + 2f, end), V(x, WingTop + 2f, Play.yMin)); Poly(Skin.Brick, "wing over the roof", Vector3.forward, V(x, High - 2f, end), V(x + 1.4f, High - 2f, end), V(x + 1.4f, WingTop + 2f, end), V(x, WingTop + 2f, end)); Poly(Skin.Brick, "wing over the roof", Vector3.down, V(x, High - 2f, Play.yMin), V(x + 1.4f, High - 2f, Play.yMin), V(x + 1.4f, High - 2f, end), V(x, High - 2f, end));
             }
-            // the upstairs stairs' turn hangs under the veranda's ceiling as a bare brick box: cased in
-            // D-0565: only its underside and its outer sides, and looks only. It was a whole box and solid: its top and its south face stood inside, a bare block 18 high across the landing
-            Case(Skin.Trim, "stairs' casing", V(379.1f, -52.8f, 61.9f), V(458.4f, -30.8f, 94.4f)); Case(Skin.Trim, "stairs' casing", V(338.8f, -31.9f, 65.1f), V(379.1f, -30.8f, 94.4f));
+            // D-0594: the upstairs stands out over the veranda (HallNorth), on struts from the veranda's posts; the stairs hang under it as a bay of their own
+            const float Bay = 319f, Shaft = 398f, BayFoot = -51.6f, Under = 110f, Eaves = -6.6f; float north = HallNorth + 0.15f, o = 0.9f;
+            void Band(string what, float y, float tall, params Vector2[] line) { for (int i = 0; i + 1 < line.Length; i++) Beam(Skin.Trim, what, V(line[i].x, y, line[i].y), V(line[i + 1].x, y, line[i + 1].y), 2f, tall); }
+            Band("stair bay's foot", BayFoot + 2.4f, 6f, new Vector2(Shaft - o, 62f), new Vector2(Shaft - o, Under - o), new Vector2(Bay - o, Under - o), new Vector2(Bay - o, north + o), new Vector2(HallEast + o, north + o), new Vector2(HallEast + o, 62f));
+            Band("upstairs hall's foot", Eaves + 2.2f, 7f, new Vector2(135.4f, north + o), new Vector2(HallEast + o, north + o), new Vector2(HallEast + o, 125f));
+            foreach (float x in new[] { 141.5f, 221f, 300.3f }) { Beam(Skin.Trim, "strut", V(x, -44f, 123f), V(x, Eaves - 1.4f, HallNorth - 5f), 4f, 4f); Beam(Skin.Trim, "strut's head", V(x, Eaves - 2f, 125f), V(x, Eaves - 2f, HallNorth + 0.6f), 4.4f, 3f); }
+            foreach (float x in new[] { 379.7f, 452f }) { Beam(Skin.Trim, "bay's strut", V(x, -88f, 123f), V(x, BayFoot - 1f, HallNorth - 5f), 4f, 4f); Beam(Skin.Trim, "strut's head", V(x, BayFoot - 1.8f, 113f), V(x, BayFoot - 1.8f, HallNorth + 0.6f), 4.4f, 3f); }
             // the bay: the hallway's west end carried down to the lawn, its south face over to the tunnel's corner
             float bs = HallSouth - Off, bw = BayWest - Off, under = 2.3f;
             Poly(Skin.Brick, "bay south", Vector3.back, V(bw, AlleyLow - 3f, bs), V(HoodWest, AlleyLow - 3f, bs), V(HoodWest, Lean(bs) - under, bs), V(bw, Lean(bs) - under, bs)); _solid.Add((V(bw, AlleyLow - 3f, bs), V(HoodWest + 1f, 27f, bs + 1f)));
@@ -255,7 +259,7 @@ namespace ShiftJam
             foreach (int x in new[] { -1, 1 }) foreach (int z in new[] { -1, 1 }) { if (x < 0 || z > 0) Corner("bedroom corner", x * Bed.xMax, z * Bed.yMax, x, z, 0f, High + 1f); if (x < 0 && z > 0) Corner("garage corner", x * Garage.xMax, z * Garage.yMax, x, z, Lawn + 8f, -5f); }
             Corner("bedroom corner", Bed.xMax, Bed.yMin, 1, -1, 44f, High + 1f); foreach (int z in new[] { -1, 1 }) Corner("playroom corner", Play.xMax, z < 0 ? Play.yMin : Play.yMax, 1, z, 0f, High + 1f);
             WestCorners(Corner); Corner("ground floor corner", Down.xMax, Down.yMin, 1, -1, Lawn + 8f, -31f); Corner("ground floor corner", Down.xMax, Down.yMax, 1, 1, Lawn + 8f, -31f);
-            foreach (int x in new[] { -1, 1 }) Corner("wing corner", x < 0 ? Wing.xMin : Wing.xMax, Wing.yMin, x, -1, Lawn + 8f, WingTop + 1f); Corner("playroom corner", Play.xMin, Play.yMax, -1, 1, HallTop + 1f, High + 1f); Corner("stair hall's corner", HallEast, HallNorth, 1, 1, -6f, HallTop, 6f); Corner("bay corner", BayWest, HallSouth, -1, -1, AlleyLow + 6f, 26f, 7f);
+            foreach (int x in new[] { -1, 1 }) Corner("wing corner", x < 0 ? Wing.xMin : Wing.xMax, Wing.yMin, x, -1, Lawn + 8f, WingTop + 1f); Corner("playroom corner", Play.xMin, Play.yMax, -1, 1, HallTop + 1f, High + 1f); Corner("stair hall's corner", HallEast, HallNorth, 1, 1, -51f, HallTop - 0.3f, 6f); Corner("stair hall's corner", 135f, HallNorth, -1, 1, 0.5f, HallTop - 0.3f, 6f); Corner("stair bay's corner", 319f, HallNorth, -1, 1, -51f, -7f, 6f); Corner("bay corner", BayWest, HallSouth, -1, -1, AlleyLow + 6f, 26f, 7f);
 
             // under the eaves, and where one storey stands out over the other
             void Level(string what, float y, params Vector2[] line) { for (int i = 0; i + 1 < line.Length; i++) Beam(Skin.Trim, what, V(line[i].x, y, line[i].y), V(line[i + 1].x, y, line[i + 1].y), 2f, 7f); }
@@ -263,7 +267,7 @@ namespace ShiftJam
             Level("bedroom frieze", High - 1.5f, A(Bed.xMin - o, Bed.yMin - o), A(Bed.xMin - o, Bed.yMax + o)); Level("bedroom frieze", High - 1.5f, A(Bed.xMax + o, Bed.yMin - o), A(Bed.xMax + o, -120f)); Level("playroom frieze", High - 1.5f, A(Wing.xMax + 1f, Play.yMin - o), A(Play.xMax + o, Play.yMin - o)); Level("playroom frieze", High - 1.5f, A(458f, Play.yMax + o), A(Play.xMax + o, Play.yMax + o));
             Level("bedroom floor line", -1.5f, A(BayWest - 1f, Bed.yMin - o), A(Bed.xMin - o, Bed.yMin - o), A(Bed.xMin - o, 129f)); Level("playroom floor line", -1.5f, A(Wing.xMax + 1f, Play.yMin - o), A(Play.xMax + o, Play.yMin - o), A(Play.xMax + o, Play.yMax + o), A(HallEast + 1f, Play.yMax + o));
             Level("ground floor's top", -31f, A(Garage.xMin - Off - o, Garage.yMin), A(Garage.xMin - Off - o, West.yMin - Off - o), A(Wing.xMin - 1f, West.yMin - Off - o)); Level("west wing floor line", -1.5f, A(West.xMin - o, West.yMax + o), A(West.xMin - o, West.yMin - o), A(Wing.xMin - 1f, West.yMin - o)); Level("west wing frieze", WestTop - 1.5f, A(Wing.xMin - 1f, West.yMin - o), A(West.xMin - o, West.yMin - o), A(West.xMin - o, West.yMax + o), A(Play.xMin - 1f, West.yMax + o)); Level("ground floor's top", -31f, A(Wing.xMax + 1f, Down.yMin - o), A(Down.xMax + o, Down.yMin - o), A(Down.xMax + o, Down.yMax + o), A(548f, Down.yMax + o));
-            Level("upstairs hall's top", HallTop + 0.8f, A(135f, HallNorth + 1f), A(HallEast + 1f, HallNorth + 1f), A(HallEast + 1f, 29f)); Level("wing frieze", WingTop - 1.5f, A(Wing.xMin - o, Meets(WingTop)), A(Wing.xMin - o, Wing.yMin - o)); Level("wing frieze", WingTop - 1.5f, A(Wing.xMax + o, Wing.yMin - o), A(Wing.xMax + o, Meets(WingTop)));
+            Level("upstairs hall's top", HallTop + 0.8f, A(133.9f, 136f), A(133.9f, HallNorth + 1f), A(HallEast + 1f, HallNorth + 1f), A(HallEast + 1f, 29f)); Level("wing frieze", WingTop - 1.5f, A(Wing.xMin - o, Meets(WingTop)), A(Wing.xMin - o, Wing.yMin - o)); Level("wing frieze", WingTop - 1.5f, A(Wing.xMax + o, Wing.yMin - o), A(Wing.xMax + o, Meets(WingTop)));
         }
 
         /// <summary>A stone foot round the house, ten high and 1.4 proud, not across a door nor through a game.</summary>

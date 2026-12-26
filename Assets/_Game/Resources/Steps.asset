@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a40c88173d31d7f4fa81511376f65450, type: 3}
+  m_Name: Steps
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.StepSettings
+  on: 1
+  volume: 0.8
+  grounds:
+  - name: Grass
+    words:
+    - Grass
+    - Lawn
+    - Meadow
+    - Moss
+    - Bush
+    - Hedge
+    - Leaf
+    - Leaves
+    - Hay
+    steps:
+    - {fileID: 8300000, guid: 74f95def28a2a39488a4c7e215898531, type: 3}
+    - {fileID: 8300000, guid: 6660e83a490bb0840bb4dbba5190125c, type: 3}
+    - {fileID: 8300000, guid: 43d6d06a3ddc22340bd3bda7d8d274c4, type: 3}
+    - {fileID: 8300000, guid: 8e99e8a900957b74fb860858196d202d, type: 3}
+    - {fileID: 8300000, guid: 796e3c348a734e442b8860d14877fd82, type: 3}
+    - {fileID: 8300000, guid: 0d6e19b42cd51984193cfa2e19cac8b3, type: 3}
+    - {fileID: 8300000, guid: 034440deb3bfad34c8d521a743e3a8e6, type: 3}
+    - {fileID: 8300000, guid: 6f451771afec9e54fa7be990f8471549, type: 3}
+    - {fileID: 8300000, guid: 60bf81f3cae975144996f3a77628e1c2, type: 3}
+    - {fileID: 8300000, guid: bf216434ca88a4e42bd6bc2d007f2c49, type: 3}
+    lands:
+    - {fileID: 8300000, guid: 22f399225fc38c742b441e41db75bb6e, type: 3}
+    - {fileID: 8300000, guid: a1555a9633c0f5e4b9e983eea0b971cf, type: 3}
+    - {fileID: 8300000, guid: 61d5bdb687aa0b84c97ac48f88c24d33, type: 3}
+    - {fileID: 8300000, guid: adfd90040bec65b459f1ea0fdbd9c2f1, type: 3}
+    - {fileID: 8300000, guid: 30b5737e043bbda46b05aaae72b0ebf9, type: 3}
+    volume: 0.2
+    dust: {r: 0.52, g: 0.56, b: 0.34, a: 1}
+    kicksUp: 0.8
+  - name: Sand
+    words:
+    - Sand
+    - Beach
+    - Dune
+    steps:
+    - {fileID: 8300000, guid: 10628a9505af83846bfee8549d805111, type: 3}
+    - {fileID: 8300000, guid: f632e6288f80cae439cab5a696ee9d84, type: 3}
+    - {fileID: 8300000, guid: b23bf758c09075f42b41d970c8812d21, type: 3}
+    - {fileID: 8300000, guid: 0cbae11cdbdcd1c49a6519234941eef4, type: 3}
+    - {fileID: 8300000, guid: 702ebabf5b3a0664e9cb031c5857464e, type: 3}
+    - {fileID: 8300000, guid: 56a99cefd7cb85940b823643e5ccf6ae, type: 3}
+    - {fileID: 8300000, guid: b9f8a4d9d3be1ba45a1949fe3670185b, type: 3}
+    - {fileID: 8300000, guid: daa9d69223bd3bc4fbfe8ed38e45c7b7, type: 3}
+    - {fileID: 8300000, guid: 106cc41805ac45d4ca6a9ccaf23f0c8d, type: 3}
+    - {fileID: 8300000, guid: c1064a72a7972f641ad1e5f56b6d8d91, type: 3}
+    lands:
+    - {fileID: 8300000, guid: ccbcdb5fb8f0adf4083f2df1a9f89b3b, type: 3}
+    - {fileID: 8300000, guid: a2e7cd64630e9ba4a9dec3932728aa53, type: 3}
+    - {fileID: 8300000, guid: 53b01e936e977d540acc03cc2660f132, type: 3}
+    volume: 0.2
+    dust: {r: 0.72, g: 0.61, b: 0.41, a: 1}
+    kicksUp: 1.6
+  - name: Metal
+    words:
+    - Metal
+    - Steel
+    - Sink
+    - Oven
+    - Stove
+    - Fridge
+    - Pan_
+    - Kettle
+    - Washer
+    - Dryer
+    - Boiler
+    - Grill
+    - Minivan
+    - Microwave
+    - Radiator
+    - Pipe
+    steps:
+    - {fileID: 8300000, guid: 1da322a0d076f5149b75d2645ec692f0, type: 3}
+    - {fileID: 8300000, guid: cd54ca2d35a1e824db96dadf862945b7, type: 3}
+    - {fileID: 8300000, guid: 2eed0eb8ca96f744eb9d05a258add84f, type: 3}
+    - {fileID: 8300000, guid: 0e9f378493770534ab13d0f5fea7774a, type: 3}
+    - {fileID: 8300000, guid: 3d565baf3ef77f9448fa01c218ee6f88, type: 3}
+    lands: []
+    volume: 0.34
+    dust: {r: 0.6, g: 0.62, b: 0.65, a: 1}
+    kicksUp: 0.2
+  - name: Stone
+    words:
+    - Tile
+    - Garage
+    - Road
+    - Concrete
+    - Stone
+    - Brick
+    - Pavement
+    - Asphalt
+    - Driveway
+    - Marble
+    - Hearth
+    - Boulder
+    - Rock_
+    - Rocks
+    - Kerb
+    - Ceramic
+    steps:
+    - {fileID: 8300000, guid: b59707da33f5ec3439cd3e04a6eca47a, type: 3}
+    - {fileID: 8300000, guid: d2c00558ac014804ca9e2bb79135c214, type: 3}
+    - {fileID: 8300000, guid: 9a4c0734217eb124885418335f2c6f93, type: 3}
+    - {fileID: 8300000, guid: 98c4fcb6ebeef2549b78e1b453aa4cbb, type: 3}
+    - {fileID: 8300000, guid: 7645bebbdff449d41a7e593921088345, type: 3}
+    - {fileID: 8300000, guid: d7716d006fb678746a070613363bbf0d, type: 3}
+    - {fileID: 8300000, guid: 1fc2655b9cf290242ab9f02b7c74f2ab, type: 3}
+    - {fileID: 8300000, guid: 6e15d3cd651552445ae056097d8279f1, type: 3}
+    - {fileID: 8300000, guid: fc675714bc29b934bbff1672494fcd22, type: 3}
+    - {fileID: 8300000, guid: 0fd49ba55977da0448a6e7b63439b1c7, type: 3}
+    lands:
+    - {fileID: 8300000, guid: 0018337bece04904ca8bcfb472de451d, type: 3}
+    - {fileID: 8300000, guid: 59736c5b37065dc40acb66a9a92d4f5c, type: 3}
+    - {fileID: 8300000, guid: 2d0a10c6b04cf814ba050b03f6db9ebc, type: 3}
+    - {fileID: 8300000, guid: efc9286f29c6fb746bf4b7ae74b49296, type: 3}
+    - {fileID: 8300000, guid: 09b465986f2ac9f4c8a2d46d41a7f073, type: 3}
+    volume: 0.3
+    dust: {r: 0.62, g: 0.59, b: 0.54, a: 1}
+    kicksUp: 0.7
+  - name: Earth
+    words:
+    - Dirt
+    - Earth
+    - Soil
+    - Mud
+    - Gravel
+    - Path
+    - JamGround
+    steps:
+    - {fileID: 8300000, guid: ef9685dd405d77644baaab30c4a4b747, type: 3}
+    - {fileID: 8300000, guid: 99b1333c6b1c09847b44f0eb451a7f2a, type: 3}
+    - {fileID: 8300000, guid: ee85d0d2b2e2533468ab2f73b24a1d77, type: 3}
+    - {fileID: 8300000, guid: d26111cfb3cc945438a520965c301855, type: 3}
+    - {fileID: 8300000, guid: b1453950932b35a43b61ee22a79e1a96, type: 3}
+    - {fileID: 8300000, guid: 528455bf6435bba49b7d6bfebe0e2008, type: 3}
+    - {fileID: 8300000, guid: 1765d750d18caaa4d905436f7a0b80bd, type: 3}
+    - {fileID: 8300000, guid: 0f2612356ebfe3e49b1d19765c0b516f, type: 3}
+    - {fileID: 8300000, guid: 497d69b29cc98c9449ce754c3bee5fe5, type: 3}
+    - {fileID: 8300000, guid: 7d3bcc7a44f50f34ab185bd6e33302e7, type: 3}
+    lands:
+    - {fileID: 8300000, guid: c836bcd02340e0f409008e4ac7da9940, type: 3}
+    - {fileID: 8300000, guid: 036aa79e366272b4eb316d4c5f5daa08, type: 3}
+    - {fileID: 8300000, guid: 7687cc9d2b8a05a45a03f5b91497cf11, type: 3}
+    - {fileID: 8300000, guid: c9baee12ceff28b43a194c5eb1979dd0, type: 3}
+    - {fileID: 8300000, guid: b58f0c435572dad4fa997c289b50f407, type: 3}
+    volume: 0.22
+    dust: {r: 0.5, g: 0.38, b: 0.26, a: 1}
+    kicksUp: 1.3
+  - name: Carpet
+    words:
+    - Floor Floor
+    - Carpet
+    - Rug
+    - Sofa
+    - Couch
+    - Pillow
+    - Cushion
+    - Mattress
+    - MatBed
+    - Mat_
+    - Blanket
+    - Duvet
+    - Towel
+    - Curtain
+    - Cloth
+    - Cardboard
+    - Plush
+    - Bear
+    steps:
+    - {fileID: 8300000, guid: 0954a98e1863623449ee8d7a6f21edf0, type: 3}
+    - {fileID: 8300000, guid: 3e5eb8c93d3c23c4497a0e814e0d0d54, type: 3}
+    - {fileID: 8300000, guid: e532f5d73abb764478bcaeddfda437c7, type: 3}
+    - {fileID: 8300000, guid: 4c0157a1346c15d40833f58e372e6cfb, type: 3}
+    - {fileID: 8300000, guid: 887328f42e4bb9942b1d951a801aab19, type: 3}
+    lands: []
+    volume: 0.95
+    dust: {r: 0.62, g: 0.62, b: 0.68, a: 1}
+    kicksUp: 0.45
+  - name: Wood
+    words:
+    - Plank
+    - Board
+    - Deck
+    - Wood
+    - Stair
+    - Step
+    - Shelf
+    - Table
+    - Desk
+    - Crate
+    - Door
+    - Bench
+    - Fence
+    - Porch
+    - Trunk
+    - Bookcase
+    - Cabinet
+    steps:
+    - {fileID: 8300000, guid: 10a26cbcaa91d614a9177dc12e323aaa, type: 3}
+    - {fileID: 8300000, guid: d18bd2c68ed62b14585da96e1e390460, type: 3}
+    - {fileID: 8300000, guid: 529e4aa52ebd3654bb273126befdedbe, type: 3}
+    - {fileID: 8300000, guid: 6bf250a9bfa7de54f958d94c69fdf770, type: 3}
+    - {fileID: 8300000, guid: 2d620e84341ab5f4e961c7e92ad5db52, type: 3}
+    - {fileID: 8300000, guid: 92bebc0a60d6cc149a1c598ae8360474, type: 3}
+    - {fileID: 8300000, guid: d5ef56dcad24c1440a2b03c2edb63dbc, type: 3}
+    - {fileID: 8300000, guid: 8d22dcdd66b6d7047b21bce98258f9ad, type: 3}
+    - {fileID: 8300000, guid: 62fde1f3079254943a46b7fcbc4affef, type: 3}
+    - {fileID: 8300000, guid: e2a56c315adec6d459bf97e6c8c46b92, type: 3}
+    lands:
+    - {fileID: 8300000, guid: 9dadf401e94456c4180d7b185277faf3, type: 3}
+    - {fileID: 8300000, guid: 3ac47b4d4354881408b92551d84a1884, type: 3}
+    - {fileID: 8300000, guid: 9c87163ed3e60a2409525e3bce99a920, type: 3}
+    volume: 0.27
+    dust: {r: 0.68, g: 0.62, b: 0.54, a: 1}
+    kicksUp: 0.5
+  - name: Everything else
+    words: []
+    steps:
+    - {fileID: 8300000, guid: 10a26cbcaa91d614a9177dc12e323aaa, type: 3}
+    - {fileID: 8300000, guid: d18bd2c68ed62b14585da96e1e390460, type: 3}
+    - {fileID: 8300000, guid: 529e4aa52ebd3654bb273126befdedbe, type: 3}
+    - {fileID: 8300000, guid: 6bf250a9bfa7de54f958d94c69fdf770, type: 3}
+    - {fileID: 8300000, guid: 2d620e84341ab5f4e961c7e92ad5db52, type: 3}
+    - {fileID: 8300000, guid: 92bebc0a60d6cc149a1c598ae8360474, type: 3}
+    - {fileID: 8300000, guid: d5ef56dcad24c1440a2b03c2edb63dbc, type: 3}
+    - {fileID: 8300000, guid: 8d22dcdd66b6d7047b21bce98258f9ad, type: 3}
+    - {fileID: 8300000, guid: 62fde1f3079254943a46b7fcbc4affef, type: 3}
+    - {fileID: 8300000, guid: e2a56c315adec6d459bf97e6c8c46b92, type: 3}
+    lands:
+    - {fileID: 8300000, guid: 9dadf401e94456c4180d7b185277faf3, type: 3}
+    - {fileID: 8300000, guid: 3ac47b4d4354881408b92551d84a1884, type: 3}
+    - {fileID: 8300000, guid: 9c87163ed3e60a2409525e3bce99a920, type: 3}
+    volume: 0.22
+    dust: {r: 0.66, g: 0.63, b: 0.58, a: 1}
+    kicksUp: 0.4
+  toyVolume: 0.7
+  toyPitch: 1.24
+  lifePitch: 0.93
+  spread: 0.07
+  slow: 0.5
+  crouched: 0.22
+  jump: 0.7
+  landing: 0.75
+  from: 1.2
+  run: 10
+  left: 0.22
+  right: 0.68
+  puff: {fileID: 2100000, guid: 8451cb7cd01ca2647903b6fa254ec6bb, type: 2}
+  puffShape: {fileID: 10200, guid: 0000000000000000e000000000000000, type: 0}
+  runDust: 5
+  jumpDust: 7
+  landDust: 16
+  dustSize: 0.15
+  dustSeconds: 0.42
+  lifeDust: 0.45
+  softLanding: 7
+  hardLanding: 30
+  squash: 0.2
+  lifeSquash: 0.3
+  landSoft: 1.4
+  landHard: 2.8

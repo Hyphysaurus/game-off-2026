@@ -56,6 +56,7 @@ namespace ShiftJam
         private float _releasedAt = float.NegativeInfinity;
         private ArmAim _armAim;              // points a one-handed tool's arm at the crosshair
         private FingerCurl _fistR, _fistL;   // close the hand holding a tool round its handle
+        private TakeOut _takes;              // brings a tool out of the backpack, and takes it back there (D-0590)
         private WeaponHolder _holder;        // the gun in the other hand; it poses its arm first, then calls PoseHands (D-0144)
         private PlayerHands _hands;
         private WeaponHoldSettings _hold;    // the shared fist numbers (a handle in the fist; the arm's reach and limits)
@@ -149,12 +150,17 @@ namespace ShiftJam
 
         /// <summary>Puts the one-handed tool in hand away into its slot (D-0108): out of the world, still carried, its
         /// light left as it was. Nothing happens with empty hands, a plank, or a put-down under way.</summary>
-        public void Stow()
+        public void Stow() => Stow(false);
+
+        /// <summary>As <see cref="Stow()"/>; <paramref name="shown"/>: the hand takes it back into the backpack where that can be seen
+        /// (its key pressed again), and it is switched off there (TakeOut, D-0590).</summary>
+        public void Stow(bool shown)
         {
             if (Held == null || !InBar(Held) || _phase == Phase.Lowering) return;
-            Carryable thing = Held;
+            Carryable thing = Held; bool left = InLeftHand;
             Held = null;
             _phase = Phase.None;
+            if (shown && _takes != null && _takes.ToolAway(thing.transform, left)) return;
             thing.gameObject.SetActive(false);
         }
 
@@ -209,6 +215,8 @@ namespace ShiftJam
             _gripRight = OneHandGrip(thing);
             _phase = Phase.Holding;
             _releasedAt = float.NegativeInfinity;
+            if (_takes == null) TryGetComponent(out _takes);
+            if (_takes != null) { _takes.Forget(thing); if (_takes.Tool(thing.transform, InLeftHand)) _armWeight = 0f; }   // out of the backpack (D-0590)
         }
 
         /// <summary>
@@ -402,7 +410,7 @@ namespace ShiftJam
             // The arm pose fades with a one-handed hold; Update so it is in before the animator evaluates this frame.
             // It starts down as soon as a put-down begins. A plank's pose is the Carry layer's (CarryPose).
             if (animator == null || _layer < 0) return;
-            float target = Held != null && !_twoHanded && _phase != Phase.Lowering ? 1f : 0f;
+            float target = Held != null && !_twoHanded && _phase != Phase.Lowering && !(_takes != null && _takes.Reaching(Held)) ? 1f : 0f;
             _armWeight = Mathf.MoveTowards(_armWeight, target, Time.deltaTime / Mathf.Max(0.01f, armFade));
             animator.SetLayerWeight(_layer, InLeftHand ? 0f : _armWeight);   // the Arms layer is the right arm's pose
             if (Held != null && Held.TryGetComponent(out Flashlight torch)) torch.Aimed(AimHeld);   // aim held: the beam focuses (D-0141)

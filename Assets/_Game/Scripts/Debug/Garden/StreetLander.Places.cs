@@ -100,7 +100,7 @@ namespace ShiftJam
 
         private static void OnTheChart(Transform p)
         {
-            var set = Resources.Load<ObjectiveSet>("ObjectiveSet"); const string id = "cul-de-sac"; Vector3 lo = V(1545f, -190f, -318f), hi = V(2180f, 210f, 840f);
+            var set = Resources.Load<ObjectiveSet>("ObjectiveSet"); const string id = "cul-de-sac"; Vector3 lo = V(1545f, -190f, -318f), hi = V(2310f, 210f, 960f);
             if (set.zones.All(z => z.id != id))
             {
                 var so = new SerializedObject(set); SerializedProperty zones = so.FindProperty("zones"), z = zones.GetArrayElementAtIndex(zones.arraySize++); z.FindPropertyRelative("id").stringValue = id; z.FindPropertyRelative("title").stringValue = Room; z.FindPropertyRelative("room").stringValue = Room;
@@ -153,7 +153,7 @@ namespace ShiftJam
             _l.Set(goes, ("way", way), ("end", Patroller.End.GoesRound), ("speed", 21f), ("stops", true), ("looksAhead", 122f), ("looksWide", 44f), ("wheels", wheels), ("wheelRadius", round), ("damage", 26f), ("push", 20f), ("lift", 9f), ("again", 1.6f), ("horn", Own("Van_Horn")), ("hit", new Object[] { Sound("Hook_Thud_01") }),
                 ("words", "The ice-cream van! The bin lorry has shut it in, so round and round it goes. There is room for me between its wheels..."));
             var tune = t.gameObject.AddComponent<AudioSource>(); tune.clip = Own("Van_Tune").FirstOrDefault() as AudioClip; tune.loop = true; tune.playOnAwake = true; tune.spatialBlend = 1f; tune.minDistance = 42f; tune.maxDistance = 330f; tune.rolloffMode = AudioRolloffMode.Linear; tune.volume = 0.34f; tune.dopplerLevel = 0.3f;
-            _l.Say($"the van: {b.size:F0}, wheels {wheels.Length} of {round:F1}, a round takes {2f * Mathf.PI * far / 21f:F0} s");
+            _l.Say($"the van: {b.size:F0}, wheels {wheels.Length} of {round:F1}, a round takes {2f * Mathf.PI * far / 21f:F0} s. What is on its roof comes with HighFindsLander: run that after this");
         }
 
         // ---------- bin day ----------
@@ -170,7 +170,7 @@ namespace ShiftJam
             foreach (var (model, x, z, yaw, size, lean) in new[] { ("Cardboard_Box_01", 1790f, -166f, 20f, 1f, 0f), ("Cardboard_Box_04", 1816f, -158f, 70f, 1f, 0f), ("TSP_Pillow_01A", 1801f, -162f, 10f, 36f, 82f), ("TSP_Pillow_01B", 1821f, -174f, 100f, 36f, 80f), ("TSP_Pillow_01C", 1779f, -161f, 60f, 36f, 84f), ("SM_Gen_Env_Leaves_Pile_02", 1804f, -177f, 0f, 14f, 0f) }) Lay(things, model, V(x, Asphalt, z), yaw, size, V(lean, 0f, 0f));
             Soft(p, V(1800f, Level + 6f, -164f), V(58f, 13f, 42f));
             // the bins stand out in front of every house; one has been knocked over
-            foreach (var (i, right, out_, yaw) in new[] { (0, 34f, 151f, 8f), (1, -112f, 150f, -14f), (2, -112f, 152f, 11f), (3, -112f, 151f, -6f) }) { Vector3 at = By(i, right, out_, Paved); Lay(things, i == 2 ? "TSP_Trash_Container_01B" : "TSP_Trash_Container_01A", at, Homes[i].yaw + 90f + yaw, 34f); }
+            foreach (var (i, right, out_, yaw) in new[] { (0, 34f, 151f, 8f), (1, -112f, 150f, -14f), (2, -112f, 152f, 11f), (3, -112f, 151f, -6f) }) { Vector3 at = By(i, right, out_ + More(i), Paved); Lay(things, i == 2 ? "TSP_Trash_Container_01B" : "TSP_Trash_Container_01A", at, Homes[i].yaw + 90f + yaw, 34f); }
             Lay(things, "TSP_Trash_Can_01A", V(1684f, Paved, -96f), 40f, 34f); Lay(things, "TSP_Trash_Can_01A", V(1690f, Paved, -128f), 60f, 34f, V(86f, 0f, 0f)); foreach (var (m, x, z, l) in new[] { ("TSP_Can_01A", 1702f, -118f, 84f), ("TSP_Carton_Juice_01B", 1709f, -128f, 88f), ("TSP_Can_02B", 1699f, -134f, 0f), ("TSP_Paper_Cup_02A", 1712f, -112f, 86f) }) Lay(things, m, V(x, Asphalt, z), z * 7f, 34f, V(l, 0f, 0f));
             things.Make(p, "Boxes, bins and cones", "Street/BinDay", V(1800f, Level, LorryZ), true);
             GameObject oil = Trap(p, "OilSpill", V(1770f, Asphalt + 0.02f, LorryZ + 6f), 20f, 1.5f); oil.name = "Oil under the lorry";

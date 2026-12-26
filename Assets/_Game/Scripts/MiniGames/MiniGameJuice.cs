@@ -43,6 +43,7 @@ namespace ShiftJam
             _streak = game == _last && Time.time - _lastAt < s.streakSeconds ? _streak + 1 : 0; _last = game; _lastAt = Time.time;
             ClawGameHud.Feel(s.punch, 0f, s.good); bool sits = Seat(game, out MiniGameSession seat); if (sits) seat.Feel(s.zoom, 0f, 0.22f);
             if (spot.Is) Show(game, spot, MiniGamePieceFeel.Kind.Good, s); else if (!sits) Walker(game, true, s);
+            Praise(game, spot, sits, s);
             return s.scale.Length == 0 ? 1f : Mathf.Pow(2f, s.scale[Mathf.Min(_streak, s.scale.Length - 1)] / 12f);
         }
 
@@ -50,6 +51,7 @@ namespace ShiftJam
         {
             MiniGameJuiceSettings s = MiniGameJuiceSettings.Load(); _streak = 0; _last = null; if (!s.on) return;
             if (spot.Is) Show(game, spot, MiniGamePieceFeel.Kind.Bad, s); else if (!Seat(game, out _)) Walker(game, false, s);
+            LightRumble.Kick(s.rumbleBad, 0.2f); if (s.toyCheers) Voice(game)?.Sulk();   // D-0592
             ClawGameHud.Feel(0f, s.panelShake, s.bad); if (Seat(game, out MiniGameSession seat)) { seat.Feel(0f, s.seatedShake, s.shakeSeconds); return; }
             Interactor who = MiniGameTurn.PlayerOf(game); ShoulderCamera rig = who != null ? PlayerSlot.RigFor(who) : null; if (rig != null && rig.isActiveAndEnabled) rig.Shake(s.shake, s.shakeSeconds);
         }
@@ -57,10 +59,34 @@ namespace ShiftJam
         public static void Win(GameObject game, MiniGameSpot spot = default)
         {
             MiniGameJuiceSettings s = MiniGameJuiceSettings.Load(); _streak = 0; _last = null; if (!s.on) return; ClawGameHud.Feel(s.winPunch, 0f, s.good); if (spot.Is) Show(game, spot, MiniGamePieceFeel.Kind.Good, s);
+            Crown(game, s);
             ParticleSystem confetti = s.confetti; if (confetti == null) { StarGotSettings star = StarGotSettings.Load(); if (star != null) confetti = star.confetti; } if (confetti == null) return;
             if (Seat(game, out MiniGameSession seat)) { if (seat.View != null) { Transform v = seat.View.transform; Throw(confetti, v.position + v.forward * 5f + v.up * 0.6f, s.seatedConfetti); } return; }
             Interactor who = MiniGameTurn.PlayerOf(game); if (who != null && who.Shifter != null) { float k = who.transform.lossyScale.y; Throw(confetti, who.transform.position + Vector3.up * (2.2f * k), s.confettiSize * k); }
         }
+
+        /// <summary>D-0592: a run of good ones gets a word where it happens (at the 2nd, the 4th, the 7th and so on, so that a game of a hundred
+        /// good moments does not shout at each), the pad says yes, and from the third word on the toy is pleased too.</summary>
+        private static void Praise(GameObject game, MiniGameSpot spot, bool sits, MiniGameJuiceSettings s)
+        {
+            LightRumble.Kick(s.rumbleGood, 0.07f);
+            int n = Mathf.FloorToInt((Mathf.Sqrt(8f * _streak + 1f) - 1f) * 0.5f); if (n < 1 || n * (n + 1) / 2 != _streak || s.streakWords.Length == 0) return;
+            Interactor who = MiniGameTurn.PlayerOf(game); Camera eye = who != null ? PlayerSlot.ViewFor(who) : Camera.main; Vector3? at = null;
+            if (spot.Is) at = spot.At + Vector3.up * spot.Wide; else if (!sits && who != null) at = who.transform.position + Vector3.up * (2.2f * who.transform.lossyScale.y);
+            MiniGameWords.Pop(string.Format(s.streakWords[Mathf.Min(n, s.streakWords.Length) - 1], _streak + 1), eye, at, s.wordPixels, s.wordSeconds, s.wordColours.Length > 0 ? s.wordColours[(n - 1) % s.wordColours.Length] : Color.white);
+            if (n >= 3 && s.toyCheers) Voice(game)?.Pleased();
+        }
+
+        /// <summary>D-0592: a win: the word over everything, the pad, and the toy cheers.</summary>
+        private static void Crown(GameObject game, MiniGameJuiceSettings s)
+        {
+            LightRumble.Kick(s.rumbleWin, 0.45f);
+            if (s.winWords.Length > 0) MiniGameWords.Pop(s.winWords[Random.Range(0, s.winWords.Length)], null, null, s.winPixels, s.winSeconds, s.wordColours.Length > 0 ? s.wordColours[0] : Color.white, true, 0.2f);
+            if (!s.toyCheers) return; Voice(game)?.Cheer();
+            Interactor who = MiniGameTurn.PlayerOf(game); if (who != null && !Seat(game, out _) && who.TryGetComponent(out PlayerAntics toy)) toy.Cheer();
+        }
+
+        private static PlayerVoice Voice(GameObject game) { Interactor who = MiniGameTurn.PlayerOf(game); return who != null && who.TryGetComponent(out PlayerVoice voice) ? voice : null; }
 
         /// <summary>A piece is touched, and that is neither good nor bad.</summary>
         public static void Touch(GameObject game, MiniGameSpot spot) { MiniGameJuiceSettings s = MiniGameJuiceSettings.Load(); if (s.on) Show(game, spot, MiniGamePieceFeel.Kind.Touch, s); }

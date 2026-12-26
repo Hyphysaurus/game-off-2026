@@ -57,6 +57,20 @@ namespace ShiftJam
         [Tooltip("Higher is quicker. 0: it jumps from place to place.")] public float cursorSpeed = 28f;
         public CourseSounds.Cue step = new CourseSounds.Cue(null, 0.1f, 0.04f);
 
+        [Header("Words that jump out (D-0592; PLACEHOLDERS, his to rewrite)")]
+        [Tooltip("For good moments in a row: at the 2nd, the 4th, the 7th, the 11th and so on, in the big block letters; {0} = how many in a row. None: no words.")] public string[] streakWords = { "Nice!", "Great!", "Super!", "Wow!", "Amazing!", "x{0}!" };
+        [Tooltip("One of these for a win (not when the star's own card comes).")] public string[] winWords = { "You did it!", "Hooray!", "Champion!" };
+        [Tooltip("How many canvas pixels one letter pixel is, and how many seconds they stay.")] public int wordPixels = 2, winPixels = 4;
+        public float wordSeconds = 0.95f, winSeconds = 1.9f;
+        public Color[] wordColours = { new Color(1f, 0.92f, 0.45f), new Color(0.55f, 1f, 0.95f), new Color(1f, 0.66f, 0.9f), new Color(0.7f, 1f, 0.55f), new Color(1f, 0.75f, 0.4f) };
+
+        [Header("The pad, the panel, the toy itself (D-0592)")]
+        [Range(0f, 1f)] public float rumbleGood = 0.16f;
+        [Range(0f, 1f)] public float rumbleBad = 0.42f, rumbleWin = 0.65f;
+        [Tooltip("The panel springs in from the side in so many seconds. 0: it is just there.")] public float openSeconds = 0.32f;
+        public CourseSounds.Cue open = new CourseSounds.Cue(null, 0.3f);
+        [Tooltip("After a win the toy cheers, with its voice and, at a game it walks about in, with its arms.")] public bool toyCheers = true;
+
         private static MiniGameJuiceSettings _loaded;
         public static MiniGameJuiceSettings Load()
         {

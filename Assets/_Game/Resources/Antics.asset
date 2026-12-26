@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 384d6e963848b4545ab766a26b48f9f3, type: 3}
+  m_Name: Antics
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.AnticsSettings
+  takeOut: 1
+  backSeconds: 0.17
+  outSeconds: 0.36
+  armsFree: 0.58
+  clipLength: 1.6666667
+  clipFrom: 0.3
+  clipIn: 0.62
+  clipTo: 1.16
+  popFrom: 0.25
+  popMost: 1.22
+  popSeconds: 0.2
+  viewDrop: 0.42
+  viewTip: 44
+  viewSeconds: 0.26
+  puff: {fileID: 5537713211516283820, guid: 63c71c05f1f12d042bd91b7ef53e1549, type: 3}
+  puffSize: 0.75
+  open:
+  - {fileID: 8300000, guid: 6ad8ecdbeb7340a4d83557d27948c32f, type: 3}
+  grab:
+  - {fileID: 8300000, guid: 9acce1380b469024bac1ccf34ae5143a, type: 3}
+  stow:
+  - {fileID: 8300000, guid: f7e0d0c75a032ed4ba261cc392526d9e, type: 3}
+  openVolume: 0.3
+  grabVolume: 0.4
+  stowVolume: 0.32
+  pitch: 1.45
+  flips: 1
+  flipSeconds: 0.52
+  flipClip: 0.75
+  flipFrom: 9
+  flipRoom: 1.7
+  flipOnSprings: 1
+  kickSeconds: 0.3
+  kickClip: 0.42
+  teeters: 1
+  teeterAfter: 0.3
+  teeterAhead: 0.5
+  teeterDrop: 2.6
+  teeterSeconds: 3.4
+  sleepAfter: 50
+  zzz: {fileID: 198271217655587850, guid: 7f88f49194aded242bdbbdb74f4be020, type: 3}
+  zzzSize: 2.2
+  whip: 0.13
+  whipBack: 0.2
+  backpack: {x: 0.05, y: 1.32, z: -0.3}

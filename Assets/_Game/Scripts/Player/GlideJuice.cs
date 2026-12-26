@@ -118,20 +118,33 @@ namespace ShiftJam
         {
             foreach (TrailRenderer t in _trails) if (t != null) t.emitting = false;
             if (!On || landedRider == null) return;
+            Down(landedRider, _s.landSquash, _s.landPuffSize);
+        }
+
+        /// <summary>Any other landing (D-0596): the same squash and the same dust ring, as much of both as it was hard. A glide's own
+        /// landing, still ringing, comes first.</summary>
+        public void Plop(Transform rider, float squash, float ring)
+        {
+            if (!On || rider == null || (_landFeel != null && _landFeel.IsPlaying)) return;
+            Down(rider, squash, ring);
+        }
+
+        private void Down(Transform landedRider, float squash, float ring)
+        {
             EnsureFeel();
             bool any = false;
-            if (_s.landSquash > 0f && Bind(landedRider))
+            if (squash > 0f && Bind(landedRider))
             {
-                Shape(_landSquash, _s.landSquash, _s.landSquashSeconds);
+                Shape(_landSquash, squash, _s.landSquashSeconds);
                 _landSquash.Active = true;
                 any = true;
             }
             else if (_landSquash != null) _landSquash.Active = false;
-            ParticleSystem puff = _s.landPuffSize > 0f ? EnsurePuff() : null;
+            ParticleSystem puff = ring > 0f ? EnsurePuff() : null;
             if (_puffPlay != null) _puffPlay.Active = puff != null;
             if (puff != null)
             {
-                puff.transform.localScale = Vector3.one * _s.landPuffSize;   // live: the player's own size comes from its root
+                puff.transform.localScale = Vector3.one * ring;   // live: the player's own size comes from its root
                 any = true;
             }
             float lift = 0.02f * Mathf.Max(1e-4f, _motor.Scale);   // just off the floor, so the ring never cuts into it
@@ -302,6 +315,7 @@ namespace ShiftJam
                 ParticleSystem.MainModule main = ps.main;
                 main.simulationSpace = ParticleSystemSimulationSpace.World;
                 main.playOnAwake = false;
+                if (ps.name == "Smokecenter") { ParticleSystem.EmissionModule soot = ps.emission; soot.enabled = false; }   // D-0596: black crumbs in the middle of the white ring
                 ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             }
             _puff = system;

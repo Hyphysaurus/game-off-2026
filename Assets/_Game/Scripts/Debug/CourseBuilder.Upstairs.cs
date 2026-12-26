@@ -15,6 +15,9 @@ namespace ShiftJam
     /// D-0567, his "still feels a bit cramped upstairs": the stairs, the hall and the bridge are one open room with a ceiling 120 high
     /// (it was 96, and 36 over the turn), open railings stand where walls did, a gallery runs along the windows past the steps, and a
     /// wide arch leads from the games room into the playroom, so nobody has to squeeze past the stairwell.
+    /// D-0594, his "some upper floor areas, especially around the doors and stairs, are very cramped, lets widen those spaces out": the Stairway Run's tunnel
+    /// is out of the veranda's roof (D-0593), and the upper floor stands 38 out over the veranda. The landing is a shaft along the east wall, 56 wide, the
+    /// flight goes up along the windows, 49 wide (both were 30), the hall is 100 deep (62), and the floor before the playroom's door 82 (34).
     /// </summary>
     public static partial class CourseBuilder
     {
@@ -48,12 +51,15 @@ namespace ShiftJam
                 Solid(shell, part, b.min.x, part == "WellW" ? b.max.x : u.landing.xMax, b.min.y, b.max.y, b.min.z, u.stairsSouth, m); if (part == "WellLid") Solid(shell, part, u.landing.xMax, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z, m);
             }
             Bounds ground = B(Off(under)), turnAt = B(stairs.Find("Step_" + u.turnStep).gameObject); Material underMat = under.GetComponent<Renderer>().sharedMaterial; porch.SetActive(false); under.SetActive(false); float west = u.landing.xMin - u.steps * u.run, stairsTop = turnAt.max.y;
-            // from the outside of the landing's walls (D-0565): from the inside of them its edge was a dark line round the landing
-            void Ring(string name, Bounds b, float from, Material m) { float n = u.landing.yMax + WallThick, e = u.landing.xMax + WallThick; Solid(shell, name, b.min.x, from, b.min.y, b.max.y, b.min.z, b.max.z, m); Solid(shell, name, from, b.max.x, b.min.y, b.max.y, n, b.max.z, m); Solid(shell, name, e, b.max.x, b.min.y, b.max.y, b.min.z, n, m); }
-            Ring("Veranda roof", roof, west, roofMat); Ring("Veranda ceiling", ground, u.hangsFrom, underMat);
+            // D-0594: the shaft along the east wall, the flight along the windows' wall: laid round both, from the outside of their walls
+            float bay = west - WallThick, shaft = u.landing.xMin - 2f, under_ = u.flight.x - 2f, far = u.landing.yMax + WallThick, right = u.landing.xMax + WallThick;
+            void Sheet(string name, Bounds b, Material m) { Solid(shell, name, b.min.x, bay, b.min.y, b.max.y, b.min.z, b.max.z, m); Solid(shell, name, bay, shaft, b.min.y, b.max.y, b.min.z, under_, m); Solid(shell, name, right, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z, m); }
+            Sheet("Veranda roof", roof, roofMat); Sheet("Veranda ceiling", ground, underMat);
+            Solid(shell, "Over the veranda's edge", roof.min.x, bay, roof.min.y, roof.max.y, roof.max.z, far, underMat);   // the hall's floor from below, where it stands out
+            Transform board = porch.transform.parent.Find("Fascia N"); if (board != null) { Bounds f = B(Off(board.gameObject)); Material look = board.GetComponent<Renderer>().sharedMaterial; board.gameObject.SetActive(false); Solid(shell, "Fascia", f.min.x, bay, f.min.y, f.max.y, f.min.z, f.max.z, look); Solid(shell, "Fascia", right, f.max.x, f.min.y, f.max.y, f.min.z, f.max.z, look); }   // the board along the veranda's edge ran right across the landing
             GameObject north = down.Find(u.northWall)?.gameObject; if (north == null) { l.Fail("no " + u.northWall); return; } Off(north); CutWall(root, north, new Vector2(u.landing.xMin, u.landing.xMax), float.MaxValue, true, stairsTop - 0.4f);   // under the landing's boards, not level with them (D-0565)
-            // D-0567, "suspecting some z fighting here": beside the upper flight the old wall's top stood 3 out of the thinner one on it, a cream band along the steps; there it ends under them
-            GameObject beside = down.Find(u.northWallWest)?.gameObject; if (beside == null) { l.Fail("no " + u.northWallWest); return; } CutWall(root, Off(beside), new Vector2(u.hangsFrom, u.landing.xMin), float.MaxValue, true, stairsTop - 2f);
+            // the wall beside it, where the landing reaches over it (it was cut lower for the old flight: whole again)
+            GameObject beside = down.Find(u.northWallWest)?.gameObject; if (beside == null) { l.Fail("no " + u.northWallWest); return; } CutWall(root, Off(beside), new Vector2(u.landing.xMin, u.landing.xMax), float.MaxValue, true, stairsTop - 0.4f);
 
             // ---- floors, from the pack's tiles, boards as downstairs; the landing and its steps
             void Tiles(Transform on, string prefab, Rect r, float y, Material m)
@@ -76,8 +82,8 @@ namespace ShiftJam
             Bounds bw = B(Off(bedWall)), pw = B(Off(playWall));
             Solid(floors, "Bedroom sill", bw.min.x - 0.4f, u.hall.xMin, -1f, 0.02f, u.bedroomDoor.x, u.bedroomDoor.y, trim); Solid(floors, "Playroom sill", u.playroomDoor.x, u.playroomDoor.y, -1f, 0.02f, pw.min.z - 0.4f, u.bridge.yMin, trim);
             Solid(floors, "Landing", u.landing.xMin, u.landing.xMax, stairsTop - 2f, stairsTop, u.stairsNorth, u.landing.yMax, wood); LandingEdge(floors, u, turnAt.min.x); float rise = -stairsTop / u.steps;
-            for (int i = 1; i <= u.steps; i++) { float x0 = u.landing.xMin - i * u.run; Solid(floors, "Step", x0, x0 + u.run, x0 + u.run > u.hangsFrom ? stairsTop - 2f : ground.min.y, stairsTop + i * rise, u.hall.yMin, u.landing.yMax, wood); }
-            Solid(floors, "Under the landing", u.hangsFrom - 1f, u.landing.xMax + 1f, stairsTop - 3f, stairsTop - 2f, u.hall.yMin, u.landing.yMax + 1f, underMat);
+            for (int i = 1; i <= u.steps; i++) { float x0 = u.landing.xMin - i * u.run; Solid(floors, "Step", x0, x0 + u.run, x0 + u.run > u.hangsFrom ? stairsTop - 2f : ground.min.y, stairsTop + i * rise, u.flight.x, u.landing.yMax, wood); }
+            Solid(floors, "Under the landing", bay, shaft, stairsTop - 3f, stairsTop - 2f, under_, far, underMat); Solid(floors, "Under the landing", shaft, right, stairsTop - 3f, stairsTop - 2f, u.hall.yMin, far, underMat);
 
             // ---- walls, inside
             float t1 = WallThick, east = u.landing.xMax;
@@ -89,14 +95,13 @@ namespace ShiftJam
             AlongX("Games N", u.games.xMin, u.games.xMax, u.games.yMax - t1, 0f, u.tall, u.arch, u.archHigh); AlongX("Games S", u.games.xMin, u.games.xMax, u.games.yMin, 0f, u.tall, none, 0f); AlongZ("Games W", u.games.yMin, u.games.yMax, u.games.xMin, 0f, u.tall, none, 0f); AlongZ("Games E", u.games.yMin, u.games.yMax, u.games.xMax - t1, 0f, u.tall, u.wideArch, u.wideHigh);
             // the turn: south and east over the old well's lid, up to the hall's own ceiling; under the gallery the upper flight's north side
             AlongX("Stairs S", u.bridge.xMax, east, u.stairsSouth - t1, -8f, u.tall, none, 0f); AlongX("Stairs S low", u.openFrom, u.landing.xMin, u.stairsSouth - t1, tile.min.y, 0f, none, 0f); AlongZ("Stairs W", u.stairsSouth, u.stairsNorth, u.openFrom - t1, tile.min.y, -1f, none, 0f);
-            AlongZ("Stairs E", u.stairsSouth, u.stairsNorth, east, -8f, u.tall, none, 0f); AlongZ("Landing E", u.stairsNorth, u.landing.yMax, east, bot, u.tall, none, 0f); AlongZ("Gallery E", u.landing.yMax, u.hall.yMax, east, 0f, u.tall, none, 0f);
-            AlongX("Landing N", u.hangsFrom, east, u.landing.yMax, bot, -1f, none, 0f); AlongX("Landing N", west, u.hangsFrom, u.landing.yMax, ground.min.y, -1f, none, 0f);
-            // between the two flights: a wall up to the floor, an open railing on it
-            Solid(shell, "Between the flights", west, u.hangsFrom, tile.min.y, 0f, u.stairsNorth, u.hall.yMin, paint); Solid(shell, "Between the flights", u.hangsFrom, u.landing.xMin, bot, 0f, u.stairsNorth, u.hall.yMin, paint);
-            Solid(shell, "Gallery edge", west, east, -1.6f, 0.1f, u.landing.yMax - 0.6f, u.landing.yMax, trim); Solid(shell, "Flight edge", west, u.landing.xMin, -1.6f, 0.1f, u.hall.yMin, u.hall.yMin + 0.6f, trim); Solid(shell, "Flight edge", u.bridgeEnd, u.landing.xMin, -1.6f, 0.1f, u.stairsNorth - 0.6f, u.stairsNorth, trim);
-            var rails = new Carpentry(Child(root, "Railings"), "Upstairs"); float along = (u.stairsNorth + u.hall.yMin) * 0.5f;
-            rails.Rail(new Vector3(west + 1.4f, 0f, along), new Vector3(u.landing.xMin, 0f, along)); rails.Rail(new Vector3(west + 1.4f, 0f, u.landing.yMax + 1f), new Vector3(east - 0.2f, 0f, u.landing.yMax + 1f), true, false);
-            float end = u.bridgeEnd + 0.1f, half = u.stairsNorth - u.wellWall; rails.Rail(new Vector3(end, 0f, half), new Vector3(end, 0f, along), true, false);
+            AlongZ("Stairs E", u.stairsSouth, u.stairsNorth, east, -8f, u.tall, none, 0f); AlongZ("Landing E", u.stairsNorth, u.landing.yMax, east, bot, u.tall, none, 0f); AlongZ("Gallery E", u.landing.yMax, u.hall.yMax, east, bot, u.tall, none, 0f);
+            AlongX("Landing N", bay, east, u.landing.yMax, bot, 0f, none, 0f); AlongZ("Landing W", under_, u.landing.yMax, bay, bot, 0f, none, 0f);   // the second under the floor's edge at the top step
+            // under the floor: the stairwell's north side, the shaft's west side, the flight's south side; on each a cap and an open railing
+            const float Cap = 0.3f; Solid(shell, "Between the flights", u.openFrom - 1f, shaft, tile.min.y, 0f, u.stairsNorth, u.hall.yMin, paint); Solid(shell, "Shaft", shaft, u.landing.xMin + 0.1f, bot, 0f, u.stairsNorth, u.flight.x, paint); Solid(shell, "Beside the flight", bay, shaft, bot, 0f, under_, u.flight.x, paint);
+            Solid(shell, "Flight edge", west - Cap, u.landing.xMin + 0.1f + Cap, -1.6f, 0.1f, under_ - Cap, u.flight.x + Cap, trim); Solid(shell, "Shaft edge", shaft - Cap, u.landing.xMin + 0.1f + Cap, -1.6f, 0.1f, u.stairsNorth, under_ - Cap, trim);
+            var rails = new Carpentry(Child(root, "Railings"), "Upstairs"); float along = under_ + 1f, corner = shaft + 1f, half = u.stairsNorth - u.wellWall;
+            rails.Rail(new Vector3(west + 1.4f, 0f, along), new Vector3(corner, 0f, along)); rails.Rail(new Vector3(corner, 0f, along), new Vector3(corner, 0f, half), false, true);
             // a picture rail and a cornice: a wall 120 high wants something on it
             void Cornice(Vector3 a, Vector3 c, Vector3 way) { rails.Beam(trim, a + way * 0.9f + Vector3.up * (u.tall - 2f), c + way * 0.9f + Vector3.up * (u.tall - 2f), 1.8f, 4f); }
             Cornice(new Vector3(u.hall.xMin + t1, 0f, u.hall.yMax - t1), new Vector3(east, 0f, u.hall.yMax - t1), Vector3.back); Cornice(new Vector3(east, 0f, u.stairsSouth), new Vector3(east, 0f, u.hall.yMax - t1), Vector3.left); Cornice(new Vector3(u.bridge.xMin, 0f, u.stairsSouth), new Vector3(east, 0f, u.stairsSouth), Vector3.forward); Cornice(new Vector3(u.hall.xMin + t1, 0f, u.hall.yMin), new Vector3(u.bridge.xMin, 0f, u.hall.yMin), Vector3.forward);
@@ -110,9 +115,10 @@ namespace ShiftJam
             void Face(Vector3 a, Vector3 b, float y0, float y1, Vector3 way) { a += way * Out; b += way * Out; if (Vector3.Dot(Vector3.Cross(Vector3.up, b - a), way) < 0f) (a, b) = (b, a); brick.Add(new[] { new Vector3(a.x, y0, a.z), new Vector3(a.x, y1, a.z), new Vector3(b.x, y1, b.z), new Vector3(b.x, y0, b.z) }); }
             float side = PlayroomSide(u);   // D-0560: not the door's own wall piece, which starts 65 further in
             Vector3 V(float x, float z) => new Vector3(x, 0f, z); float eave = u.tall + 1.2f, foot = roof.max.y, n = u.landing.yMax + t1, e = east + t1;
-            Face(V(bw.max.x, u.hall.yMax), V(e, u.hall.yMax), foot, eave, Vector3.forward); Face(V(e, pw.max.z), V(e, u.hall.yMax), -8f, eave, Vector3.right); Face(V(bw.max.x, u.games.yMin), V(side, u.games.yMin), -28f, eave, Vector3.back);
-            // the landing where it hangs under the veranda's ceiling
-            float hang = stairsTop - 3f; Face(V(u.hangsFrom - 1f, n), V(e, n), hang, ground.max.y, Vector3.forward); Face(V(e, u.hall.yMin), V(e, n), hang, ground.max.y, Vector3.right); Face(V(u.hangsFrom - 1f, u.hall.yMin), V(u.hangsFrom - 1f, n), hang, ground.max.y, Vector3.left);
+            float hang = stairsTop - 3f, edge = roof.min.y; Face(V(bw.max.x, u.hall.yMax), V(bay, u.hall.yMax), edge, eave, Vector3.forward); Face(V(bay, u.hall.yMax), V(e, u.hall.yMax), hang, eave, Vector3.forward); Face(V(bw.max.x, roof.max.z), V(bw.max.x, u.hall.yMax), edge, eave, Vector3.left);
+            Face(V(e, pw.max.z), V(e, u.hall.yMax), -8f, eave, Vector3.right); Face(V(bw.max.x, u.games.yMin), V(side, u.games.yMin), -28f, eave, Vector3.back);
+            // the stairs where they hang under the veranda's ceiling and out past it
+            Face(V(e, u.hall.yMin), V(e, n), hang, -8f, Vector3.right); Face(V(bay, under_), V(bay, n), hang, edge, Vector3.left); Face(V(bay, under_), V(shaft, under_), hang, ground.max.y, Vector3.back); Face(V(shaft, u.hall.yMin), V(shaft, under_), hang, ground.max.y, Vector3.left);
             void Slate(float x0, float x1, float z0, float z1, float y) => slate.Add(new[] { new Vector3(x0, y, z0), new Vector3(x0, y, z1), new Vector3(x1, y, z1), new Vector3(x1, y, z0) });
             Slate(bw.max.x, side, u.games.yMin, u.hall.yMin, eave); Slate(bw.max.x, e, u.hall.yMin, u.hall.yMax, eave); Slate(side, e, pw.max.z, u.hall.yMin, eave); Slate(e, 487f, pw.max.z, u.landing.yMin, foot + 0.1f);
             outside.gameObject.AddComponent<MapPiece>().Show = MapPiece.Showing.Hide;   // D-0554: on the map it lay over the games room as a brown box
@@ -128,21 +134,21 @@ namespace ShiftJam
 
             // ---- dressing: trim, windows over the veranda, a few pieces against the walls (the floor is for games)
             void Foot(string name, float x0, float x1, float z0, float z1) => Solid(dress, name, x0, x1, 0f, 6f, z0, z1, trim);
-            Foot("Trim", u.hall.xMin + t1, east, u.hall.yMax - t1 - 0.7f, u.hall.yMax - t1); Foot("Trim", east - 0.7f, east, u.landing.yMax + 2f, u.hall.yMax - t1 - 0.7f); Foot("Trim", u.hall.xMin + t1, u.arch.x, u.hall.yMin, u.hall.yMin + 0.7f); Foot("Trim", u.arch.y, u.bridge.xMin, u.hall.yMin, u.hall.yMin + 0.7f);
+            Foot("Trim", u.hall.xMin + t1, west, u.hall.yMax - t1 - 0.7f, u.hall.yMax - t1); Foot("Trim", east - 0.7f, east, u.landing.yMax + 2f, u.hall.yMax - t1 - 0.7f); Foot("Trim", u.hall.xMin + t1, u.arch.x, u.hall.yMin, u.hall.yMin + 0.7f); Foot("Trim", u.arch.y, u.bridge.xMin, u.hall.yMin, u.hall.yMin + 0.7f);
             Foot("Trim", u.games.xMin + t1, u.games.xMax - t1, u.games.yMin + t1, u.games.yMin + t1 + 0.7f); Foot("Trim", u.games.xMin + t1, u.games.xMin + t1 + 0.7f, u.games.yMin + t1, u.games.yMax - t1); Foot("Trim", u.games.xMax - t1 - 0.7f, u.games.xMax - t1, u.games.yMin + t1, u.wideArch.x); Foot("Trim", u.games.xMax - t1 - 0.7f, u.games.xMax - t1, u.wideArch.y, u.games.yMax - t1);
             // the windows: along the hall and the gallery, and one at the stairs' turn that looks east
-            foreach (float x in new[] { 170f, 240f, 310f, 380f, 434f }) { Pane(dress, new Vector3(x, 32f, u.hall.yMax - t1), Vector3.forward, 58f, 0.4f); Pane(dress, new Vector3(x, 32f, u.hall.yMax + Out), Vector3.back, 58f, 0.22f); }
-            Pane(dress, new Vector3(east, 32f, 90f), Vector3.right, 58f, 0.4f); Pane(dress, new Vector3(east + t1 + Out, 32f, 90f), Vector3.left, 58f, 0.22f);
-            GameObject plant = Furniture(dress, "Plants_15", new Vector3(442f, 0f, 112f), 0f, 52f); if (plant != null) { Flush(plant, Vector3.right, east - 1.4f); Flush(plant, Vector3.forward, u.hall.yMax - t1 - 1.4f); }
+            foreach (var (x, y) in new[] { (170f, 32f), (240f, 32f), (306f, 32f), (370f, 12f), (428f, -14f) }) { Pane(dress, new Vector3(x, y, u.hall.yMax - t1), Vector3.forward, 58f, 0.4f); Pane(dress, new Vector3(x, y, u.hall.yMax + Out), Vector3.back, 58f, 0.22f); }   // down with the stairs
+            foreach (var (z, y) in new[] { (88f, 32f), (142f, -14f) }) { Pane(dress, new Vector3(east, y, z), Vector3.right, 58f, 0.4f); Pane(dress, new Vector3(east + t1 + Out, y, z), Vector3.left, 58f, 0.22f); }
+            GameObject plant = Furniture(dress, "Plants_15", new Vector3(384f, 0f, 98f), 0f, 52f); if (plant != null) { Flush(plant, Vector3.right, shaft - 1.6f); Flush(plant, Vector3.forward, under_ - 1.6f); }   // in the corner of the two railings
             void Against(GameObject g, Vector3 way, float at) { if (g != null) Flush(g, way, at); }
             float gw = u.games.xMin + t1, ge = u.games.xMax - t1, gs = u.games.yMin + t1;
             GameObject couch = Furniture(dress, "Couch_08", new Vector3(208f, 0f, gs + 14f), 0f); Against(couch, Vector3.back, gs + 0.5f); Against(couch, Vector3.left, gw + 1.2f);   // clear of the wide arch (D-0567) HallRug(dress, u); GamesShelf(dress, u);
             int p0 = 0; foreach ((string poster, Vector3 at, Vector3 way) in new[] { ("Poster_11", new Vector3(gw, 60f, -70f), Vector3.right), ("Poster_14", new Vector3(gw, 60f, 10f), Vector3.right), ("Poster_08", new Vector3(ge, 62f, -23f), Vector3.left), ("Painting_01", new Vector3(208f, 62f, gs), Vector3.forward), ("Painting_02", new Vector3(332f, 58f, u.bridge.yMin), Vector3.forward) })
             { GameObject g = Spawn(poster, "Picture " + ++p0, dress, at, Quaternion.LookRotation(way).eulerAngles, 1f); Bounds b = B(g); g.transform.position += Vector3.up * (at.y - b.center.y); Flush(g, -way, Vector3.Dot(at, new Vector3(Mathf.Abs(way.x), 0f, Mathf.Abs(way.z))) + Vector3.Dot(way, Vector3.one) * 0.1f); }
             Transform lights = Child(root, "Lights"); var warm = new Color(1f, 0.88f, 0.72f);
-            PointLight("Hall W", lights, new Vector3(190f, u.tall - 20f, 92f), 200f, 1300f, warm); PointLight("Hall E", lights, new Vector3(322f, u.tall - 20f, 78f), 200f, 1300f, warm); PointLight("Gallery", lights, new Vector3(424f, u.tall - 24f, 84f), 190f, 1200f, warm); PointLight("Games N", lights, new Vector3(208f, u.tall - 18f, 12f), 220f, 1700f, warm, true); PointLight("Games S", lights, new Vector3(208f, u.tall - 18f, -74f), 220f, 1700f, warm);
+            PointLight("Hall W", lights, new Vector3(192f, u.tall - 20f, 112f), 210f, 1500f, warm); PointLight("Hall E", lights, new Vector3(334f, u.tall - 20f, 78f), 210f, 1500f, warm); PointLight("Gallery", lights, new Vector3(424f, u.tall - 24f, 108f), 210f, 1500f, warm); PointLight("Games N", lights, new Vector3(208f, u.tall - 18f, 12f), 220f, 1700f, warm, true); PointLight("Games S", lights, new Vector3(208f, u.tall - 18f, -74f), 220f, 1700f, warm);
             foreach (Light lamp in lights.GetComponentsInChildren<Light>()) { var globe = GameObject.CreatePrimitive(PrimitiveType.Sphere); globe.name = "Globe"; Object.DestroyImmediate(globe.GetComponent<Collider>()); globe.transform.SetParent(lights, false); globe.transform.position = lamp.transform.position + Vector3.up * 5f; globe.transform.localScale = Vector3.one * 11f; var look = globe.GetComponent<Renderer>(); look.sharedMaterial = DownMats.LampGlow; look.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; Vector3 at = globe.transform.position; rails.Box(trim, new Vector3(at.x - 0.4f, at.y + 5f, at.z - 0.4f), new Vector3(at.x + 0.4f, u.tall, at.z + 0.4f)); rails.Box(trim, new Vector3(at.x - 4f, u.tall - 1.4f, at.z - 4f), new Vector3(at.x + 4f, u.tall, at.z + 4f)); }
-            PointLight("Landing", lights, new Vector3(436f, 22f, 56f), 120f, 480f, warm);
+            PointLight("Landing", lights, new Vector3(436f, 18f, 60f), 130f, 560f, warm);
             rails.Lay();
             foreach (string line in Log.ToString().Split('\n').Where(s => s.Contains("MISSING"))) l.Fail(line.Trim());
         }

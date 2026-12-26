@@ -81,7 +81,7 @@ namespace ShiftJam
 
         private static List<(int, int, Pair)> Pairs(List<(Renderer r, Material m)> parts, Transform only)
         {
-            var house = new Bounds(); house.SetMinMax(new Vector3(-160f, -285f, -345f), new Vector3(700f, 260f, 140f)); var faces = new List<Face>();
+            var house = new Bounds(); house.SetMinMax(new Vector3(-160f, -285f, -345f), new Vector3(700f, 260f, 170f)); var faces = new List<Face>();
             foreach (MeshRenderer r in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 if (!r.enabled || r.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly || !r.bounds.Intersects(house) || r.bounds.size.magnitude < 2f || !r.TryGetComponent(out MeshFilter f) || f.sharedMesh == null) continue;

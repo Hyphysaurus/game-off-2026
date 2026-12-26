@@ -25,6 +25,9 @@ namespace ShiftJam
         private Vector3 _lastKick;             // the face kicked off last, since the last landing
         private bool _kicked;
 
+        /// <summary>Off a wall just now (D-0590: the legs push).</summary>
+        public event System.Action Kicked;
+
         private void Awake()
         {
             _motor = GetComponent<PlayerMotor>();
@@ -75,6 +78,7 @@ namespace ShiftJam
             _kicked = true;
             _lastKick = normal;
             _wallAt = float.NegativeInfinity;   // this brush is spent
+            Kicked?.Invoke();
             return true;
         }
 

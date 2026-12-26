@@ -251,7 +251,7 @@ namespace ShiftJam
         private void PutAway(int slot)
         {
             Item item = _items[slot];
-            if (item.Tool != null && _carrier != null && _carrier.Held == item.Tool) { if (_hands != null) _hands.Forget(item.Tool); _carrier.Stow(); }
+            if (item.Tool != null && _carrier != null && _carrier.Held == item.Tool) { if (_hands != null) _hands.Forget(item.Tool); _carrier.Stow(true); }
             else if (item.Weapon != null && _holder != null) _holder.SetDrawn(false);
             Changed?.Invoke();
         }

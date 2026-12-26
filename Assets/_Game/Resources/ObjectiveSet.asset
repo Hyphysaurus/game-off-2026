@@ -966,6 +966,26 @@ MonoBehaviour:
     title: Off the balcony
     room: Garden
     doneWhen: []
+  - id: island-wreck
+    title: The crow's nest
+    room: Garden
+    doneWhen: []
+  - id: island-cave
+    title: What the sea left
+    room: Garden
+    doneWhen: []
+  - id: island-tower
+    title: The old lookout
+    room: Garden
+    doneWhen: []
+  - id: high-wardrobe
+    title: On top of the wardrobe
+    room: Playroom
+    doneWhen: []
+  - id: high-van
+    title: Extra sprinkles
+    room: Cul-de-sac
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

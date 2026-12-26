@@ -16,8 +16,8 @@ MonoBehaviour:
     serializedVersion: 2
     x: 135
     y: 62
-    width: 205
-    height: 62
+    width: 185
+    height: 100
   bridge:
     serializedVersion: 2
     x: 285
@@ -35,26 +35,27 @@ MonoBehaviour:
   tall: 120
   gallery:
     serializedVersion: 2
-    x: 340
-    y: 92
-    width: 116
-    height: 32
+    x: 320
+    y: 62
+    width: 78
+    height: 48
+  flight: {x: 112, y: 161}
   turnStep: 18
   openFrom: 355
   stairsSouth: 28
   stairsNorth: 60
   landing:
     serializedVersion: 2
-    x: 420
+    x: 400
     y: 65
-    width: 36
-    height: 27
+    width: 56
+    height: 96
   steps: 8
   run: 10
-  hangsFrom: 388
+  hangsFrom: 319
   wellWall: 8
   wellBoard: 3
-  rug: {x: 240, y: 105}
+  rug: {x: 240, y: 143}
   bedroomDoor: {x: 78, y: 117}
   playroomDoor: {x: 383, y: 415}
   arch: {x: 184, y: 232}

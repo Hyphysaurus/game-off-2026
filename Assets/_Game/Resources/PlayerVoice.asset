@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5148b913240fc42bd0acd1c88d97a0, type: 3}
+  m_Name: PlayerVoice
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.PlayerVoiceSettings
+  on: 1
+  volume: 0.5
+  toyPitch: 1.22
+  lifePitch: 1
+  spread: 0.04
+  gap: 0.35
+  jump:
+    male:
+    - {fileID: 8300000, guid: b795210cb03f0a241a701eb5e9ef7c2a, type: 3}
+    - {fileID: 8300000, guid: d027b22c71dc345489ca742449b3928c, type: 3}
+    female:
+    - {fileID: 8300000, guid: 49fe919a443f168419a839c640a1548c, type: 3}
+    - {fileID: 8300000, guid: 72c889f5b1e4a25458b0ba4f3b83739c, type: 3}
+    chance: 0.28
+    volume: 0.55
+    wait: 2.5
+    cutsIn: 0
+  flip:
+    male:
+    - {fileID: 8300000, guid: 9d9a8723d14cde9499c98b7ebea4e9b5, type: 3}
+    - {fileID: 8300000, guid: 2d355bbc6de913e4d97ce832dff0e73e, type: 3}
+    - {fileID: 8300000, guid: 0bfa23cceb3e3c84c8b1f585b41e0b32, type: 3}
+    female:
+    - {fileID: 8300000, guid: d65a3efc49fd0f548bd0d2fad544ae40, type: 3}
+    - {fileID: 8300000, guid: 0315528f18b463543a14a44229c720b1, type: 3}
+    - {fileID: 8300000, guid: ba5f9abb8e0237449b2e9f142166b840, type: 3}
+    chance: 0.7
+    volume: 0.9
+    wait: 4
+    cutsIn: 0
+  swing:
+    male:
+    - {fileID: 8300000, guid: 7a3bf479a739ead43af9f7c75725c476, type: 3}
+    - {fileID: 8300000, guid: 2e206dda4966e374f97f2cd4c17b1cfd, type: 3}
+    - {fileID: 8300000, guid: 9d9a8723d14cde9499c98b7ebea4e9b5, type: 3}
+    female:
+    - {fileID: 8300000, guid: ba5f9abb8e0237449b2e9f142166b840, type: 3}
+    - {fileID: 8300000, guid: d65a3efc49fd0f548bd0d2fad544ae40, type: 3}
+    chance: 0.5
+    volume: 0.75
+    wait: 9
+    cutsIn: 0
+  climb:
+    male:
+    - {fileID: 8300000, guid: 69ffde139d590f34da461ce99a8f040d, type: 3}
+    - {fileID: 8300000, guid: 793614217b5cde74bba2ccad64edeab9, type: 3}
+    - {fileID: 8300000, guid: 04e4effda4164154a92681028ca34346, type: 3}
+    female:
+    - {fileID: 8300000, guid: abb654123d499d6489e7051533101640, type: 3}
+    - {fileID: 8300000, guid: 60e196b95ef563f42b331091183b5442, type: 3}
+    - {fileID: 8300000, guid: 9f313e285df8f5a478b6776bd8059300, type: 3}
+    chance: 0.75
+    volume: 0.7
+    wait: 1.2
+    cutsIn: 0
+  fall:
+    male:
+    - {fileID: 8300000, guid: 1b6d45c139396b14bb43ac95a2ee3d12, type: 3}
+    - {fileID: 8300000, guid: 7043f79163efe9345a29472b15a18eaa, type: 3}
+    - {fileID: 8300000, guid: df8b29be79c40c54e9d71f9c86181432, type: 3}
+    female:
+    - {fileID: 8300000, guid: 349210089b9d5b847b9532ea5b639d46, type: 3}
+    - {fileID: 8300000, guid: d56baaff72cdcdb44970513d54f03e94, type: 3}
+    - {fileID: 8300000, guid: 6362e70956b5c07478a090c312f68bc9, type: 3}
+    chance: 1
+    volume: 0.8
+    wait: 6
+    cutsIn: 0
+  land:
+    male:
+    - {fileID: 8300000, guid: 662ccb521e2eeb04983b3a5bf2943689, type: 3}
+    - {fileID: 8300000, guid: d3626b9d6f5cc6142a474c9d07b8c1c0, type: 3}
+    - {fileID: 8300000, guid: 8a9ba45c0f6d546448710b7ddff166fb, type: 3}
+    female:
+    - {fileID: 8300000, guid: 9c5af8a7c58f88f418f89f3f894a2d9d, type: 3}
+    - {fileID: 8300000, guid: 0212a8365c11cad4798e45b86ab8099e, type: 3}
+    - {fileID: 8300000, guid: 757ab258503ee4441b507866176be18f, type: 3}
+    chance: 0.8
+    volume: 0.75
+    wait: 1.5
+    cutsIn: 0
+  landFrom: 13
+  fallAfter: 0.95
+  fallFrom: 16
+  swingFrom: 24
+  hurt:
+    male:
+    - {fileID: 8300000, guid: fd7ac4676498a7746b0f94148a384fd8, type: 3}
+    - {fileID: 8300000, guid: aec3a98e9a15f8744af152736a1666b8, type: 3}
+    - {fileID: 8300000, guid: 5ba3cbfa3afbcac4a9fce906e9a64539, type: 3}
+    female:
+    - {fileID: 8300000, guid: 26509e9ee104c0143bd3a8ec1c15b894, type: 3}
+    - {fileID: 8300000, guid: 07c5791aa11f9de41ba79a3f5d4ef431, type: 3}
+    - {fileID: 8300000, guid: 757ab258503ee4441b507866176be18f, type: 3}
+    chance: 1
+    volume: 0.9
+    wait: 0.6
+    cutsIn: 1
+  down:
+    male:
+    - {fileID: 8300000, guid: 803d2868d9f050a4aa3de0c3dfe0cd91, type: 3}
+    female:
+    - {fileID: 8300000, guid: 4bd585bdaed294248a387633e61507c6, type: 3}
+    chance: 1
+    volume: 1
+    wait: 2
+    cutsIn: 1
+  spotted:
+    male:
+    - {fileID: 8300000, guid: f77242cc69b7a8d4bb09c5675056021d, type: 3}
+    - {fileID: 8300000, guid: eb2ec2a1207aa104e836f3fae86731eb, type: 3}
+    - {fileID: 8300000, guid: 481f339dea70adf47920cd320ca54c5f, type: 3}
+    female:
+    - {fileID: 8300000, guid: 74d80b42ce1186246bad1c523849bf68, type: 3}
+    - {fileID: 8300000, guid: 099f9924a54ad1947a4f3000052555c5, type: 3}
+    - {fileID: 8300000, guid: 6362e70956b5c07478a090c312f68bc9, type: 3}
+    chance: 0.6
+    volume: 0.75
+    wait: 14
+    cutsIn: 0
+  got:
+    male:
+    - {fileID: 8300000, guid: b1fda5da7f173f04db348466bc6a0986, type: 3}
+    - {fileID: 8300000, guid: 2d355bbc6de913e4d97ce832dff0e73e, type: 3}
+    - {fileID: 8300000, guid: 210919e7fb9830e4692532322af0a460, type: 3}
+    female:
+    - {fileID: 8300000, guid: 0315528f18b463543a14a44229c720b1, type: 3}
+    - {fileID: 8300000, guid: ec93fd9981628ef40932a226dd0ba5d5, type: 3}
+    chance: 0.8
+    volume: 0.75
+    wait: 3
+    cutsIn: 0
+  cheer:
+    male:
+    - {fileID: 8300000, guid: 7a3bf479a739ead43af9f7c75725c476, type: 3}
+    - {fileID: 8300000, guid: 2e206dda4966e374f97f2cd4c17b1cfd, type: 3}
+    - {fileID: 8300000, guid: 0bfa23cceb3e3c84c8b1f585b41e0b32, type: 3}
+    - {fileID: 8300000, guid: 9d9a8723d14cde9499c98b7ebea4e9b5, type: 3}
+    female:
+    - {fileID: 8300000, guid: 868de46bdfdd3704aac3a3d01419db78, type: 3}
+    - {fileID: 8300000, guid: ba5f9abb8e0237449b2e9f142166b840, type: 3}
+    - {fileID: 8300000, guid: d65a3efc49fd0f548bd0d2fad544ae40, type: 3}
+    chance: 1
+    volume: 1
+    wait: 2
+    cutsIn: 1
+  pleased:
+    male:
+    - {fileID: 8300000, guid: 2d355bbc6de913e4d97ce832dff0e73e, type: 3}
+    - {fileID: 8300000, guid: b1fda5da7f173f04db348466bc6a0986, type: 3}
+    - {fileID: 8300000, guid: ab78f048cebcc4a49976148f75506ba2, type: 3}
+    female:
+    - {fileID: 8300000, guid: 0315528f18b463543a14a44229c720b1, type: 3}
+    - {fileID: 8300000, guid: ec93fd9981628ef40932a226dd0ba5d5, type: 3}
+    chance: 0.5
+    volume: 0.8
+    wait: 6
+    cutsIn: 0
+  sulk:
+    male:
+    - {fileID: 8300000, guid: 700b106650dcefa4c86104e3c332cd40, type: 3}
+    - {fileID: 8300000, guid: 415b46aa0a2235b40aa79ccff2f7f083, type: 3}
+    - {fileID: 8300000, guid: 0657e344423869c499f46baa3496e718, type: 3}
+    female:
+    - {fileID: 8300000, guid: 3e2cb4d1c433ae542b3cee379920756c, type: 3}
+    chance: 0.3
+    volume: 1
+    wait: 7
+    cutsIn: 0
+  edge:
+    male:
+    - {fileID: 8300000, guid: 481f339dea70adf47920cd320ca54c5f, type: 3}
+    - {fileID: 8300000, guid: 210919e7fb9830e4692532322af0a460, type: 3}
+    - {fileID: 8300000, guid: f77242cc69b7a8d4bb09c5675056021d, type: 3}
+    female:
+    - {fileID: 8300000, guid: 099f9924a54ad1947a4f3000052555c5, type: 3}
+    - {fileID: 8300000, guid: 69c95592e744c164bbd99b7e483a12a7, type: 3}
+    - {fileID: 8300000, guid: 6362e70956b5c07478a090c312f68bc9, type: 3}
+    chance: 1
+    volume: 1
+    wait: 5
+    cutsIn: 0
+  sleep:
+    male:
+    - {fileID: 8300000, guid: 0042b4104411b7b4b874cbeac7043607, type: 3}
+    - {fileID: 8300000, guid: 9300a94c9115b914db6ef9e23c37c873, type: 3}
+    female:
+    - {fileID: 8300000, guid: f854ce5828ef9284ba77767293d3c281, type: 3}
+    - {fileID: 8300000, guid: 3e2cb4d1c433ae542b3cee379920756c, type: 3}
+    chance: 1
+    volume: 1
+    wait: 8
+    cutsIn: 0
+  wake:
+    male:
+    - {fileID: 8300000, guid: be16b349336cda04a9be7b40bb29c728, type: 3}
+    - {fileID: 8300000, guid: 24d1768c8defd41479a063b3ad2f552c, type: 3}
+    female:
+    - {fileID: 8300000, guid: 69c95592e744c164bbd99b7e483a12a7, type: 3}
+    - {fileID: 8300000, guid: 7b0c27f6a43b91c41b5d5f05fa1ab90b, type: 3}
+    chance: 1
+    volume: 0.8
+    wait: 3
+    cutsIn: 1

@@ -82,6 +82,7 @@ namespace ShiftJam
         private Inventory _inventory;        // the slots (D-0108): how many it can carry, and the keys that choose
         private ToyBox _box;                 // all it has taken (D-0576): what the bar has no room for goes in there
         private bool _givingBack;            // the box or a door hands back what was already the player's: the bar's limit does not count
+        private TakeOut _takes;              // the arm's way to the backpack and back (D-0590)
         private FlatAim _flat;               // the side view's aim (D-0216): the aim ray while a Flat Zone holds this player
 
         /// <summary>False while the weapon is holstered (X): it is carried but put away, and the hands are empty.</summary>
@@ -178,9 +179,12 @@ namespace ShiftJam
             if (input != null && !TryGetComponent(out GrenadeThrower _)) gameObject.AddComponent<GrenadeThrower>();
             // ...and hears and feels its own shots land on things with health (its own piece; numbers in Resources/WeaponAmmo).
             if (input != null && !TryGetComponent(out HitConfirm _)) gameObject.AddComponent<HitConfirm>();
+            // ...and each of its blasters flashes, cracks and lands in its own way (D-0591; numbers in Resources/GunFeel).
+            if (input != null && !TryGetComponent(out GunFeel _)) gameObject.AddComponent<GunFeel>();
             // ...and carries what it holds in slots (D-0108): weapons and hand tools in one bar.
             if (input != null && !TryGetComponent(out _inventory)) _inventory = gameObject.AddComponent<Inventory>();
             if (input != null && !TryGetComponent(out _box)) _box = gameObject.AddComponent<ToyBox>();
+            if (input != null && !TryGetComponent(out _takes)) _takes = gameObject.AddComponent<TakeOut>();
             // ...and aims inside a Flat Zone's side view while one holds it (D-0216; its own piece, numbers in Resources/FlatView).
             if (input != null && !TryGetComponent(out _flat)) _flat = gameObject.AddComponent<FlatAim>();
         }
@@ -329,6 +333,7 @@ namespace ShiftJam
                 if (Full && Current != null) Drop(Current);
             }
             PlayerHands.On(gameObject).MakeRoomFor(weapon);   // a tool that cannot be held with it goes back in its slot (D-0144)
+            if (_takes != null) { _takes.Forget(Current); _takes.Forget(weapon); }
             if (Current != null) { Current.Cancel(); Current.gameObject.SetActive(false); }
 
             var looks = weapon.GetComponent<WeaponLooks>();
@@ -372,6 +377,7 @@ namespace ShiftJam
         {
             inHand = _current;
             var taken = new List<Weapon>(_weapons);
+            if (_takes != null) _takes.Stop();
             StandDown();
             EndReload();
             foreach (Weapon w in taken)
@@ -411,6 +417,7 @@ namespace ShiftJam
         internal void PutInBox(Weapon weapon, Transform inside)
         {
             int index = _weapons.IndexOf(weapon);
+            if (_takes != null) _takes.Forget(weapon);
             if (index >= 0)
             {
                 weapon.Cancel();
@@ -455,6 +462,7 @@ namespace ShiftJam
                 return;
             }
             weapon.Cancel();
+            if (_takes != null) _takes.Forget(weapon);
             if (weapon == Current) StandDown();
             _weapons.RemoveAt(index);
             if (_current >= _weapons.Count) _current = _weapons.Count - 1;
@@ -506,6 +514,7 @@ namespace ShiftJam
             Drawn = drawn;
             StandDown();
             if (!drawn && Current != null) Current.Cancel();
+            if (_takes != null && Current != null && isActiveAndEnabled && !HandsFull) _takes.Weapons(drawn ? null : Current, drawn ? Current : null);   // D-0590
             ShowCurrent();
             GameEvents.RaiseAmmoChanged(this);
         }
@@ -524,10 +533,12 @@ namespace ShiftJam
         private void Select(int index)
         {
             if (index == _current) return;
-            if (Current != null) { Current.Cancel(); Current.gameObject.SetActive(false); }
+            Weapon before = Current != null && Current.gameObject.activeSelf ? Current : null;
+            if (Current != null) Current.Cancel();
             StandDown();
             _current = index;
             Drawn = true;   // picking a weapon takes it out
+            if (_takes != null && isActiveAndEnabled && !HandsFull) _takes.Weapons(before, Current);   // the hand takes the one back and brings the other (D-0590)
             ShowCurrent();
             GameEvents.RaiseAmmoChanged(this);
         }
@@ -639,7 +650,7 @@ namespace ShiftJam
         private void ShowCurrent()
         {
             for (int i = 0; i < _weapons.Count; i++)
-                if (_weapons[i] != null) _weapons[i].gameObject.SetActive(i == _current && isActiveAndEnabled && !HandsFull && Drawn);
+                if (_weapons[i] != null) _weapons[i].gameObject.SetActive((i == _current && isActiveAndEnabled && !HandsFull && Drawn) || (isActiveAndEnabled && _takes != null && _takes.Leaves(_weapons[i])));
         }
 
         // A left-hand tool (the flashlight) leaves the right hand free for the gun (D-0144).
@@ -699,7 +710,12 @@ namespace ShiftJam
             SlowBy(MoveShare);
             if (HandsFull) _handsFullFrame = Time.frameCount;
             bool visible = w != null && !HandsFull && Drawn;
-            if (w != null && w.gameObject.activeSelf != visible) { if (!visible) w.Cancel(); w.gameObject.SetActive(visible); }
+            if (w != null && w.gameObject.activeSelf != visible && !(_takes != null && !HandsFull && _takes.Leaves(w)))
+            {
+                if (!visible) { w.Cancel(); if (_takes != null) _takes.Forget(w); }
+                else if (_takes != null) _takes.Weapons(null, w);   // the hands are free again (off the hook, off a rope): out of the backpack with it
+                w.gameObject.SetActive(visible);
+            }
             RunReload(w, visible);
             bool held = input != null && input.AttackHeld;
             if (!held) _waitRelease = false;
@@ -709,6 +725,8 @@ namespace ShiftJam
             // A blaster in third person: the arm is up while aim is held, the trigger is down or a click is waiting, and
             // for a moment after. The shot leaves once the arm is up.
             bool byArm = visible && ByArm(w);
+            bool reaching = visible && _takes != null && _takes.Reaching(w);   // the hand is still at the backpack (D-0590)
+            if (reaching && (pulling || _trigger || AimHeld)) { _takes.Hurry(); reaching = false; if (byArm && InBothHands(w)) _hands = Mathf.Max(_hands, 0.6f); }
             if (!byArm || Locked || Reloading) StandDown();
             else if (pulling || _trigger) _aimTime = _hold.lowerDelay;
             bool aiming = byArm && !Locked && (AimHeld || _aimTime > 0f);
@@ -730,7 +748,7 @@ namespace ShiftJam
             // A long gun: both hands come onto it as it is drawn and stay there; a move (a roll, a hit) takes them off.
             // In first person the hands are on any gun the same way.
             bool both = byArm && InBothHands(w);
-            _hands = !both && !inView ? 0f : _hold.holdTime > 0f ? Mathf.MoveTowards(_hands, Locked ? 0f : 1f, Time.deltaTime / _hold.holdTime) : Locked ? 0f : 1f;
+            _hands = !both && !inView ? 0f : reaching ? 0f : _hold.holdTime > 0f ? Mathf.MoveTowards(_hands, Locked ? 0f : 1f, Time.deltaTime / _hold.holdTime) : Locked ? 0f : 1f;
             bool up = !byArm || (_raise >= _hold.raisedAt && (!both || _hands >= _hold.raisedAt));
             // The fingers close round the grip or the handle while a weapon is in the hand.
             _grip = !byArm && !inView && !(visible && InFist(w)) ? 0f : _hold.gripTime > 0f ? Mathf.MoveTowards(_grip, 1f, Time.deltaTime / _hold.gripTime) : 1f;
@@ -765,11 +783,14 @@ namespace ShiftJam
                 if (_fpView != null && _viewBody.Shown) StandForTool(Scale);   // first person, only a tool in hand
                 return;
             }
+            if (_takes != null && _takes.Leaves(w)) return;   // on its way into the backpack, in the hand as it was (D-0590)
             float s = Scale;
             float reload = ReloadPose(w);
             if (_fpView != null)
             {
                 Quaternion turn = w.ViewRotation; Vector3 at = w.ViewOffset * s;
+                float dip = _takes != null ? _takes.Dip : 0f;
+                if (dip != 0f) { AnticsSettings out_ = AnticsSettings.Load(); at += Vector3.down * (out_.viewDrop * dip * s); turn = turn * Quaternion.Euler(out_.viewTip * dip, 0f, -0.35f * out_.viewTip * dip); }   // up from under the view
                 if (_sight > 0f)
                 {
                     // Aim held: the gun's own sight comes to the middle of the view, in front of the eye by the gun's own

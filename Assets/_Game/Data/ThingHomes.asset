@@ -47,9 +47,9 @@ MonoBehaviour:
     off: 0
   - path: 'Arcade (D-0424)/Disc: Moon Drop'
     room: Attic
-    what: where the rocket should land, by the moon lamp
+    what: where the rocket should land, by the moon lamp under the window
     danger: an eye from space floats over it
-    position: {x: 60, y: 121.35591, z: -264}
+    position: {x: 114, y: 121.35591, z: -300}
     turn: {x: -0, y: 0, z: 0}
     size: 0
     off: 0
@@ -1837,7 +1837,7 @@ MonoBehaviour:
   - room: Attic
     name: Landing plate
     prefab: {fileID: 9173079819409955357, guid: 36ad7f3dcb040a347afcbce3e20f8bf0, type: 3}
-    position: {x: 60.03013, y: 116.04385, z: -263.95905}
+    position: {x: 114.03013, y: 116.04385, z: -299.95905}
     turn: {x: -0, y: 0, z: 0}
     scale: {x: 78.61715, y: 39.308575, z: 78.61715}
     paint: {fileID: 0}
@@ -1846,7 +1846,7 @@ MonoBehaviour:
   - room: Attic
     name: Rocket
     prefab: {fileID: 6211474420934932664, guid: e425f6cd987c55c469b51b7a34ecab55, type: 3}
-    position: {x: 79, y: 116.003654, z: -273}
+    position: {x: 133, y: 116.003654, z: -309}
     turn: {x: -0, y: 20.000002, z: -0}
     scale: {x: 2.0205312, y: 2.0205312, z: 2.0205312}
     paint: {fileID: 0}
@@ -1855,7 +1855,7 @@ MonoBehaviour:
   - room: Attic
     name: Box
     prefab: {fileID: 6874062554217644524, guid: ed4d9e58b2092a74887f9d4e98594efa, type: 3}
-    position: {x: 44.304077, y: 116.00095, z: -280.06525}
+    position: {x: 98.30408, y: 116.00095, z: -316.06525}
     turn: {x: -0, y: 12, z: -0}
     scale: {x: 1.1270417, y: 1.1270417, z: 1.1270417}
     paint: {fileID: 0}
@@ -1864,7 +1864,7 @@ MonoBehaviour:
   - room: Attic
     name: Moon lamp
     prefab: {fileID: 6426725849436228335, guid: 73dbc8bec3f48a649995209ecc7cf1e6, type: 3}
-    position: {x: 43.999763, y: 146.39041, z: -279.99997}
+    position: {x: 97.99976, y: 146.39041, z: -315.99997}
     turn: {x: -0, y: 30.000002, z: -0}
     scale: {x: 0.36755943, y: 0.36755943, z: 0.36755943}
     paint: {fileID: 0}
@@ -1873,7 +1873,7 @@ MonoBehaviour:
   - room: Attic
     name: Moon stone
     prefab: {fileID: 4893796000748656967, guid: 9618a6ddb77f88c43a57a30e7615249e, type: 3}
-    position: {x: 72.898705, y: 115.97897, z: -252.00684}
+    position: {x: 126.898705, y: 115.97897, z: -288.00684}
     turn: {x: 0, y: 219, z: 0}
     scale: {x: 7.579472, y: 7.579472, z: 7.579472}
     paint: {fileID: 0}
@@ -1882,7 +1882,7 @@ MonoBehaviour:
   - room: Attic
     name: Moon stone
     prefab: {fileID: 7764396593911530355, guid: 7d91936586d28a04e941ed3dc7cac83c, type: 3}
-    position: {x: 48.04854, y: 116.07688, z: -250.75679}
+    position: {x: 102.04854, y: 116.07688, z: -286.75677}
     turn: {x: -0, y: 144, z: -0}
     scale: {x: 9.537716, y: 9.537716, z: 9.537716}
     paint: {fileID: 0}
@@ -1891,7 +1891,7 @@ MonoBehaviour:
   - room: Attic
     name: Moon stone
     prefab: {fileID: 6774259280301822178, guid: fadc3e28286fafe4bbdaa454339e5ce8, type: 3}
-    position: {x: 88.36112, y: 115.92882, z: -261.92822}
+    position: {x: 142.36111, y: 115.92882, z: -297.92822}
     turn: {x: 0, y: 264, z: 0}
     scale: {x: 6.5763283, y: 6.5763283, z: 6.5763283}
     paint: {fileID: 0}
@@ -1900,7 +1900,7 @@ MonoBehaviour:
   - room: Attic
     name: Space eye
     prefab: {fileID: 7018136844064484369, guid: 428c4a2f0f7c62542b18c2044e3f4e9c, type: 3}
-    position: {x: 62, y: 116.154205, z: -262}
+    position: {x: 116, y: 116.154205, z: -298}
     turn: {x: 0, y: 180, z: 0}
     scale: {x: 1, y: 1, z: 1}
     paint: {fileID: 0}
@@ -1909,7 +1909,7 @@ MonoBehaviour:
   - room: Attic
     name: Cobweb
     prefab: {fileID: 750515886187102670, guid: 0647cfab5c6a69d4c9ce3c33986668ac, type: 3}
-    position: {x: 70.5, y: 116, z: -276}
+    position: {x: 124.5, y: 116, z: -312}
     turn: {x: -0, y: 328, z: 0}
     scale: {x: 0.88235295, y: 0.88235295, z: 0.88235295}
     paint: {fileID: 0}
@@ -1918,7 +1918,7 @@ MonoBehaviour:
   - room: Attic
     name: Cobweb
     prefab: {fileID: 750515886187102670, guid: 0647cfab5c6a69d4c9ce3c33986668ac, type: 3}
-    position: {x: 98, y: 116, z: -316}
+    position: {x: 204, y: 116, z: -319.5}
     turn: {x: -0, y: 40.000004, z: -0}
     scale: {x: 1, y: 1, z: 1}
     paint: {fileID: 0}

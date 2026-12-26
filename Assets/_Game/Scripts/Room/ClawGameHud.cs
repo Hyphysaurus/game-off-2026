@@ -49,12 +49,17 @@ namespace ShiftJam
         {
             if (_root == null) { Build(); _feel = _root.AddComponent<MiniGamePanelFeel>(); _feel.Begin(_pixel ? _panel : (RectTransform)_title.transform.parent, _title, _time); }
             if (!Shown.Contains(this)) Shown.Add(this);
-            if (!_root.activeSelf) _root.SetActive(true);   // first: the pixel key row's new words are made awake, so they can be measured
+            bool comes = !_root.activeSelf; if (comes) _root.SetActive(true);   // first: the pixel key row's new words are made awake, so they can be measured
             _title.text = title ?? "";
             if (_pixel) LayOut(keys ?? "");
             else _keys.text = keys ?? "";
             _shown = int.MinValue;
+            if (comes) Comes();
         }
+
+        /// <summary>The panel springs in with a pop (D-0592).</summary>
+        private void Comes() { MiniGameJuiceSettings s = MiniGameJuiceSettings.Load(); if (!s.on) return; _feel.Open(s.openSeconds); Tick(s.open); }
+        private void Tick(CourseSounds.Cue cue) { if (cue.clip == null) return; if (_ticks == null) { _ticks = _root.AddComponent<AudioSource>(); _ticks.playOnAwake = false; _ticks.spatialBlend = 0f; } _ticks.PlayOneShot(cue.clip, cue.volume); }
 
         /// <summary>The seconds left: written only when the whole second changes.</summary>
         public void Seconds(int seconds, string format)

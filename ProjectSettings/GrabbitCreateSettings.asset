@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Grabbit2Assembly::Grabbit2.GrabbitCreateSettings
   Collection: {fileID: 0}
   Count: 1
-  SpawnMode: 2
-  Source: 1
+  SpawnMode: 0
+  Source: 2
   Order: 0
   DuplicateAsGroup: 0
   Parent: {fileID: 0}

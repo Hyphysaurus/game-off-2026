@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88cd1837579af9b4ca292a58cf98297c, type: 3}
+  m_Name: GunFeel
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GunFeelSettings
+  on: 1
+  guns:
+  - prefab: DartPistol
+    flash: {fileID: 1404214677468968171, guid: a1af3095c408ed84c8e5fb46dde0af6d, type: 3}
+    flashSize: 1.7
+    shot:
+    - {fileID: 8300000, guid: 400bfadff74d1423c93ffffb0666fa04, type: 3}
+    - {fileID: 8300000, guid: 5726a1919a76249248b71f2c0db2de16, type: 3}
+    shotVolume: 0.26
+    shotPitch: 1.38
+    light: 1
+    rumble: 0.25
+    after: {fileID: 0}
+    afterDelay: 0.34
+    afterVolume: 0.35
+    afterPitch: 1.2
+    work: {x: 0, y: 0, z: 0}
+    workSeconds: 0.28
+    hit: {fileID: 8288424288500989426, guid: a3e599a9a05588f48b01a8de1a048882, type: 3}
+    hitSize: 0.8
+  - prefab: DartRifle
+    flash: {fileID: 6179136543172594595, guid: 12a91f77ed72e8d4388cd5a419e6e464, type: 3}
+    flashSize: 1.7
+    shot:
+    - {fileID: 8300000, guid: fc4c1ca26a3264a259dfa43a61a2f70e, type: 3}
+    shotVolume: 0.17
+    shotPitch: 1.42
+    light: 0.6
+    rumble: 0.18
+    after: {fileID: 0}
+    afterDelay: 0.34
+    afterVolume: 0.35
+    afterPitch: 1.2
+    work: {x: 0, y: 0, z: 0}
+    workSeconds: 0.28
+    hit: {fileID: 8288424288500989426, guid: a3e599a9a05588f48b01a8de1a048882, type: 3}
+    hitSize: 0.7
+  - prefab: DartSMG
+    flash: {fileID: 1404214677468968171, guid: a1af3095c408ed84c8e5fb46dde0af6d, type: 3}
+    flashSize: 1.35
+    shot:
+    - {fileID: 8300000, guid: 5726a1919a76249248b71f2c0db2de16, type: 3}
+    - {fileID: 8300000, guid: 400bfadff74d1423c93ffffb0666fa04, type: 3}
+    shotVolume: 0.18
+    shotPitch: 1.65
+    light: 0.6
+    rumble: 0.18
+    after: {fileID: 0}
+    afterDelay: 0.34
+    afterVolume: 0.35
+    afterPitch: 1.2
+    work: {x: 0, y: 0, z: 0}
+    workSeconds: 0.28
+    hit: {fileID: 8288424288500989426, guid: a3e599a9a05588f48b01a8de1a048882, type: 3}
+    hitSize: 0.65
+  - prefab: DartShotgun
+    flash: {fileID: 8226220461854914326, guid: 7a3c17ee08a50ec488e3aeee1b4ce7a6, type: 3}
+    flashSize: 1.35
+    shot:
+    - {fileID: 8300000, guid: c0ec0f215d91a4056b5f9f5532f8a6a6, type: 3}
+    - {fileID: 8300000, guid: db43be1b3b3c343a9b59ce8cd6e05177, type: 3}
+    shotVolume: 0.4
+    shotPitch: 1.22
+    light: 1
+    rumble: 0.55
+    after: {fileID: 8300000, guid: 641a8481d5d754ddfbde20f3641215d1, type: 3}
+    afterDelay: 0.3
+    afterVolume: 0.36
+    afterPitch: 1.15
+    work: {x: 9, y: 12, z: 0.07}
+    workSeconds: 0.3
+    hit: {fileID: 8288424288500989426, guid: a3e599a9a05588f48b01a8de1a048882, type: 3}
+    hitSize: 0.6
+  - prefab: DartSniper
+    flash: {fileID: 1498294941638965000, guid: 614a1299320505446ad486c102354cf2, type: 3}
+    flashSize: 1.8
+    shot:
+    - {fileID: 8300000, guid: 9e5118926b9b04bcaba882035f4b5a18, type: 3}
+    shotVolume: 0.4
+    shotPitch: 1.18
+    light: 1
+    rumble: 0.6
+    after: {fileID: 8300000, guid: acd880415f4d54b419027943a57b8a7a, type: 3}
+    afterDelay: 0.42
+    afterVolume: 0.34
+    afterPitch: 1.28
+    work: {x: 5, y: 16, z: 0.04}
+    workSeconds: 0.34
+    hit: {fileID: 6273471541626141855, guid: d77692a268abd2f43a469fe329485901, type: 3}
+    hitSize: 0.9
+  - prefab: GrenadeLauncher
+    flash: {fileID: 7348507918158963675, guid: 309990e226173f445a377c6f85e11d3e, type: 3}
+    flashSize: 1.5
+    shot:
+    - {fileID: 8300000, guid: 990868152257ecf44a9aded2a93970cb, type: 3}
+    - {fileID: 8300000, guid: 97e90e12fb1851044baa9f8208eba03c, type: 3}
+    shotVolume: 0.45
+    shotPitch: 1.05
+    light: 1
+    rumble: 0.6
+    after: {fileID: 8300000, guid: c8431612ecb2a43c28170aae3fba7946, type: 3}
+    afterDelay: 0.36
+    afterVolume: 0.26
+    afterPitch: 0.9
+    work: {x: 7, y: -8, z: 0.05}
+    workSeconds: 0.28
+    hit: {fileID: 6273471541626141855, guid: d77692a268abd2f43a469fe329485901, type: 3}
+    hitSize: 1.1
+  - prefab: MachineGun
+    flash: {fileID: 6179136543172594595, guid: 12a91f77ed72e8d4388cd5a419e6e464, type: 3}
+    flashSize: 2.1
+    shot:
+    - {fileID: 8300000, guid: fc4c1ca26a3264a259dfa43a61a2f70e, type: 3}
+    shotVolume: 0.2
+    shotPitch: 1.12
+    light: 0.6
+    rumble: 0.24
+    after: {fileID: 0}
+    afterDelay: 0.34
+    afterVolume: 0.35
+    afterPitch: 1.2
+    work: {x: 0, y: 0, z: 0}
+    workSeconds: 0.28
+    hit: {fileID: 8288424288500989426, guid: a3e599a9a05588f48b01a8de1a048882, type: 3}
+    hitSize: 0.75
+  wall: {fileID: 5537713211516283820, guid: 63c71c05f1f12d042bd91b7ef53e1549, type: 3}
+  wallSize: 0.5
+  down: {fileID: 6273471541626141855, guid: d77692a268abd2f43a469fe329485901, type: 3}
+  downSize: 1.5
+  lightColour: {r: 1, g: 0.78, b: 0.42, a: 1}
+  lightRange: 7
+  lightStrength: 2.2
+  lightSeconds: 0.06
+  flashAtSight: 0.55

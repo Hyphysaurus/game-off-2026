@@ -27,6 +27,7 @@ namespace ShiftJam
         private Grapple _hook;             // D-0572: the grappling hook's line
         private LineRider _line;           // D-0581: a zipline or a rope ladder
         private PlayerBody _body;
+        private Glider _glider;
         private RopeSettings _s;
         private Transform _model;
         private Quaternion _restRot;
@@ -38,13 +39,22 @@ namespace ShiftJam
         private float _rest = 1f;          // 1 = upright and given back
         private Transform _hipL, _hipR, _kneeL, _kneeR;
         private Animator _boned;
+        private PlayerAnimation _animation; private float _swing, _hard, _own = 1f;   // D-0590: where the body is in the hook's swing, how hard it swings, how much of the legs is made here
+        private static readonly int SwingAt = Animator.StringToHash("SwingAt"), SwingHard = Animator.StringToHash("SwingHard");
+
+        private bool _swung;
+
+        // Flight can still be easing out when a new ride takes over the model.
+        internal bool PosingRide => isActiveAndEnabled && _active && _wasRiding;
 
         private void Awake()
         {
             _ropes = GetComponent<RopeRider>(); _rider = _ropes;
-            TryGetComponent(out _body);
+            TryGetComponent(out _body); TryGetComponent(out _animation);
             _s = RopeSettings.Load();
         }
+
+        private void Start() => TryGetComponent(out _glider);   // the Shifter adds it in its Awake
 
         private Animator Body => _body != null && _body.Animator != null ? _body.Animator : GetComponentInChildren<Animator>();
 
@@ -63,14 +73,14 @@ namespace ShiftJam
             if (riding && !_active)
             {
                 _model = body.transform;
-                _restRot = _model.localRotation;
-                _restPos = _model.localPosition;
+                PlayerBody.Upright(_body, _model, out _restRot, out _restPos);   // never as found: the plane may still be banked (D-0586)
                 _active = true;
                 _lean = _leanVel = Vector3.zero;
                 _legs = _legsVel = 0f; _knees = 0f;
             }
             if (!_active) return;
             if (_model != body.transform) { Release(); return; }   // the body was swapped mid-ride
+            if (!riding && _glider != null && _glider.Gliding) { Release(); return; }
 
             // the grab: the speed coming in throws the legs forward (they swing up and back down)
             if (riding && !_wasRiding)
@@ -105,6 +115,20 @@ namespace ShiftJam
             float wantKnees = riding && !_rider.Sliding ? pump * _s.kneePump + Mathf.Max(0f, -_legs) * 0.6f : 0f;
             _knees = Mathf.Lerp(_knees, wantKnees, 1f - Mathf.Exp(-12f * dt));
 
+            // D-0590: on the hook's line the clip has the swing in it (HookSwing): behind the hook the legs trail out, under it they
+            // tuck, ahead of it they are kicked up. Where the toy is says which, and the legs are always a little late.
+            bool swings = _hook != null && ReferenceEquals(_rider, _hook) && _animation != null && _animation.On == PlayerAnimation.HookSwing;
+            _own = swings ? 0.3f : Mathf.MoveTowards(_own, 1f, dt * 4f);
+            if (swings && riding)
+            {
+                float s = _hook.Scale, ahead = Vector3.Dot(_rider.Line, transform.forward), pace = Vector3.Dot(_rider.Velocity, transform.forward) / s;
+                float at = Mathf.Clamp(ahead * 1.3f - pace / 48f, -1f, 1f), hard = Mathf.Clamp01(Mathf.Max(_rider.Velocity.magnitude / (s * 9f), Mathf.Abs(ahead) * 2f));
+                bool first = !_swung; _swung = true;
+                _swing = first ? at : Mathf.Lerp(_swing, at, 1f - Mathf.Exp(-10f * dt)); _hard = first ? hard : Mathf.Lerp(_hard, hard, 1f - Mathf.Exp(-7f * dt));
+                body.SetFloat(SwingAt, 0.5f + 0.5f * _swing); body.SetFloat(SwingHard, _hard);
+            }
+            else _swung = false;
+
             _rest = riding ? 0f : Mathf.MoveTowards(_rest, 1f, dt * 3f);
             if (!riding && _rest >= 1f && _lean.magnitude < 0.5f) { Release(); return; }
 
@@ -136,12 +160,12 @@ namespace ShiftJam
             Vector3 right = _model.right;
             // climbing: knee over knee, in step with the hands
             float climb = _rider.Riding && _rider.Climbing ? Mathf.Sin(Time.time * _s.climbHandsRate * Mathf.PI) * _s.climbKnee : 0f;
-            float l = (_legs - Mathf.Max(0f, climb)) * w, r = (_legs - Mathf.Max(0f, -climb)) * w;
+            float l = (_legs * _own - Mathf.Max(0f, climb)) * w, r = (_legs * _own - Mathf.Max(0f, -climb)) * w;
             // a touch apart in time, so the two legs never move as one block
             r += Mathf.Sin(Time.time * 2.3f) * 2f * w;
             _hipL.rotation = Quaternion.AngleAxis(l, right) * _hipL.rotation;
             _hipR.rotation = Quaternion.AngleAxis(r, right) * _hipR.rotation;
-            float kl = (_knees + Mathf.Max(0f, climb) * 1.4f) * w, kr = (_knees + Mathf.Max(0f, -climb) * 1.4f) * w;
+            float kl = (_knees * _own + Mathf.Max(0f, climb) * 1.4f) * w, kr = (_knees * _own + Mathf.Max(0f, -climb) * 1.4f) * w;
             if (_kneeL != null) _kneeL.rotation = Quaternion.AngleAxis(kl, right) * _kneeL.rotation;
             if (_kneeR != null) _kneeR.rotation = Quaternion.AngleAxis(kr, right) * _kneeR.rotation;
         }

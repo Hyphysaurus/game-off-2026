@@ -112,6 +112,10 @@ namespace ShiftJam
                         p.arraySize = vs.Length;
                         for (int i = 0; i < vs.Length; i++) p.GetArrayElementAtIndex(i).vector3Value = vs[i];
                         break;
+                    case float[] fs:
+                        p.arraySize = fs.Length;
+                        for (int i = 0; i < fs.Length; i++) p.GetArrayElementAtIndex(i).floatValue = fs[i];
+                        break;
                     case Object[] os:
                         p.arraySize = os.Length;
                         for (int i = 0; i < os.Length; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = os[i];

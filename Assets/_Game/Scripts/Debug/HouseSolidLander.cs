@@ -67,16 +67,16 @@ namespace ShiftJam
             var w = new HouseWalker(l); w.Doors(false);
             try
             {
-                float lane = u.stairsNorth - 13f, landX = (u.landing.xMin + u.landing.xMax) * 0.5f + 2f, landZ = (u.landing.yMin + u.landing.yMax) * 0.5f, top = u.hall.xMax - 20f, door = (u.playroomDoor.x + u.playroomDoor.y) * 0.5f, archX = (u.arch.x + u.arch.y) * 0.5f, bed = (u.bedroomDoor.x + u.bedroomDoor.y) * 0.5f;
+                float lane = u.stairsNorth - 13f, landX = (u.landing.xMin + u.landing.xMax) * 0.5f + 2f, landZ = u.FlightZ, turn_ = 88f, top = u.hall.xMax - 30f, door = (u.playroomDoor.x + u.playroomDoor.y) * 0.5f, archX = (u.arch.x + u.arch.y) * 0.5f, bed = (u.bedroomDoor.x + u.bedroomDoor.y) * 0.5f;
                 Vector2 V(float x, float z) => new Vector2(x, z);
-                w.Life("up the stairs to the hall, without a jump", new Vector3(240f, -160f, lane), V(300f, lane), V(landX, lane), V(landX, landZ), V(top, landZ), V(200f, 88f));
-                w.Life("down them again", new Vector3(200f, 0f, 88f), V(top, landZ), V(landX, landZ), V(landX, lane), V(300f, lane), V(240f, lane));
+                w.Life("up the stairs to the hall, without a jump", new Vector3(240f, -160f, lane), V(300f, lane), V(landX, lane), V(landX, landZ), V(top, landZ), V(200f, 92f));
+                w.Life("down them again", new Vector3(200f, 0f, 92f), V(top, 108f), V(top, landZ), V(landX, landZ), V(landX, lane), V(300f, lane), V(240f, lane));
                 float wall = u.stairsNorth - 10.6f, track = u.stairsNorth - 13.7f;   // as far to either side as its width lets it: the wall, the toy's track up the stairs
-                w.Life("up with its shoulder on the wall", new Vector3(240f, -160f, lane), V(300f, wall), V(landX, wall), V(landX, landZ)); w.Life("up along the toy's track", new Vector3(240f, -160f, lane), V(300f, track), V(landX, track), V(landX, landZ));
-                w.Life("down with its shoulder on the wall", new Vector3(landX, landing.position.y + 1f, landZ), V(landX, wall), V(240f, wall)); w.Life("down along the toy's track", new Vector3(landX, landing.position.y + 1f, landZ), V(landX, track), V(240f, track));
-                w.Life("the hall to the playroom", new Vector3(200f, 0f, 88f), V(top, 75f), V(top, 45f), V(door - 14f, 46f), V(door, 26f), V(door, 12f), V(430f, 0f), V(430f, -30f)); l.Check(w.High < 4f, $"with its feet on the floor ({w.High:F1})");
-                w.Life("and back", new Vector3(430f, 0f, -30f), V(door, 26f), V(door - 14f, 46f), V(top, 45f), V(200f, 88f)); l.Check(w.High < 4f, $"with its feet on the floor ({w.High:F1})");
-                w.Life("the hall to the bedroom", new Vector3(200f, 0f, 88f), V(150f, bed), V(100f, bed)); w.Life("the hall to the games room, over its boards", new Vector3(archX, 0f, 76f), V(archX, 40f), V(archX, 0f), V(227f, -30f), V(227f, -60f), V(227f, -30f), V(archX, 0f), V(archX, 40f));
+                w.Life("up with its shoulder on the wall", new Vector3(240f, -160f, lane), V(300f, wall), V(landX + 8f, wall), V(landX + 8f, turn_)); w.Life("up along the toy's track", new Vector3(240f, -160f, lane), V(300f, track), V(landX + 8f, track), V(landX + 8f, turn_));
+                w.Life("down with its shoulder on the wall", new Vector3(landX + 8f, landing.position.y + 1f, turn_), V(landX + 8f, wall), V(240f, wall)); w.Life("down along the toy's track", new Vector3(landX + 8f, landing.position.y + 1f, turn_), V(landX + 8f, track), V(240f, track));
+                w.Life("the hall to the playroom", new Vector3(200f, 0f, 92f), V(330f, 84f), V(door - 16f, 62f), V(door - 13f, 46f), V(door, 26f), V(door, 12f), V(430f, 0f), V(430f, -30f)); l.Check(w.High < 4f, $"with its feet on the floor ({w.High:F1})");
+                w.Life("and back", new Vector3(430f, 0f, -30f), V(door, 26f), V(door - 13f, 46f), V(door - 16f, 62f), V(330f, 84f), V(200f, 92f)); l.Check(w.High < 4f, $"with its feet on the floor ({w.High:F1})");
+                w.Life("the hall to the bedroom", new Vector3(200f, 0f, 92f), V(150f, bed), V(100f, bed)); w.Life("the hall to the games room, over its boards", new Vector3(archX, 0f, 76f), V(archX, 40f), V(archX, 0f), V(227f, -30f), V(227f, -60f), V(227f, -30f), V(archX, 0f), V(archX, 40f));
                 w.Life("the living room to the garage and out to the drive", new Vector3(100f, -160f, -20f), V(40f, -20f), V(0f, -20f), V(-100f, 0f), V(-200f, 0f));
                 // a toy at the stairwell: pushed at its edge from every side it can stand on, walking and jumping
                 int fell = 0, tries = 0; for (float z = u.bridge.yMin + 3f; z < u.stairsNorth - 1f; z += 2f) foreach (bool jump in new[] { false, true }) { tries++; if (w.Falls(new Vector3(u.bridgeEnd - 3f, 0f, z), z > u.bridge.yMin + u.doorstep - 1f ? Vector3.right : new Vector3(1f, 0f, 0.2f), jump)) fell++; }
@@ -84,7 +84,7 @@ namespace ShiftJam
                 l.Check(fell == 0, $"a toy does not fall down the stairwell beside the playroom's door ({fell} of {tries} tries)");
             }
             finally { w.Doors(true); }
-            l.Picture("solid-well", new Vector3(352f, 52f, 57f), new Vector3(408f, 0f, 36f), 60f); l.Picture("solid-well-toy", new Vector3(388f, 1.7f, 50f), new Vector3(404f, 1f, 30f), 70f); l.Picture("solid-shelf", new Vector3(200f, 45f, -10f), new Vector3(268f, 24f, 28f), 45f); l.Picture("solid-hall", new Vector3(240f, 60f, 66f), new Vector3(240f, 0f, 108f), 60f); l.Picture("solid-garage", new Vector3(-50f, -85f, 0f), new Vector3(5f, -150f, -98f), 60f); l.Picture("solid-box", new Vector3(-40f, -115f, 70f), new Vector3(12f, -135f, 108f), 55f);
+            l.Picture("solid-well", new Vector3(352f, 52f, 57f), new Vector3(408f, 0f, 36f), 60f); l.Picture("solid-well-toy", new Vector3(388f, 1.7f, 50f), new Vector3(404f, 1f, 30f), 70f); l.Picture("solid-shelf", new Vector3(200f, 45f, -10f), new Vector3(268f, 24f, 28f), 45f); l.Picture("solid-hall", new Vector3(240f, 66f, 70f), new Vector3(240f, 0f, 140f), 66f); l.Picture("solid-garage", new Vector3(-50f, -85f, 0f), new Vector3(5f, -150f, -98f), 60f); l.Picture("solid-box", new Vector3(-40f, -115f, 70f), new Vector3(12f, -135f, 108f), 55f);
             Object.DestroyImmediate(l.Root.gameObject); l.Finish();
         }
     }

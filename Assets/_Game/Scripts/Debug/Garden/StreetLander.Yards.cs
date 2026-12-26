@@ -23,8 +23,8 @@ namespace ShiftJam
 
         private static void YardSale(Transform p)
         {
-            const int i = 2; float yaw = Homes[i].yaw; const float top = Level + 0.1f, table = top + 35f; Vector3 At(float right, float out_, float up = 0f) => By(i, right, out_, top + up); Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
-            Shape(PrimitiveType.Cube, p, "Driveway", By(i, 63f, 76f, top - 1.5f), turn, V(146f, 3f, 168f), _concrete, true);
+            const int i = 2; float yaw = Homes[i].yaw, nearer = More(i) * 0.42f; const float top = Level + 0.1f, table = top + 35f; Vector3 At(float right, float out_, float up = 0f) => StreetLander.By(i, right, out_ + nearer, top + up); Vector3 On(int i_, float right, float out_) => StreetLander.On(i_, right, out_ + nearer); Vector3 By(int i_, float right, float out_, float y) => StreetLander.By(i_, right, out_ + nearer, y); Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
+            Shape(PrimitiveType.Cube, p, "Driveway", StreetLander.By(i, 63f, 76f + More(i) * 0.5f, top - 1.5f), turn, V(146f, 3f, 168f + More(i)), _concrete, true);
 
             var pile = new MeshPile(Wears); Bounds t = Lay(pile, "TSP_Table_01A", At(30f, 100f), yaw, 35f), d = Lay(pile, "TSP_Dresser_01A", At(106f, 100f), yaw + 180f, 35f);
             // on the table, from where the toy comes up to the far end
@@ -55,7 +55,7 @@ namespace ShiftJam
 
             // prices, the sign, and what came out of the box marked soldiers
             Card(p, "5$", At(63.4f, 103f, 36.6f), yaw + 190f, 5.6f, 2.8f, Price(1), 0f, -12f); Card(p, "FREE", At(43f, 103.5f, 36.6f), yaw + 170f, 5.6f, 2.8f, Price(2), 0f, -12f); Card(p, "1$", At(17f, 116.5f, 36.6f), yaw + 184f, 5.6f, 2.8f, Price(0), 0f, -12f); Card(p, "50c", By(i, -44f, 91f, Lawn + 3.2f), yaw + 170f, 11f, 5.5f, Price(3), 0f, -14f); Card(p, "1$", By(i, 150f, 73f, Level + 9f), yaw + 205f, 12f, 6f, Price(0), 0f, 0f);
-            Material big = Paper("Sign_Yard_Sale", "Sign_Yard_Sale", false); Card(p, "Yard sale", By(i, -26f, 157f, Level + 40f), yaw + 180f, 40f, 28f, big, 40f, 0f); Card(p, "Yard sale", V(1536f, Level + 34f, 262f), 270f, 32f, 22.5f, big, 36f, 0f);
+            Material big = Paper("Sign_Yard_Sale", "Sign_Yard_Sale", false); Card(p, "Yard sale", StreetLander.By(i, -26f, 157f + More(i), Level + 40f), yaw + 180f, 40f, 28f, big, 40f, 0f); Card(p, "Yard sale", V(1536f, Level + 34f, 262f), 270f, 32f, 22.5f, big, 36f, 0f);
             Guards(p, On(i, -30f, 108f), new[] { On(i, -26f, 96f), On(i, -20f, 82f), On(i, -38f, 100f) }); Guards(p, On(i, -8f, 128f), new[] { On(i, -14f, 122f), On(i, -28f, 142f), On(i, -6f, 140f) });
             Back(p, "yard sale", By(i, -20f, 118f, Level + 4f), V(44f, 12f, 44f), On(i, -20f, 116f) + Vector3.up * 0.4f, yaw);
             _l.Say($"yard sale: table {t.min:F0}..{t.max:F0}, dresser {d.min:F0}..{d.max:F0}, the gap is {Vector3.Distance(At(30f, 100f), At(106f, 100f)) - (2.01f + 1.62f) * 17.5f:F1}");
@@ -65,7 +65,7 @@ namespace ShiftJam
 
         private static void Lemonade(Transform p)
         {
-            const int i = 1; const float size = 35f, top = 1.2f * size; float yaw = Homes[i].yaw; Vector3 foot = On(i, -6f, 92f), dir = Toward(yaw); Quaternion q = Quaternion.LookRotation(Vector3.Cross(-dir, Vector3.up)); float ground = foot.y;   // its counter to the street
+            const int i = 1; const float size = 35f, top = 1.2f * size; float yaw = Homes[i].yaw, nearer = More(i) * 0.55f; Vector3 foot = On(i, -6f, 92f + nearer), dir = Toward(yaw); Quaternion q = Quaternion.LookRotation(Vector3.Cross(-dir, Vector3.up)); float ground = foot.y;   // its counter to the street
             Vector3 At(float x, float z, float up) => foot + q * V(x * size, 0f, z * size) + Vector3.up * up;
             GameObject pf = MeshPile.Prefab("TSP_Lemonade_Stand_01A"); var pile = new MeshPile(Wears); pile.Add(pf, Matrix4x4.TRS(foot + Vector3.down * 0.3f, q, Vector3.one * size)); float edge = 0.97f, x0 = 0.47f, run = 118f;
 
@@ -88,7 +88,7 @@ namespace ShiftJam
             Physics.SyncTransforms(); GameObject spill = Trap(p, "SodaSpill", At(x0, 0.16f, top + 0.05f), q.eulerAngles.y, 0.82f); spill.name = "Spilled lemonade"; Material juice = Plain("Lemonade", 1f, 0.86f, 0.3f, 0.92f); foreach (Renderer r in spill.GetComponentsInChildren<Renderer>()) if (!(r is ParticleSystemRenderer)) r.sharedMaterials = r.sharedMaterials.Select(_ => juice).ToArray();
             foreach (var (m, x, z, t, k) in new[] { ("TSP_Jar_01D", 0.55f, -0.36f, 30f, 40f), ("TSP_Paper_Cup_01A", 0.33f, -0.46f, 0f, 30f), ("TSP_Paper_Cup_01B", 0.92f, -0.5f, 0f, 30f), ("TSP_Paper_Cup_01C", 0.3f, -0.66f, 0f, 30f), ("TSP_Paper_Cup_02A", 0.95f, -0.72f, 0f, 30f), ("TSP_Paper_Cup_01A", 0.95f, 0.75f, 0f, 30f) }) Lay(pile, m, At(x, z, top), yaw + t, k);
             GameObject bees = Trap(p, "Bees", At(0.5f, -0.34f, top + 13f), 0f); bees.name = "Wasps at the jar"; Goal(p, "street-lemon", At(x0, -0.8f, top + 2.6f)); Coins(p, At(x0, 0.4f, top + 1.5f), At(0.38f, -0.1f, top + 1.5f), At(x0, -0.6f, top + 1.5f));
-            Card(p, "50c", At(1.08f, -0.35f, top - 9f), yaw + 180f, 15f, 7.5f, Price(3)); Lay(pile, "TSP_Lounge_Chair_01A", On(i, -26f, 66f), yaw + 190f, 34f); Lay(pile, "TSP_Lounge_Chair_01B", On(i, 18f, 62f), yaw + 160f, 34f); Lay(pile, "TSP_Umbrella_01A", On(i, -4f, 58f) + Vector3.down * 3f, yaw, 34f);
+            Card(p, "50c", At(1.08f, -0.35f, top - 9f), yaw + 180f, 15f, 7.5f, Price(3)); Lay(pile, "TSP_Lounge_Chair_01A", On(i, -26f, 66f + nearer), yaw + 190f, 34f); Lay(pile, "TSP_Lounge_Chair_01B", On(i, 18f, 62f + nearer), yaw + 160f, 34f); Lay(pile, "TSP_Umbrella_01A", On(i, -4f, 58f + nearer) + Vector3.down * 3f, yaw, 34f);
             pile.Make(p, "The stand", "Street/Lemonade", foot, true); Back(p, "lemonade", low + V(0f, 5f, 0f) + dir * -16f, V(40f, 12f, 40f), low + dir * -18f + Vector3.up * 0.4f, Quaternion.LookRotation(-Vector3.ProjectOnPlane(along, Vector3.up)).eulerAngles.y);
             _l.Say($"lemonade: counter at {high.y:F0} over {ground:F0}, the plank is {len:F0} long and rises {Mathf.Asin((high.y - low.y) / Vector3.Distance(high, low)) * Mathf.Rad2Deg:F0} degrees");
         }
@@ -148,15 +148,18 @@ namespace ShiftJam
         {
             var pile = new MeshPile(Wears); void Put(string m, Vector3 at, float yaw, float size) => Lay(pile, m, at, yaw, size); float Y(int i) => Homes[i].yaw; void By2(int i, string m, float right, float out_, float yaw, float size = 34f) => Lay(pile, m, On(i, right, out_), Y(i) + yaw, size);
             foreach (float y in new[] { 9f, 58f, 104f, 148f }) Put("TSP_Streetlight_02A", Round(y, 252f, Paved), y, 33f); Put("TSP_Hydrant_01A", Round(61f, 251f, Paved), 20f, 32f); Put("TSP_Streetsign_12A", V(1682f, Paved, 22f), 0f, 34f); Put("TSP_Manhole_Cover_01A", Round(296f, 78f, Asphalt - 1.6f), 15f, 20f);
-            foreach (var (i, right, yaw) in new[] { (0, -98f, 6f), (1, -96f, -5f), (2, -84f, 4f), (3, -88f, 8f) }) Put("TSP_Mailbox_01A", By(i, right, 149f, Paved), Y(i) + 180f + yaw, 33f);
-            By2(0, "TSP_Minivan_01A", 116f, 62f, 172f); By2(0, "TSP_Grill_01A", 20f, 70f, 200f); By2(0, "TSP_Lounge_Chair_02A", 52f, 84f, 160f); By2(0, "TSP_Umbrella_01B", 40f, 60f, 0f); By2(1, "TSP_Wheelbarow_01A", 118f, 34f, 70f); By2(1, "TSP_Lawnmower_01A", -128f, 86f, 130f); By2(3, "TSP_Motorcycle_01A", -122f, 40f, 100f); By2(3, "TSP_Bench_01A", -20f, 2f, 90f);
+            foreach (var (i, right, yaw) in new[] { (0, -98f, 6f), (1, -96f, -5f), (2, -84f, 4f), (3, -88f, 8f) }) Put("TSP_Mailbox_01A", By(i, right, 149f + More(i), Paved), Y(i) + 180f + yaw, 33f);
+            By2(0, "TSP_Minivan_01A", 128f, 78f, 172f); By2(0, "TSP_Grill_01A", 20f, 70f, 200f); By2(0, "TSP_Lounge_Chair_02A", 52f, 84f, 160f); By2(0, "TSP_Umbrella_01B", 40f, 60f, 0f); By2(1, "TSP_Wheelbarow_01A", 118f, 34f, 70f); By2(1, "TSP_Lawnmower_01A", -128f, 86f, 130f); By2(3, "TSP_Motorcycle_01A", -122f, 40f, 100f); By2(3, "TSP_Bench_01A", -20f, 2f, 90f);
             foreach (var (i, right, front) in new[] { (0, -75f, -2f), (1, -70f, -12f), (2, -66f, -70f), (3, -66f, -38f) })   // stepping stones to every door, a mat before it
             {
                 var rng = new System.Random(i * 7 + 3); float R(float a) => ((float)rng.NextDouble() * 2f - 1f) * a; Quaternion d = Quaternion.Euler(0f, Y(i), 0f); Lay(pile, "TSP_Welcome_Rug_01A", On(i, right, front + 14f) + Vector3.up * 0.7f, Y(i) + 180f, 34f);
-                for (float o = front + 12f; o < 154f; o += 24f) { Vector3 q = On(i, right + R(3f), o); Shape(PrimitiveType.Cube, p, "Stepping stone", q + Vector3.up * -0.2f, d * Quaternion.Euler(0f, R(7f), 0f), V(30f + R(3f), 1.8f, 18f + R(2f)), _concrete, true); }
+                for (float o = front + 12f; o < 154f + More(i); o += 24f) { Vector3 q = On(i, right + R(3f), o); Shape(PrimitiveType.Cube, p, "Stepping stone", q + Vector3.up * -0.2f, d * Quaternion.Euler(0f, R(7f), 0f), V(30f + R(3f), 1.8f, 18f + R(2f)), _concrete, true); }
             }
             foreach (var (i, right, out_, m) in new[] { (0, -122f, 22f, "TSP_Flower_Cluster_01A"), (0, -24f, 18f, "TSP_Flower_Cluster_04A"), (1, -122f, 8f, "TSP_Flower_Cluster_03A"), (1, 60f, 6f, "TSP_Flower_Cluster_02A"), (2, -110f, -44f, "TSP_Flower_Cluster_05A"), (3, -112f, -20f, "TSP_Flower_Cluster_06A") }) By2(i, m, right, out_, right, 30f);
             foreach (var (i, right, out_) in new[] { (0, 8f, 12f), (1, -108f, -2f), (3, 24f, -14f) }) By2(i, "TSP_Exterior_Flower_Pot_01A", right, out_, right * 3f, 17f);
+            // D-0595: what looks north-west here stood black against the sky (the sun is behind it, and the shade is as dark as the house wants it): a lamp
+            // of the garden's kind over the round place, without shadows. The windows show no highlight, or it would stand in every one of them.
+            Transform day = Child(p, "Day on the houses", V(M.x + 40f, Level + 230f, M.y + 40f)); var sky = day.gameObject.AddComponent<Light>(); sky.type = LightType.Point; sky.range = 900f; sky.intensity = 60000f; sky.color = new Color(1f, 0.95f, 0.86f); sky.shadows = LightShadows.None;
             pile.Make(p, "Lamps, letterboxes, a car", "Street/About", At(M, Level), true); _l.Say($"things about: {pile.Pieces} pieces");
         }
     }

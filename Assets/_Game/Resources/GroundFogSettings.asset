@@ -43,7 +43,7 @@ MonoBehaviour:
   - name: Tunnel west leg
     anchor: 
     anchorShare: 0.85
-    centre: {x: 270, y: -26, z: 100}
+    centre: {x: 270, y: -26, z: -40}
     size: {x: 420, y: 10}
     fixedFloor: 0
     height: 1.6
@@ -51,8 +51,8 @@ MonoBehaviour:
   - name: Tunnel south leg
     anchor: 
     anchorShare: 0.85
-    centre: {x: 20, y: -26, z: -25}
-    size: {x: 10, y: 230}
+    centre: {x: 20, y: -26, z: -107}
+    size: {x: 10, y: 66}
     fixedFloor: 0
     height: 1.6
     density: 0.8

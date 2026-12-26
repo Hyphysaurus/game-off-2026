@@ -10,22 +10,25 @@ namespace ShiftJam
     {
         public const string Path = "Assets/_Game/Data/House/UpstairsLayout.asset";
         [Header("Floors, at height 0")]
-        public Rect hall = Rect.MinMaxRect(135f, 62f, 340f, 124f);
+        public Rect hall = Rect.MinMaxRect(135f, 62f, 320f, 162f);
         [Tooltip("From the hall to the playroom's door, over the lower half of the stairs.")] public Rect bridge = Rect.MinMaxRect(285f, 28f, 416f, 62f);
         [Tooltip("The bridge is whole up to here; past it only a doorstep this deep is left, so a life-size head passes on the stairs.")] public float bridgeEnd = 398.5f, doorstep = 6.5f;
         public Rect games = Rect.MinMaxRect(135f, -119f, 279.4f, 60f);
         [Tooltip("The rooms' ceiling. D-0567, his \"still feels a bit cramped upstairs\": it was 96, and 36 over the stairs' turn; the stairs, the hall and the gallery are one open room now.")] public float tall = 120f;
-        [Tooltip("The gallery (D-0567): the hall's floor goes on along the windows, past the steps, to over the landing.")] public Rect gallery = Rect.MinMaxRect(340f, 92f, 456f, 124f);
+        [Tooltip("The floor before the playroom's door (D-0594): between the bridge, the flight's railing and the landing's.")] public Rect gallery = Rect.MinMaxRect(320f, 62f, 398f, 110f);
+        [Tooltip("The upper flight (D-0594): the z of its railing's side and of the windows' wall. Up to D-0593 the Stairway Run's tunnel lay in the way, and it was 30 wide.")] public Vector2 flight = new Vector2(112f, 161f);
+        /// <summary>The middle of the upper flight (z).</summary>
+        public float FlightZ => (flight.x + flight.y) * 0.5f;
 
         [Header("The turn on the stairs")]
         [Tooltip("The old step one turns off at: its number and so the landing's height.")] public int turnStep = 18;
         [Tooltip("The ceiling over the old steps opens from here.")] public float openFrom = 355f;
         public float stairsSouth = 28f, stairsNorth = 60f;
-        [Tooltip("It ends before the playroom window (x 458), so the glide out of that stays free.")] public Rect landing = Rect.MinMaxRect(420f, 65f, 456f, 92f);
+        [Tooltip("It ends before the playroom window (x 458), so the glide out of that stays free.")] public Rect landing = Rect.MinMaxRect(400f, 65f, 456f, 161f);
         public int steps = 8; public float run = 10f;
-        [Tooltip("Steps and landing hang under the veranda's ceiling from here on.")] public float hangsFrom = 388f;
+        [Tooltip("Steps and landing hang under the veranda's ceiling from here on.")] public float hangsFrom = 319f;
         [Tooltip("The stairwell beside the playroom's door (D-0565): a railing this long from the steps' own, then a board this high round the doorstep. A toy jumps 2; a life-size body steps over 10.")] public float wellWall = 8f, wellBoard = 3f;
-        [Tooltip("The hall's rug: x and z of its middle.")] public Vector2 rug = new Vector2(240f, 105f);
+        [Tooltip("The hall's rug: x and z of its middle.")] public Vector2 rug = new Vector2(240f, 143f);
 
         [Header("Doors: where they open, and how high")]
         public Vector2 bedroomDoor = new Vector2(78f, 117f), playroomDoor = new Vector2(383f, 415f), arch = new Vector2(184f, 232f);

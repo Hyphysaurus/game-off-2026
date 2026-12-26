@@ -38,7 +38,7 @@ namespace ShiftJam
             if (scene.path != MiniGameLanding.ScenePath) { if (!Application.isBatchMode) return Tag + " Greybox is not the open scene: nothing done."; scene = EditorSceneManager.OpenScene(MiniGameLanding.ScenePath, OpenSceneMode.Single); }
             else if (scene.isDirty && !Application.isBatchMode) return Tag + " Greybox has unsaved changes: nothing done (save or revert them first).";
             _l = new MiniGameLanding("Street"); _k = GroundsBuilder.Standing(scene); if (_k == null) return Tag + " the grounds do not stand.";
-            Begin(_l, "street"); _glass = _k.Plain("Street_Glass", new Color(0.2f, 0.3f, 0.4f)); _glass.SetFloat("_Smoothness", 0.85f); _concrete = _k.Plain("Street_Concrete", new Color(0.62f, 0.6f, 0.56f));
+            Begin(_l, "street"); _glass = _k.Plain("Street_Glass", new Color(0.2f, 0.3f, 0.4f)); _glass.SetFloat("_Smoothness", 0.85f); _glass.SetFloat("_SpecularHighlights", 0f); _glass.EnableKeyword("_SPECULARHIGHLIGHTS_OFF"); _concrete = _k.Plain("Street_Concrete", new Color(0.62f, 0.6f, 0.56f));
             GameObject root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName); bool some = only != null && only.Length > 0 && root != null;
             if (!some) { foreach (GameObject old in scene.GetRootGameObjects().Where(g => g.name == RootName).ToList()) Object.DestroyImmediate(old); root = new GameObject(RootName); SceneManager.MoveGameObjectToScene(root, scene); }
             Transform p = root.transform;
@@ -58,7 +58,7 @@ namespace ShiftJam
         private static float Out(float x, float z)
         {
             float Box(float x0, float x1, float z0, float z1) { float dx = Mathf.Max(x0 - x, x - x1, 0f), dz = Mathf.Max(z0 - z, z - z1, 0f); return Mathf.Sqrt(dx * dx + dz * dz); }
-            float west = Mathf.Sqrt((x - M.x) * (x - M.x) + (z - M.y) * (z - M.y)) - 292f, east = x > M.x - 130f ? Mathf.Sqrt((x - M.x) * (x - M.x) + (z - M.y) * (z - M.y)) - 560f : float.MaxValue, north = Box(1520f, 1900f, 560f, 860f);
+            float west = Mathf.Sqrt((x - M.x) * (x - M.x) + (z - M.y) * (z - M.y)) - 292f, east = x > M.x - 130f ? Mathf.Sqrt((x - M.x) * (x - M.x) + (z - M.y) * (z - M.y)) - 700f : float.MaxValue, north = Box(1500f, 1940f, 560f, 960f);
             return Mathf.Max(0f, Mathf.Min(Mathf.Min(west, east), Mathf.Min(north, Mathf.Min(Box(1640f, 1960f, -1290f, 200f), Box(1300f, 1580f, 244f, 462f)))));
         }
 
@@ -154,8 +154,11 @@ namespace ShiftJam
 
         private static readonly (string model, float yaw, float front, string name)[] Homes =
         {
-            ("TSP_House_06A", -14f, 420f, "Number 7"), ("TSP_House_19A", 34f, 420f, "Number 9"), ("TSP_House_18A", 80f, 420f, "Number 11"), ("TSP_House_16A", 126f, 420f, "Number 13"),
+            ("TSP_House_06A", -14f, 480f, "Number 7"), ("TSP_House_19A", 34f, 550f, "Number 9"), ("TSP_House_18A", 80f, 550f, "Number 11"), ("TSP_House_16A", 126f, 550f, "Number 13"),
         };
+        /// <summary>D-0595, his "the cul de sac also feels a bit tight and needs spacing out": the houses stood 420 from the middle, now 550 (Number 7 480: behind it the
+        /// garden's ground ends). How much more lawn a house has than before: what stands at the kerb stays there, what belongs to the house goes with it.</summary>
+        private static float More(int i) => Homes[i].front - 420f;
 
         /// <summary>Flat: the way from the middle of the round place to a house.</summary>
         private static Vector3 Toward(float yaw) => Dir(yaw);
@@ -169,9 +172,18 @@ namespace ShiftJam
             {
                 GameObject pf = MeshPile.Prefab(model); Bounds b = MeshPile.BoxOf(pf); Vector3 d = Toward(yaw); Quaternion turn = Quaternion.LookRotation(-d);
                 Vector3 at = At(M, Lawn - 0.6f) + d * front - turn * new Vector3(b.center.x * Metre, 0f, b.max.z * Metre) - Vector3.up * (b.min.y * Metre);
-                var pile = new MeshPile(m => m.name.Contains("Glass") ? _glass : _k.Worn(m)); pile.Add(pf, Matrix4x4.TRS(at, turn, Vector3.one * Metre), n => n.Contains("Interior") || n.Contains("Curtain") || n.Contains("Blinds"));
+                var pile = new MeshPile(m => m.name.Contains("Glass") ? _glass : Paint(_k.Worn(m))); pile.Add(pf, Matrix4x4.TRS(at, turn, Vector3.one * Metre), n => n.Contains("Interior") || n.Contains("Curtain") || n.Contains("Blinds"));
                 GameObject home = pile.Make(p, name, "Street/" + model, new Vector3(at.x, Lawn, at.z), true); _l.Say($"{name}: {model}, {b.size.x * Metre:F0} wide, {b.size.z * Metre:F0} deep, {b.size.y * Metre:F0} high, {home.GetComponent<MeshFilter>().sharedMesh.triangles.Length / 3} triangles");
             }
+        }
+
+        /// <summary>D-0595: the sun stands behind these houses, and their fronts stood black against the sky. Their paint is a copy of the street's that
+        /// gives back a little of its own colour.</summary>
+        private static Material Paint(Material m)
+        {
+            string from = AssetDatabase.GetAssetPath(m), path = System.IO.Path.GetDirectoryName(from).Replace('\\', '/') + "/" + m.name + "_House.mat"; if (!from.StartsWith("Assets/_")) return m;
+            var c = AssetDatabase.LoadAssetAtPath<Material>(path); if (c == null) { c = new Material(m); AssetDatabase.CreateAsset(c, path); } else c.CopyPropertiesFromMaterial(m);
+            c.EnableKeyword("_EMISSION"); c.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; c.SetTexture("_EmissionMap", m.GetTexture("_BaseMap")); c.SetColor("_EmissionColor", m.GetColor("_BaseColor") * new Color(0.34f, 0.32f, 0.3f)); EditorUtility.SetDirty(c); return c;
         }
 
         /// <summary>A corner of a house's front (side -1 its left, 1 its right, seen from the street), so far back along its side.</summary>

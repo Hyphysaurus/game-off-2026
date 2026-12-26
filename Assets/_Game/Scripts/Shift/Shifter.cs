@@ -67,6 +67,11 @@ namespace ShiftJam
             if (GetComponent<PlayerMotor>() != null && GetComponent<SpringShoes>() == null) gameObject.AddComponent<SpringShoes>();
             // The air rushing by, on the plane, the parachute, the hook and a rope (D-0573).
             if (GetComponent<PlayerMotor>() != null && GetComponent<AirFx>() == null) gameObject.AddComponent<AirFx>();
+            // What the body does by itself, flips, swaying at an edge, sleep, and its voice (D-0590).
+            if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerAntics>() == null) gameObject.AddComponent<PlayerAntics>();
+            if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerVoice>() == null) gameObject.AddComponent<PlayerVoice>();
+            // Its feet on wood, carpet, tiles, grass (D-0596).
+            if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerSteps>() == null) gameObject.AddComponent<PlayerSteps>();
             Size = startSize;
             Scale = ScaleOf(Size);
             Apply(Scale);

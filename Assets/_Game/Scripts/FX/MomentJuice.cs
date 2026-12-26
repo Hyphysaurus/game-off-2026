@@ -76,6 +76,7 @@ namespace ShiftJam
                     main.simulationSpace = ParticleSystemSimulationSpace.World;
                     main.scalingMode = ParticleSystemScalingMode.Hierarchy;
                     main.playOnAwake = false;
+                    if (ps.name == "Smokecenter") { ParticleSystem.EmissionModule soot = ps.emission; soot.enabled = false; }   // D-0596: black crumbs in the middle of the white ring
                     ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 }
             }

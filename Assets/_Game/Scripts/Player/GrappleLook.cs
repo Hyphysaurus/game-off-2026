@@ -25,8 +25,9 @@ namespace ShiftJam
         private float _weight, _over, _snapAt = -9f, _gripApart = 0.2f, _nextCreak;
         private readonly Dictionary<AudioClip[], int> _last = new Dictionary<AudioClip[], int>();
         private ShoulderCamera _view; private bool _viewAsked;
+        private AnticsSettings _a; private TakeOut _takes; private float _whippedAt = -9f;   // out of the backpack and back into it (D-0590)
 
-        private void Awake() { _hook = GetComponent<Grapple>(); _s = GrappleSettings.Load(); _body = GetComponent<PlayerBody>(); }
+        private void Awake() { _hook = GetComponent<Grapple>(); _s = GrappleSettings.Load(); _a = AnticsSettings.Load(); _body = GetComponent<PlayerBody>(); }
         private void OnEnable() { if (_hook != null) _hook.Happened += OnHappened; }
         private void OnDisable() { if (_hook != null) _hook.Happened -= OnHappened; Show(false); _weight = 0f; if (_winch != null) _winch.Stop(); if (_wind != null) _wind.Stop(); }
         private void OnDestroy() { if (_pose != null) _pose.Remove(this); if (_rope != null) Destroy(_rope.gameObject); if (_head != null) Destroy(_head.gameObject); if (_sparks != null) Destroy(_sparks.gameObject); }
@@ -40,6 +41,8 @@ namespace ShiftJam
             switch (what)
             {
                 case Grapple.Moment.Fired:
+                    if (_takes == null) TryGetComponent(out _takes);
+                    if (!_gun.gameObject.activeSelf || (_takes != null && _takes.Leaves(_gun))) { _whippedAt = Time.time; if (_takes != null) _takes.Forget(_gun); }
                     Pose(); Show(true); _over = 0f;
                     One(_s.fireCrack, _s.fireVolume, 0.06f); Any(_s.fireWhoosh, _s.whooshVolume, 0.08f); Shake(_s.shakeFire, 0.12f);
                     break;
@@ -99,10 +102,11 @@ namespace ShiftJam
         private void LateUpdate()
         {
             if (_gun == null) return;
-            if (!_hook.Out) { if (_gun.gameObject.activeSelf) Show(false); return; }
+            if (!_hook.Out) { PutBack(); return; }
             GunAt(out Vector3 at, out Quaternion turn);
-            _gun.SetPositionAndRotation(at - turn * (Mid * (_s.deviceSize * _hook.Scale)), turn);
-            _gun.localScale = Vector3.one * _s.deviceSize;
+            float size = Whip(ref at, ref turn) * _s.deviceSize;
+            _gun.SetPositionAndRotation(at - turn * (Mid * (size * _hook.Scale)), turn);
+            _gun.localScale = Vector3.one * size;
             Vector3 from = _muzzle != null ? _muzzle.position : at, tip = _hook.Tip;
             _head.position = tip;
             if ((tip - from).sqrMagnitude > 1e-4f) _head.rotation = Quaternion.LookRotation(tip - from);
@@ -110,6 +114,27 @@ namespace ShiftJam
             if (_ropeEnd != null && _hook.Riding) _head.position += (tip - _ropeEnd.position) * 0.35f;   // its claws in, its ring out
             Rope(from, _ropeEnd != null ? _ropeEnd.position : tip);
             if (_fistR != null && _weight > 0f) { _fistR.Close(_weight, 70f, 70f, 35f); _fistL.Close(_weight, 70f, 70f, 35f); }
+        }
+
+        /// <summary>Just fired, the gun flies out of the backpack over the shoulder into the hands, turning over and growing (D-0590). Its size now.</summary>
+        private float Whip(ref Vector3 at, ref Quaternion turn)
+        {
+            float k = _a.whip > 0f ? Mathf.Clamp01((Time.time - _whippedAt) / _a.whip) : 1f;
+            if (k >= 1f) return 1f;
+            float e = 1f - (1f - k) * (1f - k);
+            Vector3 pack = transform.TransformPoint(_a.backpack), over = transform.TransformPoint(_a.backpack + new Vector3(0.14f, 0.85f, 0.2f));
+            at = Vector3.Lerp(Vector3.Lerp(pack, over, e), Vector3.Lerp(over, at, e), e);
+            turn *= Quaternion.AngleAxis((1f - e) * -230f, Vector3.right);
+            return Mathf.Lerp(0.25f, 1f, e) * (1f + 0.35f * Mathf.Sin(e * Mathf.PI));
+        }
+
+        /// <summary>The hook is home: the right hand takes the gun back into the backpack (TakeOut); without it, it is just gone.</summary>
+        private void PutBack()
+        {
+            if (!_gun.gameObject.activeSelf || (_takes != null && _takes.Leaves(_gun))) return;
+            _head.gameObject.SetActive(false); _rope.enabled = false;
+            if (_takes == null) TryGetComponent(out _takes);
+            if (_takes == null || !_takes.HookAway(_gun)) Show(false);
         }
 
         private Vector3 Mid;   // between the two grips, in the gun's own space

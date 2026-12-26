@@ -14,6 +14,9 @@ Also git-ignored for the same reason (Asset Store EULA / the author's own licenc
 | `Assets/_Tools/Feel/` | Feel (More Mountains) | "You can't redistribute the uncompiled code" |
 | `Assets/_Tools/Shapes/` | Shapes (Freya Holmer) | "You may not distribute the code in open-source projects" |
 | `Assets/_Tools/FastScriptReload/` | Fast Script Reload (ImmersiveVRTools) | editor-only tool; not needed to open the project |
+| `Assets/_Imports/Lake/Turtle/` | Quirky Series: Turtle v1.4 (Omabuarts Studio) | a pack's file. No licence text in its folder: look up the one it came with before the game is sold |
+| `Assets/_Imports/Lake/Shark/` | Shark from the Cute Fish Pack (Quaternius) | CC0, only kept with the other imports |
+| `Assets/_Imports/Mixamo/` | Animation clips (Adobe Mixamo) | free inside a game, not to be handed on as files |
 | `Packages/dev.ameye.linework-lite/` | Linework Lite / Free Outline (Alexander Ameye) | Asset Store EULA |
 
 Unity Version Control (the `.plastic` workspace) carries the full tree including these folders.

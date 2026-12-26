@@ -55,3 +55,33 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: c417e80aa7d4fee4ca655595521e3ca7, type: 3}
     volume: 0.1
     pitchSpread: 0.04
+  streakWords:
+  - Nice!
+  - Great!
+  - Super!
+  - Wow!
+  - Amazing!
+  - x{0}!
+  winWords:
+  - You did it!
+  - Hooray!
+  - Champion!
+  wordPixels: 2
+  winPixels: 4
+  wordSeconds: 0.95
+  winSeconds: 1.9
+  wordColours:
+  - {r: 1, g: 0.92, b: 0.45, a: 1}
+  - {r: 0.55, g: 1, b: 0.95, a: 1}
+  - {r: 1, g: 0.66, b: 0.9, a: 1}
+  - {r: 0.7, g: 1, b: 0.55, a: 1}
+  - {r: 1, g: 0.75, b: 0.4, a: 1}
+  rumbleGood: 0.16
+  rumbleBad: 0.42
+  rumbleWin: 0.65
+  openSeconds: 0.32
+  open:
+    clip: {fileID: 8300000, guid: 7336cd5e6e4f74693ac6c4b607b671ef, type: 3}
+    volume: 0.3
+    pitchSpread: 0
+  toyCheers: 1

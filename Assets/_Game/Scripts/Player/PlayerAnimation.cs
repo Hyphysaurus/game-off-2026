@@ -32,6 +32,12 @@ namespace ShiftJam
         public static readonly int ShimmyLeft = Animator.StringToHash("ShimmyLeft");
         public static readonly int ShimmyRight = Animator.StringToHash("ShimmyRight");
         public static readonly int LedgeClimb = Animator.StringToHash("LedgeClimb");
+        // The hook's swing and the body's own antics (D-0590): the Grapple and PlayerAntics start and end them.
+        public static readonly int HookSwing = Animator.StringToHash("HookSwing");
+        public static readonly int Flip = Animator.StringToHash("Flip");
+        public static readonly int WallJump = Animator.StringToHash("WallJump");
+        public static readonly int Teeter = Animator.StringToHash("Teeter");
+        public static readonly int Sleep = Animator.StringToHash("Sleep");
         private static readonly int MoveX = Animator.StringToHash("MoveX");
         private static readonly int MoveZ = Animator.StringToHash("MoveZ");
         private static readonly int Pace = Animator.StringToHash("Pace");
@@ -54,6 +60,8 @@ namespace ShiftJam
 
         /// <summary>True while a one-shot clip asked for by Play is on.</summary>
         public bool Playing => _playing;
+        /// <summary>The one-shot state that is on, 0 with none: whoever started it can tell whether it still has the body (D-0590).</summary>
+        public int On { get; private set; }
         /// <summary>The legs' playback this frame (1 = the clip's own speed).</summary>
         public float LegPlayback { get; private set; } = 1f;
         public Animator Animator => _animator;
@@ -67,7 +75,7 @@ namespace ShiftJam
             if (Riding == on) return;
             Riding = on;
             if (!on || !_ours || _animator == null) return;
-            _playing = false; _fidgeting = false; _idle = 0f;
+            _playing = false; On = 0; _fidgeting = false; _idle = 0f;
             _animator.SetBool(CrouchedParam, true);
             _animator.CrossFadeInFixedTime(CrouchState, settings != null ? settings.blend : 0.1f, 0);
         }
@@ -91,12 +99,12 @@ namespace ShiftJam
         /// or from <paramref name="fromSeconds"/> into it (a roll out of a landing joins the clip at its dive, D-0171). WHY
         /// seconds as played and not clip seconds: measured in the editor, the Animator counts this offset in the state's
         /// own played time (the clip's length over the playback).</summary>
-        public void Play(int state, float playback, float fromSeconds = 0f)
+        public void Play(int state, float playback, float fromSeconds = 0f, float blend = -1f)
         {
             if (!_ours) return;
             _animator.SetFloat(MoveSpeed, Mathf.Max(0.01f, playback));
-            _animator.CrossFadeInFixedTime(state, settings != null ? settings.blend : 0.1f, 0, Mathf.Max(0f, fromSeconds));
-            _playing = true;
+            _animator.CrossFadeInFixedTime(state, blend >= 0f ? blend : settings != null ? settings.blend : 0.1f, 0, Mathf.Max(0f, fromSeconds));
+            _playing = true; On = state;
             _fidgeting = false;
             _idle = 0f;
         }
@@ -114,7 +122,7 @@ namespace ShiftJam
         public void ResumeInto(int state)
         {
             if (!_ours || !_playing) return;
-            _playing = false;
+            _playing = false; On = 0;
             _fidgeting = false;
             _idle = 0f;
             if (_animator != null && _animator.isActiveAndEnabled)
@@ -134,7 +142,7 @@ namespace ShiftJam
         {
             if (!_ours || !_playing) return;
             _animator.CrossFadeInFixedTime(Locomotion, settings != null ? settings.blend : 0.1f, 0);
-            _playing = false;
+            _playing = false; On = 0;
             _fidgeting = false;
             _idle = 0f;
         }

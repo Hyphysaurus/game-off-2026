@@ -16,6 +16,15 @@ namespace ShiftJam
         bool ChaseGrounded { get; }
     }
 
+    /// <summary>D-0588: a vehicle that says itself how big it is for the chase camera, where what is drawn of it says too much (a dragon's wings).</summary>
+    public interface IChaseFrame
+    {
+        /// <summary>The middle, in its own space; its length and height in world units.</summary>
+        Vector3 ChaseCentre { get; }
+        float ChaseLength { get; }
+        float ChaseHeight { get; }
+    }
+
     /// <summary>
     /// A vehicle that can hold on to the road it is on (a loop, a spiral, a banked bend: StickyTrack) says so here. While
     /// it holds, the chase camera rides in the road's own frame, behind the car and rolling with it, so a loop is seen

@@ -269,21 +269,22 @@ MonoBehaviour:
     turn: {x: -0, y: 328, z: 0}
   - game: Spot The Difference
     room: Games Room
-    what: two trays of toys on the table under the hall's window
+    what: two trays of toys on the table under the painting, beside the playroom's
+      door
     player: 2
-    position: {x: 303.00003, y: 25.940271, z: 105.99999}
-    turn: {x: -0, y: 354, z: 0}
+    position: {x: 332, y: 25.940271, z: 45.8}
+    turn: {x: 0, y: 174, z: 0}
   - game: Mancala
     room: Games Room
-    what: between two cushions at the end of the gallery
+    what: between two cushions under the hall's first window
     player: 0
-    position: {x: 406, y: -0.000009043464, z: 109}
-    turn: {x: -0, y: 332, z: 0}
+    position: {x: 171, y: -0.000009043464, z: 139}
+    turn: {x: 0, y: 344, z: 0}
   - game: Reversi
     room: Games Room
     what: on the hall's rug, two cushions beside it
     player: 0
-    position: {x: 240.00002, y: 0.7964476, z: 107.00006}
+    position: {x: 240, y: 0.7964476, z: 145}
     turn: {x: -0, y: 9.000003, z: 0}
   - game: Cross The Traffic
     room: Garage
@@ -2161,7 +2162,7 @@ MonoBehaviour:
   - room: Games Room
     name: Hall table
     prefab: {fileID: 1589369236939287303, guid: 13c58da5ebd700f49bc9180ccf3b9883, type: 3}
-    position: {x: 303.00043, y: 0.0015258789, z: 106.80043}
+    position: {x: 332.00043, y: 0.0015258789, z: 45.000427}
     turn: {x: -0, y: 0, z: 0}
     scale: {x: 34.59569, y: 34.59569, z: 34.59569}
     paint: {fileID: 0}
@@ -2169,32 +2170,32 @@ MonoBehaviour:
   - room: Games Room
     name: Pillow
     prefab: {fileID: 2743077508377417018, guid: 18c8fb13bdeabd245896748bc52a36d9, type: 3}
-    position: {x: 384.00003, y: 4.979801, z: 111.99998}
-    turn: {x: -0, y: 40.000004, z: -0}
+    position: {x: 154.00003, y: 4.979801, z: 144.99997}
+    turn: {x: -0, y: 40.000004, z: 0}
     scale: {x: 33.41572, y: 33.41572, z: 33.41572}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Pillow
     prefab: {fileID: 5004350103297657159, guid: d1f334112ce185d45a6de617150ad517, type: 3}
-    position: {x: 428, y: 3.5424616, z: 101.99999}
-    turn: {x: 0, y: 340, z: 0}
+    position: {x: 190, y: 3.5424616, z: 132}
+    turn: {x: -0, y: 3.9999864, z: -0}
     scale: {x: 31.85283, y: 31.85283, z: 31.85283}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Pillow
     prefab: {fileID: 4110093075806406691, guid: a27b3300aa37d4c45b2cf4323e547340, type: 3}
-    position: {x: 218, y: 4.8186345, z: 108.00002}
-    turn: {x: -0, y: 80, z: -0}
+    position: {x: 219, y: 4.8186345, z: 146.00003}
+    turn: {x: -0, y: 80, z: 0}
     scale: {x: 37.089058, y: 37.089058, z: 37.089058}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Pillow
     prefab: {fileID: 3519017390969245356, guid: 405a4d825fbad5848ba29c7d56b81281, type: 3}
-    position: {x: 262, y: 3.7482245, z: 108.00001}
-    turn: {x: -0, y: 99.99999, z: -0}
+    position: {x: 262, y: 3.7482245, z: 146}
+    turn: {x: -0, y: 99.99999, z: 0}
     scale: {x: 29.198427, y: 29.198427, z: 29.198427}
     paint: {fileID: 0}
     solid: 1
@@ -2777,7 +2778,7 @@ MonoBehaviour:
   - room: Garden
     name: Porch lamp
     prefab: {fileID: 798898527795494193, guid: 6b59889d2ad004c4fb334300864c8960, type: 3}
-    position: {x: 440, y: -31, z: 103}
+    position: {x: 500, y: -31, z: 103}
     turn: {x: -0, y: 0, z: 0}
     scale: {x: 1, y: 1, z: 1}
     paint: {fileID: 0}

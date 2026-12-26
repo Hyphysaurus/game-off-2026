@@ -690,6 +690,7 @@ namespace ShiftJam
         /// <summary>The car's middle (in its own space) and its length and height, from what is drawn (the driver left out).</summary>
         private void MeasureChase()
         {
+            if (_chaseInfo is IChaseFrame own) { _chaseCentreLocal = own.ChaseCentre; _chaseLength = Mathf.Max(0.1f, own.ChaseLength); _chaseHeight = Mathf.Max(0.05f, own.ChaseHeight); return; }   // wings are no part of it (D-0588)
             Bounds local = default; bool any = false;
             Matrix4x4 toLocal = _chase.worldToLocalMatrix;
             foreach (var r in _chase.GetComponentsInChildren<Renderer>())

@@ -27,6 +27,7 @@ namespace ShiftJam
         private Parachute _canopy;
         private Carryable _pocketed;   // D-0378: the tool put away for the glide, back in the hand when it ends
         private PlayerMotor _motor; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation;
+        private RopeBody _ropeBody;
         private bool _free, _partyPlayer, _slotOwned;
         private int _restoredSlot = NoSlot;
         private bool? _localOwnership;   // a party pickup or debug override, never a source for the save
@@ -103,6 +104,8 @@ namespace ShiftJam
             Fold("stopped", false, true);
             ReleaseModel();
         }
+
+        private void Start() => TryGetComponent(out _ropeBody);   // the RopeRider adds it in its Awake
 
         /// <summary>The paper plane is taken: record a solo pickup in the active slot and show how to fly it.</summary>
         public void Give()
@@ -286,6 +289,13 @@ namespace ShiftJam
         private void LateUpdate()
         {
             if (_settings == null) return;
+            if (!Gliding && _modelHeld && _ropeBody != null && _ropeBody.PosingRide)
+            {
+                // The rider has already applied its pose in Update. Don't restore over it.
+                _modelHeld = false;
+                _bank = _pitch = 0f;
+                return;
+            }
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
             // The plane points the way it flies (the body may turn on it, to shoot); the bank follows how fast that turns.
@@ -324,7 +334,7 @@ namespace ShiftJam
                 _model = a != null && a.transform != transform ? a.transform : null;
                 if (_model == null) return;
             }
-            if (!_modelHeld) { _modelRot = _model.localRotation; _modelPos = _model.localPosition; _modelHeld = true; }
+            if (!_modelHeld) { TryGetComponent(out PlayerBody worn); PlayerBody.Upright(worn, _model, out _modelRot, out _modelPos); _modelHeld = true; }
             _model.localRotation = tilt * _modelRot;
             _model.localPosition = tilt * _modelPos;
         }

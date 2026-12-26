@@ -70,10 +70,14 @@ namespace ShiftJam
             _wait = wait;
             // D-0346: a blast's knock-out flies floppy first and pops where it settles. Only a toy with no flight of its own
             // (the soldiers): a monster's own launch (its wait) already throws it, and two throws would fight.
-            if (_s.blastRagdoll && Grenade.Blasting && wait == null)
+            // D-0608: and by any hit hard enough (a sniper's dart, a pillow, a charged bat), away from where it came.
+            bool hard = _s.ragdollHardKnock > 0f && hit.Knock.magnitude >= _s.ragdollHardKnock * Mathf.Max(0.01f, transform.lossyScale.y);
+            if (_s.blastRagdoll && (Grenade.Blasting || hard) && wait == null)
             {
                 ToyRagdoll rag = ToyRagdoll.Of(this);
-                if (rag.Go(Grenade.BlastAt, Grenade.BlastPush * _s.ragdollFling, _s)) _wait = () => rag.Flying;
+                Vector3 from = Grenade.Blasting ? Grenade.BlastAt : transform.position - Vector3.ProjectOnPlane(hit.Knock, Vector3.up).normalized * _height;
+                float push = Grenade.Blasting ? Grenade.BlastPush : Mathf.Min(hit.Knock.magnitude, 1.5f * _s.ragdollHardKnock * Mathf.Max(0.01f, transform.lossyScale.y));
+                if (rag.Go(from, push * _s.ragdollFling, _s)) _wait = () => rag.Flying;
             }
             _popped = popped;
             _phase = Phase.Waiting;

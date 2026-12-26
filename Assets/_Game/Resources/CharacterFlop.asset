@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2da77b9da1ec1c45af76f6bc1649445, type: 3}
+  m_Name: CharacterFlop
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.CharacterFlopSettings
+  on: 1
+  fling: 0.8
+  flingLimits: {x: 5, y: 13}
+  lieSeconds: 0.7
+  blendSeconds: 0.45
+  riseSeconds: 1.7
+  leash: 16
+  levelLeash: 1.2
+  walkHome: 2
+  downClips:
+  - {fileID: 8300000, guid: a090290ea146d0848b33161f845621c2, type: 3}
+  - {fileID: 8300000, guid: 802adc45f0aa4d542af7f6ad930c63b0, type: 3}
+  - {fileID: 8300000, guid: 40aaca1070550e64bbe6e239ec372629, type: 3}
+  upClips:
+  - {fileID: 8300000, guid: e979a016e23ccb440b206242974a5d1e, type: 3}
+  - {fileID: 8300000, guid: ebe5ced26fc0f974b9dea74e0d3009ea, type: 3}
+  volume: 0.5
+  upLines:
+  - Hey!
+  - I was standing there.
+  - Do that again. No, don't.
+  bumpStar: {fileID: 6273471541626141855, guid: d77692a268abd2f43a469fe329485901, type: 3}
+  bumpStarSize: 0.6
+  bumpClips:
+  - {fileID: 8300000, guid: 3bc013dad63a144f180df160104b4242, type: 3}
+  - {fileID: 8300000, guid: e680bdab2c6324e47aace87b5b4bcf7f, type: 3}
+  bumpVolume: 0.6
+  bumpFrom: 0.42
+  bumpLines:
+  - Yeah!
+  - Nice one.
+  - Up top!
+  bumpLineEvery: 6

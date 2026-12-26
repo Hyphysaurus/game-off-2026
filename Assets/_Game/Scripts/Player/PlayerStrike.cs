@@ -53,6 +53,7 @@ namespace ShiftJam
                 if (col.transform.IsChildOf(owner)) continue;
                 Damageable health = Damageable.Find(col);
                 if (health != null && health.transform.IsChildOf(owner)) continue;   // our own first-person stand-in
+                if (health != null && health.TryGetComponent(out CharacterFlop friend) && !ReferenceEquals(strike, settings.kick)) { if (Struck.Add(health)) friend.Bump(owner, col.ClosestPoint(at)); continue; }   // a neighbour: a fist bump, not a hit; a kick knocks it over (D-0608)
                 Rigidbody body = col.attachedRigidbody;
                 Object key = health != null ? health : (Object)body;
                 if (key == null || !Struck.Add(key)) continue;   // a body made of several colliders is hit once

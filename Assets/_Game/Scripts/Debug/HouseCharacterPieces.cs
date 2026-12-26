@@ -41,6 +41,7 @@ namespace ShiftJam
         private const string GestureSources = "Assets/ithappy/Christmas_Pack_FREE/Animations/Other_Animations/";
         private const string WaveSource = GestureSources + "Santa_WaveHello.anim";
         private const string TalkSource = GestureSources + "Santa_TalkGestureActive.anim";
+        private const string FallClipPath = "Assets/_Imports/ShiftJam/PlayerClips/Male/Death_Forward.anim", PunchClipPath = "Assets/_Imports/ShiftJam/PlayerClips/Male/Attack_Punch.anim";
         private const string WalkClipPath = "Assets/_Imports/ShiftJam/PlayerClips/Male/Walk_Forward.anim";
         private const string ClipCopies = "Assets/_Imports/ShiftJam/CharacterClips";
 
@@ -51,6 +52,7 @@ namespace ShiftJam
         private const string TempController = AnimationDir + "/_HouseCharacterTemp.controller";
         private const float Blend = 0.2f;          // seconds of blend into and out of every state
         private const float WaveSeconds = 3.5f;    // the pack's wave is 7 s (arm up at 0.3 s, down by 6.5 s): played whole, faster
+        private const float GetUpSeconds = 1.7f;   // as CharacterFlopSettings > Rise Seconds
         private const float TalkSeconds = 4f;      // the talking gesture is 20 s: its first 4 s are played, then back to idle
         private const float EarliestExit = 0.05f;  // a one-shot never leaves before this share of its clip
 
@@ -109,7 +111,7 @@ namespace ShiftJam
         /// <summary>The clips the controller is made from; any may be null (missing), the controller leaves its state out.</summary>
         public struct Clips
         {
-            public AnimationClip idle, lookAround, wave, talk, walk;
+            public AnimationClip idle, lookAround, wave, talk, walk, fall, punch;
         }
 
         // =====================================================================================
@@ -148,6 +150,8 @@ namespace ShiftJam
             {
                 idle = Existing(IdleClipPath, "idle"),
                 walk = Existing(WalkClipPath, "walk"),
+                fall = Existing(FallClipPath, "fall"),
+                punch = Existing(PunchClipPath, "punch"),
                 lookAround = Existing(LookAroundClipPath, "look-round"),
                 wave = CopyGesture(WaveSource, "wave"),
                 talk = CopyGesture(TalkSource, "talking gesture"),
@@ -268,6 +272,10 @@ namespace ShiftJam
                 Quick(stop);
                 stop.AddCondition(AnimatorConditionMode.IfNot, 0f, CharacterStroll.WalkingBool);
             }
+
+            // D-0608: CharacterFlop starts both. The get-up is the fall backwards from where the body lies still, as the player's Wake.
+            if (clips.fall != null) State(sm, CharacterFlop.GetUpState, clips.fall, -(0.9f * clips.fall.length / GetUpSeconds));
+            if (clips.punch != null) Back(State(sm, CharacterFlop.BumpState, clips.punch, 1f), idle, clips.punch, 1f, 1f);
 
             c.name = Path.GetFileNameWithoutExtension(ControllerPath);
             EditorUtility.SetDirty(c);

@@ -31,6 +31,9 @@ namespace ShiftJam
         [Min(0f), Tooltip("How hard the blast flings it, times the blast's own shove.")]
         public float ragdollFling = 1.2f;
 
+        [Min(0f), Tooltip("Any other knock-out flings it too when the hit shoves at least this hard, units a second at its size (a pistol 8, a sniper 20, a pillow 22). 0: only a blast does.")]
+        public float ragdollHardKnock = 12f;
+
         [Header("Staying gone (D-0306)")]
         [Tooltip("A popped monster stays gone for good, unless a rule still needs it (the bedroom gate counts only a dart's knockout: a monster knocked out another way, while the gate is shut, builds itself back after its Down Seconds). Off: monsters build themselves back after MonsterSettings > Down Seconds, as the hallway's always did.")]
         public bool monstersStayGone = true;

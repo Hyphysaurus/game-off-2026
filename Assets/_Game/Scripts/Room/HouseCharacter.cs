@@ -165,6 +165,7 @@ namespace ShiftJam
             }
             FitCapsule();
             ScheduleLookAround(Time.time);
+            CharacterFlop.On(this);   // knocked over, it gets up again (D-0608)
         }
 
         private void Update()
@@ -188,23 +189,32 @@ namespace ShiftJam
         // ---------- talking (IInteractable) ----------
 
         /// <summary>"Talk" (its Prompt field) while it has a line to say; nothing otherwise.</summary>
-        public string PromptFor(Interactor who) => HasLines || !string.IsNullOrWhiteSpace(StepLine(out _)) ? prompt : "";
+        public string PromptFor(Interactor who) => enabled && (HasLines || !string.IsNullOrWhiteSpace(StepLine(out _))) ? prompt : "";
 
         /// <summary>E: it says its next line to that player (on their screen only), plays its talking gesture and turns to
         /// them, keeping to them for Forget Seconds. While a main step has a line for it (D-0221), that line comes first,
         /// then its own lines, then the step's line again.</summary>
         public void Interact(Interactor who)
         {
-            if (who == null) return;
+            if (who == null || !enabled) return;   // off while it is knocked over (CharacterFlop)
             string line = NextSaid();
             UpdateMark();
             if (line == null) return;
-            Toasts.ShowFor(who, line, ToastKind.Tip, string.IsNullOrWhiteSpace(characterName) ? null : characterName);
+            Speak(who, line);
             // Saying the step brings the objective card in (D-0224), on that player's own screen only.
             if (line == StepLine(out _) && who.GetComponentInParent<ShiftCharge>() is ShiftCharge charge && charge.HasHud) ObjectiveHud.Show();
             Gesture(TalkHash);
+            Attend(who.transform);
+        }
+
+        /// <summary>Says <paramref name="line"/> under its name on that player's own screen, in the speech card (D-0609).</summary>
+        public void Speak(Component who, string line) => Toasts.SpeakFor(who, line, string.IsNullOrWhiteSpace(characterName) ? null : characterName);
+
+        /// <summary>Turns to <paramref name="who"/> and keeps to them for Forget Seconds.</summary>
+        public void Attend(Transform who)
+        {
             float now = Time.time;
-            _talker = who.transform;
+            _talker = who;
             _talkHoldUntil = now + forgetSeconds;
             Face(_talker, now);
         }

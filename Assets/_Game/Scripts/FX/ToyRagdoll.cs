@@ -28,6 +28,7 @@ namespace ShiftJam
         private readonly List<(Behaviour what, bool was)> _switched = new List<(Behaviour, bool)>();
         private readonly List<(Collider what, bool was)> _colliders = new List<(Collider, bool)>();
         private readonly List<Rigidbody> _bodies = new List<Rigidbody>();
+        private const float MostShoved = 6f;   // seconds after the first hit it can still be kept in the air
         private bool _on;
         private float _since, _most, _least;
 
@@ -127,6 +128,17 @@ namespace ShiftJam
             }
             _on = true;
             return true;
+        }
+
+        /// <summary>Hit again while it lies or flies (D-0608): the part nearest <paramref name="at"/> takes the shove, the rest a share, and it
+        /// has a while longer to settle.</summary>
+        public void Shove(Vector3 velocity, Vector3 at)
+        {
+            float t = Time.time - _since; if (!_on || t > MostShoved) return;
+            Rigidbody near = null; float best = float.MaxValue;
+            foreach (Rigidbody b in _bodies) if (b != null) { b.isKinematic = false; float d = (b.worldCenterOfMass - at).sqrMagnitude; if (d < best) { best = d; near = b; } }
+            foreach (Rigidbody b in _bodies) if (b != null) b.AddForce(b == near ? velocity : velocity * 0.35f, ForceMode.VelocityChange);
+            _least = t + 0.3f; _most = t + 1.6f;
         }
 
         /// <summary>Everything as it was: the added joints, capsules and bodies gone, the bones in their own poses, the

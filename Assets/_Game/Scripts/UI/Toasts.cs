@@ -89,6 +89,19 @@ namespace ShiftJam
             ToastHud.Get().AddSay(text, style, title);
         }
 
+        /// <summary>D-0609: someone in the world says <paramref name="text"/> to <paramref name="player"/>, under the name
+        /// <paramref name="speaker"/>, on that player's own screen: the toy's speech card, at once. A new line of theirs takes
+        /// the place of the last one, so E can be pressed as fast as one reads.</summary>
+        public static void SpeakFor(Component player, string text, string speaker)
+        {
+            if (player == null || string.IsNullOrWhiteSpace(text) || Application.isBatchMode) return;
+            var charge = player.GetComponentInParent<ShiftCharge>();
+            if (charge == null || !charge.HasHud) return;
+            SayStyle style = SayStyle.Default;
+            style.lettersPerSecond = 42f; style.pauseSeconds = 0.18f; style.holdSeconds = Mathf.Clamp(1.4f + text.Length * 0.045f, 2f, 5f);
+            ToastHud.Get().Speak(text, style, speaker ?? "");
+        }
+
         /// <summary>A message about <paramref name="player"/>: shown only where that player is played (its shift charge has a HUD).</summary>
         public static void ShowFor(Component player, string text, ToastKind kind = ToastKind.Tip, string title = null)
         {

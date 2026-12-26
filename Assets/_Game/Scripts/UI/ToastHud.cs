@@ -92,6 +92,7 @@ namespace ShiftJam
             public ToastKind kind;
             public int times = 1;
             public float born, until, bumped = -1f, height, y, tilt;
+            public string speaker;   // someone in the world who says it (D-0609); null: the toy itself
             // A speech sticker's (Say) only: room its tail takes below the card, its letters' animator, when each letter
             // shows (seconds after typeFrom), how many show so far, and whether the typing is over.
             public float below, typeFrom;
@@ -269,6 +270,15 @@ namespace ShiftJam
             if (string.IsNullOrWhiteSpace(text)) return;
             if (style.delay > 0f) { _waiting.Add(new Waiting { text = text, title = title ?? "", style = style, at = Time.unscaledTime + style.delay }); return; }
             QueueSay(text, style, title ?? "");
+        }
+
+        /// <summary>Someone in the world speaks (<see cref="Toasts.SpeakFor"/>): no queue, and their last line goes.</summary>
+        public void Speak(string text, SayStyle style, string speaker)
+        {
+            for (int i = _cards.Count - 1; i >= 0; i--)
+                if (_cards[i].kind == ToastKind.Say && _cards[i].speaker != null) { Destroy(_cards[i].rt.gameObject); _cards.RemoveAt(i); }
+            MakeSay(text, style, speaker);
+            _cards[0].speaker = speaker;
         }
 
         /// <summary>The toy's line goes to the front of the queue, behind its other lines (pacing on), or shows now.</summary>

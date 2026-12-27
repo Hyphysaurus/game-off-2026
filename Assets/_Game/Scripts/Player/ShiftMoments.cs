@@ -176,7 +176,7 @@ namespace ShiftJam
             ShiftMomentsSettings s = ShiftMomentsSettings.Load();
             if (!s.warnOn || _shifter == null || _motor == null || _respawn == null || _body == null) return false;
             if (_shifter.Size != ShiftSize.Kid || _shifter.Shifting || _motor.Grounded || _charge.Charges <= 0) return false;
-            if (_glider != null && _glider.Owned) return false;
+            if (_glider != null && (_glider.Owned || _glider.SavesItself)) return false;   // D-0623: the parachute opens before it breaks
             float fatal = _respawn.FatalFallHeight;
             if (fatal <= 0f) return false;
             // Where the toy's feet would start: the body's middle stays (D-0094), so the feet rise by the middle's height

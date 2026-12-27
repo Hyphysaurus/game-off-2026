@@ -19,6 +19,8 @@ MonoBehaviour:
   drifts: 1
   turnRate: 260
   brake: 70
+  opensItself: 1
+  opensItselfSpare: 3
   minOpenHeight: 1.4
   slowDown: 9
   openFallToForward: 0

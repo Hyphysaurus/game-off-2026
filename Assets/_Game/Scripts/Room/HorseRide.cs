@@ -140,7 +140,7 @@ namespace ShiftJam
         {
             float dt = Time.deltaTime; if (dt <= 0f) return;
             if (_apart != null && Time.time > _apartTill) { if (_apart.enabled && _cc.enabled) Physics.IgnoreCollision(_apart, _cc, false); _apart = null; }
-            Vector3 wish = Occupied ? _motor.Stick(_input.Move) : Vector3.zero; float push = Mathf.Clamp01(wish.magnitude); bool fast = Occupied && _input.Sprint && push > 0.1f, down = _cc.isGrounded;
+            Vector3 wish = Occupied ? _motor.Stick(_input.Move) : Vector3.zero; float push = Mathf.Clamp01(wish.magnitude); bool fast = Occupied && _input.Run && push > 0.1f, down = _cc.isGrounded;
             if (down) _ground = Time.time;
             Turn(push > 0.1f ? wish : transform.forward, Mathf.Lerp(_s.turns, _s.turnsFast, Mathf.InverseLerp(_s.trot * 0.6f, _s.gallop, _speed / pace)) * (down ? 1f : 0.35f), dt);
             float want = push > 0.1f ? push * (fast ? _s.gallop : _s.trot) * pace * Mathf.Clamp(Vector3.Dot(transform.forward, wish.normalized), 0.2f, 1f) : 0f;

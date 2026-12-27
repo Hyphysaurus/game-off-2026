@@ -33,6 +33,11 @@ namespace ShiftJam
         /// <summary>Stick or WASD direction, clamped to length 1.</summary>
         public Vector2 Move => _move != null ? Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f) : Vector2.zero;
         public bool Sprint => _sprint != null && _sprint.IsPressed();
+        /// <summary>Running on foot, swimming or riding: Sprint held, or on a pad the left stick clicked in once (D-0623). That click lasts until the
+        /// stick is let go, or a second click. Not for what Sprint does elsewhere (a dive on the plane, up a rope, a car's boost): those stay held.</summary>
+        public bool Run => Sprint || _running;
+        private bool _running; private float _clickedAt;
+        private const float StillStick = 0.25f, ClickGrace = 0.3f;   // the stick's push that counts as let go; and the moment after a click in which it may still be
         /// <summary>True while the Jump button is still down; the motor cuts a jump short when it is let go early.</summary>
         public bool JumpHeld => _jump != null && _jump.IsPressed();
         internal InputAction JumpAction => _jump;
@@ -141,6 +146,7 @@ namespace ShiftJam
         private void OnEnable()
         {
             _jump.performed += OnJump;
+            _sprint.performed += OnRunClick;
             _interact.started += OnInteract;
             _use.performed += OnUse;
             _drop.performed += OnDrop;
@@ -172,6 +178,7 @@ namespace ShiftJam
             _shift.performed -= OnShift;
             _dropWeapon.performed -= OnDropWeapon;
             _jump.performed -= OnJump;
+            _sprint.performed -= OnRunClick; _running = false;
             _interact.started -= OnInteract;
             _use.performed -= OnUse;
             _drop.performed -= OnDrop;
@@ -190,6 +197,12 @@ namespace ShiftJam
         }
 
         private void OnJump(InputAction.CallbackContext _) => Jump?.Invoke();
+        private void OnRunClick(InputAction.CallbackContext ctx)
+        {
+            if (!(ctx.control?.device is Gamepad) || _grenadePadHold.IsPressed()) return;   // both sticks in throws a grenade
+            _running = !_running; _clickedAt = Time.unscaledTime;
+        }
+        private void Update() { if (_running && Time.unscaledTime - _clickedAt > ClickGrace && Move.sqrMagnitude < StillStick * StillStick) _running = false; }
         private void OnInteract(InputAction.CallbackContext _) => Interact?.Invoke();
         private void OnUse(InputAction.CallbackContext _) => UseHeld?.Invoke();
         private void OnDrop(InputAction.CallbackContext _) { if (AirDrop == null || !AirDrop()) Drop?.Invoke(); }

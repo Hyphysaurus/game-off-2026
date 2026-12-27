@@ -74,6 +74,12 @@ namespace ShiftJam
         public event Action<float> Landed;
         /// <summary>The speed of the last landing, own units a second (what Landed said).</summary>
         public float LandingSpeed { get; private set; }
+        /// <summary>The <see cref="LandingSpeed"/> it would come down with if nothing slowed it, <paramref name="height"/> own units further down (D-0623).</summary>
+        internal float LandingSpeedAfter(float height)
+        {
+            float v = Mathf.Max(0f, -_vertical / Mathf.Max(1e-4f, Scale)), most = settings.maxFallSpeed * Mathf.Sqrt(_fallShare);
+            return Mathf.Min(Mathf.Sqrt(v * v + 2f * settings.gravity * _fallShare * Mathf.Max(0f, height)), Mathf.Max(v, most)) / Mathf.Sqrt(_fallShare);
+        }
         /// <summary>Gravity in the player's own units (MovementSettings.gravity): the fall rule turns a height into a landing speed with it.</summary>
         public float OwnGravity => settings.gravity;
         /// <summary>The paper plane's numbers while it is open under the toy (D-0095; the Glider sets it, null = not gliding):
@@ -479,7 +485,7 @@ namespace ShiftJam
             else
             {
                 // Horizontal speed eases toward the target instead of snapping: that is the "weight".
-                bool sprint = input.Sprint && !SprintLocked && !SprintTired;
+                bool sprint = input.Run && !SprintLocked && !SprintTired;
                 float topSpeed = Mathf.Min(sprint ? Mathf.Max(settings.Sprint, Momentum) : settings.Walk, SpeedCap) * SpeedShare * AimShare * (Time.time < _slowTill ? _slow : 1f) * scale;
                 Sprinting = sprint && steering && Grounded && !Drive.HasValue && SpeedCap > settings.Walk;
                 float rate = (steering ? settings.acceleration : settings.deceleration) * scale;

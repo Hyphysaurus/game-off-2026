@@ -134,7 +134,7 @@ namespace ShiftJam
         {
             if (glider == null) return;
             var inv = System.Globalization.CultureInfo.InvariantCulture;
-            if (open) { PlayLog.Tell("glide opened " + glider.transform.position.y.ToString("0.0", inv) + " up"); PlayLog.Count("glides"); return; }
+            if (open) { PlayLog.Tell("glide opened " + glider.transform.position.y.ToString("0.0", inv) + " up, " + (glider.Chuting ? glider.OpenedItself ? "parachute, by itself" : "parachute" : "plane")); PlayLog.Count(glider.Chuting && glider.OpenedItself ? "parachute saves" : "glides"); return; }
             Vector3 from = glider.OpenedAt, to = glider.transform.position;
             float far = new Vector2(to.x - from.x, to.z - from.z).magnitude;
             PlayLog.Tell("glide folded (" + glider.LastFold + ") after " + (Time.time - glider.OpenedTime).ToString("0.0", inv) + " s, " + far.ToString("0", inv) + " far, " + (from.y - to.y).ToString("0.0", inv) + " down");

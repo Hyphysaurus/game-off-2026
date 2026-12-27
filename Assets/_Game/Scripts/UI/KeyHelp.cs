@@ -160,9 +160,9 @@ namespace ShiftJam
             Line(sb, Kb("Jump"), "Jump (hold for higher)", Pad("Jump"));
             Line(sb, Kb("Jump") + " in the air, by a wall", "Wall kick: off the wall, away and up", Pad("Jump"));   // D-0350
             Line(sb, Kb("Jump") + " in the air", "Glide on the paper plane, while you have one", Pad("Jump"));
-            Line(sb, Kb("Holster") + " in the air", "Parachute, as a toy, when it is in your slot: open it, let go of it", Pad("Holster"));   // D-0579
-            Line(sb, "B", "Swap what is in your slot: parachute or grappling hook", "D-pad down (hold)");   // D-0610
-            Line(sb, Kb("Sprint"), "Run", Pad("Sprint"));
+            Line(sb, Kb("Holster") + " in the air", ItemSlotSettings.Load().mustEquip ? "Parachute, as a toy, when it is in your slot: open it, let go of it" : "Parachute, as a toy: open it, let go of it (opens by itself before a fall that breaks you)", Pad("Holster"));   // D-0579, D-0623
+            if (ItemSlotSettings.Load().mustEquip) Line(sb, "B", "Swap what is in your slot: parachute or grappling hook", "D-pad down (hold)");   // D-0610
+            Line(sb, Kb("Sprint"), "Run (on a pad, click once: you run until you stop)", Pad("Sprint"));
             Line(sb, Kb("Interact"), "Use, pick up, get in, shift at a core", Pad("Interact"));
             Line(sb, Kb("Shift"), "Shift size with a charge (cores refill it); no growing in toy-sized places", Pad("Shift"));   // D-0366
             Line(sb, "L", "Flashlight on / off (light wakes cores and scares monsters)");

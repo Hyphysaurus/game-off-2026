@@ -13,6 +13,8 @@ namespace ShiftJam
     /// D-0571, his "the player is suddenly airborne ... parachutes": without the plane, Jump in the air pulls the toy's parachute
     /// out of its backpack: slowly down, the stick drifting it any way (a third as far as the plane goes), no stamina. The plane, once found, takes its place (it goes far).
     /// Its numbers and looks: Resources/Parachute; the canopy and the hands on its lines: Parachute.cs.
+    /// D-0623, his "should any of these be automated", "only trigger when we want it to ... and a button to activate": the parachute has its own
+    /// button (X, pad B), and opens by itself only when the landing would break the toy. Jump in the air is the paper plane's alone.
     /// </summary>
     [RequireComponent(typeof(PlayerMotor))]
     public sealed class Glider : MonoBehaviour
@@ -51,11 +53,16 @@ namespace ShiftJam
         /// <summary>A paper stack has something for this player: no plane yet, or a used one.</summary>
         public bool WantsPaper => !Owned || (Flights > 0 && FlightsLeft < Flights);
         private int _left;
-        private ItemSlot _slot;
+        private bool _flew;   // the plane was flown since the feet were last on the ground: one flight, however often it was opened (D-0623)
+        private ItemSlot _slot; private Respawn _respawn; private Grapple _hook;
         /// <summary>The parachute is in the item slot, so its button opens it (D-0610).</summary>
         public bool ChuteReady => _chute != null && (_slot == null || _slot.Wears(ItemSlot.Item.Parachute));
-        /// <summary>What Jump in the air opens: the plane, without one the parachute if it is in the slot, or nothing.</summary>
-        private GlideSettings OnJump => Owned ? _settings : ChuteReady ? _chute : null;
+        /// <summary>What Jump in the air opens: the plane, or nothing (D-0623; the parachute has its own button).</summary>
+        private GlideSettings OnJump => Owned ? _settings : null;
+        /// <summary>The parachute opens by itself before a landing that would break the toy (D-0623).</summary>
+        public bool SavesItself => ChuteReady && _chute.opensItself;
+        /// <summary>What is open, or was open last, opened by itself.</summary>
+        public bool OpenedItself { get; private set; }
         /// <summary>True while the plane, or the parachute, is open.</summary>
         public bool Gliding { get; private set; }
         /// <summary>It is the parachute that is open (D-0571).</summary>
@@ -66,7 +73,7 @@ namespace ShiftJam
         public bool HasParachute => _chute != null;
         /// <summary>X would open the parachute right now.</summary>
         public bool CanPull => !Gliding && ChuteReady && CanOpen(_chute);
-        /// <summary>No plane yet: Jump in the air pulls the parachute too.</summary>
+        /// <summary>No plane: what there is to open is the parachute, on its own button.</summary>
         public bool OpensParachute => !Owned && ChuteReady;
         /// <summary>A press would open something right now.</summary>
         public bool CanSave => !Gliding && ((ChuteReady && CanOpen(_chute)) || (Owned && CanOpen(_settings)));
@@ -88,7 +95,7 @@ namespace ShiftJam
             _settings = GlideSettings.Load();
             _chute = GlideSettings.LoadParachute();
             _motor = GetComponent<PlayerMotor>();
-            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _slot);
+            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _slot); TryGetComponent(out _respawn);
             string sceneName = gameObject.scene.name;
             _free = sceneName == TitleMenu.WorkshopScene;   // his sandbox: yours from the start
             _partyPlayer = sceneName == NetSession.PartyScene || GetComponentInParent<NetPlayer>() != null;
@@ -114,11 +121,11 @@ namespace ShiftJam
             if (TryGetComponent(out PlayerInput keys) && keys.AirDrop == (System.Func<bool>)OnAirDrop) keys.AirDrop = null;
             _motor.Landed -= OnLanded;
             _motor.Warped -= OnWarped;
-            Fold("stopped", false, true);
+            Fold("stopped", false, true); _flew = false;
             ReleaseModel();
         }
 
-        private void Start() { TryGetComponent(out _ropeBody); TryGetComponent(out _slot); }   // the RopeRider adds the first in its Awake
+        private void Start() { TryGetComponent(out _ropeBody); TryGetComponent(out _slot); TryGetComponent(out _respawn); TryGetComponent(out _hook); }   // the RopeRider adds the first in its Awake
 
         /// <summary>The paper plane is taken: record a solo pickup in the active slot and show how to fly it.</summary>
         public void Give()
@@ -178,10 +185,13 @@ namespace ShiftJam
             return true;
         }
 
-        /// <summary>A flight is over: one less in the plane, and after the last one it crumples (D-0611).</summary>
+        /// <summary>Feet on the ground after a flight: one less in the plane, and after the last one it crumples (D-0611). One for the whole
+        /// trip through the air, however often the plane was opened on it (D-0623).</summary>
         private void Spend()
         {
-            if (Flights <= 0 || !Owned || Time.time - OpenedTime < _settings.countsAfter) return;
+            if (!_flew) return;
+            _flew = false;
+            if (Flights <= 0 || !Owned) return;
             _left = FlightsLeft - 1;
             if (_left > 0) { SaveFlights(); return; }
             SetLocalOwnership(false);
@@ -216,9 +226,48 @@ namespace ShiftJam
             return true;
         }
 
+        // ---------- the parachute, by itself (D-0623) ----------
+
+        /// <summary>True when the parachute has to open now: what the toy comes down on is as near as the braking needs, and landing on it
+        /// like this would break the toy. Never for a fall it survives, nor over water, a launch pad or anything that catches it.</summary>
+        private bool MustSave()
+        {
+            if (Gliding || _respawn == null || !SavesItself || _motor.Grounded) return false;
+            float scale = Mathf.Max(1e-4f, _motor.Scale), fall = -_motor.Velocity.y / scale;
+            if (fall < _respawn.FatalLandingSpeed * 0.3f || (_hook != null && _hook.Reaching)) return false;
+            float need = Mathf.Max(0f, fall * fall - _chute.sinkSpeed * _chute.sinkSpeed) / (2f * Mathf.Max(1f, _chute.brake)) + fall * Time.deltaTime + _chute.opensItselfSpare;
+            // Where the flight goes first (a ledge ahead); with nothing to stand on that way, what is straight below.
+            Vector3 way = _motor.Velocity.normalized;
+            if (!Floor(way, need * scale / Mathf.Max(0.2f, -way.y), scale, out float drop, out bool soft) && !Floor(Vector3.down, need * scale, scale, out drop, out soft)) return false;
+            return !soft && drop <= need && _respawn.Breaks(_motor.LandingSpeedAfter(drop) * 1.03f) && CanOpen(_chute);   // a hair early: better opened than broken
+        }
+
+        private readonly RaycastHit[] _below = new RaycastHit[24];
+        /// <summary>The first thing to stand on that way: how far below the feet it is, own units, and whether it catches a fall.</summary>
+        private bool Floor(Vector3 way, float reach, float scale, out float drop, out bool soft)
+        {
+            drop = 0f; soft = false;
+            float up = 0.5f * scale, radius = 0.25f * scale, best = float.MaxValue, caught = float.MaxValue;
+            Vector3 feet = transform.position;
+            int n = Physics.SphereCastNonAlloc(feet + Vector3.up * up, radius, way, _below, reach + up, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide), floor = -1;
+            for (int i = 0; i < n; i++)
+            {
+                RaycastHit h = _below[i];
+                if (h.distance <= 0f || h.transform.IsChildOf(transform)) continue;   // 0: it began inside it
+                if (h.collider.isTrigger) { if (h.distance < caught && (h.collider.TryGetComponent(out SoftFall _) || h.collider.GetComponentInParent<LaunchPad>() != null)) caught = h.distance; continue; }
+                if (h.distance < best) { best = h.distance; floor = i; }
+            }
+            if (floor < 0 || _below[floor].normal.y < 0.4f) return false;
+            Vector3 at = _below[floor].point;
+            drop = Mathf.Max(0f, (feet.y - at.y) / scale);
+            SwimWater water = SwimWater.At(at);
+            soft = caught < best || (water != null && water.Surface < feet.y && water.Surface - at.y > scale);
+            return true;
+        }
+
         /// <summary>The deploy cue is for actual freefall in the sprint-gap shaft, not every aerial hop.</summary>
         internal bool CanShowDeployPrompt => isActiveAndEnabled && !Gliding && _motor.InAssistedStairwayDrop
-            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(OnJump);
+            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(Owned ? _settings : ChuteReady ? _chute : null);
 
         private bool CanOpen(GlideSettings opens)
         {
@@ -238,9 +287,9 @@ namespace ShiftJam
             return true;
         }
 
-        private void Open(GlideSettings which)
+        private void Open(GlideSettings which, bool itself = false)
         {
-            Gliding = true;
+            Gliding = true; OpenedItself = itself;
             OpenedAt = transform.position; OpenedTime = Time.time;
             if (TryGetComponent(out Carrier hands)) _pocketed = hands.Pocket();   // both hands on the plane (D-0378)
             _worn = which;
@@ -312,11 +361,11 @@ namespace ShiftJam
             if (!silent && _worn != null) PlayCue(_worn.fold);
             if (_juice != null) _juice.Folded(rider);
             GameEvents.RaiseGlideChanged(this, false);
-            if (!chute && why != "stopped") Spend();   // not when a menu, a car or a respawn ended it
+            if (!chute && why != "stopped" && Time.time - OpenedTime >= _settings.countsAfter) _flew = true;   // not when a menu, a car or a respawn ended it; counted on the ground (Spend)
         }
 
-        private void OnLanded(float speed) { if (Gliding) Fold("landed", false, false); }
-        private void OnWarped(Vector3 position, Quaternion rotation) => Fold("stopped", false, true);
+        private void OnLanded(float speed) { if (Gliding) Fold("landed", false, false); Spend(); }
+        private void OnWarped(Vector3 position, Quaternion rotation) { Fold("stopped", false, true); _flew = false; }
 
         private void Update()
         {
@@ -326,6 +375,8 @@ namespace ShiftJam
                 if (_shifter != null && _shifter.Size != ShiftSize.Toy) Fold("grew", false, false);
                 else if (!_motor.isActiveAndEnabled || !GameMode.OnFoot || (_moves != null && !_moves.Free)) Fold("stopped", false, true);
             }
+            else if (MustSave()) Open(_chute, itself: true);
+            else if (_flew && _motor.isActiveAndEnabled && _motor.Grounded) Spend();   // set down by something that raises no landing
             if (_wind == null || _settings == null) return;
             float scale = Mathf.Max(1e-4f, _motor.Scale);
             Vector3 v = _motor.Velocity / scale;

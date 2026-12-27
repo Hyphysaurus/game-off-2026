@@ -175,6 +175,10 @@ namespace ShiftJam
 
         public float FatalLandingSpeed => fatalFallHeight > 0f && _motor != null ? Mathf.Sqrt(2f * Mathf.Max(0.01f, _motor.OwnGravity) * fatalFallHeight) : 0f;
 
+        /// <summary>A landing at this speed would send this player back now (D-0623: the parachute asks before it opens by itself).</summary>
+        internal bool Breaks(float landingSpeed) => isActiveAndEnabled && !_softOnce && !Busy && fatalFallHeight > 0f
+            && !(kidImmune && _shifter != null && _shifter.Size == ShiftSize.Kid) && landingSpeed >= FatalLandingSpeed;
+
         private void OnLanded(float landingSpeed)
         {
             Transform retry = StairwayRetry();

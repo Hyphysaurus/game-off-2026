@@ -3,6 +3,17 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 08:10 — Parachute saves by itself; hook, plane and sprint tidied (D-0623)
+
+- **Parachute:** opens by itself, late, only when the landing would break the toy. Not for falls he survives, nor over deep water, launch pads, soft falls, or while the hook is about to bite. X (pad B) opens it and lets go of it any time. Off switch and height: `Resources/Parachute` > Opens Itself, Opens Itself Spare.
+- **No slot any more:** hook (Q) and parachute (X) both always answer; B does nothing. Back to the slot: `Resources/ItemSlot` > Must Equip.
+- **Jump in the air opens only the paper plane**, and not within 0.3 s of letting go of the hook or a rope with Jump (`Plane Waits` in `Resources/Grapple` and `Resources/Rope`).
+- **Paper plane:** one trip through the air costs one flight, however often it is opened; it is counted when the feet touch the ground.
+- **Pad sprint:** one click of the left stick runs until the stick is let go, or a second click. Dives, rope climbing and car boost still need it held.
+- The play log says "parachute, by itself" and counts "parachute saves".
+- Checked: compiles outside and in the editor, no console errors; the fall sums at 60, 30 and 10 pictures a second (it misses a fall of exactly 14 at 10 a second). In his play at 08:06 it opened by itself once, over the house floor, and no reset followed. Not checked by Claude: water, launch pads, slopes, the pad.
+- Left as it is: the console's `all` still says "B swaps it with the parachute" (that file has other open changes).
+
 ## 27 Dec 2026, 06:52 — Dev notes: flip legs, ladder climb, flat shift in the hallway (D-0620 to D-0622)
 
 - **Flip (D-0622):** the triple jump's legs wobbled because the clip was read against a figure that was not standing in a T-pose. The flip, the hook swing and the hook hang were read again for both bodies. The clips live in `_Imports` (git leaves them out), so there is no code in this one.

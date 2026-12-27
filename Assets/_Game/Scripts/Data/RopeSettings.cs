@@ -70,6 +70,8 @@ namespace ShiftJam
         public float flingSteer = 5f;
         [Tooltip("...and how fast the fling's speed wears off, per second.")]
         public float flingDrag = 0.15f;
+        [Tooltip("For so long after a Jump let-go, another Jump opens no plane (a double press by mistake).")] [Range(0f, 3f)]
+        public float planeWaits = 0.3f;
 
         [Header("Hands")]
         [Tooltip("How far apart the two hands hold, along the rope (the right one above).")]

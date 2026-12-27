@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01765c96bb5d1e84ea7837d63627613e, type: 3}
   m_Name: ItemSlot
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ItemSlotSettings
-  mustEquip: 1
+  mustEquip: 0
   newHookGoesIn: 1
   parachute: {fileID: 2800000, guid: 4ae7ad1755adc784ead1e9eb2b098fe5, type: 3}
   hook: {fileID: 2800000, guid: 3a653ef2730efd0438f96f7764bb77cc, type: 3}

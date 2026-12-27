@@ -93,7 +93,7 @@ namespace ShiftJam
         /// and crouch share.</summary>
         private float TopSpeed()
         {
-            bool sprint = _input != null && _input.Sprint && !_crouched;
+            bool sprint = _input != null && _input.Run && !_crouched;
             if (!Matched)
             {
                 float own = sprint ? _s.sprintSpeed : _s.runSpeed;

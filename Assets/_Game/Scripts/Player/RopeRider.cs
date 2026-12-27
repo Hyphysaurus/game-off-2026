@@ -466,6 +466,7 @@ namespace ShiftJam
             {
                 case Leave.Fling:
                     _motor.Fling(_velocity + Vector3.up * (settings.releaseLift * s), settings.flingSteer, settings.flingDrag);
+                    _motor.KeepAirJump(settings.planeWaits);   // D-0623: a second quick press opens nothing
                     break;
                 case Leave.Keep:
                     // A fling without the lift: plain EndPull would hand the speed to the walk's air rule, which brakes

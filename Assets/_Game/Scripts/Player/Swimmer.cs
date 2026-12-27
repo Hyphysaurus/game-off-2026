@@ -56,7 +56,7 @@ namespace ShiftJam
             Since += dt; float s = Scale;
 
             bool dazed = _moves != null && !_moves.Free;   // hit: it floats, but cannot steer for a moment
-            Vector3 wish = dazed ? Vector3.zero : _motor.Stick(_input.Move); bool pushed = wish.sqrMagnitude > 0.01f, quick = _input.Sprint;
+            Vector3 wish = dazed ? Vector3.zero : _motor.Stick(_input.Move); bool pushed = wish.sqrMagnitude > 0.01f, quick = _input.Run;
             _flat = Vector3.MoveTowards(_flat, wish * ((quick ? _s.fast : _s.speed) * s), (pushed ? _s.gathers : _s.slowsDown) * s * dt);
 
             // up and down: it floats at its line; Crouch pushes it under until the breath is out, and it has to come up to breathe

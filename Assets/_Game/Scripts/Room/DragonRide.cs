@@ -217,7 +217,7 @@ namespace ShiftJam
         {
             Vector3 wish = _motor.Stick(_input.Move); float push = Mathf.Clamp01(wish.magnitude); bool springs = _spring >= 0f; if (springs && Time.time >= _spring) { Up(); return; }
             Turn(push > 0.1f && !springs ? wish : transform.forward, _s.turns, dt);
-            float want = push > 0.1f ? push * (_input.Sprint ? _s.run : _s.walk) * pace * Mathf.Clamp(Vector3.Dot(transform.forward, wish.normalized), 0.25f, 1f) : 0f;
+            float want = push > 0.1f ? push * (_input.Run ? _s.run : _s.walk) * pace * Mathf.Clamp(Vector3.Dot(transform.forward, wish.normalized), 0.25f, 1f) : 0f;
             _speed = Mathf.MoveTowards(_speed, want, _s.gathers * (want < _speed ? 1.5f : 1f) * dt); _rise = _cc.isGrounded ? -5f : _rise - _s.falls * dt; Go(dt);
             _off = _cc.isGrounded ? 0f : _off + dt; SwimWater water = SwimWater.At(transform.position);
             if (_off > _s.catchesItself && Now == Does.Walks && (!Under(out float drop) || drop > 1.6f) || water != null && transform.position.y < water.Surface + 0.1f) { Up(); return; }

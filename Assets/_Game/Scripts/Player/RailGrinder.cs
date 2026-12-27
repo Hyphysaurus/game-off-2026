@@ -92,7 +92,7 @@ namespace ShiftJam
             float s = Scale; if (_jump) { Jump(s); return; }
             GrindRail r = Current; r.Point(At, out Vector3 ahead); Vector3 way = ahead * _sign;
             Speed -= way.y * _s.slope * s * dt;
-            float to = (_input.CrouchHeld ? _s.braked : _input.Sprint ? _s.sprint : _s.cruise) * s; Speed = Mathf.MoveTowards(Speed, to, (Speed < to ? _s.gathers : _input.CrouchHeld ? _s.gathers * 2f : _s.loses) * s * dt);
+            float to = (_input.CrouchHeld ? _s.braked : _input.Run ? _s.sprint : _s.cruise) * s; Speed = Mathf.MoveTowards(Speed, to, (Speed < to ? _s.gathers : _input.CrouchHeld ? _s.gathers * 2f : _s.loses) * s * dt);
             Speed = Mathf.Clamp(Speed, (_input.CrouchHeld ? _s.braked : _s.slowest) * s, _s.fastest * s);
             At += _sign * Speed * dt; if (r.Closed) At = Mathf.Repeat(At, r.Length);
             else if (At <= 0f || At >= r.Length) { Off(way * Speed + Vector3.up * (_s.endLift * s), "the end of " + r.name); return; }

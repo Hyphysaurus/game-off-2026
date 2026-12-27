@@ -171,7 +171,9 @@ namespace ShiftJam
             if (Worn) _pressedAt = Time.time;
             else if (!_motor.Grounded && InTheAir && (_glider == null || !_glider.Gliding) && CanUse) _slot.Missed(ItemSlot.Item.Hook);
         }
-        private void OnJump() { if (Time.timeScale > 0f && (Riding || _state == State.Over || _carried)) _jump = true; }
+        private void OnJump() { if (Time.timeScale > 0f && (Riding || _state == State.Over || _carried)) { _jump = true; _motor.KeepAirJump(_s.planeWaits); } }   // D-0623: a second quick press opens nothing
+        /// <summary>The hook is on its way to something it will hold (D-0623: no parachute in that moment).</summary>
+        public bool Reaching => _state == State.Flying && _hits;
         private void OnWarped(Vector3 at, Quaternion facing) { Stop(Moment.Dropped, Vector3.zero, false); PutAway(); }
         /// <summary>A hit that shoves it knocks it off the line, the way it was shoved.</summary>
         private void OnKnocked(Vector3 shove) { if (Mine && shove.sqrMagnitude > 1f) Stop(Moment.Dropped, shove + _velocity * 0.25f, true); }

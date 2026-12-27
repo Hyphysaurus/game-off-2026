@@ -32,6 +32,10 @@ namespace ShiftJam
         [Range(0f, 1f), Tooltip("Opened mid-fall, this share of the fall speed becomes forward speed: jump off a bed, open late, and the plane bursts away. Never past the dive's top speed (Glide Speed x Dive Speed); the extra bleeds off at Slow Down like any other. 0 = off.")]
         public float openFallToForward = 0.35f;
 
+        [Header("Opens by itself (D-0623). The parachute only")]
+        [Tooltip("OFF SWITCH. It opens by itself, late, when the landing would break the toy, and at no other time. Its button opens it whenever you like either way.")] public bool opensItself = false;
+        [Tooltip("How high over the floor it has done its braking, own units: more = it opens earlier and hangs longer.")] [Range(0.5f, 12f)] public float opensItselfSpare = 3f;
+
         [Header("Used up (D-0611). The paper plane only, not the parachute")]
         [Tooltip("Flights in a fresh plane; after the last one it crumples, and any paper stack gives another. 0 = it lasts for good, as before.")] [Range(0, 6)] public int flights = 3;
         [Tooltip("A flight shorter than this is not counted, seconds: opened by mistake.")] [Min(0f)] public float countsAfter = 0.6f;

@@ -59,6 +59,7 @@ namespace ShiftJam
         public float vaultUp = 15f, vaultAhead = 7f;
         [Tooltip("The stick's say in the flight after it, and how fast that flight's speed wears off.")] public float flingSteer = 10f;
         public float flingDrag = 0.12f;
+        [Tooltip("For so long after letting go with Jump, another Jump opens no plane (a double press by mistake).")] [Range(0f, 3f)] public float planeWaits = 0.3f;
         [Range(0f, 1f), Tooltip("Between two hooks the toy flies on, with this share of its gravity.")] public float coastGravity = 0.35f;
 
         [Header("Look")]

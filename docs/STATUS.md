@@ -3,6 +3,15 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 11:05 — Device Lab: monkey bars (D-0625)
+
+- **Where:** Shift Jam > Device Lab > Open, then Play. Between the rails and the horse, sign "Monkey bars". Four parts: an even row, a row with wider and wider gaps, a row that climbs and turns round, and a wall to run along after the last bar. Also on the main game's player with "Try The Moves In The Game" ticked, but no room there has bars yet.
+- **How it plays:** jump at a bar and he catches it. Forward goes hand over hand (gaps up to 2.5 by itself), Sprint is faster and skips bars, back turns round. Jump at the front of a swing throws him to the bar that is lit, up to about 5 away from a slow swing, farther when fast. No bar there: he leaps off, and hook, plane and wall run go on from it. C lets go. Going along uses stamina (5 a second, 4 a throw); hanging still does not, and it comes back.
+- **The view** tilts to just under the bars while he is on them (`ShoulderCamera.Dip`), or they lie right across him. The mouse still works; it eases back after.
+- **Files:** `Room/MonkeyBars` (a row; move its children to shape it; Every 0 = each child is a bar), `Player/BarSwinger` (the player), `Player/BarMotion` (the swing as sums only), `Player/BarPose` (hands, shoulders, legs on top of the hanging clip). Numbers: `Resources/Bars`, with an off switch.
+- Checked: compiles outside and in the editor, 0 missing scripts in the lab. The swing sums over the real course at 30, 60 and 144 pictures a second: forward alone crosses the even row and the climbing row from a standstill, throws cross the wide one, turning back works. A Jump at a random moment is on time about 69 of 101 times cruising, 38 of 101 sprinting. Stills of the pose from the side and from the game's camera. Not run in Play by Claude: catching a bar, leaping off, the wall run after it, the feel.
+- Not made: bars for life size (off in `Resources/Bars`), sounds of their own (they borrow the hook's).
+
 ## 27 Dec 2026, 08:25 — The lab's moves in the main game, as a switch; parachute look-ahead fixed (D-0624)
 
 - **Switch:** Shift Jam > Device Lab > Try The Moves In The Game (`Debug/LabMoves`), then Play. Puts triple jump, long jump, wall run, climbing and rails on the main game's player. Off until ticked, editor only, never in a build; the player's prefab is untouched. The play log says "lab moves on". Rooms have short cuts with it on.

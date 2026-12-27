@@ -36,7 +36,7 @@ namespace ShiftJam
             foreach (PlayerMotor motor in Object.FindObjectsByType<PlayerMotor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (motor.TryGetComponent(out Acrobat _)) continue;
-                DeviceLab.Give(motor.gameObject); PlayLog.Tell("lab moves on: triple jump, long jump, wall run, climbing, rails");
+                DeviceLab.Give(motor.gameObject); PlayLog.Tell("lab moves on: triple jump, long jump, wall run, climbing, rails, monkey bars");
             }
         }
     }

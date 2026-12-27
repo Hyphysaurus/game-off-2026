@@ -10,25 +10,26 @@ namespace ShiftJam
     {
         public const string SceneName = "DeviceLab";
         [SerializeField] private PlayerMotor player;
-        [SerializeField, Tooltip("On trial.")] private bool wallRun = true, railGrind = true, bigJumps = true, climbing = true;
+        [SerializeField, Tooltip("On trial.")] private bool wallRun = true, railGrind = true, bigJumps = true, climbing = true, bars = true;
         [SerializeField, Tooltip("Lent for the visit: the hook, the plane, the spring shoes. Off, a course has to be done with the move it is for.")] private bool lendTools;
 
         internal void Fit(PlayerMotor who) => player = who;
 
         /// <summary>The moves on trial, on this player. One it has already stays as it is.</summary>
-        internal static void Give(GameObject p, bool wallRun = true, bool railGrind = true, bool bigJumps = true, bool climbing = true)
+        internal static void Give(GameObject p, bool wallRun = true, bool railGrind = true, bool bigJumps = true, bool climbing = true, bool bars = true)
         {
             if (wallRun && !p.TryGetComponent(out WallRunner _)) p.AddComponent<WallRunner>();
             if (railGrind && !p.TryGetComponent(out RailGrinder _)) p.AddComponent<RailGrinder>();
             if (bigJumps && !p.TryGetComponent(out Acrobat _)) p.AddComponent<Acrobat>();
             if (climbing && !p.TryGetComponent(out ClimbWall _)) p.AddComponent<ClimbWall>();
+            if (bars && !p.TryGetComponent(out BarSwinger _)) p.AddComponent<BarSwinger>();
         }
 
         private void Start()
         {
             if (player == null) { Debug.LogWarning("DeviceLab: no player set.", this); return; }
             GameObject p = player.gameObject;
-            Give(p, wallRun, railGrind, bigJumps, climbing);
+            Give(p, wallRun, railGrind, bigJumps, climbing, bars);
             if (p.TryGetComponent(out Glider plane)) plane.SetOwned(lendTools); if (p.TryGetComponent(out Grapple hook)) hook.SetOwned(lendTools); if (p.TryGetComponent(out SpringShoes shoes)) shoes.SetOwned(lendTools);
         }
     }

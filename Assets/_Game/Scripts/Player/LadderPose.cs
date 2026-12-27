@@ -87,7 +87,7 @@ namespace ShiftJam
         }
 
         /// <summary>Bends an arm or a leg so that its end is at <paramref name="target"/>; the elbow or knee stays on the side it is on.</summary>
-        private static void Reach(Transform a, Transform b, Transform c, Vector3 target)
+        internal static void Reach(Transform a, Transform b, Transform c, Vector3 target)
         {
             Vector3 ba = a.position - b.position, bc = c.position - b.position; float ab = ba.magnitude, cb = bc.magnitude; if (ab < 1e-5f || cb < 1e-5f) return;
             float d = Mathf.Clamp((target - a.position).magnitude, Mathf.Abs(ab - cb) * 1.05f + 1e-4f * ab, (ab + cb) * 0.995f);

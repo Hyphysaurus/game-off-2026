@@ -174,6 +174,11 @@ namespace ShiftJam
             _shakeAmount = amount; _shakeTime = seconds; _shakeLeft = seconds;
         }
 
+        private float _dip, _dipTo;
+        /// <summary>D-0625: on foot, tilts the view down to about <paramref name="pitch"/> for as long as something needs it seen from lower (the monkey bars, which
+        /// would lie right across the body); null eases it back. It is added to the look: the mouse and the stick go on working, and find their own view again after.</summary>
+        public void Dip(float? pitch) => _dipTo = pitch.HasValue ? Mathf.Max(0f, _pitch - pitch.Value) : 0f;
+
         /// <summary>Kicks the field of view out by <paramref name="degrees"/> and eases it back over
         /// <paramref name="seconds"/> (a boost starting). A smaller kick never cuts a bigger one short.</summary>
         public void PunchFov(float degrees, float seconds)
@@ -405,7 +410,8 @@ namespace ShiftJam
             if (_motor != null && _motor.Pull.HasValue && _line == null) _line = target.GetComponent<LineRider>();
             if (_line != null) fov += _line.ViewWiden;   // down a zipline (D-0581)
 
-            Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+            _dip = Mathf.Lerp(_dip, _dipTo, 1f - Mathf.Exp(-4f * dt));
+            Quaternion rotation = Quaternion.Euler(_dip > 0.01f ? Mathf.Max(LeastPitch(kid), _pitch - _dip) : _pitch, _yaw, 0f);
             Quaternion heading = Quaternion.Euler(0f, _yaw, 0f);
             Vector3 back = rotation * Vector3.back;
 

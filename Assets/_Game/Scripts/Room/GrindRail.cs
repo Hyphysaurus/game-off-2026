@@ -71,7 +71,7 @@ namespace ShiftJam
             return transform.GetChild(i).position;
         }
 
-        private static Vector3 Curve(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float t) => 0.5f * (2f * b + (c - a) * t + (2f * a - 5f * b + 4f * c - d) * (t * t) + (3f * b - a - 3f * c + d) * (t * t * t));
+        internal static Vector3 Curve(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float t) => 0.5f * (2f * b + (c - a) * t + (2f * a - 5f * b + 4f * c - d) * (t * t) + (3f * b - a - 3f * c + d) * (t * t * t));
 
         /// <summary>The place so far along it, and the way it goes there. On a closed one any distance is somewhere.</summary>
         public Vector3 Point(float along, out Vector3 ahead)

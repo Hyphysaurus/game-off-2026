@@ -50,7 +50,7 @@ namespace ShiftJam
                 foreach (GameObject g in lab.GetRootGameObjects()) if (g.name == "Raceway" || g.name == "Hub_DoorHome" || g.name == "Lab") Object.DestroyImmediate(g);
                 _root = new GameObject("Lab").transform; PlayerMotor player = lab.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerMotor>(true)).First(m => m != null);
                 player.transform.SetPositionAndRotation(new Vector3(0f, 0.1f, -88f), Quaternion.identity); PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
-                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
+                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
             }
             finally { if (was.IsValid() && was.isLoaded) SceneManager.SetActiveScene(was); if (own && SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(lab, true); _root = null; }
             return _log.ToString();
@@ -79,6 +79,11 @@ namespace ShiftJam
             });
             New<AcrobatSettings>("Acrobat", s => { s.dust = dust; s.jumps = Clips("Hookshot/Hook_Swing_Whoosh_07", "Hookshot/Hook_Swing_Whoosh_08", "Hookshot/Hook_Vault_Whoosh"); });
             New<ClimbSettings>("Climb", s => { s.clip = ClimbClip(out float rise); if (rise > 0f) s.clipRise = rise; });
+            New<BarSettings>("Bars", s =>
+            {
+                s.clip = Clip("Assets/_Imports/Mixamo/Moves/Hanging Idle.fbx"); s.aim = Look("BarAim", new Color(0.62f, 1f, 0.85f), 0f, 0f, "Universal Render Pipeline/Unlit");
+                s.grabs = Clips("Hookshot/Hook_Latch_Metal_04", "Hookshot/Hook_Latch_Metal_05"); s.hands = Clips("Hookshot/Hook_Latch_Metal_01", "Hookshot/Hook_Latch_Metal_02", "Hookshot/Hook_Latch_Metal_03"); s.throws = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06", "Hookshot/Hook_Vault_Whoosh");
+            });
             New<HorseSettings>("HorseSettings", s => { s.dust = dust; s.hooves = Clips("Own/Dragon_Step_01", "Own/Dragon_Step_02", "Own/Dragon_Step_03"); s.lands = Clips("Own/Dragon_Land_01"); s.jumpsOff = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06"); });
         }
 
@@ -142,9 +147,9 @@ namespace ShiftJam
             GameObject p = Load<GameObject>(path); if (p == null) return new GameObject("MISSING " + Path.GetFileNameWithoutExtension(path)); var g = (GameObject)PrefabUtility.InstantiatePrefab(p, under); g.transform.SetPositionAndRotation(at, turn); g.transform.localScale = size; return g;
         }
 
-        private static Material Look(string name, Color colour, float smooth, float metal)
+        private static Material Look(string name, Color colour, float smooth, float metal, string shader = "Universal Render Pipeline/Lit")
         {
-            string path = Mats + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path); if (m != null) return m; m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", colour); m.SetFloat("_Smoothness", smooth); m.SetFloat("_Metallic", metal); AssetDatabase.CreateAsset(m, path); return m;
+            string path = Mats + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path); if (m != null) return m; m = new Material(Shader.Find(shader)); m.SetColor("_BaseColor", colour); m.SetFloat("_Smoothness", smooth); m.SetFloat("_Metallic", metal); AssetDatabase.CreateAsset(m, path); return m;
         }
 
         private static Material RailLook => Look("LabRail", new Color(1f, 0.72f, 0.16f), 0.6f, 0.35f);
@@ -186,7 +191,7 @@ namespace ShiftJam
         {
             Transform g = Group("Room"); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) Put(Room + FloorPath, g, new Vector3(x * 65f, 0f, z * 65f), Quaternion.identity, Vector3.one);
             for (int side = 0; side < 4; side++) for (int i = -1; i <= 1; i++) { Quaternion turn = Quaternion.Euler(0f, side * 90f, 0f); Put(Room + WallPath, g, turn * new Vector3(i * 65f, 0f, 100f), turn, new Vector3(1f, 0.14f, 1f)); }
-            Sign("Device Lab", "Far left: wall running. Left: big jumps,\nthen climbing. Ahead: rail grinding\nRight: the horse", g, new Vector3(0f, 0f, -79f), 0f);
+            Sign("Device Lab", "Far left: wall running. Left: big jumps,\nthen climbing. Ahead: rail grinding,\nthen monkey bars. Right: the horse", g, new Vector3(0f, 0f, -79f), 0f);
         }
 
         private static string FloorPath => Under("Floor_01"); private static string WallPath => Under("Wall_01");
@@ -254,6 +259,35 @@ namespace ShiftJam
             Rail("Long rail", g, false, new Vector3(-4f, 8.5f, -57f), new Vector3(-4f, 8.1f, -48f), new Vector3(-10f, 6f, -36f), new Vector3(-20f, 4.2f, -26f), new Vector3(-24f, 3.2f, -12f), new Vector3(-17f, 3f, 0f), new Vector3(-9f, 5.5f, 11f), new Vector3(-12f, 3.4f, 24f), new Vector3(-20f, 2.2f, 34f));
             Rail("Hop 1", g, false, new Vector3(6f, 8.5f, -57f), new Vector3(6f, 7.8f, -46f), new Vector3(6f, 7f, -28f)); Rail("Hop 2", g, false, new Vector3(10f, 7.2f, -40f), new Vector3(10f, 6.4f, -24f), new Vector3(10f, 5.6f, -8f)); Rail("Hop 3", g, false, new Vector3(6f, 5.6f, -18f), new Vector3(6f, 4.8f, 0f), new Vector3(6f, 3.8f, 16f));
             var ring = new List<Vector3>(); for (int i = 0; i < 12; i++) { float a = i * 30f * Mathf.Deg2Rad; ring.Add(new Vector3(12f + 14f * Mathf.Cos(a), 2.6f - 1.4f * Mathf.Cos(2f * a), 44f + 14f * Mathf.Sin(a))); } Rail("Round and round", g, true, ring.ToArray());
+        }
+
+        // ---------- the monkey bars ----------
+
+        /// <summary>A row of bars on posts. <paramref name="every"/>: from bar to bar; 0: each point is one.</summary>
+        private static void Row(string name, Transform under, float every, params Vector3[] way)
+        {
+            const float Wide = 2f, Thick = 0.07f; var g = new GameObject(name); g.transform.SetParent(under, false); g.transform.position = way[0]; g.AddComponent<MeshFilter>(); g.AddComponent<MeshRenderer>().sharedMaterial = RailLook; var row = g.AddComponent<MonkeyBars>();
+            for (int i = 0; i < way.Length; i++) { var k = new GameObject((every > 0f ? "Point " : "Bar ") + (i + 1)).transform; k.SetParent(g.transform, false); k.position = way[i]; }
+            row.Set(every, Wide, Thick, true); Transform posts = new GameObject(name + " posts").transform; posts.SetParent(under, false); Vector3 last = Vector3.one * 1e5f;
+            for (int i = 0; i < row.Count; i++)
+            {
+                Vector3 p = row.At(i); if (i != 0 && i != row.Count - 1 && (Vector3.Distance(p, last) < 5.5f || Vector3.Distance(p, row.At(row.Count - 1)) < 3f)) continue; last = p;
+                for (int side = -1; side <= 1; side += 2) { Vector3 at = p + row.Across(i) * (side * (Wide * 0.5f + 0.05f)); GameObject post = Put(Room + "Wooden_Toys/Wooden_Cylinder_02.prefab", posts, new Vector3(at.x, 0f, at.z), Quaternion.identity, new Vector3(0.04f, at.y / 10f, 0.04f)); foreach (Collider c in post.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c); }
+            }
+            _log.Append(name).Append(' ').Append(row.Count).Append(" bars; ");
+        }
+
+        /// <summary>North along x 18: even gaps, then wider and wider ones; up and round a bend; and south again into a wall to run along.</summary>
+        private static void Bars()
+        {
+            Transform g = Group("Monkey bars"); const float X = 18f, High = 5.5f, Stand = 3f; Vector3 P(float z, float y = High, float x = X) => new Vector3(x, y, z);
+            Sign("Monkey bars", "Jump at a bar and hold <b>forward</b>.\n<b>Jump</b> at the front of a swing\nthrows you to the lit bar. <b>C</b> lets go.", g, new Vector3(24.5f, 0f, -76f), 0f);
+            Ramp("Bars way up", g, new Vector3(X, 0f, -81f), new Vector3(X, Stand, -73f), 5f); Block("Stand 1", g, new Vector3(X, 0f, -70f), new Vector3(6f, Stand, 6f), Quaternion.identity); Grips(g, X - 3f, X + 3f, -73f, -67f, Stand, "lrf");
+            Row("Even row", g, 1.5f, P(-65.8f), P(-56.8f), P(-47.8f)); Block("Stand 2", g, new Vector3(X, 0f, -43.6f), new Vector3(6f, Stand, 5f), Quaternion.identity); Grips(g, X - 3f, X + 3f, -46.1f, -41.1f, Stand, "lrbf");
+            var wider = new List<Vector3>(); float z = -39.8f; wider.Add(P(z)); foreach (float gap in new[] { 1.4f, 1.6f, 2f, 2.4f, 3f, 3.6f, 4.2f, 4.8f, 5.2f }) wider.Add(P(z += gap)); Row("Wider and wider", g, 0f, wider.ToArray());
+            Block("Stand 3", g, new Vector3(X, 0f, -7.2f), new Vector3(6f, Stand, 5f), Quaternion.identity); Grips(g, X - 3f, X + 3f, -9.7f, -4.7f, Stand, "lrbf");
+            Row("Up and round", g, 1.5f, P(-3.4f), P(3f, 7f), P(9f, 8.6f), P(14f, 9f), P(18.6f, 9f, 20.2f), P(20.4f, 9f, 24.2f), P(18.6f, 9f, 28.2f), P(14f, 9f, 30.4f), P(6f, 9f, 30.4f), P(1f, 9f, 30.4f));
+            GameObject wall = Block("Wall after the bars", g, new Vector3(32.2f, 0f, -19f), new Vector3(1.6f, 14f, 32f), Quaternion.identity, WallLook); wall.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); Block("Stand 4", g, new Vector3(30f, 0f, -42f), new Vector3(6f, Stand, 9f), Quaternion.identity); Grips(g, 27f, 33f, -46.5f, -37.5f, Stand, "lrbf");
         }
 
         // ---------- the horse's track ----------

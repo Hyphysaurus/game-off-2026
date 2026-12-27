@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e06f8b045995404a92af520f8bb6022, type: 3}
+  m_Name: Bars
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BarSettings
+  on: 1
+  toy: 1
+  lifeSize: 0
+  catchOut: 0.7
+  catchOutThrown: 1.1
+  catchOver: 0.35
+  catchUnder: 0.6
+  againAfter: 0.35
+  hang: 2.15
+  cruise: 5
+  fast: 8.5
+  push: 30
+  pump: 9
+  loses: 2.5
+  stride: 0.42
+  auto: 2.5
+  holds: 38
+  most: 72
+  wears: 0.9
+  ready: 8
+  early: 0.07
+  least: 8
+  gains: 1.5
+  fastest: 17
+  reachTimed: 0.6
+  reachPlain: 0.42
+  aimWide: 25
+  leapTimed: 2.4
+  leapPlain: 1.6
+  sideways: 7
+  steer: 6
+  planeWaits: 0.4
+  drain: 5
+  throwCost: 4
+  clip: {fileID: -203655887218126122, guid: 6ed89b2c1f76cfe44b7213b90005d95b, type: 3}
+  fade: 0.12
+  leanHang: 0.85
+  leanGoes: 0.55
+  twist: 38
+  handsApart: 0.17
+  wristUnder: 0.1
+  thighs: 26
+  knees: 48
+  aim: {fileID: 2100000, guid: 7fd6756a40ab2164ebb0140c6acb23c0, type: 2}
+  grabs:
+  - {fileID: 8300000, guid: 512f4d1dbd787bd43ad48fed200c1157, type: 3}
+  - {fileID: 8300000, guid: dc32836977271804b85cce6ca8e9091f, type: 3}
+  hands:
+  - {fileID: 8300000, guid: 74d5b017ae4ad044cb15d90fc5221ab6, type: 3}
+  - {fileID: 8300000, guid: 70e7bcdb2f32e9a4096dd443d447f11f, type: 3}
+  - {fileID: 8300000, guid: 8802acb6066fc9c45a176b1140809216, type: 3}
+  throws:
+  - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+  - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+  - {fileID: 8300000, guid: f7c217662276bb646bbb109eee7d3c0d, type: 3}
+  grabsLoud: 0.4
+  handsLoud: 0.16
+  throwsLoud: 0.5
+  keysTitle: Monkey bars
+  keysHint: <b>Forward</b> goes hand over hand  <b>Space</b> at the front of a swing
+    throws you to the lit bar  <b>C</b> lets go

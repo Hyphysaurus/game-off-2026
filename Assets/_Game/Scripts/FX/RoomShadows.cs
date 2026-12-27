@@ -43,15 +43,18 @@ namespace ShiftJam
 
         /// <summary>For a check of what it saves: true = every lamp draws everything in its reach again.</summary>
         public static bool Paused { get; set; }
+        /// <summary>For PerfCheck: at work in a hidden run too.</summary>
+        internal static bool InBatch;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Make()
         {
-            if (!On || _instance != null || Application.isBatchMode) return;
+            if (!On || _instance != null || (Application.isBatchMode && !InBatch)) return;
             var go = new GameObject("Room Shadows (D-0570)");
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<RoomShadows>();
-            SceneManager.sceneLoaded += (scene, mode) => { if (_instance != null && mode == LoadSceneMode.Single) _instance.StartCoroutine(_instance.Learn(scene)); };
+            // not "== Single": the scene that Play starts with in the editor comes as neither (D-0616: it never worked there)
+            SceneManager.sceneLoaded += (scene, mode) => { if (_instance != null && mode != LoadSceneMode.Additive) _instance.StartCoroutine(_instance.Learn(scene)); };
         }
 
         /// <summary>Which rooms (bits) hold or touch this box; the outside too when it pokes out of all of them.</summary>

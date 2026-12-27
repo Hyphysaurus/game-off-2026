@@ -23,7 +23,10 @@ namespace ShiftJam
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Mute()
         {
-            if (Asked) AudioListener.volume = 0f;
+            if (!Asked) return;
+            AudioListener.volume = 0f;
+            // D-0616: in the editor the first scene comes as neither Single nor Additive; the log says what a build does
+            SceneManager.sceneLoaded += (scene, mode) => Debug.Log($"[smoke] '{scene.name}' loaded as {mode} ({(int)mode})");
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -48,6 +51,10 @@ namespace ShiftJam
         private IEnumerator Start()
         {
             int total = 0;
+            // D-0616: how long the first scene took to come up and its longest frame after, to hold one version against another
+            float ready = Time.realtimeSinceStartup, longest = 0f;
+            for (int f = 0; f < 60; f++) { yield return null; longest = Mathf.Max(longest, Time.unscaledDeltaTime); }
+            Debug.Log($"[smoke] load: first scene up {ready:0.0} s after the start, longest frame after it {longest:0.00} s");
             for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
             {
                 if (i > 0)

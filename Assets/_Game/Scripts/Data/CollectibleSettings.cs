@@ -54,6 +54,8 @@ namespace ShiftJam
         public float toyPickup = 0.6f;
         [Min(0f), Tooltip("As the kid: a coin this close starts flying to the player (the kid sweeps up toy coins).")]
         public float kidMagnet = 40f;
+        [Min(0f), Tooltip("D-0616: an unseen coin this much further away than the magnet reaches looks round only four times a second. More than anything drives in a quarter of a second.")]
+        public float restBeyond = 150f;
         [Min(0f), Tooltip("As the kid: a coin this close is collected at once.")]
         public float kidPickup = 8f;
         [Min(0.02f), Tooltip("Seconds a pulled coin takes to reach the player.")]

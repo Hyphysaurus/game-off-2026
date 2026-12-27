@@ -26,6 +26,7 @@ MonoBehaviour:
   toyMagnet: 3
   toyPickup: 0.6
   kidMagnet: 40
+  restBeyond: 150
   kidPickup: 8
   flySeconds: 0.22
   flyShrink: 0.6

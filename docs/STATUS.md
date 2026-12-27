@@ -1,6 +1,16 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+## 26 Dec 2026, 16:08 — Faster loading and lighter rooms, nothing cut from the picture (D-0616). Committed locally, NOT pushed
+
+- **His ask:** "further optimize performance, especially on loading". Steps 1 and 2 of four: measure, then the speed-ups that do not show. Visible cuts (step 3) wait for his word.
+- **Loading (hidden editor run):** the first two frames of Play took 11.0 s, now 6.4 s. Gaia's painting tools (3.2 s) sleep while Play is on and are left out of a build; sounds load beside the game, those of 30 s and more are read as they play (`Data/LoadSettings`, `Debug/LoadLight`). Collision shapes are saved into a build.
+- **Room shadows never worked in the editor:** `FX/RoomShadows` waited for a scene loaded as "Single", and the one Play starts with comes as neither. Every lamp drew the whole house at life size. Fixed: bedroom 36 to 24 ms, living room 23 to 15, kitchen 27 to 21, garden 23 to 16. Whether a build had the fault too: being checked with v36.
+- **Grouped drawing on** (GPU Resident Drawer): life size bedroom 22 to 15 ms, kitchen 20 to 17, garden 17 to 13, living room 15 to 13, street the same. Pictures with and without it, in all five places, have no differing pixel.
+- **The processor is the limit, not the graphics card.** Smoothing, ambient shade, clouds, sky and after-effects are about 1 ms or less each, so cutting them would hardly help. No shadows at all: 2 to 5 ms at life size.
+- Coins far off and out of sight rest a quarter second between looks (`CollectibleSettings` > Rest Beyond).
+- Checked in hidden editor runs at 1920 x 1080 (`PerfCheck`), no new errors in the log. Times are the editor's; readings move by a few ms from run to run.
+
 ## 26 Dec 2026, 15:13 — The menu stays sharp in the 2D hallway (D-0615); stairs walked without the squat
 
 - **His notes 14:02 ("major text issues"):** he stood in the 2D hallway, whose Pixel Look also ran over the menu, its small pictures and the maps. `Flat/PixelLook` now gives it to the game's own view only.

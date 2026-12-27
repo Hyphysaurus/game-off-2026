@@ -71,6 +71,8 @@ namespace ShiftJam
         private Transform _pivot;    // spins and bobs; holds the model
         private bool _collected, _flying;
         private float _flyT, _phase;
+        private float _restUntil;         // D-0616: unseen and far off, it does nothing until then
+        private const float Rest = 0.25f;
         private Vector3 _flyFrom;
 
         /// <summary>A coin was just collected (the HUD's counter pops).</summary>
@@ -199,6 +201,7 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (!_flying && Time.unscaledTime < _restUntil && !Seen) return;
             Look();
             if (_collected || _pivot == null) return;
             bool show = !_online;
@@ -214,14 +217,25 @@ namespace ShiftJam
             bool reachable = !s.splitBySize || (_gem ? _sizeShare >= 0.99f : _sizeShare <= 0.01f);
             bool ghost = s.splitBySize && (_gem ? _sizeShare < 0.5f : _sizeShare >= 0.5f);
             if (ghost != _ghost) { _ghost = ghost; Tint(s, ghost); _pivot.localScale = Vector3.one * (ghost ? s.ghostScale : 1f); }
-            if (ghost) { _pivot.position = transform.position; return; }
+            if (ghost) { _pivot.position = transform.position; _restUntil = Time.unscaledTime + Rest; return; }
             _pivot.localRotation = Quaternion.Euler(0f, t * s.spinDegrees, 0f);
             _pivot.position = transform.position + Vector3.up * (Mathf.Sin(t * Mathf.PI * 2f / s.bobSeconds) * s.bobShare * size);
             if (!_canCollect || !_havePlayer || !reachable) return;
 
             float reach = Reach(_pivot.position) - size * 0.5f;
+            Settle(s, reach);
             if (reach <= Mathf.Lerp(s.toyPickup, s.kidPickup, _sizeShare)) Collect(s);
             else if (reach <= Mathf.Lerp(s.toyMagnet, s.kidMagnet, _sizeShare) * PrizePerks.MagnetFactor) { _flying = true; _flyT = 0f; _flyFrom = _pivot.position; }   // D-0320: the chest monster on show pulls coins from further
+        }
+
+        /// <summary>On some camera's picture (or casting a shadow in it).</summary>
+        private bool Seen => _looks != null && _looks.Length > 0 && _looks[0] != null && _looks[0].isVisible;
+
+        /// <summary>D-0616: hundreds of coins, a few near. One too far to be reached in a rest's time takes it, unless it is seen.</summary>
+        private void Settle(CollectibleSettings s, float reach)
+        {
+            float near = Mathf.Max(s.toyMagnet, s.kidMagnet) * PrizePerks.MagnetFactor;
+            if (reach > near + s.restBeyond) _restUntil = Time.unscaledTime + Rest;
         }
 
         /// <summary>Pulled in: it speeds up toward the player, shrinking a little and spinning faster, then pops.</summary>

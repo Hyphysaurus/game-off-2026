@@ -3,7 +3,16 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
-## 26 Dec 2026, 22:55 — Device Lab: climbing walls (D-0619, NOT committed)
+## 27 Dec 2026, 06:52 — Dev notes: flip legs, ladder climb, flat shift in the hallway (D-0620 to D-0622)
+
+- **Flip (D-0622):** the triple jump's legs wobbled because the clip was read against a figure that was not standing in a T-pose. The flip, the hook swing and the hook hang were read again for both bodies. The clips live in `_Imports` (git leaves them out), so there is no code in this one.
+- **Ladders (D-0620, 09384d1):** both rope ladders, up and down. Height drives the climb clip and each hand and foot holds a real rung. Speeds as before. Tuning: `Resources/Rope` (the ladder fields).
+- **Flat shift (D-0621, 33d14a2):** the house's outside stood between the flat camera and the hallway. It is cut now, by the `FlatShell` marker on "House Outside".
+- **Dragon lit up:** already fixed on 26 Dec at 20:36 (the cel look spread the eye glow over the whole body). A limit on the light was tried too and taken out: it made the player about a third darker. The cel look is still NOT committed.
+- **Open:** the claw machine's bucket (proposal with him); the long freezes (cause not proven).
+- Checked: compiles outside and in the editor; flip stills before and after; hands and feet measured against the rungs on copies of both ladders; the flat camera of the note rendered with and without the fix; the dragon rendered with the old bug and now. Not run in Play by Claude: getting onto a ladder from the top, the change to the ledge climb at the top, walking the flat hallway.
+
+## 26 Dec 2026, 22:55 — Device Lab: climbing walls (D-0619, committed e7f57ca)
 
 - `Player/ClimbWall` (`Resources/Climb`), only on the lab's player. Jump straight at a wall, or push against it for 0.35 s, and he climbs: up 3.6, sideways 2.8, down 4.5 a second, over the top by itself (the ledge grip's climb). Jump leaps 2 up or to the side; stick away + Jump jumps off; Crouch lets go.
 - Stamina: 14 a second while moving, 12 a leap, nothing at rest (it does not come back up there either). Full is about 25 units of wall. Empty: he falls.
@@ -12,7 +21,7 @@
 - Shared now: `WallFeeler` (wall run + climbing), `SurfaceName` (steps + climbing). The wall run and the climb let go when the hook's line pulls. The climb clip is the Playroom's ladder climb, copied by the builder into the folder git leaves out.
 - Checked: compiles outside and in the editor, no console errors, 0 missing scripts or pieces, surface rule right on 7 walls, grip felt at 6 heights, both tops found with room to stand, tiles and the wood's free edge stop him, stills of the pose on the wood. Not run in Play by Claude.
 
-## 26 Dec 2026, 22:41 — Device Lab: wall run reworked, triple jump, long jump, kept speed (D-0618, NOT committed)
+## 26 Dec 2026, 22:41 — Device Lab: wall run reworked, triple jump, long jump, kept speed (D-0618, committed e7f57ca)
 
 - From his play (play-20261226-222057): the parachute opened on Jump after a wall, the wall's end threw him behind it, kicks came 0.1 to 0.2 s after contact, runs began on signs and platform sides, no edge could be gripped.
 - Wall run: no speed lost getting on, each further wall 1.2 faster (most 17), an early Jump waits 0.18 s for the feet, the end carries straight on and Jump still kicks for 0.18 s, no plane or parachute for 0.9 s, only walls 3.6 tall and 3 long.
@@ -21,7 +30,7 @@
 - Checked: compiles outside and in the editor, no console errors, wall rule right at 13 of 13 spots, every grip has a top and room to hang, gaps worked out at the new speeds, stills. Not run in Play by Claude.
 - His idea, climb most surfaces as in BotW: built next, see D-0619 above.
 
-## 26 Dec 2026, 22:02 — Device Lab, and three moves on trial: wall run, rail grind, horse (D-0617, NOT committed)
+## 26 Dec 2026, 22:02 — Device Lab, and three moves on trial: wall run, rail grind, horse (D-0617, committed e7f57ca)
 
 - `Assets/_Game/Scenes/DeviceLab.unity`: menu **Shift Jam > Device Lab > Open**, then Play (with the lab open, Play runs the lab, not the title). Not in Build Settings, so it never ships. **Build Again** remakes only what is under "Lab".
 - Wall run `Player/WallRunner`, rail grind `Player/RailGrinder` + `Room/GrindRail`, horse `Room/HorseRide` (prefab `Pieces/Vehicles/Horse`). `Room/DeviceLab` puts the two moves on the lab's player at start: the main game's player does not have them.

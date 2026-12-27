@@ -127,7 +127,7 @@ namespace ShiftJam
         private void OnSwitchPressed(Switch pressed) => PlayLog.Tell("switch pressed: " + Named(pressed));
         private void OnDoorOpening(Door door) => PlayLog.Tell("door opens: " + Named(door));
         private void OnCheckpointClaimed(Checkpoint checkpoint) => PlayLog.Tell("checkpoint: " + Named(checkpoint));
-        private void OnPlayerReset(Respawn respawn) { PlayLog.Tell("reset to the checkpoint"); PlayLog.Count("resets"); }
+        private void OnPlayerReset(Respawn respawn) { PlayLog.Tell("reset to the checkpoint: " + (respawn != null && respawn.BrokeAt > 0f ? "broke in a landing at " + respawn.BrokeAt.ToString("0") : "not by a fall")); PlayLog.Count("resets"); }
         private void OnGoalReached(Goal goal) => PlayLog.Tell("GOAL: " + Named(goal));
         private void OnGliderTaken(Glider glider) => PlayLog.Tell("took the paper plane (glider)");
         private void OnGlideChanged(Glider glider, bool open)

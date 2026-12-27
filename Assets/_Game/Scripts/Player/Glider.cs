@@ -238,31 +238,43 @@ namespace ShiftJam
             float need = Mathf.Max(0f, fall * fall - _chute.sinkSpeed * _chute.sinkSpeed) / (2f * Mathf.Max(1f, _chute.brake)) + fall * Time.deltaTime + _chute.opensItselfSpare;
             // Where the flight goes first (a ledge ahead); with nothing to stand on that way, what is straight below.
             Vector3 way = _motor.Velocity.normalized;
-            if (!Floor(way, need * scale / Mathf.Max(0.2f, -way.y), scale, out float drop, out bool soft) && !Floor(Vector3.down, need * scale, scale, out drop, out soft)) return false;
+            if (!Floor(way, need, scale, out float drop, out bool soft) && !Floor(Vector3.down, need, scale, out drop, out soft)) return false;
             return !soft && drop <= need && _respawn.Breaks(_motor.LandingSpeedAfter(drop) * 1.03f) && CanOpen(_chute);   // a hair early: better opened than broken
         }
 
-        private readonly RaycastHit[] _below = new RaycastHit[24];
-        /// <summary>The first thing to stand on that way: how far below the feet it is, own units, and whether it catches a fall.</summary>
-        private bool Floor(Vector3 way, float reach, float scale, out float drop, out bool soft)
+        private readonly RaycastHit[] _below = new RaycastHit[32]; private CharacterController _cc;
+        /// <summary>What it comes down on, flying that way: how far below the feet it is, own units, and whether it catches a fall. A wall in the way stops
+        /// it there, and it is what lies under that place that counts (a fling into the castle's wall, D-0623).</summary>
+        private bool Floor(Vector3 way, float need, float scale, out float drop, out bool soft)
         {
-            drop = 0f; soft = false;
-            float up = 0.5f * scale, radius = 0.25f * scale, best = float.MaxValue, caught = float.MaxValue;
-            Vector3 feet = transform.position;
-            int n = Physics.SphereCastNonAlloc(feet + Vector3.up * up, radius, way, _below, reach + up, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide), floor = -1;
+            drop = 0f; soft = false; if (_cc == null && !TryGetComponent(out _cc)) return false;
+            // As wide as the body: an edge it touches on the way down is a landing, however steep the edge.
+            float radius = _cc.radius * 0.98f * transform.lossyScale.x, up = radius + 0.05f * scale; Vector3 feet = transform.position, from = feet + Vector3.up * up;
+            if (!First(from, radius, way, need * scale / Mathf.Max(0.2f, -way.y), out RaycastHit hit, out soft)) return false;
+            if (hit.normal.y < 0.1f)
+            {
+                Vector3 stop = from + way * Mathf.Max(0f, hit.distance - 0.05f * scale); float left = need * scale - (from.y - stop.y);
+                if (left <= 0f || !First(stop, radius, Vector3.down, left + up, out hit, out soft)) return false;
+            }
+            drop = Mathf.Max(0f, (feet.y - hit.point.y) / scale);
+            SwimWater water = SwimWater.At(hit.point);
+            soft |= water != null && water.Surface < feet.y && water.Surface - hit.point.y > scale;
+            return true;
+        }
+
+        /// <summary>The first solid thing that way; soft: something that catches a fall comes before it.</summary>
+        private bool First(Vector3 from, float radius, Vector3 way, float reach, out RaycastHit hit, out bool soft)
+        {
+            hit = default; float solid = float.MaxValue, caught = float.MaxValue;
+            int n = Physics.SphereCastNonAlloc(from, radius, way, _below, reach, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
             for (int i = 0; i < n; i++)
             {
                 RaycastHit h = _below[i];
                 if (h.distance <= 0f || h.transform.IsChildOf(transform)) continue;   // 0: it began inside it
                 if (h.collider.isTrigger) { if (h.distance < caught && (h.collider.TryGetComponent(out SoftFall _) || h.collider.GetComponentInParent<LaunchPad>() != null)) caught = h.distance; continue; }
-                if (h.distance < best) { best = h.distance; floor = i; }
+                if (h.distance < solid) { solid = h.distance; hit = h; }
             }
-            if (floor < 0 || _below[floor].normal.y < 0.4f) return false;
-            Vector3 at = _below[floor].point;
-            drop = Mathf.Max(0f, (feet.y - at.y) / scale);
-            SwimWater water = SwimWater.At(at);
-            soft = caught < best || (water != null && water.Surface < feet.y && water.Surface - at.y > scale);
-            return true;
+            soft = caught < solid; return solid < float.MaxValue;
         }
 
         /// <summary>The deploy cue is for actual freefall in the sprint-gap shaft, not every aerial hop.</summary>

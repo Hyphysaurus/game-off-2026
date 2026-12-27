@@ -3,6 +3,15 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 08:25 — The lab's moves in the main game, as a switch; parachute look-ahead fixed (D-0624)
+
+- **Switch:** Shift Jam > Device Lab > Try The Moves In The Game (`Debug/LabMoves`), then Play. Puts triple jump, long jump, wall run, climbing and rails on the main game's player. Off until ticked, editor only, never in a build; the player's prefab is untouched. The play log says "lab moves on". Rooms have short cuts with it on.
+- **His play at 08:06 (12 min, main game):** the parachute opened by itself 3 times and he walked on each time. One reset at 11:36, flying fast into the castle off its crane: most likely a fall the parachute missed (the log did not give the reason).
+- **Fixed:** the look-ahead gave up when a wall or a battlement's edge came first, and was thinner than the body. Now it follows the wall down, and is as wide as the body. Over 4255 made-up falls in Greybox that would break him, 23 got through before, 2 now; harmless falls it opened on: 22 and 23 of 523.
+- The play log now says why there was a reset ("broke in a landing at 30", or "not by a fall").
+- Checked: compiles outside and in the editor, no console errors, the menu tick is there and off. Not run in Play by Claude.
+- He likes chaining hook, plane and parachute. Next: monkey bars in the lab (plan with him), then the jetpack.
+
 ## 27 Dec 2026, 08:10 — Parachute saves by itself; hook, plane and sprint tidied (D-0623)
 
 - **Parachute:** opens by itself, late, only when the landing would break the toy. Not for falls he survives, nor over deep water, launch pads, soft falls, or while the hook is about to bite. X (pad B) opens it and lets go of it any time. Off switch and height: `Resources/Parachute` > Opens Itself, Opens Itself Spare.

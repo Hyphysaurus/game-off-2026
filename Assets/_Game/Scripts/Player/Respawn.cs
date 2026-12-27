@@ -59,7 +59,7 @@ namespace ShiftJam
             // not play, the short black cut.
             bool rebuilt = _rebuild != null && _rebuild.Play(_warpNow);
             if (!rebuilt) _busyUntil = Time.unscaledTime + cutOut + cutIn + 0.1f;
-            GameEvents.RaisePlayerReset(this);
+            GameEvents.RaisePlayerReset(this); BrokeAt = 0f;
             if (rebuilt) return;
             if (fade != null) fade.Cut(cutOut, _warpNow, cutIn);
             else WarpNow();
@@ -175,6 +175,8 @@ namespace ShiftJam
 
         public float FatalLandingSpeed => fatalFallHeight > 0f && _motor != null ? Mathf.Sqrt(2f * Mathf.Max(0.01f, _motor.OwnGravity) * fatalFallHeight) : 0f;
 
+        /// <summary>The landing speed that is sending this player back; 0 when something else is (for the play log).</summary>
+        internal float BrokeAt { get; private set; }
         /// <summary>A landing at this speed would send this player back now (D-0623: the parachute asks before it opens by itself).</summary>
         internal bool Breaks(float landingSpeed) => isActiveAndEnabled && !_softOnce && !Busy && fatalFallHeight > 0f
             && !(kidImmune && _shifter != null && _shifter.Size == ShiftSize.Kid) && landingSpeed >= FatalLandingSpeed;
@@ -187,13 +189,13 @@ namespace ShiftJam
             if (fatalFallHeight <= 0f) return;
             if (kidImmune && _shifter != null && _shifter.Size == ShiftSize.Kid) return;
             if (landingSpeed < FatalLandingSpeed) return;   // softer than a fall from Fatal Fall Height (D-0096)
-            Fell?.Invoke();
+            BrokeAt = landingSpeed; Fell?.Invoke();
             Put(retry);
             onFell?.Invoke();
         }
 
         /// <summary>Back to the checkpoint right now: hazards call this.</summary>
-        public void Reset() => Put();
+        public void Reset() { BrokeAt = 0f; Put(); }
 
         /// <summary>True while a reset's black cut, or its rebuild (D-0230), is under way: another Reset asked for now is
         /// not done (one put at a time). Who must not be skipped waits for this to pass (the start of a team match, D-0182).</summary>

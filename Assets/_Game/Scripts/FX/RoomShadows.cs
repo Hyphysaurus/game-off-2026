@@ -53,7 +53,7 @@ namespace ShiftJam
             var go = new GameObject("Room Shadows (D-0570)");
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<RoomShadows>();
-            // not "== Single": the scene that Play starts with in the editor comes as neither (D-0616: it never worked there)
+            // not "== Single": the scene the game starts with comes as neither, in the editor and in a build (D-0616: it never worked in the house)
             SceneManager.sceneLoaded += (scene, mode) => { if (_instance != null && mode != LoadSceneMode.Additive) _instance.StartCoroutine(_instance.Learn(scene)); };
         }
 

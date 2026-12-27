@@ -25,7 +25,7 @@ namespace ShiftJam
         {
             if (!Asked) return;
             AudioListener.volume = 0f;
-            // D-0616: in the editor the first scene comes as neither Single nor Additive; the log says what a build does
+            // D-0616: the first scene comes as neither Single nor Additive (2 in a build, 4 in the editor); the log keeps an eye on it
             SceneManager.sceneLoaded += (scene, mode) => Debug.Log($"[smoke] '{scene.name}' loaded as {mode} ({(int)mode})");
         }
 

@@ -159,8 +159,8 @@ namespace ShiftJam
                 bool held = false;
                 string key = _keys != null && _glider.ChuteReady ? _keys.ChuteKey() : "";   // each its own button (D-0579)
                 if (key.Length > 0) words = key + "  " + UiPolishSettings.Load().chuteWords;
-                key = _keys != null && _glider.Owned ? _keys.JumpKey(out held) : "";
-                if (key.Length > 0) words += (words.Length > 0 ? "     " : "") + key + "  " + (held ? s.airborneAgain : UiPolishSettings.Load().planeWords);
+                bool packs = _glider.Pack != null; key = _keys != null && (packs ? _glider.Pack.CanBurst : _glider.Owned) ? _keys.JumpKey(out held) : "";
+                if (key.Length > 0) words += (words.Length > 0 ? "     " : "") + key + "  " + (held ? s.airborneAgain : packs ? _glider.Pack.Settings.airborneWords : UiPolishSettings.Load().planeWords);
                 if (_hook != null && _hook.Worn) words += (words.Length > 0 ? "     " : "") + Grapple.KeyName + "  " + _hook.Settings.hudWords;   // D-0572
                 if (_glider.HasParachute && !_glider.ChuteReady) words += (words.Length > 0 ? "     " : "") + ItemSlot.KeyName + "  " + ItemSlotSettings.Load().airborneSwap;   // D-0610
             }

@@ -48,7 +48,7 @@ namespace ShiftJam
             if (_charge == null) TryGetComponent(out _charge);
             bool play = PixelKit.On && _slot != null && _glider != null && _charge != null && _charge.HasHud && _motor != null && _motor.isActiveAndEnabled && GameMode.OnFoot && MiniGameSession.Sitting == null
                 && !PauseMenu.IsOpen && !TitleMenu.IsOpen && !KeyHelp.IsOpen && !DebugConsole.IsOpen && !Opening.Playing && !StarGot.TakesScreen;
-            bool item = play && _slot.Settings.mustEquip && _glider.HasParachute, plane = play && _glider.Owned;
+            bool item = play && _slot.Settings.mustEquip && _glider.HasParachute, plane = play && _glider.Owned && _glider.Pack == null;   // the jetpack takes the plane's place (D-0627)
             if (!item && !plane) { Hide(); return; }
             if (_canvas == null) Build();
             if (!_canvas.activeSelf) _canvas.SetActive(true);

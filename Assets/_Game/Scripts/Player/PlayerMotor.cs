@@ -346,6 +346,15 @@ namespace ShiftJam
             Jumped?.Invoke();
         }
 
+        /// <summary>The jetpack's push (D-0627), own units: the rise grows by <see cref="push"/> a second up to <see cref="most"/>; a fall is caught at <see cref="catches"/> a second.</summary>
+        public struct Thrust { public float push, catches, most; }
+        /// <summary>While set it takes the place of gravity. A line, a grip or a warp ends it.</summary>
+        public Thrust? Lift { get; private set; }
+        /// <summary>The sideways speed stays as it is, and letting Jump go does not cut the rise: whoever pushes says when it ends.</summary>
+        public void SetLift(Thrust thrust) { Lift = thrust; _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = true; }
+        /// <param name="keeps">The share of the rise that is left.</param>
+        public void EndLift(float keeps) { if (!Lift.HasValue) return; Lift = null; if (_vertical > 0f) _vertical *= keeps; }
+
         /// <summary>D-0582: a jump in the air, so many own units high. The fall there was is gone, the sideways speed stays as it is (a
         /// fling's stays its own); letting Jump go early cuts it short, as on the ground, and whatever listens for a jump hears it.</summary>
         public void AirHop(float height)
@@ -434,6 +443,7 @@ namespace ShiftJam
             }
             _lastScale = scale;
 
+            if (Pull.HasValue || HoldAt.HasValue) Lift = null;
             if (Pull.HasValue)
             {
                 if (_respawn != null) _respawn.EndStairwayDrop();
@@ -537,6 +547,8 @@ namespace ShiftJam
                 if (_respawn != null) sink = Mathf.Max(sink, _respawn.StairwayGlideSink(transform.position));
                 _vertical = Mathf.MoveTowards(_vertical, -sink * scale, Glide.brake * scale * dt);
             }
+            else if (Lift.HasValue && _vertical <= Lift.Value.most * scale)
+                _vertical = LiftStep(_vertical, Lift.Value, scale, dt);
             else
             {
                 // D-0391: the way down is quicker than the way up. Not in a rope's fling or a wall kick (their arcs are
@@ -677,11 +689,14 @@ namespace ShiftJam
         /// is; coming down (<paramref name="fallShare"/> above 1), that many times gravity, and never faster than the
         /// fastest fall times the root of the share, so the height a fall tops out from is the one it always was. The
         /// motor steps with this, and so does whatever measures a jump.</summary>
-        internal static float VerticalStep(float vertical, float gravity, float fallShare, float maxFall, float dt)
+        public static float VerticalStep(float vertical, float gravity, float fallShare, float maxFall, float dt)
         {
             if (vertical > 0f || fallShare <= 1f) return Mathf.Max(vertical - gravity * dt, -maxFall);
             return Mathf.Max(vertical - gravity * fallShare * dt, -maxFall * Mathf.Sqrt(fallShare));
         }
+
+        /// <summary>One step under a jetpack's push (D-0627), world units: a fall is caught, then the rise grows to its fastest.</summary>
+        public static float LiftStep(float vertical, Thrust t, float scale, float dt) => Mathf.MoveTowards(vertical, t.most * scale, (vertical < 0f ? t.catches : t.push) * scale * dt);
 
         /// <summary>The glider's forward flight (D-0095): the heading turns toward where the stick points at the glide's turn
         /// rate, and the speed eases toward the glide speed (less with the stick at rest: a paper plane never stops in the air).</summary>
@@ -767,7 +782,7 @@ namespace ShiftJam
             transform.SetPositionAndRotation(position, rotation);
             _controller.enabled = wasEnabled;
             _planar = Vector3.zero;
-            _vertical = 0f;
+            _vertical = 0f; Lift = null;
             _lastScale = Scale;   // at rest at its size as it is now: a hit in this same frame is not blown up by a change of size just before
             _jumpPressedTime = -10f;
             _jumping = false;

@@ -3,6 +3,20 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 12:25 — Device Lab: jetpack (D-0627)
+
+- **Where:** Shift Jam > Device Lab > Open, then Play. Left of the start, sign "Jetpack": Interact at the stand puts it on, Interact again hangs it back. Behind it a course only the burst gets over: a step 5.5 high, a gap of 15, then 4.5 up across a gap of 12. In the main game: Play, then Shift Jam > Device Lab > Jetpack On Or Off.
+- **How it plays:** worn, Jump in the air is one burst straight up, about 4.4 high (6.4 from the top of a jump). Let go early and it is a short one. A fall is caught first, at any speed. The ground fills it, and so do the hook, bars, rails and bounce pads. While it is on, Jump does not open the paper plane; the parachute's own button still works. Toy size only.
+- **The look:** the jetpack out of ithappy's Funny Characters (Backpack_022), in the backpack's place. A small flame at each nozzle = ready, none = spent. In the burst both hands take its sticks and the legs hang and trail. Hands that hold a gun, a tool or the hook stay there.
+- **Files:** `Player/Jetpack` (when and how long), `Player/JetpackLook` (model, flames, sound), `Player/HandsOn` (two hands on two grips that move with the body), `Characters/RestPose` (shared with `DangleLegs`), `Room/JetpackStand`, `PlayerMotor.SetLift/EndLift`. Numbers, sounds, words and an off switch: `Resources/Jetpack`. More bursts: `Bursts`.
+- Checked: compiles outside and in the editor, 0 missing scripts in the lab, nothing in the course's way. Burst height at 30, 60 and 144 pictures a second: 4.2 to 4.6 from standing and from falls of 10, 20 and 30. Walking clears each gap with a burst, sprinting does not without one (sums). Stills of both bodies standing and in the burst; hands on the sticks. Not run in Play by Claude.
+- The words are placeholders. The other backpacks in that pack are numbered only: 23 is a propeller, 05 a duck ring, 25 a speaker (all on the later list), 14 a wing pack.
+
+## 27 Dec 2026, 11:56 — Monkey bars: the legs (D-0626, committed 32e7102)
+
+- His note: the feet were wonky. The hanging clip twists these bodies' shins outwards until the feet point backwards. The legs are placed by code now (`Player/DangleLegs`): they hang from the hips, trail behind the swing, knees to the front, toes ahead and down. Tuning: `Resources/Bars` (the legs fields).
+- Checked: both bodies, hanging, cruising, sprinting, throwing and stopping at 30 and 60 pictures a second; no foot or knee the wrong way round; stills. Not run in Play by Claude.
+
 ## 27 Dec 2026, 11:05 — Device Lab: monkey bars (D-0625)
 
 - **Where:** Shift Jam > Device Lab > Open, then Play. Between the rails and the horse, sign "Monkey bars". Four parts: an even row, a row with wider and wider gaps, a row that climbs and turns round, and a wall to run along after the last bar. Also on the main game's player with "Try The Moves In The Game" ticked, but no room there has bars yet.

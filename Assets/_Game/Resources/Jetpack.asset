@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc53adf63eac657429c737cce47d9e54, type: 3}
+  m_Name: Jetpack
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.JetpackSettings
+  on: 1
+  bursts: 1
+  seconds: 0.42
+  push: 40
+  fastest: 9
+  catches: 90
+  cut: 0.5
+  least: 0.14
+  model: {fileID: 3415374889312657635, guid: 68417af006564f38be4104f3e0b2e03a, type: 3}
+  place: {x: 0, y: -1.1, z: -0.03}
+  size: 1.1
+  shakes: 0.007
+  stickRight: {x: 0.25, y: 0.985, z: 0.456}
+  stickLeft: {x: -0.269, y: 0.985, z: 0.456}
+  stickThick: 0.03
+  fingers: 72
+  holdsOn: 0.2
+  legs: {x: 12, y: 26}
+  legsApart: 0.5
+  legsTrail: 0.012
+  legsSwing: 11
+  legsSettle: 0.5
+  toes: 30
+  jet: {fileID: 2639255541017059735, guid: a46a2f0f982ee7e4e808183bd01d9079, type: 3}
+  jetSize: 0.8
+  pilot: {fileID: 8424905974703819679, guid: 55860325153358842b2dacd8f5474dc2, type: 3}
+  pilotSize: 0.34
+  nozzle: {x: 0.115, y: 0.54, z: -0.199}
+  dust: {fileID: 198595972869621808, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  dustSize: 1.2
+  view: 4
+  burst: {fileID: 8300000, guid: c63c97718a9532c45903f33e38d138ce, type: 3}
+  burstLoud: 0.5
+  dry: {fileID: 8300000, guid: 15f8829a8ab50fc4097c75669d7d05b6, type: 3}
+  refilled: {fileID: 8300000, guid: 2753ced5fce9e4241b6de617187bebf0, type: 3}
+  puts: {fileID: 8300000, guid: 718beec0da3ad014e99368577a49624c, type: 3}
+  takes: {fileID: 8300000, guid: 6ad8ecdbeb7340a4d83557d27948c32f, type: 3}
+  smallLoud: 0.45
+  putOn: Put on the jetpack
+  takeOff: Hang the jetpack back
+  tooBig: Far too small for this back
+  gotTitle: Jetpack!
+  gotWords: Press <b>{0}</b> again in the air for one burst up. The ground fills
+    it again.
+  airborneWords: Jetpack

@@ -33,26 +33,18 @@ namespace ShiftJam
         /// <summary>How each bone sits in a body that stands straight, facing ahead.</summary>
         private void Learn(Animator body)
         {
-            _of = body; _faces = false; Avatar avatar = body.avatar; if (avatar == null) return; SkeletonBone[] rest = avatar.humanDescription.skeleton; if (rest == null || rest.Length == 0) return;
-            _faces = Rests(body, rest, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, HumanBodyBones.RightToes, ref _right) && Rests(body, rest, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes, ref _left);
+            _of = body;
+            _faces = Rests(body, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, HumanBodyBones.RightToes, ref _right) && Rests(body, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes, ref _left);
         }
 
-        private static bool Rests(Animator body, SkeletonBone[] rest, HumanBodyBones thigh, HumanBodyBones shin, HumanBodyBones foot, HumanBodyBones toe, ref Leg leg)
+        private static bool Rests(Animator body, HumanBodyBones thigh, HumanBodyBones shin, HumanBodyBones foot, HumanBodyBones toe, ref Leg leg)
         {
             Transform a = body.GetBoneTransform(thigh), b = body.GetBoneTransform(shin), c = body.GetBoneTransform(foot), t = body.GetBoneTransform(toe); if (a == null || b == null || c == null || t == null) return false;
-            if (!Stands(body.transform, a, rest, out Quaternion qa) || !Stands(body.transform, b, rest, out Quaternion qb) || !Stands(body.transform, c, rest, out Quaternion qc)) return false;
+            if (!RestPose.Turn(body, a, out Quaternion qa) || !RestPose.Turn(body, b, out Quaternion qb) || !RestPose.Turn(body, c, out Quaternion qc)) return false;
             leg.thigh = Quaternion.Inverse(Quaternion.LookRotation(To(a, b, qa), Vector3.forward)) * qa; leg.shin = Quaternion.Inverse(Quaternion.LookRotation(To(b, c, qb), Vector3.forward)) * qb; leg.foot = Quaternion.Inverse(Quaternion.LookRotation(To(c, t, qc), Vector3.up)) * qc; return true;
         }
 
         private static Vector3 To(Transform from, Transform to, Quaternion turn) => turn * from.InverseTransformPoint(to.position);
-
-        /// <summary>A bone's turn in the body's own space when it stands.</summary>
-        private static bool Stands(Transform body, Transform bone, SkeletonBone[] rest, out Quaternion turn)
-        {
-            turn = Quaternion.identity;
-            for (Transform t = bone; t != null && t != body; t = t.parent) { int i = System.Array.FindIndex(rest, r => r.name == t.name); if (i < 0 && t == bone) return false; turn = (i < 0 ? t.localRotation : rest[i].rotation) * turn; }
-            return true;
-        }
 
         /// <param name="down">The way the body hangs; <paramref name="ahead"/>: square to it, where the knees and toes point.</param>
         /// <param name="right">Right thigh forward and knee bent, degrees; <paramref name="left"/> the same.</param>

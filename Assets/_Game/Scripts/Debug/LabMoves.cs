@@ -25,6 +25,18 @@ namespace ShiftJam
         [MenuItem(Item, true)]
         private static bool Ticked() { Menu.SetChecked(Item, EditorPrefs.GetBool(Key, false)); return true; }
 
+        private const string Wear = "Shift Jam/Device Lab/Jetpack On Or Off (In Play)";
+
+        /// <summary>The lab has a stand for it; anywhere else this puts it on.</summary>
+        [MenuItem(Wear, priority = 23)]
+        private static void WearIt()
+        {
+            foreach (PlayerMotor motor in Object.FindObjectsByType<PlayerMotor>(FindObjectsSortMode.None)) { if (!motor.TryGetComponent(out Jetpack pack)) pack = motor.gameObject.AddComponent<Jetpack>(); pack.Wear(!pack.Worn); }
+        }
+
+        [MenuItem(Wear, true)]
+        private static bool MayWear() => EditorApplication.isPlaying;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Begin() { SceneManager.sceneLoaded -= Loaded; if (!Application.isBatchMode) SceneManager.sceneLoaded += Loaded; }
 
@@ -36,7 +48,7 @@ namespace ShiftJam
             foreach (PlayerMotor motor in Object.FindObjectsByType<PlayerMotor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (motor.TryGetComponent(out Acrobat _)) continue;
-                DeviceLab.Give(motor.gameObject); PlayLog.Tell("lab moves on: triple jump, long jump, wall run, climbing, rails, monkey bars");
+                DeviceLab.Give(motor.gameObject); PlayLog.Tell("lab moves on: triple jump, long jump, wall run, climbing, rails, monkey bars, jetpack (not worn)");
             }
         }
     }

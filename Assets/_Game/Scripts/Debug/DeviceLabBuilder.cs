@@ -20,7 +20,7 @@ namespace ShiftJam
     public static class DeviceLabBuilder
     {
         public const string ScenePath = "Assets/_Game/Scenes/" + DeviceLab.SceneName + ".unity";
-        private const string TemplatePath = "Assets/_Game/Scenes/Raceway.unity", Res = "Assets/_Game/Resources/", Mats = "Assets/_Game/Data/", HorsePath = "Assets/_Game/Prefabs/Pieces/Vehicles/Horse.prefab", MovesPath = "Assets/_Game/Animation/Horse.controller";
+        private const string TemplatePath = "Assets/_Game/Scenes/Raceway.unity", Res = "Assets/_Game/Resources/", Mats = "Assets/_Game/Data/", PackModel = "Assets/_Imports/ithappy/Funny_Characters/Prefabs/Backpack/Backpack_022.prefab", HorsePath = "Assets/_Game/Prefabs/Pieces/Vehicles/Horse.prefab", MovesPath = "Assets/_Game/Animation/Horse.controller";
         private const string Room = "Assets/_Imports/ithappy/Playroom/Prefabs/", Farm = "Assets/Toon Series/Toon Farm Pack/", FarmLit = "Assets/_Game/Art/Garden/Materials/TFP_Atlas_1A_Lit.mat", Sounds = "Assets/_Game/Audio/";
         private static Transform _root; private static StringBuilder _log;
 
@@ -50,7 +50,7 @@ namespace ShiftJam
                 foreach (GameObject g in lab.GetRootGameObjects()) if (g.name == "Raceway" || g.name == "Hub_DoorHome" || g.name == "Lab") Object.DestroyImmediate(g);
                 _root = new GameObject("Lab").transform; PlayerMotor player = lab.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerMotor>(true)).First(m => m != null);
                 player.transform.SetPositionAndRotation(new Vector3(0f, 0.1f, -88f), Quaternion.identity); PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
-                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
+                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Pack(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
             }
             finally { if (was.IsValid() && was.isLoaded) SceneManager.SetActiveScene(was); if (own && SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(lab, true); _root = null; }
             return _log.ToString();
@@ -84,8 +84,16 @@ namespace ShiftJam
                 s.clip = Clip("Assets/_Imports/Mixamo/Moves/Hanging Idle.fbx"); s.aim = Look("BarAim", new Color(0.62f, 1f, 0.85f), 0f, 0f, "Universal Render Pipeline/Unlit");
                 s.grabs = Clips("Hookshot/Hook_Latch_Metal_04", "Hookshot/Hook_Latch_Metal_05"); s.hands = Clips("Hookshot/Hook_Latch_Metal_01", "Hookshot/Hook_Latch_Metal_02", "Hookshot/Hook_Latch_Metal_03"); s.throws = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06", "Hookshot/Hook_Vault_Whoosh");
             });
+            New<JetpackSettings>("Jetpack", s =>
+            {
+                s.model = Load<GameObject>(PackModel); ParticleSystem Jet(string n) { GameObject j = Load<GameObject>("Assets/Polygon Arsenal/Prefabs/Interactive/Jets/" + n + ".prefab"); return j != null ? j.GetComponent<ParticleSystem>() : null; } s.jet = Jet("Jet01/Jet01Yellow"); s.pilot = Jet("JetIdle/JetIdleYellow"); s.dust = dust;
+                s.burst = Load<AudioClip>("Assets/Polygon Arsenal/Sound/Wav/poly_explosion_rocket.wav"); s.dry = Toy("Light_Switch_v1"); s.refilled = Toy("Light_Switch_v2"); s.puts = Toy("Backpack_Zipper_v1"); s.takes = Toy("Backpack_Zipper_v2");
+            });
             New<HorseSettings>("HorseSettings", s => { s.dust = dust; s.hooves = Clips("Own/Dragon_Step_01", "Own/Dragon_Step_02", "Own/Dragon_Step_03"); s.lands = Clips("Own/Dragon_Land_01"); s.jumpsOff = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06"); });
         }
+
+        /// <summary>One of the Playroom's sounds.</summary>
+        private static AudioClip Toy(string name) { string p = AssetDatabase.FindAssets(name + " t:AudioClip").Select(AssetDatabase.GUIDToAssetPath).FirstOrDefault(x => Path.GetFileNameWithoutExtension(x) == name); if (p == null) { _log.Append("MISSING ").Append(name).Append("; "); return null; } return AssetDatabase.LoadAssetAtPath<AudioClip>(p); }
 
         private static AudioClip[] Wooden(StepSettings feet)
         {
@@ -191,7 +199,7 @@ namespace ShiftJam
         {
             Transform g = Group("Room"); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) Put(Room + FloorPath, g, new Vector3(x * 65f, 0f, z * 65f), Quaternion.identity, Vector3.one);
             for (int side = 0; side < 4; side++) for (int i = -1; i <= 1; i++) { Quaternion turn = Quaternion.Euler(0f, side * 90f, 0f); Put(Room + WallPath, g, turn * new Vector3(i * 65f, 0f, 100f), turn, new Vector3(1f, 0.14f, 1f)); }
-            Sign("Device Lab", "Far left: wall running. Left: big jumps,\nthen climbing. Ahead: rail grinding,\nthen monkey bars. Right: the horse", g, new Vector3(0f, 0f, -79f), 0f);
+            Sign("Device Lab", "Left: the jetpack, big jumps, then climbing.\nFar left: wall running. Ahead: rail grinding,\nthen monkey bars. Right: the horse", g, new Vector3(0f, 0f, -79f), 0f);
         }
 
         private static string FloorPath => Under("Floor_01"); private static string WallPath => Under("Wall_01");
@@ -288,6 +296,18 @@ namespace ShiftJam
             Block("Stand 3", g, new Vector3(X, 0f, -7.2f), new Vector3(6f, Stand, 5f), Quaternion.identity); Grips(g, X - 3f, X + 3f, -9.7f, -4.7f, Stand, "lrbf");
             Row("Up and round", g, 1.5f, P(-3.4f), P(3f, 7f), P(9f, 8.6f), P(14f, 9f), P(18.6f, 9f, 20.2f), P(20.4f, 9f, 24.2f), P(18.6f, 9f, 28.2f), P(14f, 9f, 30.4f), P(6f, 9f, 30.4f), P(1f, 9f, 30.4f));
             GameObject wall = Block("Wall after the bars", g, new Vector3(32.2f, 0f, -19f), new Vector3(1.6f, 14f, 32f), Quaternion.identity, WallLook); wall.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); Block("Stand 4", g, new Vector3(30f, 0f, -42f), new Vector3(6f, Stand, 9f), Quaternion.identity); Grips(g, 27f, 33f, -46.5f, -37.5f, Stand, "lrbf");
+        }
+
+        // ---------- the jetpack ----------
+
+        /// <summary>North along x -28.5, each only with the burst: a step 5.5 high, a gap of 15, then 4.5 up across a gap of 12. No climbing up the sides.</summary>
+        private static void Pack()
+        {
+            Transform g = Group("Jetpack"); const float X = -28.5f, Wide = 6f; void Stand(string n, float z0, float z1, float high, string sides) { Block(n, g, new Vector3(X, 0f, (z0 + z1) * 0.5f), new Vector3(Wide, high, z1 - z0), Quaternion.identity).AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); Grips(g, X - Wide * 0.5f, X + Wide * 0.5f, z0, z1, high, sides); }
+            Sign("Jetpack", "Take it off the stand. <b>Jump</b> again\nin the air: one burst up, short if\nyou let go. The ground fills it.", g, new Vector3(-20f, 0f, -73f), 0f);
+            Stand("Pack step", -70f, -60f, 5.5f, "f"); Stand("Pack gap", -45f, -37f, 5.5f, "bf"); Stand("Pack step and gap", -25f, -17f, 10f, "b");
+            var stand = new GameObject("Jetpack stand"); stand.transform.SetParent(g, false); stand.transform.position = new Vector3(-20f, 0f, -77.5f); var near = stand.AddComponent<BoxCollider>(); near.isTrigger = true; near.size = new Vector3(3.8f, 3f, 3.8f); near.center = new Vector3(0f, 1.3f, 0f);
+            Block("Foot", stand.transform, stand.transform.position, new Vector3(2f, 0.9f, 1.7f), Quaternion.identity, dark: true); GameObject shown = Put(PackModel, stand.transform, stand.transform.position + new Vector3(0f, 0.9f - 0.53f * 1.7f, 0.15f), Quaternion.identity, Vector3.one * 1.7f); shown.name = "Shown"; stand.AddComponent<JetpackStand>().Fit(shown);
         }
 
         // ---------- the horse's track ----------

@@ -58,7 +58,9 @@ namespace ShiftJam
         /// <summary>The parachute is in the item slot, so its button opens it (D-0610).</summary>
         public bool ChuteReady => _chute != null && (_slot == null || _slot.Wears(ItemSlot.Item.Parachute));
         /// <summary>What Jump in the air opens: the plane, or nothing (D-0623; the parachute has its own button).</summary>
-        private GlideSettings OnJump => Owned ? _settings : null;
+        private GlideSettings OnJump => Owned && Pack == null ? _settings : null;
+        /// <summary>The jetpack that is worn, in place of the plane (D-0627): Jump in the air is its.</summary>
+        public Jetpack Pack { get; internal set; }
         /// <summary>The parachute opens by itself before a landing that would break the toy (D-0623).</summary>
         public bool SavesItself => ChuteReady && _chute.opensItself;
         /// <summary>What is open, or was open last, opened by itself.</summary>
@@ -74,9 +76,9 @@ namespace ShiftJam
         /// <summary>X would open the parachute right now.</summary>
         public bool CanPull => !Gliding && ChuteReady && CanOpen(_chute);
         /// <summary>No plane: what there is to open is the parachute, on its own button.</summary>
-        public bool OpensParachute => !Owned && ChuteReady;
+        public bool OpensParachute => OnJump == null && ChuteReady;
         /// <summary>A press would open something right now.</summary>
-        public bool CanSave => !Gliding && ((ChuteReady && CanOpen(_chute)) || (Owned && CanOpen(_settings)));
+        public bool CanSave => !Gliding && ((ChuteReady && CanOpen(_chute)) || (OnJump != null && CanOpen(_settings)));
         /// <summary>The camera's pull-back share while gliding.</summary>
         public float PullBack => _settings != null ? _settings.cameraPullBack : 0f;
         /// <summary>Degrees the camera widens its view by now: more with speed, most in a dive (GlideJuice; 0 = none).</summary>
@@ -172,7 +174,13 @@ namespace ShiftJam
 
         /// <summary>The motor asks on a Jump press in the air (past the coyote time) and on every press while gliding.
         /// True: the press was the glider's (it opened or folded) and is no jump.</summary>
-        private bool OnAirJump() => Pull(OnJump);
+        private bool OnAirJump()
+        {
+            if (Pack == null) return Pull(OnJump);
+            if (!Pack.CanBurst) { if (!Gliding) Pack.Dry(); return Pull(null); }   // spent: Jump still lets go of the parachute
+            if (Gliding) Fold("changed", true, true);
+            return Pack.Burst();
+        }
 
         /// <summary>X in the air, pad B: the parachute (D-0579, his "the parachute and paper airplane buttons conflict with each other": both
         /// were on Jump, so with the plane found the parachute was out of reach). False: the press is what it is on the ground.</summary>
@@ -239,7 +247,7 @@ namespace ShiftJam
             // Where the flight goes first (a ledge ahead); with nothing to stand on that way, what is straight below.
             Vector3 way = _motor.Velocity.normalized;
             if (!Floor(way, need, scale, out float drop, out bool soft) && !Floor(Vector3.down, need, scale, out drop, out soft)) return false;
-            return !soft && drop <= need && _respawn.Breaks(_motor.LandingSpeedAfter(drop) * 1.03f) && CanOpen(_chute);   // a hair early: better opened than broken
+            return !soft && drop <= need && !(Pack != null && Pack.Stops(fall, drop)) && _respawn.Breaks(_motor.LandingSpeedAfter(drop) * 1.03f) && CanOpen(_chute);   // a hair early: better opened than broken
         }
 
         private readonly RaycastHit[] _below = new RaycastHit[32]; private CharacterController _cc;
@@ -279,7 +287,7 @@ namespace ShiftJam
 
         /// <summary>The deploy cue is for actual freefall in the sprint-gap shaft, not every aerial hop.</summary>
         internal bool CanShowDeployPrompt => isActiveAndEnabled && !Gliding && _motor.InAssistedStairwayDrop
-            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(Owned ? _settings : ChuteReady ? _chute : null);
+            && _motor.Velocity.y < 0f && _motor.PastCoyoteTime && CanOpen(OnJump != null ? _settings : ChuteReady ? _chute : null);
 
         private bool CanOpen(GlideSettings opens)
         {

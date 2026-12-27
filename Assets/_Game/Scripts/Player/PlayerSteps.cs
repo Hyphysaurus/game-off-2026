@@ -110,12 +110,15 @@ namespace ShiftJam
             for (int i = 0; i < n; i++) if ((best < 0 || Hits[i].distance < Hits[best].distance) && !Hits[i].transform.IsChildOf(transform)) best = i;
             if (best < 0) return _s.grounds[_s.grounds.Length - 1];
             RaycastHit h = Hits[best]; y = h.point.y;
+            return Of(h);
+        }
+
+        /// <summary>What was touched there.</summary>
+        private StepSettings.Ground Of(RaycastHit h)
+        {
             if (h.collider is TerrainCollider) return Layer(h);
             if (_known.TryGetValue(h.collider, out StepSettings.Ground g)) return g;
-            Renderer r = h.collider.GetComponent<Renderer>(); if (r == null) r = h.collider.GetComponentInParent<Renderer>();
-            Material[] wears = r != null ? r.sharedMaterials : Array.Empty<Material>(); int part = 0; bool parts = wears.Length > 1 && h.collider is MeshCollider && h.triangleIndex >= 0;
-            if (parts) { Mesh m = ((MeshCollider)h.collider).sharedMesh; int first = h.triangleIndex * 3; for (int i = 0; i < m.subMeshCount && i < wears.Length; i++) { UnityEngine.Rendering.SubMeshDescriptor d = m.GetSubMesh(i); if (first >= d.indexStart && first < d.indexStart + d.indexCount) part = i; } }
-            g = Named((wears.Length > 0 && wears[part] != null ? wears[part].name : "") + " " + h.collider.name);
+            g = Named(SurfaceName.Of(h, out bool parts));
             if (!parts) { if (_known.Count > 400) _known.Clear(); _known[h.collider] = g; }
             return g;
         }
@@ -136,6 +139,13 @@ namespace ShiftJam
         }
 
         // ---------- heard and seen ----------
+
+        /// <summary>A hand or a foot on a wall (climbing, D-0619): it sounds like what it is made of.</summary>
+        public void Tap(RaycastHit h, float loud)
+        {
+            if (!isActiveAndEnabled || _s == null || _feet[0] == null || h.collider == null) return;
+            StepSettings.Ground g = Of(h); Sound(g, g.steps, loud, Scale);
+        }
 
         private void Sound(StepSettings.Ground g, AudioClip[] of, float loud, float s)
         {

@@ -53,6 +53,10 @@ namespace ShiftJam
         private void OnSpotted(DarkMonster who) { if (who != null && (who.transform.position - transform.position).sqrMagnitude < 70f * 70f * Scale * Scale) Say(_s.spotted); }
         private void OnLand(float speed) { if (speed >= _s.landFrom && !(_respawn != null && _respawn.Busy)) Say(_s.land); }
 
+        /// <summary>Hauling itself up a wall; losing its grip (climbing, D-0619).</summary>
+        public void Strains() { if (_mouth != null) Say(_s.climb); }
+        public void Slips() { if (_mouth != null) Say(_s.edge); }
+
         /// <summary>A mini game is won, goes well, goes wrong (MiniGameJuice, D-0592).</summary>
         public void Cheer() { if (_mouth != null) Say(_s.cheer); }
         public void Pleased() { if (_mouth != null) Say(_s.pleased); }

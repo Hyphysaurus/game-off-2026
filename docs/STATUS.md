@@ -1,6 +1,47 @@
 # STATUS — Shift Jam
 **Git (24 Dec 2026):** everything up to D-0585 is committed on `post-jam` and pushed to GitHub (his "commit and push and load for a playtest", 24 Dec 11:08, "commit and push them to github", 13:38, "commit and push", 14:47, and "yes" to committing and pushing the evening's work, 20:27). Looked through before the push, because the repo is public: no keys, nothing out of a bought pack. Where an entry below says "NOT committed", that was true when it was written. Left out: the hook's sounds (bought packs, see THIRD_PARTY.md) and what was never in git: `AgentScripts/`, `Marketing/`, the Bezi package, `Assets/_Recovery/`, `Assets/New Terrain 1.asset`, `Assets/Tree_Textures/`.
 
+**Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
+
+## 26 Dec 2026, 22:55 — Device Lab: climbing walls (D-0619, NOT committed)
+
+- `Player/ClimbWall` (`Resources/Climb`), only on the lab's player. Jump straight at a wall, or push against it for 0.35 s, and he climbs: up 3.6, sideways 2.8, down 4.5 a second, over the top by itself (the ledge grip's climb). Jump leaps 2 up or to the side; stick away + Jump jumps off; Crouch lets go.
+- Stamina: 14 a second while moving, 12 a leap, nothing at rest (it does not come back up there either). Full is about 25 units of wall. Empty: he falls.
+- What holds: everything but names with Glass, Metal, Tile, Plastic and so on (`Slick` in the settings): there the hands scrabble 0.6 s and slip off, once per jump. `Room/ClimbFace` on a thing overrules the name; the wall-run walls are set to Not.
+- Lab "Climbing" course: wood wall 14 high, tile wall beside it, wood tower 28 high behind (rest on the first roof).
+- Shared now: `WallFeeler` (wall run + climbing), `SurfaceName` (steps + climbing). The wall run and the climb let go when the hook's line pulls. The climb clip is the Playroom's ladder climb, copied by the builder into the folder git leaves out.
+- Checked: compiles outside and in the editor, no console errors, 0 missing scripts or pieces, surface rule right on 7 walls, grip felt at 6 heights, both tops found with room to stand, tiles and the wood's free edge stop him, stills of the pose on the wood. Not run in Play by Claude.
+
+## 26 Dec 2026, 22:41 — Device Lab: wall run reworked, triple jump, long jump, kept speed (D-0618, NOT committed)
+
+- From his play (play-20261226-222057): the parachute opened on Jump after a wall, the wall's end threw him behind it, kicks came 0.1 to 0.2 s after contact, runs began on signs and platform sides, no edge could be gripped.
+- Wall run: no speed lost getting on, each further wall 1.2 faster (most 17), an early Jump waits 0.18 s for the feet, the end carries straight on and Jump still kicks for 0.18 s, no plane or parachute for 0.9 s, only walls 3.6 tall and 3 long.
+- `Player/Acrobat` (`Resources/Acrobat`): triple jump 2 / 2.6 / 3.8 high, long jump (Crouch then Jump at a sprint) about 12 far, speed over the sprint kept 0.35 s after landing. A landing roll no longer halves that speed, and Jump leaves the roll.
+- Lab: "Big jumps" course, 26 grip edges, sign cards without a collider. Only the lab's player has these moves; the hooks in PlayerMotor, PlayerStance, PlayerMoves and PlayerAntics do nothing without them.
+- Checked: compiles outside and in the editor, no console errors, wall rule right at 13 of 13 spots, every grip has a top and room to hang, gaps worked out at the new speeds, stills. Not run in Play by Claude.
+- His idea, climb most surfaces as in BotW: built next, see D-0619 above.
+
+## 26 Dec 2026, 22:02 — Device Lab, and three moves on trial: wall run, rail grind, horse (D-0617, NOT committed)
+
+- `Assets/_Game/Scenes/DeviceLab.unity`: menu **Shift Jam > Device Lab > Open**, then Play (with the lab open, Play runs the lab, not the title). Not in Build Settings, so it never ships. **Build Again** remakes only what is under "Lab".
+- Wall run `Player/WallRunner`, rail grind `Player/RailGrinder` + `Room/GrindRail`, horse `Room/HorseRide` (prefab `Pieces/Vehicles/Horse`). `Room/DeviceLab` puts the two moves on the lab's player at start: the main game's player does not have them.
+- Tuning: `Resources/WallRun`, `Resources/Grind`, `Resources/HorseSettings`. Building again never writes over them. A rail follows its child points: move, add or remove them.
+- Borrowed for now: hooves are the dragon's steps, a rail's landing is the hook's latch. No shooting from the horse.
+- Checked: compiles in the editor, no missing references, still pictures of the lab and the poses, gaps and hops worked out against the game's speeds. Not run in Play by Claude.
+- Next, after he has tried these: 2 movement devices (jetpack, propeller pack, iron boots, hover boots, push pins), 3 combat (zapper, boxing gloves, speaker pack, hockey stick), 4 general.
+
+## 26 Dec: treasure chest get scene, and `all` in the console (NOT committed)
+
+- `Room/TreasureChest` + `FX/TreasureGet`, one item file each in `Resources/Treasure` (hook, plane, springs, shiftbox). Try: console `chest hook` as a toy, close, press E. Never writes the save. `all` turns the hook, plane and spring shoes on.
+- The shiftbox chest is a preview only: shifting works as before. No chest is placed in a scene yet.
+- Checked: the game scripts compile outside the editor. Not run in the editor or in play.
+
+## 26 Dec: BotW-style cel look on characters (every skinned (animated) body; rooms untouched)
+
+- In `Assets/_Game/BotwLook` (URP port of atsaturn's MIT shader). Swapped in at run time; no prefab or material changed. NOT committed.
+- Off switch and tuning: `Assets/_Game/BotwLook/Resources/BotwLook/BotwLookSettings.asset` (On, Rim, shadow colour). Rim is off on web.
+- Checked: compiles and renders on one character in a headless editor shot. Not run in play mode or in a build.
+
 ## 26 Dec 2026, 16:08 — Faster loading and lighter rooms, nothing cut from the picture (D-0616). Committed locally, NOT pushed
 
 - **His ask:** "further optimize performance, especially on loading". Steps 1 and 2 of four: measure, then the speed-ups that do not show. Visible cuts (step 3) wait for his word.

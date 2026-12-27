@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7759ecf0a73de0409730c0e840ed598, type: 3}
+  m_Name: WallRun
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.WallRunSettings
+  on: 1
+  toy: 1
+  lifeSize: 0
+  leastSpeed: 6.5
+  leastAir: 0.1
+  tooFast: 13
+  mostAngle: 62
+  reach: 0.6
+  leastHeight: 0.6
+  speed: 13.5
+  gathers: 22
+  seconds: 1.5
+  keepsRise: 0.45
+  startsUp: 3.2
+  sinks: 5.5
+  bends: 50
+  jumpHeight: 2.1
+  jumpOut: 7.5
+  jumpAhead: 1
+  steer: 12
+  drag: 0.05
+  otherWall: 25
+  lean: 30
+  feetIn: 0.3
+  leanSeconds: 0.13
+  stepsEvery: 2.5
+  dust: {fileID: 198595972869621808, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  dustSize: 0.8
+  steps:
+  - {fileID: 8300000, guid: 10a26cbcaa91d614a9177dc12e323aaa, type: 3}
+  - {fileID: 8300000, guid: d18bd2c68ed62b14585da96e1e390460, type: 3}
+  - {fileID: 8300000, guid: 529e4aa52ebd3654bb273126befdedbe, type: 3}
+  - {fileID: 8300000, guid: 6bf250a9bfa7de54f958d94c69fdf770, type: 3}
+  - {fileID: 8300000, guid: 2d620e84341ab5f4e961c7e92ad5db52, type: 3}
+  - {fileID: 8300000, guid: 92bebc0a60d6cc149a1c598ae8360474, type: 3}
+  - {fileID: 8300000, guid: d5ef56dcad24c1440a2b03c2edb63dbc, type: 3}
+  - {fileID: 8300000, guid: 8d22dcdd66b6d7047b21bce98258f9ad, type: 3}
+  - {fileID: 8300000, guid: 62fde1f3079254943a46b7fcbc4affef, type: 3}
+  - {fileID: 8300000, guid: e2a56c315adec6d459bf97e6c8c46b92, type: 3}
+  kicks:
+  - {fileID: 8300000, guid: f7c217662276bb646bbb109eee7d3c0d, type: 3}
+  - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+  - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+  stepsLoud: 0.4
+  kicksLoud: 0.5
+  kickView: 5

@@ -1,0 +1,278 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using TMPro;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace ShiftJam
+{
+    /// <summary>
+    /// Makes the Device Lab: the scene where new moves and devices are tried (DeviceLab.unity), the settings of the moves on trial, and the horse.
+    /// Menu: Shift Jam / Device Lab. Build again puts a fresh "Lab" in the scene and leaves everything else in it alone; settings that are there are
+    /// never written over, so what was tuned stays. The scene is not in Build Settings: it never ships.
+    /// </summary>
+    public static class DeviceLabBuilder
+    {
+        public const string ScenePath = "Assets/_Game/Scenes/" + DeviceLab.SceneName + ".unity";
+        private const string TemplatePath = "Assets/_Game/Scenes/Raceway.unity", Res = "Assets/_Game/Resources/", Mats = "Assets/_Game/Data/", HorsePath = "Assets/_Game/Prefabs/Pieces/Vehicles/Horse.prefab", MovesPath = "Assets/_Game/Animation/Horse.controller";
+        private const string Room = "Assets/_Imports/ithappy/Playroom/Prefabs/", Farm = "Assets/Toon Series/Toon Farm Pack/", FarmLit = "Assets/_Game/Art/Garden/Materials/TFP_Atlas_1A_Lit.mat", Sounds = "Assets/_Game/Audio/";
+        private static Transform _root; private static StringBuilder _log;
+
+        [MenuItem("Shift Jam/Device Lab/Open", priority = 20)]
+        private static void Open()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogWarning("Device Lab: stop Play first."); return; }
+            if (!File.Exists(ScenePath)) Debug.Log(Make()); if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) EditorSceneManager.OpenScene(ScenePath);
+        }
+
+        [MenuItem("Shift Jam/Device Lab/Build Again", priority = 21)]
+        private static void Again()
+        {
+            if (EditorUtility.DisplayDialog("Device Lab", "Makes everything under \"Lab\" new. What you moved or added in there goes. The settings stay as you tuned them.", "Build again", "Leave it")) Debug.Log(Make());
+        }
+
+        /// <summary>All of it. Says what it made, and what was missing.</summary>
+        public static string Make()
+        {
+            _log = new StringBuilder("Device Lab: "); if (EditorApplication.isPlayingOrWillChangePlaymode) return "Device Lab: stop Play first; nothing was changed.";
+            Settings(); GameObject horse = Horse(); AssetDatabase.SaveAssets();
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) == null && !AssetDatabase.CopyAsset(TemplatePath, ScenePath)) return _log.Append("could not copy ").Append(TemplatePath).ToString();
+            Scene was = SceneManager.GetActiveScene(), lab = SceneManager.GetSceneByPath(ScenePath); bool own = !lab.isLoaded; if (own) lab = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                SceneManager.SetActiveScene(lab);
+                foreach (GameObject g in lab.GetRootGameObjects()) if (g.name == "Raceway" || g.name == "Hub_DoorHome" || g.name == "Lab") Object.DestroyImmediate(g);
+                _root = new GameObject("Lab").transform; PlayerMotor player = lab.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerMotor>(true)).First(m => m != null);
+                player.transform.SetPositionAndRotation(new Vector3(0f, 0.1f, -88f), Quaternion.identity); PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
+                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
+            }
+            finally { if (was.IsValid() && was.isLoaded) SceneManager.SetActiveScene(was); if (own && SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(lab, true); _root = null; }
+            return _log.ToString();
+        }
+
+        // ---------- the settings ----------
+
+        private static T Load<T>(string path) where T : Object { var o = AssetDatabase.LoadAssetAtPath<T>(path); if (o == null) _log.Append("MISSING ").Append(path).Append("; "); return o; }
+        private static AudioClip[] Clips(params string[] names) => names.Select(n => Load<AudioClip>(Sounds + n + ".wav")).Where(c => c != null).ToArray();
+        private static AnimationClip Clip(string path, string name = null) { AnimationClip c = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().FirstOrDefault(a => !a.name.StartsWith("__") && (name == null || a.name == name)); if (c == null) _log.Append("MISSING clip ").Append(path).Append(' ').Append(name).Append("; "); return c; }
+
+        private static void New<T>(string name, System.Action<T> fill) where T : ScriptableObject
+        {
+            string path = Res + name + ".asset"; if (AssetDatabase.LoadAssetAtPath<T>(path) != null) return; T s = ScriptableObject.CreateInstance<T>(); fill(s); AssetDatabase.CreateAsset(s, path); _log.Append("new ").Append(name).Append("; ");
+        }
+
+        private static void Settings()
+        {
+            DragonSettings dragon = Load<DragonSettings>(Res + "DragonSettings.asset"); StepSettings feet = Load<StepSettings>(Res + "Steps.asset"); ParticleSystem dust = dragon != null ? dragon.dust : null;
+            New<WallRunSettings>("WallRun", s => { s.dust = dust; s.steps = feet != null ? Wooden(feet) : new AudioClip[0]; s.kicks = Clips("Hookshot/Hook_Vault_Whoosh", "Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06"); });
+            New<GrindSettings>("Grind", s =>
+            {
+                s.stance = Clip("Assets/_Imports/Mixamo/Moves/Skateboarding.fbx"); GameObject sparks = Load<GameObject>("Assets/Polygon Arsenal/Prefabs/Environment/Sparks/Explosion/SparkDirectionalSmall.prefab"); s.sparks = sparks != null ? sparks.GetComponentInChildren<ParticleSystem>() : null;
+                string roll = AssetDatabase.FindAssets("Skateboard_Roll_v1 t:AudioClip").Select(AssetDatabase.GUIDToAssetPath).FirstOrDefault(); s.rolls = roll != null ? AssetDatabase.LoadAssetAtPath<AudioClip>(roll) : null; if (s.rolls == null) _log.Append("MISSING Skateboard_Roll_v1; ");
+                s.lands = Clips("Hookshot/Hook_Latch_Metal_01", "Hookshot/Hook_Latch_Metal_02", "Hookshot/Hook_Latch_Metal_03"); s.jumps = Clips("Hookshot/Hook_Swing_Whoosh_07", "Hookshot/Hook_Swing_Whoosh_08");
+            });
+            New<AcrobatSettings>("Acrobat", s => { s.dust = dust; s.jumps = Clips("Hookshot/Hook_Swing_Whoosh_07", "Hookshot/Hook_Swing_Whoosh_08", "Hookshot/Hook_Vault_Whoosh"); });
+            New<ClimbSettings>("Climb", s => { s.clip = ClimbClip(out float rise); if (rise > 0f) s.clipRise = rise; });
+            New<HorseSettings>("HorseSettings", s => { s.dust = dust; s.hooves = Clips("Own/Dragon_Step_01", "Own/Dragon_Step_02", "Own/Dragon_Step_03"); s.lands = Clips("Own/Dragon_Land_01"); s.jumpsOff = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06"); });
+        }
+
+        private static AudioClip[] Wooden(StepSettings feet)
+        {
+            StepSettings.Ground g = feet.grounds.FirstOrDefault(x => x.name.ToLowerInvariant().Contains("wood") && x.steps.Length > 0) ?? feet.grounds.FirstOrDefault(x => x.steps.Length > 0); return g != null ? g.steps : new AudioClip[0];
+        }
+
+        /// <summary>The Playroom's ladder climb, made to go round on the spot (ClimbWall moves the body). A bought clip: the copy stays in the folder git leaves
+        /// out, beside the ledge's clips. <paramref name="rise"/>: how far up one round takes a toy.</summary>
+        private static AnimationClip ClimbClip(out float rise)
+        {
+            rise = 0f; const string To = "Assets/_Imports/ShiftJam/LedgeClips/Wall_Climb.anim"; AnimationClip from = Clip(Room.Replace("Prefabs/", "Animations/Other_Animations/") + "Character_02/Climb_Ladder.anim"); if (from == null) return null;
+            var c = AssetDatabase.LoadAssetAtPath<AnimationClip>(To); if (c == null) { c = Object.Instantiate(from); AssetDatabase.CreateAsset(c, To); } else EditorUtility.CopySerialized(from, c); c.name = "Wall_Climb";
+            EditorCurveBinding high = EditorCurveBinding.FloatCurve("", typeof(Animator), "RootT.y"); AnimationCurve y = AnimationUtility.GetEditorCurve(c, high); if (y == null) { _log.Append("Climb_Ladder HAS NO RootT; "); return null; }
+            float up = y.Evaluate(c.length) - y.Evaluate(0f), each = up / c.length; Keyframe[] keys = y.keys; for (int i = 0; i < keys.Length; i++) { keys[i].value -= each * keys[i].time; keys[i].inTangent -= each; keys[i].outTangent -= each; } y.keys = keys; AnimationUtility.SetEditorCurve(c, high, y);
+            AnimationClipSettings s = AnimationUtility.GetAnimationClipSettings(c); s.loopTime = true; s.loopBlend = false; s.loopBlendOrientation = s.keepOriginalOrientation = true; s.loopBlendPositionY = s.keepOriginalPositionY = true; s.heightFromFeet = false; s.loopBlendPositionXZ = s.keepOriginalPositionXZ = true;
+            AnimationUtility.SetAnimationClipSettings(c, s); EditorUtility.SetDirty(c); rise = up * 0.955f;   // the body's own human scale
+            return c;
+        }
+
+        // ---------- the horse ----------
+
+        private static GameObject Horse()
+        {
+            GameObject model = Load<GameObject>(Farm + "Prefabs/Animals/Horses/TFP_Horse_01A.prefab"); if (model == null) return null; AnimatorController moves = Moves();
+            var root = new GameObject("Horse"); root.hideFlags = HideFlags.DontSave;
+            try
+            {
+                var cc = root.AddComponent<CharacterController>(); cc.center = new Vector3(0f, 1.15f, 0f); cc.height = 2.2f; cc.radius = 0.75f; cc.slopeLimit = 45f; cc.stepOffset = 0.45f; cc.skinWidth = 0.05f;
+                var leans = new GameObject("Leans").transform; leans.SetParent(root.transform, false); var m = (GameObject)PrefabUtility.InstantiatePrefab(model); m.name = "Model"; m.transform.SetParent(leans, false); m.transform.localPosition = Vector3.zero; m.transform.localRotation = Quaternion.identity; Lit(m);
+                foreach (Collider c in m.GetComponentsInChildren<Collider>(true)) c.enabled = false;
+                Animator a = m.GetComponentInChildren<Animator>(true); a.runtimeAnimatorController = moves; a.applyRootMotion = false; a.cullingMode = AnimatorCullingMode.CullUpdateTransforms; Transform Bone(string n) => m.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == n);
+                root.AddComponent<HorseRide>().Fit(a, leans, Bone("Def_Chest"), Bone("Def_Rein"), "the horse", 1f); root.hideFlags = HideFlags.None; if (Bone("Def_Chest") == null || Bone("Def_Rein") == null) _log.Append("HORSE BONES MISSING; ");
+                return PrefabUtility.SaveAsPrefabAsset(root, HorsePath);
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        private static AnimatorController Moves()
+        {
+            var had = AssetDatabase.LoadAssetAtPath<AnimatorController>(MovesPath); if (had != null) return had; const string From = Farm + "Models/TFP_Horse_01.fbx";
+            AnimatorController c = AnimatorController.CreateAnimatorControllerAtPath(MovesPath); c.AddParameter(new AnimatorControllerParameter { name = "Pace", type = AnimatorControllerParameterType.Float, defaultFloat = 1f }); c.AddParameter("Share", AnimatorControllerParameterType.Float);
+            AnimatorStateMachine sm = c.layers[0].stateMachine; AnimatorState State(string name, string clip) { AnimatorState s = sm.AddState(name); s.motion = Clip(From, "RIG_Horse_01_" + clip); s.speedParameter = "Pace"; s.speedParameterActive = true; s.writeDefaultValues = true; return s; }
+            sm.defaultState = State("Idle", "Idle_01"); State("Eat", "Eating_01"); State("Walk", "Walk"); State("Trot", "Trot"); State("Gallop", "Galop");
+            AnimatorState jump = State("Jump", "Jump"); jump.speedParameterActive = false; jump.timeParameter = "Share"; jump.timeParameterActive = true; EditorUtility.SetDirty(c); return c;
+        }
+
+        /// <summary>The farm pack's own shader is not drawn by this game's renderer: the game's Lit copy of its one material instead.</summary>
+        private static void Lit(GameObject g)
+        {
+            Material lit = Load<Material>(FarmLit); foreach (Renderer r in g.GetComponentsInChildren<Renderer>(true)) { Material[] all = r.sharedMaterials; for (int i = 0; i < all.Length; i++) if (all[i] != null && all[i].name == "TFP_Atlas_1A") all[i] = lit; r.sharedMaterials = all; }
+        }
+
+        // ---------- pieces ----------
+
+        private static Transform Group(string name) { var t = new GameObject(name).transform; t.SetParent(_root, false); return t; }
+
+        private static GameObject Put(string path, Transform under, Vector3 at, Quaternion turn, Vector3 size)
+        {
+            GameObject p = Load<GameObject>(path); if (p == null) return new GameObject("MISSING " + Path.GetFileNameWithoutExtension(path)); var g = (GameObject)PrefabUtility.InstantiatePrefab(p, under); g.transform.SetPositionAndRotation(at, turn); g.transform.localScale = size; return g;
+        }
+
+        private static Material Look(string name, Color colour, float smooth, float metal)
+        {
+            string path = Mats + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path); if (m != null) return m; m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", colour); m.SetFloat("_Smoothness", smooth); m.SetFloat("_Metallic", metal); AssetDatabase.CreateAsset(m, path); return m;
+        }
+
+        private static Material RailLook => Look("LabRail", new Color(1f, 0.72f, 0.16f), 0.6f, 0.35f);
+        private static Material WallLook => Look("LabWall", new Color(0.13f, 0.62f, 0.66f), 0.25f, 0f);
+
+        /// <summary>A block with a plain box to stand on; <paramref name="at"/> is the middle of its floor.</summary>
+        private static GameObject Block(string name, Transform under, Vector3 at, Vector3 size, Quaternion turn, Material look = null, bool dark = false)
+        {
+            GameObject g = Put(Room + "Wooden_Toys/Wooden_Cube_0" + (dark ? 2 : 1) + ".prefab", under, at, turn, size / 5f); g.name = name; foreach (Collider c in g.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            var b = g.AddComponent<BoxCollider>(); b.center = new Vector3(0f, 2.5f, 0f); b.size = Vector3.one * 5f; if (look != null) foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) r.sharedMaterials = Enumerable.Repeat(look, r.sharedMaterials.Length).ToArray(); return g;
+        }
+
+        /// <summary>A sloped way whose top goes from one place to another.</summary>
+        private static void Ramp(string name, Transform under, Vector3 from, Vector3 to, float wide) { Quaternion turn = Quaternion.LookRotation(to - from); Block(name, under, (from + to) * 0.5f - turn * Vector3.up, new Vector3(wide, 1f, Vector3.Distance(from, to) + 0.3f), turn, dark: true); }
+
+        private static void Sign(string title, string words, Transform under, Vector3 at, float yaw)
+        {
+            var s = new GameObject("Sign_" + title).transform; s.SetParent(under, false); s.SetPositionAndRotation(at, Quaternion.Euler(0f, yaw, 0f));
+            var card = GameObject.CreatePrimitive(PrimitiveType.Cube); card.name = "Card"; card.transform.SetParent(s, false); card.transform.localPosition = new Vector3(0f, 2.9f, 0.12f); card.transform.localScale = new Vector3(7.4f, 3.2f, 0.2f); card.GetComponent<MeshRenderer>().sharedMaterial = SignLook.PlateLook; Object.DestroyImmediate(card.GetComponent<Collider>());   // read, not run on
+            var post = GameObject.CreatePrimitive(PrimitiveType.Cube); post.name = "Post"; post.transform.SetParent(s, false); post.transform.localPosition = new Vector3(0f, 0.7f, 0.12f); post.transform.localScale = new Vector3(0.35f, 1.4f, 0.18f); post.GetComponent<MeshRenderer>().sharedMaterial = SignLook.PlateLook;
+            var t = new GameObject("Words").AddComponent<TextMeshPro>(); t.transform.SetParent(s, false); t.transform.localPosition = new Vector3(0f, 2.9f, 0f); t.rectTransform.sizeDelta = new Vector2(6.9f, 2.9f); t.font = SignLook.Font; t.alignment = TextAlignmentOptions.Center; t.enableAutoSizing = true; t.fontSizeMin = 1f; t.fontSizeMax = 6f; t.color = PixelKit.Cream;
+            t.text = "<size=130%><color=#" + ColorUtility.ToHtmlStringRGB(PixelKit.Gold) + ">" + title + "</color></size>\n" + words;
+        }
+
+        /// <summary>The hands can catch the edge from <paramref name="a"/> to <paramref name="b"/>; the body hangs on the <paramref name="outward"/> side.</summary>
+        private static void Grip(Transform under, Vector3 a, Vector3 b, Vector3 outward) { var e = new GameObject("Grip").AddComponent<GripEdge>(); e.transform.SetParent(under, false); e.Shape(a, b, outward, GripEdge.Sizes.Toy); }
+
+        /// <summary>The edges of a platform's top, by the side they are on: any of "lrbf" (left, right, back, front).</summary>
+        private static void Grips(Transform under, float x0, float x1, float z0, float z1, float top, string sides)
+        {
+            Vector3 P(float x, float z) => new Vector3(x, top, z);
+            if (sides.Contains('l')) Grip(under, P(x0, z0), P(x0, z1), Vector3.left); if (sides.Contains('r')) Grip(under, P(x1, z0), P(x1, z1), Vector3.right);
+            if (sides.Contains('b')) Grip(under, P(x0, z0), P(x1, z0), Vector3.back); if (sides.Contains('f')) Grip(under, P(x0, z1), P(x1, z1), Vector3.forward);
+        }
+
+        // ---------- the room ----------
+
+        private static void Ground()
+        {
+            Transform g = Group("Room"); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) Put(Room + FloorPath, g, new Vector3(x * 65f, 0f, z * 65f), Quaternion.identity, Vector3.one);
+            for (int side = 0; side < 4; side++) for (int i = -1; i <= 1; i++) { Quaternion turn = Quaternion.Euler(0f, side * 90f, 0f); Put(Room + WallPath, g, turn * new Vector3(i * 65f, 0f, 100f), turn, new Vector3(1f, 0.14f, 1f)); }
+            Sign("Device Lab", "Far left: wall running. Left: big jumps,\nthen climbing. Ahead: rail grinding\nRight: the horse", g, new Vector3(0f, 0f, -79f), 0f);
+        }
+
+        private static string FloorPath => Under("Floor_01"); private static string WallPath => Under("Wall_01");
+        private static string Under(string name) { string p = AssetDatabase.FindAssets(name + " t:Prefab", new[] { Room.TrimEnd('/') }).Select(AssetDatabase.GUIDToAssetPath).FirstOrDefault(x => Path.GetFileNameWithoutExtension(x) == name); return p != null ? p.Substring(Room.Length) : name + ".prefab"; }
+
+        // ---------- the wall run ----------
+
+        /// <summary>Walls for running on are not climbed: a run met too straight must stay a miss there, or the course tests two things at once.</summary>
+        private static void OnlyRun(Transform g) { foreach (Transform t in g) if (t.name.StartsWith("Wall ") || t.name == "Bend") t.gameObject.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); }
+
+        private const float WallX = -63f, Lane = 5.5f, Top = 3f;
+
+        private static void WallCourse()
+        {
+            Transform g = Group("Wall run"); float mid = WallX + Lane * 0.5f; void Stand(string n, float z0, float z1) => Block(n, g, new Vector3(mid, 0f, (z0 + z1) * 0.5f), new Vector3(Lane, Top, z1 - z0), Quaternion.identity);
+            void Left(float z0, float z1) => Block("Wall left", g, new Vector3(WallX - 0.5f, 0f, (z0 + z1) * 0.5f), new Vector3(1f, 12f, z1 - z0), Quaternion.identity, WallLook); void Right(float z0, float z1) => Block("Wall right", g, new Vector3(WallX + Lane + 0.5f, 0f, (z0 + z1) * 0.5f), new Vector3(1f, 12f, z1 - z0), Quaternion.identity, WallLook);
+            Sign("Wall running", "Sprint, <b>jump</b> at the wall at a slant and keep going.\n<b>Jump</b> again kicks off it.", g, new Vector3(mid + 6.5f, 0f, -70f), 0f);
+            Ramp("Way up", g, new Vector3(mid, 0f, -76f), new Vector3(mid, Top, -66f), Lane); Stand("Start", -66f, -56f); Grips(g, WallX, WallX + Lane, -66f, -56f, Top, "rf");
+            Left(-58f, -42f); Stand("After one wall", -40f, -33f); Grips(g, WallX, WallX + Lane, -40f, -33f, Top, "rbf"); Grips(g, WallX, WallX + Lane, -40f, -35f, Top, "l");
+            Left(-35f, -21f); Right(-27f, -5f); Left(-11f, 13f); Stand("After three walls", 15f, 24f); Grips(g, WallX, WallX + Lane, 15f, 24f, Top, "rbf"); Grips(g, WallX, WallX + Lane, 15f, 22f, Top, "l");
+            // round a bend: the wall turns in front of you
+            const float R = 9f; Vector3 c = new Vector3(WallX + R, 0f, 26f); Left(22f, 26f);
+            for (int i = 0; i < 9; i++) { float a = (175f - i * 10f) * Mathf.Deg2Rad; Vector3 o = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); Block("Bend", g, c + o * (R + 0.5f), new Vector3(2f * (R + 1f) * Mathf.Tan(5f * Mathf.Deg2Rad), 12f, 1f), Quaternion.LookRotation(o), WallLook); }
+            Block("After the bend", g, new Vector3(c.x + 5f, 0f, c.z + R - 3f), new Vector3(8f, Top, 6f), Quaternion.identity); Grips(g, c.x + 1f, c.x + 9f, c.z + R - 6f, c.z + R, Top, "lbf"); Ramp("Way down", g, new Vector3(c.x + 19f, 0f, c.z + R - 3f), new Vector3(c.x + 9f, Top, c.z + R - 3f), 6f); OnlyRun(g);
+        }
+
+        // ---------- the big jumps ----------
+
+        /// <summary>A step only the third jump gets up on, a gap only a long jump clears, then a long jump into a wall run.</summary>
+        private static void Jumps()
+        {
+            Transform g = Group("Big jumps"); const float X0 = -42f, X1 = -34f, High = 3.4f, Mid = (X0 + X1) * 0.5f;
+            void Stand(string n, float z0, float z1, string sides) { Block(n, g, new Vector3(Mid, 0f, (z0 + z1) * 0.5f), new Vector3(X1 - X0, High, z1 - z0), Quaternion.identity); Grips(g, X0, X1, z0, z1, High, sides); }
+            Sign("Big jumps", "Sprint. <b>Three jumps in a row</b>, each as you land:\nthe third gets you up there.\n<b>Crouch, then Jump</b>: a long jump.", g, new Vector3(-47f, 0f, -80f), 0f);
+            Stand("Third jump", -56f, -42f, "f"); Stand("After the long jump", -31f, -19f, "lrbf");   // no grip at the back of the first: there the third jump is the way up
+            Block("Wall left", g, new Vector3(X0 - 0.5f, 0f, -11f), new Vector3(1f, 12f, 20f), Quaternion.identity, WallLook); Stand("After the wall", 1f, 12f, "lrb");
+            Ramp("Way down", g, new Vector3(Mid, 0f, 22f), new Vector3(Mid, High, 12f), X1 - X0); OnlyRun(g);
+        }
+
+        // ---------- climbing ----------
+
+        /// <summary>Two walls side by side, wood and tiles, and behind the wood one twice as high: more than one breath, so its foot is the rest.</summary>
+        private static void Climbs()
+        {
+            Transform g = Group("Climbing"); Sign("Climbing", "<b>Jump straight at it</b>, or push against it.\nWood holds. Tiles are too slick.\n<b>Space</b> leaps, <b>C</b> lets go.", g, new Vector3(-49.5f, 0f, 58f), 0f);
+            Block("Wood wall", g, new Vector3(-40f, 0f, 66f), new Vector3(8f, 14f, 8f), Quaternion.identity); Block("Tile wall", g, new Vector3(-32f, 0f, 66f), new Vector3(8f, 14f, 8f), Quaternion.identity, Look("LabTile", new Color(0.62f, 0.84f, 0.93f), 0.95f, 0.1f));
+            Block("High wood wall", g, new Vector3(-40f, 0f, 74f), new Vector3(8f, 28f, 8f), Quaternion.identity, dark: true);
+        }
+
+        // ---------- the rails ----------
+
+        private static GrindRail Rail(string name, Transform under, bool loops, params Vector3[] way)
+        {
+            var g = new GameObject(name); g.transform.SetParent(under, false); g.transform.position = way[0]; var r = g.AddComponent<GrindRail>(); g.GetComponent<MeshRenderer>().sharedMaterial = RailLook;
+            for (int i = 0; i < way.Length; i++) { var k = new GameObject("Point " + (i + 1)).transform; k.SetParent(g.transform, false); k.position = way[i]; }
+            r.Set(loops, false, 0.17f); Transform posts = new GameObject(name + " posts").transform; posts.SetParent(under, false);
+            for (float at = 2f; at < r.Length - 1f; at += 9f) { Vector3 p = r.Point(at, out _); if (p.y < 0.4f) continue; GameObject post = Put(Room + "Wooden_Toys/Wooden_Cylinder_02.prefab", posts, new Vector3(p.x, 0f, p.z), Quaternion.identity, new Vector3(0.05f, (p.y - 0.1f) / 10f, 0.05f)); foreach (Collider c in post.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c); }
+            _log.Append(name).Append(' ').Append(r.Length.ToString("F0")).Append(" long; "); return r;
+        }
+
+        private static void Rails()
+        {
+            Transform g = Group("Rails"); Sign("Rail grinding", "Jump onto a rail. <b>Jump</b> hops off,\nto a side if you hold it. <b>Sprint</b> pushes.", g, new Vector3(9.5f, 0f, -70f), 0f);
+            Ramp("Way up", g, new Vector3(1f, 0f, -76f), new Vector3(1f, 8f, -61f), 6f); Block("Tower", g, new Vector3(1f, 0f, -57.5f), new Vector3(18f, 8f, 7f), Quaternion.identity); Grips(g, -8f, 10f, -61f, -54f, 8f, "lrf");
+            Rail("Long rail", g, false, new Vector3(-4f, 8.5f, -57f), new Vector3(-4f, 8.1f, -48f), new Vector3(-10f, 6f, -36f), new Vector3(-20f, 4.2f, -26f), new Vector3(-24f, 3.2f, -12f), new Vector3(-17f, 3f, 0f), new Vector3(-9f, 5.5f, 11f), new Vector3(-12f, 3.4f, 24f), new Vector3(-20f, 2.2f, 34f));
+            Rail("Hop 1", g, false, new Vector3(6f, 8.5f, -57f), new Vector3(6f, 7.8f, -46f), new Vector3(6f, 7f, -28f)); Rail("Hop 2", g, false, new Vector3(10f, 7.2f, -40f), new Vector3(10f, 6.4f, -24f), new Vector3(10f, 5.6f, -8f)); Rail("Hop 3", g, false, new Vector3(6f, 5.6f, -18f), new Vector3(6f, 4.8f, 0f), new Vector3(6f, 3.8f, 16f));
+            var ring = new List<Vector3>(); for (int i = 0; i < 12; i++) { float a = i * 30f * Mathf.Deg2Rad; ring.Add(new Vector3(12f + 14f * Mathf.Cos(a), 2.6f - 1.4f * Mathf.Cos(2f * a), 44f + 14f * Mathf.Sin(a))); } Rail("Round and round", g, true, ring.ToArray());
+        }
+
+        // ---------- the horse's track ----------
+
+        private static void Fence(Transform under, Vector3 from, Vector3 to)
+        {
+            Vector3 way = to - from; int n = Mathf.Max(1, Mathf.RoundToInt(way.magnitude / 4f)); float each = way.magnitude / n; for (int i = 0; i < n; i++) Lit(Put(Farm + "Prefabs/Props/Fence Kits/TFP_Fence_02A_Module_" + (i % 5 + 1) + ".prefab", under, from + way.normalized * (each * i), Quaternion.LookRotation(way), new Vector3(1f, 1f, each / 4f)));
+        }
+
+        private static void Track(GameObject horse)
+        {
+            Transform g = Group("Horse track"); Vector3 c = new Vector3(65f, 0f, 0f); Sign("The horse", "<b>E</b> gets on and off. <b>Sprint</b> gallops,\n<b>Jump</b> clears a fence.", g, new Vector3(38f, 0f, -62f), 0f);
+            if (horse != null) { var h = (GameObject)PrefabUtility.InstantiatePrefab(horse, g); h.transform.SetPositionAndRotation(new Vector3(45f, 0.05f, -60f), Quaternion.identity); }
+            const int Sides = 20; Vector3 Edge(int i) { float a = i * Mathf.PI * 2f / Sides; return c + new Vector3(11f * Mathf.Cos(a), 0f, 36f * Mathf.Sin(a)); } for (int i = 0; i < Sides; i++) Fence(g, Edge(i), Edge(i + 1));
+            void Across(float x, float z) => Fence(g, new Vector3(x - 6f, 0f, z), new Vector3(x + 6f, 0f, z));
+            Across(45f, -30f); Across(85f, -24f); Across(85f, 0f); Across(85f, 2.5f);
+            for (int i = 0; i < 6; i++) Lit(Put(Farm + "Prefabs/Vegetation/Hay/TFP_Wrapped_Hay_Bale_01A.prefab", g, new Vector3(79.6f + i * 2.15f, 0f, 26f), Quaternion.identity, Vector3.one));
+            Ramp("Hill up", g, new Vector3(45f, 0f, -14f), new Vector3(45f, 3.5f, -2f), 11f); Block("Hill", g, new Vector3(45f, 0f, 3f), new Vector3(11f, 3.5f, 10f), Quaternion.identity, dark: true); Grips(g, 39.5f, 50.5f, -2f, 8f, 3.5f, "lr"); Ramp("Hill down", g, new Vector3(45f, 0f, 20f), new Vector3(45f, 3.5f, 8f), 11f);
+        }
+    }
+}
+#endif

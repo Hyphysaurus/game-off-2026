@@ -54,11 +54,11 @@ namespace ShiftJam
         public const string ColourCornerScene = "ColourCorner";
 
         /// <summary>A sandbox scene has no story to start: no title card, a full shift charge from the first frame.</summary>
-        public static bool IsSandbox(string scene) => scene == WorkshopScene || scene == RacewayScene || scene == ColourCornerScene;
+        public static bool IsSandbox(string scene) => scene == WorkshopScene || scene == RacewayScene || scene == ColourCornerScene || scene == DeviceLab.SceneName;
 
         /// <summary>The Raceway is for driving: it has no cores to refill a charge, so the carried shift costs nothing there.
         /// Nor has the Colour Corner.</summary>
-        public static bool IsFreeShift(string scene) => scene == RacewayScene || scene == ColourCornerScene;
+        public static bool IsFreeShift(string scene) => scene == RacewayScene || scene == ColourCornerScene || scene == DeviceLab.SceneName;
 
         /// <summary>The title is up (PauseMenu stays shut under it).</summary>
         public static bool IsOpen { get; private set; }

@@ -63,6 +63,14 @@ namespace ShiftJam
         public Move Current { get; private set; }
         public bool Free => Current == Move.Free;
         public bool Rolling => Current == Move.Roll;
+        /// <summary>D-0618: the body has speed over the sprint's: a roll keeps it, also one begun on the ground.</summary>
+        public bool KeepsSpeed { get; set; }
+        /// <summary>D-0618: a roll out of a landing that is at least <paramref name="share"/> of its clip on ends now (a jump out of it). True if it did.</summary>
+        public bool LeaveRoll(float share)
+        {
+            if (Current != Move.Roll || !_landRoll || Share < _rollEnter + share) return false;
+            End(); _rollReadyAt = 0f; return true;
+        }
         /// <summary>How far through the move we are, 0 to 1 (0 when free or blocking).</summary>
         public float Share => Free || _length <= 0f ? 0f : Mathf.Clamp01(_time / _length);
         public PlayerMoveSettings Settings => settings;
@@ -132,7 +140,7 @@ namespace ShiftJam
         private void OnDodge()
         {
             if (FeelOn && _feel.rollCancelOn && RollCancel()) return;
-            if (TryRoll()) return;
+            if (TryRoll(KeepsSpeed)) return;
             if (Free && OnFoot && !_motor.Grounded && !HandsFull) _rollPressedAt = Time.time;
         }
 
@@ -240,7 +248,7 @@ namespace ShiftJam
                 // not turn a fast fall forward into a fast roll backwards.
                 float carried = Mathf.Max(0f, Vector3.Dot(travel, direction));
                 _rollFrom = Mathf.Clamp(carried, 0.5f * _rollSpeed, Mathf.Max(0.5f, settings.landRollMost) * _rollSpeed);
-                _rollTo = _rollFrom * Mathf.Clamp01(settings.landRollKeep);
+                _rollTo = _rollFrom * (KeepsSpeed ? 1f : Mathf.Clamp01(settings.landRollKeep));
             }
             return true;
         }

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3c76f21d6766c5498703fac937c13e9, type: 3}
+  m_Name: HorseSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.HorseSettings
+  trot: 9.5
+  gallop: 21
+  gathers: 15
+  slows: 22
+  turns: 230
+  turnsFast: 105
+  falls: 32
+  jumps: 2.9
+  early: 0.18
+  late: 0.12
+  walkClip: 1.1
+  trotClip: 5
+  gallopClip: 11.6
+  walksTo: 3
+  trotsTo: 12.5
+  treadsWalk:
+  - 0.15
+  - 0.42
+  - 0.65
+  - 0.92
+  treadsTrot:
+  - 0.05
+  - 0.55
+  treadsGallop:
+  - 0.02
+  - 0.17
+  - 0.58
+  - 0.67
+  clipOff: 0.33
+  clipTop: 0.5
+  clipDown: 0.64
+  hips: {x: 0, y: 0.34, z: -0.15}
+  grip: {x: 0, y: 0.02, z: 0}
+  handsApart: 0.1
+  leanSlow: 4
+  leanFast: 26
+  leanJump: 34
+  headUp: 0.75
+  standsUp: 0.1
+  viewAt: {x: 0, y: 2.2, z: 0}
+  viewLength: 5.2
+  viewHeight: 3.4
+  gallopView: 5
+  landShake: 0.12
+  bank: 9
+  slopes: 28
+  dust: {fileID: 198595972869621808, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  dustSize: 0.9
+  hooves:
+  - {fileID: 8300000, guid: ec57c3d4e9eda4146a1acc6609f667d7, type: 3}
+  - {fileID: 8300000, guid: 6a05f24d6c8d3014cb0108d4f5ed5fe5, type: 3}
+  - {fileID: 8300000, guid: edf642964006b474089ff93810889686, type: 3}
+  lands:
+  - {fileID: 8300000, guid: ce2421a3ded27e8499e390e4004e7a4c, type: 3}
+  jumpsOff:
+  - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+  - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+  hoovesLoud: 0.35
+  landsLoud: 0.5
+  jumpsLoud: 0.4
+  hoovesPitch: 1.5

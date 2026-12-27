@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73b63e06068cc444e8bd6305fba5a735, type: 3}
+  m_Name: Grind
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GrindSettings
+  on: 1
+  toy: 1
+  lifeSize: 0
+  catchWide: 0.8
+  catchWideHop: 1.5
+  catchAbove: 0.3
+  catchBelow: 0.5
+  again: 0.35
+  cruise: 13
+  sprint: 18
+  slowest: 6
+  fastest: 30
+  braked: 4
+  gathers: 9
+  loses: 2.5
+  slope: 20
+  jumpHeight: 2.4
+  sideways: 7
+  aims: 12
+  steer: 6
+  endLift: 4
+  stance: {fileID: -203655887218126122, guid: d7823375d40d55c4eaea35ae97acb60d, type: 3}
+  stanceSeconds: 0.14
+  lean: 20
+  bendLean: 0.7
+  bendMost: 34
+  sparks: {fileID: 876288096957355117, guid: 20339093db9987044bcc227f46d139e9, type: 3}
+  sparksSize: 0.5
+  sparksEvery: 0.09
+  rolls: {fileID: 8300000, guid: 45af982ffa569574f98e5094a41618f5, type: 3}
+  lands:
+  - {fileID: 8300000, guid: 74d5b017ae4ad044cb15d90fc5221ab6, type: 3}
+  - {fileID: 8300000, guid: 70e7bcdb2f32e9a4096dd443d447f11f, type: 3}
+  - {fileID: 8300000, guid: 8802acb6066fc9c45a176b1140809216, type: 3}
+  jumps:
+  - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
+  - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
+  rollsLoud: 0.4
+  landsLoud: 0.5
+  jumpsLoud: 0.45

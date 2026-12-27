@@ -82,6 +82,21 @@ namespace ShiftJam
         /// <summary>Asked on a Jump press in the air (past the coyote time) and on every press while gliding. True: the press
         /// opened or folded the glider and is no jump. The Glider sets it.</summary>
         public Func<bool> AirJump { get; set; }
+        /// <summary>D-0618: a move on the player asked first on a Jump press in the air past the coyote time (the wall run: a kick just after the
+        /// wall's end, or a press a moment before the wall that is kept for it). True: the press was its own and is no jump. Null = nobody.</summary>
+        public Func<bool> AirPress { get; set; }
+        /// <summary>D-0618: asked as a jump leaves the ground (a triple or a long jump). True: it has set the body off itself (Leap, Kick); false or
+        /// null: the plain jump.</summary>
+        public Func<bool> TakeOff { get; set; }
+        /// <summary>D-0618: a speed over the sprint's that the walk may hold, own units a second (0 = none). Whoever sets it wears it off.</summary>
+        public float Momentum { get; set; }
+        /// <summary>D-0618: for so long a Jump press in the air opens no plane and no parachute; it is kept for the landing instead.</summary>
+        public void KeepAirJump(float seconds) => _airJumpFrom = Mathf.Max(_airJumpFrom, Time.time + seconds);
+        /// <summary>D-0618: for so long the stick does not steer a fling back into a wall it has just left (<paramref name="normal"/>: out from it).</summary>
+        public void KeepOff(Vector3 normal, float seconds) { _offNormal = normal; _offTill = Time.time + seconds; }
+        /// <summary>D-0618: a Jump press, as if made now (a roll on its way out had the real one).</summary>
+        public void PressJump() => _jumpPressedTime = Time.time;
+        private float _airJumpFrom, _offTill; private Vector3 _offNormal;
         /// <summary>D-0350: asked first on a Jump press in the air (before the glider): true = the press kicked off a wall
         /// (WallKick) and is no jump and no glide.</summary>
         public Func<bool> WallJump { get; set; }
@@ -317,6 +332,14 @@ namespace ShiftJam
             Jumped?.Invoke();
         }
 
+        /// <summary>A jump off the ground, so many own units high, the sideways speed as it is. <paramref name="cuts"/>: letting Jump go early cuts it short.</summary>
+        public void Leap(float height, bool cuts)
+        {
+            _vertical = Mathf.Sqrt(2f * Gravity * Mathf.Max(0.01f, height * Scale));
+            _jumping = true; _jumpCut = !cuts;
+            Jumped?.Invoke();
+        }
+
         /// <summary>D-0582: a jump in the air, so many own units high. The fall there was is gone, the sideways speed stays as it is (a
         /// fling's stays its own); letting Jump go early cuts it short, as on the ground, and whatever listens for a jump hears it.</summary>
         public void AirHop(float height)
@@ -369,6 +392,8 @@ namespace ShiftJam
         {
             // On a line whose owner takes Jump (a rope lets go on it, D-0170): no jump is remembered and the glider is not asked.
             if (Pull.HasValue && PullOwnsJump) { _jumpPressedTime = -10f; return; }
+            // D-0618: a move of its own (the wall run) has the first word in the air.
+            if (PastCoyoteTime && !Pull.HasValue && Glide == null && !JumpLocked && AirPress != null && AirPress()) { _jumpPressedTime = -10f; return; }
             // D-0582: pushed against a step or a box the springs get over: over it, not off it.
             if (PastCoyoteTime && !Pull.HasValue && Glide == null && !JumpLocked && HopsOver != null && DoubleJump != null && HopsOver(Stick(input.Move)) && DoubleJump()) { _jumpPressedTime = -10f; return; }
             // D-0350: in the air beside a wall (not gliding, not on a line), the press kicks off it.
@@ -376,7 +401,7 @@ namespace ShiftJam
             // D-0582: the spring shoes' second jump, before the plane.
             if (PastCoyoteTime && !Pull.HasValue && Glide == null && !JumpLocked && DoubleJump != null && DoubleJump()) { _jumpPressedTime = -10f; return; }
             // In the air past the coyote time, or while gliding, the press may be the glider's (it opens or folds it): no jump then.
-            if ((PastCoyoteTime || Glide != null) && AirJump != null && AirJump()) { _jumpPressedTime = -10f; return; }
+            if ((PastCoyoteTime || Glide != null) && (Glide != null || Time.time >= _airJumpFrom) && AirJump != null && AirJump()) { _jumpPressedTime = -10f; return; }
             _jumpPressedTime = Time.time;
         }
 
@@ -447,6 +472,7 @@ namespace ShiftJam
                 // Flung off a line (D-0170): the speed it left with is kept. The stick bends the path but never makes it
                 // faster than it already is (or than a sprint), and the speed wears off slowly. With the stick locked
                 // (a hit) wish is zero, and the body flies on its arc.
+                if (Time.time < _offTill) { float into = Vector3.Dot(wish, _offNormal); if (into < 0f) wish -= _offNormal * into; }   // D-0618
                 float most = Mathf.Max(_planar.magnitude, settings.Sprint * scale);
                 _planar = Vector3.ClampMagnitude(_planar + wish * (_flingSteer * scale * dt), most) / (1f + _flingDrag * dt);
             }
@@ -454,7 +480,7 @@ namespace ShiftJam
             {
                 // Horizontal speed eases toward the target instead of snapping: that is the "weight".
                 bool sprint = input.Sprint && !SprintLocked && !SprintTired;
-                float topSpeed = Mathf.Min(sprint ? settings.Sprint : settings.Walk, SpeedCap) * SpeedShare * AimShare * (Time.time < _slowTill ? _slow : 1f) * scale;
+                float topSpeed = Mathf.Min(sprint ? Mathf.Max(settings.Sprint, Momentum) : settings.Walk, SpeedCap) * SpeedShare * AimShare * (Time.time < _slowTill ? _slow : 1f) * scale;
                 Sprinting = sprint && steering && Grounded && !Drive.HasValue && SpeedCap > settings.Walk;
                 float rate = (steering ? settings.acceleration : settings.deceleration) * scale;
                 if (!Grounded) rate *= settings.AirControl;
@@ -485,12 +511,9 @@ namespace ShiftJam
             if (JumpLocked) _jumpPressedTime = -10f;
             else if (mayJump && wantsJump)
             {
-                _vertical = Mathf.Sqrt(2f * gravity * settings.jumpHeight * scale);
                 _jumpPressedTime = -10f;
                 _lastGroundedTime = -10f;
-                _jumping = true;
-                _jumpCut = false;
-                Jumped?.Invoke();
+                if (TakeOff == null || !TakeOff()) Leap(settings.jumpHeight, true);
             }
 
             // Let go of Jump early and the rise is cut short: a tap hops, a hold clears the full height.

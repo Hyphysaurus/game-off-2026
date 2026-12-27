@@ -61,6 +61,9 @@ namespace ShiftJam
             _act = Act.Kick; _till = Time.time + _s.kickSeconds;
         }
 
+        /// <summary>A flip now, if the body is free (the third jump of three, D-0618).</summary>
+        public void FlipNow() => Flip(false);
+
         private void Flip(bool looks)
         {
             if (!_s.flips || !Free(PlayerAnimation.Flip) || (looks && Near(_s.flipRoom * Scale))) return;

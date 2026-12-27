@@ -26,6 +26,13 @@ namespace ShiftJam
         public bool Frozen { get; set; }
         /// <summary>True while crouched under something too low to stand up: a jump would need to stand first.</summary>
         public bool NoHeadroom { get; private set; }
+        /// <summary>D-0618: for so long after crouching at a run the speed is not taken yet (a long jump needs it). 0 = at once, as always.</summary>
+        public float SlowsAfter { get; set; }
+        /// <summary>When it last went down.</summary>
+        public float CrouchedAt { get; private set; } = float.NegativeInfinity;
+        /// <summary>D-0618: Crouch has done its work (a long jump): up again, and it counts anew once it has been let go.</summary>
+        public void SpendCrouch() => _spent = true;
+        private bool _spent;
         /// <summary>The standing capsule's height in world units: the "body height" every move is measured in.</summary>
         public float BodyHeight => _standHeight * transform.lossyScale.y;
         /// <summary>The capsule's height now as a share of standing (1 standing): the camera lowers its pivot by it.</summary>
@@ -55,11 +62,13 @@ namespace ShiftJam
             if (!_motor.enabled) { Set(false); NoHeadroom = false; return; }   // parked (driving, first person): standing
             if (!Frozen)
             {
-                bool want = input != null && input.CrouchHeld;
+                bool held = input != null && input.CrouchHeld;
+                if (!held) _spent = false;
+                bool want = held && !_spent;
                 if (want) Set(true);
                 else if (Crouched && StandFits()) Set(false);
             }
-            _motor.SpeedCap = Crouched ? settings.crouchSpeed : float.PositiveInfinity;
+            _motor.SpeedCap = Crouched && Time.time - CrouchedAt >= SlowsAfter ? settings.crouchSpeed : float.PositiveInfinity;
             // A jump from a crouch stands up first, so it needs room overhead. Without it, no jump.
             NoHeadroom = Crouched && !StandFits();
         }
@@ -69,6 +78,7 @@ namespace ShiftJam
         {
             if (crouched == Crouched || settings == null) return;
             Crouched = crouched;
+            if (crouched) CrouchedAt = Time.time;
             float height = _standHeight * (crouched ? settings.crouchHeight : 1f);
             _cc.height = height;
             _cc.center = new Vector3(_cc.center.x, _standCentre + height * 0.5f, _cc.center.z);

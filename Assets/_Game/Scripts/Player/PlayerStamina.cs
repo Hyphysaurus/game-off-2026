@@ -65,6 +65,14 @@ namespace ShiftJam
 
         private void OnPlayerReset(Respawn who) { if (who != null && who.gameObject == gameObject) Fill(); }
 
+        /// <summary>Something uses so much of it now (climbing, D-0619). 0: nothing, but it does not come back either.</summary>
+        public void Use(float amount)
+        {
+            if (!Mine || !_s.staminaOn) return;
+            Current = Mathf.Max(0f, Current - amount); _lastUse = Time.time;
+            if (Current <= 0f) Exhausted = true;
+        }
+
         /// <summary>Full again at once, not worn out (a fall reset, a comeback).</summary>
         public void Fill()
         {

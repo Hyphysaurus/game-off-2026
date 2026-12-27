@@ -1,0 +1,116 @@
+using UnityEngine;
+
+namespace ShiftJam
+{
+    /// <summary>
+    /// Jumps that feed on each other (D-0618, his "aim for mario odyssey like movement"). Triple jump: three jumps in rhythm while running, each higher,
+    /// the third with a flip. Long jump: Crouch, then Jump, at a sprint: low, far and fast. Kept speed: whatever lands faster than a sprint (a long jump,
+    /// a wall kick, a rail's end) keeps that for a moment, and a jump or a roll in that moment carries it on; otherwise it wears off to the sprint.
+    /// The motor asks before each jump off the ground (TakeOff) and lets the walk hold the extra speed (Momentum). Numbers: Resources/Acrobat.
+    /// </summary>
+    [DefaultExecutionOrder(-11)]   // after the stance (-20), before the moves (-10): a roll left here is over before they give the motor its orders
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
+    public sealed class Acrobat : MonoBehaviour
+    {
+        private const float Settle = 0.25f;   // seconds the body gets to reach a speed it has just been given
+        private const float Blink = 0.1f;     // off the ground for less than this (a step, a slope) is no landing
+
+        private AcrobatSettings _s; private PlayerMotor _motor; private PlayerInput _input; private PlayerMoves _moves; private PlayerStance _stance; private PlayerAntics _antics; private Shifter _shifter;
+        private PlayerBody _body; private PlayerAnimation _animation; private AudioSource _ear;
+        private float _landedAt = -10f, _setAt = -10f, _pressedAt = -10f, _air, _lean; private int _count; private bool _long;
+
+        /// <summary>Which jump of the three the last one was (0: none).</summary>
+        public int Count => _count;
+        private float Scale => Mathf.Max(1e-4f, _motor.Scale);
+        private float Own => _motor.PlanarVelocity.magnitude / Scale;
+        private bool May => _s != null && _motor.isActiveAndEnabled && GameMode.OnFoot && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
+        private Animator Body => _body != null && _body.Animator != null ? _body.Animator : _animation != null ? _animation.Animator : null;
+
+        private void Awake()
+        {
+            _s = AcrobatSettings.Load(); _motor = GetComponent<PlayerMotor>(); _input = GetComponent<PlayerInput>();
+            TryGetComponent(out _moves); TryGetComponent(out _stance); TryGetComponent(out _antics); TryGetComponent(out _shifter); TryGetComponent(out _body); TryGetComponent(out _animation);
+        }
+
+        private void OnEnable() { _motor.TakeOff = OnTakeOff; _motor.Landed += OnLanded; _motor.Warped += OnWarped; _motor.Knocked += OnKnocked; _input.Jump += OnJump; }
+        private void OnDisable() { if (_motor.TakeOff == (System.Func<bool>)OnTakeOff) _motor.TakeOff = null; _motor.Landed -= OnLanded; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; _input.Jump -= OnJump; Forget(); }
+        private void OnJump() { if (_moves != null && _moves.Rolling) _pressedAt = Time.time; }
+        private void OnWarped(Vector3 at, Quaternion turn) => Forget();
+        private void OnKnocked(Vector3 way) => Forget();
+
+        /// <summary>Nothing kept, nothing counted: the walk is its plain self.</summary>
+        private void Forget() { _motor.Momentum = 0f; _count = 0; _long = false; if (_moves != null) _moves.KeepsSpeed = false; if (_stance != null) _stance.SlowsAfter = 0f; }
+
+        private void Update()
+        {
+            float dt = Time.deltaTime; if (dt <= 0f) return;
+            if (!May) { Forget(); return; }
+            float own = Own, sprint = _motor.SprintSpeed; bool rolls = _moves != null && _moves.Rolling;
+            if (_moves != null) _moves.KeepsSpeed = own > sprint + 0.3f || _motor.Momentum > 0f;   // said before the landing: the roll out of it asks at once
+            if (_stance != null) _stance.SlowsAfter = _s.longJump && own >= _s.longFrom || _stance.Crouched && _stance.SlowsAfter > 0f ? _s.longWindow : 0f;
+            if (_motor.Grounded) _air = 0f; else _air += dt;
+            if (!_motor.Grounded && (_motor.Pull.HasValue || _motor.Glide != null)) { _count = 0; _long = false; }   // a line, a wall or the plane: the count starts again
+            if (rolls && Time.time - _pressedAt <= 0.3f && _moves.LeaveRoll(_s.leavesRoll)) { _pressedAt = -10f; _motor.PressJump(); rolls = false; }
+            Wear(own, sprint, rolls, dt);
+        }
+
+        private void Wear(float own, float sprint, bool rolls, float dt)
+        {
+            float has = _motor.Momentum; if (has <= 0f) return;
+            if (rolls) { _setAt = Time.time; _landedAt += dt; return; }   // a roll has its own speed; what was kept waits for its end
+            if (Time.time - _setAt > Settle) has = Mathf.Min(has, own + 0.5f);   // turned about, ran into something, let the stick go: it is gone
+            if (_motor.Grounded && Time.time - _landedAt > _s.holds) has -= _s.wears * dt;
+            _motor.Momentum = has > sprint ? has : 0f;
+        }
+
+        private void OnLanded(float speed)
+        {
+            _long = false; if (!May || _air < Blink) return;
+            _landedAt = Time.time; float own = Own; if (own > _motor.SprintSpeed) Keep(Mathf.Max(_motor.Momentum, own));
+        }
+
+        private void Keep(float own) { _motor.Momentum = Mathf.Min(_s.fastest, own); _setAt = Time.time; }
+
+        // ---------- the jumps ----------
+
+        /// <summary>The motor asks as a jump leaves the ground. True: this one is ours.</summary>
+        private bool OnTakeOff()
+        {
+            if (!May || _motor.InFlat || _moves != null && _moves.HandsFull) { _count = 0; return false; }
+            float own = Own; if (Long(own)) return true;
+            bool goesOn = _s.triple && own >= _s.leastSpeed && _input.Move.sqrMagnitude > 0.1f && _count > 0 && _count < 3 && Time.time - _landedAt <= _s.rhythm;
+            _count = goesOn ? _count + 1 : 1; if (_count == 1) return false;
+            bool third = _count == 3; if (own > _motor.WalkSpeed + 0.5f) Keep(Mathf.Max(own, _motor.Momentum) + _s.gains);
+            _motor.Leap(third ? _s.third : _s.second, !(third && _s.thirdFull));
+            if (third) { if (_antics != null) _antics.FlipNow(); Shows(_s.view); } else Shows(0f);
+            Playtest.PlayLog.Tell($"jump: {(third ? "third" : "second")} in a row at {own:F0}"); return true;
+        }
+
+        private bool Long(float own)
+        {
+            if (!_s.longJump || _stance == null || !_stance.Crouched || own < _s.longFrom || Time.time - _stance.CrouchedAt > _s.longWindow) return false;
+            float s = Scale; Vector3 way = _motor.Stick(_input.Move); if (way.sqrMagnitude < 0.05f) way = _motor.PlanarVelocity; way.y = 0f;
+            _motor.Kick(way.normalized * (Mathf.Min(_s.fastest, Mathf.Max(own, _s.longSpeed)) * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.longHeight * s), _s.steer * s, _s.drag);
+            _stance.SpendCrouch(); _count = 0; _long = true; Shows(_s.view);
+            Playtest.PlayLog.Tell($"jump: long, from {own:F0}"); return true;
+        }
+
+        // ---------- what is seen and heard ----------
+
+        private void Shows(float view)
+        {
+            _motor.KeepAirJump(_s.planeWaits); MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale);
+            if (view > 0f) { ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null) rig.PunchFov(view, 0.35f); }
+            AudioClip c = _s.jumps.Length > 0 ? _s.jumps[Random.Range(0, _s.jumps.Length)] : null; if (c == null) return;
+            if (_ear == null) { _ear = gameObject.AddComponent<AudioSource>(); _ear.playOnAwake = false; _ear.spatialBlend = 0f; }
+            _ear.pitch = Random.Range(0.94f, 1.08f); _ear.PlayOneShot(c, _s.loud);
+        }
+
+        private void LateUpdate()
+        {
+            if (_s == null) return; bool lies = _long && !_motor.Grounded && !_motor.Pull.HasValue; _lean = Mathf.MoveTowards(_lean, lies ? 1f : 0f, Time.deltaTime / _s.leanSeconds); if (_lean <= 0f) return;
+            BodyLean.Tip(Body, transform.position, transform.forward, _s.longLean * _lean * _lean * (3f - 2f * _lean), Vector3.zero);
+        }
+    }
+}

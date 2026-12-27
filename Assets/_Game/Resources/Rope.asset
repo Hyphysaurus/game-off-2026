@@ -48,5 +48,22 @@ MonoBehaviour:
   gripRadius: 0.25
   restSpeed: 0.05
   restSeconds: 1.5
+  bodyFollow: 0.85
+  bodyStiffness: 55
+  bodyDamping: 7
+  bodyMostLean: 60
+  legTrail: 0.12
+  legPump: 35
+  kneePump: 55
+  legMost: 50
+  legDangle: 6
+  grabKick: 40
+  climbHandsRate: 2.4
+  climbKnee: 40
+  ladderClip: {fileID: 7400000, guid: b7593d029a1e64d4b82c370f634d11b5, type: 2}
+  ladderRound: 0.7
+  ladderReach: 0.45
+  ladderHipsOut: 0.34
+  ladderFade: 0.15
   keysTitle: On a rope
   keysHint: <b>Move</b> swing  <b>Shift</b> climb  <b>C</b> slide  <b>Space</b> drop

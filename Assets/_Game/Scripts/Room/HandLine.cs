@@ -55,6 +55,11 @@ namespace ShiftJam
         public float Length { get { if (_length <= 0f) Measure(); return _length; } }
         public float End => Mathf.Max(0.1f, Length - (IsZip ? shortBy : 0f));
         public bool Held => _rider != null;
+        /// <summary>Ladder: the part that goes up, before it bends in over the edge (world units).</summary>
+        public float Rise => way.Length < 2 ? 0f : Vector3.Distance(World(0), World(1));
+        private Vector3[] _rungs;
+        /// <summary>Ladder: the middles of its rungs, from the lowest up (its own pieces called a rung).</summary>
+        public Vector3[] Rungs => _rungs ??= LadderPose.Rungs(transform);
 
         private void Measure() { _length = 0f; for (int i = 1; i < way.Length; i++) _length += Vector3.Distance(World(i - 1), World(i)); }
         private Vector3 World(int i) => transform.TransformPoint(way[i]);

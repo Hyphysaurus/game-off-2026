@@ -25,7 +25,7 @@ namespace ShiftJam
         private IHangs _rider;             // what holds the body now, or held it last
         private RopeRider _ropes;
         private Grapple _hook;             // D-0572: the grappling hook's line
-        private LineRider _line;           // D-0581: a zipline or a rope ladder
+        private LineRider _line;           // D-0581: a zipline (a ladder with rungs poses itself, D-0620)
         private PlayerBody _body;
         private Glider _glider;
         private RopeSettings _s;
@@ -62,7 +62,7 @@ namespace ShiftJam
         {
             if (_hook == null) TryGetComponent(out _hook);   // the Shifter adds it in its Awake
             if (_line == null) TryGetComponent(out _line);   // put on by the first line that is taken
-            if (_rider == null || !_rider.Riding) _rider = _hook != null && _hook.Riding ? _hook : _line != null && _line.Riding ? _line : (IHangs)_ropes;
+            if (_rider == null || !_rider.Riding) _rider = _hook != null && _hook.Riding ? _hook : _line != null && _line.Riding && !_line.OnRungs ? _line : (IHangs)_ropes;
             if (_rider == null || !_rider.isActiveAndEnabled) { Release(); return; }
             float dt = Time.deltaTime;
             if (dt <= 0f) return;

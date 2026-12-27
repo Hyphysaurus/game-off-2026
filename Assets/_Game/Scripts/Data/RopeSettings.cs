@@ -129,6 +129,18 @@ namespace ShiftJam
         [Min(0f), Tooltip("Degrees each knee lifts in turn while climbing.")]
         public float climbKnee = 40f;
 
+        [Header("On a ladder (D-0620)")]
+        [Tooltip("The climb, on the spot (the wall climb's clip). It runs by how far up the body is. None: the rope's hanging pose, as before.")]
+        public AnimationClip ladderClip;
+        [Min(0.1f), Tooltip("One round of the clip (each hand and foot once) goes up at least this far, own units, rounded up to whole rungs. More = longer, calmer steps.")]
+        public float ladderRound = 0.7f;
+        [Min(0.1f), Tooltip("How far a hand or foot stays behind on its rung before it moves up, own units.")]
+        public float ladderReach = 0.45f;
+        [Min(0f), Tooltip("The hips this far from the rungs, own units.")]
+        public float ladderHipsOut = 0.34f;
+        [Min(0.01f), Tooltip("Seconds the body takes into the climb and out of it.")]
+        public float ladderFade = 0.15f;
+
         [Header("Words (his to change)")]
         [Tooltip("Title of the tip shown the first time.")]
         public string keysTitle = "On a rope";

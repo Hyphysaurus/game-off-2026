@@ -48,6 +48,12 @@ namespace ShiftJam
         [Tooltip("The shoulders turn so far with each reach, degrees.")] [Range(0f, 70f)] public float twist = 38f;
         [Tooltip("The hands, beside the middle; the wrist under the bar.")] [Min(0f)] public float handsApart = 0.17f, wristUnder = 0.1f;
         [Tooltip("On the way the legs are drawn up so far, degrees: thighs, knees.")] [Range(0f, 90f)] public float thighs = 26f, knees = 48f;
+        [Tooltip("With each reach one leg is drawn up so much more than the other.")] [Range(0f, 1f)] public float legsApart = 0.55f;
+        [Tooltip("Hanging still, a thigh is this far forward, degrees: soft knees.")] [Range(1f, 30f)] public float loose = 9f;
+        [Tooltip("The feet are left behind by so many seconds of his speed.")] [Range(0f, 0.1f)] public float legsTrail = 0.028f;
+        [Tooltip("How fast the legs swing after him, and how soon that dies down (1: they never swing past).")] [Range(2f, 30f)] public float legsSwing = 11f;
+        [Range(0.1f, 1.5f)] public float legsSettle = 0.45f;
+        [Tooltip("The toes: 0 points straight down along the shin, 90 square to it. A foot flat on the ground is at about 60.")] [Range(0f, 90f)] public float toes = 36f;
         [Tooltip("The view looks from about this far up (degrees; below 0: from under him), so that the bars do not lie across him. 70: the view is left alone.")] [Range(-25f, 70f)] public float viewPitch = -8f;
         [Tooltip("The bar a throw on time would reach lights up, and swells while a Jump is on time.")] public Material aim;
 

@@ -853,7 +853,8 @@ namespace ShiftJam
 
         /// <summary>What the cutaway takes in the scene as it stands, into <paramref name="into"/> (emptied first): the
         /// renderers given by hand (Always Cut), and every renderer that stands wholly on the camera's side of the
-        /// lane, past Cut From and short of where the rail camera stands, across the stretch the camera can see.
+        /// lane, past Cut From and short of where the rail camera stands, across the stretch the camera can see; and a
+        /// shell round the whole house (FlatShell), though its large pieces reach past both sides of the lane.
         /// Particles, trails and lines are left alone. The game finds this once, the first time anyone walks in (it
         /// reads every renderer in the scene: a few milliseconds, once); it also works in the editor, out of Play, so
         /// the list can be looked at before anyone plays.</summary>
@@ -867,7 +868,7 @@ namespace ShiftJam
             foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
             {
                 if (r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer) continue;
-                if (!InTheWay(r.bounds, out float near) || near < cutFrom || near > distance) continue;   // the cheap test first: it throws out nearly everything
+                if (!InTheWay(r.bounds, out float near) || near > distance || near < cutFrom && r.GetComponentInParent<FlatShell>() == null) continue;   // the cheap test first: it throws out nearly everything
                 if (Spared(r) || !_seen.Add(r)) continue;
                 into.Add(r);
             }
@@ -887,7 +888,7 @@ namespace ShiftJam
             {
                 if (r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer) continue;
                 if (!InTheWay(r.bounds, out float near) || near > distance) continue;
-                if (near >= cutFrom && !Spared(r)) continue;   // that one is cut
+                if ((near >= cutFrom || r.GetComponentInParent<FlatShell>() != null) && !Spared(r)) continue;   // that one is cut
                 if (r.GetComponentInParent<PlayerMotor>() != null) continue;
                 into.Add(r);
             }

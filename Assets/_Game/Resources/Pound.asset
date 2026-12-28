@@ -33,6 +33,9 @@ MonoBehaviour:
   high: 4.6
   window: 0.4
   early: 0.25
+  crouches: 1
+  cue: {fileID: 198384904059209034, guid: 7182aac72a1e35741b71d70e58ffea37, type: 3}
+  cueSize: 1
   dive: 1
   late: 0.06
   diveSpeed: 15

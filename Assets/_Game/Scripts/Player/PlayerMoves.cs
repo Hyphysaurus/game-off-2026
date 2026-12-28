@@ -68,6 +68,23 @@ namespace ShiftJam
         /// <summary>D-0630: what the next landing is, said by the move that comes down: true, it rolls out (a dive), unless a Jump is waiting; false, it does not (a ground
         /// pound). Null, nobody says: as always. Used up by that landing.</summary>
         internal bool? NextLanding { get; set; }
+        /// <summary>D-0631: asked first on a Roll press with the body free, by where the feet are (the rolling ball, the spin). True: the press was theirs. Null = nobody: the dodge.</summary>
+        internal Func<bool> GroundRoll { get; set; }
+        internal Func<bool> AirRoll { get; set; }
+        private bool _ball; private Vector3 _ballGoes; private float _ballPress;
+        /// <summary>D-0631: the roll under way is a ball: BallRoll says where it goes and when it is over.</summary>
+        internal bool Balling => _ball && Current == Move.Roll;
+        /// <summary>How far through this turn of the ball, 0 to 1.</summary>
+        internal float BallShare => !Balling ? 0f : Mathf.InverseLerp(settings.landRollEnter, settings.landRollExit, Share);
+        /// <summary>One turn of the ball, so many seconds long: the clip from the dive to where it would stand up, so one runs into the next. False if he may not.</summary>
+        internal bool TurnBall(float seconds)
+        {
+            var profile = _body != null ? _body.Profile : null; if (profile == null || !(Balling ? OnFoot : MayStart)) return false; float from = settings.landRollEnter, to = settings.landRollExit;
+            Begin(Move.Roll, PlayerAnimation.Roll, profile.roll, profile.roll * Mathf.Max(0.1f, to - from) / Mathf.Max(0.05f, seconds), from); _ball = true; return true;
+        }
+        /// <summary>Where the ball goes this frame (world units a second), and how hard it is held to the ground (own units a second).</summary>
+        internal void RollBall(Vector3 goes, float press) { _ballGoes = goes; _ballPress = press; }
+        internal void EndBall() { if (Balling) { End(); _rollReadyAt = 0f; } }
         /// <summary>D-0618: a roll out of a landing that is at least <paramref name="share"/> of its clip on ends now (a jump out of it). True if it did.</summary>
         public bool LeaveRoll(float share)
         {
@@ -143,6 +160,7 @@ namespace ShiftJam
         private void OnDodge()
         {
             if (FeelOn && _feel.rollCancelOn && RollCancel()) return;
+            if (Free && OnFoot && !HandsFull && (_motor.Grounded ? GroundRoll : AirRoll)?.Invoke() == true) return;   // D-0631
             if (TryRoll(KeepsSpeed)) return;
             if (Free && OnFoot && !_motor.Grounded && !HandsFull) _rollPressedAt = Time.time;
         }
@@ -337,7 +355,7 @@ namespace ShiftJam
             _length = clipSeconds / Mathf.Max(0.01f, playback);
             _time = Mathf.Clamp01(from) * _length;
             _landed = false;
-            _landRoll = false;
+            _landRoll = false; _ball = false;
             if (_animation != null) _animation.Play(state, playback, _time);
         }
 
@@ -352,7 +370,7 @@ namespace ShiftJam
             }
             Current = Move.Free;
             _time = _length = 0f;
-            _landRoll = false;
+            _landRoll = _ball = false;
             if (_animation != null) _animation.Resume();
         }
 
@@ -405,6 +423,7 @@ namespace ShiftJam
                     break;
                 case Move.Roll:
                     _time += dt;
+                    if (_ball) break;   // D-0631: BallRoll ends it
                     // A landing roll with the stick still pushed hands back to the run before the clip has stood all the way up.
                     // A pad or a knock that throws a landing roll into the air ends it: its slide ignores the stick and locks the jump.
                     if (_time >= _length
@@ -490,7 +509,8 @@ namespace ShiftJam
             // The body faces the aim while aim is held and while the arm is still up after a shot (the test room's rule).
             bool facing = aiming || (free && _holder != null && _holder.Aiming && _motor.View != null);
             _motor.FaceYaw = facing ? _motor.View.eulerAngles.y : (float?)null;
-            _motor.Drive = Current == Move.Roll ? _rollDirection * RollSpeed : (Vector3?)null;
+            _motor.Drive = Balling ? _ballGoes : Current == Move.Roll ? _rollDirection * RollSpeed : (Vector3?)null;
+            _motor.Presses = Balling ? _ballPress : 0f;
             if (_stance != null) _stance.Frozen = !free;   // a move keeps whichever capsule the player has
             if (_holder != null) _holder.Locked = !free;   // weapons only fire in normal control
             if (!free && _animation != null) _animation.Busy();

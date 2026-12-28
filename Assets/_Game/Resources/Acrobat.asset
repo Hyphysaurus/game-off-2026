@@ -29,6 +29,19 @@ MonoBehaviour:
   longSpeed: 17
   steer: 8
   drag: 0.05
+  backflip: 1
+  backMost: 3
+  backHigh: 4
+  backSpeed: 3.2
+  sideFlip: 1
+  sideFrom: 7
+  sideAngle: 115
+  sideWindow: 0.45
+  sideHigh: 3.8
+  sideSpeed: 8
+  flipSeconds: 0.62
+  skid: {fileID: 8300000, guid: a5190bbe75944374281e68820d784429, type: 3}
+  skidLoud: 0.35
   fastest: 17
   holds: 0.35
   wears: 6

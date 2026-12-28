@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4d429334a0117740b40ed8cb79334a2, type: 3}
+  m_Name: Ball
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.BallSettings
+  on: 1
+  toy: 1
+  lifeSize: 0
+  leastSpeed: 6
+  seconds: 0.5
+  starts: 13
+  rhythm: 0.55
+  gains: 1.3
+  most: 17
+  turns: 150
+  stopsAt: 130
+  pull: 1.3
+  mostDown: 22
+  wears: 2
+  rollsOn: 6
+  jumpHigh: 1.9
+  steer: 8
+  drag: 0.05
+  planeWaits: 0.6
+  dust: {fileID: 198595972869621808, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  dustSize: 0.9
+  rolls:
+  - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+  - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+  loud: 0.45
+  view: 3
+  title: Rolling
+  hint: Press it again near the end of each roll to keep going. Jump leaps out of
+    it.

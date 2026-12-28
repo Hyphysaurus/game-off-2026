@@ -6,7 +6,7 @@ namespace ShiftJam
     /// Jumps that feed on each other (D-0618, his "aim for mario odyssey like movement"). Triple jump: three jumps in rhythm while running, each higher,
     /// the third with a flip. Long jump: Crouch, then Jump, at a sprint: low, far and fast. Kept speed: whatever lands faster than a sprint (a long jump,
     /// a wall kick, a rail's end) keeps that for a moment, and a jump or a roll in that moment carries it on; otherwise it wears off to the sprint.
-    /// The motor asks before each jump off the ground (TakeOff) and lets the walk hold the extra speed (Momentum). Numbers: Resources/Acrobat.
+    /// D-0631: a backflip (Crouch held, standing, then Jump) and a side flip (running, turn right round, then Jump). The motor asks before each jump off the ground (TakeOff) and lets the walk hold the extra speed (Momentum). Numbers: Resources/Acrobat.
     /// </summary>
     [DefaultExecutionOrder(-11)]   // after the stance (-20), before the moves (-10): a roll left here is over before they give the motor its orders
     [DisallowMultipleComponent]
@@ -19,6 +19,7 @@ namespace ShiftJam
         private AcrobatSettings _s; private PlayerMotor _motor; private PlayerInput _input; private PlayerMoves _moves; private PlayerStance _stance; private PlayerAntics _antics; private Shifter _shifter;
         private PlayerBody _body; private PlayerAnimation _animation; private AudioSource _ear;
         private float _landedAt = -10f, _setAt = -10f, _pressedAt = -10f, _air, _lean; private int _count; private bool _long;
+        private float _turnedAt = -10f, _ranAt = -10f, _flip = 1f; private Vector3 _turnTo, _ran, _flipWay; private WeaponHolder _holder;
 
         /// <summary>Which jump of the three the last one was (0: none).</summary>
         public int Count => _count;
@@ -30,13 +31,15 @@ namespace ShiftJam
         private void Awake()
         {
             _s = AcrobatSettings.Load(); _motor = GetComponent<PlayerMotor>(); _input = GetComponent<PlayerInput>();
-            TryGetComponent(out _moves); TryGetComponent(out _stance); TryGetComponent(out _antics); TryGetComponent(out _shifter); TryGetComponent(out _body); TryGetComponent(out _animation);
+            TryGetComponent(out _moves); TryGetComponent(out _stance); TryGetComponent(out _antics); TryGetComponent(out _shifter); TryGetComponent(out _body); TryGetComponent(out _animation); TryGetComponent(out _holder);
         }
 
         private void OnEnable() { _motor.TakeOff = OnTakeOff; _motor.Landed += OnLanded; _motor.Warped += OnWarped; _motor.Knocked += OnKnocked; _input.Jump += OnJump; }
         private void OnDisable() { if (_motor.TakeOff == (System.Func<bool>)OnTakeOff) _motor.TakeOff = null; _motor.Landed -= OnLanded; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; _input.Jump -= OnJump; Forget(); }
         private void OnJump() { if (_moves != null && _moves.Rolling) _pressedAt = Time.time; }
-        private void OnWarped(Vector3 at, Quaternion turn) => Forget();
+        private void OnWarped(Vector3 at, Quaternion turn) { Forget(); _flip = 1f; _turnedAt = _ranAt = -10f; }
+        /// <summary>The body stands up out of a long jump's lean (a spin has it now, D-0631).</summary>
+        internal void Upright() => _long = false;
         private void OnKnocked(Vector3 way) => Forget();
 
         /// <summary>Nothing kept, nothing counted: the walk is its plain self.</summary>
@@ -52,6 +55,7 @@ namespace ShiftJam
             if (_motor.Grounded) _air = 0f; else _air += dt;
             if (!_motor.Grounded && (_motor.Pull.HasValue || _motor.Glide != null)) { _count = 0; _long = false; }   // a line, a wall or the plane: the count starts again
             if (rolls && Time.time - _pressedAt <= 0.3f && _moves.LeaveRoll(_s.leavesRoll)) { _pressedAt = -10f; _motor.PressJump(); rolls = false; }
+            if (_s.sideFlip && _motor.Grounded && !rolls) Turns(own);
             Wear(own, sprint, rolls, dt);
         }
 
@@ -78,7 +82,7 @@ namespace ShiftJam
         private bool OnTakeOff()
         {
             if (!May || _motor.InFlat || _moves != null && _moves.HandsFull) { _count = 0; return false; }
-            float own = Own; if (Long(own)) return true;
+            float own = Own; if (Back(own) || Side() || Long(own)) return true;
             bool goesOn = _s.triple && own >= _s.leastSpeed && _input.Move.sqrMagnitude > 0.1f && _count > 0 && _count < 3 && Time.time - _landedAt <= _s.rhythm;
             _count = goesOn ? _count + 1 : 1; if (_count == 1) return false;
             bool third = _count == 3; if (own > _motor.WalkSpeed + 0.5f) Keep(Mathf.Max(own, _motor.Momentum) + _s.gains);
@@ -96,20 +100,53 @@ namespace ShiftJam
             Playtest.PlayLog.Tell($"jump: long, from {own:F0}"); return true;
         }
 
+        // ---------- the flips (D-0631) ----------
+
+        /// <summary>Running, and the stick has just gone right round: he skids, and for a moment Jump is the side flip.</summary>
+        private void Turns(float own)
+        {
+            Vector3 wish = _motor.Stick(_input.Move); wish.y = 0f; bool asks = wish.sqrMagnitude >= 0.2f;
+            if (own >= _s.sideFrom && (!asks || Vector3.Angle(wish, _motor.PlanarVelocity) < 90f)) { _ran = _motor.PlanarVelocity; _ranAt = Time.time; }   // kept a moment: between two keys the stick is let go, and he brakes hard
+            if (!asks || Time.time - _ranAt > 0.2f || Vector3.Angle(wish, _ran) < _s.sideAngle) return;
+            _ranAt = -10f; _turnedAt = Time.time; _turnTo = wish.normalized; MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale); if (_s.skid != null) { Ear.pitch = Random.Range(0.95f, 1.1f); Ear.PlayOneShot(_s.skid, _s.skidLoud); }
+        }
+
+        private bool Side()
+        {
+            if (!_s.sideFlip || Time.time - _turnedAt > _s.sideWindow) return false; Vector3 way = _motor.Stick(_input.Move); way.y = 0f; if (way.sqrMagnitude < 0.05f || Vector3.Angle(way, _turnTo) > 60f) return false; way.Normalize();
+            _turnedAt = -10f; if (!_motor.ViewYaw.HasValue && !_motor.FaceYaw.HasValue) transform.rotation = Quaternion.LookRotation(way, Vector3.up);
+            Flips(way * _s.sideSpeed, _s.sideHigh, Vector3.Cross(Vector3.up, way)); Playtest.PlayLog.Tell("jump: side flip"); return true;
+        }
+
+        private bool Back(float own)
+        {
+            if (!_s.backflip || _stance == null || !_stance.Crouched || own > _s.backMost) return false; Vector3 back = -transform.forward; back.y = 0f; back.Normalize();
+            _stance.SpendCrouch(); Flips(back * _s.backSpeed, _s.backHigh, back); Playtest.PlayLog.Tell("jump: backflip"); return true;
+        }
+
+        private void Flips(Vector3 goes, float high, Vector3 over) { float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view); }
+
         // ---------- what is seen and heard ----------
+
+        private AudioSource Ear { get { if (_ear == null) { _ear = gameObject.AddComponent<AudioSource>(); _ear.playOnAwake = false; _ear.spatialBlend = 0f; } return _ear; } }
 
         private void Shows(float view)
         {
             _motor.KeepAirJump(_s.planeWaits); MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale);
             if (view > 0f) { ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null) rig.PunchFov(view, 0.35f); }
             AudioClip c = _s.jumps.Length > 0 ? _s.jumps[Random.Range(0, _s.jumps.Length)] : null; if (c == null) return;
-            if (_ear == null) { _ear = gameObject.AddComponent<AudioSource>(); _ear.playOnAwake = false; _ear.spatialBlend = 0f; }
-            _ear.pitch = Random.Range(0.94f, 1.08f); _ear.PlayOneShot(c, _s.loud);
+            Ear.pitch = Random.Range(0.94f, 1.08f); Ear.PlayOneShot(c, _s.loud);
         }
 
         private void LateUpdate()
         {
-            if (_s == null) return; bool lies = _long && !_motor.Grounded && !_motor.Pull.HasValue; _lean = Mathf.MoveTowards(_lean, lies ? 1f : 0f, Time.deltaTime / _s.leanSeconds); if (_lean <= 0f) return;
+            if (_s == null) return;
+            if (_flip < 1f)
+            {
+                _flip = Mathf.Min(1f, _flip + Time.deltaTime / _s.flipSeconds * (_motor.Pull.HasValue || _motor.Glide != null || _motor.Grounded && _flip > 0.2f ? 3f : 1f));   // caught by something: quickly round and upright
+                if (_flip < 1f) FlipPose.Turns(Body, transform.position, _flipWay, 360f * _flip * _flip * (3f - 2f * _flip), _stance != null ? _stance.BodyHeight : 1.8f * Scale, Mathf.Sin(_flip * Mathf.PI), _holder == null || !_holder.Armed);
+            }
+            bool lies = _long && !_motor.Grounded && !_motor.Pull.HasValue; _lean = Mathf.MoveTowards(_lean, lies ? 1f : 0f, Time.deltaTime / _s.leanSeconds); if (_lean <= 0f) return;
             BodyLean.Tip(Body, transform.position, transform.forward, _s.longLean * _lean * _lean * (3f - 2f * _lean), Vector3.zero);
         }
     }

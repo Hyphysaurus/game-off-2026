@@ -3,6 +3,23 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 21:56 — Flips, a rolling ball, a spin, and wall runs on marked walls only (D-0631)
+
+**To see it:** Shift Jam > Device Lab > Open, Play. The lab was built again with it on 27 Dec, 21:51. The new course is to the right of the start.
+
+- **Backflip:** stand still, hold C, Jump. 4 high, a little backwards.
+- **Side flip:** run, turn right round, Jump within 0.45 s. 3.8 high, off the new way. Turning round at a run now skids (sound and dust).
+- **Rolling:** Roll at a run no longer brakes him. Roll again near the end of each one keeps going, a little faster (13 up to 17). Down a slope it rolls by itself and gathers speed, up to 22. Jump leaps out of it with all the speed. The stick pulled back ends it. From a stand Roll is the plain dodge, as before.
+- **Spin:** Roll in the air, once per trip through the air. Stops the fall for a moment and lifts 0.3, keeps 85% of the speed. A press just above the ground is still the roll out of the landing.
+- **The fall rule stays:** a spin saves nobody from a deadly drop.
+- **Wall runs only on marked walls** (his "considering bespoke wall running sections only but unsure", on trial): the blue-green ones in the lab. One tick to go back: `onlyMarked` in `Resources/WallRun`. Off, a dive still is not cut short by a plain wall. The main game has no marked walls yet: for wall runs there with Try The Moves, untick it, or put `RunWall` on a wall.
+- **Ground pound:** he stays down on bent knees and a yellow ring bursts at his feet for as long as the high jump counts. The step is 4.3 (was 4.1), so a backflip cannot replace the pound; the blocks to break stand beside the sign.
+- **The course:** a hill to roll down with a gap of 13.4 at its foot, a gap of 10.2 for the spin, a small stand with a tower 3.4 above it for the backflip, a step of 3.3 for the side flip.
+- **Files:** `Player/{BallRoll,BallMotion,AirSpin,FlipPose}`, `Data/{BallSettings,SpinSettings}` (each with an off switch), `Room/RunWall`; the flips are in `Player/Acrobat` and `Resources/Acrobat`; `PlayerMotor.Whirl / Presses`, `PlayerMoves.GroundRoll / AirRoll / TurnBall`.
+- Checked: compiles outside and in the editor. Sums at 30, 60 and 144 pictures a second: backflip 3.8 to 4.0, with a spin 4.25 at most, pound jump 4.35 to 4.55; spin gap 10.2: sprint jump 8.8, with a spin up to 12; hill gap 13.4: off the hill 16, off the flat 13.0 at most; over 1,400 drops each with a spin somewhere in them, none saved and none broken by it. In the editor: 0 missing scripts, 16 marked walls, every stand at its height and free above, gaps open, stills of the poses. Not run in Play by Claude.
+- Seen while reading it through: the side flip hardly came off on a keyboard, because he brakes between letting one key go and pressing the other. The run is now remembered for 0.2 s.
+- All words are placeholders.
+
 ## 27 Dec 2026, 21:12 — Ground pound and dive in the Device Lab (D-0630)
 
 **To see it:** Shift Jam > Device Lab > Open, Play. The lab was built again with it on 27 Dec, 21:26.

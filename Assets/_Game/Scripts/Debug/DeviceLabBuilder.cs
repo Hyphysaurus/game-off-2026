@@ -50,7 +50,7 @@ namespace ShiftJam
                 foreach (GameObject g in lab.GetRootGameObjects()) if (g.name == "Raceway" || g.name == "Hub_DoorHome" || g.name == "Lab") Object.DestroyImmediate(g);
                 _root = new GameObject("Lab").transform; PlayerMotor player = lab.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerMotor>(true)).First(m => m != null);
                 player.transform.SetPositionAndRotation(new Vector3(0f, 0.1f, -88f), Quaternion.identity); PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
-                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Pack(); Lattice(); Drums(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
+                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Pack(); Lattice(); Drums(); Flips(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
             }
             finally { if (was.IsValid() && was.isLoaded) SceneManager.SetActiveScene(was); if (own && SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(lab, true); _root = null; }
             return _log.ToString();
@@ -66,6 +66,10 @@ namespace ShiftJam
         {
             string path = Res + name + ".asset"; if (AssetDatabase.LoadAssetAtPath<T>(path) != null) return; T s = ScriptableObject.CreateInstance<T>(); fill(s); AssetDatabase.CreateAsset(s, path); _log.Append("new ").Append(name).Append("; ");
         }
+
+        /// <summary>Something a later version needs, put into settings that are there already; nothing else in them is touched.</summary>
+        private static void Adds<T>(string name, System.Predicate<T> lacks, System.Action<T> fill) where T : ScriptableObject { T s = Load<T>(Res + name + ".asset"); if (s == null || !lacks(s)) return; fill(s); EditorUtility.SetDirty(s); _log.Append("added to ").Append(name).Append("; "); }
+        private const string CuePath = "Assets/Polygon Arsenal/Prefabs/Combat/Nova/EnergyNova/EnergyNovaYellow.prefab";
 
         private static void Settings()
         {
@@ -99,6 +103,10 @@ namespace ShiftJam
                 s.dust = dust; s.flips = Clips("Hookshot/Hook_Swing_Whoosh_07", "Hookshot/Hook_Swing_Whoosh_08"); s.leaps = Clips("Hookshot/Hook_Vault_Whoosh", "Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06");
                 s.slams = Clips("Hookshot/Hook_Thud_01", "Hookshot/Hook_Thud_02", "Hookshot/Hook_Thud_03", "Hookshot/Hook_Thud_04");
             });
+            New<SpinSettings>("Spin", s => { s.dust = dust; s.spins = Clips("Hookshot/Hook_Swing_Whoosh_07", "Hookshot/Hook_Swing_Whoosh_08"); });
+            New<BallSettings>("Ball", s => { s.dust = dust; s.rolls = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06"); });
+            Adds<AcrobatSettings>("Acrobat", s => s.skid == null, s => s.skid = Load<AudioClip>(Res + "GeneratedAudio/Skid.wav"));
+            Adds<PoundSettings>("Pound", s => s.cue == null, s => { GameObject c = Load<GameObject>(CuePath); s.cue = c != null ? c.GetComponentInChildren<ParticleSystem>() : null; });
             New<HorseSettings>("HorseSettings", s => { s.dust = dust; s.hooves = Clips("Own/Dragon_Step_01", "Own/Dragon_Step_02", "Own/Dragon_Step_03"); s.lands = Clips("Own/Dragon_Land_01"); s.jumpsOff = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06"); });
         }
 
@@ -209,7 +217,7 @@ namespace ShiftJam
         {
             Transform g = Group("Room"); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) Put(Room + FloorPath, g, new Vector3(x * 65f, 0f, z * 65f), Quaternion.identity, Vector3.one);
             for (int side = 0; side < 4; side++) for (int i = -1; i <= 1; i++) { Quaternion turn = Quaternion.Euler(0f, side * 90f, 0f); Put(Room + WallPath, g, turn * new Vector3(i * 65f, 0f, 100f), turn, new Vector3(1f, 0.14f, 1f)); }
-            Sign("Device Lab", "Left: the jetpack, big jumps, then climbing.\nFar left: wall running, then the ground pound.\nAhead: rail grinding,\nmonkey bars, and far back the trellis. Right: the horse", g, new Vector3(0f, 0f, -79f), 0f);
+            Sign("Device Lab", "Left: the jetpack, big jumps, then climbing.\nFar left: wall running, then the ground pound.\nAhead: rails, monkey bars, far back the trellis.\nRight: rolling, spin and flips, then the horse", g, new Vector3(0f, 0f, -79f), 0f);
         }
 
         private static string FloorPath => Under("Floor_01"); private static string WallPath => Under("Wall_01");
@@ -217,8 +225,8 @@ namespace ShiftJam
 
         // ---------- the wall run ----------
 
-        /// <summary>Walls for running on are not climbed: a run met too straight must stay a miss there, or the course tests two things at once.</summary>
-        private static void OnlyRun(Transform g) { foreach (Transform t in g) if (t.name.StartsWith("Wall ") || t.name == "Bend") t.gameObject.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); }
+        /// <summary>Walls for running on are marked for it and not climbed: a run met too straight must stay a miss there, or the course tests two things at once.</summary>
+        private static void OnlyRun(Transform g) { foreach (Transform t in g) if (t.name.StartsWith("Wall ") || t.name == "Bend") { t.gameObject.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); t.gameObject.AddComponent<RunWall>(); } }
 
         private const float WallX = -63f, Lane = 5.5f, Top = 3f;
 
@@ -226,7 +234,7 @@ namespace ShiftJam
         {
             Transform g = Group("Wall run"); float mid = WallX + Lane * 0.5f; void Stand(string n, float z0, float z1) => Block(n, g, new Vector3(mid, 0f, (z0 + z1) * 0.5f), new Vector3(Lane, Top, z1 - z0), Quaternion.identity);
             void Left(float z0, float z1) => Block("Wall left", g, new Vector3(WallX - 0.5f, 0f, (z0 + z1) * 0.5f), new Vector3(1f, 12f, z1 - z0), Quaternion.identity, WallLook); void Right(float z0, float z1) => Block("Wall right", g, new Vector3(WallX + Lane + 0.5f, 0f, (z0 + z1) * 0.5f), new Vector3(1f, 12f, z1 - z0), Quaternion.identity, WallLook);
-            Sign("Wall running", "Sprint, <b>jump</b> at the wall at a slant and keep going.\n<b>Jump</b> again kicks off it.", g, new Vector3(mid + 6.5f, 0f, -70f), 0f);
+            Sign("Wall running", "Only on blue-green walls. Sprint, <b>jump</b> at one\nat a slant and keep going.\n<b>Jump</b> again kicks off it.", g, new Vector3(mid + 6.5f, 0f, -70f), 0f);
             Ramp("Way up", g, new Vector3(mid, 0f, -76f), new Vector3(mid, Top, -66f), Lane); Stand("Start", -66f, -56f); Grips(g, WallX, WallX + Lane, -66f, -56f, Top, "rf");
             Left(-58f, -42f); Stand("After one wall", -40f, -33f); Grips(g, WallX, WallX + Lane, -40f, -33f, Top, "rbf"); Grips(g, WallX, WallX + Lane, -40f, -35f, Top, "l");
             Left(-35f, -21f); Right(-27f, -5f); Left(-11f, 13f); Stand("After three walls", 15f, 24f); Grips(g, WallX, WallX + Lane, 15f, 24f, Top, "rbf"); Grips(g, WallX, WallX + Lane, 15f, 22f, Top, "l");
@@ -305,7 +313,7 @@ namespace ShiftJam
             var wider = new List<Vector3>(); float z = -39.8f; wider.Add(P(z)); foreach (float gap in new[] { 1.4f, 1.6f, 2f, 2.4f, 3f, 3.6f, 4.2f, 4.8f, 5.2f }) wider.Add(P(z += gap)); Row("Wider and wider", g, 0f, wider.ToArray());
             Block("Stand 3", g, new Vector3(X, 0f, -7.2f), new Vector3(6f, Stand, 5f), Quaternion.identity); Grips(g, X - 3f, X + 3f, -9.7f, -4.7f, Stand, "lrbf");
             Row("Up and round", g, 1.5f, P(-3.4f), P(3f, 7f), P(9f, 8.6f), P(14f, 9f), P(18.6f, 9f, 20.2f), P(20.4f, 9f, 24.2f), P(18.6f, 9f, 28.2f), P(14f, 9f, 30.4f), P(6f, 9f, 30.4f), P(1f, 9f, 30.4f));
-            GameObject wall = Block("Wall after the bars", g, new Vector3(32.2f, 0f, -19f), new Vector3(1.6f, 14f, 32f), Quaternion.identity, WallLook); wall.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); Block("Stand 4", g, new Vector3(30f, 0f, -42f), new Vector3(6f, Stand, 9f), Quaternion.identity); Grips(g, 27f, 33f, -46.5f, -37.5f, Stand, "lrbf");
+            GameObject wall = Block("Wall after the bars", g, new Vector3(32.2f, 0f, -19f), new Vector3(1.6f, 14f, 32f), Quaternion.identity, WallLook); wall.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); wall.AddComponent<RunWall>(); Block("Stand 4", g, new Vector3(30f, 0f, -42f), new Vector3(6f, Stand, 9f), Quaternion.identity); Grips(g, 27f, 33f, -46.5f, -37.5f, Stand, "lrbf");
         }
 
         // ---------- the jetpack ----------
@@ -348,7 +356,7 @@ namespace ShiftJam
 
         /// <summary>North along x -80: blocks to break, a step only the high jump out of a pound gets up on (the third of three jumps goes 3.8), a gap for a jump and a dive, and one
         /// for a long jump and a dive. The edges cannot be caught, or a jump too short would do; a ramp beside each stand leads back up to try again.</summary>
-        internal const float PoundStep = 4.1f, DiveGap = 14f, LongDiveGap = 18.5f;
+        internal const float PoundStep = 4.3f, DiveGap = 14f, LongDiveGap = 18.5f;
         private static void Drums()
         {
             Transform g = Group("Ground pound"); const float X = -80f, Wide = 8f, High = PoundStep, A = -60f, Long = 14f; float b = A + Long + DiveGap, c = b + Long + LongDiveGap;
@@ -356,7 +364,25 @@ namespace ShiftJam
             Sign("Ground pound", "<b>C</b> in the air: slam down.\n<b>Jump</b> as you land: up on the step.\n<b>Jump</b> in the flip: dive over the gap.", g, new Vector3(-71.5f, 0f, -70f), 0f);
             Stand("Pound step", A, A + Long); Stand("After the dive", b, b + Long); Stand("After the long dive", c, c + 9f); Ramp("Way down", g, new Vector3(X, 0f, c + 20f), new Vector3(X, High, c + 9f), Wide);
             foreach (float z in new[] { A + 4f, b + 4f }) Ramp("Way back up", g, new Vector3(X - Wide * 0.5f - 11f, 0f, z), new Vector3(X - Wide * 0.5f, High, z), 5f);
-            for (int i = 0; i < 3; i++) { GameObject box = Block("Block to break", g, new Vector3(-92f + i * 3.4f, 0f, -70f), Vector3.one * 1.7f, Quaternion.Euler(0f, 8f * (i - 1), 0f), dark: i == 1); box.AddComponent<Damageable>().Configure(60f, 0.1f); box.AddComponent<Breakable>(); }
+            for (int i = 0; i < 3; i++) { GameObject box = Block("Block to break", g, new Vector3(-83.6f + i * 3.2f, 0f, -70f), Vector3.one * 1.7f, Quaternion.Euler(0f, 8f * (i - 1), 0f), dark: i == 1); box.AddComponent<Damageable>().Configure(60f, 0.1f); box.AddComponent<Breakable>(); }
+        }
+
+        // ---------- the rolling ball, the spin and the flips ----------
+
+        /// <summary>To the right of the start, east along three lanes: a hill to roll down and a gap at its foot; a gap a sprint jump just misses and the spin makes; and two towers, one for
+        /// the backflip off a stand too small to run on, one for the side flip.</summary>
+        internal const float BallGap = 13.4f, SpinGap = 10.2f, BackStand = 1.5f, BackStep = 3.4f, SideStep = 3.3f;
+        private static void Flips()
+        {
+            Transform g = Group("Rolling, spin and flips"); const float Hill = 6f, Low = 1.5f, Z = -88f, SpinZ = -76f, High = 2.4f, FlipZ = -65f;
+            GameObject Stand(string n, float x0, float x1, float z, float wide, float high) { GameObject b = Block(n, g, new Vector3((x0 + x1) * 0.5f, 0f, z), new Vector3(x1 - x0, high, wide), Quaternion.identity); b.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); return b; }
+            Sign("Rolling", "<b>Roll</b> at a run, and again near the end of each roll.\nDown the hill it gathers speed:\n<b>Jump</b> out of it over the gap.", g, new Vector3(27f, 0f, -80.6f), 90f);
+            Ramp("Hill up", g, new Vector3(28f, 0f, Z), new Vector3(40f, Hill, Z), 6f); Stand("Hill top", 40f, 46f, Z, 6f, Hill); Ramp("Hill down", g, new Vector3(64f, Low, Z), new Vector3(46f, Hill, Z), 6f);
+            Stand("Hill foot", 64f, 69f, Z, 6f, Low); Stand("After the roll", 69f + BallGap, 92f, Z, 6f, Low);
+            Sign("Spin", "Sprint, jump, and <b>Roll in the air</b>:\na spin, once in each jump. It stops\nthe fall for a moment.", g, new Vector3(41f, 0f, -69.4f), 90f);
+            Ramp("Spin way up", g, new Vector3(42f, 0f, SpinZ), new Vector3(50f, High, SpinZ), 5f); Stand("Before the spin", 50f, 60f, SpinZ, 5f, High); Stand("After the spin", 60f + SpinGap, 78f, SpinZ, 5f, High);
+            Sign("Backflip", "Up on the small stand, back to the tower.\nHold <b>C</b>, then <b>Jump</b>.", g, new Vector3(52.5f, 0f, -58.6f), 90f); Stand("Backflip stand", 54f, 57.6f, FlipZ, 4f, BackStand); Stand("Backflip tower", 57.6f, 64f, FlipZ, 6f, BackStand + BackStep);
+            Sign("Side flip", "Run away from the step, turn right round\nand <b>Jump</b> at once.", g, new Vector3(73.4f, 0f, -58.6f), 90f); Stand("Side flip step", 76f, 82f, FlipZ, 6f, SideStep);
         }
 
         // ---------- the horse's track ----------

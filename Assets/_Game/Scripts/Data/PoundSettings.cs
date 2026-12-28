@@ -32,6 +32,9 @@ namespace ShiftJam
         [Tooltip("The third of three jumps goes 3.8.")] [Min(0.1f)] public float high = 4.6f;
         [Tooltip("Within so many seconds after he lands, or so many before.")] [Range(0f, 1f)] public float window = 0.4f;
         [Range(0f, 0.5f)] public float early = 0.25f;
+        [Tooltip("For as long as that Jump counts he stays down on bent knees, and this bursts at his feet (D-0631).")] public bool crouches = true;
+        public ParticleSystem cue;
+        [Min(0f)] public float cueSize = 1f;
 
         [Header("The dive: Jump in the flip")]
         public bool dive = true;

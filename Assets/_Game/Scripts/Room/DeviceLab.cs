@@ -10,13 +10,13 @@ namespace ShiftJam
     {
         public const string SceneName = "DeviceLab";
         [SerializeField] private PlayerMotor player;
-        [SerializeField, Tooltip("On trial.")] private bool wallRun = true, railGrind = true, bigJumps = true, climbing = true, bars = true, jetpack = true, trellis = true, pound = true;
+        [SerializeField, Tooltip("On trial.")] private bool wallRun = true, railGrind = true, bigJumps = true, climbing = true, bars = true, jetpack = true, trellis = true, pound = true, spin = true, ball = true;
         [SerializeField, Tooltip("Lent for the visit: the hook, the plane, the spring shoes. Off, a course has to be done with the move it is for.")] private bool lendTools;
 
         internal void Fit(PlayerMotor who) => player = who;
 
         /// <summary>The moves on trial, on this player. One it has already stays as it is.</summary>
-        internal static void Give(GameObject p, bool wallRun = true, bool railGrind = true, bool bigJumps = true, bool climbing = true, bool bars = true, bool jetpack = true, bool trellis = true, bool pound = true)
+        internal static void Give(GameObject p, bool wallRun = true, bool railGrind = true, bool bigJumps = true, bool climbing = true, bool bars = true, bool jetpack = true, bool trellis = true, bool pound = true, bool spin = true, bool ball = true)
         {
             if (wallRun && !p.TryGetComponent(out WallRunner _)) p.AddComponent<WallRunner>();
             if (railGrind && !p.TryGetComponent(out RailGrinder _)) p.AddComponent<RailGrinder>();
@@ -26,13 +26,15 @@ namespace ShiftJam
             if (jetpack && !p.TryGetComponent(out Jetpack _)) p.AddComponent<Jetpack>();   // not on yet: it hangs on its stand
             if (trellis && !p.TryGetComponent(out TrellisClimber _)) p.AddComponent<TrellisClimber>();
             if (pound && !p.TryGetComponent(out GroundPound _)) p.AddComponent<GroundPound>();
+            if (spin && !p.TryGetComponent(out AirSpin _)) p.AddComponent<AirSpin>();
+            if (ball && !p.TryGetComponent(out BallRoll _)) p.AddComponent<BallRoll>();
         }
 
         private void Start()
         {
             if (player == null) { Debug.LogWarning("DeviceLab: no player set.", this); return; }
             GameObject p = player.gameObject;
-            Give(p, wallRun, railGrind, bigJumps, climbing, bars, jetpack, trellis, pound);
+            Give(p, wallRun, railGrind, bigJumps, climbing, bars, jetpack, trellis, pound, spin, ball);
             if (p.TryGetComponent(out Glider plane)) plane.SetOwned(lendTools); if (p.TryGetComponent(out Grapple hook)) hook.SetOwned(lendTools); if (p.TryGetComponent(out SpringShoes shoes)) shoes.SetOwned(lendTools); if (p.TryGetComponent(out Jetpack pack)) pack.SetOwned(false);   // here it is on its stand and in its chest, whatever the save holds
         }
     }

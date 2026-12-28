@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50678c52fc9449d4d9e25905c24d6838, type: 3}
+  m_Name: Spin
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SpinSettings
+  on: 1
+  toy: 1
+  lifeSize: 0
+  rises: 0.3
+  keeps: 0.85
+  leastHeight: 0.4
+  landsIn: 0.16
+  seconds: 0.42
+  turns: 2
+  dust: {fileID: 198595972869621808, guid: bbdffbb5bb33e0942a03dd0c4a2b87f4, type: 3}
+  dustSize: 1
+  spins:
+  - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
+  - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
+  loud: 0.5
+  title: Spin
+  hint: 'Once in each jump: it stops a fall for a moment.'

@@ -19,7 +19,7 @@ namespace ShiftJam
         private static readonly int Speed = Animator.StringToHash("Speed"), Grounded = Animator.StringToHash("Grounded");
 
         private WallRunSettings _s; private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves;
-        private PlayerAnimation _animation; private PlayerBody _body; private AfterMotor _after; private AudioSource _ear; private Grapple _hook;
+        private PlayerAnimation _animation; private PlayerBody _body; private AfterMotor _after; private AudioSource _ear; private Grapple _hook; private GroundPound _pound;
         private Vector3 _normal, _along, _last; private float _speed, _rise, _t, _tilt, _strode, _pressedAt = -10f, _graceTill = -10f; private int _walls; private bool _jump, _posed, _spent, _crouchWas;
 
         /// <summary>On a wall now.</summary>
@@ -77,6 +77,7 @@ namespace ShiftJam
         private void Look()
         {
             if (_motor.AirTime < _s.leastAir || !Fits(false, out RaycastHit hit, out Vector3 n, out Vector3 along, out float fast)) return;
+            if (_pound == null) TryGetComponent(out _pound); if (_pound != null && _pound.Now == GroundPound.Stage.Dives && !Marked(hit)) return;   // a dive is cut short only by a wall that is there for it
             float s = Scale; if (Under(_s.leastHeight * s) || !Proper(Middle, n, along, s)) return;
             Running = true; _jump = Time.time - _pressedAt <= _s.keepsPress; _pressedAt = -10f; _crouchWas = _input.CrouchHeld; _walls++;
             _spent = true; _last = n; _normal = n; _along = along; _speed = Mathf.Min(Mathf.Max(fast, _s.speed * 0.8f * s), Mathf.Max(fast, _s.fastest * s)); _t = 0f; _strode = 0f; Runs++;
@@ -106,10 +107,12 @@ namespace ShiftJam
             for (int i = 0; i < 4; i++)
             {
                 Vector3 to = i == 0 ? side : i == 1 ? -side : i == 2 ? (side + way).normalized : (way - side).normalized;
-                if (Wall(Middle, to, reach, out RaycastHit h, out Vector3 n) && h.distance < near) { near = h.distance; best = h; normal = n; }
+                if (Wall(Middle, to, reach, out RaycastHit h, out Vector3 n) && h.distance < near && (!_s.onlyMarked || Marked(h))) { near = h.distance; best = h; normal = n; }
             }
             return near < float.MaxValue;
         }
+
+        private static bool Marked(RaycastHit h) => h.collider != null && h.collider.GetComponentInParent<RunWall>() != null;
 
         /// <summary>The nearest upright face that way, at most <paramref name="beyond"/> outside the capsule.</summary>
         private bool Wall(Vector3 from, Vector3 to, float beyond, out RaycastHit best, out Vector3 normal) => WallFeeler.Feel(transform, from, to, _cc.radius * Scale, beyond, Upright, out best, out normal);
@@ -144,7 +147,7 @@ namespace ShiftJam
                 if (Vector3.Angle(ahead, _normal) > _s.bends) { Off(ahead * (2f * s) + Vector3.up * Mathf.Min(0f, _rise), "ran into something"); return; }
                 _normal = ahead;
             }
-            else if (!Wall(Middle, -_normal, _s.reach * s * 1.5f, out RaycastHit hit, out Vector3 n)) { Ends(s); return; }
+            else if (!Wall(Middle, -_normal, _s.reach * s * 1.5f, out RaycastHit hit, out Vector3 n) || _s.onlyMarked && !Marked(hit)) { Ends(s); return; }
             else if (Vector3.Angle(n, _normal) <= _s.bends) _normal = Vector3.RotateTowards(_normal, n, 12f * dt, 0f).normalized;
             _last = _normal; _along = Vector3.ProjectOnPlane(_along, _normal).normalized;
             float top = Mathf.Min(_s.fastest, _s.speed + _s.eachWall * (_walls - 1)) * s; if (_speed < top) _speed = Mathf.MoveTowards(_speed, top, _s.gathers * s * dt); _rise -= _s.sinks * s * dt;

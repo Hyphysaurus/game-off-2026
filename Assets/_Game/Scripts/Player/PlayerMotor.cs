@@ -358,6 +358,13 @@ namespace ShiftJam
             Jumped?.Invoke();
         }
 
+        /// <summary>D-0631, the spin: a fall is stopped and turned into a small rise, a rise goes that much higher, and <paramref name="keeps"/> of the sideways speed is left. No jump:
+        /// whatever listens for one hears nothing, and letting Jump go does not cut it.</summary>
+        public void Whirl(float rises, float keeps) { _vertical = BallMotion.Lifts(_vertical / Scale, settings.gravity, rises) * Scale; _planar *= keeps; _jumpCut = true; _jumpPressedTime = -10f; }
+
+        /// <summary>D-0631: how hard the feet are held to the ground, own units a second: a ball at speed down a slope stays on it. 0 = as always.</summary>
+        public float Presses { get; set; }
+
         /// <summary>The jetpack's push (D-0627), own units: the rise grows by <see cref="push"/> a second up to <see cref="most"/>; a fall is caught at <see cref="catches"/> a second.</summary>
         public struct Thrust { public float push, catches, most; }
         /// <summary>While set it takes the place of gravity. A line, a grip or a warp ends it.</summary>
@@ -533,7 +540,7 @@ namespace ShiftJam
 
             // Vertical: a small downward push while grounded keeps isGrounded steady on slopes and steps.
             float gravity = settings.gravity * scale;
-            if (Grounded && _vertical < 0f) _vertical = -2f * scale;
+            if (Grounded && _vertical < 0f) _vertical = -Mathf.Max(2f, Presses) * scale;
 
             bool mayJump = Time.time - _lastGroundedTime <= settings.coyoteTime;
             bool wantsJump = Time.time - _jumpPressedTime <= settings.jumpBuffer;

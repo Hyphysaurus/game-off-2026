@@ -26,6 +26,25 @@ namespace ShiftJam
         [Tooltip("How much the stick bends the flight, and how fast its speed wears off.")] [Min(0f)] public float steer = 8f;
         [Min(0f)] public float drag = 0.05f;
 
+        [Header("Backflip: Crouch held, standing, then Jump (D-0631)")]
+        public bool backflip = true;
+        [Tooltip("Not when he goes faster than this.")] [Min(0f)] public float backMost = 3f;
+        [Min(0.1f)] public float backHigh = 4f;
+        [Tooltip("How fast he goes back.")] [Min(0f)] public float backSpeed = 3.2f;
+
+        [Header("Side flip: running, turn right round, then Jump (D-0631)")]
+        public bool sideFlip = true;
+        [Tooltip("He must have run this fast. The walk is 7.75.")] [Min(0f)] public float sideFrom = 7f;
+        [Tooltip("Degrees between the way he ran and the stick.")] [Range(60f, 180f)] public float sideAngle = 115f;
+        [Tooltip("Jump within so many seconds of turning.")] [Range(0.05f, 1f)] public float sideWindow = 0.45f;
+        [Min(0.1f)] public float sideHigh = 3.8f;
+        [Min(0f)] public float sideSpeed = 8f;
+
+        [Header("Both flips")]
+        [Tooltip("Seconds one takes.")] [Range(0.2f, 1.5f)] public float flipSeconds = 0.62f;
+        [Tooltip("Turning right round at a run skids: this sound, and dust.")] public AudioClip skid;
+        [Range(0f, 1f)] public float skidLoud = 0.35f;
+
         [Header("Kept speed")]
         [Tooltip("No faster than this over the ground, whatever it came from.")] [Min(1f)] public float fastest = 17f;
         [Tooltip("After a landing the extra speed is all there for so long, then it wears off by so much a second.")] [Range(0f, 2f)] public float holds = 0.35f;

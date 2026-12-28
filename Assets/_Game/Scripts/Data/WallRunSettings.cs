@@ -9,6 +9,8 @@ namespace ShiftJam
         [Tooltip("OFF SWITCH.")] public bool on = true;
         [Tooltip("Who may.")] public bool toy = true, lifeSize;
 
+        [Tooltip("Only walls marked for it (a RunWall on them or on what holds them) are run along (D-0631). Off: any wall that is tall and long enough.")] public bool onlyMarked = true;
+
         [Header("Getting on")]
         [Tooltip("Slower than this over the ground: no run.")] [Min(0f)] public float leastSpeed = 6.5f;
         [Tooltip("Seconds in the air first, so that a jump beside a wall is still a jump.")] [Min(0f)] public float leastAir = 0.1f;

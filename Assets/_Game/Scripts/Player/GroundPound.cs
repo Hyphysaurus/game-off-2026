@@ -19,7 +19,7 @@ namespace ShiftJam
 
         private PoundSettings _s; private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves; private PlayerStance _stance; private PlayerAnimation _animation;
         private PlayerBody _body; private WeaponHolder _holder; private Respawn _respawn; private Grapple _hook; private AudioSource _ear;
-        private bool _crouchWas, _lineWas, _spent, _jump, _kicks; private float _pressedAt = -10f, _askedAt = -10f, _landedAt = -10f, _touchedAt, _staysTill, _t, _was, _fromY, _own, _lowest, _stuck, _sits, _lies; private Vector3 _flat;
+        private bool _crouchWas, _lineWas, _spent, _jump, _kicks; private float _pressedAt = -10f, _askedAt = -10f, _landedAt = -10f, _touchedAt, _staysTill, _t, _was, _fromY, _own, _lowest, _stuck, _sits, _lies, _squats; private Vector3 _flat;
 
         public Stage Now { get; private set; }
         /// <summary>Pounds and dives so far (for checks).</summary>
@@ -115,7 +115,7 @@ namespace ShiftJam
             if (Now == Stage.Dives) { Playtest.PlayLog.Tell($"dive: lands at {_motor.PlanarVelocity.magnitude / Scale:F0}"); Now = Stage.None; return; }
             if (Now != Stage.Touches) return; Now = Stage.None; float s = Scale, drop = (_fromY - transform.position.y) / s;
             if (_respawn != null && _respawn.Busy) { Playtest.PlayLog.Tell($"pound: from too high, {drop:F1}"); return; }
-            _landedAt = Time.time; _staysTill = Time.time + _s.stays; if (Time.time - _askedAt <= _s.early) _motor.PressJump(); _askedAt = -10f;
+            _landedAt = Time.time; if (_s.cue != null) MiniGameBursts.Play(_s.cue, transform.position + Vector3.up * (0.15f * s), _s.cueSize * s); _staysTill = Time.time + _s.stays; if (Time.time - _askedAt <= _s.early) _motor.PressJump(); _askedAt = -10f;
             int hit = 0, tossed = 0; if (!NetSession.InParty) hit = KidStomp.Ring(transform, transform.position, _s.radius * s, s, _s.damage, _s.edgeShare, _s.knock, _s.toss, _s.heaviest, out tossed);   // online the host has the props
             MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * s), _s.slamDust * s); Say(_s.slams, _s.slamsLoud); ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null && _s.shake > 0f) rig.Shake(_s.shake, _s.shakeSeconds);
             Playtest.PlayLog.Tell($"pound: {drop:F1} down, lands as {speed:F0}, hit {hit}, tossed {tossed}");
@@ -160,6 +160,8 @@ namespace ShiftJam
         {
             _lineWas = Line; if (_s == null) return; float dt = Time.deltaTime; bool arms = _holder == null || !_holder.Armed;
             _sits = Mathf.MoveTowards(_sits, Now == Stage.Slams || Now == Stage.Touches ? 1f : 0f, dt / 0.07f); _lies = Mathf.MoveTowards(_lies, Now == Stage.Dives ? 1f : 0f, dt / _s.liesIn);
+            float left = _s.crouches && _motor.Grounded && Now == Stage.None ? 1f - (Time.time - _landedAt) / Mathf.Max(0.05f, _s.window) : 0f;   // D-0631: down for as long as the high jump is there; a run stands him up
+            _squats = Mathf.MoveTowards(_squats, left <= 0f ? 0f : Mathf.Clamp01(1.2f - _motor.PlanarVelocity.magnitude / (6f * Scale)), dt / 0.08f); if (_squats > 0f) FlipPose.Squats(Body, Tall, Ease(_squats), arms);
             if (_sits > 0f) PoundPose.Sits(Body, Tall, Ease(_sits), arms); if (_lies > 0f) PoundPose.Lies(Body, transform.position, transform.forward, _s.lies, Tall, Ease(_lies), arms);
         }
 

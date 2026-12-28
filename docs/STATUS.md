@@ -3,6 +3,18 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 28 Dec 2026, 10:42 — The window no longer ends the game; trampoline, ladder, glow; a plan for the house (D-0636)
+
+His "jumping back into the windo triggers the end game credits, lets remove that for now,then, do a environment and level design pass based on the intersection of play, assets, and aesthetics", and three of his notes from the play. One local commit each, D-0633 to D-0635 before them; none pushed.
+
+- **Ending off** (`0a009c1`): HUD > Game Flow > Goal Ends Game. The Goal still gives its star. The switch starts off in every scene that has a Game Flow.
+- **Trampoline in the playground** (`a28d85d`): it had no pad. Life size flies 3.5 of its own units (about 120), a toy 9. One maker for this one and the porch's (`ToyHopLander.Bounces`), height in `GroundsLayout`.
+- **Treehouse ladder** (`53079e2`): the climb ended 3 over the boards, now 0.4.
+- **Glow** (`0de6096`): two grades had the bloom at 5, the game's own look has 0.35. One volume over house and garden, 0.8, in `Data/Atmosphere/Glow.asset`.
+- **In the cel look (`BotwCel.shader`, still uncommitted):** the bright end rolls off (Soft From 0.8, Soft Room 0.6), so sunlit colours keep their colour.
+- **Checked:** compiles; made in a hidden Unity without graphics; pads touch a body standing on the bed, nothing in the way above; ladder end measured; shader without errors; no missing scripts. No pictures of the glow and the bright end yet: he was gaming.
+- **Proposal, waits for his yes:** a great hall in the middle of the house (the Games Room's floor opened to the living room, main stairs from the front door, the toy road as a bridge across it), the landing as the garden balcony, doors 48 by 100, each room as a district. Drawn to scale on his private page "Shiftbox house plan" (source: `Dev/Claude outputs/shiftbox-house-plan`). The wider playroom door waits for this.
+
 ## 28 Dec 2026, 09:18 — The stairs opened up, a deck on the landing (D-0635, step 1 of the stairs as the model section)
 
 His "i like these ideas, the whole point is to make the house and its environs feel like a world or city itself" and "feel free to expand the house layout ... opening walls". Maker: `CourseBuilder.StairsOpen`, menu Shift Jam > House > Stairs: Open Them Up. Numbers in `UpstairsLayout`. New root "House Stairs"; replaced parts are switched off, not deleted.
@@ -37,7 +49,7 @@ His "a lot of spaces still feel very cramped and tight, especially as a larger m
 
 ## 28 Dec 2026, 08:33 — One height limit for the new moves, shelves and tins higher, climbing only on marked walls (D-0633)
 
-His "yes proceed with your choices", and "lets check the edge cases you listed in climbing, hook, zipline, ledge grips, and bounces". NOT committed.
+His "yes proceed with your choices", and "lets check the edge cases you listed in climbing, hook, zipline, ledge grips, and bounces". Committed in `e2b9356`.
 
 - **The limit:** no mix of the new moves lifts the toy more than 4.6 over where he last stood or held on (`mostUp` in `Data/MovementSettings`). Spin, pound flip and dive still stop a fall above that, they just lift nothing. A wall kick or the spring shoes count too once a new move has lifted him; without one everything is as before, and two facing walls are still kicked up as high as they go. `Player/AirRoom.cs`, asked by `PlayerMotor`.
 - **The shoes' routes:** treehouse shelves and kitchen tins now 5.1 from step to step (were 4.3 and 4.4). Top shelf, its star and the jetpack's chest are 6.4 higher.

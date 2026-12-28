@@ -27,6 +27,7 @@ namespace ShiftJam
     public sealed class GameFlow : MonoBehaviour
     {
         [SerializeField] private GameObject startCard;
+        [SerializeField, Tooltip("On: the last Goal ends the game (fade, end card, credits). Off: the Goal still counts and gives its star, and play goes on (D-0636).")] private bool goalEndsGame;
         [SerializeField] private GameObject endCard;
         [SerializeField, Tooltip("Found on the HUD if empty.")] private ScreenFade fade;
         [SerializeField] private float endFade = 1.2f;
@@ -97,7 +98,7 @@ namespace ShiftJam
         {
             // Online the house is a sandbox (D-0125): no ending. Its card's R and P would load a scene on one PC only and
             // take that player out of the party's world (D-0134).
-            if (_ended || NetSession.InParty) return;
+            if (!goalEndsGame || _ended || NetSession.InParty) return;
             _ended = true;
             if (fade != null) fade.Cover(endFade, ShowEndCard);
             else ShowEndCard();

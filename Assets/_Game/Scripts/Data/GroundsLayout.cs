@@ -49,6 +49,7 @@ namespace ShiftJam
         {
             [Tooltip("Its sandy patch: two opposite corners.")] public Vector2 min, max;
             public bool swing = true, trampoline = true;
+            [Tooltip("How high the trampoline throws a kid, in the kid's own units (35 world units each): 3.5 is about 120, twice the kid's own height.")] [Min(0.5f)] public float bounce = 3.5f;
         }
 
         [Serializable]

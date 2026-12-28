@@ -16,10 +16,36 @@ namespace ShiftJam
         [MenuItem("Shift Jam/House/Garden/A Toy Hops On The Trampoline (D-0598)")]
         public static void Land()
         {
-            LaunchPad kid = Object.FindObjectsByType<LaunchPad>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(p => p.name == "Bounce" && !p.AnySize && p.RequiredSize == ShiftSize.Kid && p.transform.position.y < -60f);
+            LaunchPad kid = Object.FindObjectsByType<LaunchPad>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(p => p.name == "Bounce" && p.transform.parent != null && p.transform.parent.name == "Climb" && !p.AnySize && p.RequiredSize == ShiftSize.Kid && p.transform.position.y < -60f);
             if (kid == null) { Debug.LogError("[Trampoline] no kid's pad called Bounce in the garden"); return; }
             LaunchPad toy = ForToys(kid.transform); EditorSceneManager.MarkSceneDirty(kid.gameObject.scene); EditorSceneManager.SaveScene(kid.gameObject.scene);
             Debug.Log($"[Trampoline] a toy hops {High} at {toy.transform.position:F0}, saved");
+        }
+
+        /// <summary>Makes a trampoline of the kit work (D-0636): a pad on its bed for a kid, <paramref name="high"/> of the kid's own units up, and the toy's hop. Again: the same two pads.</summary>
+        internal static Bounds Bounces(GameObject tramp, float high, bool soft)
+        {
+            Bounds b = GroundsKit.BoundsOf(tramp); Transform was = tramp.transform.parent.Find("Bounce"); GameObject bed = was != null ? was.gameObject : new GameObject("Bounce");
+            bed.transform.SetParent(tramp.transform.parent, false); bed.transform.SetPositionAndRotation(new Vector3(b.center.x, b.max.y + 2f, b.center.z), Quaternion.identity);
+            var box = bed.GetComponent<BoxCollider>(); if (box == null) box = bed.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = new Vector3(b.size.x * 0.72f, 8f, b.size.z * 0.72f);
+            LaunchPad pad = bed.GetComponent<LaunchPad>(); if (pad == null) pad = bed.AddComponent<LaunchPad>(); var so = new SerializedObject(pad);
+            so.FindProperty("anySize").boolValue = false; so.FindProperty("requiredSize").intValue = (int)ShiftSize.Kid; so.FindProperty("height").floatValue = high; so.FindProperty("softLanding").boolValue = soft; so.FindProperty("visual").objectReferenceValue = tramp.transform;
+            so.ApplyModifiedPropertiesWithoutUndo(); ForToys(bed.transform); return b;
+        }
+
+        [MenuItem("Shift Jam/House/Garden/Playground Trampolines Bounce (D-0636)")]
+        public static void Playgrounds()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/_Game/Scenes/Greybox.unity", OpenSceneMode.Single);
+            var layout = AssetDatabase.FindAssets("t:GroundsLayout").Select(g => AssetDatabase.LoadAssetAtPath<GroundsLayout>(AssetDatabase.GUIDToAssetPath(g))).First(); int made = 0;
+            foreach (Transform area in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.name.StartsWith("Playground ") && t.parent != null && t.parent.name.StartsWith("Grounds")))
+            {
+                Transform tramp = area.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("trampoline")); if (tramp == null) continue;
+                int i = int.Parse(area.name.Substring(11)) - 1; Bounds b = Bounces(tramp.gameObject, layout.playgrounds[i].bounce, true); made++;
+                Debug.Log($"[Trampoline] {area.name}: a kid flies {layout.playgrounds[i].bounce} of its units, a toy hops {High}, bed at {b.center.x:F0}, {b.max.y:F0}, {b.center.z:F0}");
+            }
+            if (made == 0) { Debug.LogError("[Trampoline] FAILED: no trampoline in a playground"); return; }
+            EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); Debug.Log($"[Trampoline] {made} saved");
         }
 
         internal static LaunchPad ForToys(Transform bed)

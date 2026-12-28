@@ -327,21 +327,7 @@ namespace ShiftJam
             GameObject tramp = k.Put(k.kit.trampoline, k.Group("Climb"), c.trampoline.x, c.trampoline.y, 0f, 0f, c.trampolineWidth);
             if (tramp != null)
             {
-                Bounds tb = GroundsKit.BoundsOf(tramp);
-                var bed = new GameObject("Bounce");
-                bed.transform.SetParent(tramp.transform.parent, false);
-                bed.transform.SetPositionAndRotation(new Vector3(tb.center.x, tb.max.y + 2f, tb.center.z), Quaternion.identity);
-                var trigger = bed.AddComponent<BoxCollider>();
-                trigger.isTrigger = true;
-                trigger.size = new Vector3(tb.size.x * 0.72f, 8f, tb.size.z * 0.72f);
-                var pad = bed.AddComponent<LaunchPad>();
-                var so = new SerializedObject(pad);
-                so.FindProperty("anySize").boolValue = false;
-                so.FindProperty("requiredSize").intValue = (int)ShiftSize.Kid;
-                so.FindProperty("height").floatValue = c.launchHeight;
-                so.FindProperty("visual").objectReferenceValue = tramp.transform;
-                so.ApplyModifiedPropertiesWithoutUndo();
-                ToyHopLander.ForToys(bed.transform);   // D-0598
+                Bounds tb = ToyHopLander.Bounces(tramp, c.launchHeight, false);   // D-0598, D-0636
                 parts.Add($"a trampoline {tb.size.x:F0} wide at ({c.trampoline.x:F0}, {c.trampoline.y:F0}) throwing a kid {c.launchHeight} of its units ({c.launchHeight * 35f:F0})");
             }
             else parts.Add("NO trampoline (kit > Trampoline is empty)");

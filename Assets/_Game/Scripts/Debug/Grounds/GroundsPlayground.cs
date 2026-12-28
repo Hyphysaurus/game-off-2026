@@ -21,7 +21,8 @@ namespace ShiftJam
             if (pg.trampoline)
             {
                 float width = Mathf.Min(k.kit.trampoline.height.x, Mathf.Min(r.width, r.height) * 0.8f);
-                k.Put(k.kit.trampoline, area, b.x, b.y, 0f, yaw, width);
+                GameObject tramp = k.Put(k.kit.trampoline, area, b.x, b.y, 0f, yaw, width);
+                if (tramp != null) ToyHopLander.Bounces(tramp, pg.bounce, true);   // D-0636
             }
             Material timber = k.Plain("Garden_Timber", new Color(0.55f, 0.38f, 0.24f));
             Edge(k, area, timber, new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin));

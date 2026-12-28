@@ -71,16 +71,18 @@ namespace ShiftJam
         /// <summary>D-0631: asked first on a Roll press with the body free, by where the feet are (the rolling ball, the spin). True: the press was theirs. Null = nobody: the dodge.</summary>
         internal Func<bool> GroundRoll { get; set; }
         internal Func<bool> AirRoll { get; set; }
-        private bool _ball; private Vector3 _ballGoes; private float _ballPress;
+        private bool _ball; private Vector3 _ballGoes; private float _ballPress; private const float TuckAt = 0.345f;   // seconds into the somersault's clip: knees and head in, dead straight
         /// <summary>D-0631: the roll under way is a ball: BallRoll says where it goes and when it is over.</summary>
         internal bool Balling => _ball && Current == Move.Roll;
         /// <summary>How far through this turn of the ball, 0 to 1.</summary>
         internal float BallShare => !Balling ? 0f : Mathf.InverseLerp(settings.landRollEnter, settings.landRollExit, Share);
-        /// <summary>One turn of the ball, so many seconds long: the clip from the dive to where it would stand up, so one runs into the next. False if he may not.</summary>
+        /// <summary>One turn of the ball, so many seconds long. The somersault's clip is held in its tuck and BallRoll turns it (D-0632: the roll's own clip goes over one shoulder and stands up in between). False if he may not.</summary>
         internal bool TurnBall(float seconds)
         {
             var profile = _body != null ? _body.Profile : null; if (profile == null || !(Balling ? OnFoot : MayStart)) return false; float from = settings.landRollEnter, to = settings.landRollExit;
-            Begin(Move.Roll, PlayerAnimation.Roll, profile.roll, profile.roll * Mathf.Max(0.1f, to - from) / Mathf.Max(0.05f, seconds), from); _ball = true; return true;
+            bool tucks = _animation != null && _animation.Has(PlayerAnimation.Flip), on = tucks && Balling; float rate = profile.roll * Mathf.Max(0.1f, to - from) / Mathf.Max(0.05f, seconds);
+            if (on) { _length = profile.roll / Mathf.Max(0.01f, rate); _time = from * _length; } else Begin(Move.Roll, tucks ? PlayerAnimation.Flip : PlayerAnimation.Roll, profile.roll, rate, from, tucks ? TuckAt : -1f);
+            _ball = true; return true;
         }
         /// <summary>Where the ball goes this frame (world units a second), and how hard it is held to the ground (own units a second).</summary>
         internal void RollBall(Vector3 goes, float press) { _ballGoes = goes; _ballPress = press; }
@@ -343,7 +345,8 @@ namespace ShiftJam
         private float BodyHeight => _stance != null ? _stance.BodyHeight : _cc.height * transform.lossyScale.y;
 
         /// <summary><paramref name="from"/>: the share of the clip the move joins at (0 = its start).</summary>
-        private void Begin(Move move, int state, float clipSeconds, float playback, float from = 0f)
+        /// <param name="held">0 or more: the clip stands still there, so many seconds in, and only the move's time runs.</param>
+        private void Begin(Move move, int state, float clipSeconds, float playback, float from = 0f, float held = -1f)
         {
             if (Current == Move.Punch || Current == Move.Kick)
             {
@@ -356,7 +359,7 @@ namespace ShiftJam
             _time = Mathf.Clamp01(from) * _length;
             _landed = false;
             _landRoll = false; _ball = false;
-            if (_animation != null) _animation.Play(state, playback, _time);
+            if (_animation != null) { if (held >= 0f) _animation.Play(state, 0.01f, held, 0.08f); else _animation.Play(state, playback, _time); }
         }
 
         private void End()

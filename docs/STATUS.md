@@ -3,6 +3,17 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 22:18 — The roll and the side flip go along his way (D-0632)
+
+His words after playing D-0631: "side flip and rolling animations can be polished in their orientation a bit but otherwise feels good".
+
+- **Rolling:** the roll's own clip goes over one shoulder: he began and ended it turned about 60 degrees off his way, and stood up between two rolls. Now he stays rolled up, square to his way, and goes round once per roll, twice from 18 up (`twiceFrom` in `Resources/Ball`). A jump out of it turns once more in the air and opens. The plain dodge from a stand and the roll out of a landing keep their clip.
+- **Side flip:** he snapped round by 180 degrees in one frame and then turned over across his way. Now he goes over along it, side on in the middle, and is round to face it by the end.
+- Only what is seen has changed: speeds, heights, rhythm and the moment in a roll in which nothing hurts are the same.
+- **Files:** `FlipPose.Balls`, `Turns` with a yaw; `BallRoll`, `Acrobat`, `PlayerMoves.TurnBall`.
+- Checked: compiles outside and in the editor, stills of both moves on both bodies from the side and from behind. Not run in Play by Claude.
+- **His next wish:** go on with the moves, or see where they fit into the house as it is. Plan given in the chat, waits for his word.
+
 ## 27 Dec 2026, 21:56 — Flips, a rolling ball, a spin, and wall runs on marked walls only (D-0631)
 
 **To see it:** Shift Jam > Device Lab > Open, Play. The lab was built again with it on 27 Dec, 21:51. The new course is to the right of the start.

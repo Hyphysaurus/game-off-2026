@@ -32,6 +32,7 @@ namespace ShiftJam
         [Tooltip("For so long after it, Jump opens no plane and no parachute.")] [Range(0f, 3f)] public float planeWaits = 0.6f;
 
         [Header("Look and sound")]
+        [Tooltip("From about this fast he goes round twice in each roll, not once (D-0632).")] [Min(1f)] public float twiceFrom = 18f;
         public ParticleSystem dust;
         [Min(0f)] public float dustSize = 0.9f;
         public AudioClip[] rolls = new AudioClip[0];

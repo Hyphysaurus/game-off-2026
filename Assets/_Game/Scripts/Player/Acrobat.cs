@@ -19,7 +19,7 @@ namespace ShiftJam
         private AcrobatSettings _s; private PlayerMotor _motor; private PlayerInput _input; private PlayerMoves _moves; private PlayerStance _stance; private PlayerAntics _antics; private Shifter _shifter;
         private PlayerBody _body; private PlayerAnimation _animation; private AudioSource _ear;
         private float _landedAt = -10f, _setAt = -10f, _pressedAt = -10f, _air, _lean; private int _count; private bool _long;
-        private float _turnedAt = -10f, _ranAt = -10f, _flip = 1f; private Vector3 _turnTo, _ran, _flipWay; private WeaponHolder _holder;
+        private float _turnedAt = -10f, _ranAt = -10f, _flip = 1f; private float _flipYaw, _flipSide; private Vector3 _turnTo, _ran, _flipWay; private WeaponHolder _holder;
 
         /// <summary>Which jump of the three the last one was (0: none).</summary>
         public int Count => _count;
@@ -111,11 +111,12 @@ namespace ShiftJam
             _ranAt = -10f; _turnedAt = Time.time; _turnTo = wish.normalized; MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale); if (_s.skid != null) { Ear.pitch = Random.Range(0.95f, 1.1f); Ear.PlayOneShot(_s.skid, _s.skidLoud); }
         }
 
+        /// <summary>Over along his way, side on, and round to face it by the end (D-0632).</summary>
         private bool Side()
         {
             if (!_s.sideFlip || Time.time - _turnedAt > _s.sideWindow) return false; Vector3 way = _motor.Stick(_input.Move); way.y = 0f; if (way.sqrMagnitude < 0.05f || Vector3.Angle(way, _turnTo) > 60f) return false; way.Normalize();
-            _turnedAt = -10f; if (!_motor.ViewYaw.HasValue && !_motor.FaceYaw.HasValue) transform.rotation = Quaternion.LookRotation(way, Vector3.up);
-            Flips(way * _s.sideSpeed, _s.sideHigh, Vector3.Cross(Vector3.up, way)); Playtest.PlayLog.Tell("jump: side flip"); return true;
+            _turnedAt = -10f; bool turns = !_motor.ViewYaw.HasValue && !_motor.FaceYaw.HasValue; float from = turns ? Vector3.SignedAngle(way, transform.forward, Vector3.up) : 0f; if (turns) transform.rotation = Quaternion.LookRotation(way, Vector3.up);
+            Flips(way * _s.sideSpeed, _s.sideHigh, way, from, !turns ? 0f : Mathf.Abs(from) > 5f ? Mathf.Sign(from) * 90f : 90f); Playtest.PlayLog.Tell("jump: side flip"); return true;
         }
 
         private bool Back(float own)
@@ -124,7 +125,7 @@ namespace ShiftJam
             _stance.SpendCrouch(); Flips(back * _s.backSpeed, _s.backHigh, back); Playtest.PlayLog.Tell("jump: backflip"); return true;
         }
 
-        private void Flips(Vector3 goes, float high, Vector3 over) { float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view); }
+        private void Flips(Vector3 goes, float high, Vector3 over, float from = 0f, float side = 0f) { _flipYaw = from; _flipSide = side; float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view); }
 
         // ---------- what is seen and heard ----------
 
@@ -138,13 +139,16 @@ namespace ShiftJam
             Ear.pitch = Random.Range(0.94f, 1.08f); Ear.PlayOneShot(c, _s.loud);
         }
 
+        /// <summary>How far the drawn body is turned from its way: from where it faced, side on in the middle, facing it at the end.</summary>
+        internal static float Yaw(float t, float from, float side) { bool first = t < 0.5f; float a = first ? t * 2f : t * 2f - 1f; a = a * a * (3f - 2f * a); return first ? Mathf.Lerp(from, side, a) : Mathf.Lerp(side, 0f, a); }
+
         private void LateUpdate()
         {
             if (_s == null) return;
             if (_flip < 1f)
             {
                 _flip = Mathf.Min(1f, _flip + Time.deltaTime / _s.flipSeconds * (_motor.Pull.HasValue || _motor.Glide != null || _motor.Grounded && _flip > 0.2f ? 3f : 1f));   // caught by something: quickly round and upright
-                if (_flip < 1f) FlipPose.Turns(Body, transform.position, _flipWay, 360f * _flip * _flip * (3f - 2f * _flip), _stance != null ? _stance.BodyHeight : 1.8f * Scale, Mathf.Sin(_flip * Mathf.PI), _holder == null || !_holder.Armed);
+                if (_flip < 1f) FlipPose.Turns(Body, transform.position, _flipWay, 360f * _flip * _flip * (3f - 2f * _flip), _stance != null ? _stance.BodyHeight : 1.8f * Scale, Mathf.Sin(_flip * Mathf.PI) * (_flipSide != 0f ? 0.7f : 1f), _holder == null || !_holder.Armed, Yaw(_flip, _flipYaw, _flipSide));
             }
             bool lies = _long && !_motor.Grounded && !_motor.Pull.HasValue; _lean = Mathf.MoveTowards(_lean, lies ? 1f : 0f, Time.deltaTime / _s.leanSeconds); if (_lean <= 0f) return;
             BodyLean.Tip(Body, transform.position, transform.forward, _s.longLean * _lean * _lean * (3f - 2f * _lean), Vector3.zero);

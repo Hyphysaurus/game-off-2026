@@ -81,38 +81,45 @@ namespace ShiftJam
 
         private void Stomp(float scale)
         {
-            Vector3 feet = transform.position;
-            float radius = _s.radius * scale;
-            int count = Physics.OverlapSphereNonAlloc(feet, radius, Near, ~0, QueryTriggerInteraction.Ignore);
-            Done.Clear();
-            int hit = 0, tossed = 0;
-            for (int i = 0; i < count; i++)
-            {
-                Collider c = Near[i];
-                if (c == null || c.transform.IsChildOf(transform)) continue;
-                if (c.GetComponentInParent<PlayerMotor>() != null) continue;   // players (and their bodies) are never stomped
-                Vector3 at = ColliderPoint.Nearest(c, feet);
-                float share = Mathf.Lerp(1f, _s.edgeShare, Mathf.Clamp01(Vector3.Distance(feet, at) / radius));
-                Vector3 away = at - feet; away.y = 0f;
-                away = (away.sqrMagnitude > 1e-6f ? away.normalized : Vector3.forward) + Vector3.up;
-                Damageable health = Damageable.Find(c);
-                if (health != null)
-                {
-                    if (health.transform == transform || health.transform.IsChildOf(transform) || !Done.Add(health)) continue;   // never the stomper itself (its first-person body hands hits to it)
-                    if (health.GetComponentInParent<ArcadeCar>() != null || health.GetComponentInParent<Switch>() != null) continue;   // the cars (150 health: two stomps wreck one) and the switches (a stomp must not open a door out of turn)
-                    if (health.Hit(new DamageInfo(_s.damage * share, away.normalized * _s.knock * scale * share, at, transform))) hit++;
-                    continue;
-                }
-                Rigidbody body = c.attachedRigidbody;
-                if (body == null || body.isKinematic || body.mass > _s.heaviest || !Done.Add(body)) continue;
-                body.AddForce(away.normalized * _s.toss * scale * share, ForceMode.VelocityChange);
-                tossed++;
-            }
+            Vector3 feet = transform.position; float radius = _s.radius * scale;
+            int hit = Ring(transform, feet, radius, scale, _s.damage, _s.edgeShare, _s.knock, _s.toss, _s.heaviest, out int tossed);
             ShoulderCamera rig = FindFirstObjectByType<ShoulderCamera>();
             if (rig != null && rig.isActiveAndEnabled && _s.shake > 0f) rig.Shake(_s.shake, _s.shakeSeconds);
             if (_s.thud != null) AudioSource.PlayClipAtPoint(_s.thud, feet, _s.thudVolume);
             Stomps++;
             Debug.Log($"KidStomp: {hit} hit, {tossed} tossed (radius {radius:F0})");
+        }
+
+        /// <summary>Hits what has health round the feet and tosses what is loose; the ground pound's too (D-0630). Never a player, a car or a switch.</summary>
+        /// <param name="knock">With <paramref name="toss"/>: own units a second, times <paramref name="scale"/>.</param> <returns>How many took the hit.</returns>
+        internal static int Ring(Transform self, Vector3 feet, float radius, float scale, float damage, float edgeShare, float knock, float toss, float heaviest, out int tossed)
+        {
+            int count = Physics.OverlapSphereNonAlloc(feet, radius, Near, ~0, QueryTriggerInteraction.Ignore);
+            Done.Clear();
+            int hit = 0; tossed = 0;
+            for (int i = 0; i < count; i++)
+            {
+                Collider c = Near[i];
+                if (c == null || c.transform.IsChildOf(self)) continue;
+                if (c.GetComponentInParent<PlayerMotor>() != null) continue;   // players (and their bodies) are never stomped
+                Vector3 at = ColliderPoint.Nearest(c, feet);
+                float share = Mathf.Lerp(1f, edgeShare, Mathf.Clamp01(Vector3.Distance(feet, at) / radius));
+                Vector3 away = at - feet; away.y = 0f;
+                away = (away.sqrMagnitude > 1e-6f ? away.normalized : Vector3.forward) + Vector3.up;
+                Damageable health = Damageable.Find(c);
+                if (health != null)
+                {
+                    if (health.transform == self || health.transform.IsChildOf(self) || !Done.Add(health)) continue;   // never the stomper itself (its first-person body hands hits to it)
+                    if (health.GetComponentInParent<ArcadeCar>() != null || health.GetComponentInParent<Switch>() != null) continue;   // the cars (150 health: two stomps wreck one) and the switches (a stomp must not open a door out of turn)
+                    if (health.Hit(new DamageInfo(damage * share, away.normalized * knock * scale * share, at, self))) hit++;
+                    continue;
+                }
+                Rigidbody body = c.attachedRigidbody;
+                if (body == null || body.isKinematic || body.mass > heaviest || !Done.Add(body)) continue;
+                body.AddForce(away.normalized * toss * scale * share, ForceMode.VelocityChange);
+                tossed++;
+            }
+            return hit;
         }
     }
 }

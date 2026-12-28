@@ -83,7 +83,7 @@ namespace ShiftJam
             _ear.pitch = pitch; _ear.PlayOneShot(c, _s.loud);
         }
 
-        private void Update() { if (_used && (_motor.Grounded || _motor.Pull.HasValue || _motor.HoldAt.HasValue)) _used = false; }
+        private void Update() { if (_used && (_motor.Grounded || _motor.OnLine || _motor.HoldAt.HasValue)) _used = false; }
 
         // ---------- the coils under the feet ----------
 

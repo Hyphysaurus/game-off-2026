@@ -59,7 +59,7 @@ namespace ShiftJam
             _until = Time.time + 1.2f;   // the size change itself, and the moment after it
         }
 
-        private bool Held => _motor == null || !_motor.isActiveAndEnabled || _motor.Pull.HasValue || _motor.HoldAt.HasValue || (_respawn != null && _respawn.Busy) || GameMode.Current != GameMode.Mode.Play;
+        private bool Held => _motor == null || !_motor.isActiveAndEnabled || _motor.OnLine || _motor.HoldAt.HasValue || (_respawn != null && _respawn.Busy) || GameMode.Current != GameMode.Mode.Play;
         private static bool Covered => PauseMenu.IsOpen || TitleMenu.IsOpen || KeyHelp.IsOpen || DebugConsole.IsOpen || StickerChart.IsOpen || StarGot.TakesScreen || Opening.Playing;
 
         private void Update()
@@ -80,7 +80,7 @@ namespace ShiftJam
                     Begin(s, seconds, now);
                     break;
                 case State.On:
-                    bool saved = _glider != null && _glider.Gliding || _motor.Pull.HasValue;
+                    bool saved = _glider != null && _glider.Gliding || _motor.OnLine;
                     if (saved) { _state = State.Saved; _at = now; _title.text = s.airborneSaved; _title.color = PixelKit.Cyan; EndSlow(); UiAudio.Play(UiAudio.Kind.Confirm); }
                     else if (_motor.Grounded || Held || (!_toy && now - _at > 1.4f)) { _state = State.Leaving; _at = now; EndSlow(); }
                     break;

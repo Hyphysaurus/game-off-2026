@@ -65,6 +65,9 @@ namespace ShiftJam
         public bool Rolling => Current == Move.Roll;
         /// <summary>D-0618: the body has speed over the sprint's: a roll keeps it, also one begun on the ground.</summary>
         public bool KeepsSpeed { get; set; }
+        /// <summary>D-0630: what the next landing is, said by the move that comes down: true, it rolls out (a dive), unless a Jump is waiting; false, it does not (a ground
+        /// pound). Null, nobody says: as always. Used up by that landing.</summary>
+        internal bool? NextLanding { get; set; }
         /// <summary>D-0618: a roll out of a landing that is at least <paramref name="share"/> of its clip on ends now (a jump out of it). True if it did.</summary>
         public bool LeaveRoll(float share)
         {
@@ -177,7 +180,8 @@ namespace ShiftJam
         private void OnLanded(float speed)
         {
             if (settings == null) return;
-            bool pressed = settings.rollBuffer > 0f && Time.time - _rollPressedAt <= settings.rollBuffer;
+            bool? said = NextLanding; NextLanding = null; if (said == false) { _rollPressedAt = Never; return; }
+            bool pressed = said == true && !_motor.JumpWaiting || settings.rollBuffer > 0f && Time.time - _rollPressedAt <= settings.rollBuffer;
             _rollPressedAt = Never;
             // The roll that starts by itself gives way to what the player is doing: a Jump pressed just before touching down
             // hops as it always did, and an aim or a reload under way is not dropped by a roll nobody pressed.

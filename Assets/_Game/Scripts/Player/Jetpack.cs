@@ -128,7 +128,7 @@ namespace ShiftJam
                 else if (!_input.JumpHeld && _held >= _s.least) Stop("let go", _s.cut);
                 else if (_burn <= dt * 0.5f) { if (_s.hover > 0f && _input.JumpHeld) Hover(); else Stop("full", 1f); }
             }
-            if (_left < _s.bursts && !_burns && (_motor.Grounded || _motor.Pull.HasValue || _motor.HoldAt.HasValue)) { Tells(); Fill(); }
+            if (_left < _s.bursts && !_burns && (_motor.Grounded || _motor.OnLine || _motor.HoldAt.HasValue)) { Tells(); Fill(); }
         }
 
         private string _why = "";

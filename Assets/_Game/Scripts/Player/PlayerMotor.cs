@@ -78,7 +78,8 @@ namespace ShiftJam
         internal float LandingSpeedAfter(float height)
         {
             float v = Mathf.Max(0f, -_vertical / Mathf.Max(1e-4f, Scale)), most = settings.maxFallSpeed * Mathf.Sqrt(_fallShare);
-            return Mathf.Min(Mathf.Sqrt(v * v + 2f * settings.gravity * _fallShare * Mathf.Max(0f, height)), Mathf.Max(v, most)) / Mathf.Sqrt(_fallShare);
+            float falls = Mathf.Min(Mathf.Sqrt(v * v + 2f * settings.gravity * _fallShare * Mathf.Max(0f, height)), Mathf.Max(v, most)) / Mathf.Sqrt(_fallShare);
+            return _owed > 0f ? Mathf.Sqrt(falls * falls + _owed * _owed) : falls;
         }
         /// <summary>Gravity in the player's own units (MovementSettings.gravity): the fall rule turns a height into a landing speed with it.</summary>
         public float OwnGravity => settings.gravity;
@@ -94,6 +95,13 @@ namespace ShiftJam
         /// <summary>D-0618: asked as a jump leaves the ground (a triple or a long jump). True: it has set the body off itself (Leap, Kick); false or
         /// null: the plain jump.</summary>
         public Func<bool> TakeOff { get; set; }
+        /// <summary>D-0630: asked before <see cref="TakeOff"/> (the high jump out of a ground pound). True: it has set the body off itself.</summary>
+        public Func<bool> FirstTakeOff { get; set; }
+        /// <summary>D-0630: a move stopped a fall in the air (a ground pound, a dive out of one) and that must save nobody: the next landing weighs this landing speed (own
+        /// units) on top of its own, as heights add up. Say it after the call that sets the body going; whatever really catches the body (a line, the plane, the
+        /// jetpack, a spring, a pad, the ground) clears it.</summary>
+        public void Owe(float landingSpeed) => _owed = Mathf.Max(0f, landingSpeed);
+        private float _owed;
         /// <summary>D-0618: a speed over the sprint's that the walk may hold, own units a second (0 = none). Whoever sets it wears it off.</summary>
         public float Momentum { get; set; }
         /// <summary>D-0618: for so long a Jump press in the air opens no plane and no parachute; it is kept for the landing instead.</summary>
@@ -302,12 +310,16 @@ namespace ShiftJam
         /// remembered, and the glider is not asked, so the press that lets go does not also open the plane. Cleared
         /// when the pull ends.</summary>
         public bool PullOwnsJump { get; set; }
-        public void SetPull(Vector3 velocity) { Pull = velocity; _flung = false; }
+        /// <summary>D-0630: the pull is a move of the body's own (a ground pound): nothing holds it, so nothing it has used up in the air comes back.</summary>
+        public bool PullIsItself { get; private set; }
+        /// <summary>A line, a rope, a wall or a bar has the body: what it used up in the air is there again.</summary>
+        public bool OnLine => Pull.HasValue && !PullIsItself;
+        public void SetPull(Vector3 velocity, bool itself = false) { Pull = velocity; PullIsItself = itself; _flung = false; _owed = 0f; }
         /// <summary>The line lets go: the body moves on at <paramref name="velocity"/> (world units a second).</summary>
         public void EndPull(Vector3 velocity)
         {
             Pull = null;
-            PullYaw = null; PullOwnsJump = false; _flung = false;
+            PullYaw = null; PullOwnsJump = false; PullIsItself = false; _flung = false; _owed = 0f;
             _planar = new Vector3(velocity.x, 0f, velocity.z);
             _vertical = velocity.y;
             _jumping = false; _jumpCut = true; _lastGroundedTime = -10f; _jumpPressedTime = -10f;
@@ -351,7 +363,7 @@ namespace ShiftJam
         /// <summary>While set it takes the place of gravity. A line, a grip or a warp ends it.</summary>
         public Thrust? Lift { get; private set; }
         /// <summary>The sideways speed stays as it is, and letting Jump go does not cut the rise: whoever pushes says when it ends.</summary>
-        public void SetLift(Thrust thrust) { Lift = thrust; _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = true; }
+        public void SetLift(Thrust thrust) { Lift = thrust; _owed = 0f; _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = true; }
         /// <param name="keeps">The share of the rise that is left.</param>
         public void EndLift(float keeps) { if (!Lift.HasValue) return; Lift = null; if (_vertical > 0f) _vertical *= keeps; }
 
@@ -360,7 +372,7 @@ namespace ShiftJam
         public void AirHop(float height)
         {
             _vertical = Mathf.Max(_vertical, Mathf.Sqrt(2f * Gravity * Mathf.Max(0.01f, height * Scale)));
-            _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = false;
+            _owed = 0f; _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = false;
             Jumped?.Invoke();
         }
 
@@ -444,6 +456,7 @@ namespace ShiftJam
             _lastScale = scale;
 
             if (Pull.HasValue || HoldAt.HasValue) Lift = null;
+            if (Glide != null || HoldAt.HasValue) _owed = 0f;
             if (Pull.HasValue)
             {
                 if (_respawn != null) _respawn.EndStairwayDrop();
@@ -529,7 +542,7 @@ namespace ShiftJam
             {
                 _jumpPressedTime = -10f;
                 _lastGroundedTime = -10f;
-                if (TakeOff == null || !TakeOff()) Leap(settings.jumpHeight, true);
+                if ((FirstTakeOff == null || !FirstTakeOff()) && (TakeOff == null || !TakeOff())) Leap(settings.jumpHeight, true);
             }
 
             // Let go of Jump early and the rise is cut short: a tap hops, a hold clears the full height.
@@ -562,7 +575,7 @@ namespace ShiftJam
             {
                 Vector3 v = Vector3.MoveTowards(_planar + Vector3.up * _vertical, _windTarget, _windAccel * dt);
                 _planar = new Vector3(v.x, 0f, v.z); _vertical = v.y;
-                if (_vertical > 0f) { _jumping = false; _jumpCut = true; _lastGroundedTime = -10f; }
+                if (_vertical > 0f) { _jumping = false; _jumpCut = true; _lastGroundedTime = -10f; _owed = 0f; }
             }
 
             // A Flat Zone: nothing moves the body along the plane's normal (a knock, a fling, wind, the glider's heading),
@@ -605,6 +618,7 @@ namespace ShiftJam
                     // The speed it came down at, in its own units (D-0096). A free fall gathers speed all the way down, so this
                     // is its fastest, as the fall rule always read; a glide comes down at its sink.
                     LandingSpeed = Mathf.Max(0f, -_vertical / scale) / Mathf.Sqrt(_fallShare);
+                    if (_owed > 0f) { LandingSpeed = Mathf.Sqrt(LandingSpeed * LandingSpeed + _owed * _owed); _owed = 0f; }   // D-0630
                     Landed?.Invoke(LandingSpeed);
                 }
             }
@@ -742,7 +756,8 @@ namespace ShiftJam
         /// units, so a toy and a kid get the same look. Not a jump: no jump cut, no buffer.</summary>
         public void Launch(float height)
         {
-            float gravity = settings.gravity * Scale;
+            if (Pull.HasValue && PullIsItself) EndPull(Vector3.zero);   // D-0630: pounded onto the pad
+            float gravity = settings.gravity * Scale; _owed = 0f;
             _vertical = Mathf.Sqrt(2f * gravity * Mathf.Max(0.01f, height) * Scale);
             _jumping = false;
             _jumpCut = true;
@@ -766,7 +781,7 @@ namespace ShiftJam
             _planar += new Vector3(velocity.x, 0f, velocity.z);
             if (velocity.y > 0f)
             {
-                _vertical = Mathf.Max(_vertical, velocity.y);
+                _vertical = Mathf.Max(_vertical, velocity.y); _owed = 0f;
                 _jumping = false;
                 _jumpCut = true;
                 Grounded = false;
@@ -782,7 +797,7 @@ namespace ShiftJam
             transform.SetPositionAndRotation(position, rotation);
             _controller.enabled = wasEnabled;
             _planar = Vector3.zero;
-            _vertical = 0f; Lift = null;
+            _vertical = 0f; Lift = null; _owed = 0f;
             _lastScale = Scale;   // at rest at its size as it is now: a hit in this same frame is not blown up by a change of size just before
             _jumpPressedTime = -10f;
             _jumping = false;

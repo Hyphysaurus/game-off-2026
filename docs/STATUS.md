@@ -3,6 +3,20 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 21:12 — Ground pound and dive in the Device Lab (D-0630)
+
+**To see it:** the code is in, but its settings (`Resources/Pound`) and its course are made by Shift Jam > Device Lab > Build Again. Until then C in the air does nothing new.
+
+- **Pound:** C in the air. He stops, flips and slams down. What is right under him breaks, light things around are tossed. Once per trip through the air; a line, a wall or a bounce pad gives it back. Works out of the jetpack's hover.
+- **High jump:** Jump as he lands (0.4 s after, 0.25 before): 4.6 high. The third of three jumps goes 3.8.
+- **Dive:** Jump during the flip. Forward at 15, or up to 17 if he came faster, then a roll that keeps the speed. The stick picks the way.
+- **The fall rule stays:** the landing is judged by the height, as if he had just fallen. Above 14 he breaks. The parachute does not open during a pound, it can after a dive.
+- **Close to the ground C is still a crouch**, so the long jump works as before.
+- **The course:** far left, x -80, sign "Ground pound": three blocks to break, a step of 4.1, a gap of 14 (jump and dive), a gap of 18.5 (long jump and dive), ramps to try again.
+- **Files:** `Player/GroundPound`, `Player/PoundMotion` (sums only), `Player/PoundPose`, `Data/PoundSettings` (with an off switch); `PlayerMotor.Owe / FirstTakeOff / PullIsItself / OnLine`, `PlayerMoves.NextLanding`, `KidStomp.Ring` (now shared).
+- Checked: compiles outside Unity. Sums at 30, 60 and 144 pictures a second over about 2,200 drops each: never saved from a deadly fall, never broken by a soft one. Gap of 14: sprint jump 8.8, long jump 12.5, three jumps 13.8, jump and dive up to 17. Gap of 18.5: jump and dive 17.2, long jump and dive up to 21. Not checked: anything in Unity (he was gaming), the two poses in a picture, Play.
+- All words are placeholders.
+
 ## 27 Dec 2026, 20:41 — Jetpack hover, the jetpack's treasure chest, a trellis to climb (D-0628, D-0629)
 
 **In the lab:** built and saved 27 Dec, 20:46 (Shift Jam > Device Lab > Open, Play): the trellis at the far end, the hover gap, the chest to try out by the jetpack stand. **Still to do:** the real chest on the treehouse's top shelf (Shift Jam > House > Treasure Chests: Put Them Again, with Greybox open). Build Again also shortens the jetpack sign's lines.

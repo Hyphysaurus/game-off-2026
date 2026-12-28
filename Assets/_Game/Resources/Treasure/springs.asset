@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e424cbffd7654c2a954bf2be1021f45f, type: 3}
+  m_Name: springs
+  m_EditorClassIdentifier: 
+  title: SPRING SHOES
+  line: Jump again while you are in the air.
+  key: Space
+  padKey: A
+  grants: 3
+  model: {fileID: 7488243213776811046, guid: b24ea7efeb323ca49bb43f79594c718b, type: 3}
+  chest: {fileID: 4677653806600184416, guid: c526f85b95167cb47b6e79d8654503a8, type: 3}

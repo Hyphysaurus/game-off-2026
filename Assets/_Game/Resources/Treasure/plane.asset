@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e424cbffd7654c2a954bf2be1021f45f, type: 3}
+  m_Name: plane
+  m_EditorClassIdentifier: 
+  title: PAPER PLANE
+  line: Jump, then open it to glide.
+  key: Space
+  padKey: A
+  grants: 2
+  model: {fileID: 368669688668379924, guid: 69576f4124128e9409f36a40e180a6ab, type: 3}
+  chest: {fileID: 4677653806600184416, guid: c526f85b95167cb47b6e79d8654503a8, type: 3}

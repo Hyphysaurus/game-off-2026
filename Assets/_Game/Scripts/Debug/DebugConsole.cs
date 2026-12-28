@@ -143,6 +143,8 @@ namespace ShiftJam
                         Say("set <object> <Component> <field> <value>   get <object> <Component> <field>   (live, any serialized field)");
                         Say("reveal (replays the playroom reveal from wherever you stand)");
                         Say("core (F2): calls the Pocket Core, a shift core you can use anywhere, a step in front of you");
+                        Say("all: the hook, the paper plane, the spring shoes and the jetpack at once");
+                        Say("chest <hook|plane|springs|jetpack|shiftbox>: a treasure chest in front of you, to try the get scene (never saved)");
                         Say("glider: gives (or takes back) the paper-plane glider; as a toy, Jump in the air opens it");
                         Say("hook: gives (or takes back) the grappling hook; as a toy, Q in the air fires it");
                         Say("springs: gives (or takes back) the spring shoes; as a toy, Jump again in the air");
@@ -230,6 +232,16 @@ namespace ShiftJam
                         Say(shoes.Owned ? "spring shoes ON (as a toy, Jump again in the air)" : "spring shoes off");
                         break;
                     }
+                    case "all":
+                    {
+                        var g = _player.GetComponent<Glider>(); if (g != null) g.SetOwned(true);
+                        var h = _player.GetComponent<Grapple>(); if (h != null) h.SetOwned(true);
+                        var shoes = _player.GetComponent<SpringShoes>(); if (shoes != null) shoes.SetOwned(true);
+                        var pack = _player.GetComponent<Jetpack>(); if (pack != null) pack.SetOwned(true);
+                        Say("all tools ON: hook (Q in the air), paper plane and spring shoes (Jump again in the air), jetpack (B puts it on in the plane's place, and off). F2 = a shift core anywhere");
+                        break;
+                    }
+                    case "chest": Chest(a); break;
                     case "shot": Shot(); break;
                     case "workshop": Time.timeScale = 1f; SceneManager.LoadScene(TitleMenu.WorkshopScene); break;
                     case "raceway": Time.timeScale = 1f; SceneManager.LoadScene(TitleMenu.RacewayScene); break;
@@ -300,6 +312,22 @@ namespace ShiftJam
             var rs = go.GetComponentsInChildren<Renderer>(); Vector3 p = go.transform.position;
             if (rs.Length > 0) { Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); p = new Vector3(b.center.x, b.max.y + 0.5f, b.center.z); }
             Go(p, _player.transform.rotation, go.name);
+        }
+
+        private TreasureChest _chest;
+        /// <summary>A try-out treasure chest two steps ahead, holding the item of that name in Resources/Treasure.</summary>
+        private void Chest(string[] a)
+        {
+            var item = a.Length > 1 ? Resources.Load<TreasureItem>(TreasureItem.Folder + "/" + a[1].ToLowerInvariant()) : null;
+            if (item == null) { Say("chest <" + string.Join("|", Resources.LoadAll<TreasureItem>(TreasureItem.Folder).Select(i => i.name)) + ">"); return; }
+            if (_shifter.Size != ShiftSize.Toy) { Say("chest: shrink to toy size first (F8)"); return; }
+            if (_chest != null) Destroy(_chest.gameObject);
+            float unit = _cc.bounds.size.y;
+            Vector3 ahead = Vector3.ProjectOnPlane(_player.transform.forward, Vector3.up).normalized;
+            Vector3 at = _player.transform.position + ahead * 1.8f * unit;
+            if (Physics.Raycast(at + Vector3.up * unit, Vector3.down, out RaycastHit ground, 3f * unit, ~0, QueryTriggerInteraction.Ignore)) at = ground.point;
+            _chest = TreasureChest.Preview(item, unit, at, -ahead);
+            Say("a " + item.name + " chest ahead: close this (`) and press E");
         }
 
         private int _gameIndex = -1;

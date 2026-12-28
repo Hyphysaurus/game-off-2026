@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.JetpackSettings
   on: 1
   bursts: 1
-  seconds: 0.42
+  seconds: 0.5
   push: 40
   fastest: 9
   catches: 90
@@ -54,6 +54,6 @@ MonoBehaviour:
   takeOff: Hang the jetpack back
   tooBig: Far too small for this back
   gotTitle: Jetpack!
-  gotWords: Press <b>{0}</b> again in the air for one burst up. The ground fills
-    it again.
+  gotWords: "Press <b>{0}</b> again in the air and hold it: up, then hover. The
+    ground fills it again."
   airborneWords: Jetpack

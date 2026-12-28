@@ -90,6 +90,7 @@ namespace ShiftJam
             if (TryGetComponent(out Glider glider)) glider.RestoreSlotOwnership(slot);
             if (TryGetComponent(out Grapple hook)) hook.RestoreSlotOwnership(slot);
             if (TryGetComponent(out SpringShoes shoes)) shoes.RestoreSlotOwnership(slot);
+            if (TryGetComponent(out Jetpack pack)) pack.RestoreSlotOwnership(slot);
             if (TryGetComponent(out ToyBox box)) box.ReadSlot(slot);   // D-0576
             if (_shifter != null) _shifter.SetSizeNow(d.size);
             BoxBurst.OpenFor(slot);   // D-0580
@@ -111,6 +112,7 @@ namespace ShiftJam
             if (TryGetComponent(out Glider glider)) glider.SetOwned(false);   // the caller cleared the slot; drop any live grant too
             if (TryGetComponent(out Grapple hook)) hook.SetOwned(false);
             if (TryGetComponent(out SpringShoes shoes)) shoes.SetOwned(false);
+            if (TryGetComponent(out Jetpack pack)) pack.SetOwned(false);
             if (TryGetComponent(out ToyBox box)) box.Empty();
             SetPoint(_spawn, _spawnFacing);
             _motor.Warp(_spawn, _spawnFacing);

@@ -50,7 +50,7 @@ namespace ShiftJam
                 foreach (GameObject g in lab.GetRootGameObjects()) if (g.name == "Raceway" || g.name == "Hub_DoorHome" || g.name == "Lab") Object.DestroyImmediate(g);
                 _root = new GameObject("Lab").transform; PlayerMotor player = lab.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerMotor>(true)).First(m => m != null);
                 player.transform.SetPositionAndRotation(new Vector3(0f, 0.1f, -88f), Quaternion.identity); PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
-                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Pack(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
+                _root.gameObject.AddComponent<DeviceLab>().Fit(player); Ground(); WallCourse(); Jumps(); Climbs(); Rails(); Bars(); Pack(); Lattice(); Track(horse); EditorSceneManager.MarkSceneDirty(lab); _log.Append(EditorSceneManager.SaveScene(lab) ? "scene saved" : "SCENE NOT SAVED");
             }
             finally { if (was.IsValid() && was.isLoaded) SceneManager.SetActiveScene(was); if (own && SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(lab, true); _root = null; }
             return _log.ToString();
@@ -83,6 +83,11 @@ namespace ShiftJam
             {
                 s.clip = Clip("Assets/_Imports/Mixamo/Moves/Hanging Idle.fbx"); s.aim = Look("BarAim", new Color(0.62f, 1f, 0.85f), 0f, 0f, "Universal Render Pipeline/Unlit");
                 s.grabs = Clips("Hookshot/Hook_Latch_Metal_04", "Hookshot/Hook_Latch_Metal_05"); s.hands = Clips("Hookshot/Hook_Latch_Metal_01", "Hookshot/Hook_Latch_Metal_02", "Hookshot/Hook_Latch_Metal_03"); s.throws = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06", "Hookshot/Hook_Vault_Whoosh");
+            });
+            New<TrellisSettings>("Trellis", s =>
+            {
+                BarSettings bars = Load<BarSettings>(Res + "Bars.asset"); ClimbSettings climb = Load<ClimbSettings>(Res + "Climb.asset"); s.climbs = climb != null ? climb.clip : null; s.hangs = bars != null ? bars.clip : null;   // borrowed from the wall and the bars
+                s.grabs = Clips("Hookshot/Hook_Latch_Metal_04", "Hookshot/Hook_Latch_Metal_05"); s.hands = feet != null ? Wooden(feet) : new AudioClip[0]; s.leaps = Clips("Hookshot/Hook_Swing_Whoosh_05", "Hookshot/Hook_Swing_Whoosh_06");
             });
             New<JetpackSettings>("Jetpack", s =>
             {
@@ -199,7 +204,7 @@ namespace ShiftJam
         {
             Transform g = Group("Room"); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) Put(Room + FloorPath, g, new Vector3(x * 65f, 0f, z * 65f), Quaternion.identity, Vector3.one);
             for (int side = 0; side < 4; side++) for (int i = -1; i <= 1; i++) { Quaternion turn = Quaternion.Euler(0f, side * 90f, 0f); Put(Room + WallPath, g, turn * new Vector3(i * 65f, 0f, 100f), turn, new Vector3(1f, 0.14f, 1f)); }
-            Sign("Device Lab", "Left: the jetpack, big jumps, then climbing.\nFar left: wall running. Ahead: rail grinding,\nthen monkey bars. Right: the horse", g, new Vector3(0f, 0f, -79f), 0f);
+            Sign("Device Lab", "Left: the jetpack, big jumps, then climbing.\nFar left: wall running. Ahead: rail grinding,\nmonkey bars, and far back the trellis. Right: the horse", g, new Vector3(0f, 0f, -79f), 0f);
         }
 
         private static string FloorPath => Under("Floor_01"); private static string WallPath => Under("Wall_01");
@@ -304,10 +309,34 @@ namespace ShiftJam
         private static void Pack()
         {
             Transform g = Group("Jetpack"); const float X = -28.5f, Wide = 6f; void Stand(string n, float z0, float z1, float high, string sides) { Block(n, g, new Vector3(X, 0f, (z0 + z1) * 0.5f), new Vector3(Wide, high, z1 - z0), Quaternion.identity).AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); Grips(g, X - Wide * 0.5f, X + Wide * 0.5f, z0, z1, high, sides); }
-            Sign("Jetpack", "Take it off the stand. <b>Jump</b> again\nin the air: one burst up, short if\nyou let go. The ground fills it.", g, new Vector3(-20f, 0f, -73f), 0f);
-            Stand("Pack step", -70f, -60f, 5.5f, "f"); Stand("Pack gap", -45f, -37f, 5.5f, "bf"); Stand("Pack step and gap", -25f, -17f, 10f, "b");
+            Sign("Jetpack", "Take it off the stand. <b>Jump</b> again in the air:\na burst up. <b>Hold on</b> and it hovers.\nThe ground fills it.", g, new Vector3(-20f, 0f, -73f), 0f);
+            Stand("Pack step", -70f, -60f, 5.5f, "f"); Stand("Pack gap", -45f, -37f, 5.5f, "bf"); Stand("Pack step and gap", -25f, -17f, 10f, "bf"); Stand("Pack hover gap", 16f, 25f, 8f, "bf");   // 33 across: by the motor's sums a sprint and the burst make 28.7 at the very best, with the hover 40
             var stand = new GameObject("Jetpack stand"); stand.transform.SetParent(g, false); stand.transform.position = new Vector3(-20f, 0f, -77.5f); var near = stand.AddComponent<BoxCollider>(); near.isTrigger = true; near.size = new Vector3(3.8f, 3f, 3.8f); near.center = new Vector3(0f, 1.3f, 0f);
             Block("Foot", stand.transform, stand.transform.position, new Vector3(2f, 0.9f, 1.7f), Quaternion.identity, dark: true); GameObject shown = Put(PackModel, stand.transform, stand.transform.position + new Vector3(0f, 0.9f - 0.53f * 1.7f, 0.15f), Quaternion.identity, Vector3.one * 1.7f); shown.name = "Shown"; stand.AddComponent<JetpackStand>().Fit(shown);
+            // the same thing found in a chest, to try the moment out: opens every time, saves nothing
+            TreasureItem held = Load<TreasureItem>(Res + "Treasure/jetpack.asset"); if (held == null) return; var chest = new GameObject("Treasure chest (jetpack)"); chest.transform.SetParent(g, false); chest.transform.SetPositionAndRotation(new Vector3(-13.5f, 0f, -77.5f), Quaternion.LookRotation(Vector3.back)); chest.AddComponent<TreasureChest>().Fit(held, tryOut: true);
+        }
+
+        // ---------- the trellis ----------
+
+        /// <summary>North at x -12: in under a roof of lattice to its foot, up, round the bend and back overhead, round the holes, to a leap onto the stand.</summary>
+        internal static readonly TrellisShape.Hole[] LatticeHoles = { new TrellisShape.Hole { at = new Vector2(4.2f, 1.5f), size = new Vector2(1.8f, 1.8f) }, new TrellisShape.Hole { at = new Vector2(14.4f, 0f), size = new Vector2(1.8f, 3f) }, new TrellisShape.Hole { at = new Vector2(19.8f, 2.4f), size = new Vector2(1.8f, 3.6f) }, new TrellisShape.Hole { at = new Vector2(24.6f, -2.4f), size = new Vector2(1.8f, 3.6f) } };
+
+        /// <summary>The curve: a wall at <paramref name="foot"/>, facing back, a bend of <paramref name="round"/> and a roof that comes back so far.</summary>
+        internal static Vector3[] LatticeWay(Vector3 foot, float wall, float round, float back)
+        {
+            var way = new List<Vector3> { foot, foot + Vector3.up * (wall * 0.5f), foot + Vector3.up * wall }; for (int i = 1; i <= 4; i++) { float a = i * 22.5f * Mathf.Deg2Rad; way.Add(foot + new Vector3(0f, wall + round * Mathf.Sin(a), -round * (1f - Mathf.Cos(a)))); }
+            for (int i = 1; i <= 4; i++) way.Add(foot + new Vector3(0f, wall + round, -round - back * i / 4f)); return way.ToArray();
+        }
+
+        private static void Lattice()
+        {
+            Transform g = Group("Trellis"); const float X = -12f, Wide = 7.2f, Stand = 5.6f; var foot = new Vector3(X, 0.3f, 88f); Vector3[] way = LatticeWay(foot, 6.2f, 3f, 19f);
+            Sign("Trellis", "Go in under it. <b>Jump at the lattice</b> and push on:\nup, round the bend and back overhead.\n<b>Space</b> leaps, <b>C</b> lets go.", g, new Vector3(X + 7.5f, 0f, 58f), 0f);
+            var o = new GameObject("Trellis up and over"); o.transform.SetParent(g, false); o.transform.position = foot; o.AddComponent<MeshFilter>(); o.AddComponent<MeshRenderer>().sharedMaterial = RailLook; o.AddComponent<MeshCollider>(); o.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); var t = o.AddComponent<Trellis>();
+            for (int i = 0; i < way.Length; i++) { var k = new GameObject("Point " + (i + 1)).transform; k.SetParent(o.transform, false); k.position = way[i]; } t.Set(Wide, 0.6f, 0.06f, LatticeHoles);
+            for (int side = -1; side <= 1; side += 2) foreach (float z in new[] { 88.2f, 77f, 66.2f }) { GameObject post = Put(Room + "Wooden_Toys/Wooden_Cylinder_02.prefab", g, new Vector3(X + side * (Wide * 0.5f + 0.2f), 0f, z), Quaternion.identity, new Vector3(0.05f, (z > 88f ? 6.6f : 9.5f) / 10f, 0.05f)); post.name = "Post"; foreach (Collider c in post.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c); }
+            Block("Trellis stand", g, new Vector3(X, 0f, 57f), new Vector3(7f, Stand, 7f), Quaternion.identity); Grips(g, X - 3.5f, X + 3.5f, 53.5f, 60.5f, Stand, "lrbf"); _log.Append("trellis ").Append(t.Shape != null ? t.Shape.Length.ToString("F1") : "MISSING").Append(" long; ");
         }
 
         // ---------- the horse's track ----------

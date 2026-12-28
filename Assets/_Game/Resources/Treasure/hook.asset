@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e424cbffd7654c2a954bf2be1021f45f, type: 3}
+  m_Name: hook
+  m_EditorClassIdentifier: 
+  title: HOOK
+  line: Swing from anything it can catch.
+  key: Q
+  padKey: LB
+  grants: 1
+  model: {fileID: 8061618267297074344, guid: be29913890de8034ba8fd5812411afd2, type: 3}
+  chest: {fileID: 4677653806600184416, guid: c526f85b95167cb47b6e79d8654503a8, type: 3}

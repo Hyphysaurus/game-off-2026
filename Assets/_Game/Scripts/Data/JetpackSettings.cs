@@ -10,12 +10,20 @@ namespace ShiftJam
 
         [Header("The burst (a jump is 2 high, the spring shoes' 3.4)")]
         [Tooltip("Bursts before it has to touch the ground.")] [Range(1, 5)] public int bursts = 1;
-        [Tooltip("Seconds it pushes with Jump held. With the numbers below a full burst is about 4.4 high.")] [Range(0.1f, 2f)] public float seconds = 0.42f;
+        [Tooltip("Seconds it pushes with Jump held. With the numbers below a full burst is about 5.1 high.")] [Range(0.1f, 2f)] public float seconds = 0.5f;
         [Tooltip("How hard it pushes, and the fastest it goes up.")] [Min(1f)] public float push = 40f;
         [Min(1f)] public float fastest = 9f;
         [Tooltip("A fall is caught this hard first; that time is not taken off the burst.")] [Min(1f)] public float catches = 90f;
         [Tooltip("Let go of Jump: the share of the rise that is left, as with a jump. And the shortest burst there is, seconds of rising: a tap always stops a fall.")] [Range(0f, 1f)] public float cut = 0.5f;
         [Range(0f, 0.4f)] public float least = 0.14f;
+
+        [Header("The hover: Jump still held when the burst is done (D-0628)")]
+        [Tooltip("Seconds it holds him up after the top of the burst. 0: no hover, the burst is all.")] [Range(0f, 4f)] public float hover = 1f;
+        [Tooltip("How fast he sinks meanwhile. No height is gained by it, only time and distance.")] [Min(0f)] public float hoverSink = 1f;
+        [Tooltip("The flames in the hover, against the burst's; they shrink to the second as it runs out.")] public Vector2 hoverFlames = new Vector2(0.7f, 0.25f);
+        [Tooltip("The last so many seconds it sputters.")] [Range(0f, 1f)] public float sputters = 0.35f;
+        [Range(0f, 1f)] public float hoverLoud = 0.22f;
+        [Tooltip("Falling, and so many seconds from the ground: a press of Jump is the next jump, not a burst (the motor remembers a press for 0.12). Not when the landing would break him.")] [Range(0f, 0.12f)] public float landsIn = 0.11f;
 
         [Header("On the back")]
         [Tooltip("The model: a skinned piece that follows one bone (ithappy's Backpack_022).")] public GameObject model;
@@ -56,7 +64,8 @@ namespace ShiftJam
         public string takeOff = "Hang the jetpack back";
         public string tooBig = "Far too small for this back";
         public string gotTitle = "Jetpack!";
-        [Tooltip("{0} = the key.")] public string gotWords = "Press <b>{0}</b> again in the air for one burst up. The ground fills it again.";
+        [Tooltip("{0} = the key.")] public string gotWords = "Press <b>{0}</b> again in the air and hold it: up, then hover. The ground fills it again.";
+        [Tooltip("Once it is his: how to change over. {0} = the key.")] public string swapWords = "<b>{0}</b> takes it off: then Jump opens the paper plane again.";
         [Tooltip("Beside the key while the toy falls.")] public string airborneWords = "Jetpack";
 
         private static JetpackSettings _loaded;

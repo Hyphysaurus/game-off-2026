@@ -177,6 +177,7 @@ namespace ShiftJam
         private bool OnAirJump()
         {
             if (Pack == null) return Pull(OnJump);
+            if (!Gliding && Pack.Lands) return false;   // the motor remembers the press: it is the next jump's
             if (!Pack.CanBurst) { if (!Gliding) Pack.Dry(); return Pull(null); }   // spent: Jump still lets go of the parachute
             if (Gliding) Fold("changed", true, true);
             return Pack.Burst();

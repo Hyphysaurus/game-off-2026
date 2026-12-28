@@ -61,11 +61,11 @@ namespace ShiftJam
         private void Pair(TrellisMotion m, TrellisSettings s, float scale, Vector2 rightHome, Vector2 leftHome, float pace, float dt, ref Limb right, ref Limb left, bool hands)
         {
             float seconds = Mathf.Lerp(s.swing.x, s.swing.y, pace); Runs(ref right, seconds, dt, hands); Runs(ref left, seconds, dt, hands);
-            float a = Late(m, right, rightHome), b = Late(m, left, leftHome), step = s.stride * scale, far = step * 2.4f; bool first = a >= b;
+            float a = Late(m, right, rightHome), b = Late(m, left, leftHome), step = s.stride * scale, far = step * 1.7f; bool first = a >= b;
             for (int i = 0; i < 2; i++, first = !first)
             {
-                if (first) { if (!right.known || !right.swings && a > step && (!left.swings || a > far)) Goes(m, s, scale, rightHome, ref right, left, hands); }
-                else if (!left.known || !left.swings && b > step && (!right.swings || b > far)) Goes(m, s, scale, leftHome, ref left, right, hands);
+                if (first) { if (!right.known || !right.swings && a > step && (!left.swings || a > far)) Goes(m, s, scale, rightHome, seconds, ref right, left, hands); }
+                else if (!left.known || !left.swings && b > step && (!right.swings || b > far)) Goes(m, s, scale, leftHome, seconds, ref left, right, hands);
             }
             // nothing left within reach (the lattice's foot, a hole): it lets go
             if (right.known && !right.swings && a > far * 1.6f) right.known = false; if (left.known && !left.swings && b > far * 1.6f) left.known = false;
@@ -75,10 +75,10 @@ namespace ShiftJam
 
         private static float Late(TrellisMotion m, in Limb limb, Vector2 home) => !limb.known ? 0f : (new Vector2(limb.on.x * m.On.CellAlong, limb.on.y * m.On.CellAside - m.On.Wide * 0.5f) - home).magnitude;
 
-        private static void Goes(TrellisMotion m, TrellisSettings s, float scale, Vector2 home, ref Limb limb, in Limb other, bool hand)
+        private static void Goes(TrellisMotion m, TrellisSettings s, float scale, Vector2 home, float seconds, ref Limb limb, in Limb other, bool hand)
         {
-            Vector2 on = m.Speed.sqrMagnitude > 0.01f ? m.Speed.normalized * (s.stride * 0.5f * scale) : Vector2.zero; if (!m.On.Nearest(home.x + on.x, home.y + on.y, other.known ? other.on : new Vector2Int(-99, -99), out Vector2Int to)) return;
-            var was = limb; limb.on = to; if (Late(m, new Limb { on = to, known = true }, home) > s.stride * scale * (hand ? 3f : 1.8f)) { limb = was; return; }
+            home += m.Speed * seconds; /* where the body will be when it lands: aimed at where it is now, it came down behind it at speed */ if (!m.On.Nearest(home.x, home.y, other.known ? other.on : new Vector2Int(-99, -99), out Vector2Int to)) return;
+            var was = limb; limb.on = to; if (Late(m, new Limb { on = to, known = true }, home) > s.stride * scale * 1.8f) { limb = was; return; }
             if (was.known && was.on == to) return; bool had = was.known; limb.from = had ? Hold(m, was, hand ? s.wrist * scale : s.ankle * scale) : Vector3.zero; limb.known = true; limb.swings = had; limb.t = had ? 0f : 1f;
         }
 

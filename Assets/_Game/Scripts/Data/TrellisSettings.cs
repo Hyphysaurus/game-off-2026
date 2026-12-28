@@ -47,7 +47,7 @@ namespace ShiftJam
         [Tooltip("The feet: to the side, and below the hands.")] [Min(0f)] public float feetApart = 0.15f;
         [Min(0f)] public float feetBelow = 1.18f;
         [Tooltip("A hand or foot moves on once it is this far from where it belongs.")] [Min(0.05f)] public float stride = 0.42f;
-        [Tooltip("Seconds it is on the way: slowly, and at the fastest.")] public Vector2 swing = new Vector2(0.2f, 0.08f);
+        [Tooltip("Seconds it is on the way: slowly, and at the fastest.")] public Vector2 swing = new Vector2(0.2f, 0.1f);
         [Tooltip("On the way it comes this far off the lattice.")] [Min(0f)] public float lifts = 0.16f;
         [Tooltip("The wrist and the ankle, off the laths.")] [Min(0f)] public float wrist = 0.08f;
         [Min(0f)] public float ankle = 0.12f;

@@ -309,7 +309,7 @@ namespace ShiftJam
         private static void Pack()
         {
             Transform g = Group("Jetpack"); const float X = -28.5f, Wide = 6f; void Stand(string n, float z0, float z1, float high, string sides) { Block(n, g, new Vector3(X, 0f, (z0 + z1) * 0.5f), new Vector3(Wide, high, z1 - z0), Quaternion.identity).AddComponent<ClimbFace>().Set(ClimbFace.Kind.Not); Grips(g, X - Wide * 0.5f, X + Wide * 0.5f, z0, z1, high, sides); }
-            Sign("Jetpack", "Take it off the stand. <b>Jump</b> again in the air:\na burst up. <b>Hold on</b> and it hovers.\nThe ground fills it.", g, new Vector3(-20f, 0f, -73f), 0f);
+            Sign("Jetpack", "Take it off the stand. <b>Jump</b> again\nin the air: up. <b>Hold on</b>: it hovers.\nThe ground fills it.", g, new Vector3(-20f, 0f, -73f), 0f);
             Stand("Pack step", -70f, -60f, 5.5f, "f"); Stand("Pack gap", -45f, -37f, 5.5f, "bf"); Stand("Pack step and gap", -25f, -17f, 10f, "bf"); Stand("Pack hover gap", 16f, 25f, 8f, "bf");   // 33 across: by the motor's sums a sprint and the burst make 28.7 at the very best, with the hover 40
             var stand = new GameObject("Jetpack stand"); stand.transform.SetParent(g, false); stand.transform.position = new Vector3(-20f, 0f, -77.5f); var near = stand.AddComponent<BoxCollider>(); near.isTrigger = true; near.size = new Vector3(3.8f, 3f, 3.8f); near.center = new Vector3(0f, 1.3f, 0f);
             Block("Foot", stand.transform, stand.transform.position, new Vector3(2f, 0.9f, 1.7f), Quaternion.identity, dark: true); GameObject shown = Put(PackModel, stand.transform, stand.transform.position + new Vector3(0f, 0.9f - 0.53f * 1.7f, 0.15f), Quaternion.identity, Vector3.one * 1.7f); shown.name = "Shown"; stand.AddComponent<JetpackStand>().Fit(shown);

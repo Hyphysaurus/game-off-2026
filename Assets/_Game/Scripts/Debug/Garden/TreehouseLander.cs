@@ -248,13 +248,30 @@ namespace ShiftJam
 
         // ---------- life size's way up ----------
 
+        /// <summary>How far over the boards the climb ends (D-0636; it was 3: the hands took hold of air, and the body dropped on to the deck).</summary>
+        private const float LadderOver = 0.4f;
+
+        /// <summary>Only the ladder's end, in the scene as it stands.</summary>
+        [MenuItem("Shift Jam/House/Garden/Treehouse Ladder: Hands On The Boards (D-0636)")]
+        public static void LadderEnd()
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_Game/Scenes/Greybox.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+            HandLine line = Object.FindObjectsByType<HandLine>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(h => h.name == "Rope ladder" && h.transform.root.name.StartsWith("Treehouse"));
+            if (line == null) { Debug.LogError("[Ladder] FAILED: no rope ladder in the treehouse"); return; }
+            Physics.SyncTransforms(); var so = new SerializedObject(line); SerializedProperty way = so.FindProperty("way"); Transform t = line.transform; Vector3 last = t.TransformPoint(way.GetArrayElementAtIndex(way.arraySize - 1).vector3Value);
+            if (!Physics.Raycast(last + Vector3.up * 5f, Vector3.down, out RaycastHit deck, 20f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) { Debug.LogError("[Ladder] FAILED: no boards at its end"); return; }
+            for (int i = 1; i < way.arraySize; i++) { Vector3 at = t.TransformPoint(way.GetArrayElementAtIndex(i).vector3Value); at.y = deck.point.y + LadderOver; way.GetArrayElementAtIndex(i).vector3Value = t.InverseTransformPoint(at); }
+            so.ApplyModifiedPropertiesWithoutUndo(); UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene); UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+            Debug.Log($"[Ladder] boards ({deck.collider.name}) at {deck.point.y:F2}; the climb ended {last.y - deck.point.y:F2} over them, now {LadderOver}. saved");
+        }
+
         private static void Ladder(Transform p)
         {
             const float x = 9f, z = -63.6f; Transform t = Child(p, "Rope ladder", T(x, 0f, z)); var rng = new System.Random(3);
             foreach (float side in new[] { -11f, 11f }) { Rod(t, "Rope", T(x + side, 2f, z), T(x + side, Deck + 1.2f, z), 1.1f, _cord); Rod(t, "Rope", T(x + side, Deck + 1.2f, z), T(x + side, Deck + 1.2f, -50f), 1.1f, _cord); Ball(t, "Knot", T(x + side, Deck + 1.4f, -50f), 2.6f, _cord); }
             for (float h = 9f; h < Deck - 4f; h += 13.2f) Rod(t, "Rung", T(x - 12.4f, h + (float)rng.NextDouble(), z), T(x + 12.4f, h + (float)rng.NextDouble(), z), 2.3f, _wood);
             var line = t.gameObject.AddComponent<HandLine>(); float stand = z - 12.4f; Vector3 On(float h, float at) => t.InverseTransformPoint(T(x, h, at));
-            _l.Set(line, ("kind", HandLine.Kind.Ladder), ("way", new[] { On(0.6f, stand), On(Deck + 3f, stand), On(Deck + 3f, -42f) }), ("toy", false), ("lifeSize", true), ("prompt", "Climb the ladder"), ("wrongSize", "The rungs are far apart for me. There are old boards on the trunk..."), ("howTitle", ""), ("how", ""), ("speed", 1.5f),
+            _l.Set(line, ("kind", HandLine.Kind.Ladder), ("way", new[] { On(0.6f, stand), On(Deck + LadderOver, stand), On(Deck + LadderOver, -42f) }), ("toy", false), ("lifeSize", true), ("prompt", "Climb the ladder"), ("wrongSize", "The rungs are far apart for me. There are old boards on the trunk..."), ("howTitle", ""), ("how", ""), ("speed", 1.5f),
                 ("takes", Sound("Hook_Rope_Creak_01")), ("stops", Sound("Hook_Rope_Creak_02")));
             Touch(t, "At the foot", T(x, 26f, stand - 4f), V(34f, 56f, 34f)); Touch(t, "At the top", T(x, Deck + 28f, -44f), V(30f, 60f, 30f));
         }

@@ -11727,6 +11727,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7393615783925906260, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
       insertIndex: -1
       addedObject: {fileID: 777960006}
+    - targetCorrespondingSourceObject: {fileID: 7393615783925906260, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 777960007}
   m_SourcePrefab: {fileID: 100100000, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
 --- !u!4 &777960004 stripped
 Transform:
@@ -11759,6 +11762,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 5, z: 5}
   m_Center: {x: 0, y: 2.5, z: 0}
+--- !u!114 &777960007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777960005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81c1078f568ccc458709becfd4cdad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ClimbFace
+  kind: 0
 --- !u!1001 &779925883
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29123,6 +29139,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5951311548642104558, guid: 41d815c8e020e624380ca51efd54b06f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1831585126}
+    - targetCorrespondingSourceObject: {fileID: 5951311548642104558, guid: 41d815c8e020e624380ca51efd54b06f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1831585127}
   m_SourcePrefab: {fileID: 100100000, guid: 41d815c8e020e624380ca51efd54b06f, type: 3}
 --- !u!4 &1831585124 stripped
 Transform:
@@ -29155,6 +29174,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 5, z: 5}
   m_Center: {x: 0, y: 2.5, z: 0}
+--- !u!114 &1831585127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831585125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81c1078f568ccc458709becfd4cdad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ClimbFace
+  kind: 0
 --- !u!1001 &1832150096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32321,6 +32353,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7393615783925906260, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2028567869}
+    - targetCorrespondingSourceObject: {fileID: 7393615783925906260, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2028567870}
   m_SourcePrefab: {fileID: 100100000, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
 --- !u!4 &2028567867 stripped
 Transform:
@@ -32353,6 +32388,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 5, z: 5}
   m_Center: {x: 0, y: 2.5, z: 0}
+--- !u!114 &2028567870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028567868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81c1078f568ccc458709becfd4cdad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.ClimbFace
+  kind: 1
 --- !u!1 &2029764548
 GameObject:
   m_ObjectHideFlags: 0

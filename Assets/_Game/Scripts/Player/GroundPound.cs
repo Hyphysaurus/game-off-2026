@@ -19,7 +19,7 @@ namespace ShiftJam
 
         private PoundSettings _s; private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves; private PlayerStance _stance; private PlayerAnimation _animation;
         private PlayerBody _body; private WeaponHolder _holder; private Respawn _respawn; private Grapple _hook; private AudioSource _ear;
-        private bool _crouchWas, _lineWas, _spent, _jump, _kicks; private float _pressedAt = -10f, _askedAt = -10f, _landedAt = -10f, _touchedAt, _staysTill, _t, _was, _fromY, _own, _lowest, _stuck, _sits, _lies, _squats; private Vector3 _flat;
+        private bool _crouchWas, _lineWas, _spent, _jump, _kicks; private float _pressedAt = -10f, _askedAt = -10f, _landedAt = -10f, _touchedAt, _staysTill, _t, _was, _fromY, _own, _rises, _lowest, _stuck, _sits, _lies, _squats; private Vector3 _flat;
 
         public Stage Now { get; private set; }
         /// <summary>Pounds and dives so far (for checks).</summary>
@@ -76,7 +76,7 @@ namespace ShiftJam
         private void Begin()
         {
             _pressedAt = _askedAt = -10f; _jump = false; _spent = true; _t = _stuck = 0f; Pounds++; float s = Scale;
-            _was = _motor.LandingSpeedAfter(0f); _fromY = _lowest = transform.position.y; _flat = _motor.PlanarVelocity; _own = _flat.magnitude / s;   // read before the line has the body
+            _was = _motor.LandingSpeedAfter(0f); _fromY = _lowest = transform.position.y; _flat = _motor.PlanarVelocity; _own = _flat.magnitude / s; _rises = _motor.MoveRise(_s.rises, false);   // read before the line has the body
             Now = Stage.Flips; if (_stance != null) _stance.SpendCrouch(); Pull(Vector3.zero);
             if (_animation != null && _animation.Has(PlayerAnimation.Flip)) _animation.Play(PlayerAnimation.Flip, AnticsSettings.Load().flipClip / Mathf.Max(0.05f, _s.flip), 0f, 0.05f);
             Say(_s.flips, _s.flipsLoud); Toasts.OnceFor(this, "pound", _s.hint, ToastKind.Tip, _s.title);
@@ -92,7 +92,7 @@ namespace ShiftJam
             float s = Scale; if (_jump) { _jump = false; if (_s.dive && (Now == Stage.Flips || _t <= _s.late)) { Dive(s); return; } }
             if (Now == Stage.Flips)
             {
-                if (_t < _s.flip) { Pull(PoundMotion.Flip(_flat, _t, _s.flip, _s.carries, _s.rises * s)); _t += dt; return; }
+                if (_t < _s.flip) { Pull(PoundMotion.Flip(_flat, _t, _s.flip, _s.carries, _rises * s)); _t += dt; return; }
                 Now = Stage.Slams; _t = 0f; _lowest = transform.position.y; if (_animation != null && _animation.On == PlayerAnimation.Flip) _animation.ResumeInto(PlayerAnimation.Air);
             }
             else
@@ -132,10 +132,10 @@ namespace ShiftJam
 
         private void Dive(float s)
         {
-            Vector3 way = _motor.Stick(_input.Move); way.y = 0f; if (way.sqrMagnitude < 0.05f) way = transform.forward; way.y = 0f; way.Normalize(); float fast = Mathf.Min(_s.diveMost, Mathf.Max(_s.diveSpeed, _own)), drop = (_fromY - transform.position.y) / s;
+            Vector3 way = _motor.Stick(_input.Move); way.y = 0f; if (way.sqrMagnitude < 0.05f) way = transform.forward; way.y = 0f; way.Normalize(); float fast = Mathf.Min(_s.diveMost, Mathf.Max(_s.diveSpeed, _own)), drop = (_fromY - transform.position.y) / s, up = _motor.MoveRise(_s.diveUp, false);
             if (_animation != null && _animation.On == PlayerAnimation.Flip) _animation.ResumeInto(PlayerAnimation.Air);
-            Now = Stage.Dives; Dives++; _askedAt = -10f; _kicks = true; _motor.Kick(way * (fast * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.diveUp * s), _s.steer * s, _s.drag); _kicks = false;
-            _motor.Owe(PoundMotion.Owes(_was, drop, _s.diveUp, _motor.OwnGravity)); if (_moves != null) _moves.NextLanding = true;
+            Now = Stage.Dives; Dives++; _askedAt = -10f; _kicks = true; _motor.Kick(way * (fast * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * up * s), _s.steer * s, _s.drag); _kicks = false;
+            _motor.Owe(PoundMotion.Owes(_was, drop, up, _motor.OwnGravity)); if (_moves != null) _moves.NextLanding = true;
             transform.rotation = Quaternion.LookRotation(way, Vector3.up); Shows(); Playtest.PlayLog.Tell($"dive: at {fast:F0}, came with {_own:F0}");
         }
 

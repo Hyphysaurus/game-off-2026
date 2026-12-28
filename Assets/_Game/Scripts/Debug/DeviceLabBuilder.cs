@@ -264,7 +264,21 @@ namespace ShiftJam
         {
             Transform g = Group("Climbing"); Sign("Climbing", "<b>Jump straight at it</b>, or push against it.\nWood holds. Tiles are too slick.\n<b>Space</b> leaps, <b>C</b> lets go.", g, new Vector3(-49.5f, 0f, 58f), 0f);
             Block("Wood wall", g, new Vector3(-40f, 0f, 66f), new Vector3(8f, 14f, 8f), Quaternion.identity); Block("Tile wall", g, new Vector3(-32f, 0f, 66f), new Vector3(8f, 14f, 8f), Quaternion.identity, Look("LabTile", new Color(0.62f, 0.84f, 0.93f), 0.95f, 0.1f));
-            Block("High wood wall", g, new Vector3(-40f, 0f, 74f), new Vector3(8f, 28f, 8f), Quaternion.identity, dark: true);
+            Block("High wood wall", g, new Vector3(-40f, 0f, 74f), new Vector3(8f, 28f, 8f), Quaternion.identity, dark: true); MarkClimbs(g);
+        }
+
+        /// <summary>D-0633: only what is marked is climbed; these are.</summary>
+        private static int MarkClimbs(Transform g)
+        {
+            int n = 0; foreach (Transform t in g) if (t.name == "Wood wall" || t.name == "Tile wall" || t.name == "High wood wall") { if (!t.TryGetComponent(out ClimbFace face)) face = t.gameObject.AddComponent<ClimbFace>(); face.Set(t.name == "Tile wall" ? ClimbFace.Kind.Slick : ClimbFace.Kind.Holds); EditorUtility.SetDirty(face); n++; } return n;
+        }
+
+        /// <summary>The marks put on the walls that stand in the lab, everything else in it as it is.</summary>
+        [MenuItem("Shift Jam/Device Lab/Mark The Climbing Walls (D-0633)")]
+        public static void MarkLand()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return; Scene lab = SceneManager.GetSceneByPath(ScenePath); if (lab.isLoaded && lab.isDirty) { Debug.LogWarning("Device Lab: it has unsaved changes; nothing was done."); return; } bool own = !lab.isLoaded; if (own) lab = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            int n = lab.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).Where(t => t.name == "Climbing").Sum(MarkClimbs); if (n > 0) { EditorSceneManager.MarkSceneDirty(lab); EditorSceneManager.SaveScene(lab); } if (own && SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(lab, true); Debug.Log($"Device Lab: {n} climbing walls marked.");
         }
 
         // ---------- the rails ----------
@@ -354,7 +368,7 @@ namespace ShiftJam
 
         // ---------- the ground pound and the dive ----------
 
-        /// <summary>North along x -80: blocks to break, a step only the high jump out of a pound gets up on (the third of three jumps goes 3.8), a gap for a jump and a dive, and one
+        /// <summary>North along x -80: blocks to break, a step for the high jump out of a pound (the third of three jumps goes 3.8; a backflip with a spin and a dive just gets there too, D-0633), a gap for a jump and a dive, and one
         /// for a long jump and a dive. The edges cannot be caught, or a jump too short would do; a ramp beside each stand leads back up to try again.</summary>
         internal const float PoundStep = 4.3f, DiveGap = 14f, LongDiveGap = 18.5f;
         private static void Drums()

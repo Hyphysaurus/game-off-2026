@@ -9,8 +9,9 @@ namespace ShiftJam
         [Tooltip("OFF SWITCH.")] public bool on = true;
         [Tooltip("Who may.")] public bool toy = true, lifeSize;
 
-        [Header("What can be climbed: everything, but for these")]
-        [Tooltip("Parts of the name of the material or the thing. Hands slip off it. A ClimbFace on a thing overrules this.")]
+        [Header("What can be climbed")]
+        [Tooltip("Only what has a ClimbFace on it or on what holds it (D-0633). Off: everything that is not slick by its name.")] public bool onlyMarked = true;
+        [Tooltip("Parts of the name of the material or the thing. Hands slip off it. A ClimbFace on a thing overrules this. Not asked with Only Marked on.")]
         public string[] slick = { "Glass", "Window", "Mirror", "Tile", "Ceramic", "Porcelain", "Marble", "Metal", "Steel", "Chrome", "Plastic", "Fridge", "Oven", "Sink", "Washer", "Microwave", "Slick" };
 
         [Header("Getting on")]

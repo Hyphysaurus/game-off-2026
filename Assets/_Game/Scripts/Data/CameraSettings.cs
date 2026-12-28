@@ -46,6 +46,10 @@ namespace ShiftJam
         public float kidFieldOfView = 70f;
         [Tooltip("Near clip plane at kid size; it shrinks with the player so toy-size views do not clip.")]
         public float nearClip = 0.08f;
+        [Tooltip("D-0634: at life size with empty hands, a wall behind the player no longer pushes the camera into his back: it stays where it is and does not draw what is between. Off = as before. To try it in the editor without this tick: Shift Jam > Try > See-Through Walls (F11 in Play).")]
+        public bool seeThroughWalls;
+        [Min(0f), Tooltip("Own units kept free behind the body where nothing is cut away: depth of the body, and half its height for a view from above.")]
+        public Vector2 seeThroughBody = new Vector2(0.3f, 0.45f);
 
         [Header("Look")]
         public float minPitch = -25f;

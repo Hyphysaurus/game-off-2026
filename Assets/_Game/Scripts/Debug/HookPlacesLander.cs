@@ -75,6 +75,8 @@ namespace ShiftJam
         /// <summary>For the other landers that build with the same pieces (D-0581: the treehouse, the street): their log, their coins' trail.</summary>
         internal static void Begin(MiniGameLanding l, string trail) { _l = l; _trail = trail; _coin = 0; Materials(); }
         internal static int CoinsLaid => _coin;
+        /// <summary>One part of a place is built again: its coins get the numbers they had. The number is a coin's name in the save, and the other parts' coins keep theirs (D-0633).</summary>
+        internal static void SameCoins(Transform had) { Collectible[] old = had.GetComponentsInChildren<Collectible>(true).Where(c => c.name.StartsWith("Coin " + _trail + " ")).ToArray(); if (old.Length > 0) _coin = old.Min(c => new SerializedObject(c).FindProperty("index").intValue); }
 
         // ---------- what belongs to a place but hangs on something else ----------
 

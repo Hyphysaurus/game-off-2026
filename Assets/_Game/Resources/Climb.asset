@@ -15,6 +15,7 @@ MonoBehaviour:
   on: 1
   toy: 1
   lifeSize: 0
+  onlyMarked: 1
   slick:
   - Glass
   - Window

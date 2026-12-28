@@ -42,7 +42,7 @@ namespace ShiftJam
             if (_shifter != null && (_shifter.Shifting || !(_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize))) return false;
             if (_pound == null) TryGetComponent(out _pound); if (_pound != null && _pound.Now != GroundPound.Stage.None) return false;   // a dive is a dive
             float s = Scale, up = _motor.Velocity.y; if (up <= 0f && WallFeeler.Under(transform, transform.position, Mathf.Max(_s.leastHeight * s, -up * _s.landsIn), 0.2f * s)) return false;
-            float was = _motor.LandingSpeedAfter(0f); _spent = true; _t = 0f; Spins++; _motor.Whirl(_s.rises, _s.keeps); if (was > 0f) _motor.Owe(PoundMotion.Owes(was, 0f, _s.rises, _motor.OwnGravity));
+            float was = _motor.LandingSpeedAfter(0f), rises = _motor.MoveRise(_s.rises, true); _spent = true; _t = 0f; Spins++; _motor.Whirl(rises, _s.keeps); if (was > 0f) _motor.Owe(PoundMotion.Owes(was, 0f, rises, _motor.OwnGravity));
             if (_acrobat == null) TryGetComponent(out _acrobat); if (_acrobat != null) _acrobat.Upright();
             MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * s), _s.dustSize * s); Say(); Toasts.OnceFor(this, "spin", _s.hint, ToastKind.Tip, _s.title);
             Playtest.PlayLog.Tell($"spin: {(up > 0f ? "going up" : "falling")} at {Mathf.Abs(up) / s:F0}"); return true;

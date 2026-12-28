@@ -25,6 +25,10 @@ namespace ShiftJam
         internal static readonly Vector3 Foot = new Vector3(1155f, -160.7f, 430f);
         /// <summary>The deck's top over the oak's foot.</summary>
         internal const float Deck = 142f;
+        /// <summary>D-0633: from step to step where the spring shoes are the way up (here, and the kitchen's tins). All other moves together end at 4.6 (MovementSettings, Most Up),
+        /// and the body still gets over an edge 0.3 higher than that; the shoes get up 5.4.</summary>
+        internal const float ShoeStep = 5.1f;
+        internal const float TopShelf = 8f * ShoeStep;
         private const float Yaw = 15f, Size = 36f;
 
         private static MiniGameLanding _l; private static GroundsKit _k; private static MeshCollider _bark; private static Material _sawn, _paper, _dark, _boards, _old, _hay;
@@ -48,7 +52,7 @@ namespace ShiftJam
             GameObject root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName); bool some = only != null && only.Length > 0 && root != null;
             if (!some) { foreach (GameObject old in scene.GetRootGameObjects().Where(g => g.name == RootName).ToList()) Object.DestroyImmediate(old); root = new GameObject(RootName); SceneManager.MoveGameObjectToScene(root, scene); }
             Transform p = root.transform;
-            void Step(string what, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) Object.DestroyImmediate(had.gameObject); } Transform t = Child(p, what, Foot); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
+            void Step(string what, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) { SameCoins(had); Object.DestroyImmediate(had.gameObject); } } Transform t = Child(p, what, Foot); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
             Step("Neighbours", _ => Neighbours());
             Step("Oak", Oak); Step("Deck", Floor); Step("Railing", Railing); Step("Clubhouse", Clubhouse); Step("Rope ladder", Ladder); Step("Old way up", OldWay); Step("Treasure shelves", Shelves); Step("Ziplines", Lines);
             int one = 0; foreach (Transform t in p) if (!some || only.Contains(t.name)) one += MeshPile.Merge(t, "Treehouse/Small " + t.name, q => q.name.StartsWith("Loose board")); _l.Say($"{one} small things drawn as {p.childCount} at most; {MeshPile.LightBees()}");
@@ -359,7 +363,7 @@ namespace ShiftJam
         private static void Shelves(Transform p)
         {
             var pile = new MeshPile(_ => _old); GameObject[] wood = { MeshPile.Prefab("TAI_Plank_01A"), MeshPile.Prefab("TAI_Plank_02A") }; Transform solid = Child(p, "Shelves to stand on", Foot); var rng = new System.Random(4);
-            (float x, float h)[] at = { (-37f, 4.3f), (-51f, 8.6f), (-65f, 12.9f), (-79f, 17.2f), (-93f, 21.5f), (-105f, 25.8f), (-92f, 30.1f), (-78f, 34.4f) }; const float z = 47.6f;
+            (float x, float h)[] at = { (-37f, ShoeStep), (-51f, 2f * ShoeStep), (-65f, 3f * ShoeStep), (-79f, 4f * ShoeStep), (-93f, 5f * ShoeStep), (-105f, 6f * ShoeStep), (-92f, 7f * ShoeStep), (-78f, TopShelf) }; const float z = 47.6f;
             for (int i = 0; i < at.Length; i++)
             {
                 var (x, h) = at[i]; float wide = i == at.Length - 1 ? 13f : 9.6f; /* room between them: a toy running off one must not come up under the next */ Plank(pile, wood[i % 2], T(x - wide * 0.5f, Deck + h - 0.7f, z), T(x + wide * 0.5f, Deck + h - 0.7f, z), 10.4f, 1.3f, Vector3.up); Solid(solid, T(x, Deck + h - 0.7f, z), V(wide, 1.4f, 10.4f));
@@ -369,9 +373,9 @@ namespace ShiftJam
             pile.Make(p, "Treasure shelves", "Treehouse/Shelves", Foot);
             void On(int i, string model, float dx, float yaw, float tall) { var (x, h) = at[i]; GameObject g = Model(p, model, T(x + dx, Deck + h, z + 2.4f), V(0f, yaw, 0f), 1f, false); Bounds b = Seen(g); g.transform.localScale *= tall / b.size.y; b = Seen(g); g.transform.position += T(x + dx, Deck + h, z + 2.6f) - new Vector3(b.center.x, b.min.y, b.center.z); foreach (Renderer r in g.GetComponentsInChildren<Renderer>()) r.sharedMaterials = r.sharedMaterials.Select(_k.Worn).ToArray(); }
             On(1, "TAI_Skull_01A", -3f, 200f, 3f); On(3, "TFP_Bucket_Wood_01A", 3.4f, 10f, 4f); On(4, "TAI_Rock_Skull_01A", -3.2f, 170f, 2.6f); On(6, "TAI_Wood_Barrel_03A", 3.4f, 30f, 3.6f);
-            GameObject web = Trap(p, "Cobweb", T(-93f, Deck + 21.6f, 49f), 180f, 0.2f); web.name = "Shelf cobweb";
+            GameObject web = Trap(p, "Cobweb", T(-93f, Deck + 5f * ShoeStep + 0.1f, 49f), 180f, 0.2f); web.name = "Shelf cobweb";
             foreach (var (mid, size) in new[] { (T(-70f, Deck + 3f, 36f), V(84f, 7f, 34f)) }) { BoxCollider soft = Touch(p, "Soft landing (the club's cushions)", mid, size); soft.gameObject.AddComponent<SoftFall>(); }
-            Transform goal = Child(p, "Goal (top shelf)", T(-78f, Deck + 37.3f, z)); Star(goal, "tree-shelf", goal.position);
+            Transform goal = Child(p, "Goal (top shelf)", T(-78f, Deck + TopShelf + 2.9f, z)); Star(goal, "tree-shelf", goal.position);
         }
 
         // ---------- over the fence ----------

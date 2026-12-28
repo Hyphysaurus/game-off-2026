@@ -82,6 +82,10 @@ namespace ShiftJam
         [Range(0f, 180f), Tooltip("A second kick before landing must leave a wall facing at least this many degrees away from the last (no climbing one wall by kicking it over and over).")]
         public float wallKickTurn = 60f;
 
+        [Header("New moves in the air (D-0633)")]
+        [Min(0f), Tooltip("A high jump, a flip, a spin, a pound's flip and a dive in one flight lift him no higher than this in all, over where he last stood or held on (own units: the toy's plain jump is 2). The ground pound's high jump goes this high by itself. Steps that want the spring shoes are 5.1 high.")]
+        public float mostUp = 4.6f;
+
         [Header("Animation")]
         [Tooltip("Seconds the Animator keeps Grounded true after the capsule loses the floor, unless a jump started. Hides the one-frame ground flicker on steps and slopes.")]
         public float groundedGrace = 0.1f;

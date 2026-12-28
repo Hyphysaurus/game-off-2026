@@ -43,7 +43,7 @@ namespace ShiftJam
             GameObject root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName); bool some = only != null && only.Length > 0 && root != null;
             if (!some) { foreach (GameObject old in scene.GetRootGameObjects().Where(g => g.name == RootName).ToList()) Object.DestroyImmediate(old); root = new GameObject(RootName); SceneManager.MoveGameObjectToScene(root, scene); }
             Transform p = root.transform;
-            void Step(string what, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) Object.DestroyImmediate(had.gameObject); } Transform t = Child(p, what, new Vector3(M.x, Level, M.y)); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
+            void Step(string what, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) { SameCoins(had); Object.DestroyImmediate(had.gameObject); } } Transform t = Child(p, what, new Vector3(M.x, Level, M.y)); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
             Step("Ground", _ => Ground()); Step("Gate", _ => Gate()); Step("Road", Road); Step("Neighbours", Houses); Step("Fences", Fences); Step("Bounds", Bounds_); Step("Green", Green);
             Places(Step);
             int one = 0; foreach (Transform t in p) if (!some || only.Contains(t.name)) one += MeshPile.Merge(t, "Street/Small " + t.name); _l.Say($"{one} small things drawn as {p.childCount} at most");

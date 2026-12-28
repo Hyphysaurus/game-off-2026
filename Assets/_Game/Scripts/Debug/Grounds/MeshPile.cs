@@ -97,11 +97,12 @@ namespace ShiftJam
         internal static int Merge(Transform on, string file, Func<Transform, bool> keep = null)
         {
             bool Kept(Transform t) { if (keep != null) for (; t != null && t != on; t = t.parent) if (keep(t)) return true; return false; }
+            bool Moves(Transform t) { for (; t != null && t != on.parent; t = t.parent) if (t.GetComponent<MonoBehaviour>() != null) return true; return false; }   // not what stands over it: the place's own MiniGameFar is there when one part is built again (D-0633)
             var pile = new MeshPile(null); var done = new List<MeshRenderer>();
             foreach (MeshRenderer r in on.GetComponentsInChildren<MeshRenderer>(false))
             {
                 if (!r.enabled || PrefabUtility.IsPartOfPrefabInstance(r) || !r.TryGetComponent(out MeshFilter f) || f.sharedMesh == null || AssetDatabase.GetAssetPath(f.sharedMesh).StartsWith(Folder) || r.sharedMaterials.Any(m => m == null || m.renderQueue >= 2900)) continue;
-                if (r.GetComponentInParent<MonoBehaviour>() != null || r.GetComponentInParent<Rigidbody>() != null || r.GetComponentInParent<LODGroup>() != null || Kept(r.transform)) continue;
+                if (Moves(r.transform) || r.GetComponentInParent<Rigidbody>() != null || r.GetComponentInParent<LODGroup>() != null || Kept(r.transform)) continue;
                 pile.Add(f.sharedMesh.name == "Sphere" ? LowBall() : f.sharedMesh, r.transform.localToWorldMatrix, r.sharedMaterials); done.Add(r);
             }
             if (done.Count < 2) return 0; pile.Make(on, "Small things (one mesh)", file, on.position);

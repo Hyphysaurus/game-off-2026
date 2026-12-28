@@ -3,6 +3,67 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 28 Dec 2026, 09:18 — The stairs opened up, a deck on the landing (D-0635, step 1 of the stairs as the model section)
+
+His "i like these ideas, the whole point is to make the house and its environs feel like a world or city itself" and "feel free to expand the house layout ... opening walls". Maker: `CourseBuilder.StairsOpen`, menu Shift Jam > House > Stairs: Open Them Up. Numbers in `UpstairsLayout`. New root "House Stairs"; replaced parts are switched off, not deleted.
+
+- **The brick wall on the steps was a fault, not a design:** when the basement was dug, two floor tiles were swapped for cut ones, and the house shell took that spot for the open air. `HouseTiles` counts such tiles as floor now. Compared face by face, that wall is the only brick of the shell that changed.
+- **Lower flight:** open to the living room and the kitchen; the ceiling over its first half is 28 higher (from there on it was open already). Full 55 wide in the lower half; near the top a life-size body still has 32, because the playroom's floor lies over the rest.
+- **Deck:** where the veranda's flat roof was, level with the landing, 88 by 59, through an opening 48 wide and 105 high (one window gave way). Railing with a 30 wide gap and a plank to jump into the garden. It is under the playroom's window: two glides out of that (falling 0.35 and 0.5) go over it freely, a third reaches the ground beyond.
+- **Camera** (hidden Unity, wants 147), typical distance: stairs 45, landing 42, deck 91; with see-through walls (F11) 136, 131, 147. So the opening helps the look most, the camera still needs F11 on the stairs.
+- **Checked:** compiles; run twice with the same result; a life-size body passes from landing to deck, across it and out of the gap; 564 coins as before; nothing lost from the scene but the parts named; nine pictures looked at. Not run in Play.
+- **Next:** step 2 the climb (kicks for life size, rising air for the toy, vent and fan, banister slide, rope shortcut), step 3 the vehicles as the lines between the districts (train with stops, cars between floors, ice-cream van round the street).
+
+## 28 Dec 2026, 09:03 — Two things to try against the cramped feeling: a smaller life size, walls you see through (D-0634)
+
+His "proceed with your recomended options". Editor only, both off until ticked, nothing changes in a build.
+
+- **To try:** in Play, **F10** = smaller life size (50 tall instead of 63), **F11** = see-through walls. Or the menu Shift Jam > Try, which keeps the ticks for the next Play. Each flip is written to the play log.
+- **How the walls work:** at life size with empty hands, on foot, a wall behind him no longer pushes the camera into his back. The camera stays back and draws nothing nearer than just behind the body (`Camera/WallCut`, used in `ShoulderCamera`). No material or shader was changed. Looking up, or with a weapon drawn, it is as before.
+- **Checked** with the game's own camera code in a hidden Unity, half of the views get this camera distance (it wants 147), before / see-through: stairs 34 / 122, landing 36 / 121, upper hall 71 / 147, clubhouse 37 / 128, study 62 / 145, woods 111 / 147, living room 101 / 147. The body stays in sight in 93 to 99 % of them (92 % on the deck with both on), the floor is never cut under him. On five walks the biggest jump of the camera in one frame was 13 with it, 138 without.
+- **Seen in the pictures:** clubhouse and landing are clearly better. On the lower stairs one looks into the kitchen, the garden and the playroom at once: there the walls themselves have to go. Not checked in Play: how it feels, tools in the hand at the smaller size, the set places of the mini games.
+- **Around the stairs (measured):** a solid wall (x 285 to 415, z 21, from the floor to the ceiling) shuts the lower stairs off from the living room and the kitchen; it leaves 39 between the walls. Next: the design for the stairs as the model section, for his yes.
+
+## 28 Dec 2026, 08:48 — How much room life size has (measured; nothing changed)
+
+His "a lot of spaces still feel very cramped and tight, especially as a larger model" (stairs, landings, inside the treehouse, the woods, the cul-de-sac) and "lets explore how we can make each section built so far feel like traversal playgrounds and puzzle challenges". Measured in a hidden Unity with the life-size body (63 tall, 21 wide) and the camera's own sweep (it wants 147 behind him).
+
+- **Camera distance it really gets, half of the time:** stairs 34, landing 40, clubhouse 39, upper hall 72, attic 61, study 66, woods 120, street 147.
+- **Headroom:** a full life-size jump needs 133. Rooms are 110 to 130 high, attic 86, clubhouse 92, so it fits in none of the measured rooms, only over the stairs and outside.
+- **Way through:** stairs 54, landing 57, clubhouse 60, deck 40, woods 84 (trees are planted 62 and 70 apart), street 275.
+- **The cul-de-sac is not blocked:** the round is about 400 across and a life-size sprint is 427 a second, so it is over in a second.
+- **A smaller body, tried in the sums:** at scale 28 (50 tall) a full jump fits in 95 % or more of every room but attic and clubhouse. The camera on the stairs stays as bad: walls have to go or be seen through.
+- **Open:** his call on the body's size, then a design. Nothing agreed.
+
+## 28 Dec 2026, 08:33 — One height limit for the new moves, shelves and tins higher, climbing only on marked walls (D-0633)
+
+His "yes proceed with your choices", and "lets check the edge cases you listed in climbing, hook, zipline, ledge grips, and bounces". NOT committed.
+
+- **The limit:** no mix of the new moves lifts the toy more than 4.6 over where he last stood or held on (`mostUp` in `Data/MovementSettings`). Spin, pound flip and dive still stop a fall above that, they just lift nothing. A wall kick or the spring shoes count too once a new move has lifted him; without one everything is as before, and two facing walls are still kicked up as high as they go. `Player/AirRoom.cs`, asked by `PlayerMotor`.
+- **The shoes' routes:** treehouse shelves and kitchen tins now 5.1 from step to step (were 4.3 and 4.4). Top shelf, its star and the jetpack's chest are 6.4 higher.
+- **Climbing:** only what has a `ClimbFace` (`onlyMarked` in `Resources/Climb`). The lab's three walls are marked; nothing in the house is.
+- **The five edge cases** (worked out on the measured rooms, hidden):
+  - *Climbing* everywhere would open a lot of ground, about 25 up in one go. Hence marked walls only.
+  - *Hook:* reach 56, so a higher jump changes little; no hook star was seen to open without it. The hook's own swing was read, not worked out.
+  - *Ziplines, ropes:* letting go gives spin and pound back, but no star or chest opens by it.
+  - *Ledge grips:* a grip can now be caught about 2.6 higher than with the plain jump. Coins, no star.
+  - *Bounces:* pads throw a fixed height, so no gain there. But one place was missed before: the yard sale's game boxes (star `street-spring`, three steps of 4.3) can be done without the shoes. Left as it is: the shoes lie on the table right before them.
+- **Two older faults put right:** 13 treehouse coins shared their save number with another, so taking one hid both (the zipline's coins are now 13 to 27). And building one part of a place again gave its coins new numbers and left its small things unjoined (`HookPlacesLander.SameCoins`, `MeshPile.Merge`).
+- **Checked:** compiles outside and in the editor. Every order of moves at 30, 60 and 144 pictures a second: 4.64 at most without the shoes. The player's own collision body on the changed scenes: no mix lands on any shelf or the first three tins, the shoes land on all (first shelf 18 of 36 tries, the others 29 to 36). The fall rule: 102,564 falls, none lighter than the plain one. The house scene has the same objects as before. Stills of shelves and tins. Not run in Play by Claude.
+- **Known:** by the sums the paper plane already got a toy to the top shelf before this, gliding from the oak's high boards, and may just still do. The shoes used on top of a pound jump add little (5.4 in all). The lab's 4.3 pound step can also be done with a backflip, spin and dive.
+- **Next:** a garden route for the moves (short plan first).
+
+## 28 Dec 2026, 07:55 — What the new moves open too early (a check; built the same day, see above)
+
+House, yard, street and treehouse measured in a hidden Unity, then worked out what the toy gets up to with today's moves, with the new ones and with the spring shoes. The two routes below were then tried with the player's own collision body at 30, 60 and 144 pictures a second.
+
+- **Two routes meant for the spring shoes open:** the treehouse shelves (star `tree-shelf`, the jetpack chest at the top, 7 coins) and the kitchen tins (star `kitchen-cake`, 2 coins).
+- **Why:** the moves add up. Pound jump + spin + flip + dive rises 5.5 to 5.8, backflip + spin + flip + dive 4.9 to 5.2, the shoes 5.0 to 5.3. His body also gets over an edge about 0.3 above what he jumps. So steps of 4.8 alone keep nobody off, and the lab's 4.3 pound step can be done with a backflip, spin and flip.
+- **Proposed, waits for his word:** no mix of moves lifts the toy higher than the pound's own 4.6, and both routes get steps of 5.1 (now 4.3 and 4.4 to 4.6). Tried: the pound jump with everything added lands on none of the shelves and not on the first three tins; the shoes land on all, but the first shelf is tighter (18 of 36 tries, now 36).
+- **The other way, no building:** backflip and pound both 3.8 high with no mix going higher. Both routes stay shut as they are, but the pound then goes no higher than the third jump.
+- **Smaller things that open:** the paper map in the bedroom (6 up, only with moves added up), about 25 coins on life-size trails and high finds, two ropes in the upstairs hallway. The mushroom grove star is unclear: two checks disagreed.
+- **Limits:** climbing left out; the hook, lines, ledge grips, bounces and moving things are not in the sums. The other stars were not seen to open, which is no proof. The big map uses a grid of 0.5 to 1.
+
 ## 27 Dec 2026, 22:18 — The roll and the side flip go along his way (D-0632)
 
 His words after playing D-0631: "side flip and rolling animations can be polished in their orientation a bit but otherwise feels good".

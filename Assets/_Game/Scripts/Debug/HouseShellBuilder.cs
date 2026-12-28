@@ -79,7 +79,7 @@ namespace ShiftJam
             int bare = Bare(house, s, clear, skirtQuads, roofQuads, out int bareRoofs);
             int coverFaces = Covers(s, clear, skirtQuads, roofQuads);
 
-            int opened = Open(s, skirtQuads);
+            int opened = Open(s.openings, skirtQuads);
             var holder = new GameObject(RootName).transform;
             holder.SetParent(house, false);
             Part(holder, "Skirts", skirtQuads, s.skirt, s.textureTile, true);
@@ -96,10 +96,10 @@ namespace ShiftJam
 
         /// <summary>D-0555: ways in through the brick (the garage's door): every upright face that crosses an opening is cut round it, so
         /// neither the picture nor the boxes behind it (made from the picture) are left there.</summary>
-        private static int Open(HouseShellSettings s, List<Vector3[]> quads)
+        internal static int Open(Bounds[] ways, List<Vector3[]> quads)
         {
             int cut = 0;
-            foreach (Bounds way in s.openings)
+            foreach (Bounds way in ways)
                 foreach (Vector3[] q in quads.ToArray())
                 {
                     Vector3 lo = Vector3.Min(Vector3.Min(q[0], q[1]), Vector3.Min(q[2], q[3])), hi = Vector3.Max(Vector3.Max(q[0], q[1]), Vector3.Max(q[2], q[3]));

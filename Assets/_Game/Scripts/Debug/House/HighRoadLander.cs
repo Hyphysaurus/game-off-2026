@@ -37,7 +37,7 @@ namespace ShiftJam
             GameObject root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName); bool some = only != null && only.Length > 0 && root != null;
             if (!some) { foreach (GameObject old in scene.GetRootGameObjects().Where(g => g.name == RootName).ToList()) Object.DestroyImmediate(old); root = new GameObject(RootName); SceneManager.MoveGameObjectToScene(root, scene); }
             Transform p = root.transform;
-            void Step(string what, Vector3 at, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) Object.DestroyImmediate(had.gameObject); } Transform t = Child(p, what, at); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
+            void Step(string what, Vector3 at, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) { SameCoins(had); Object.DestroyImmediate(had.gameObject); } } Transform t = Child(p, what, at); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
             Physics.SyncTransforms();
             Step("Kitchen", V(600f, -119f, -200f), Kitchen); Step("Fairy lights", V(230f, -80f, -110f), FairyLights); Step("Lava", V(189f, -137f, -205f), Lava); Step("Balcony line", V(300f, -60f, 210f), Balcony);
             foreach (var (id, title, room) in new[] { ("kitchen-cake", "Midnight snack", "Downstairs"), ("lights-ride", "String of lights", "Downstairs"), ("floor-lava", "The floor is lava", "Downstairs"), ("balcony-ride", "Off the balcony", "Garden") }) _l.Star(id, title, room);
@@ -83,9 +83,9 @@ namespace ShiftJam
             Solid(spoon, S(11.6f, -0.1f), V(5f, 0.9f, 7f), spoon.rotation, "Bowl to stand on"); _l.Set(base_.gameObject.AddComponent<SpoonCatapult>(), ("spoon", spoon), ("seat", seat), ("lands", lands), ("high", 25f), ("dips", 0.6f), ("down", 1.6f), ("up", 60f), ("creak", Sound("Hook_Rope_Creak_03")), ("twang", Sound("Hook_Thud_01"))); Touch(base_, "Sit down", seat.position + Vector3.up * 1.6f, V(9f, 5f, 9f));
             foreach (var (x, y) in new[] { (590f, -99f), (604f, -94.6f), (618f, -94.2f), (632f, -98f) }) Coins(p, V(x, y, Mathf.Lerp(-181f, -178f, (x - 562f) / 93f))); Soft(p, V(657f, counter + 4f, -178f), V(26f, 9f, 24f)); Back(p, "counter", V(661f, counter + 4f, -176f), V(34f, 9f, 26f), V(662f, counter + 0.4f, -172f), 180f);
 
-            // past the stove (its plates and the kettle are the hook's place, D-0575) the tins: 4.6 from one to the next, only the spring shoes get up there
+            // past the stove (its plates and the kettle are the hook's place, D-0575) the tins: 5.1 from one to the next (D-0633), only the spring shoes get up there
             Material rim = Plain("Tin", 0.8f, 0.82f, 0.85f, 0.75f); rim.SetFloat("_Metallic", 0.7f); int n = 0; (Color label, string name)[] kinds = { (new Color(0.78f, 0.2f, 0.13f), "Tomatoes"), (new Color(0.2f, 0.45f, 0.25f), "Peas"), (new Color(0.92f, 0.66f, 0.16f), "Corn") };
-            foreach (var (x, z, h) in new[] { (674f, -241.6f, 4.4f), (663.4f, -242.6f, 8.8f), (652.8f, -242.2f, 13.2f) })
+            foreach (var (x, z, h) in new[] { (674f, -241.6f, TreehouseLander.ShoeStep), (663.4f, -242.6f, 2f * TreehouseLander.ShoeStep), (652.8f, -242.2f, 3f * TreehouseLander.ShoeStep) })
             {
                 var (c, name) = kinds[n++]; Vector3 foot = V(x, Physics.Raycast(V(x, -96f, z), Vector3.down, out RaycastHit under, 30f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ? under.point.y : counter, z); Shape(PrimitiveType.Cylinder, p, name, foot + Vector3.up * h * 0.5f, Quaternion.Euler(0f, n * 47f, 0f), V(9.4f, h * 0.5f, 9.4f), rim, false); Shape(PrimitiveType.Cylinder, p, name + " (label)", foot + Vector3.up * h * 0.5f, Quaternion.identity, V(9.6f, h * 0.5f - 0.5f, 9.6f), Plain("Label_" + name, c.r, c.g, c.b, 0.2f), false);
                 Solid(p, foot + Vector3.up * h * 0.5f, V(7.8f, h, 7.8f), Quaternion.identity, name); if (n < 3) Coins(p, foot + Vector3.up * (h + 1.5f));

@@ -440,6 +440,19 @@ namespace ShiftJam
             if (!settled || block <= _blockShare || settings.wallReturnSeconds <= 0f) _blockShare = block;
             else _blockShare = Mathf.Lerp(_blockShare, block, 1f - Mathf.Exp(-2.3f / settings.wallReturnSeconds * dt));
             float distance = Mathf.Min(swept, wanted * _blockShare);
+            // D-0634: at life size with empty hands a wall is looked through instead: the camera keeps its place, and the near plane lies behind the body.
+            float through = kid > 0.5f && !armed && !aiming && swept < wanted && (settings.seeThroughWalls || TryThroughWalls) ? WallCut.Share(_pitch) * Mathf.InverseLerp(0.5f, 1f, kid) : 0f;
+            _throughShare = !settled || swept >= wanted || through >= _throughShare ? through : Mathf.MoveTowards(_throughShare, through, dt / ThroughSeconds);   // a weapon drawn: eased back in
+            if (_throughShare > 0f)
+            {
+                float plane = Mathf.Max(swept, WallCut.BodyRoom(_pitch, settings.seeThroughBody.x * scale, settings.seeThroughBody.y * scale));
+                float keep = WallCut.Distance(wanted, plane, pivot.y - target.position.y, _pitch, (fov + FovOffset + PunchNow) * 0.5f);
+                _throughAt = settled ? Mathf.Lerp(_throughAt, keep, 1f - Mathf.Exp(-ThroughRate * dt)) : keep;   // on from where the camera was, so a wall coming in moves nothing at once
+                distance = Mathf.Lerp(distance, Mathf.Max(distance, _throughAt), _throughShare);
+                if (distance > plane) near = Mathf.Max(near, distance - plane);
+                if (wanted > 1e-5f) _blockShare = Mathf.Clamp01(distance / wanted);   // and the way back out starts here, not at the wall
+            }
+            else _throughAt = distance;
 
             Vector3 position = pivot + back * distance;
             position += Give(position, scale, ball, settled, dt);
@@ -566,6 +579,11 @@ namespace ShiftJam
         /// rests on the wall that cut the sideways step, the step back then starts in contact and gets nowhere, and a
         /// wall beside the player puts the camera in the player's head.</summary>
         private const float SweepSkin = 0.15f;
+
+        /// <summary>See-through walls, tried from the editor's menu (D-0634).</summary>
+        internal static bool TryThroughWalls;
+        private const float ThroughSeconds = 0.2f, ThroughRate = 10f;
+        private float _throughShare, _throughAt;   // how much of it shows now, and the distance it holds
 
         /// <summary>How far a ball of <paramref name="radius"/> gets from <paramref name="from"/> along <paramref name="direction"/>
         /// before it meets something (never further than <paramref name="length"/>), stopping a skin short of it so the

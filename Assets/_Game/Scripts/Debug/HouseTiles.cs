@@ -64,6 +64,14 @@ namespace ShiftJam
                         t.ceilings.Add(new Tile { room = room.name, rect = rect, bottom = bb.min.y, top = bb.max.y });
                     }
                 }
+                // D-0635: a floor tile that is switched off has given way to a cut one under another root (the basement's way down):
+                // there is still a floor there. Without this the shell took the stairs for the open air and bricked them off from the living room.
+                if (isGround) foreach (MeshFilter f in room.GetComponentsInChildren<MeshFilter>(true))
+                {
+                    if (f.gameObject.activeInHierarchy || !f.name.StartsWith("Floor") || f.sharedMesh == null) continue;
+                    Bounds m = f.sharedMesh.bounds; Vector3 a = f.transform.TransformPoint(m.min), b = f.transform.TransformPoint(m.max); floors++;
+                    t.groundFloors.Add(Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.z, b.z), Mathf.Max(a.x, b.x), Mathf.Max(a.z, b.z)));
+                }
                 t.rooms.Add(new RoomCount { name = room.name, floors = floors, ceilings = ceilings, roofed = System.Array.IndexOf(s.noRoof, room.name) < 0 });
             }
             return t;

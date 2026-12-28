@@ -72,7 +72,7 @@ namespace ShiftJam
             if (_kicked && Vector3.Angle(normal, _lastKick) < s.wallKickTurn) return false;   // the same wall again
 
             float scale = _motor.Scale;
-            float up = Mathf.Sqrt(2f * _motor.Gravity * Mathf.Max(0.01f, s.wallKickHeight * scale));
+            float up = Mathf.Sqrt(2f * _motor.Gravity * Mathf.Max(0.01f, _motor.JumpRise(s.wallKickHeight) * scale));
             Vector3 velocity = normal * (s.wallKickOut * scale) + Vector3.up * up;
             _motor.Kick(velocity, s.wallKickSteer * scale, s.wallKickDrag);
             _kicked = true;

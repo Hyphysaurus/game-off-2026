@@ -634,7 +634,7 @@ MonoBehaviour:
     source: YardStar on Star tree-club
     byHand: 0
   - id: tree-shelf
-    position: {x: 1077, y: 18.600006, z: 477.6}
+    position: {x: 1077, y: 25, z: 477.6}
     source: YardStar on Star tree-shelf
     byHand: 0
   - id: tree-zip

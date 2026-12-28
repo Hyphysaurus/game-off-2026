@@ -46,7 +46,7 @@ namespace ShiftJam
             GameObject root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName); bool some = only != null && only.Length > 0 && root != null;
             if (!some) { foreach (GameObject old in scene.GetRootGameObjects().Where(g => g.name == RootName).ToList()) Object.DestroyImmediate(old); root = new GameObject(RootName); SceneManager.MoveGameObjectToScene(root, scene); }
             Transform p = root.transform;
-            void Step(string what, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) Object.DestroyImmediate(had.gameObject); } Transform t = Child(p, what, Middle); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
+            void Step(string what, Action<Transform> build) { if (some) { if (!only.Contains(what)) return; Transform had = p.Find(what); if (had != null) { SameCoins(had); Object.DestroyImmediate(had.gameObject); } } Transform t = Child(p, what, Middle); try { build(t); Physics.SyncTransforms(); } catch (Exception e) { _l.Fail(what + ": " + e); } }
             Step("Land", Body); Step("Swimming", Water); Step("Rocks", Rocks); Step("Wreck", Wreck); Step("Way up", WayUp); Step("Ruins", Ruins); Step("Tower", Tower); Step("Sea cave", SeaCave); Step("Whale", Whale); Step("Green", Green); Step("Turtle", Turtle); Step("Lily pads", Pads); Step("Shark", Shark);
             int one = 0; foreach (Transform t in p) if ((!some || only.Contains(t.name)) && new[] { "Wreck", "Way up", "Ruins", "Tower", "Whale", "Green" }.Contains(t.name)) one += MeshPile.Merge(t, "Island/Small " + t.name, q => q.name.StartsWith("Loose"));
             _l.Say($"{one} small things drawn as a few");

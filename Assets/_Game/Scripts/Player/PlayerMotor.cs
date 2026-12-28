@@ -102,6 +102,14 @@ namespace ShiftJam
         /// jetpack, a spring, a pad, the ground) clears it.</summary>
         public void Owe(float landingSpeed) => _owed = Mathf.Max(0f, landingSpeed);
         private float _owed;
+        /// <summary>D-0633: what a new move in the air (a spin, a pound's flip, a dive) may still lift him, own units, out of the <paramref name="rises"/> it would like. All of them
+        /// together go no higher than the settings' Most Up over where he last stood or held on. <paramref name="adds"/>: it comes on top of a rise that is still going.</summary>
+        internal float MoveRise(float rises, bool adds) => _air.Move(transform.position.y + (adds ? High(_vertical) : 0f), rises * Scale, settings.mostUp * Scale) / Scale;
+        /// <summary>The same for a wall kick or the spring shoes: whole, unless a new move has lifted him in this flight.</summary>
+        internal float JumpRise(float rises) => _air.Jump(transform.position.y, rises * Scale, settings.mostUp * Scale) / Scale;
+        private float High(float up) => up <= 0f ? 0f : up * up / (2f * Mathf.Max(0.01f, Gravity));
+        private void Stands() => _air.Stand(transform.position.y, settings.jumpHeight * Scale);
+        private AirRoom _air;
         /// <summary>D-0618: a speed over the sprint's that the walk may hold, own units a second (0 = none). Whoever sets it wears it off.</summary>
         public float Momentum { get; set; }
         /// <summary>D-0618: for so long a Jump press in the air opens no plane and no parachute; it is kept for the landing instead.</summary>
@@ -318,6 +326,7 @@ namespace ShiftJam
         /// <summary>The line lets go: the body moves on at <paramref name="velocity"/> (world units a second).</summary>
         public void EndPull(Vector3 velocity)
         {
+            if (OnLine) _air.Reaches(transform.position.y + High(velocity.y));   // D-0633: a line, a bar or a wall throws as high as it throws
             Pull = null;
             PullYaw = null; PullOwnsJump = false; PullIsItself = false; _flung = false; _owed = 0f;
             _planar = new Vector3(velocity.x, 0f, velocity.z);
@@ -344,6 +353,7 @@ namespace ShiftJam
         /// not cut it short.</summary>
         public void Kick(Vector3 velocity, float steer, float drag)
         {
+            if (!OnLine && High(velocity.y) > (settings.jumpHeight + 0.01f) * Scale) _air.Big();   // D-0633: a flip off the ground
             Fling(FlatWish(velocity), steer, drag);
             _jumping = true;
             _jumpCut = true;
@@ -353,6 +363,7 @@ namespace ShiftJam
         /// <summary>A jump off the ground, so many own units high, the sideways speed as it is. <paramref name="cuts"/>: letting Jump go early cuts it short.</summary>
         public void Leap(float height, bool cuts)
         {
+            if (height > settings.jumpHeight + 0.01f) _air.Big();
             _vertical = Mathf.Sqrt(2f * Gravity * Mathf.Max(0.01f, height * Scale));
             _jumping = true; _jumpCut = !cuts;
             Jumped?.Invoke();
@@ -378,7 +389,7 @@ namespace ShiftJam
         /// fling's stays its own); letting Jump go early cuts it short, as on the ground, and whatever listens for a jump hears it.</summary>
         public void AirHop(float height)
         {
-            _vertical = Mathf.Max(_vertical, Mathf.Sqrt(2f * Gravity * Mathf.Max(0.01f, height * Scale)));
+            _vertical = Mathf.Max(_vertical, Mathf.Sqrt(2f * Gravity * Mathf.Max(0.01f, JumpRise(height) * Scale)));
             _owed = 0f; _jumpPressedTime = -10f; _lastGroundedTime = -10f; _jumping = true; _jumpCut = false;
             Jumped?.Invoke();
         }
@@ -414,7 +425,7 @@ namespace ShiftJam
             if (have < want) body.AddForce(dir * (want - have), ForceMode.VelocityChange);
         }
 
-        private void OnEnable() { input.Jump += OnJumpPressed; }
+        private void OnEnable() { input.Jump += OnJumpPressed; Stands(); }
         private void OnDisable()
         {
             input.Jump -= OnJumpPressed;
@@ -459,11 +470,13 @@ namespace ShiftJam
                 // and the kid grows round the toy. The feet move by what the middle would have; near a floor the capsule's
                 // own move stops them on it, and the kid stands there instead.
                 if (shifter != null && shifter.AroundMiddle) pivot = -_controller.center.y * (scale - _lastScale);
+                _air.Reaches(transform.position.y + pivot);
             }
             _lastScale = scale;
 
             if (Pull.HasValue || HoldAt.HasValue) Lift = null;
             if (Glide != null || HoldAt.HasValue) _owed = 0f;
+            if (OnLine || HoldAt.HasValue) Stands(); else if (Lift.HasValue || _windFrame >= Time.frameCount - 1) _air.Reaches(transform.position.y);   // D-0633
             if (Pull.HasValue)
             {
                 if (_respawn != null) _respawn.EndStairwayDrop();
@@ -617,7 +630,7 @@ namespace ShiftJam
             Grounded = _controller.isGrounded;
             if (Grounded)
             {
-                _lastGroundedTime = Time.time;
+                _lastGroundedTime = Time.time; Stands();
                 _jumping = false;
                 _flung = false;   // a fling ends where it lands (before Landed is raised: a roll out of the landing takes the speed from here)
                 if (!wasGrounded)
@@ -764,7 +777,7 @@ namespace ShiftJam
         public void Launch(float height)
         {
             if (Pull.HasValue && PullIsItself) EndPull(Vector3.zero);   // D-0630: pounded onto the pad
-            float gravity = settings.gravity * Scale; _owed = 0f;
+            float gravity = settings.gravity * Scale; _owed = 0f; _air.Throw(transform.position.y, Mathf.Max(0.01f, height) * Scale);
             _vertical = Mathf.Sqrt(2f * gravity * Mathf.Max(0.01f, height) * Scale);
             _jumping = false;
             _jumpCut = true;
@@ -788,7 +801,7 @@ namespace ShiftJam
             _planar += new Vector3(velocity.x, 0f, velocity.z);
             if (velocity.y > 0f)
             {
-                _vertical = Mathf.Max(_vertical, velocity.y); _owed = 0f;
+                _vertical = Mathf.Max(_vertical, velocity.y); _owed = 0f; _air.Reaches(transform.position.y + High(_vertical));
                 _jumping = false;
                 _jumpCut = true;
                 Grounded = false;
@@ -804,7 +817,7 @@ namespace ShiftJam
             transform.SetPositionAndRotation(position, rotation);
             _controller.enabled = wasEnabled;
             _planar = Vector3.zero;
-            _vertical = 0f; Lift = null; _owed = 0f;
+            _vertical = 0f; Lift = null; _owed = 0f; Stands();
             _lastScale = Scale;   // at rest at its size as it is now: a hit in this same frame is not blown up by a change of size just before
             _jumpPressedTime = -10f;
             _jumping = false;

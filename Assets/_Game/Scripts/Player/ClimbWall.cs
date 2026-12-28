@@ -7,7 +7,7 @@ namespace ShiftJam
     /// <summary>
     /// Climbing walls (D-0619, his "making most if not all surfaces climbable like in BOTW"). Jump straight at a wall, or push against it, and the body
     /// climbs: up, down and to the sides, over the top by itself. Jump leaps up; with the stick away it jumps off; Crouch lets go. It uses stamina while
-    /// it moves; worn out, it falls. What it is made of decides (ClimbSettings, ClimbFace): on glass, metal or tiles the hands scrabble and slip off.
+    /// it moves; worn out, it falls. Only what is marked for it (ClimbFace, D-0633; ClimbSettings can say everything): on what is marked slick the hands scrabble and slip off.
     /// A wall met at a slant and at speed is the wall run's, which looks first. Works as LedgeGrip does: the way is worked out here, the motor only takes
     /// the body there (SetPull). The way over the top is the ledge grip's own climb. Numbers: Resources/Climb.
     /// </summary>
@@ -73,6 +73,7 @@ namespace ShiftJam
             if (_known.TryGetValue(h.collider, out ClimbFace.Kind k)) return k;
             ClimbFace said = h.collider.GetComponentInParent<ClimbFace>(); bool parts = false;
             if (said != null) k = said.Is;
+            else if (_s.onlyMarked) k = ClimbFace.Kind.Not;
             else { string name = SurfaceName.Of(h, out parts); k = ClimbFace.Kind.Holds; foreach (string w in _s.slick) if (w.Length > 0 && name.IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0) { k = ClimbFace.Kind.Slick; break; } }
             if (!parts) { if (_known.Count > 400) _known.Clear(); _known[h.collider] = k; }
             return k;

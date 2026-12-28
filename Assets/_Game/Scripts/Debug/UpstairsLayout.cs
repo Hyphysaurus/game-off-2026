@@ -30,6 +30,12 @@ namespace ShiftJam
         [Tooltip("The stairwell beside the playroom's door (D-0565): a railing this long from the steps' own, then a board this high round the doorstep. A toy jumps 2; a life-size body steps over 10.")] public float wellWall = 8f, wellBoard = 3f;
         [Tooltip("The hall's rug: x and z of its middle.")] public Vector2 rug = new Vector2(240f, 143f);
 
+        [Header("The deck on the landing (D-0635)")]
+        [Tooltip("The deck: x and z. It takes the place of the veranda's flat roof east of the landing, no farther out, so the garden under the playroom's window stays as it is.")] public Rect deck = Rect.MinMaxRect(457f, 62f, 545f, 124f);
+        [Tooltip("The opening from the landing on to it (z), and the height of its top.")] public Vector2 deckDoor = new Vector2(68f, 116f); public float deckDoorHigh = 56f;
+        [Tooltip("The top of the roof that is left behind the deck, under the playroom's window.")] public float deckRoof = -6f;
+        [Tooltip("The gap in its railing (x), under the way of the glide out of the playroom's window (x 480). A life-size body is 21 wide.")] public Vector2 deckGap = new Vector2(465f, 495f);
+
         [Header("Doors: where they open, and how high")]
         public Vector2 bedroomDoor = new Vector2(78f, 117f), playroomDoor = new Vector2(383f, 415f), arch = new Vector2(184f, 232f);
         [Tooltip("The wide way from the games room into the playroom (D-0567): z, in the wall between them.")] public Vector2 wideArch = new Vector2(-92f, -44f);
@@ -39,7 +45,7 @@ namespace ShiftJam
         public string bedroomWall = "Environment/Zones/R1_Bedroom/Furniture/Wall_East_97.5";
         public string playroomWalls = "Environment/Zones/R3_Playroom", playroomWall = "Wall_N", playroomWest = "Wall_W";
         [Tooltip("What stood in the wide arch: the playroom's bookshelf with all that is on it, along the south wall now (the x of its middle).")] public string shelf = "Shelf"; public float shelfX = 425f;
-        public string downstairs = "Environment/Zones/Downstairs", ceiling = "Shell/Ceiling_5_5", northWall = "Shell/Wall_North_6", northWallWest = "Shell/Wall_North_5", stairs = "Dressing/Stairs", track = "StairwayRun (D-0265)/Track";
+        public string downstairs = "Environment/Zones/Downstairs", ceiling = "Shell/Ceiling_5_5", ceilingWest = "Shell/Ceiling_4_5", northWallEast = "Shell/Wall_North_7", northWall = "Shell/Wall_North_6", northWallWest = "Shell/Wall_North_5", stairs = "Dressing/Stairs", track = "StairwayRun (D-0265)/Track";
         public string porch = "Environment/Zones/R0_Outside/Grounds (D-0280)/Porch 2 (Veranda)/Roof/Top", porchUnder = "Environment/Zones/R0_Outside/Grounds (D-0280)/Porch 2 (Veranda)/Roof/Underside";
         public string deskSign = "Environment/Zones/R3_Playroom/ZoneSigns/Zone_Desk"; public float deskSignX = 365f;
         public string poster = "Environment/Zones/R3_Playroom/Poster_10"; public float posterX = 436f;

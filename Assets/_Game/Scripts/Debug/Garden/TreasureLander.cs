@@ -16,7 +16,7 @@ namespace ShiftJam
         private const string Tag = "[Treasure]", RootName = "Treasure chests (D-0628)";
 
         /// <summary>Beside the top shelf's star, as a place over the oak's foot; its front to the way he comes.</summary>
-        private static readonly Vector3 TopShelf = TreehouseLander.Foot + new Vector3(-82.4f, TreehouseLander.Deck + 34.4f, 49.4f);
+        private static readonly Vector3 TopShelf = TreehouseLander.Foot + new Vector3(-82.4f, TreehouseLander.Deck + TreehouseLander.TopShelf, 49.4f);
 
         [MenuItem("Shift Jam/House/Treasure Chests: Put Them Again (D-0628)")] public static void LandMenu() => Debug.Log(Land());
 

@@ -1,0 +1,151 @@
+using UnityEngine;
+
+namespace ShiftJam
+{
+    /// <summary>
+    /// Climbing on a trellis (his "other type of monkey bars", D-0629): jump at it, or push against its foot, and the hands close on it. It goes any way the
+    /// stick points, up the wall, round the bend and on under the roof without letting go; holes are climbed round. Sprint is faster. Jump leaps: along the
+    /// lattice on a wall, off it with the stick away, and off under a roof. Crouch lets go. The way is worked out by TrellisMotion, and as with the bars the
+    /// motor only takes the body there (SetPull). Numbers, clips, sounds: Resources/Trellis.
+    /// </summary>
+    [DefaultExecutionOrder(-6)]   // before the wall run and the lines (-5): a lattice is climbed, not run along
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
+    public sealed class TrellisClimber : MonoBehaviour
+    {
+        private TrellisSettings _s; private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation; private PlayerBody _body;
+        private PlayerStamina _stamina; private PlayerStance _stance; private Carrier _carrier; private RopeRider _ropes; private Grapple _hook; private TrellisMotion _way; private Trellis _on;
+        private readonly OverlayClip _climbs = new OverlayClip(), _hangs = new OverlayClip(); private readonly TrellisPose _pose = new TrellisPose(); private AudioSource _ear;
+        private Vector3 _late, _was, _expected; private float _againAt, _push, _stuck, _since, _went, _yaw; private bool _jump, _crouchWas, _dropped, _dips; private int _grips;
+
+        /// <summary>It holds a trellis now.</summary>
+        public bool Holding => _on != null;
+        public TrellisMotion Way => _way;
+        private float Scale => Mathf.Max(1e-4f, _motor.Scale);
+        private Animator Body => _body != null && _body.Animator != null ? _body.Animator : _animation != null ? _animation.Animator : null;
+
+        private void Awake()
+        {
+            _s = TrellisSettings.Load(); _motor = GetComponent<PlayerMotor>(); _input = GetComponent<PlayerInput>(); _cc = GetComponent<CharacterController>(); if (_s != null) _way = new TrellisMotion(_s.moves);
+            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _body); TryGetComponent(out _stamina); TryGetComponent(out _stance); TryGetComponent(out _carrier); TryGetComponent(out _ropes); TryGetComponent(out _hook);
+        }
+
+        private void OnEnable() { _was = transform.position; _input.Jump += OnJump; _motor.Warped += OnWarped; _motor.Knocked += OnKnocked; if (_shifter != null) _shifter.ShiftStarted += OnShift; }
+        private void OnDisable() { Off(null, "switched off"); _climbs.Drop(); _hangs.Drop(); _input.Jump -= OnJump; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; if (_shifter != null) _shifter.ShiftStarted -= OnShift; }
+        private void OnJump() { if (Holding && Time.timeScale > 0f) _jump = true; }
+        private void OnWarped(Vector3 at, Quaternion turn) { Off(null, "warped"); _was = at; }
+        private void OnKnocked(Vector3 way) => Off(Vector3.zero, "knocked off");
+        private void OnShift(ShiftSize to) => Off(Vector3.zero, "shifts");
+
+        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && !_motor.InFlat && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
+            && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
+
+        private void Update()
+        {
+            float dt = Time.deltaTime; if (dt <= 0f || _s == null) return; if (!_input.CrouchHeld) _dropped = false;
+            if (!Holding) { _jump = false; if (May) Look(dt); else _push = 0f; _was = transform.position; }
+            else if (!_on.isActiveAndEnabled || _on.Shape != _way.On) Off(Vector3.zero, "the trellis is gone");
+            else if (!May) Off(Vector3.zero, "not free");
+            else if (!_motor.Pull.HasValue || _hook != null && _hook.Riding) Off(null, "taken over");   // the hook's line has it now
+            else Climb(dt);
+            float pace = _way.On == null || !Holding ? 0f : _s.pace * Mathf.Clamp01(_way.Speed.magnitude / (_s.moves.speed * Scale)) * (_way.Speed.x < -0.1f ? -1f : 1f);
+            _climbs.Tick(Body, _s.climbs, Holding && !_way.Hangs ? 1f : 0f, _s.fade, dt, pace); _hangs.Tick(Body, _s.hangs, Holding && _way.Hangs ? 1f : 0f, _s.fade, dt);
+        }
+
+        // ---------- taking hold ----------
+
+        private void Look(float dt)
+        {
+            Vector3 now = transform.position, from = (now - _was).sqrMagnitude > 9f * Scale * Scale ? now : _was;
+            if (_motor.Pull.HasValue || _motor.HoldAt.HasValue || _motor.Glide != null || _dropped || _input.CrouchHeld || Time.time < _againAt || _stamina != null && _stamina.Exhausted) { _push = 0f; return; }
+            bool ground = _motor.Grounded; if (!ground && _motor.AirTime < 0.08f) return; float s = Scale, reach = _s.reach * s, best = float.MaxValue, along = 0f, aside = 0f; Trellis to = null; _way.Scale = s;
+            foreach (Trellis t in Trellis.All)
+            {
+                if (t.Shape == null) continue; Bounds box = t.Box; box.Expand(2f * (_s.moves.hang * s + reach)); if (!box.Contains(now)) continue;
+                int steps = Mathf.Clamp(Mathf.CeilToInt(Vector3.Distance(from, now) / (0.4f * s)), 1, 4);   // as fast as it flies, no lattice is jumped over
+                for (int k = 1; k <= steps; k++) if (_way.Nearest(t.Shape, Vector3.Lerp(from, now, k / (float)steps), out float a, out float u, out float far) && far < reach && far < best) { best = far; to = t; along = a; aside = u; }
+            }
+            if (to == null) { _push = 0f; return; }
+            Vector3 n = to.Shape.Out(along); bool roof = -n.y > 0.7f; n.y = 0f;
+            if (!roof)
+            {
+                if (Vector3.Dot(_motor.Stick(_input.Move), -n.normalized) < 0.3f) { _push = 0f; return; }   // passing by, or on the way off it
+                if (ground) { _push += dt; if (_push < _s.pushSeconds) return; }
+            }
+            else if (ground) return;
+            On(to, along, aside);
+        }
+
+        private void On(Trellis to, float along, float aside)
+        {
+            Vector3 came = _motor.Velocity; _on = to; _way.Take(to.Shape, along, aside, came); _late = transform.position - _way.Feet(to.Shape, along, aside); _pose.Begin(); _grips = 0; _push = _stuck = _went = 0f; _since = Time.time; _yaw = transform.eulerAngles.y;
+            _jump = false; _crouchWas = _input.CrouchHeld; _expected = transform.position; _motor.SetPull(Vector3.zero); _motor.PullOwnsJump = true; Hands(true); Say(_s.grabs, _s.grabsLoud); Toasts.OnceFor(this, "trellis", _s.keysHint, ToastKind.Tip, _s.keysTitle);
+            Playtest.PlayLog.Tell($"trellis: on {to.name}, {along:F0} of {to.Shape.Length:F0} along, {(_way.Hangs ? "under the roof" : "on the wall")}, speed {came.magnitude:F0}");
+        }
+
+        /// <summary>Both hands are on the laths: the gun and what is carried are put away.</summary>
+        private void Hands(bool on)
+        {
+            RopeRider.Lend(gameObject, on); if (on && _carrier != null) _carrier.Stow(); if (_stance == null) return; if (on && _stance.Crouched) _stance.Set(false); _stance.Frozen = on;
+        }
+
+        private void View(bool under)
+        {
+            if (_dips == under) return; _dips = under; ShoulderCamera view = PlayerSlot.RigFor(_input); if (view != null) view.Dip(under && _s.viewPitch < 70f ? _s.viewPitch : (float?)null);
+        }
+
+        // ---------- on it ----------
+
+        private void Climb(float dt)
+        {
+            float s = Scale; _way.Scale = s; bool crouch = _input.CrouchHeld; if (crouch && !_crouchWas) { _dropped = true; Off(Vector3.zero, "let go"); return; } _crouchWas = crouch;
+            if (_stamina != null && _stamina.Exhausted) { Off(Vector3.zero, "tired"); return; }
+            Vector3 wish = _motor.Stick(_input.Move); if (_jump) { _jump = false; if (Leaps(wish, s)) return; }
+            _way.Step(_input.Move, wish, _input.Run, dt); View(_way.Hangs); float fast = _way.Speed.magnitude; _went += fast * dt; if (_stamina != null && fast > 0.3f * s) _stamina.Use(_s.drain * dt);
+            Vector3 n = _way.Out; if (!_way.Hangs && _way.Speed.x < 0f && WallFeeler.Under(transform, transform.position, 0.1f * s, 0.2f * s)) { Off(Vector3.zero, "down on the ground"); return; }
+
+            // something in the way: for a moment it is pushed past, then he lets go
+            if ((transform.position - _expected).sqrMagnitude > 0.36f * s * s) { _stuck += dt; if (_stuck > 0.3f) { Off(Vector3.zero, "ran into something"); return; } } else _stuck = 0f;
+            _late *= Mathf.Exp(-_s.settles * dt); Vector3 feet = _way.Feet(_way.On, _way.Along, _way.Aside) + _late, pull = Vector3.ClampMagnitude((feet - transform.position) / dt, 30f * s); _expected = transform.position + pull * dt; _motor.SetPull(pull); _motor.PullOwnsJump = true;
+
+            // at a wall it faces it; under a roof it turns to where it goes
+            Vector3 face = _way.Hangs ? _way.Going : -n; face.y = 0f; if (!_way.Hangs || fast > 0.8f * s) if (face.sqrMagnitude > 1e-4f) _yaw = Mathf.MoveTowardsAngle(_yaw, Mathf.Atan2(face.x, face.z) * Mathf.Rad2Deg, _s.turns * (_way.Hangs ? 1f : 2f) * dt); _motor.PullYaw = _yaw;
+        }
+
+        /// <summary>True: it is off.</summary>
+        private bool Leaps(Vector3 wish, float s)
+        {
+            Vector3 n = _way.Out; n.y = 0f; if (_stamina != null) _stamina.Use(_s.leapCost); Say(_s.leaps, _s.leapsLoud);
+            if (!_way.Hangs)
+            {
+                n.Normalize(); if (Vector3.Dot(wish, n) < 0.3f) { if (!_way.Surges) _way.Surge(_s.leap, _s.leapSeconds); return false; }
+                Fly(n * (_s.offOut * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.offHeight * s), n, "jumps off", s); return true;
+            }
+            Vector3 way = wish.sqrMagnitude > 0.09f ? wish.normalized : transform.forward; Fly(way * Mathf.Max(_s.roofOut * s, _way.Speed.magnitude) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.roofHeight * s), way, "leaps off", s); return true;
+        }
+
+        private void Fly(Vector3 speed, Vector3 face, string why, float s) { Off(null, why, keeps: true); _motor.Kick(speed, _s.steer * s, 0f); _motor.KeepAirJump(_s.planeWaits); transform.rotation = Quaternion.LookRotation(face, Vector3.up); }
+
+        /// <summary>The one way off: <paramref name="speed"/> to go on with; null: something else has the body, or <paramref name="keeps"/>: the caller throws it.</summary>
+        private void Off(Vector3? speed, string why, bool keeps = false)
+        {
+            if (!Holding) return; _on = null; _jump = false; _push = 0f; _againAt = Time.time + _s.againAfter; _was = transform.position; Hands(false); View(false); _motor.KeepAirJump(_s.planeWaits);
+            if (_motor.Pull.HasValue && !keeps && why != "taken over") _motor.EndPull(speed ?? Vector3.zero); if (why == "taken over") _motor.PullYaw = null;
+            Playtest.PlayLog.Tell($"trellis: {why} after {Time.time - _since:F1} s, went {_went / Scale:F0}, {(_way.Hangs ? "under the roof" : "on the wall")}");
+        }
+
+        // ---------- what is seen and heard ----------
+
+        private void LateUpdate()
+        {
+            if (_s == null || _way.On == null) return; float w = Mathf.Max(_climbs.Weight, _hangs.Weight); if (Holding) w = Mathf.Max(w, Mathf.Clamp01((Time.time - _since) / _s.fade)); if (w <= 0f) return; w = w * w * (3f - 2f * w);
+            _pose.Put(Body, _way, _s, Scale, Holding, w, Time.deltaTime); if (Holding && _ropes != null) _ropes.CloseFists(w); if (_pose.Grips != _grips) { _grips = _pose.Grips; if (Holding) Say(_s.hands, _s.handsLoud); }
+        }
+
+        private void Say(AudioClip[] any, float loud)
+        {
+            if (any == null || any.Length == 0) return; AudioClip c = any[Random.Range(0, any.Length)]; if (c == null) return;
+            if (_ear == null) { _ear = gameObject.AddComponent<AudioSource>(); _ear.playOnAwake = false; _ear.spatialBlend = 0f; } _ear.pitch = Random.Range(0.95f, 1.08f); _ear.PlayOneShot(c, loud);
+        }
+    }
+}

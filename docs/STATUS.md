@@ -3,6 +3,17 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 27 Dec 2026, 20:41 — Jetpack hover, the jetpack's treasure chest, a trellis to climb (D-0628, D-0629)
+
+**Still to do in Unity (it was closed, he was playing something else):** build the lab again (Shift Jam > Device Lab > Build Again) and put the treehouse chest in the house (Shift Jam > House > Treasure Chests: Put Them Again). Until then neither the trellis nor a chest stands in a scene.
+
+- **Jetpack:** the burst is 0.5 s (was 0.42), about 5.1 high. Keep Jump held and it hovers for 1 s after the top: sinks slowly, wins distance and no height. The flames shrink as it runs out and sputter at the end. A press just before landing is now the next jump and not a wasted burst. New at the end of the lab's course: a gap of 33 that needs a sprint, the burst and the hover (sums: 28.7 at best without it, 40 with it).
+- **Having it:** it is found in a treasure chest, kept in the save slot, and B (D-pad held) takes it off or puts it on. Off, Jump opens the paper plane again. New Game takes it away.
+- **Treasure chests:** `Room/TreasureChest`, `FX/TreasureGet`, `Data/TreasureItem`, items in `Resources/Treasure` (hook, plane, springs, jetpack, shiftbox). Interact finds a chest now (it had nothing to find before), and one whose item is already his stands open. Planned places: one to try out beside the lab's jetpack stand (opens every time, saves nothing) and the real one on the treehouse's top shelf. Console: `chest jetpack`, `all`.
+- **Trellis:** one lattice up a wall, round the bend and back under a roof, with four holes to climb round. Jump at it or push against its foot, then any way the stick points; Sprint is faster, Space leaps, C lets go. Forward stays forward round the bend until the stick is let go. `Room/Trellis` (move its children to shape it), `Room/TrellisShape` + `Player/TrellisMotion` (sums only), `Player/TrellisClimber`, `Player/TrellisPose`, numbers in `Resources/Trellis` (made by Build Again), with an off switch.
+- Checked, outside Unity only: both assemblies compile. The climb as sums on the real shape: foot to end in 4.1 s, 2.9 s sprinting; the body stays clear of the lattice (0.05 at the bend); 60 random climbs of 30 s never left the lattice. **Not checked yet:** the look of the climb, the chest in a scene, anything in Play.
+- All words are placeholders.
+
 ## 27 Dec 2026, 12:25 — Device Lab: jetpack (D-0627)
 
 - **Where:** Shift Jam > Device Lab > Open, then Play. Left of the start, sign "Jetpack": Interact at the stand puts it on, Interact again hangs it back. Behind it a course only the burst gets over: a step 5.5 high, a gap of 15, then 4.5 up across a gap of 12. In the main game: Play, then Shift Jam > Device Lab > Jetpack On Or Off.

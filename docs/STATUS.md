@@ -5,7 +5,7 @@
 
 ## 27 Dec 2026, 21:12 — Ground pound and dive in the Device Lab (D-0630)
 
-**To see it:** the code is in, but its settings (`Resources/Pound`) and its course are made by Shift Jam > Device Lab > Build Again. Until then C in the air does nothing new.
+**To see it:** Shift Jam > Device Lab > Open, Play. The lab was built again with it on 27 Dec, 21:26.
 
 - **Pound:** C in the air. He stops, flips and slams down. What is right under him breaks, light things around are tossed. Once per trip through the air; a line, a wall or a bounce pad gives it back. Works out of the jetpack's hover.
 - **High jump:** Jump as he lands (0.4 s after, 0.25 before): 4.6 high. The third of three jumps goes 3.8.
@@ -14,12 +14,12 @@
 - **Close to the ground C is still a crouch**, so the long jump works as before.
 - **The course:** far left, x -80, sign "Ground pound": three blocks to break, a step of 4.1, a gap of 14 (jump and dive), a gap of 18.5 (long jump and dive), ramps to try again.
 - **Files:** `Player/GroundPound`, `Player/PoundMotion` (sums only), `Player/PoundPose`, `Data/PoundSettings` (with an off switch); `PlayerMotor.Owe / FirstTakeOff / PullIsItself / OnLine`, `PlayerMoves.NextLanding`, `KidStomp.Ring` (now shared).
-- Checked: compiles outside Unity. Sums at 30, 60 and 144 pictures a second over about 2,200 drops each: never saved from a deadly fall, never broken by a soft one. Gap of 14: sprint jump 8.8, long jump 12.5, three jumps 13.8, jump and dive up to 17. Gap of 18.5: jump and dive 17.2, long jump and dive up to 21. Not checked: anything in Unity (he was gaming), the two poses in a picture, Play.
+- Checked: compiles outside Unity. Sums at 30, 60 and 144 pictures a second over about 2,200 drops each: never saved from a deadly fall, never broken by a soft one. Gap of 14: sprint jump 8.8, long jump 12.5, three jumps 13.8, jump and dive up to 17. Gap of 18.5: jump and dive 17.2, long jump and dive up to 21. In the editor: 0 missing scripts, stands and gaps free, the blocks have their health, stills of both poses on both bodies. Not run in Play by Claude.
 - All words are placeholders.
 
 ## 27 Dec 2026, 20:41 — Jetpack hover, the jetpack's treasure chest, a trellis to climb (D-0628, D-0629)
 
-**In the lab:** built and saved 27 Dec, 20:46 (Shift Jam > Device Lab > Open, Play): the trellis at the far end, the hover gap, the chest to try out by the jetpack stand. **Still to do:** the real chest on the treehouse's top shelf (Shift Jam > House > Treasure Chests: Put Them Again, with Greybox open). Build Again also shortens the jetpack sign's lines.
+**In the lab:** built and saved 27 Dec, 20:46 (Shift Jam > Device Lab > Open, Play): the trellis at the far end, the hover gap, the chest to try out by the jetpack stand. The real chest stands on the treehouse's top shelf (Greybox, 27 Dec, 21:26).
 
 - **Jetpack:** the burst is 0.5 s (was 0.42), about 5.1 high. Keep Jump held and it hovers for 1 s after the top: sinks slowly, wins distance and no height. The flames shrink as it runs out and sputter at the end. A press just before landing is now the next jump and not a wasted burst. New at the end of the lab's course: a gap of 33 that needs a sprint, the burst and the hover (sums: 28.7 at best without it, 40 with it).
 - **Having it:** it is found in a treasure chest, kept in the save slot, and B (D-pad held) takes it off or puts it on. Off, Jump opens the paper plane again. New Game takes it away.

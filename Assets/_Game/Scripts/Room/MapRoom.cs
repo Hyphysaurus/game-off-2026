@@ -57,6 +57,9 @@ namespace ShiftJam
         public bool Visited => id.Length > 0 && Application.isPlaying &&
             (SaveGame.Seen(SaveGame.Slot, SeenPrefix + id) || HouseAtlasDiscovery.HasVisited(id));
 
+        /// <summary>This save slot has been in the room with this name, whatever scene is open.</summary>
+        public static bool Been(string room) => !string.IsNullOrEmpty(room) && Application.isPlaying && (SaveGame.Seen(SaveGame.Slot, SeenPrefix + room) || HouseAtlasDiscovery.HasVisited(room));
+
         public void MarkVisited()
         {
             if (id.Length > 0) SaveGame.MarkSeen(SaveGame.Slot, SeenPrefix + id);

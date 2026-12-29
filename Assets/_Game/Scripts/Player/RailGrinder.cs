@@ -11,7 +11,7 @@ namespace ShiftJam
     [DefaultExecutionOrder(-5)]   // with the lines: before the motor moves the body
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
-    public sealed class RailGrinder : MonoBehaviour
+    public sealed class RailGrinder : MonoBehaviour, ITravels
     {
         private const float Settle = 0.1f;
 
@@ -43,6 +43,12 @@ namespace ShiftJam
         private void OnLanded(float speed) => _hops = false;
 
         private Vector3 Velocity { get { if (Current == null) return Vector3.zero; Current.Point(At, out Vector3 ahead); return ahead * (_sign * Speed); } }
+
+        bool ITravels.Travelling => Riding;
+        Vector3 ITravels.Going => Velocity;
+        bool ITravels.Slow => false;
+        /// <summary>A boost on the rail (D-0641): at least so fast; what is over the cruising speed wears off as ever.</summary>
+        void ITravels.Push(TravelSettings with) => Speed = Mathf.Max(Speed, Mathf.Min(with.railSpeed, _s.fastest) * Scale);
 
         private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_moves == null || _moves.Free) && !Grabbable.Holds(gameObject)
             && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));

@@ -38,6 +38,14 @@ MonoBehaviour:
     m_Extent: {x: 14, y: 33.75, z: 2}
   - m_Center: {x: 126, y: -15.25, z: -5}
     m_Extent: {x: 10, y: 15.75, z: 25}
+  - m_Center: {x: 129.5, y: -13.25, z: -125}
+    m_Extent: {x: 1.6000023, y: 5.25, z: 3.800003}
+  - m_Center: {x: 285.5, y: -13.25, z: -125}
+    m_Extent: {x: 1.6000061, y: 5.25, z: 3.800003}
+  - m_Center: {x: -122, y: -80.25, z: -122.899994}
+    m_Extent: {x: 3.5999985, y: 80.75, z: 6.499996}
+  - m_Center: {x: 540, y: -80.25, z: -129.4}
+    m_Extent: {x: 5.5999756, y: 80.75, z: 12.999996}
   wallThickness: 1
   waysDown:
   - box: Hallway Trapdoor (D-0359)
@@ -73,6 +81,8 @@ MonoBehaviour:
   clearSide: 1.5
   nets: 1
   netGap: 5
+  noNets:
+  - R1_Bedroom
   netDepth: 40
   netClearance: 2
   netMinDepth: 3

@@ -28,7 +28,7 @@ namespace ShiftJam
     public static class HouseShellBuilder
     {
         private const string Tag = "[HouseShell]";
-        private const string RootName = "House Shell (D-0279)";
+        internal const string RootName = "House Shell (D-0279)";
         private const string MaterialFolder = "Assets/_Game/Data/House";
 
         [MenuItem("Shift Jam/House/Land House Shell (D-0279)")]

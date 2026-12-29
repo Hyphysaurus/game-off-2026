@@ -66,6 +66,7 @@ namespace ShiftJam
         [Header("Nets under the overhangs (D-0282)")]
         [Tooltip("Under every upper room's floor where no ground floor room stands below, a trigger that puts a player who falls in back at its checkpoint: a gap in an upper floor (the hallway's hop) is a fall, not a way out to the garden. Off: Land Under-Floor Nets takes them away.")] public bool nets = true;
         [Tooltip("How far under the floor's underside a net starts, so the fall shows for a moment first. Keep it well inside the hallway's hop shaft (its walls end 12 under the floor): a toy that opens its glider at once must meet the net before it can glide out under the walls.")] public float netGap = 5f;
+        [Tooltip("Rooms that get none: what lies under them has a floor and ways out of its own (under the bedroom: the garage's ceiling, D-0641).")] public string[] noNets = new string[0];
         [Tooltip("How deep a net is at most.")] public float netDepth = 40f;
         [Tooltip("What is built under a floor keeps its way: a net stops this far above the highest thing below its top (the Stairway Run's tunnel runs under the bedroom and the hallway's west end at 17 under the floors), so a toy car in the tunnel never meets one.")] public float netClearance = 2f;
         [Tooltip("A net that would be thinner than this is not hung (the report says where).")] public float netMinDepth = 3f;

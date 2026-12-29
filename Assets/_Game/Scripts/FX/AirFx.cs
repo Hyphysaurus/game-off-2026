@@ -21,7 +21,7 @@ namespace ShiftJam
         private sealed class Ring { public LineRenderer line; public Vector3 at, normal; public float size, seconds, age; public Color colour; public bool runs; }
 
         private AirFxSettings _s;
-        private PlayerMotor _motor; private Glider _glider; private Grapple _hook; private RopeRider _rope; private GlideJuice _juice; private ShiftCharge _charge; private PlayerBody _body;
+        private PlayerMotor _motor; private Glider _glider; private Grapple _hook; private RopeRider _rope; private GlideJuice _juice; private ShiftCharge _charge; private PlayerBody _body; private PlayerTravel _travel;
         private Transform _root;
         private readonly Ribbon[] _ribbons = new Ribbon[Ribbons];
         private readonly Ring[] _rings = new Ring[Rings];
@@ -37,7 +37,7 @@ namespace ShiftJam
             if (_s == null) enabled = false;
         }
 
-        private void Start() { TryGetComponent(out _glider); TryGetComponent(out _juice); TryGetComponent(out _charge); if (TryGetComponent(out _hook)) _hook.Happened += OnHook; }
+        private void Start() { TryGetComponent(out _glider); TryGetComponent(out _juice); TryGetComponent(out _charge); TryGetComponent(out _travel); if (TryGetComponent(out _hook)) _hook.Happened += OnHook; }
         private void OnEnable() => GameEvents.GlideChanged += OnGlide;
         private void OnDisable() { GameEvents.GlideChanged -= OnGlide; if (_canvas != null) _canvas.SetActive(false); }
         private void OnDestroy() { if (_hook != null) _hook.Happened -= OnHook; if (_root != null) Destroy(_root.gameObject); }
@@ -92,6 +92,7 @@ namespace ShiftJam
                 if (_glider != null && _glider.Gliding) want = 0.16f;                                                                    // the parachute: a breath of it, going up past
                 else if (_hook != null && (_hook.Riding || _hook.Now == Grapple.State.Over)) { v = _hook.Velocity / s; speed = v.magnitude; want = Mathf.InverseLerp(7f, 48f, speed); edge = Mathf.InverseLerp(0.6f, 1f, want); }
                 else if (_rope != null && _rope.Riding) want = Mathf.InverseLerp(8f, 26f, speed) * 0.7f;
+                else if (_travel != null && _travel.Now != null) { if (!_travel.Now.Slow) { v = _travel.Now.Going / s; speed = v.magnitude; want = Mathf.InverseLerp(9f, 28f, speed); edge = Mathf.InverseLerp(0.45f, 1f, want) * 0.8f; } }   // a rail, a wall (D-0641)
                 else if (toy && !_motor.Grounded && _motor.AirTime > 0.35f) { want = Mathf.InverseLerp(16f, 40f, speed); edge = Mathf.InverseLerp(0.75f, 1f, want) * 0.6f; }   // falling, or flung
             }
             _share = Mathf.MoveTowards(_share, want, dt * (want > _share ? 6f : 4f));

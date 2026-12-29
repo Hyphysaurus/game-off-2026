@@ -13,7 +13,7 @@ namespace ShiftJam
     [DefaultExecutionOrder(-5)]   // with the lines: before the motor moves the body
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
-    public sealed class WallRunner : MonoBehaviour
+    public sealed class WallRunner : MonoBehaviour, ITravels
     {
         private const float Upright = 0.3f;   // a face that leans less than this up or down is a wall
         private static readonly int Speed = Animator.StringToHash("Speed"), Grounded = Animator.StringToHash("Grounded");
@@ -58,6 +58,12 @@ namespace ShiftJam
         }
 
         private Vector3 Now => _along * _speed + Vector3.up * _rise;
+
+        bool ITravels.Travelling => Running;
+        Vector3 ITravels.Going => Now;
+        bool ITravels.Slow => false;
+        /// <summary>A boost on the wall (D-0641): faster, and the run starts anew.</summary>
+        void ITravels.Push(TravelSettings with) { _speed = Mathf.Max(_speed, with.wallSpeed * Scale); _t = Mathf.Min(_t, _s.settles); _rise = Mathf.Max(_rise, _s.startsUp * Scale); }
 
         private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_moves == null || _moves.Free) && !Grabbable.Holds(gameObject)
             && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));

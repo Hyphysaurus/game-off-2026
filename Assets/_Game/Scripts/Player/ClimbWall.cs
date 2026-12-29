@@ -14,7 +14,7 @@ namespace ShiftJam
     [DefaultExecutionOrder(-4)]   // after the wall run and the lines (-5), before the motor moves the body
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerMotor), typeof(PlayerInput))]
-    public sealed class ClimbWall : MonoBehaviour
+    public sealed class ClimbWall : MonoBehaviour, ITravels
     {
         public enum State { None, Climbing, Over, Slipping }
         private const float Upright = 0.35f, Chest = 0.45f;   // how far a face may lean; the chest over the middle, as a share of half the body
@@ -48,6 +48,16 @@ namespace ShiftJam
         private void OnKnocked(Vector3 way) => Off(null, "knocked off");
         private void OnShift(ShiftSize to) => Off(Vector3.zero, "shifts");
         private void OnLanded(float speed) => _slipped = false;
+
+        bool ITravels.Travelling => Holding;
+        Vector3 ITravels.Going => (Right * _v.x + Vector3.up * _v.y) * Scale;
+        bool ITravels.Slow => true;
+        /// <summary>A bright hold (D-0641): breath back, and a quick pull up.</summary>
+        void ITravels.Push(TravelSettings with)
+        {
+            if (Now != State.Climbing) return; if (_stamina != null) _stamina.Give(with.climbStamina);
+            _leap = Vector2.up * (with.climbLeap / with.climbLeapSeconds); _leapTill = Time.time + with.climbLeapSeconds; Tap();
+        }
 
         private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && !_motor.InFlat && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
             && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));

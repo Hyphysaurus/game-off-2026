@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 081ea173633d20b47b9eb54cd1e2c91e, type: 3}
+  m_Name: GarageWayLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.GarageWayLayout
+  back: -128
+  lockers: {x: -128, y: -119}
+  steps:
+  - name: Locker 1
+    face: -104
+    foot: -62
+    top: -50.5
+    bright: 0
+  - name: Locker 2
+    face: -109
+    foot: -50.5
+    top: -39
+    bright: 0.42
+  - name: Locker 3
+    face: -113.5
+    foot: -39
+    top: -27.8
+    bright: 0.42
+  - name: Crate 1
+    face: -116.5
+    foot: -30
+    top: -18.5
+    bright: 0
+  - name: Crate 2
+    face: -120
+    foot: -18.5
+    top: -9.3
+    bright: 0
+  - name: Crate 3
+    face: -124
+    foot: -9.3
+    top: -0.05
+    bright: 0.4
+  plank: {x: -104, y: -102}
+  plankTop: -60.8
+  ceilingHole:
+    serializedVersion: 2
+    x: -128
+    y: -128
+    width: 19
+    height: 9
+  bedroomHole:
+    serializedVersion: 2
+    x: -124
+    y: -126.5
+    width: 4
+    height: 6
+  pipe: 0.55
+  bedroomPipe:
+  - {x: -115.5, y: -19.1, z: -123.5}
+  - {x: -100, y: -20, z: -116}
+  - {x: -84, y: -21.5, z: -92}
+  - {x: -62, y: -21.5, z: -64}
+  - {x: -34, y: -20, z: -50}
+  - {x: -8, y: -17, z: -50}
+  - {x: 12, y: -14, z: -58}
+  - {x: 25, y: -13.2, z: -69}
+  - {x: 42, y: -14.5, z: -82}
+  - {x: 64, y: -18, z: -98}
+  - {x: 88, y: -19.6, z: -112}
+  - {x: 106, y: -19.3, z: -121}
+  - {x: 118, y: -19.1, z: -125}
+  bedroomRings:
+  - 0.27
+  - 0.66
+  laneZ: -125
+  laneWide: 5.5
+  westDeck: {x: 119, y: 149}
+  eastDeck: {x: 270, y: 294}
+  deckTop: -18.5
+  laneFloor: -24
+  laneLid: -3
+  passage: 6
+  through:
+  - 129.5
+  - 285.5
+  doorHalf: 3.8
+  doorHigh: 10.5
+  boardsFrom: 150
+  boardLong: 18
+  boardEvery: 15
+  boards: 8
+  boardHigh: {x: -22, y: -3.2}
+  laneRings:
+  - 187.5
+  - 232.5
+  laneRingY: -12.5
+  playroomPipe:
+  - {x: 295, y: -19.1, z: -125}
+  - {x: 312, y: -20, z: -129}
+  - {x: 345, y: -20.5, z: -152}
+  - {x: 385, y: -18.9, z: -176}
+  - {x: 425, y: -20.5, z: -152}
+  - {x: 462, y: -21.5, z: -112}
+  - {x: 494, y: -19, z: -104}
+  - {x: 517, y: -14.6, z: -117}
+  - {x: 530.5, y: -11.6, z: -130}
+  playroomRings:
+  - 0.16
+  - 0.44
+  - 0.72
+  playroomHole:
+    serializedVersion: 2
+    x: 536
+    y: -136
+    width: 8
+    height: 8
+  fanDeck:
+    serializedVersion: 2
+    x: 531.5
+    y: -138
+    width: 14.5
+    height: 12
+  fanDeckTop: -11
+  fanStep:
+    serializedVersion: 2
+    x: 536
+    y: -145
+    width: 10
+    height: 7
+  fanStepTop: -20.5
+  blows: 3.5
+  rests: 3
+  windTop: 2.5
+  openedBy: garage
+  shutWords: Shut from below. This way opens once you have been in the garage.
+  rim: 1.1
+  rimWide: 0.7
+  coin: 1.5
+  coinGroup: 4
+  coinEvery: 4.5
+  coinGroups: 46

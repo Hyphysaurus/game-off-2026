@@ -48,6 +48,7 @@ namespace ShiftJam
             int count = 0;
             foreach (string room in tiles.UpperRooms())
             {
+                if (System.Array.IndexOf(s.noNets, room) >= 0) { b.AppendLine($"{Tag} {room}: none, by House Shell Settings > No Nets."); continue; }
                 List<Rect> parts = tiles.Overhang(room, out float bottom);
                 if (parts.Count == 0) continue;
                 float top = bottom - s.netGap;

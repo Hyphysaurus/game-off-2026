@@ -98,6 +98,18 @@ namespace ShiftJam
                 onBoost?.Invoke();
                 return;
             }
+            // somebody on a rail, on a wall or on a climb, or in the air between two of them (D-0641)
+            var travels = other.GetComponentInParent<PlayerTravel>();
+            if (travels != null)
+            {
+                int tid = travels.GetInstanceID();
+                if (_ready.TryGetValue(tid, out float tat) && Time.time < tat || !travels.Boost()) return;
+                _ready[tid] = Time.time + cooldown;
+                Flash();
+                PieceSound.Play(gameObject, ref _audio, sound, volume);
+                onBoost?.Invoke();
+                return;
+            }
             var car = BoostableTouch.Find(other, out Rigidbody body);
             if (car == null || body.isKinematic || !car.Driven) return;
             int id = body.GetInstanceID();

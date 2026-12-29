@@ -21,11 +21,20 @@ namespace ShiftJam
         public ShiftSize RequiredSize => requiredSize;
         [SerializeField, Tooltip("Optional: the fan's blades, spun for the look.")] private Transform blades;
         [SerializeField] private float spinSpeed = 900f;
+        [SerializeField, Min(0f), Tooltip("It blows for so many seconds and then rests for the second number (D-0641), so that one can also drop in against it. 0: it always blows.")] private float blows;
+        [SerializeField, Min(0f)] private float rests = 2.5f;
+        [SerializeField, Min(0f), Tooltip("While it rests nobody in it falls faster than this (their own units a second): it sets down whoever it let go of. 0: they fall.")] private float letsDown = 6f;
+        [SerializeField, Tooltip("Optional: on only while it blows.")] private Light sign;
+        [SerializeField, Tooltip("Optional: gives off air only while it blows.")] private ParticleSystem air;
         [SerializeField, Tooltip("Fires when a carried player enters the column.")] private UnityEvent onEnter;
 
         private readonly List<PlayerMotor> _inside = new List<PlayerMotor>();
         private readonly List<FirstPersonBody> _bodies = new List<FirstPersonBody>();
         private BoxCollider _box;
+
+        private float _turns = 1f;
+        /// <summary>The wind is on now.</summary>
+        public bool Blowing => blows <= 0f || rests <= 0f || Mathf.Repeat(Time.time, blows + rests) < blows;
 
         private void Awake() { _box = GetComponent<BoxCollider>(); _box.isTrigger = true; }
 
@@ -67,22 +76,26 @@ namespace ShiftJam
 
         private void Update()
         {
-            if (blades != null) blades.Rotate(transform.up, spinSpeed * Time.deltaTime, Space.World);
+            bool on = Blowing; _turns = Mathf.MoveTowards(_turns, on ? 1f : 0.08f, Time.deltaTime * 2f);
+            if (blades != null) blades.Rotate(transform.up, spinSpeed * _turns * Time.deltaTime, Space.World);
+            if (sign != null) sign.enabled = on;
+            if (air != null) { var gives = air.emission; if (gives.enabled != on) gives.enabled = on; }
             for (int i = _inside.Count - 1; i >= 0; i--)
             {
                 var motor = _inside[i];
                 if (motor == null || !motor.isActiveAndEnabled || !Reaches(motor.transform.position, motor.Scale)) { _inside.RemoveAt(i); continue; }
                 if (!Carries(motor)) continue;
+                if (!on) { if (letsDown > 0f && motor.Velocity.y < -letsDown * motor.Scale) motor.Blow(motor.PlanarVelocity - transform.up * (letsDown * motor.Scale), windAcceleration * motor.Scale); continue; }
                 motor.Blow(transform.up * (windSpeed * motor.Scale), windAcceleration * motor.Scale);
             }
             for (int i = _bodies.Count - 1; i >= 0; i--)
             {
                 var body = _bodies[i];
                 if (body == null || !body.isActiveAndEnabled || !Reaches(body.transform.position, body.Scale)) { _bodies.RemoveAt(i); continue; }
-                if (!Carries(body)) continue;
+                if (!Carries(body) || !on && (letsDown <= 0f || body.Velocity.y > -letsDown * body.Scale)) continue;
                 // the body has no wind of its own: bend its velocity toward the column's, as the motor's Blow does
                 Vector3 v = body.Velocity;
-                Vector3 next = Vector3.MoveTowards(v, transform.up * (windSpeed * body.Scale), windAcceleration * body.Scale * Time.deltaTime);
+                Vector3 next = Vector3.MoveTowards(v, on ? transform.up * (windSpeed * body.Scale) : new Vector3(v.x, -letsDown * body.Scale, v.z), windAcceleration * body.Scale * Time.deltaTime);
                 body.AddVelocity(next - v);
             }
         }

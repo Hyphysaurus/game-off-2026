@@ -81,6 +81,8 @@ namespace ShiftJam
             Size = startSize;
             Scale = ScaleOf(Size);
             Apply(Scale);
+            // Climbing, rails, wall runs, bars and the trellis (D-0641): nothing away from what is marked for them. Last: they ask the parts above, and the size.
+            PlayerTravel.Give(gameObject);
         }
 
         /// <summary>Begins growing or shrinking to the given size, the feet staying where they are. Nothing happens if already

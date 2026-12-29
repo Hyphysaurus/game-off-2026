@@ -73,6 +73,9 @@ namespace ShiftJam
             if (Current <= 0f) Exhausted = true;
         }
 
+        /// <summary>So much of it back at once (a bright hold on a climb, D-0641). Worn out stays worn out until it is full.</summary>
+        public void Give(float amount) { if (Mine && _s.staminaOn) Current = Mathf.Min(Max, Current + Mathf.Max(0f, amount)); }
+
         /// <summary>Full again at once, not worn out (a fall reset, a comeback).</summary>
         public void Fill()
         {

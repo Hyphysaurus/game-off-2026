@@ -49,7 +49,7 @@ namespace ShiftJam
         /// <summary>Why it is shut, in words, or null when nothing keeps it shut.</summary>
         private string Why()
         {
-            if (!_seen && !(_seen = string.IsNullOrEmpty(unseenRoom) || NetSession.Online || HouseAtlasDiscovery.HasVisited(unseenRoom))) return unseenWords;
+            if (!_seen && !(_seen = string.IsNullOrEmpty(unseenRoom) || NetSession.Online || MapRoom.Been(unseenRoom))) return unseenWords;
             if (inRace && RaceField.Line != null && (RaceField.Now == RaceField.Stage.Countdown || RaceField.Now == RaceField.Stage.Racing)) return raceWords;
             if (lift == null || liftNeed == LiftNeed.None) return null;
             if (!lift.Unlocked) return lockedWords;

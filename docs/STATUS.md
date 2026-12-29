@@ -3,6 +3,29 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 01:37 — First hidden route and the battle stadium in the garden (D-0641, D-0642), committed on `post-jam`, not pushed
+
+His "proceed" to building both, in that order. Neither needs the lift.
+
+**Garage to playroom (D-0641), toy size, both ways.** Maker `CourseBuilder.GarageWay`, menu Shift Jam > House > Garage to Playroom Way: Land. Numbers in `Data/House/GarageWayLayout.asset`. Root "Garage to Playroom Way".
+- **The way:** pegboards from the garage's top plank (six climbs, none over 11.5, so no fall there is the last) · copper pipe under the bedroom (289 long) · eight boards for wall runs inside the walls · second pipe under the playroom (287) · up through a hatch beside the playroom's fan. A second hatch is in the bedroom's corner.
+- **Climb, trellis, bars, rails and wall run are on the game's player now** (`PlayerTravel.Give`, `Resources/Travel`). They work only on what is marked for them. The jump tricks stay in the Device Lab.
+- **Boost rings** (the race track's) push whoever is on a rail, on a wall or in the air between two of them; bright holds on the climb give breath back and a pull up. Each one in a row is a note higher. `BoostPad` asks `PlayerTravel`, which asks the move (`ITravels`).
+- **One sign for "here you can travel":** blue-green light that runs along the way, a hum, a chime in reach (`TravelCue`). 62 coins; speed never depends on them.
+- **Hatches** are shut until this save has been in the garage (`RoadGate`, which now also knows rooms of the map, `MapRoom.Been`). The new wind blows 3.5 s and rests 3 s; while it rests it sets people down softly (`Updraft`: Blows, Rests, Lets Down).
+- **Under the floors:** joists, undersides and backs of the bricks. From inside one looked through them into the rooms and the garden.
+- No fall net under the bedroom any more (`HouseShellSettings` > No Nets): it would have caught everybody on the pipe.
+
+**Battle stadium (D-0642).** Maker `CourseBuilder.MeadowStadium`, menu Shift Jam > House > Battle Stadium in the Meadow: Land. Numbers in `Data/House/MeadowStadiumLayout.asset`. In the house's scene it is one prefab, made from the Stadium scene, which is only read. Changed the arena? Run it again.
+- Middle at (590, -159, -870): 20 further south than drawn, so the washing lines stay.
+- Two gates cut through the bowl's foot, north and south; four practice soldiers, the pickups and the cover as in the arena; 8 coins; its name round the outside.
+- The cut meshes come from the pack: `_Imports/Generated/Stadium`, not in git. A fresh copy of the project needs the maker once.
+- Team matches stay in the Stadium scene.
+
+**Checked (hidden Unity, nothing in Play):** compiles; the makers' own checks, among them both pipes clear for a standing toy, where one lands off each end with and without rings, the wall runs calculated both ways with early and late kicks, the way through both gates on foot; the player's own rail and boost code ridden by hand over both pipes, both ways; `DropCheck` 0; no missing scripts; pictures looked at.
+**Not covered:** climbing and wall runs with the real controls, how the lights, hum and notes come across, frame rate and web build size with the stadium (318 parts, 194,000 triangles; its pieces are not drawn from afar), a party. Jumping off the pipe over the stair road's tunnel is a fall of up to 16 and ends at the checkpoint.
+**Order after a change:** the garage's lander makes that ceiling anew; run the route's after it.
+
 ## 28 Dec 2026, 21:11 — Three notes and the stuck rescue fixed (D-0640), committed on `post-jam`, not pushed
 
 - **"Phew! I was stuck." threw him to and fro across the house** (18 times, with a freeze of up to 1 s each; found in the play log). He was only pushing against walls: at life size the whole floor passed for a small pocket. `Player/WiggleFree`: a pocket ends within 3 body units at life size (24 at toy size), stairs count as a way, the hop goes no further than twice that and not back to where it was just stuck. `1738f0f`

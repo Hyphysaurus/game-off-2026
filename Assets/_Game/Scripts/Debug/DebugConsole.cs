@@ -363,8 +363,25 @@ namespace ShiftJam
             if (use != null && string.IsNullOrEmpty(use.PromptFor(_interactor))) Say("it has nothing for this size (F8 changes it), or it is switched off");
         }
 
+        /// <summary>The body as it is now fits there (loose things do not count).</summary>
+        private bool FitsAt(Vector3 feet)
+        {
+            float s = _shifter.Scale, r = _cc.radius * s; Vector3 low = feet + Vector3.up * (r + _cc.stepOffset * s), high = feet + Vector3.up * Mathf.Max(r + _cc.stepOffset * s, _cc.height * s - r);
+            foreach (Collider c in Physics.OverlapCapsule(low, high, r * 0.8f, ~0, QueryTriggerInteraction.Ignore))
+                if (!c.transform.IsChildOf(_player.transform) && (c.attachedRigidbody == null || c.attachedRigidbody.isKinematic)) return false;
+            return true;
+        }
+
+        /// <summary>Too big for the place: he shrinks where he stands and goes there after that (his note 2026-12-29: life size, he was put into the hallway and pushed out on the roof).</summary>
+        private System.Collections.IEnumerator GoSmall(Vector3 p, Quaternion r, string what)
+        {
+            _shifter.ShiftTo(ShiftSize.Toy); while (_shifter.Shifting) yield return null;
+            if (_shifter.Size == ShiftSize.Toy) Go(p, r, what); else Say("tp " + what + ": he cannot shrink here, and is too big for it");
+        }
+
         private void Go(Vector3 p, Quaternion r, string what)
         {
+            if (!_fly && _shifter.Size == ShiftSize.Kid && !FitsAt(p + Vector3.up * 0.2f)) { Say("tp " + what + ": too small for life size, he shrinks first (close this: `)"); StartCoroutine(GoSmall(p, r, what)); return; }
             if (_fly) _player.transform.SetPositionAndRotation(p, r); else _motor.Warp(p + Vector3.up * 0.2f, r);
             Say("tp " + what + " " + p.ToString("0.0"));
         }

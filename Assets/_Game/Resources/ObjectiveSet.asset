@@ -156,8 +156,8 @@ MonoBehaviour:
     room: Playroom
     thought: 
   - id: core-c
-    text: 'Grow: the core at the top'
-    target: Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
+    text: Climb up through the wardrobe
+    target: House Wardrobe Climb/6 The string of lights/Out on top
     doneWhen:
     - when: 7
       objects:
@@ -169,10 +169,15 @@ MonoBehaviour:
       - Environment/Zones/R3_Playroom/Playroom Wardrobe/TopPortal
       scene: Greybox
       needed: 1
+    - when: 3
+      objects:
+      - House Wardrobe Climb/6 The string of lights/Checkpoint
+      scene: Greybox
+      needed: 1
     room: Wardrobe
     thought: 
   - id: sill
-    text: Out the window
+    text: Ride the lights to the window, then out
     target: Environment/Zones/R3_Playroom/PlayroomWindow/Window
     doneWhen:
     - when: 3
@@ -303,14 +308,9 @@ MonoBehaviour:
       scene: Greybox
       needed: 1
   - id: top-shelf
-    title: Shine on the top shelf
+    title: A hat in the dark
     room: Wardrobe
-    doneWhen:
-    - when: 0
-      objects:
-      - Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
-      scene: Greybox
-      needed: 1
+    doneWhen: []
   - id: sill
     title: Out in the garden
     room: Window
@@ -1006,10 +1006,10 @@ MonoBehaviour:
     size: {x: 390, y: 130, z: 325}
   - id: wardrobe
     title: THE WARDROBE
-    line: Climb to the top shelf
+    line: Climb the clothes, all the way out on top
     colour: {r: 0.76862746, g: 0.70980394, b: 0.99215686, a: 1}
     onGround: 0
-    centre: {x: 480, y: 85, z: -700}
+    centre: {x: 377.5, y: 85, z: -428.7}
     size: {x: 196, y: 170, z: 121}
   - id: downstairs
     title: THE LIVING ROOM
@@ -1122,9 +1122,9 @@ MonoBehaviour:
   - step: wardrobe
     line: Small again? In you go, under the wardrobe.
   - step: core-c
-    line: Climb to the top shelf. That core grows you out.
+    line: Scarves, shoe boxes, hangers... I can climb all of that.
   - step: sill
-    line: Up onto the window sill!
+    line: Those lights go all the way to the window!
   stepMarkOn: 1
   stepMarkColour: {r: 1, g: 0.81960785, b: 0.4, a: 1}
   stepMarkSize: 0.35

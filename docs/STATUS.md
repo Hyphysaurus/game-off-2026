@@ -3,6 +3,23 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 12:44 — Act one, step 1: the wardrobe (D-0646), committed on `post-jam`, not pushed
+
+His "proceed" to the act one plan (bedroom, flat hallway, playroom, wardrobe, window). The wardrobe comes first: act one's big movement level, toy size all through, no shifting inside. Maker `CourseBuilder.WardrobeClimb`, menu Shift Jam > House > Wardrobe Climb: Land. Numbers in `Data/House/WardrobeLayout.asset`. Root "House Wardrobe Climb".
+
+- **From outside:** light in the crack of the doors, a Christmas sock hanging out, pale marks on the floor where the safe slides.
+- **Up:** a knitted scarf to climb (39) · wall runs between five shoe boxes · two hat boxes with buttons to climb by · two rows of coat hangers in the dark, a hat to rest on between them, a torch to push on · a scarf that goes up and over · four more shoe boxes · hangers across a towel · two last hat boxes to the light.
+- **Falls:** jumpers or a towel under every stretch, and from each of them a way back up.
+- **Out:** on top of the wardrobe; arrows to a string of lights, a rail of 331 across the playroom (12 to 14 s) that ends on the window sill.
+- **The window stays shut** until that string has been ridden (70% of it, begun near the top) or the save has been in the garden. It says so when one stands at it. `unlock` opens it, `relock` shuts it; in online play it is open.
+- **Changed for it:** a climber goes over the top of an upright trellis on to what is behind it (`TrellisClimber`); `WindowOpening` can be locked; `RailRidden` is new.
+- 48 coins; the star `top-shelf` is now "A hat in the dark", beside the second row of hangers. The steps `core-c` and `sill`, their lines and the arrival card say the new way.
+- Switched off, not deleted: the old stairs, trampoline, boxes, torch, grow core and portal in "Playroom Wardrobe".
+
+**Checked (editor, nothing in Play):** compiles; the maker's own checks: room for the body along both scarves, stamina for every climb (at most 43 of 100), the widest hanger gap 3.2 where a plain jump reaches 3.4, both box runs calculated with kicks after 0.35, 0.65 and 1 s, the string clear along its whole length and its end on the window's ramp at four speeds; `DropCheck` 0 (its area does not reach inside the wardrobe); still pictures looked at.
+**Not covered:** the climb with the real controls, the lock and its message while playing, how dark the hangers are without the torch, frame rate in there (18 lamps, 114,000 triangles), a party.
+**Next:** step 2, the flat hallway: fewer things in it, and a rail in place of the pencil bridge; first a check of grinding in the side-on view.
+
 ## 29 Dec 2026, 11:20 — Codes, old stairs for toys only, grinding (D-0643 to D-0645), committed on `post-jam`, not pushed
 
 His "full rebuild" go-ahead, plus his notes from the 10:35 playtest. Five commits, `9cba1f2` to `1a171b0`.

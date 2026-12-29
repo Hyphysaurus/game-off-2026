@@ -63,8 +63,8 @@ namespace ShiftJam
                 centre = new Vector3(86f, 7f, -150f), size = new Vector3(292f, 16f, 21f) },
             new ArrivalWords { id = "playroom", title = "THE PLAYROOM", line = "Grow, lift the safe, shrink into the wardrobe", colour = Hex(0xFFD166),
                 centre = new Vector3(480f, 65f, -140f), size = new Vector3(390f, 130f, 325f) },
-            new ArrivalWords { id = "wardrobe", title = "THE WARDROBE", line = "Climb to the top shelf", colour = Hex(0xC4B5FD),
-                centre = new Vector3(480f, 85f, -700f), size = new Vector3(196f, 170f, 121f) },
+            new ArrivalWords { id = "wardrobe", title = "THE WARDROBE", line = "Climb the clothes, all the way out on top", colour = Hex(0xC4B5FD),
+                centre = new Vector3(377.5f, 85f, -428.7f), size = new Vector3(196f, 170f, 121f) },
             new ArrivalWords { id = "downstairs", title = "THE LIVING ROOM", line = "Knock every tan soldier down once", colour = Hex(0xE9C89A), onGround = true,
                 centre = new Vector3(355f, -95f, -135f), size = new Vector3(650f, 130f, 390f) },
         };
@@ -102,8 +102,8 @@ namespace ShiftJam
             new StepTalk { step = "safe", line = "Lift the safe off the hole under the wardrobe." },
             new StepTalk { step = "core-b", line = "The shrink core is up on the desk." },
             new StepTalk { step = "wardrobe", line = "Small again? In you go, under the wardrobe." },
-            new StepTalk { step = "core-c", line = "Climb to the top shelf. That core grows you out." },
-            new StepTalk { step = "sill", line = "Up onto the window sill!" },
+            new StepTalk { step = "core-c", line = "Scarves, shoe boxes, hangers... I can climb all of that." },
+            new StepTalk { step = "sill", line = "Those lights go all the way to the window!" },
         };
 
         /// <summary>The card for <paramref name="id"/>, or null.</summary>

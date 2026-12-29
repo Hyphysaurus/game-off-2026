@@ -19,6 +19,9 @@ namespace ShiftJam
         private readonly OverlayClip _stance = new OverlayClip(); private AudioSource _ear; private GrindJuice _juice; private float _lateTill = -1f;
         private GrindRail _left; private float _leftAt = -100f, _since, _sign = 1f, _lean, _bend, _spark, _stuck; private bool _jump, _hops; private Vector3 _expected, _side = Vector3.right, _from;
 
+        private static readonly System.Collections.Generic.List<RailGrinder> Live = new System.Collections.Generic.List<RailGrinder>();
+        /// <summary>Everybody here who can ride (one, or a party's).</summary>
+        public static System.Collections.Generic.IReadOnlyList<RailGrinder> All => Live;
         public GrindRail Current { get; private set; }
         public bool Riding => Current != null;
         /// <summary>How far along the rail, and how fast (world units).</summary>
@@ -37,8 +40,8 @@ namespace ShiftJam
             TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _body); if (!TryGetComponent(out _juice)) _juice = gameObject.AddComponent<GrindJuice>();
         }
 
-        private void OnEnable() { _input.Jump += OnJump; _motor.Warped += OnWarped; _motor.Knocked += OnKnocked; _motor.Landed += OnLanded; if (_shifter != null) _shifter.ShiftStarted += OnShift; }
-        private void OnDisable() { Off(null, "switched off"); _stance.Drop(); _input.Jump -= OnJump; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; _motor.Landed -= OnLanded; if (_shifter != null) _shifter.ShiftStarted -= OnShift; }
+        private void OnEnable() { if (!Live.Contains(this)) Live.Add(this); _input.Jump += OnJump; _motor.Warped += OnWarped; _motor.Knocked += OnKnocked; _motor.Landed += OnLanded; if (_shifter != null) _shifter.ShiftStarted += OnShift; }
+        private void OnDisable() { Live.Remove(this); Off(null, "switched off"); _stance.Drop(); _input.Jump -= OnJump; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; _motor.Landed -= OnLanded; if (_shifter != null) _shifter.ShiftStarted -= OnShift; }
         private void OnJump() { if (Time.timeScale <= 0f) return; if (Riding) _jump = true; else if (Time.time < _lateTill && !_motor.Grounded && May) Late(); }
         private void OnWarped(Vector3 at, Quaternion turn) { Off(null, "warped"); _hops = false; _lateTill = -1f; }
         private void OnKnocked(Vector3 way) => Off(Vector3.zero, "knocked off");

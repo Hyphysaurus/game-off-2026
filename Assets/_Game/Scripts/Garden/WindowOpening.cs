@@ -12,6 +12,9 @@ namespace ShiftJam
     /// kid is too big for any of them). Opens when the sill's checkpoint is claimed (its On Claimed calls Open), or as
     /// the scene starts with Backyard Settings > Open On Sill unticked. Nothing is saved: a load starts it closed until
     /// the sill is reached again.
+    /// D-0646: with Needs filled in it stays shut until this save has that (RailRidden marks it: the string of lights from the
+    /// wardrobe was ridden) or has already been in Been In; asked too early it says why. A party and the console's codes
+    /// (LockCode) count first, and "relock" puts the glass back.
     /// The size shift's bend (WorldBend) borrows the window's materials for a moment; if a bend that began before the
     /// window opened gives the old glass back, it is taken away again (watched for a short while, nothing allocated).
     /// </summary>
@@ -24,6 +27,11 @@ namespace ShiftJam
         [SerializeField, Min(0), Tooltip("Which of the window's materials is the glass.")] private int glassSlot = 1;
         [SerializeField, Tooltip("The open frame's boxes (made by the backyard maker): switched on when it opens.")] private GameObject frame;
 
+        [Header("Shut until (D-0646)")]
+        [SerializeField, Tooltip("What this save must have seen (SaveGame.Seen). Empty: it opens when asked.")] private string needs = "";
+        [SerializeField, Tooltip("Or a room it has been in: old saves that flew out before.")] private string beenIn = "";
+        [SerializeField, TextArea] private string shutWords = "";
+
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor"), ColorId = Shader.PropertyToID("_Color");
 
         private readonly List<Material> _now = new List<Material>(4);
@@ -31,14 +39,20 @@ namespace ShiftJam
         private Material[] _open, _gone;   // the window's materials while the glass fades, and once it has gone
         private Color _tint;
         private float _alpha, _watchUntil;
-        private bool _opened, _faded;
+        private bool _opened, _faded, _asked;
+        private float _toldAt;
+        private Tween _fade;
         private AudioSource _audio;
 
         /// <summary>True once the window has opened (this play).</summary>
         public bool Opened => _opened;
 
+        /// <summary>Nothing keeps it shut.</summary>
+        public bool May => string.IsNullOrEmpty(needs) || (LockCode.Says ?? (NetSession.Online || SaveGame.Seen(SaveGame.Slot, needs) || !string.IsNullOrEmpty(beenIn) && MapRoom.Been(beenIn)));
+
         private void Awake()
         {
+            LockCode.Changed += OnCode;   // not in OnEnable: this script switches itself off
             if (frame != null) frame.SetActive(false);
             enabled = false;   // Update only runs while the glass is watched
             // Asked here, not in Start: a script that is off never gets Start, and this one switches itself off above.
@@ -50,6 +64,8 @@ namespace ShiftJam
         public void Open()
         {
             if (_opened) return;
+            _asked = true;
+            if (!May) { if (Time.unscaledTime >= _toldAt && shutWords.Length > 0) { _toldAt = Time.unscaledTime + 4f; Toasts.Show(shutWords, ToastKind.Refused); } return; }
             _opened = true;
             BackyardSettings s = BackyardSettings.Load();
             if (closedCollider != null) closedCollider.enabled = false;
@@ -74,10 +90,27 @@ namespace ShiftJam
             else _gone = _open;
             window.sharedMaterials = _open;
             enabled = true;
-            DOTween.To(() => _alpha, a => { _alpha = a; Tint(a); }, 0f, Mathf.Max(0.05f, s.glassFadeSeconds))
+            _fade = DOTween.To(() => _alpha, a => { _alpha = a; Tint(a); }, 0f, Mathf.Max(0.05f, s.glassFadeSeconds))
                 .SetEase(Ease.InQuad)
                 .SetLink(gameObject)
                 .OnComplete(Gone);
+        }
+
+        private void OnCode()
+        {
+            if (string.IsNullOrEmpty(needs)) return;
+            if (_opened && !May) Shut(); else if (LockCode.Says == true || _asked && May) Open();
+        }
+
+        /// <summary>The glass is back and blocks.</summary>
+        private void Shut()
+        {
+            _fade?.Kill(); _fade = null; _opened = _faded = enabled = false;
+            if (closedCollider != null) closedCollider.enabled = true;
+            if (frame != null) frame.SetActive(false);
+            if (window != null && _glass != null && _open != null) { _open[glassSlot] = _glass; window.sharedMaterials = _open; }
+            if (_fading != null) Destroy(_fading);
+            _fading = null;
         }
 
         private void Tint(float alpha)
@@ -121,6 +154,7 @@ namespace ShiftJam
 
         private void OnDestroy()
         {
+            LockCode.Changed -= OnCode;
             if (_fading != null) Destroy(_fading);
         }
     }

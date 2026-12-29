@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39f466f6fa4590e41b387ce69d186246, type: 3}
+  m_Name: WardrobeLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.WardrobeLayout
+  scarfWide: 7.2
+  scarfCell: 0.6
+  scarfThick: 0.06
+  scarf: {x: 318, y: 1.2, z: -429.35}
+  scarfHigh: 38.65
+  scarfHoles:
+  - at: {x: 11, y: 1.5}
+    size: {x: 3.6, y: 3}
+  - at: {x: 20.5, y: -1.5}
+    size: {x: 3.6, y: 3}
+  - at: {x: 30, y: 1.5}
+    size: {x: 4.2, y: 3}
+  gap: 2.75
+  boxDeep: 9
+  shoes:
+    z: -414
+    floor: 40
+    deck: 47
+    from: {x: 320, y: 334}
+    to: {x: 410, y: 436}
+    first: 335
+    every: 15
+    length: 18
+    boxes: 5
+    half: 10
+    under: 3.5
+    over: 15.3
+  shirts: 4
+  hatA: {x: 436, y: 446, z: 57.5}
+  hatB: {x: 446, y: 474, z: 68}
+  front: {x: 322, y: 475}
+  frontTop: 57
+  railZ: -450
+  barHigh: 2.6
+  barWide: 14
+  rod: 79
+  middle: {x: 390, y: 401}
+  end: {x: 322, y: 345}
+  even: 1.9
+  gaps:
+  - 1.9
+  - 1.9
+  - 2.6
+  - 1.9
+  - 1.9
+  - 3.1
+  - 1.9
+  - 1.9
+  - 1.9
+  - 3.2
+  - 1.9
+  - 1.9
+  - 1.9
+  - 1.9
+  - 1.9
+  - 1.9
+  - 3.1
+  - 1.9
+  - 1.9
+  - 1.9
+  starHat:
+    serializedVersion: 2
+    x: 362
+    y: -463.5
+    width: 12
+    height: 8.899994
+  starHatTop: 66.5
+  up: 331.3
+  upFoot: 69.2
+  upBend: 90.4
+  bend: 3
+  back: 13.2
+  upHoles:
+  - at: {x: 9, y: -1.5}
+    size: {x: 3, y: 3}
+  - at: {x: 16, y: 1.5}
+    size: {x: 3, y: 3}
+  upper: {x: 351, y: 475}
+  upperTop: 84
+  hats:
+    z: -450
+    floor: 84
+    deck: 91
+    from: {x: 351, y: 365}
+    to: {x: 424, y: 452}
+    first: 366
+    every: 15
+    length: 18
+    boxes: 4
+    half: 10
+    under: 3.5
+    over: 15.3
+  acrossX: 432
+  across: {x: -438.8, y: -397.4}
+  acrossRod: 102
+  acrossGaps:
+  - 1.9
+  - 1.9
+  - 1.9
+  - 2.6
+  - 1.9
+  - 1.9
+  - 3.1
+  - 1.9
+  - 1.9
+  - 1.9
+  - 3.1
+  - 1.9
+  - 1.9
+  - 1.9
+  - 2.6
+  - 1.9
+  - 1.9
+  - 1.9
+  - 1.9
+  - 1.5
+  towel:
+    serializedVersion: 2
+    x: 417
+    y: -432.5
+    width: 30
+    height: 33.700012
+  towelTop: 83
+  lastWide: {x: 424, y: 440}
+  lastZ: {x: -396, y: -384, z: -377}
+  lastTop: {x: 91, y: 101, z: 111}
+  exit: {x: 655, y: 112.76, z: -266}
+  exitYaw: -40
+  cable: 0.35
+  lights:
+  - {x: 648, y: 112.6, z: -262}
+  - {x: 638, y: 112.55, z: -253.5}
+  - {x: 627, y: 109.5, z: -238}
+  - {x: 612, y: 101, z: -204}
+  - {x: 597, y: 89, z: -158}
+  - {x: 581, y: 75, z: -106}
+  - {x: 563, y: 61.5, z: -56}
+  - {x: 546, y: 51.5, z: -18}
+  - {x: 529, y: 45.8, z: 5}
+  - {x: 515, y: 43.7, z: 14.4}
+  - {x: 505, y: 43.5, z: 16.6}
+  bulbs: 9
+  bulb: 5
+  ridden: 0.7
+  key: window-lights
+  shut: The window is stuck. A string of lights leads to it from the top of the wardrobe.
+  coin: 1.5

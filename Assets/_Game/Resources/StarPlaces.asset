@@ -46,8 +46,8 @@ MonoBehaviour:
     source: ObjectiveHook on Star rings #1 RingPassed
     byHand: 0
   - id: top-shelf
-    position: {x: 457.5, y: 82.5, z: -385.5}
-    source: rule SourceAwakened on CoreC_Grow
+    position: {x: 368, y: 68.2, z: -459.05}
+    source: YardStar on Star top-shelf
     byHand: 0
   - id: sill
     position: {x: 480, y: -138.30305, z: 135}

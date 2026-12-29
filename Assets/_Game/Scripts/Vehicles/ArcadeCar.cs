@@ -57,6 +57,7 @@ namespace ShiftJam
         private float[] _radius, _offset, _spin;
         private bool[] _contact;
         private Vector3 _spawn; private Quaternion _spawnRot;
+        private const float OutAfter = 1f, OutLook = 2000f;   // out of the world: this long in the air with no ground this far below. Not "far below its start": a car that starts upstairs may drive downstairs (D-0640)
         private float _sizedAt;             // the scale the wheel radii were measured at
         private float _steerVisual, _upsideDown, _nextCrash, _wreckedAt;
         private float _lastHurt = -99f;
@@ -754,7 +755,7 @@ namespace ShiftJam
                 _rb.angularVelocity = Vector3.zero;
             }
             _holding = holds;
-            if (transform.position.y < _spawn.y - 80f * s) { WreckedNow?.Invoke(); Recover(); }
+            if (_airTime > OutAfter && !Probe(transform.position, Vector3.down, OutLook, out _)) { WreckedNow?.Invoke(); Recover(); }
         }
 
         /// <summary>Whether what a wheel stands on is track the car holds on to. Looked up once per thing stood on.</summary>

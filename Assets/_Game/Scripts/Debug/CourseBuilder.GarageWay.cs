@@ -124,9 +124,9 @@ namespace ShiftJam
                 {
                     GarageWayLayout.Step t = s.steps[i]; bool crate = t.name.StartsWith("Crate"); Transform own = Child(on, t.name); float stand = i == 0 ? s.plankTop : s.steps[i - 1].top;
                     Carpentry.Slab(own, "Body", V(s.back, t.foot, z0), V(t.face, t.top, z1), crate ? wood : teal); own.gameObject.AddComponent<ClimbFace>().Set(ClimbFace.Kind.Holds); Grip(own, V(t.face, t.top, z0), V(t.face, t.top, z1), Vector3.right);
-                    // the pegboard on its face, a frame round it, and the pegs up in a slow wave
+                    // the pegboard on its face, a frame round it, and pegs over all of it: whoever climbs has hold of one anywhere on the board (his note, 29 Dec)
                     look.Box(board, V(t.face, stand + 0.5f, z0 + 0.5f), V(t.face + 0.06f, t.top - 0.5f, z1 - 0.5f)); look.Box(dark, V(t.face, t.top - 0.45f, z0), V(t.face + 0.12f, t.top, z1)); over.Box(glow, V(t.face + 0.02f, t.top - 0.3f, z0 + 0.3f), V(t.face + 0.17f, t.top - 0.14f, z1 - 0.3f));
-                    for (float y = stand + 1.2f, n = 0; y < t.top - 0.9f; y += 1.05f, n++) { float z = mid + Mathf.Sin(n * 0.8f + i) * 1.6f + (n % 2 == 0 ? 0.45f : -0.45f); look.Box(peg, V(t.face, y, z - 0.17f), V(t.face + 0.34f, y + 0.24f, z + 0.17f)); }
+                    for (float y = stand + 1.2f, n = 0; y < t.top - 0.9f; y += 1.05f, n++) for (float at = z0 + (n % 2 == 0 ? 0.9f : 1.75f); at < z1 - 0.7f; at += 1.7f) { float z = at + Mathf.Sin(n * 2.4f + at * 5f) * 0.25f; look.Box(peg, V(t.face, y, z - 0.17f), V(t.face + 0.34f, y + 0.24f, z + 0.17f)); }
                     if (t.bright > 0f) Hold(own, V(t.face + 0.2f, Mathf.Lerp(stand, t.top, t.bright), mid));
                     At(V(t.face + 0.9f, stand + 0.8f, mid)); At(V(t.face + 0.9f, t.top + 0.6f, mid)); if (i % 2 == 0) Coin(on, "way-climb", V(t.face + 0.9f, t.top - 2.6f, mid + 1.8f));
                 }

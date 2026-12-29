@@ -55,8 +55,9 @@ namespace ShiftJam
             _run = Mathf.Repeat(_run + _s.pulsesSpeed * dt, _s.pulsesEvery); float step = _length / (_at.Count - 1), seen = _s.seen * _s.seen; Vector3 eye = _view.transform.position;
             for (float d = _run; d < _length; d += _s.pulsesEvery)
             {
-                float along = _back ? _length - d : d; int i = Mathf.Clamp((int)(along / step), 0, _at.Count - 2); Vector3 p = Vector3.Lerp(_at[i], _at[i + 1], along / step - i); if ((p - eye).sqrMagnitude > seen) continue;
-                float end = Mathf.Clamp01(Mathf.Min(d, _length - d) / 5f); Vector3 size = new Vector3(_s.pulseSize.x, _s.pulseSize.x, _s.pulseSize.y) * (2f * end);   // it grows out of one end and into the other
+                float along = _back ? _length - d : d; int i = Mathf.Clamp((int)(along / step), 0, _at.Count - 2); Vector3 p = Vector3.Lerp(_at[i], _at[i + 1], along / step - i); float off = (p - eye).magnitude; if (off * off > seen) continue;
+                float close = Mathf.Clamp01((off - _s.pulseGone) / Mathf.Max(0.1f, _s.pulseWhole - _s.pulseGone)); if (close <= 0f) continue;   // one that ran past the view filled it (his note, 29 Dec)
+                float end = Mathf.Clamp01(Mathf.Min(d, _length - d) / 5f); Vector3 size = new Vector3(_s.pulseSize.x, _s.pulseSize.x, _s.pulseSize.y) * (2f * end * close);   // it grows out of one end and into the other
                 Graphics.RenderMesh(_look, _s.pulse, 0, Matrix4x4.TRS(p, Quaternion.LookRotation(_way[i]), size));
             }
         }

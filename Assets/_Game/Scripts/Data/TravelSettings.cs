@@ -31,6 +31,7 @@ namespace ShiftJam
         [Tooltip("Seen from so far away.")] [Min(1f)] public float seen = 90f;
         [Min(2f)] public float pulsesEvery = 22f; [Min(0f)] public float pulsesSpeed = 26f;
         [Tooltip("Half as thick, and half as long.")] public Vector2 pulseSize = new Vector2(0.32f, 1.5f);
+        [Tooltip("Nearer to the view than this a pulse is gone, and from here on it has its whole size.")] [Min(0f)] public float pulseGone = 9f, pulseWhole = 22f;
         [Tooltip("The lamps along it and at its ends come on within this.")] [Min(1f)] public float lampsWithin = 70f; [Min(0.1f)] public float lampsFade = 2.5f;
 
         [Header("How it sounds")]

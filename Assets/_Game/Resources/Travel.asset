@@ -41,6 +41,8 @@ MonoBehaviour:
   pulsesEvery: 22
   pulsesSpeed: 26
   pulseSize: {x: 0.32, y: 1.5}
+  pulseGone: 9
+  pulseWhole: 22
   lampsWithin: 70
   lampsFade: 2.5
   hum: 34

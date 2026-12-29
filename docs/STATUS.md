@@ -3,6 +3,23 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 13:52 — Act one, step 2: the flat hallway (D-0647), committed on `post-jam`, not pushed
+
+Scene two teaches the grind. Maker `CourseBuilder.HallGrind`, menu Shift Jam > House > Hall Grind: Land. Numbers in `Data/House/HallGrindLayout.asset`. Root "House Hall Grind".
+
+- **Side-on part:** a rail runs down from the last rope, over the slime, to the floor before the sprint gap.
+- **Emptied stretch (x 99 to 154):** two rails up over the slimes, with a hop from the first to the second. A miss lands on the floor.
+- **Big gap (x 172 to 206):** the same hop in the dark, in place of the five pencils. Under it a net with buttons to climb by at both ends. The net slides away for good once the save has been in the living room; its sign shows only then.
+- **To the playroom's fort:** three skittles (their star works there, filed under Playroom), the dart sign, the dart rifle, the soldier and his box. The hall's own pistol and ammo are off: the playroom has both.
+- **To the basement:** the Colour Belt (his note "this minigame is here too early"). Hallway Run stays for his keep/move/cut list.
+- **Fixed on the way:** two slimes had the first slime's patch as their home and would have walked back to it (since D-0374); slimes could bump somebody high over their heads; "Follow the hallway to its tall end" also counts as done at the playroom's checkpoints.
+- 23 coins on the rails. `RoadGate` can show things only while it is open.
+
+**Checked (editor, nothing in Play):** compiles; the maker's own checks by calculation: the first rail lies exactly on the side-on lane, a let-go of the last rope at three speeds is caught, a jump from a run gets on every rail, the hop works both ways at cruise and sprint, every end lands on floor or net, the net covers all of the gap, moved things stand free, the skittles' star is still wired to all three; `DropCheck` 0; no console errors; still pictures looked at.
+**Not covered:** the real controls, the side-on camera while grinding, the net's message and sliding, how bright the gap is, the slimes' new patches in motion.
+**Open:** the trapdoor (his idea, D-0359) still drops one into the living room once all letters are found, and that skips the rest of act one.
+**Next:** step 3, the bedroom's blanket climb, then the hook moment in the playroom.
+
 ## 29 Dec 2026, 12:44 — Act one, step 1: the wardrobe (D-0646), committed on `post-jam`, not pushed
 
 His "proceed" to the act one plan (bedroom, flat hallway, playroom, wardrobe, window). The wardrobe comes first: act one's big movement level, toy size all through, no shifting inside. Maker `CourseBuilder.WardrobeClimb`, menu Shift Jam > House > Wardrobe Climb: Land. Numbers in `Data/House/WardrobeLayout.asset`. Root "House Wardrobe Climb".

@@ -448,8 +448,8 @@ MonoBehaviour:
     within: 0
     fair: 0
   - game: Colour Belt
-    room: Hallway
-    wish: {x: -39.924133, y: 0, z: -148.53757}
+    room: Basement
+    wish: {x: 140, y: -272, z: -62}
     within: 0
     fair: 0
   - game: Hallway Run

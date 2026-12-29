@@ -303,8 +303,8 @@ namespace ShiftJam
         {
             new ObjectiveStar { id = "light-bedroom", title = "Light up the bedroom", room = "Bedroom",
                 doneWhen = new[] { Rule(ObjectiveEvent.LightsOn, "Environment/Zones/R1_Bedroom/Furniture/DarkBedroom"), Rule(ObjectiveEvent.LampWoken, "Environment/Zones/R1_Bedroom/Furniture/NightLamp") } },
-            new ObjectiveStar { id = "skittles", title = "Skittle strike", room = "Hallway",
-                doneWhen = new[] { Rule(ObjectiveEvent.KnockedDown, House, 0, "Environment/Zones/R2_FlatzoneHallway/Skittle_1", "Environment/Zones/R2_FlatzoneHallway/Skittle_2", "Environment/Zones/R2_FlatzoneHallway/Skittle_3") } },
+            new ObjectiveStar { id = "skittles", title = "Skittle strike", room = "Playroom",
+                doneWhen = new[] { Rule(ObjectiveEvent.KnockedDown, House, 0, "Environment/Zones/R3_Playroom/Practice (D-0647)/Skittle_1", "Environment/Zones/R3_Playroom/Practice (D-0647)/Skittle_2", "Environment/Zones/R3_Playroom/Practice (D-0647)/Skittle_3") } },
             new ObjectiveStar { id = "shift-letters", title = "Spell S-H-I-F-T", room = "Hallway",
                 doneWhen = new[] { Rule(ObjectiveEvent.LettersFound, "FlatZone_Hall") } },
             new ObjectiveStar { id = "fort", title = "Clear the sandbag fort", room = "Playroom",

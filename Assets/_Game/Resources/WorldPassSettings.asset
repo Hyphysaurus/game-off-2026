@@ -16,13 +16,13 @@ MonoBehaviour:
   weapons:
   - label: Hall_DartRifle
     piece: DartRiflePickup
-    at: {x: 124, y: 0, z: -150}
+    at: {x: 610, y: 0, z: -88}
     search: 6
     scale: 1.4
     facing: 90
     kid: 0
-    why: 'the hallway''s flat zone, before the soldier behind his cover (x 142):
-      a longer reach for the first fight that shoots back'
+    why: 'by the skittles before the playroom''s fort (D-0647): a longer reach for
+      the soldiers in it'
   - label: Living_DartShotgun
     piece: DartShotgunPickup
     at: {x: 246, y: -160, z: -206}
@@ -149,6 +149,11 @@ MonoBehaviour:
   smoothSeams: 1
   fairReach: 5
   fairMinDip: 0.03
+  smoothCrests: 1
+  crestWindow: 9
+  crestRunIn: 10
+  crestStep: 0.5
+  crestMargin: 0.03
   tunnelBoostEvery: 120
   stripEvery: 10
   stripColours:

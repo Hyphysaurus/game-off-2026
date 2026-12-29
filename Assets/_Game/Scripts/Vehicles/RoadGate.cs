@@ -25,6 +25,7 @@ namespace ShiftJam
         [SerializeField, Tooltip("How far it turns, open (its own axes).")] private Vector3 boomTurn = new Vector3(0f, 0f, 80f);
         [SerializeField, Min(0.05f)] private float seconds = 0.8f;
         [SerializeField, Tooltip("Solid only while shut.")] private Collider[] blocks = new Collider[0];
+        [SerializeField, Tooltip("Shown only while it is open (a sign that says what lies beyond).")] private GameObject[] showsOpen = new GameObject[0];
         [Header("Words")]
         [SerializeField] private string unseenWords = "This road opens once you have been in the playroom.";
         [SerializeField] private string raceWords = "Shut while a race is on.";
@@ -71,7 +72,7 @@ namespace ShiftJam
             Pose();
         }
 
-        private void Solid(bool on) { foreach (Collider c in blocks) if (c != null) c.enabled = on; }
+        private void Solid(bool on) { foreach (Collider c in blocks) if (c != null) c.enabled = on; foreach (GameObject g in showsOpen) if (g != null) g.SetActive(!on); }
 
         private void Pose()
         {

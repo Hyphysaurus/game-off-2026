@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 371b0d889cccc564c9bf080ef35ff4a8, type: 3}
+  m_Name: HallGrindLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.HallGrindLayout
+  thick: 0.2
+  coin: 1.5
+  flat:
+  - {x: 43.5, y: 8.2, z: -150}
+  - {x: 48, y: 6.8, z: -150}
+  - {x: 53, y: 5.6, z: -150}
+  - {x: 57, y: 3.4, z: -150}
+  - {x: 60.5, y: 1.6, z: -150}
+  first:
+  - {x: 99, y: 0.9, z: -151.5}
+  - {x: 105, y: 2.8, z: -152.5}
+  - {x: 112, y: 5.2, z: -153}
+  - {x: 122, y: 5.6, z: -153}
+  - {x: 133, y: 5.4, z: -153}
+  second:
+  - {x: 120, y: 5.4, z: -146.5}
+  - {x: 130, y: 5.6, z: -146.5}
+  - {x: 139, y: 5.4, z: -146.5}
+  - {x: 147, y: 3.2, z: -148}
+  - {x: 154, y: 1.2, z: -149.5}
+  third:
+  - {x: 168.8, y: 0.9, z: -150}
+  - {x: 174, y: 2, z: -149}
+  - {x: 182, y: 3.5, z: -147}
+  - {x: 192, y: 3.7, z: -146.5}
+  fourth:
+  - {x: 182, y: 3.7, z: -153.5}
+  - {x: 192, y: 3.5, z: -153.5}
+  - {x: 200, y: 2.3, z: -152}
+  - {x: 207, y: 1, z: -150.5}
+  gap:
+    serializedVersion: 2
+    x: 172
+    y: -160
+    width: 34
+    height: 20
+  net: -3.5
+  mesh: 1.7
+  openedBy: living-room
+  shutWords: A net. The way down opens once you have been in the living room.
+  slimes:
+  - {x: 109, y: -150}
+  - {x: 136, y: -150}
+  patch: {x: 5, y: 6, z: 5}
+  sign: {x: 112, y: 3.2, z: -140.2}
+  signWords: 'Jump on to ride.
+
+    Hold a side and jump
+
+    to hop to the next
+    rail.'
+  skittles:
+  - {x: 593, y: 0, z: -78}
+  - {x: 598, y: 0, z: -84}
+  - {x: 603, y: 0, z: -90}
+  rifle: {x: 610, y: 0, z: -88}
+  cover: {x: 652, y: 0.1, z: -58}
+  soldier: {x: 656, y: 0.02, z: -36}
+  soldierYaw: 180
+  dartSign: {x: 607, y: 1.75, z: -81}
+  dartSignYaw: 90
+  dartWords: 'Click shoot   Right click aim
+
+    R reload'
+  belt: {x: 140, y: -272, z: -62}
+  beltWhat: a sorting belt on the basement floor

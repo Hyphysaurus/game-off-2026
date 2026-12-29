@@ -425,10 +425,10 @@ MonoBehaviour:
     position: {x: 616.99994, y: -160, z: -305}
     turn: {x: -0, y: 286, z: 0}
   - game: Colour Belt
-    room: Hallway
-    what: a sorting belt by the book stairs
+    room: Basement
+    what: a sorting belt on the basement floor
     player: 1
-    position: {x: -39.924133, y: 0, z: -148.53757}
+    position: {x: 140, y: -272, z: -62}
     turn: {x: -0, y: 90, z: 0}
   - game: Hallway Run
     room: Hallway

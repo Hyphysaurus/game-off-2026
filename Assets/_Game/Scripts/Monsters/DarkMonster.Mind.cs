@@ -274,7 +274,7 @@ namespace ShiftJam
                     float distance = to.magnitude;
                     float reach = BodyRadius + ToyRadius + _s.bumpGap;
                     face = to;
-                    if (distance <= reach && now >= _bumpReady && BumpAllowed(now)) { StartWindup(now); return Vector3.zero; }
+                    if (distance <= reach && !OverHead && now >= _bumpReady && BumpAllowed(now)) { StartWindup(now); return Vector3.zero; }
                     Vector3 want = _toy.position - (distance > 1e-4f ? to / distance : transform.forward) * (reach * 0.9f);
                     Vector3 goal = Keep(want, true, false);
                     if (Level(goal - want).sqrMagnitude > 0.01f) goal = Keep(goal, true, true);   // held back: it waits outside the way
@@ -465,6 +465,9 @@ namespace ShiftJam
             return recent < Mathf.Clamp(_s.bumpsAtMost, 1, Bumps.Length);
         }
 
+        /// <summary>D-0647: the toy's feet are well over its head (on a rail, a shelf): it cannot bump up there.</summary>
+        private bool OverHead => _toy != null && _cc != null && _toy.position.y > _cc.bounds.max.y + 0.5f * PlayerScale;
+
         /// <summary>The swing lands: the toy, if still in reach, is pushed away and a little up, and (D-0356, his "getting hit
         /// by monsters doesnt actually reduce my health") takes Bump Damage through its own health, so the hurt, the short
         /// guard after a hit and the knock-out at zero are the player's own.</summary>
@@ -474,7 +477,7 @@ namespace ShiftJam
             Vector3 here = transform.position;
             Vector3 away = Level(_toy.position - here);
             float reach = (BodyRadius + ToyRadius + _s.bumpGap) * _s.bumpMissShare;
-            if (away.sqrMagnitude > reach * reach) return;   // it stepped away in time: the dodge
+            if (away.sqrMagnitude > reach * reach || OverHead) return;   // it stepped away in time: the dodge
             away = away.sqrMagnitude > 1e-6f ? away.normalized : Level(transform.forward).normalized;
             float size = PlayerScale;
             if (!Knockback.Apply(_toy.gameObject, away * (_s.bumpPush * size) + Vector3.up * (_s.bumpLift * size), Middle)) return;

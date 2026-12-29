@@ -104,6 +104,16 @@ MonoBehaviour:
       - Environment/Zones/R2_FlatzoneHallway/CP_tall
       scene: Greybox
       needed: 1
+    - when: 3
+      objects:
+      - Environment/Zones/R3_Playroom/SavePoint
+      scene: Greybox
+      needed: 1
+    - when: 3
+      objects:
+      - Environment/Zones/R3_Playroom/CP_table
+      scene: Greybox
+      needed: 1
     room: Hallway
     thought: 
   - id: core-a
@@ -241,13 +251,13 @@ MonoBehaviour:
     doneWhen: []
   - id: skittles
     title: Skittle strike
-    room: Hallway
+    room: Playroom
     doneWhen:
     - when: 11
       objects:
-      - Environment/Zones/R2_FlatzoneHallway/Skittle_1
-      - Environment/Zones/R2_FlatzoneHallway/Skittle_2
-      - Environment/Zones/R2_FlatzoneHallway/Skittle_3
+      - Environment/Zones/R3_Playroom/Practice (D-0647)/Skittle_1
+      - Environment/Zones/R3_Playroom/Practice (D-0647)/Skittle_2
+      - Environment/Zones/R3_Playroom/Practice (D-0647)/Skittle_3
       scene: Greybox
       needed: 0
   - id: shift-letters
@@ -604,7 +614,7 @@ MonoBehaviour:
     doneWhen: []
   - id: colour-belt
     title: Colour belt
-    room: Hallway
+    room: Basement
     doneWhen: []
   - id: push-your-luck
     title: Push your luck

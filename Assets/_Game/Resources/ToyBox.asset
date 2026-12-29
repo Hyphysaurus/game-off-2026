@@ -133,7 +133,7 @@ MonoBehaviour:
     title: GRAPPLING HOOK
     key: Q
     padKey: LB
-    words: 'In the air: up onto a ledge, or a swing from a wall.'
+    words: 'Always at hand as a toy: jump, look at something, fire. Up onto a ledge, or a swing from a wall. Jump lets go.'
     missing: The knights have one by their castle in the playroom, the pirates one
       in the attic, the sailors one on their pier in the garden.
     clue: 'Carved in the wood: "Two chests are treasure. One bites."'

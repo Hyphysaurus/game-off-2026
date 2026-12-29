@@ -25,7 +25,7 @@ namespace ShiftJam
                 int n = Physics.RaycastNonAlloc(new Vector3(x, 100f, z), Vector3.down, hits, 262f, all, no);
                 for (int i = 0; i < n; i++)
                 {
-                    Vector3 f = hits[i].point; if (hits[i].normal.y < 0.9f || f.y < -100f || f.y > 1f) continue;   // the two storeys' floors and the landing; the ground floor has nothing under it but its own stairs
+                    Vector3 f = hits[i].point; if (hits[i].normal.y < 0.9f || f.y > 1f || f.y < -100f && (f.y < -165f || f.y > -155f)) continue;   // the floors of all storeys but the basement's, which has nothing under it (D-0644: the ground floor too, the basement's stairs open in it). Between the two storeys there is only furniture: hopping off a chair is no fall
                     Vector3 a = f + Vector3.up * (Radius + 1f), b = f + Vector3.up * (High - Radius); if (Physics.CheckCapsule(a, b, Radius + 0.5f, all, no) || !Physics.Raycast(b, Vector3.up, 260f, all, no)) continue;   // nobody fits (a wall it only just touches would not stop the cast below), or it is out of doors
                     if (!Wide(f)) continue; Vector3 up = Vector3.up * Knee; if (Physics.CheckCapsule(a + up, b + up, Radius, all, no)) up = Vector3.up * 0.5f;
                     foreach (var (way, to) in new[] { ('E', Vector3.right), ('W', Vector3.left), ('N', Vector3.forward), ('S', Vector3.back) })

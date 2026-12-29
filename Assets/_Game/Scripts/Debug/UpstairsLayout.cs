@@ -41,6 +41,15 @@ namespace ShiftJam
         [Tooltip("The wide way from the games room into the playroom (D-0567): z, in the wall between them.")] public Vector2 wideArch = new Vector2(-92f, -44f);
         public float bedroomHigh = 90f, playroomHigh = 84f, archHigh = 100f, wideHigh = 100f;
 
+        [Header("The old stairs, for toys only (D-0644)")]
+        [Tooltip("Of the old steps downstairs these stay, as a platform hung beside the road: the fairy lights end there, and the last one meets the landing.")] public int[] toySteps = { 16, 17, 18 };
+        [Tooltip("The race road's middle line over the old steps (z), and every how many places of 5 a trestle stands under it.")] public float toyRoadZ = 30f; public int trestleEvery = 6;
+        [Tooltip("How high a toy's railing is, and from how high over the floor the road has one.")] public float toyRail = 5f, toyRailFrom = 10f;
+        [Tooltip("Where the fairy lights come in over the platform's south edge (x): no railing there.")] public Vector2 fairyGap = new Vector2(420f, 436f);
+        [Tooltip("The toy's door from the landing to the deck (z), and how high it is: too low for life size.")] public Vector2 toyDoor = new Vector2(80f, 104f); public float toyDoorHigh = 18f;
+        [Tooltip("Where the living room's north wall has no panelling of its own: x from, to.")] public Vector2 wallGap = new Vector2(262f, 486f);
+        [Tooltip("The headroom over the old lower flight that is ceiling again (x, z), up to the road; and the stretch of brick beside the road's top end (x from, to).")] public Rect oldHeadroom = Rect.MinMaxRect(420f, -4.5f, 484.5f, 22.65f); public Vector2 brickBesideRoad = new Vector2(456f, 479.9f);
+
         [Header("What it changes in the house")]
         public string bedroomWall = "Environment/Zones/R1_Bedroom/Furniture/Wall_East_97.5";
         public string playroomWalls = "Environment/Zones/R3_Playroom", playroomWall = "Wall_N", playroomWest = "Wall_W";

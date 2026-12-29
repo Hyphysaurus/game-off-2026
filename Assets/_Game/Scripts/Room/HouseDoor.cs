@@ -37,8 +37,21 @@ namespace ShiftJam
         private string Key => "door:" + id;
 
         private void Awake() { GetComponent<BoxCollider>().isTrigger = true; _home = leaf.localRotation; _voice = new MiniGameVoice(gameObject, 0.6f, 60f, 400f); }
-        private void Start() { if (NetSession.InParty || SaveGame.Seen(SaveGame.Slot, Key)) Open(null); }
-        private void OnDisable() { if (_stepping != null) _stepping.HoldAt = null; _stepping = null; }
+        private void Start() { if (StandsOpen) Open(null); }
+        private void OnEnable() => LockCode.Changed += OnCode;
+        private void OnDisable() { LockCode.Changed -= OnCode; LetGo(); }
+        private void LetGo() { if (_stepping != null) _stepping.HoldAt = null; _stepping = null; }
+
+        private bool StandsOpen => LockCode.Says ?? (NetSession.InParty || SaveGame.Seen(SaveGame.Slot, Key));
+
+        /// <summary>D-0643: a console code opens or shuts it at once. Shut by a code it can be opened by hand again.</summary>
+        private void OnCode()
+        {
+            if (StandsOpen == _open) return;
+            StopAllCoroutines(); LetGo(); _rattles = false;
+            if (!_open) { Open(null); return; }
+            _open = false; leaf.localRotation = _home; shut.enabled = true; GetComponent<BoxCollider>().enabled = true; if (board != null) board.enabled = false;
+        }
 
         private bool RightSide(Interactor who) => onlyFrom == null || Vector3.Dot(who.transform.position - onlyFrom.position, onlyFrom.forward) > 0f;
 

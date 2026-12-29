@@ -143,6 +143,9 @@ namespace ShiftJam
                         Say("set <object> <Component> <field> <value>   get <object> <Component> <field>   (live, any serialized field)");
                         Say("reveal (replays the playroom reveal from wherever you stand)");
                         Say("core (F2): calls the Pocket Core, a shift core you can use anywhere, a step in front of you");
+                        Say("CODES (never written to your save, gone at the next start; buttons above this line):");
+                        Say("  unlock: every door, gate and hatch stands open   relock: every one shut, also what your save has opened   locks: back to what your save has earned");
+                        Say("  devices: every tool that moves you (hook, paper plane, spring shoes, jetpack), a full shift charge, the house map   (warps: also raises the map's flags, that one IS kept)");
                         Say("all: the hook, the paper plane, the spring shoes and the jetpack at once");
                         Say("chest <hook|plane|springs|jetpack|shiftbox>: a treasure chest in front of you, to try the get scene (never saved)");
                         Say("glider: gives (or takes back) the paper-plane glider; as a toy, Jump in the air opens it");
@@ -232,12 +235,20 @@ namespace ShiftJam
                         Say(shoes.Owned ? "spring shoes ON (as a toy, Jump again in the air)" : "spring shoes off");
                         break;
                     }
-                    case "all":
+                    case "unlock": Locks(LockCode.Mode.Open, "unlock: every door, gate and hatch stands open"); break;   // D-0643
+                    case "relock": Locks(LockCode.Mode.Shut, "relock: everything is shut. Doors open by hand again; gates stay shut until \"unlock\" or \"locks\""); break;
+                    case "locks": Locks(LockCode.Mode.Earned, "locks: back to what your save has earned"); break;
+                    case "all": case "devices":
                     {
                         var g = _player.GetComponent<Glider>(); if (g != null) g.SetOwned(true);
                         var h = _player.GetComponent<Grapple>(); if (h != null) h.SetOwned(true);
                         var shoes = _player.GetComponent<SpringShoes>(); if (shoes != null) shoes.SetOwned(true);
                         var pack = _player.GetComponent<Jetpack>(); if (pack != null) pack.SetOwned(true);
+                        if (cmd == "devices")
+                        {
+                            HouseMapState.Lend(); if (_player.TryGetComponent(out ShiftCharge charge)) charge.SetCharges(charge.Max);
+                            Playtest.PlayLog.Tell("code: devices"); Toasts.Show("All travel tools. As a toy: Q hook, Jump in the air plane or shoes, B jetpack");
+                        }
                         Say("all tools ON: hook (Q in the air), paper plane and spring shoes (Jump again in the air), jetpack (B puts it on in the plane's place, and off). F2 = a shift core anywhere");
                         break;
                     }
@@ -260,6 +271,9 @@ namespace ShiftJam
             }
             catch (Exception e) { Say("error: " + e.Message); }
         }
+
+        /// <summary>D-0643: the lock codes, said in the console, on screen and in the play log.</summary>
+        private void Locks(LockCode.Mode mode, string words) { LockCode.Set(mode); Say(words); Toasts.Show(words); Playtest.PlayLog.Tell("code: " + words); }
 
         /// <summary>The quality level and render pipeline asset in use (D-0398: the web build had been assumed to run PC).</summary>
         private static string Gfx()
@@ -485,7 +499,7 @@ namespace ShiftJam
             float h = Screen.height * 0.45f, low = h - 30f;
             // the buttons, as many rows as it takes, right above the line
             if (_places == null || Time.unscaledTime >= _placesNext) { _places = Places(); _placesNext = Time.unscaledTime + 2f; }
-            float x = 8f; int rows = 1;
+            float x = 8f; int rows = 2;   // the codes' row, then the places
             foreach (var place in _places) { float w = GUI.skin.button.CalcSize(new GUIContent(place.name)).x + 10f; if (x + w > Screen.width - 8f) { x = 8f; rows++; } x += w + 4f; }
             float top = low - rows * 28f - 4f;
             GUI.Box(new Rect(0, 0, Screen.width, h), GUIContent.none, _box);
@@ -497,6 +511,13 @@ namespace ShiftJam
             }
             GUI.EndScrollView();
             x = 8f; float y = top;
+            foreach (string code in Codes)   // D-0643
+            {
+                float w = GUI.skin.button.CalcSize(new GUIContent(code)).x + 10f;
+                if (GUI.Button(new Rect(x, y, w, 24f), code)) { Run(code); SetOpen(false); GUIUtility.ExitGUI(); }
+                x += w + 4f;
+            }
+            x = 8f; y += 28f;
             foreach (var place in _places)
             {
                 float w = GUI.skin.button.CalcSize(new GUIContent(place.name)).x + 10f;
@@ -507,6 +528,7 @@ namespace ShiftJam
             GUI.Label(new Rect(8, low, Screen.width - 16, 24), "<color=#7fd4ff>></color> " + Escape(_input) + (Time.unscaledTime % 1f < 0.55f ? "_" : ""), _mono);
         }
 
+        private static readonly string[] Codes = { "unlock", "relock", "locks", "devices" };
         private List<(string name, Vector3 at, Quaternion facing)> _places; private float _placesNext;
 
         /// <summary>D-0574: the line is typed by hand, not in a GUI text field. WHY: Unity 6's field keeps the old text's selection when a

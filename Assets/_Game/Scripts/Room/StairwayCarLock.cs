@@ -11,7 +11,7 @@ namespace ShiftJam
     {
         [SerializeField, Tooltip("The car's seat, switched off while locked. Found on this object if empty.")] private CarSeat seat;
 
-        public bool Locked => !NetSession.Online && !SaveGame.Seen(SaveGame.Slot, StairwaySettings.Load().climbedKey);
+        public bool Locked => !NetSession.Online && !(LockCode.Says ?? SaveGame.Seen(SaveGame.Slot, StairwaySettings.Load().climbedKey));
 
         private void Awake() { if (seat == null) seat = GetComponent<CarSeat>(); }
 

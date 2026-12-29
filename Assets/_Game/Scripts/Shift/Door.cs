@@ -16,6 +16,7 @@ namespace ShiftJam
         private float _progress = -1f;
 
         public bool IsOpen { get; private set; }
+        private bool _opened, _byCode;   // opened in play; standing open by a console code
 
         private void Awake()
         {
@@ -23,10 +24,22 @@ namespace ShiftJam
             _closed = hinge.localRotation;
         }
 
+        private void OnEnable() { LockCode.Changed += OnCode; if (LockCode.Says == true) OnCode(); }
+        private void OnDisable() => LockCode.Changed -= OnCode;
+
+        /// <summary>D-0643: a console code opens or shuts it at once and tells nobody. Shut by a code it can be opened again.</summary>
+        private void OnCode()
+        {
+            bool open = LockCode.Says ?? _opened;
+            if (open == IsOpen) return;
+            IsOpen = open; _byCode = open && !_opened; _progress = -1f;
+            hinge.localRotation = open ? _closed * Quaternion.Euler(0f, openAngle * ease.Evaluate(1f), 0f) : _closed;
+        }
+
         public void Open()
         {
-            if (IsOpen) return;
-            IsOpen = true;
+            if (IsOpen && !_byCode) return;
+            IsOpen = _opened = true; _byCode = false;
             _progress = 0f;
             GameEvents.RaiseDoorOpening(this);
         }

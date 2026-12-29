@@ -42,6 +42,7 @@ namespace ShiftJam
 
         private void OnCollected()
         {
+            ReadOwnership();   // lent by the console, it is not in the save (D-0643)
             if (playerControls == null || !playerControls.isActiveAndEnabled) return;
             var paperSounds = GlideSettings.Load();
             if (paperSounds != null) UiAudio.Play(paperSounds.fold);

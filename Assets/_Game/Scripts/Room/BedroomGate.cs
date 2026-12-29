@@ -88,7 +88,7 @@ namespace ShiftJam
         private float _shotRefusedAt = -100f;
 
         /// <summary>True while nothing is held: cleared on this slot, online, switched off, or no monster to wait for.</summary>
-        public bool IsOpen => !isActiveAndEnabled || _s == null || !_s.on || NetSession.InParty || _cleared || (_found && _monsters.Length == 0);
+        public bool IsOpen => !isActiveAndEnabled || _s == null || !_s.on || NetSession.InParty || (LockCode.Says ?? (_cleared || (_found && _monsters.Length == 0)));   // D-0643: a console code counts before the save
         /// <summary>How many different monsters have been knocked out in this visit (the maker and the console report it).</summary>
         public int KnockedOut => _count;
         /// <summary>How many must be (the Roam monsters found).</summary>

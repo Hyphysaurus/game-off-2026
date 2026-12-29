@@ -25,6 +25,7 @@ namespace ShiftJam
         private float _sink = -1f;   // below 0: shut; 0..1 sinking; 1 open
         private float _lookAt, _toldAt;
         private Collider[] _blocks;
+        private Renderer[] _looks;
         private TextMeshPro _plaque;
 
 #if UNITY_EDITOR
@@ -34,7 +35,8 @@ namespace ShiftJam
         private void Awake()
         {
             _home = transform.localPosition;
-            _blocks = GetComponentsInChildren<Collider>(true);
+            _blocks = System.Array.FindAll(GetComponentsInChildren<Collider>(true), c => c.enabled && !c.isTrigger);
+            _looks = System.Array.FindAll(GetComponentsInChildren<Renderer>(true), r => r.enabled);
             _plaque = GetComponentInChildren<TextMeshPro>(true);
             if (_plaque != null) _plaque.text = string.Format(plaqueWords, starsNeeded);
         }
@@ -44,10 +46,23 @@ namespace ShiftJam
             if (Enough()) Open(false);
         }
 
+        private void OnEnable() => LockCode.Changed += OnCode;
+        private void OnDisable() => LockCode.Changed -= OnCode;
+
+        /// <summary>D-0643: a console code opens or shuts it at once, without its show.</summary>
+        private void OnCode()
+        {
+            if (Enough()) { if (_sink < 1f) Open(false); return; }
+            if (_sink < 0f) return;
+            _sink = -1f; transform.localPosition = _home;
+            foreach (Collider c in _blocks) if (c != null) c.enabled = true;
+            foreach (Renderer r in _looks) if (r != null) r.enabled = true;
+        }
+
         /// <summary>The gate has opened (or is sinking): what waits for it may open too (the car lift, D-0637).</summary>
         public bool IsOpen => _sink >= 0f;
 
-        private bool Enough() => Objectives.StarCount >= starsNeeded;
+        private bool Enough() => LockCode.Says ?? Objectives.StarCount >= starsNeeded;
 
         private void Update()
         {
@@ -56,7 +71,7 @@ namespace ShiftJam
                 _sink = Mathf.Min(1f, _sink + Time.deltaTime / sinkSeconds);
                 float k = 1f - (1f - _sink) * (1f - _sink) * (1f - _sink);   // eased in, settling
                 transform.localPosition = _home + Vector3.down * sinkDepth * k;
-                if (_sink >= 1f) foreach (Renderer r in GetComponentsInChildren<Renderer>()) r.enabled = false;
+                if (_sink >= 1f) Hide();
                 return;
             }
             if (_sink >= 0f || Time.unscaledTime < _lookAt) return;
@@ -66,18 +81,20 @@ namespace ShiftJam
 
         private void Open(bool show)
         {
-            foreach (Collider c in _blocks) if (c != null && !c.isTrigger) c.enabled = false;
+            foreach (Collider c in _blocks) if (c != null) c.enabled = false;
             if (!show)
             {
                 _sink = 1f;
                 transform.localPosition = _home + Vector3.down * sinkDepth;
-                foreach (Renderer r in GetComponentsInChildren<Renderer>()) r.enabled = false;
+                Hide();
                 return;
             }
             _sink = 0f;
             UiAudio.Play(UiAudio.Kind.Win);
             Toasts.Show(string.Format(openWords, gateName), ToastKind.Got);
         }
+
+        private void Hide() { foreach (Renderer r in _looks) if (r != null) r.enabled = false; }
 
         /// <summary>Walked into while shut (its own touch box, a trigger a little bigger than the gate): how many it wants,
         /// now and then, not every frame.</summary>

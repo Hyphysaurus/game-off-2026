@@ -8,13 +8,17 @@ namespace ShiftJam
     /// through Objectives.ZoneEntered). It waits until the moment is free: the player on the ground and not gliding or
     /// driving, and no title, opening, star, snatch camera, credits or other reveal under way; and it gives up on a
     /// wait longer than Give Up After (the next visit tries again). The reveal itself remembers it was seen per save
-    /// slot (its Id). Placed by Shift Jam > House > Land Zone Reveals (D-0294). Offline only.
+    /// slot (its Id). With Near set (his note 2026-12-29: it played while he was far off) it plays only once he is that close to
+    /// what it shows, however long that takes, and not at all while he is somewhere else in the zone. Placed by Shift Jam > House > Land Zone Reveals (D-0294). Offline only.
     /// </summary>
     [RequireComponent(typeof(RoomReveal))]
     public sealed class ZoneReveal : MonoBehaviour
     {
         [SerializeField, Tooltip("The zone's id on ObjectiveSet > Zones (downstairs, garden...).")] private string zone = "";
         [SerializeField, Tooltip("Seconds it waits for a free moment before giving up until the next visit.")] private float giveUpAfter = 20f;
+
+        [SerializeField, Tooltip("What it shows (world). Used with Near.")] private Vector3 place;
+        [SerializeField, Min(0f), Tooltip("It plays only this near to Place. 0: anywhere in the zone.")] private float near;
 
         private RoomReveal _reveal;
         private float _waitingSince = -1f, _nextLook;
@@ -27,13 +31,14 @@ namespace ShiftJam
         {
             ObjectiveSet set = Objectives.Set;
             if (set == null || set.zones == null || index < 0 || index >= set.zones.Length || set.zones[index] == null) return;
-            if (set.zones[index].id == zone && _waitingSince < 0f) _waitingSince = Time.time;
+            if (set.zones[index].id == zone) { if (_waitingSince < 0f) _waitingSince = Time.time; }
+            else if (near > 0f) _waitingSince = -1f;   // gone to another zone before he came near
         }
 
         private void Update()
         {
             if (_waitingSince < 0f) return;
-            if (Time.time - _waitingSince > giveUpAfter || NetSession.InParty) { _waitingSince = -1f; return; }
+            if (near <= 0f && Time.time - _waitingSince > giveUpAfter || NetSession.InParty) { _waitingSince = -1f; return; }
             if (Time.unscaledTime < _nextLook) return;
             _nextLook = Time.unscaledTime + 0.25f;   // asked four times a second, not every frame (it looks the scene over)
             if (!Free()) return;
@@ -47,6 +52,7 @@ namespace ShiftJam
             foreach (RoomReveal other in FindObjectsByType<RoomReveal>(FindObjectsSortMode.None)) if (other.Running) return false;
             GameObject player = GameObject.Find("Player");
             if (player == null || !player.TryGetComponent(out PlayerMotor motor) || !motor.isActiveAndEnabled) return false;
+            if (near > 0f && (player.transform.position - place).sqrMagnitude > near * near) return false;
             return motor.Grounded && motor.Glide == null;
         }
     }

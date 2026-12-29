@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f94f698a76371d41a762241cdfd5651, type: 3}
+  m_Name: RoadLoopLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.RoadLoopLayout
+  archZ: -181
+  archWide: 14
+  archHigh: 13
+  archDoorX: 272
+  archRoom: playroom
+  upFrom: {x: 262, y: -181}
+  upStraightTo: {x: 400, y: -181}
+  upJoins: {x: 490, y: -208}
+  upHeights:
+  - {x: 262, y: 0.05}
+  - {x: 286, y: 0.05}
+  - {x: 302, y: 0.85}
+  - {x: 362, y: 0.85}
+  - {x: 441, y: 9.9}
+  upBarrierX: 372
+  upPillars:
+  - 425
+  - 446
+  offAt: 440
+  offRight: 2
+  offPull: 1.1
+  lift: {x: 562, y: -53}
+  liftTop: 9.6
+  liftScale: 1.6
+  liftGap: 0.3
+  liftSeconds: 7
+  floor:
+  - {x: 562, y: -61}
+  - {x: 560, y: -74}
+  - {x: 545, y: -89}
+  - {x: 520, y: -95}
+  - {x: 480, y: -97}
+  - {x: 400, y: -102}
+  - {x: 300, y: -112}
+  - {x: 235, y: -121}
+  - {x: 206, y: -124.5}
+  - {x: 196, y: -123.8}
+  - {x: 190.6, y: -119}
+  hall:
+  - {x: 242.5, y: -180}
+  - {x: 250, y: -180.3}
+  - {x: 262, y: -181}
+  lane: 9
+  tapeWide: 0.7
+  dash: {x: 5, y: 6}
+  boosts:
+  - 455
+  - 330
+  toys:
+  - name: Ball
+    under: 
+    from: {x: 298.6, y: -192.1}
+    to: {x: 299, y: -197.5}
+  - name: Wooden_Plane_01
+    under: 
+    from: {x: 308.1, y: -177.1}
+    to: {x: 331, y: -146}
+  - name: Wooden_Cylinder_01
+    under: 
+    from: {x: 310.2, y: -187.9}
+    to: {x: 310.2, y: -190.3}
+  - name: Wooden_Pyramid_02
+    under: 
+    from: {x: 319.7, y: -180}
+    to: {x: 319.7, y: -170.5}
+  - name: Wooden_Pyramid_02
+    under: 
+    from: {x: 320, y: -187}
+    to: {x: 338, y: -192.5}
+  - name: Constructor_05
+    under: 
+    from: {x: 315.6, y: -185.2}
+    to: {x: 316, y: -188}
+  - name: Constructor_03
+    under: 
+    from: {x: 327.6, y: -183}
+    to: {x: 331.7, y: -190}
+  - name: Color_Cube_03
+    under: 
+    from: {x: 324.3, y: -185.4}
+    to: {x: 327.6, y: -193}
+  - name: WarpPoint Hallway
+    under: Warp Points (D-0393)
+    from: {x: 258, y: -185}
+    to: {x: 258, y: -171.5}
+  - name: Army_Soldier_01
+    under: 
+    from: {x: 561, y: -58}
+    to: {x: 552.5, y: -57}

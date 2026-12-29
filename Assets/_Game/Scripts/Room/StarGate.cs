@@ -44,6 +44,9 @@ namespace ShiftJam
             if (Enough()) Open(false);
         }
 
+        /// <summary>The gate has opened (or is sinking): what waits for it may open too (the car lift, D-0637).</summary>
+        public bool IsOpen => _sink >= 0f;
+
         private bool Enough() => Objectives.StarCount >= starsNeeded;
 
         private void Update()

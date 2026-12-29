@@ -3,6 +3,21 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 28 Dec 2026, 15:02 — The road loop is closed (D-0637, step 1 of the house as a city)
+
+His "proceed". One road that comes back to where it began. Maker: `CourseBuilder.RoadLoop`, menu Shift Jam > House > Road Loop: Land. Numbers in `Data/House/RoadLoopLayout.asset`. New root "Road Loop"; cut walls and tiles stand beside the ones they replace, which are switched off. NOT committed.
+
+- **Way through the wall:** 14 wide, 13 high, from the hallway's tall end into the playroom at z -181. A door of slats inside it slides up once this save has been in the playroom, so the climb over the shelf still comes first.
+- **Up to the raceway:** 233 long, under the raceway's west bend, then up (15 degrees at most), joining just after the finish line.
+- **Off to the car lift:** leaves the outside of the last bend. The planned ramp down to the floor would have been too steep, so the lift takes cars at raceway height (9.6) and goes down 169 to the kitchen in 7 seconds, turning the car round on the way. New `CarLift`: takes a driven car that stops on it, lets it go below, comes back up empty, waits when something is under it, F9 puts it back. It opens with `Gate_Kitchen` (6 stars).
+- **New `RoadGate`:** one script for the wall's door, two barriers and the two strips of raceway side that open. Both roads shut during a race with rivals, and it says why. Leaving by the exit ends a lap driven alone.
+- **Taped road** on the floor from the lift to the start of the stair road, with two boost arrows.
+- **Moved a little:** eight playroom toys, a soldier, the Hallway warp sign.
+- **Checked (hidden Unity, nothing in Play):** compiles; landed several times over itself; floor under the whole new route without a step over 0.35 and nothing in a car's way but the shut kitchen gate; raceway whole, nothing new in its lane; shaft open from top to kitchen; with the strips shut the raceway's side is where it was. The lift's whole trip stepped by hand with a car on it: locked, taken, down, turned, off, back up. Nothing lost from the scene, no missing scripts, pictures looked at.
+- **Not covered:** the lift and gates are not synced in a party: each PC runs its own.
+- **HIS TEST:** drive the loop once. Look at: joining at speed, whether the open side of the last bend throws you off in a solo lap, stopping on the lift, the drive off it below, a race with rivals (both roads shut), and the kitchen at life size with the pole in it.
+- **Found on the way:** `PlayroomJamPolish.ValidatePlaced` looks for the playroom under its old scene name and stops with an error. Left as it is; its road check was run with the right name.
+
 ## 28 Dec 2026, 10:42 — The window no longer ends the game; trampoline, ladder, glow; a plan for the house (D-0636)
 
 His "jumping back into the windo triggers the end game credits, lets remove that for now,then, do a environment and level design pass based on the intersection of play, assets, and aesthetics", and three of his notes from the play. One local commit each, D-0633 to D-0635 before them; none pushed.
@@ -14,6 +29,7 @@ His "jumping back into the windo triggers the end game credits, lets remove that
 - **In the cel look (`BotwCel.shader`, still uncommitted):** the bright end rolls off (Soft From 0.8, Soft Room 0.6), so sunlit colours keep their colour.
 - **Checked:** compiles; made in a hidden Unity without graphics; pads touch a body standing on the bed, nothing in the way above; ladder end measured; shader without errors; no missing scripts. No pictures of the glow and the bright end yet: he was gaming.
 - **Proposal, waits for his yes:** a great hall in the middle of the house (the Games Room's floor opened to the living room, main stairs from the front door, the toy road as a bridge across it), the landing as the garden balcony, doors 48 by 100, each room as a district. Drawn to scale on his private page "Shiftbox house plan" (source: `Dev/Claude outputs/shiftbox-house-plan`). The wider playroom door waits for this.
+- **Layout approved (28 Dec, 14:00, his "looks good"); step 1, the road loop, is built (D-0637, above), the other steps wait for his "proceed".** The plan page now has the whole house: one closed road loop (stair race road, opening in the playroom's west wall, Playroom Raceway, car lift to the kitchen, tape road back) with branches to garage, tool room, basement, garden and street; one train line on a shelf over the doors with the attic railway as top station; nine changes to the building; all 109 small games placed; build order, road loop first. No chimney upstairs (his word). Routes checked only against positions and box colliders in the scene file.
 
 ## 28 Dec 2026, 09:18 — The stairs opened up, a deck on the landing (D-0635, step 1 of the stairs as the model section)
 

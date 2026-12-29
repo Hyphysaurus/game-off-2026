@@ -3,6 +3,16 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 28 Dec 2026, 21:11 — Three notes and the stuck rescue fixed (D-0640), committed on `post-jam`, not pushed
+
+- **"Phew! I was stuck." threw him to and fro across the house** (18 times, with a freeze of up to 1 s each; found in the play log). He was only pushing against walls: at life size the whole floor passed for a small pocket. `Player/WiggleFree`: a pocket ends within 3 body units at life size (24 at toy size), stairs count as a way, the hop goes no further than twice that and not back to where it was just stuck. `1738f0f`
+- **"car dissapeared from lift here":** cars reset 80 below their start, so no car from upstairs could be downstairs, by the lift or by the stair road. `ArcadeCar` now resets only after 1 s in the air with no ground below. `8cda6cf`
+- **"ios this a car elevator?":** a board over the lift's far end and LIFT on its platform (`CourseBuilder.CarLiftSign`, words and sizes in `RoadLoopLayout`; menu "Road Loop: Sign the Car Lift"). It takes a car stopped anywhere on the platform. Its pole no longer pushes the car aside at the bottom. `6fe36ab`
+- **"floating box":** set down on the tool room's shelf.
+- Checked in a hidden Unity: the 12 places from the play log, traps at both sizes, a race car ridden down from both ends of the platform, one dropped out of the world, pictures of the board and the box. The physics were stepped by hand, nothing ran in Play.
+- **Open:** his F12 mark at 3:50 in the attic, (120.5, 116, -278.6), has no words. Hitches of 120 to 146 ms every 8 s late in that play are not looked into.
+- 🔴 A test that sets `Physics.simulationMode` in the editor writes it to `ProjectSettings/DynamicsManager.asset` when the project is saved: put it back.
+
 ## 28 Dec 2026, 19:32 — His three notes from the great hall (D-0639)
 
 Committed on `post-jam` together with the great hall (D-0638), local, not pushed.

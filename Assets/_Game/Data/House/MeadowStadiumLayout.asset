@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 489d0dc15175c8b48a44191f4b635345, type: 3}
+  m_Name: MeadowStadiumLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MeadowStadiumLayout
+  middle: {x: 590, y: -159.4, z: -870}
+  gateHalf: 3.6
+  gateHigh: 7.2
+  gateFrom: 41
+  gateTo: 74
+  ramp: 6
+  coins:
+  - {x: 0, y: 36}
+  - {x: -12, y: 24}
+  - {x: 12, y: 24}
+  - {x: -24, y: 0}
+  - {x: 24, y: 0}
+  - {x: -12, y: -24}
+  - {x: 12, y: -24}
+  - {x: 0, y: -36}
+  coin: 1.5
+  coinHigh: 1.1
+  piecesFrom: 0.13
+  clear: 80

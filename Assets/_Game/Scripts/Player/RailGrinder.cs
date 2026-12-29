@@ -16,7 +16,7 @@ namespace ShiftJam
         private const float Settle = 0.1f;
 
         private GrindSettings _s; private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation; private PlayerBody _body;
-        private readonly OverlayClip _stance = new OverlayClip(); private AudioSource _ear, _roll;
+        private readonly OverlayClip _stance = new OverlayClip(); private AudioSource _ear; private GrindJuice _juice; private float _lateTill = -1f;
         private GrindRail _left; private float _leftAt = -100f, _since, _sign = 1f, _lean, _bend, _spark, _stuck; private bool _jump, _hops; private Vector3 _expected, _side = Vector3.right, _from;
 
         public GrindRail Current { get; private set; }
@@ -25,19 +25,22 @@ namespace ShiftJam
         public float At { get; private set; }
         public float Speed { get; private set; }
         public int Rides { get; private set; }
+        /// <summary>The way it goes now, and how hard the rail works, 0..1: a bend, the brake.</summary>
+        public Vector3 Way { get; private set; } = Vector3.forward;
+        public float Strain { get; private set; }
         private float Scale => Mathf.Max(1e-4f, _motor.Scale);
         private Animator Body => _body != null && _body.Animator != null ? _body.Animator : _animation != null ? _animation.Animator : null;
 
         private void Awake()
         {
             _s = GrindSettings.Load(); _motor = GetComponent<PlayerMotor>(); _input = GetComponent<PlayerInput>(); _cc = GetComponent<CharacterController>();
-            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _body);
+            TryGetComponent(out _shifter); TryGetComponent(out _moves); TryGetComponent(out _animation); TryGetComponent(out _body); if (!TryGetComponent(out _juice)) _juice = gameObject.AddComponent<GrindJuice>();
         }
 
         private void OnEnable() { _input.Jump += OnJump; _motor.Warped += OnWarped; _motor.Knocked += OnKnocked; _motor.Landed += OnLanded; if (_shifter != null) _shifter.ShiftStarted += OnShift; }
-        private void OnDisable() { Off(null, "switched off"); _stance.Drop(); if (_roll != null) _roll.Stop(); _input.Jump -= OnJump; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; _motor.Landed -= OnLanded; if (_shifter != null) _shifter.ShiftStarted -= OnShift; }
-        private void OnJump() { if (Riding && Time.timeScale > 0f) _jump = true; }
-        private void OnWarped(Vector3 at, Quaternion turn) { Off(null, "warped"); _hops = false; }
+        private void OnDisable() { Off(null, "switched off"); _stance.Drop(); _input.Jump -= OnJump; _motor.Warped -= OnWarped; _motor.Knocked -= OnKnocked; _motor.Landed -= OnLanded; if (_shifter != null) _shifter.ShiftStarted -= OnShift; }
+        private void OnJump() { if (Time.timeScale <= 0f) return; if (Riding) _jump = true; else if (Time.time < _lateTill && !_motor.Grounded && May) Late(); }
+        private void OnWarped(Vector3 at, Quaternion turn) { Off(null, "warped"); _hops = false; _lateTill = -1f; }
         private void OnKnocked(Vector3 way) => Off(Vector3.zero, "knocked off");
         private void OnShift(ShiftSize to) => Off(Velocity, "shifts");
         private void OnLanded(float speed) => _hops = false;
@@ -61,7 +64,7 @@ namespace ShiftJam
             else if (!May) Off(Velocity, "not free");
             else if (!_motor.Pull.HasValue) Off(null, "taken over");
             else Ride(dt);
-            _stance.Tick(Body, _s.stance, Riding ? 1f : 0f, _s.stanceSeconds, dt); Rolls(dt);
+            _stance.Tick(Body, _s.stance, Riding ? 1f : 0f, _s.stanceSeconds, dt);
         }
 
         // ---------- getting on ----------
@@ -84,9 +87,9 @@ namespace ShiftJam
         private void On(GrindRail rail, float at)
         {
             float s = Scale; Vector3 came = _motor.Velocity; rail.Point(at, out Vector3 ahead); float with = Vector3.Dot(came, ahead); if (Mathf.Abs(with) < 0.5f * s) with = Vector3.Dot(transform.forward, ahead);
-            Current = rail; At = at; _sign = rail.OneWay || with >= 0f ? 1f : -1f; Speed = Mathf.Clamp(Mathf.Abs(Vector3.Dot(came, ahead)), _s.slowest * s, _s.fastest * s);
+            Current = rail; At = at; _sign = rail.OneWay || with >= 0f ? 1f : -1f; Speed = Mathf.Clamp(Mathf.Abs(Vector3.Dot(came, ahead)) + _s.landPush * s, _s.slowest * s, _s.fastest * s); Way = ahead * _sign; Strain = 0f; _lateTill = -1f;
             _jump = false; _hops = false; _since = Time.time; _stuck = 0f; _lean = 0f; _bend = 0f; _from = _expected = transform.position; Rides++;
-            _motor.SetPull(ahead * (_sign * Speed)); _motor.PullOwnsJump = true; Say(_s.lands, _s.landsLoud); Spark(2f);
+            _motor.SetPull(ahead * (_sign * Speed)); _motor.PullOwnsJump = true; Say(_s.lands, _s.landsLoud); Spark(2f); Animator body = Body; _juice.Lands(body != null ? body.transform : null, Mathf.InverseLerp(2f, 16f, -came.y / s));
             Toasts.OnceFor(this, "grind", "<b>Jump</b> hops off, to the side you hold: another rail there is aimed at. <b>Sprint</b> pushes, <b>Crouch</b> brakes.", ToastKind.Tip, "Grinding");
             Playtest.PlayLog.Tell($"rail: on {rail.name} at {at:F0} of {rail.Length:F0}, speed {Speed:F0}");
         }
@@ -101,18 +104,18 @@ namespace ShiftJam
             float to = (_input.CrouchHeld ? _s.braked : _input.Run ? _s.sprint : _s.cruise) * s; Speed = Mathf.MoveTowards(Speed, to, (Speed < to ? _s.gathers : _input.CrouchHeld ? _s.gathers * 2f : _s.loses) * s * dt);
             Speed = Mathf.Clamp(Speed, (_input.CrouchHeld ? _s.braked : _s.slowest) * s, _s.fastest * s);
             At += _sign * Speed * dt; if (r.Closed) At = Mathf.Repeat(At, r.Length);
-            else if (At <= 0f || At >= r.Length) { Off(way * Speed + Vector3.up * (_s.endLift * s), "the end of " + r.name); return; }
+            else if (At <= 0f || At >= r.Length) { Off(way * Speed + Vector3.up * (_s.endLift * s), "the end of " + r.name); _lateTill = Time.time + _s.lateJump; return; }
             Vector3 p = r.Point(At, out ahead); Vector3 next = ahead * _sign; Vector3 flat = new Vector3(next.x, 0f, next.z).normalized; _side = Vector3.Cross(Vector3.up, flat);
             // the lean: the stick's, and the bend's own
             float push = Mathf.Clamp(Vector3.Dot(_motor.Stick(_input.Move), _side), -1f, 1f), turned = Vector3.SignedAngle(new Vector3(way.x, 0f, way.z), flat, Vector3.up) * Mathf.Deg2Rad / dt;
             float bend = Mathf.Clamp(Mathf.Atan2(turned * Speed, _motor.Gravity) * Mathf.Rad2Deg * _s.bendLean, -_s.bendMost, _s.bendMost);
-            _lean = Mathf.Lerp(_lean, push * _s.lean, 1f - Mathf.Exp(-9f * dt)); _bend = Mathf.Lerp(_bend, bend, 1f - Mathf.Exp(-7f * dt));
+            _lean = Mathf.Lerp(_lean, push * _s.lean, 1f - Mathf.Exp(-9f * dt)); _bend = Mathf.Lerp(_bend, bend, 1f - Mathf.Exp(-7f * dt)); Way = next; Strain = Mathf.Max(Mathf.Abs(_bend) / Mathf.Max(1f, _s.bendMost), _input.CrouchHeld && Speed > (_s.braked + 1f) * s ? 1f : 0f);
             // something in the way: for a moment it is pushed past, then it lets go
             if (Time.time - _since > Settle && (transform.position - _expected).sqrMagnitude > s * s) { _stuck += dt; if (_stuck > 0.25f) { Off(-flat * (3f * s) + Vector3.up * (3f * s), "ran into something"); return; } } else _stuck = 0f;
             Vector3 feet = p + Vector3.up * (r.Thick + 0.02f * s); float on = (Time.time - _since) / Settle; if (on < 1f) feet = Vector3.Lerp(_from + (feet - _from) * on, feet, on);
             Vector3 pull = Vector3.ClampMagnitude((feet - transform.position) / dt, _s.fastest * 2f * s); _expected = transform.position + pull * dt;
             _motor.SetPull(pull); _motor.PullYaw = Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg; _motor.PullOwnsJump = true;
-            _spark -= dt * Speed / Mathf.Max(0.1f, _s.cruise * s); if (_spark <= 0f) { _spark = _s.sparksEvery; Spark(1f); }
+            if (_s.juice && _s.stream != null) return; _spark -= dt * Speed / Mathf.Max(0.1f, _s.cruise * s); if (_spark <= 0f) { _spark = _s.sparksEvery; Spark(1f); }   // (without the stream: single sparks)
         }
 
         private void Jump(float s)
@@ -120,7 +123,15 @@ namespace ShiftJam
             Vector3 way = Velocity; float up = Mathf.Sqrt(2f * _motor.Gravity * _s.jumpHeight * s), push = Mathf.Clamp(Vector3.Dot(_motor.Stick(_input.Move), _side), -1f, 1f); Vector3 ahead = new Vector3(way.x, 0f, way.z), across = Vector3.zero;
             if (Mathf.Abs(push) > 0.3f) across = Aim(ahead, up, Mathf.Sign(push), s, out Vector3 aimed) ? aimed : _side * (Mathf.Sign(push) * _s.sideways * s);
             Off(null, across == Vector3.zero ? "jumps" : "jumps to a side", keeps: true); _hops = true; _motor.Kick(ahead + across + Vector3.up * (up + Mathf.Max(0f, way.y) * 0.5f), across == Vector3.zero ? _s.steer * s : 0f, 0f);
-            Say(_s.jumps, _s.jumpsLoud);
+            Leaps();
+        }
+
+        private void Leaps() { Say(_s.jumps, _s.jumpsLoud); Spark(1.5f); _juice.Jumps(); }
+
+        /// <summary>Jump a moment after the end of a rail: the jump off it all the same.</summary>
+        private void Late()
+        {
+            _lateTill = -1f; float s = Scale; Vector3 on = _motor.Velocity; on.y = 0f; _hops = true; _motor.Kick(on + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.jumpHeight * s), _s.steer * s, 0f); Leaps(); Playtest.PlayLog.Tell("rail: jumps, just past its end");
         }
 
         /// <summary>A rail on that side that this jump can come down on: the speed sideways that takes the feet to it.</summary>
@@ -154,18 +165,11 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            if (_s == null || _stance.Weight <= 0f) return; float lean = (_lean + _bend) * _stance.Weight; if (Mathf.Abs(lean) < 0.1f) return;
+            if (_s == null || _stance.Weight <= 0f) return; float lean = (_lean + _bend + _juice.Sway) * _stance.Weight; if (Mathf.Abs(lean) < 0.1f) return;
             BodyLean.Tip(Body, transform.position, _side * Mathf.Sign(lean), Mathf.Abs(lean), Vector3.zero);
         }
 
         private void Spark(float share) => MiniGameBursts.Play(_s.sparks, transform.position, _s.sparksSize * Scale * share);
-
-        private void Rolls(float dt)
-        {
-            if (_s.rolls == null) return; if (_roll == null) { if (!Riding) return; _roll = gameObject.AddComponent<AudioSource>(); _roll.playOnAwake = false; _roll.spatialBlend = 0f; _roll.clip = _s.rolls; _roll.loop = true; _roll.volume = 0f; }
-            float share = Riding ? Mathf.InverseLerp(0f, _s.sprint * Scale, Speed) : 0f; _roll.volume = Mathf.MoveTowards(_roll.volume, _s.rollsLoud * share, dt * 4f); if (Riding) _roll.pitch = 0.85f + 0.5f * share;
-            if (_roll.volume > 0.003f) { if (!_roll.isPlaying) _roll.Play(); } else if (_roll.isPlaying) _roll.Stop();
-        }
 
         private void Say(AudioClip[] any, float loud)
         {

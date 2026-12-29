@@ -25,9 +25,10 @@ MonoBehaviour:
   slowest: 6
   fastest: 30
   braked: 4
-  gathers: 9
+  gathers: 13
   loses: 2.5
   slope: 20
+  planeWaits: 0.9
   jumpHeight: 2.4
   sideways: 7
   aims: 12
@@ -41,14 +42,36 @@ MonoBehaviour:
   sparks: {fileID: 876288096957355117, guid: 20339093db9987044bcc227f46d139e9, type: 3}
   sparksSize: 0.5
   sparksEvery: 0.09
-  rolls: {fileID: 8300000, guid: 45af982ffa569574f98e5094a41618f5, type: 3}
+  rolls: {fileID: 8300000, guid: 81117cdb86088184f8e5e116d8a00e39, type: 3}
   lands:
-  - {fileID: 8300000, guid: 74d5b017ae4ad044cb15d90fc5221ab6, type: 3}
-  - {fileID: 8300000, guid: 70e7bcdb2f32e9a4096dd443d447f11f, type: 3}
-  - {fileID: 8300000, guid: 8802acb6066fc9c45a176b1140809216, type: 3}
+  - {fileID: 8300000, guid: d0e681e6de2c09e469273538a1ac7310, type: 3}
+  - {fileID: 8300000, guid: 75f52ea557a21114fa128b71433ad5ab, type: 3}
+  - {fileID: 8300000, guid: 35fcc30cc141f5445b6334ccb64c3b3d, type: 3}
   jumps:
   - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
   - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
   rollsLoud: 0.4
   landsLoud: 0.5
   jumpsLoud: 0.45
+  juice: 1
+  stream: {fileID: 198764255563579115, guid: 5ebf80a0de9099641bcd3aac29d7b3ca, type: 3}
+  streamSlow: 60
+  streamFast: 220
+  streamSize: 0.7
+  streamUp: 1.4
+  glowLook: {fileID: 2100000, guid: 1b030f1759839064bb75782be1586675, type: 2}
+  glowColour: {r: 1, g: 0.55, b: 0.16, a: 0.85}
+  glowWide: 0.55
+  glowSeconds: 0.28
+  rings: {fileID: 8300000, guid: 323a82ea92d0f0347b2b2cb953fc5d9c, type: 3}
+  ringsLoud: 0.3
+  speedView: 9
+  landKick: 4
+  jumpKick: 3
+  landShake: 0.22
+  landSquash: 0.2
+  sway: 4
+  landRumble: 0.5
+  rideRumble: 0.16
+  landPush: 2
+  lateJump: 0.16

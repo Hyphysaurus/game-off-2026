@@ -44,6 +44,7 @@ namespace ShiftJam
         private PlayerStance _stance;        // on the target: a crouch lowers the pivot
         private Grapple _grapple; private bool _grappleAsked;   // on the target: the grappling hook widens the view (D-0572)
         private LineRider _line;   // the same for a zipline (D-0581)
+        private GrindJuice _grind;   // and for a rail (D-0645)
         private Glider _glider;              // on the target: gliding pulls the camera back (D-0095)
         private PlayerMotor _motor;          // on the target: the way it moves, for following behind (D-0124)
         private CharacterController _capsule;
@@ -335,7 +336,7 @@ namespace ShiftJam
             _stance = target != null ? target.GetComponent<PlayerStance>() : null;
             _capsule = target != null ? target.GetComponent<CharacterController>() : null;
             _glider = target != null ? target.GetComponent<Glider>() : null;
-            _grapple = null; _grappleAsked = false; _line = null;
+            _grapple = null; _grappleAsked = false; _line = null; _grind = null;
             _motor = target != null ? target.GetComponent<PlayerMotor>() : null;
             if (target != null) _yaw = target.eulerAngles.y;
             _viewReady = false; _aimReady = false;
@@ -409,6 +410,8 @@ namespace ShiftJam
             if (_grapple != null) fov += _grapple.ViewWiden;   // reeled in or swinging, wider with speed (D-0572)
             if (_motor != null && _motor.Pull.HasValue && _line == null) _line = target.GetComponent<LineRider>();
             if (_line != null) fov += _line.ViewWiden;   // down a zipline (D-0581)
+            if (_motor != null && _motor.Pull.HasValue && _grind == null) _grind = target.GetComponent<GrindJuice>();
+            if (_grind != null) fov += _grind.ViewWiden;   // along a rail (D-0645)
 
             _dip = Mathf.Lerp(_dip, _dipTo, 1f - Mathf.Exp(-4f * dt));
             Quaternion rotation = Quaternion.Euler(_dip > 0.01f ? Mathf.Max(LeastPitch(kid), _pitch - _dip) : _pitch, _yaw, 0f);

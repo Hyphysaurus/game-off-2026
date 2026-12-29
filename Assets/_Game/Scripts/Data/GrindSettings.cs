@@ -39,9 +39,28 @@ namespace ShiftJam
         public ParticleSystem sparks;
         [Min(0f)] public float sparksSize = 0.5f;
         [Tooltip("Seconds between sparks at cruising speed.")] [Min(0.02f)] public float sparksEvery = 0.09f;
-        public AudioClip rolls;
+        [Tooltip("The scrape of metal while it rides.")] public AudioClip rolls;
         public AudioClip[] lands = new AudioClip[0], jumps = new AudioClip[0];
         [Range(0f, 1f)] public float rollsLoud = 0.4f, landsLoud = 0.5f, jumpsLoud = 0.45f;
+
+        [Header("Juice (GrindJuice)")]
+        [Tooltip("OFF SWITCH for all under this heading, and the scrape.")] public bool juice = true;
+        [Tooltip("A stream of sparks off the feet, how many a second at the slowest and at a sprint, how big, and how much they fly up (0 = straight back).")] public ParticleSystem stream;
+        [Min(0f)] public float streamSlow = 60f, streamFast = 220f, streamSize = 0.7f, streamUp = 1.4f;
+        [Tooltip("One spark against the pack's own (which cannot be seen from behind the player): how big, how quick; and how wide they spread, degrees.")] [Min(0f)] public float sparkBig = 4.5f, sparkQuick = 1.7f; [Range(0f, 90f)] public float sparkWide = 45f;
+        [Tooltip("The hot streak on the rail behind the feet.")] public Material glowLook;
+        [ColorUsage(true, true)] public Color glowColour = new Color(1f, 0.55f, 0.16f, 0.85f);
+        [Min(0f)] public float glowWide = 0.55f, glowSeconds = 0.28f;
+        [Tooltip("A ring over the scrape that comes in with speed.")] public AudioClip rings;
+        [Range(0f, 1f)] public float ringsLoud = 0.3f;
+        [Tooltip("The view, degrees wider at a sprint; and kicked as the feet come down, and at a jump.")] [Range(0f, 20f)] public float speedView = 9f, landKick = 4f, jumpKick = 3f;
+        [Tooltip("The view's rattle and the body's squash as the feet come down.")] [Range(0f, 1f)] public float landShake = 0.22f, landSquash = 0.2f;
+        [Tooltip("Degrees the body tips to and fro to keep its balance.")] [Range(0f, 15f)] public float sway = 4f;
+        [Tooltip("The pad: a kick at the landing, a buzz on the way.")] [Range(0f, 1f)] public float landRumble = 0.5f, rideRumble = 0.16f;
+
+        [Header("Kind to the player")]
+        [Tooltip("Speed added as the feet come down on a rail.")] [Min(0f)] public float landPush = 2f;
+        [Tooltip("For so long after the end of a rail, Jump is still the jump off it.")] [Range(0f, 0.5f)] public float lateJump = 0.16f;
 
         private static GrindSettings _loaded;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Forget() => _loaded = null;

@@ -19,7 +19,7 @@ namespace ShiftJam
         [SerializeField, Min(0f), Tooltip("How far down it goes.")] private float drop = 160f;
         [SerializeField, Min(0.5f), Tooltip("Seconds for one way.")] private float seconds = 7f;
         [SerializeField, Tooltip("The share of the way down during which it turns half round (clear of the shaft at both ends).")] private Vector2 turnBetween = new Vector2(0.3f, 0.85f);
-        [SerializeField, Min(0f), Tooltip("A car slower than this, in the middle of the platform, is taken.")] private float takeSpeed = 6f;
+        [SerializeField, Min(0f), Tooltip("A car slower than this, with its middle on the platform, is taken.")] private float takeSpeed = 6f;
         [SerializeField, Min(0.05f), Tooltip("Seconds to set the car straight.")] private float straighten = 0.5f;
         [SerializeField, Min(0f), Tooltip("Seconds it waits empty at the bottom before it comes back up.")] private float wait = 1.5f;
         [SerializeField, Tooltip("Shut until this star gate has opened. Empty: always in use.")] private StarGate gate;
@@ -132,7 +132,6 @@ namespace ShiftJam
         /// <summary>The car on the platform's floor: one with a driver that no one holds, or (to wait for) any at all.</summary>
         private ArcadeCar CarOnDeck(bool toTake = true)
         {
-            Vector3 box = toTake ? new Vector3(half.x * 0.6f, 1f, half.y * 0.5f) : new Vector3(half.x + 1f, 1f, half.y + 1f);
             int n = Physics.OverlapBoxNonAlloc(deck.position + Vector3.up, new Vector3(half.x + 1f, 1.2f, half.y + 1f), Hits, deck.rotation, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
             {
@@ -140,7 +139,7 @@ namespace ShiftJam
                 if (car == null) continue;
                 if (!toTake) return car;
                 Vector3 at = Quaternion.Inverse(deck.rotation) * (car.Body.position - deck.position);
-                if (car.Occupied && !car.Parked && !car.Wrecked && Mathf.Abs(at.x) <= box.x && Mathf.Abs(at.z) <= box.z) return car;
+                if (car.Occupied && !car.Parked && !car.Wrecked && Mathf.Abs(at.x) <= half.x && Mathf.Abs(at.z) <= half.y) return car;
             }
             return null;
         }

@@ -50,7 +50,7 @@ namespace ShiftJam
                 Shut(track);
                 Ribbon up = Up(), off = Off(); if (!l.Ok) return;
                 CarLift lift = Lift(); if (!l.Ok) return;
-                Gates(up, off, lift); Tape();
+                Gates(up, off, lift); Tape(); if (!SignCarLift(lift, s)) l.Fail("no floor for the car lift's board");
             }
 
             // ---------- small helpers ----------
@@ -287,7 +287,7 @@ namespace ShiftJam
                 foreach (Transform part in g.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
                 var body = g.AddComponent<Rigidbody>(); body.isKinematic = true; body.interpolation = RigidbodyInterpolation.Interpolate; body.useGravity = false;
                 Sills(on, shape, x, z, top, thick, foot, half);
-                float under = top - thick; var pole = new GameObject("Pole").transform; pole.SetParent(on, false); pole.position = V(x, foot, z); GameObject stick = GameObject.CreatePrimitive(PrimitiveType.Cylinder); stick.name = "Stick"; stick.transform.SetParent(pole, false); stick.transform.localScale = V(2.4f, (under - foot) * 0.5f, 2.4f); stick.transform.localPosition = Vector3.up * ((under - foot) * 0.5f); stick.GetComponent<Renderer>().sharedMaterial = trim;
+                float under = top - thick; var pole = new GameObject("Pole").transform; pole.SetParent(on, false); pole.position = V(x, foot, z); GameObject stick = GameObject.CreatePrimitive(PrimitiveType.Cylinder); stick.name = "Stick"; stick.transform.SetParent(pole, false); stick.transform.localScale = V(2.4f, (under - foot) * 0.5f, 2.4f); stick.transform.localPosition = Vector3.up * ((under - foot) * 0.5f); stick.GetComponent<Renderer>().sharedMaterial = trim; Flattens(stick);
                 var lift = on.gameObject.AddComponent<CarLift>(); StarGate gate = l.All.Where(t => t != null && t.name == "Gate_Kitchen").Select(t => t.GetComponent<StarGate>()).FirstOrDefault(t => t != null); if (!l.Check(gate != null, "the kitchen's star gate keeps the lift shut")) return null;
                 l.Set(lift, ("platform", body), ("deck", deck), ("pole", pole), ("half", new Vector2(half.x * 0.75f, half.y * 0.95f)), ("drop", top - thick - foot - 0.05f), ("seconds", s.liftSeconds), ("gate", gate));
                 l.Say($"the lift: {half.x * 2f:F1} x {half.y * 2f:F1}, its floor {thick:F2} thick, from {top:F1} down {top - thick - foot - 0.05f:F1}; the shaft x {hole.xMin:F1}..{hole.xMax:F1}, z {hole.yMin:F1}..{hole.yMax:F1}, cut from {over}"); return lift;

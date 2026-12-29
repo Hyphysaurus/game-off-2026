@@ -38,6 +38,12 @@ MonoBehaviour:
   liftScale: 1.6
   liftGap: 0.3
   liftSeconds: 7
+  liftWords: 'CAR LIFT
+
+    stop here to ride down to the kitchen'
+  liftBoard: {x: 10, y: 3.4}
+  liftBoardOver: 4.2
+  liftBay: {x: 2.9, y: 4.6}
   floor:
   - {x: 562, y: -61}
   - {x: 560, y: -74}

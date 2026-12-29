@@ -32,6 +32,9 @@ namespace ShiftJam
         [Tooltip("The pack's piece is 6.6 x 8.4 at 1.")] public float liftScale = 1.6f;
         [Tooltip("Room between the platform and its shaft.")] public float liftGap = 0.3f;
         public float liftSeconds = 7f;
+        [Tooltip("The board over its far end, read while driving on.")] public string liftWords = "CAR LIFT\nstop here to ride down to the kitchen";
+        [Tooltip("The board, wide and high, and how far over the platform its lower edge hangs.")] public Vector2 liftBoard = new Vector2(10f, 3.4f); public float liftBoardOver = 4.2f;
+        [Tooltip("The bay painted on the platform, half of it across and along.")] public Vector2 liftBay = new Vector2(2.9f, 4.6f);
 
         [Header("The taped road downstairs, from the lift to the start of the stair road")]
         public Vector2[] floor = { new Vector2(562f, -61f), new Vector2(560f, -74f), new Vector2(545f, -89f), new Vector2(520f, -95f), new Vector2(480f, -97f), new Vector2(400f, -102f), new Vector2(300f, -112f), new Vector2(235f, -121f), new Vector2(206f, -124.5f), new Vector2(196f, -123.8f), new Vector2(190.6f, -119f) };

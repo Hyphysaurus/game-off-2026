@@ -166,13 +166,14 @@ namespace ShiftJam
             const string P = "Assets/_Imports/ithappy/Playroom/Prefabs/", F = "Assets/ithappy/Cute_Furniture_Free/Prefabs/", Farm = "Assets/Toon Series/Toon Farm Pack/Prefabs/"; Rect t = ToolRoom, s = Study; const float Y = ToolY;
             GameObject Put(string path, string name, float x, float y, float z, float yaw, float longest, Vector3 way = default, float edge = 0f) => StandAt(l, on, path, name, new Vector3(x, y, z), yaw, longest, way, edge);
             float TopOf(GameObject g) => g != null ? B(g).max.y : 0f;
+            float BoardOf(GameObject g, float x, float z) { Physics.SyncTransforms(); float top = B(g).max.y; return Physics.RaycastAll(new Vector3(x, top + 1f, z), Vector3.down, B(g).size.y + 1f).Where(h => h.collider.transform.IsChildOf(g.transform)).Select(h => h.point.y).DefaultIfEmpty(top).Max(); }   // its top board, not the knobs over it
             void Hang(string poster, Vector3 at, Vector3 way) { GameObject g = Spawn(poster, "Picture", on, at, Quaternion.LookRotation(way).eulerAngles, 1f); Bounds b = B(g); g.transform.position += Vector3.up * (at.y - b.center.y); Flush(g, -way, Vector3.Dot(at, new Vector3(Mathf.Abs(way.x), 0f, Mathf.Abs(way.z))) + Vector3.Dot(way, Vector3.one) * 0.1f); }
 
             // ---- Tool Room: the bench under the window, the rack over the stairs' wall, a shelf of boxes. What belongs to the games is in Data/GameHomes (D-0568)
             GameObject bench = Put(P + "Furniture/Table_01.prefab", "Workbench", -54f, Y, -314f, 0f, 74f); if (bench != null) { Vector3 k = bench.transform.localScale; bench.transform.localScale = new Vector3(k.x, k.y * 1.1f, k.z * 0.62f); RestOn(bench, Y); Flush(bench, Vector3.back, t.yMin + 0.8f); }
             float top = TopOf(bench);
             Put(Farm + "Props/Tools/TFP_Tool_Rack_13A.prefab", "Tool rack", t.xMin + 3f, Y + 46f, -262f, 0f, 86f, Vector3.left, t.xMin + 0.4f);
-            GameObject shelf = Put(P + "Furniture/Shelf_01.prefab", "Shelf", 12f, Y, -190f, -90f, 74f, Vector3.right, t.xMax - 0.6f); GameObject low = Put(P + "Boxes/Cardboard_Box_01.prefab", "Box", 11f, Y, -142f, -14f, 20f); Put(P + "Boxes/Cardboard_Box_06.prefab", "Box", 11f, TopOf(low), -142f, 20f, 13f); if (shelf != null) Put(P + "Boxes/Cardboard_Box_02.prefab", "Box", 12f, TopOf(shelf), -200f, 84f, 26f);   // the wall between it and the door is the open door's
+            GameObject shelf = Put(P + "Furniture/Shelf_01.prefab", "Shelf", 12f, Y, -190f, -90f, 74f, Vector3.right, t.xMax - 0.6f); GameObject low = Put(P + "Boxes/Cardboard_Box_01.prefab", "Box", 11f, Y, -142f, -14f, 20f); Put(P + "Boxes/Cardboard_Box_06.prefab", "Box", 11f, TopOf(low), -142f, 20f, 13f); if (shelf != null) Put(P + "Boxes/Cardboard_Box_02.prefab", "Box", 12f, BoardOf(shelf, 12f, -200f), -200f, 84f, 26f);   // the wall between it and the door is the open door's
             Hang("Poster_03", new Vector3(t.xMax, Y + 74f, -166f), Vector3.left); Hang("Poster_12", new Vector3(t.xMin, Y + 76f, -176f), Vector3.right);
 
             // ---- Study: books on the north wall, the desk and its computer under the windows, a corner to read in

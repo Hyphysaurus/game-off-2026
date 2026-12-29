@@ -14,7 +14,8 @@ namespace ShiftJam
     /// Q (pad: LB) in the air fires it where the view looks; with nothing there it looks round the middle of the view for a hold by itself.
     /// - a place made for it (HookSpot, D-0575) comes before all of these, from further off, and from the ground too.
     /// GrappleHud marks where it would go. Toys only: at life size these heights are a step. It works on its own button beside whatever is
-    /// in the hands; found once (HookPickup), kept in the save slot as the paper plane is. Not in the flat zones.
+    /// in the hands; found once (HookPickup), kept in the save slot as the paper plane is. In a Flat Zone (D-0648) it aims along the lane, where
+    /// FlatAim aims, no further than the picture shows; what it pulls to and swings about is taken straight across on to the lane.
     /// WHY a line pull: PlayerMotor already has a mode where another script moves the body (ropes, the ledge grip), with its landing, its
     /// fling and the glider's rules worked out. What it looks and sounds like is GrappleLook, which this adds. Added to every player by the
     /// Shifter. Numbers: Resources/Grapple. (The Dart Line, D-0109, was never put into the game: this takes its place.)
@@ -183,7 +184,7 @@ namespace ShiftJam
         private bool InTheAir => Mine || (!_motor.Grounded && !_motor.HoldAt.HasValue && (!_motor.Pull.HasValue || (_rope != null && _rope.Riding)));
         private bool Able => Worn && CanUse;
         private bool CanUse => isActiveAndEnabled && _motor.isActiveAndEnabled && _cc.enabled && (_shifter == null || (_shifter.Size == ShiftSize.Toy && (!_shifter.Shifting || _shifter.Progress > 0.6f)))
-            && GameMode.OnFoot && !PauseMenu.IsOpen && !TitleMenu.IsOpen && !_motor.InFlat && (_moves == null || _moves.Free || _moves.Current == PlayerMoves.Move.Block) && !Grabbable.Holds(gameObject);
+            && GameMode.OnFoot && !PauseMenu.IsOpen && !TitleMenu.IsOpen && (_moves == null || _moves.Free || _moves.Current == PlayerMoves.Move.Block) && !Grabbable.Holds(gameObject);
 
         // ---------- every frame ----------
 
@@ -250,8 +251,8 @@ namespace ShiftJam
             else
             {
                 Transform view = _motor.View;
-                Vector3 way = view != null ? view.forward : transform.forward, from = Chest;
-                _missAt = Cast(from, way, _s.reach * s, out RaycastHit hit) ? hit.point : from + way * (_s.reach * s);
+                Vector3 way = _motor.InFlat ? FlatWay(out _) : view != null ? view.forward : transform.forward, from = _motor.OnLane(Chest);
+                _missAt = Cast(from, way, Reach * s, out RaycastHit hit) ? hit.point : from + way * (Reach * s);
             }
             _tip = Muzzle;
             _carried = chain;
@@ -319,12 +320,12 @@ namespace ShiftJam
         /// <summary>From below, the way up is round the edge: under it first, then over. The edge is where the top ends on the toy's side.</summary>
         private void FindEdge(float s)
         {
-            Vector3 land = _to.Land, feet = transform.position, back = new Vector3(feet.x - land.x, 0f, feet.z - land.z);
+            Vector3 land = _motor.OnLane(_to.Land), feet = transform.position, back = new Vector3(feet.x - land.x, 0f, feet.z - land.z);
             float far = back.magnitude;
             _viaEdge = false; _edge = land;
             if (_to.spot != null && _to.spot.Edge(out Vector3 given))   // a made place says which edge
             {
-                Vector3 over = new Vector3(land.x - given.x, 0f, land.z - given.z);
+                Vector3 over = _motor.FlatWish(new Vector3(land.x - given.x, 0f, land.z - given.z));
                 if (over.sqrMagnitude > 1e-4f && feet.y < land.y + 0.3f * s) { _viaEdge = true; _to.inward = over.normalized; _edge = _to.on != null ? _to.on.InverseTransformPoint(given) : given; }
                 return;
             }
@@ -345,7 +346,7 @@ namespace ShiftJam
         private Vector3 Edge => _to.on != null ? _to.on.TransformPoint(_edge) : _edge;
 
         /// <summary>Where the pull takes the feet: under the edge (the hands at it), or straight to the spot.</summary>
-        private Vector3 Goal(float s) => _viaEdge ? Edge - _to.inward * ((_cc.radius + 0.35f) * s) + Vector3.down * (1.15f * s) : _to.Land + Vector3.up * (0.05f * s);
+        private Vector3 Goal(float s) => _motor.OnLane(_viaEdge ? Edge - _to.inward * ((_cc.radius + 0.35f) * s) + Vector3.down * (1.15f * s) : _to.Land + Vector3.up * (0.05f * s));
 
         private void Pull(float s, float dt)
         {
@@ -379,7 +380,7 @@ namespace ShiftJam
             if (_to.Gone) { Stop(Moment.Dropped, _velocity, true); return; }
             _tip = _to.Tip;
             float k = Mathf.Clamp01((Time.time - _at + dt) / Mathf.Max(0.05f, _s.hopSeconds));
-            Vector3 land = _to.Land + Vector3.up * (0.04f * s), p = Vector3.Lerp(_hopFrom, land, Mathf.SmoothStep(0f, 1f, k));
+            Vector3 land = _motor.OnLane(_to.Land) + Vector3.up * (0.04f * s), p = Vector3.Lerp(_hopFrom, land, Mathf.SmoothStep(0f, 1f, k));
             float rim = _viaEdge ? Mathf.Max(0f, Edge.y - land.y) : 0f;   // an edge higher than what is behind it (a ship's bow)
             p.y = Mathf.Lerp(_hopFrom.y, land.y, Mathf.Sin(k * Mathf.PI * 0.5f)) + Mathf.Sin(k * Mathf.PI) * (_s.hopRise * s + rim * 1.7f);
             _velocity = Vector3.ClampMagnitude((p - transform.position) / dt, 70f * s);
@@ -397,8 +398,8 @@ namespace ShiftJam
 
         private void StartSwing(float s)
         {
-            Vector3 tip = _to.Tip;
-            _state = State.Swinging; _tipWas = tip; _stuck = 0f;
+            Vector3 tip = _motor.OnLane(_to.Tip);
+            _state = State.Swinging; _tipWas = _to.Tip; _stuck = 0f;
             _ropeLength = Mathf.Max(_s.swingRopeLeast * s, Vector3.Distance(HandPoint, tip));
             // no longer than leaves the feet off the floor at the bottom
             float under = 0f;
@@ -422,9 +423,9 @@ namespace ShiftJam
             if (_to.Gone) { Stop(Moment.Dropped, _velocity, true); return; }
             if (_on != null && _on.Frees) { Stop(Moment.LetGo, _on.Throw != Vector3.zero ? _on.Throw * s : new Vector3(_velocity.x * 0.5f, 2f * s, _velocity.z * 0.5f), true); return; }   // the ride's end
             _tip = _to.Tip;
-            Vector3 drift = _on != null && _on.Shakes ? Vector3.zero : Vector3.ClampMagnitude((_tip - _tipWas) / dt, 60f * s); _tipWas = _tip;   // what it hangs from may be on its way (a trolley, a fan's blade): the swing is about that
-            Vector3 anchor = _tip + new Vector3(_to.normal.x, 0f, _to.normal.z) * (0.7f * s), hands = HandPoint;   // a body's width off the wall, so it does not scrape along it
-            Vector3 missed = _expected - hands;
+            Vector3 drift = _on != null && _on.Shakes ? Vector3.zero : _motor.FlatWish(Vector3.ClampMagnitude((_tip - _tipWas) / dt, 60f * s)); _tipWas = _tip;   // what it hangs from may be on its way (a trolley, a fan's blade): the swing is about that
+            Vector3 anchor = _motor.OnLane(_tip + new Vector3(_to.normal.x, 0f, _to.normal.z) * (0.7f * s)), hands = _motor.OnLane(HandPoint);   // a body's width off the wall, so it does not scrape along it
+            Vector3 missed = _motor.OnLane(_expected) - hands;
             if (missed.sqrMagnitude > 0.0025f * s * s && Time.time - _at > 0.05f)
             {
                 Vector3 off = missed.normalized; float into = Vector3.Dot(_velocity, off);
@@ -528,6 +529,7 @@ namespace ShiftJam
             Transform view = _motor.View;
             if (view == null) return false;
             Vector3 eye = view.position, ahead = view.forward, chest = Chest;
+            if (_motor.InFlat) return LookAlongLane(_motor.OnLane(chest), s, out best);
             if (Made(eye, ahead, chest, s, out best)) return true;
             if (!InTheAir) return false;
             if (Try(eye, ahead, chest, s, 0f, out best)) return true;
@@ -546,6 +548,43 @@ namespace ShiftJam
             return found;
         }
 
+        // ---------- side-on (D-0648) ----------
+
+        private FlatAim _flatAim;
+        /// <summary>How far it holds, own units: side-on no further than the picture shows.</summary>
+        private float Reach => _motor.InFlat ? Mathf.Min(_s.reach, _s.flatReach) : _s.reach;
+
+        /// <summary>The way it is aimed along the lane: at the cursor or where the right stick points; with neither, up ahead of him.</summary>
+        private Vector3 FlatWay(out bool aimed)
+        {
+            if (_flatAim == null) TryGetComponent(out _flatAim);
+            aimed = _flatAim != null && _flatAim.Active && _flatAim.From != FlatAim.Source.Rest;
+            if (aimed) return _flatAim.Forward;
+            Vector3 along = _motor.LaneAlong; if (Vector3.Dot(transform.forward, along) < 0f) along = -along;
+            float up = _s.flatRestDegrees * Mathf.Deg2Rad; return along * Mathf.Cos(up) + Vector3.up * Mathf.Sin(up);
+        }
+
+        /// <summary>As Look, in the lane's plane: straight along the aim, then up and down from it.</summary>
+        private bool LookAlongLane(Vector3 chest, float s, out Hold best)
+        {
+            Vector3 ahead = FlatWay(out bool aimed), turn = _motor.Flat.Value.normal;
+            if (Made(chest, ahead, chest, s, out best)) return true;
+            if (!InTheAir) return false;
+            if (Try(chest, ahead, chest, s, 0f, out best)) return true;
+            float wide = aimed ? _s.assistDegrees : _s.flatRestAssist; bool found = false;
+            for (float off = 3f; off <= wide && !found; off += 3f)
+                for (int side = -1; side <= 1; side += 2)
+                    if (Try(chest, Quaternion.AngleAxis(off * side, turn) * ahead, chest, s, off, out Hold h) && (!found || h.cost < best.cost)) { best = h; found = true; }
+            return found;
+        }
+
+        /// <summary>A made place counts side-on when it is by the lane, and he would come down on its top there.</summary>
+        private bool ByLane(HookSpot spot, float s)
+        {
+            float most = _s.flatBeside * s; if ((spot.Point - _motor.OnLane(spot.Point)).sqrMagnitude > most * most) return false;
+            return !spot.Stands || Cast(_motor.OnLane(spot.Land) + Vector3.up * (0.9f * s), Vector3.down, 1.9f * s, out RaycastHit top) && top.normal.y >= StandSlope;
+        }
+
         /// <summary>Of the places made for it (HookSpot): the one nearest the middle of the view, if it is near enough to that, in reach and in sight.</summary>
         private bool Made(Vector3 eye, Vector3 ahead, Vector3 chest, float s, out Hold best)
         {
@@ -555,9 +594,9 @@ namespace ShiftJam
             {
                 if (!spot.Open || spot == _on) continue;
                 Vector3 to = spot.Point - chest; float far = to.magnitude;
-                if (far > spot.Reach * s || far < _s.nearest * s) continue;
+                if (far > (_motor.InFlat ? Mathf.Min(spot.Reach, _s.flatReach * 1.4f) : spot.Reach) * s || far < _s.nearest * s) continue;
                 float off = Vector3.Angle(ahead, spot.Point - eye), cost = off + far / s * 0.05f;
-                if (off > wide || cost >= least) continue;
+                if (off > wide || cost >= least || _motor.InFlat && !ByLane(spot, s)) continue;
                 if (Cast(chest, to / far, Mathf.Max(0.1f, far - 1.8f * s), out _)) continue;   // something is in the way
                 if (spot.Stands ? !Passes(chest, spot, s) : _motor.Grounded && !Fits(chest, to / far, far - (Mathf.Max(spot.Rope, _s.swingRopeLeast) + 1f) * s, s)) continue;
                 Vector3 land = spot.Stands ? spot.Land : spot.Point, flat = new Vector3(land.x - chest.x, 0f, land.z - chest.z);
@@ -611,7 +650,7 @@ namespace ShiftJam
         {
             hold = default;
             Vector3 from = eye + way * Mathf.Max(0f, Vector3.Dot(chest - eye, way));   // from beside the toy on: not what is between it and the camera
-            float reach = _s.reach * s;
+            float reach = Reach * s;
             if (!Cast(from, way, reach * 1.15f, out RaycastHit hit) || !Bites(hit)) return false;
             float far = (hit.point - chest).magnitude;
             if (far > reach || far < _s.nearest * s) return false;
@@ -634,7 +673,7 @@ namespace ShiftJam
             }
             if (hit.normal.y > -WallSlope)
             {
-                Vector3 face = new Vector3(-hit.normal.x, 0f, -hit.normal.z).normalized;
+                Vector3 face = _motor.FlatWish(new Vector3(-hit.normal.x, 0f, -hit.normal.z)).normalized; if (face.sqrMagnitude < 0.5f) face = inward;
                 if (Top(hit, face, chest, s, out Vector3 lip, out Vector3 feet)) { Keep(ref hold, lip, feet, face, true); return true; }
             }
             // a bare wall: well above the toy, so there is a rope to swing on; a ceiling: where it is
@@ -643,7 +682,7 @@ namespace ShiftJam
             if (hit.normal.y > -WallSlope && tip.y < least)
             {
                 Vector3 higher = new Vector3(tip.x, least, tip.z) - chest;
-                higher = Vector3.ClampMagnitude(higher, _s.reach * s);
+                higher = Vector3.ClampMagnitude(higher, Reach * s);
                 if (Cast(chest, higher.normalized, higher.magnitude + 3f * s, out RaycastHit high) && Bites(high) && high.normal.y < 0.3f) { tip = high.point; hold.on = high.transform; hold.normal = high.normal; }
             }
             if (tip.y < chest.y + 3f * s) return false;

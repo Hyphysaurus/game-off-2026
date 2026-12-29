@@ -23,7 +23,7 @@ namespace ShiftJam
         public float Speed => _on ? _speed : 0f;
         private float Scale => Mathf.Max(1e-4f, _motor.Scale);
         private float Own => _motor.PlanarVelocity.magnitude / Scale;
-        private bool May => _s != null && _motor.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && !_motor.InFlat && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
+        private bool May => _s != null && _motor.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
 
         private void Awake() { _s = BallSettings.Load(); _motor = GetComponent<PlayerMotor>(); _input = GetComponent<PlayerInput>(); _moves = GetComponent<PlayerMoves>(); TryGetComponent(out _shifter); TryGetComponent(out _stance); TryGetComponent(out _body); TryGetComponent(out _animation); TryGetComponent(out _holder); }
         private void OnEnable() { _moves.GroundRoll = Starts; _input.Dodge += OnRoll; _input.Jump += OnJump; }

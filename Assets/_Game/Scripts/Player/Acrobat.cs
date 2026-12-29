@@ -23,6 +23,9 @@ namespace ShiftJam
 
         /// <summary>Which jump of the three the last one was (0: none).</summary>
         public int Count => _count;
+        /// <summary>Going over in a flip now; and from a backflip on until he is down again: he goes the way his back points (FlatBody keeps him facing as he was).</summary>
+        public bool Flipping => _flip < 1f;
+        public bool Backwards { get; private set; }
         private float Scale => Mathf.Max(1e-4f, _motor.Scale);
         private float Own => _motor.PlanarVelocity.magnitude / Scale;
         private bool May => _s != null && _motor.isActiveAndEnabled && GameMode.OnFoot && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
@@ -43,7 +46,7 @@ namespace ShiftJam
         private void OnKnocked(Vector3 way) => Forget();
 
         /// <summary>Nothing kept, nothing counted: the walk is its plain self.</summary>
-        private void Forget() { _motor.Momentum = 0f; _count = 0; _long = false; if (_moves != null) _moves.KeepsSpeed = false; if (_stance != null) _stance.SlowsAfter = 0f; }
+        private void Forget() { _motor.Momentum = 0f; _count = 0; _long = Backwards = false; if (_moves != null) _moves.KeepsSpeed = false; if (_stance != null) _stance.SlowsAfter = 0f; }
 
         private void Update()
         {
@@ -53,6 +56,7 @@ namespace ShiftJam
             if (_moves != null) _moves.KeepsSpeed = own > sprint + 0.3f || _motor.Momentum > 0f;   // said before the landing: the roll out of it asks at once
             if (_stance != null) _stance.SlowsAfter = _s.longJump && own >= _s.longFrom || _stance.Crouched && _stance.SlowsAfter > 0f ? _s.longWindow : 0f;
             if (_motor.Grounded) _air = 0f; else _air += dt;
+            if (Backwards && (_motor.Pull.HasValue || _motor.Glide != null || _motor.Grounded && _flip > 0.2f)) Backwards = false;
             if (!_motor.Grounded && (_motor.Pull.HasValue || _motor.Glide != null)) { _count = 0; _long = false; }   // a line, a wall or the plane: the count starts again
             if (rolls && Time.time - _pressedAt <= 0.3f && _moves.LeaveRoll(_s.leavesRoll)) { _pressedAt = -10f; _motor.PressJump(); rolls = false; }
             if (_s.sideFlip && _motor.Grounded && !rolls) Turns(own);
@@ -81,7 +85,7 @@ namespace ShiftJam
         /// <summary>The motor asks as a jump leaves the ground. True: this one is ours.</summary>
         private bool OnTakeOff()
         {
-            if (!May || _motor.InFlat || _moves != null && _moves.HandsFull) { _count = 0; return false; }
+            if (!May || _moves != null && _moves.HandsFull) { _count = 0; return false; }
             float own = Own; if (Back(own) || Side() || Long(own)) return true;
             bool goesOn = _s.triple && own >= _s.leastSpeed && _input.Move.sqrMagnitude > 0.1f && _count > 0 && _count < 3 && Time.time - _landedAt <= _s.rhythm;
             _count = goesOn ? _count + 1 : 1; if (_count == 1) return false;
@@ -121,11 +125,11 @@ namespace ShiftJam
 
         private bool Back(float own)
         {
-            if (!_s.backflip || _stance == null || !_stance.Crouched || own > _s.backMost) return false; Vector3 back = -transform.forward; back.y = 0f; back.Normalize();
-            _stance.SpendCrouch(); Flips(back * _s.backSpeed, _s.backHigh, back); Playtest.PlayLog.Tell("jump: backflip"); return true;
+            if (!_s.backflip || _stance == null || !_stance.Crouched || own > _s.backMost) return false; Vector3 back = _motor.FlatWish(-transform.forward); back.y = 0f; if (back.sqrMagnitude < 0.01f) back = -_motor.LaneAlong; back.Normalize();   // side-on he may be facing out of the picture
+            _stance.SpendCrouch(); Flips(back * _s.backSpeed, _s.backHigh, back); Backwards = true; Playtest.PlayLog.Tell("jump: backflip"); return true;
         }
 
-        private void Flips(Vector3 goes, float high, Vector3 over, float from = 0f, float side = 0f) { _flipYaw = from; _flipSide = side; float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view); }
+        private void Flips(Vector3 goes, float high, Vector3 over, float from = 0f, float side = 0f) { _flipYaw = from; _flipSide = side; Backwards = false; float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view); }
 
         // ---------- what is seen and heard ----------
 

@@ -17,7 +17,7 @@ namespace ShiftJam
         private TrellisSettings _s; private PlayerMotor _motor; private PlayerInput _input; private CharacterController _cc; private Shifter _shifter; private PlayerMoves _moves; private PlayerAnimation _animation; private PlayerBody _body;
         private PlayerStamina _stamina; private PlayerStance _stance; private Carrier _carrier; private RopeRider _ropes; private Grapple _hook; private TrellisMotion _way; private Trellis _on;
         private readonly OverlayClip _climbs = new OverlayClip(), _hangs = new OverlayClip(); private readonly TrellisPose _pose = new TrellisPose(); private AudioSource _ear;
-        private Vector3 _late, _was, _expected; private float _againAt, _push, _stuck, _since, _went, _yaw; private bool _jump, _crouchWas, _dropped, _dips; private int _grips;
+        private Vector3 _late, _was, _expected; private float _againAt, _push, _stuck, _since, _went, _yaw; private bool _jump, _crouchWas, _downWas, _dropped, _dips; private int _grips;
         private LedgeSettings _ledge; private bool _over; private float _overT; private Vector3 _overFrom, _overUp, _overTo;
 
         /// <summary>It holds a trellis now.</summary>
@@ -39,7 +39,7 @@ namespace ShiftJam
         private void OnKnocked(Vector3 way) => Off(Vector3.zero, "knocked off");
         private void OnShift(ShiftSize to) => Off(Vector3.zero, "shifts");
 
-        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && !_motor.InFlat && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
+        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
             && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
 
         private void Update()
@@ -72,7 +72,7 @@ namespace ShiftJam
             Vector3 n = to.Shape.Out(along); bool roof = -n.y > 0.7f; n.y = 0f;
             if (!roof)
             {
-                if (Vector3.Dot(_motor.Stick(_input.Move), -n.normalized) < 0.3f) { _push = 0f; return; }   // passing by, or on the way off it
+                if (Vector3.Dot(_motor.StickAt(_input.Move, n), -n.normalized) < 0.3f) { _push = 0f; return; }   // passing by, or on the way off it
                 if (ground) { _push += dt; if (_push < _s.pushSeconds) return; }
             }
             else if (ground) return;
@@ -81,7 +81,7 @@ namespace ShiftJam
 
         private void On(Trellis to, float along, float aside)
         {
-            Vector3 came = _motor.Velocity; _on = to; _way.Take(to.Shape, along, aside, came); _late = transform.position - _way.Feet(to.Shape, along, aside); _pose.Begin(); _grips = 0; _push = _stuck = _went = 0f; _since = Time.time; _yaw = transform.eulerAngles.y;
+            Vector3 came = _motor.Velocity; _on = to; _way.Take(to.Shape, along, aside, came); _late = transform.position - _motor.OnLane(_way.Feet(to.Shape, along, aside)); _downWas = _motor.StickUp(_input.Move) < 0f; _pose.Begin(); _grips = 0; _push = _stuck = _went = 0f; _since = Time.time; _yaw = transform.eulerAngles.y;
             _jump = false; _crouchWas = _input.CrouchHeld; _expected = transform.position; _motor.SetPull(Vector3.zero); _motor.PullOwnsJump = true; Hands(true); Say(_s.grabs, _s.grabsLoud); Toasts.OnceFor(this, "trellis", _s.keysHint, ToastKind.Tip, _s.keysTitle);
             Playtest.PlayLog.Tell($"trellis: on {to.name}, {along:F0} of {to.Shape.Length:F0} along, {(_way.Hangs ? "under the roof" : "on the wall")}, speed {came.magnitude:F0}");
         }
@@ -103,13 +103,14 @@ namespace ShiftJam
         {
             float s = Scale; _way.Scale = s; bool crouch = _input.CrouchHeld; if (crouch && !_crouchWas) { _dropped = true; Off(Vector3.zero, "let go"); return; } _crouchWas = crouch;
             if (_stamina != null && _stamina.Exhausted) { Off(Vector3.zero, "tired"); return; }
-            Vector3 wish = _motor.Stick(_input.Move); if (_jump) { _jump = false; if (Leaps(wish, s)) return; }
+            bool down = _motor.StickUp(_input.Move) < 0f; if (down && !_downWas && _way.Hangs) { _dropped = true; Off(Vector3.zero, "let go"); return; } _downWas = down;   // side-on, down lets go of a roof
+            Vector3 wish = _way.Hangs ? _motor.Stick(_input.Move) : _motor.StickAt(_input.Move, _way.Out); if (_jump) { _jump = false; if (Leaps(wish, s)) return; }
             _way.Step(_input.Move, wish, _input.Run, dt); if (!_way.Hangs && (_way.Wants.x > 0.5f || _way.Surges) && _way.Along > _way.On.Length - (_s.moves.edge + 0.15f) * s && Top(s)) return; View(_way.Hangs); float fast = _way.Speed.magnitude; _went += fast * dt; if (_stamina != null && fast > 0.3f * s) _stamina.Use(_s.drain * dt);
             Vector3 n = _way.Out; if (!_way.Hangs && _way.Speed.x < 0f && WallFeeler.Under(transform, transform.position, 0.1f * s, 0.2f * s)) { Off(Vector3.zero, "down on the ground"); return; }
 
             // something in the way: for a moment it is pushed past, then he lets go
             if ((transform.position - _expected).sqrMagnitude > 0.36f * s * s) { _stuck += dt; if (_stuck > 0.3f) { Off(Vector3.zero, "ran into something"); return; } } else _stuck = 0f;
-            _late *= Mathf.Exp(-_s.settles * dt); Vector3 feet = _way.Feet(_way.On, _way.Along, _way.Aside) + _late, pull = Vector3.ClampMagnitude((feet - transform.position) / dt, 30f * s); _expected = transform.position + pull * dt; _motor.SetPull(pull); _motor.PullOwnsJump = true;
+            _late *= Mathf.Exp(-_s.settles * dt); Vector3 feet = _motor.OnLane(_way.Feet(_way.On, _way.Along, _way.Aside) + _late), pull = Vector3.ClampMagnitude((feet - transform.position) / dt, 30f * s); _expected = transform.position + pull * dt; _motor.SetPull(pull); _motor.PullOwnsJump = true;
 
             // at a wall it faces it; under a roof it turns to where it goes
             Vector3 face = _way.Hangs ? _way.Going : -n; face.y = 0f; if (!_way.Hangs || fast > 0.8f * s) if (face.sqrMagnitude > 1e-4f) _yaw = Mathf.MoveTowardsAngle(_yaw, Mathf.Atan2(face.x, face.z) * Mathf.Rad2Deg, _s.turns * (_way.Hangs ? 1f : 2f) * dt); _motor.PullYaw = _yaw;
@@ -120,7 +121,7 @@ namespace ShiftJam
         /// <summary>He is at the upper end of a wall: if there is a top just behind it with room on it, up he goes.</summary>
         private bool Top(float s)
         {
-            Vector3 n = _way.Out; if (_ledge == null || Mathf.Abs(n.y) > 0.3f) return false; n.y = 0f; n.Normalize(); float r = _cc.radius * s, high = _cc.height * s;
+            Vector3 n = _way.Out; if (_ledge == null || Mathf.Abs(n.y) > 0.3f || _motor.FacesDepth(n)) return false; n.y = 0f; n.Normalize(); float r = _cc.radius * s, high = _cc.height * s;
             for (float into = _s.moves.off * s + r; into < _s.moves.off * s + r + 1.2f * s; into += 0.2f * s)
             {
                 Vector3 from = transform.position - n * into + Vector3.up * ((_s.moves.handsHigh + 0.9f) * s);
@@ -149,13 +150,18 @@ namespace ShiftJam
             Vector3 n = _way.Out; n.y = 0f; if (_stamina != null) _stamina.Use(_s.leapCost); Say(_s.leaps, _s.leapsLoud);
             if (!_way.Hangs)
             {
-                n.Normalize(); if (Vector3.Dot(wish, n) < 0.3f) { if (!_way.Surges) _way.Surge(_s.leap, _s.leapSeconds); return false; }
+                n.Normalize(); Vector3 lane = _motor.Stick(_input.Move);
+                if (_motor.FacesDepth(n))   // a trellis behind the lane: Jump leaves it, along the lane or straight up
+                {
+                    Vector3 to = lane.sqrMagnitude > 0.05f ? lane.normalized : Vector3.zero; Fly(to * (_s.offOut * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.offHeight * s), to, "jumps off", s); return true;
+                }
+                if (Vector3.Dot(_motor.InFlat ? lane : wish, n) < 0.3f) { if (!_way.Surges) _way.Surge(_s.leap, _s.leapSeconds); return false; }
                 Fly(n * (_s.offOut * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.offHeight * s), n, "jumps off", s); return true;
             }
             Vector3 way = wish.sqrMagnitude > 0.09f ? wish.normalized : transform.forward; Fly(way * Mathf.Max(_s.roofOut * s, _way.Speed.magnitude) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.roofHeight * s), way, "leaps off", s); return true;
         }
 
-        private void Fly(Vector3 speed, Vector3 face, string why, float s) { Off(null, why, keeps: true); _motor.Kick(speed, _s.steer * s, 0f); _motor.KeepAirJump(_s.planeWaits); transform.rotation = Quaternion.LookRotation(face, Vector3.up); }
+        private void Fly(Vector3 speed, Vector3 face, string why, float s) { Off(null, why, keeps: true); _motor.Kick(speed, _s.steer * s, 0f); _motor.KeepAirJump(_s.planeWaits); if (face.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(face, Vector3.up); }
 
         /// <summary>The one way off: <paramref name="speed"/> to go on with; null: something else has the body, or <paramref name="keeps"/>: the caller throws it.</summary>
         private void Off(Vector3? speed, string why, bool keeps = false)

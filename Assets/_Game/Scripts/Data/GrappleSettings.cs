@@ -20,6 +20,12 @@ namespace ShiftJam
         [Tooltip("A side is hit: the top of that thing counts if it is no more than this above the spot.")] public float ledgeUp = 20f;
         [Tooltip("A bare wall is hit: the hook goes in this far above the toy, so there is a rope to swing on.")] public float wallRise = 12f;
 
+        [Header("Side-on (Flat Zones, D-0648)")]
+        [Tooltip("How far it holds there: about as far as the picture shows.")] public float flatReach = 13f;
+        [Tooltip("With nothing aimed (no mouse, no right stick) it goes up ahead of him at this many degrees, and looks this far round that.")] public float flatRestDegrees = 50f;
+        public float flatRestAssist = 40f;
+        [Tooltip("A made place this far beside the lane still counts.")] public float flatBeside = 2.5f;
+
         [Header("The places made for it (HookSpot, D-0575)")]
         [Tooltip("In the air: one of them this near the middle of the view is taken before anything else.")] public float spotDegrees = 16f;
         [Tooltip("The same, standing on the ground (there it holds nowhere else).")] public float spotDegreesStanding = 12f;

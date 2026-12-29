@@ -3,6 +3,23 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 15:35 — Every move works side-on (D-0648), committed on `post-jam`, not pushed
+
+His "we want ALL of those in 2D as well". Nothing new in the level; the block on Flat Zones is gone from every move that had it.
+
+- **Jumps:** triple, long, backflip, side flip, ground pound, dive, rolling ball. Same heights and distances. In a backflip he keeps facing the way he was; the paper flip stays out of a side flip.
+- **Ledge grab:** only edges across the lane. Up climbs (as does pushing at it), down lets go.
+- **Climbing walls and trellises:** up and down on the stick climb, whether the wall stands across the lane or behind it. Jump with the stick away leaps off; off one behind the lane, Jump always leaves it, along the lane or straight up. Down lets go of a trellis roof.
+- **Grappling hook:** aims at the mouse cursor or with the right stick; with neither, up ahead of him. Reach 13 there (56 in 3D), about what the picture shows. Pull, landing and swing are taken on to the lane. Numbers under Side-on in `Resources/Grapple.asset`.
+- **Worked already:** air spin, wall run, wall kick, bars, rails, ropes, zip lines, plane.
+- **Skates:** there is no such move in the game (only the skateboard stance on rails). Asked him what he means.
+- **His notes:** the living room's camera shot plays only within 60 of the pillow fort, however long he takes (`ZoneReveal` Near). Console `tp` shrinks him first where life size does not fit.
+
+**Checked (editor closed, nothing in Play):** compiles; the stick's meaning at both kinds of wall; the hook asked at 152 spots in the three zones, every pull and swing on the lane; the two grab edges in side-on zones lie across the lane with a top behind them; no zone has a gate the higher jumps would skip.
+**Not covered:** how any of it feels or looks in motion, the camera on high jumps.
+**Missing:** no side-on zone has a climbing wall, a trellis or a made hook place yet, so those have nothing to be used on there.
+**Next:** the flat hallway taller and wider, with pieces for these moves.
+
 ## 29 Dec 2026, 13:52 — Act one, step 2: the flat hallway (D-0647), committed on `post-jam`, not pushed
 
 Scene two teaches the grind. Maker `CourseBuilder.HallGrind`, menu Shift Jam > House > Hall Grind: Land. Numbers in `Data/House/HallGrindLayout.asset`. Root "House Hall Grind".

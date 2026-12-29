@@ -34,7 +34,7 @@ namespace ShiftJam
         private void OnDisable() { if (_input != null) _input.BlockPressed -= OnKey; }
 
         private bool Wants => _hook != null && Grapple.Local == _hook && !_hook.Owned && _hook.Settings != null && _hook.Settings.hints.Length > 0 && _motor != null && _motor.isActiveAndEnabled
-            && (_shifter == null || (_shifter.Size == ShiftSize.Toy && !_shifter.Shifting)) && GameMode.OnFoot && !_motor.InFlat && MiniGameSession.Sitting == null && HouseMapState.ActiveGameplay;
+            && (_shifter == null || (_shifter.Size == ShiftSize.Toy && !_shifter.Shifting)) && GameMode.OnFoot && MiniGameSession.Sitting == null && HouseMapState.ActiveGameplay;
 
         // The hook's key in the air: that is what it is for.
         private void OnKey()
@@ -48,7 +48,7 @@ namespace ShiftJam
         {
             if (Time.time < _nextLook) return;
             _nextLook = Time.time + Look;
-            if (Time.time < _next || !_motor.Grounded || !Wants || _motor.View == null) return;
+            if (Time.time < _next || !_motor.Grounded || _motor.InFlat || !Wants || _motor.View == null) return;
             GrappleSettings s = _hook.Settings;
             HookSpot near = null; float best = s.hintNear;
             Vector3 eye = _motor.View.position, ahead = _motor.View.forward, me = transform.position;

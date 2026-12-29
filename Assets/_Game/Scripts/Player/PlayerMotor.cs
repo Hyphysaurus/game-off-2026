@@ -211,6 +211,25 @@ namespace ShiftJam
         public bool InFlat => _flat.HasValue;
         public Vector3 LaneAlong => _flat.HasValue ? Vector3.Cross(Vector3.up, -_flat.Value.normal).normalized : Vector3.zero;
 
+
+        // ---------- side-on moves (D-0648) ----------
+
+        /// <summary>That point straight across on the lane while a Flat Zone holds the body; unchanged with no zone.</summary>
+        public Vector3 OnLane(Vector3 at) => _flat.HasValue ? _flat.Value.OnPlane(at) : at;
+        /// <summary>Side-on, and this face looks at the camera or away from it: a wall behind the lane, not one across it.</summary>
+        public bool FacesDepth(Vector3 normal) { normal.y = 0f; return _flat.HasValue && normal.sqrMagnitude > 1e-4f && Mathf.Abs(Vector3.Dot(normal.normalized, _flat.Value.normal)) > 0.7f; }
+        /// <summary>Side-on, the stick's own up and down (-1 to 1): climbing up, letting go. 0 with no zone, and 0 for a stick
+        /// that is still kept from the way in (there up means onward).</summary>
+        public float StickUp(Vector2 move) => _flat.HasValue && !_stickKept && Mathf.Abs(move.y) > 0.35f && Mathf.Abs(move.y) >= Mathf.Abs(move.x) * 0.6f ? move.y : 0f;
+        /// <summary>The stick for a climber on a wall with this face: as Stick, where "at the wall" is up. Side-on, up on the stick is up the wall as well.</summary>
+        public Vector3 StickAt(Vector2 move, Vector3 normal)
+        {
+            Vector3 wish = Stick(move); normal.y = 0f; if (!_flat.HasValue || normal.sqrMagnitude < 1e-4f) return wish;
+            normal.Normalize(); float up = StickUp(move), into = -Vector3.Dot(wish, normal);
+            if (up == 0f) up = Mathf.Max(0f, into);   // away from it is not down: with Jump that is the leap off
+            return Vector3.ClampMagnitude(wish + normal * (into - up), 1f);
+        }
+
         private FlatLock? _flat;
         // The kept stick (D-0198). The stick is read against the camera, and a Flat Zone's camera turns a quarter round
         // on the way in and on the way out: W held on the way in would fade to a stop, D held at the finish would turn

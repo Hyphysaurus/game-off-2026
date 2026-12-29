@@ -44,6 +44,7 @@ namespace ShiftJam
         private float _caughtAt;              // Time.time of the catch
         private Vector3 _caughtFrom;          // where the feet were at the catch
         private bool _jumpPressed;
+        private bool _downWas;                // side-on: the stick was held down already (a fresh push lets go)
         private bool _crouchWas;              // Crouch held last frame (a fresh press lets go)
         private float _pushFor;               // seconds the stick has been held toward the wall
         private float _airFor;                // seconds in the air, ready to catch
@@ -135,7 +136,6 @@ namespace ShiftJam
             if (Grabbable.Holds(gameObject)) return false;
             if (_motor.Pull.HasValue || _motor.HoldAt.HasValue) return false;   // a rope, the Dart Line or a grip has the body
             if (_rope != null && _rope.Riding) return false;
-            if (_motor.InFlat) return false;   // flat zones keep their own rules for now
             if (_stance != null && _stance.Crouched && !_stance.StandFits()) return false;
             if (_stamina != null && _stamina.Exhausted) return false;
             if (_glider != null && _glider.Gliding && !Feel.catchFromGlide) return false;
@@ -176,6 +176,7 @@ namespace ShiftJam
             {
                 GripEdge edge = all[i];
                 if (edge == null || !edge.Takes(Size)) continue;
+                if (_motor.FacesDepth(edge.Out)) continue;   // side-on (D-0648): only an edge across the lane, whose top he can stand on
                 if (ReferenceEquals(edge, _lastEdge) && (_mustLeave || Time.time - _releasedAt < _s.regrabSeconds)) continue;
                 // Came from its own top (walked or jumped off it): no catch on the way past.
                 if (StoodOnTop(edge, s)) continue;
@@ -235,6 +236,7 @@ namespace ShiftJam
             _jumpPressed = false;
             _pushFor = 0f;
             _crouchWas = _input.CrouchHeld;   // Crouch already held is not a let-go
+            _downWas = _motor.StickUp(_input.Move) < 0f;
             // The motor is ours from now: a Jump pressed before the next Update must find the pull.
             _motor.SetPull(Vector3.zero);
             _motor.PullYaw = FacingYaw(edge);
@@ -303,9 +305,13 @@ namespace ShiftJam
             // Crouch, freshly pressed: let go.
             bool crouch = _input.CrouchHeld;
             if (crouch && !_crouchWas) { End("let go"); return; }
+            // Side-on (D-0648): up on the stick climbs, down lets go.
+            float rises = _motor.StickUp(_input.Move);
+            if (rises < 0f && !_downWas) { End("let go"); return; }
+            _downWas = rises < 0f;
 
             // The stick held toward the wall climbs too.
-            _pushFor = push > 0.1f && toward > _s.stickInto * push ? _pushFor + dt : 0f;
+            _pushFor = rises > 0f || push > 0.1f && toward > _s.stickInto * push ? _pushFor + dt : 0f;
             if (_s.pushClimbSeconds > 0f && _pushFor >= _s.pushClimbSeconds) { _pushFor = 0f; TryClimb(); if (_phase != Phase.Hang) return; }
 
             // Along the edge.

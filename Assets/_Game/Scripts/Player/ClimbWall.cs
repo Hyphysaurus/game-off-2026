@@ -59,7 +59,7 @@ namespace ShiftJam
             _leap = Vector2.up * (with.climbLeap / with.climbLeapSeconds); _leapTill = Time.time + with.climbLeapSeconds; Tap();
         }
 
-        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && !_motor.InFlat && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
+        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
             && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
 
         private void Update()
@@ -97,8 +97,7 @@ namespace ShiftJam
         private void Watch(float dt)
         {
             if (_motor.Pull.HasValue || _motor.HoldAt.HasValue || _motor.Glide != null || Time.time < _againAt || _input.CrouchHeld || _stamina != null && _stamina.Exhausted) { _push = 0f; return; }
-            Vector3 wish = _motor.Stick(_input.Move); float hard = wish.magnitude;
-            if (hard < 0.3f || !Feel(ChestAt, wish / hard, _s.reach, out RaycastHit hit, out Vector3 n) || -Vector3.Dot(wish / hard, n) < _s.straight) { _push = 0f; return; }
+            if (!Meets(out RaycastHit hit, out Vector3 n)) { _push = 0f; return; }
             ClimbFace.Kind kind = Kind(hit); if (kind == ClimbFace.Kind.Not) { _push = 0f; return; }
             if (_motor.Grounded)
             {
@@ -110,6 +109,17 @@ namespace ShiftJam
             if (Now == State.Slipping) { _slipped = true; if (_voice != null) _voice.Slips(); Toasts.OnceFor(this, "climb-slick", _s.slickHint, ToastKind.Tip, _s.slickTitle); }
             else Toasts.OnceFor(this, "climb-keys", _s.keysHint, ToastKind.Tip, _s.keysTitle);
             Playtest.PlayLog.Tell($"climb: {(Now == State.Slipping ? "slips on" : "on")} {hit.collider.name} at {transform.position:F0}");
+        }
+
+        /// <summary>The wall he pushes at. Side-on (D-0648) up on the stick is at the wall too: the one before him, else one just behind the lane.</summary>
+        private bool Meets(out RaycastHit hit, out Vector3 n)
+        {
+            Vector3 wish = _motor.Stick(_input.Move); float hard = wish.magnitude;
+            if (hard >= 0.3f && Feel(ChestAt, wish / hard, _s.reach, out hit, out n) && -Vector3.Dot(wish / hard, n) >= _s.straight) return true;
+            hit = default; n = Vector3.zero; if (_motor.StickUp(_input.Move) < 0.35f) return false;
+            Vector3 ahead = _motor.FlatWish(transform.forward), behind = -_motor.Flat.Value.normal; ahead.y = 0f;
+            if (ahead.sqrMagnitude > 0.01f && Feel(ChestAt, ahead.normalized, _s.reach, out hit, out n) && Kind(hit) != ClimbFace.Kind.Not) return true;
+            return Feel(ChestAt, behind, _s.reach, out hit, out n) && -Vector3.Dot(behind, n) >= _s.straight;
         }
 
         /// <summary>Both hands are on the wall, or free again: a tool goes to its slot, the gun out of sight (as on a rope); no crouching up there.</summary>
@@ -125,10 +135,10 @@ namespace ShiftJam
 
         private void Climb(float dt)
         {
-            float s = Scale; _t += dt; Vector3 wish = _motor.Stick(_input.Move); float up = Vector3.Dot(wish, -_n), across = Vector3.Dot(wish, Right);
+            float s = Scale; _t += dt; Vector3 wish = _motor.StickAt(_input.Move, _n); float up = Vector3.Dot(wish, -_n), across = Vector3.Dot(wish, Right); bool flat = _motor.InFlat;
             bool crouch = _input.CrouchHeld; if (crouch && !_crouchWas) { Off(Vector3.zero, "let go"); return; } _crouchWas = crouch;
             if (_stamina != null && _stamina.Exhausted) { Off(Vector3.zero, "tired"); return; }
-            if (_jump) { _jump = false; if (up < -0.3f && -up > Mathf.Abs(across)) { JumpOff(s); return; } if (Time.time >= _leapTill) Leap(up, across); }
+            if (_jump) { _jump = false; if (up < -0.3f && -up > Mathf.Abs(across) || flat && (_motor.FacesDepth(_n) || Vector3.Dot(_motor.Stick(_input.Move), _n) > 0.3f)) { JumpOff(s); return; } if (Time.time >= _leapTill) Leap(up, across); }
             bool leaps = Time.time < _leapTill;
             if (leaps) _v = _leap; else _v = Vector2.MoveTowards(_v, new Vector2(across * _s.side, up * (up > 0f ? _s.up : _s.down)), _s.gathers * dt);
 
@@ -173,8 +183,9 @@ namespace ShiftJam
 
         private void JumpOff(float s)
         {
-            Vector3 n = _n; Off(null, "jumps off", keeps: true);
-            _motor.Kick(n * (_s.offOut * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.offHeight * s), _s.offSteer * s, _s.offDrag); transform.rotation = Quaternion.LookRotation(n, Vector3.up);
+            Vector3 n = _n; if (_motor.FacesDepth(n)) { n = _motor.Stick(_input.Move); n = n.sqrMagnitude > 0.05f ? n.normalized : Vector3.zero; }   // off a wall behind the lane: along the lane, or straight up
+            Off(null, "jumps off", keeps: true);
+            _motor.Kick(n * (_s.offOut * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.offHeight * s), _s.offSteer * s, _s.offDrag); if (n.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(n, Vector3.up);
         }
 
         // ---------- over the top ----------
@@ -182,7 +193,7 @@ namespace ShiftJam
         /// <summary>The hands are over the lip: if there is a top with room on it, up it goes.</summary>
         private bool Top(float s)
         {
-            if (_ledge == null) return false; float r = _cc.radius * s, high = _cc.height * s; Vector3 inward = Middle - _n * (r + r * 2f * _ledge.climbInShare); inward.y = transform.position.y + (_ledge.handsHigh + 0.25f) * s;
+            if (_ledge == null || _motor.FacesDepth(_n)) return false; float r = _cc.radius * s, high = _cc.height * s; Vector3 inward = Middle - _n * (r + r * 2f * _ledge.climbInShare); inward.y = transform.position.y + (_ledge.handsHigh + 0.25f) * s;
             if (!Physics.Raycast(inward, Vector3.down, out RaycastHit lip, 1f * s, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || lip.normal.y < 0.7f) return false;
             Vector3 to = lip.point + Vector3.up * (0.02f * s), bottom = to + Vector3.up * (r + 0.02f * s), top = to + Vector3.up * Mathf.Max(r + 0.03f * s, high - r);
             foreach (Collider c in Physics.OverlapCapsule(bottom, top, r * 0.9f, ~0, QueryTriggerInteraction.Ignore)) if (!c.transform.IsChildOf(transform)) return false;   // no room to stand

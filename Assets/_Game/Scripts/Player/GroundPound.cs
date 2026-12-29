@@ -29,7 +29,7 @@ namespace ShiftJam
         private float Tall => _stance != null ? _stance.BodyHeight : _cc.height * Scale;
         private bool Line => _motor.Pull.HasValue || _motor.HoldAt.HasValue || _motor.Glide != null;
         private Animator Body => _body != null && _body.Animator != null ? _body.Animator : _animation != null ? _animation.Animator : null;
-        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject) && !_motor.InFlat
+        private bool May => _s != null && _motor.isActiveAndEnabled && _cc.enabled && _input.isActiveAndEnabled && GameMode.OnFoot && Time.timeScale > 0f && (_moves == null || _moves.Free && !_moves.HandsFull) && !Grabbable.Holds(gameObject)
             && (_shifter == null || !_shifter.Shifting && (_shifter.Size == ShiftSize.Toy ? _s.toy : _s.lifeSize));
 
         private void Awake()
@@ -132,7 +132,7 @@ namespace ShiftJam
 
         private void Dive(float s)
         {
-            Vector3 way = _motor.Stick(_input.Move); way.y = 0f; if (way.sqrMagnitude < 0.05f) way = transform.forward; way.y = 0f; way.Normalize(); float fast = Mathf.Min(_s.diveMost, Mathf.Max(_s.diveSpeed, _own)), drop = (_fromY - transform.position.y) / s, up = _motor.MoveRise(_s.diveUp, false);
+            Vector3 way = _motor.Stick(_input.Move); way.y = 0f; if (way.sqrMagnitude < 0.05f) way = _motor.FlatWish(transform.forward); if (way.sqrMagnitude < 0.01f) way = _motor.LaneAlong; way.y = 0f; way.Normalize(); float fast = Mathf.Min(_s.diveMost, Mathf.Max(_s.diveSpeed, _own)), drop = (_fromY - transform.position.y) / s, up = _motor.MoveRise(_s.diveUp, false);
             if (_animation != null && _animation.On == PlayerAnimation.Flip) _animation.ResumeInto(PlayerAnimation.Air);
             Now = Stage.Dives; Dives++; _askedAt = -10f; _kicks = true; _motor.Kick(way * (fast * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * up * s), _s.steer * s, _s.drag); _kicks = false;
             _motor.Owe(PoundMotion.Owes(_was, drop, up, _motor.OwnGravity)); if (_moves != null) _moves.NextLanding = true;

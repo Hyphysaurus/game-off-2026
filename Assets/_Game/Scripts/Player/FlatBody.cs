@@ -31,6 +31,7 @@ namespace ShiftJam
         private PlayerMotor _motor;
         private PlayerBody _body;
         private RopeRider _rope;
+        private Acrobat _flips;          // a flip turns him itself (D-0648)
         private Transform _model;
         private Vector3 _restScale;
         private bool _on;
@@ -96,6 +97,13 @@ namespace ShiftJam
             {
                 float go = Vector3.Dot(_motor.Velocity, along) / Mathf.Max(1e-3f, _motor.Scale);
                 int now = go > TurnSpeed ? 1 : go < -TurnSpeed ? -1 : 0;
+                if (_flips == null) TryGetComponent(out _flips);
+                if (_flips != null && _flips.Backwards)   // a backflip goes the way his back points: he turns only when the stick says so
+                {
+                    float asks = _motor.Controls != null && !_flips.Flipping ? Vector3.Dot(_motor.Stick(_motor.Controls.Move), along) : 0f;
+                    now = asks > 0.3f ? 1 : asks < -0.3f ? -1 : 0;
+                }
+                else if (_flips != null && _flips.Flipping) { if (now != 0) _way = now; _goingTo = now = 0; }   // the side flip turns the body as it goes over: no paper flip on top
                 if (now != 0 && now != _way && _goingTo != now) { _goingTo = now; _flipAt = Time.time; }
                 if (_goingTo != 0)
                 {

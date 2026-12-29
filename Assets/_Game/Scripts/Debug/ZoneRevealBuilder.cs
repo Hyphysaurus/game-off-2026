@@ -20,7 +20,7 @@ namespace ShiftJam
         private sealed class Shot
         {
             public string name, zone, parent, id;
-            public float duration;
+            public float duration, near;   // near: it waits until he is this close to what the last key looks at (0: anywhere in the zone)
             public Vector3[] from, at;
         }
 
@@ -28,7 +28,7 @@ namespace ShiftJam
         {
             new Shot
             {
-                name = "Reveal_LivingRoom (D-0294)", zone = "downstairs", parent = "Environment/Zones/Downstairs", id = "reveal:downstairs", duration = 3.5f,
+                name = "Reveal_LivingRoom (D-0294)", zone = "downstairs", parent = "Environment/Zones/Downstairs", id = "reveal:downstairs", duration = 3.5f, near = 60f,
                 from = new[] { new Vector3(290f, -95f, 20f), new Vector3(325f, -118f, -95f), new Vector3(352f, -138f, -138f) },
                 at = new[] { new Vector3(365f, -145f, -185f), new Vector3(365f, -150f, -185f), new Vector3(365f, -152f, -200f) },
             },
@@ -71,6 +71,7 @@ namespace ShiftJam
                 var trigger = go.AddComponent<ZoneReveal>();
                 var t = new SerializedObject(trigger);
                 t.FindProperty("zone").stringValue = s.zone;
+                t.FindProperty("place").vector3Value = s.at[s.at.Length - 1]; t.FindProperty("near").floatValue = s.near;
                 t.ApplyModifiedPropertiesWithoutUndo();
                 b.AppendLine($"{Tag} {s.name}: {s.from.Length} keys, zone '{s.zone}', {s.duration} s, once per slot as '{s.id}'.");
             }

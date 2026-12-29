@@ -19,12 +19,12 @@ MonoBehaviour:
   places:
   - game: Twin Tiles
     room: Games Room
-    wish: {x: 161, y: 21.609798, z: -49.99997}
+    wish: {x: 155.5, y: 15.6, z: -49}
     within: 0
     fair: 0
   - game: Shut The Box
     room: Games Room
-    wish: {x: 146.99997, y: 25.787483, z: -9.999991}
+    wish: {x: 267, y: 26, z: 50}
     within: 0
     fair: 0
   - game: Mirror Picture
@@ -44,12 +44,12 @@ MonoBehaviour:
     fair: 0
   - game: Spot The Difference
     room: Games Room
-    wish: {x: 303.00003, y: 25.940271, z: 105.99999}
+    wish: {x: 332, y: 25.940271, z: 45.8}
     within: 0
     fair: 0
   - game: Nine Mens Morris
     room: Games Room
-    wish: {x: 190, y: 21.609798, z: -51.00001}
+    wish: {x: 207, y: 0.05, z: 104}
     within: 0
     fair: 0
   - game: Dress Alike
@@ -64,7 +64,7 @@ MonoBehaviour:
     fair: 0
   - game: Sum Run
     room: Games Room
-    wish: {x: 238.10599, y: -0.000006015279, z: 5.830386}
+    wish: {x: 217, y: 0, z: -80}
     within: 0
     fair: 0
   - game: Yarn
@@ -74,7 +74,7 @@ MonoBehaviour:
     fair: 0
   - game: Guess The Word
     room: Games Room
-    wish: {x: 264.4498, y: 38.69367, z: 30.063213}
+    wish: {x: 232.06, y: 38.69, z: -105.4}
     within: 0
     fair: 0
   - game: Ring Toss
@@ -124,7 +124,7 @@ MonoBehaviour:
     fair: 0
   - game: Reversi
     room: Games Room
-    wish: {x: 240.00002, y: 0.7964476, z: 107.00006}
+    wish: {x: 264, y: 0.8, z: 82}
     within: 0
     fair: 0
   - game: Pinball
@@ -259,12 +259,12 @@ MonoBehaviour:
     fair: 0
   - game: Four in a Row
     room: Games Room
-    wish: {x: 147.20953, y: 25.787483, z: 25.915419}
+    wish: {x: 147.21, y: 25.79, z: 41.4}
     within: 0
     fair: 0
   - game: Mancala
     room: Games Room
-    wish: {x: 406, y: -0.000009043464, z: 109}
+    wish: {x: 155.5, y: 0, z: 150}
     within: 0
     fair: 0
   - game: Toy Guard

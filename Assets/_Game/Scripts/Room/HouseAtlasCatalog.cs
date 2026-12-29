@@ -143,7 +143,7 @@ namespace ShiftJam
                     new("Window step", 484.7f, 18.7f, 6f, 5.8f, 9f)
                 }, new[] { Playroom, Backyard }, priority: RoutePriority),
 
-            // Gate_Kitchen and the entry gates exclude the kitchen, dining nook and front-door hallway.
+            // Gate_Kitchen excludes the kitchen and dining nook. The front hall is open to it since the great hall (D-0638).
             // DoorHome is still serialized, but its only opener (the Tan Splinter squad) is inactive.
             new(LivingRoom, "Living Room", Downstairs, Greybox, Footprint(30f, -330f, StairwellEast, YardGroundStart),
                 LowerFloor, LowerFloor - GroundAllowance, StairwellLid,

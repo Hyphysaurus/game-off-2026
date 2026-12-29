@@ -14,8 +14,8 @@ namespace ShiftJam
         internal const float DoorReach = 44f;   // how much deeper than the wall the place is where E works on it
 
         /// <summary>How far each door swings, and how far past that before it settles. The playroom's stands beside the globe's table, the
-        /// garage's beside the stairs' rail.</summary>
-        internal static (float angle, float over) DoorSwing(string id) => id == "playroom" ? (88f, 2.5f) : id == "garage" ? (95f, 5f) : id == "tool-room" ? (156f, 4f) : id == "study-stairs" ? (88f, 2.5f) : (100f, 6f);
+        /// garage's goes on round until a life-size body gets between its edge and the great hall's first step, and stops short of the Christmas tree (D-0638).</summary>
+        internal static (float angle, float over) DoorSwing(string id) => id == "playroom" ? (88f, 2.5f) : id == "garage" ? (110f, 3f) : id == "tool-room" ? (156f, 4f) : id == "study-stairs" ? (88f, 2.5f) : (100f, 6f);
 
         /// <summary>The playroom's desk fan and its trampoline, on the floor before the door: far enough in for the door to swing past the blades.</summary>
         internal static void FanOffDoor(MiniGameLanding l, UpstairsLayout u)

@@ -3,9 +3,36 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 28 Dec 2026, 19:32 — His three notes from the great hall (D-0639)
+
+Committed on `post-jam` together with the great hall (D-0638), local, not pushed.
+
+- **"chimney placement is very awkward" / "we have two of them now, only need one":** my fireplace is out of the maker and the scene. The living room's brick one stays.
+- **"no landings like this that might have a mistep and drop off":** the playroom's side door opened on to a doorstep 6.5 deep over the stairwell, with a board 3 high. It is walled up on both sides, the doorstep is gone, the railing runs on to the wall. Into the playroom one goes by the wide arch from the gallery. Maker: `CourseBuilder.SafeEdges`, menu Shift Jam > House > Safe Edges; root "House Safe Edges"; the old door is switched off. Run it again after Upstairs.
+- **New check:** `DropCheck`, menu Shift Jam > House > Check: Drops Without a Railing. Every floor indoors above the ground floor, four directions, life size. Result: 0.
+- **Also, seen in the pictures:** the new stairs were raw blocks from the side and from below. Straight white string, wooden boards to the floor, a smooth slope underneath, a wall where a head would no longer fit. A pale strip that flickered through the upstairs hall's floor is covered.
+- **Checked (hidden Unity, nothing in Play):** all ten walks of the hall again; toys do not get over the railings; no missing scripts; pictures from the places of his notes.
+- **Open:** the deck's gap with the plank (a jump into the garden, 112 deep) stays (his "yes", 28 Dec). His playthrough ran at 27 ms a frame on average, his third note at 44 ms: not looked into.
+
+## 28 Dec 2026, 18:33 — The great hall and the long view (D-0638, step 2 of the house as a city)
+
+His "yes" to starting it. Maker: `CourseBuilder.GreatHall`, menu Shift Jam > House > Great Hall: Land. Numbers in `Data/House/GreatHallLayout.asset`. New root "House Great Hall"; the cut ceiling hangs with the other ceilings (the house shell reads it there). What it replaces is switched off. Committed together with D-0639, local. Run it again after Upstairs, Stairs or the stair road were landed again.
+
+- **Opening** between the front hall and the games room, 108 by 50, and beside it 72 by 24 over the toy road. A gallery with railings runs round it.
+- **Stairs** from the front door: 16 steps, 50 wide, blue runner.
+- **Toy bridge:** the stair road crosses the opening in the open, with red sides and a thin railing one sees through (a toy jumps 2, it stands 4 over the kerbs).
+- **Long view:** an opening 48 by 100 from the bedroom through the hall to the playroom. A lattice stands in it and slides into the wall once this save has been in the playroom (`RoadGate` again), so the way out of the bedroom still comes first. Open in a party.
+- **Chandelier:** the hall's lamp hangs over the opening now. (A second fireplace stood here for one playtest, out again: D-0639.)
+- **Moved:** couch with its hidden find, Mancala, Reversi, Nine Men's Morris to the upstairs hall; Four in a Row, Shut the Box, Sum Run, Guess the Word, Twin Tiles and the Number Merge disc round the gallery; the bedside table with its find and its fog; one present; the front hall's star beside the stairs. `GameHomes`, `ThingHomes`, `MiniGamePlaces` and the makers' own numbers moved with them.
+- **Garage door** turns 110 degrees instead of 95: open, it left 16 to the first step and a life-size body needs 21.
+- **Gone until step 5:** the two gates of the front hall (10 stars). Their reward goes to the old bedroom door there. The front hall is open until then.
+- **Checked (hidden Unity, nothing in Play):** compiles; landed over itself without a change in objects, lights or colliders; the player's own body walked at life size up, down and along both sides of the stairs, round the gallery, through the long view, both halls, the playroom's way in and into the living room; a toy that runs and jumps at every railing and both sides of the bridge does not get over; no hole in the gallery's floor; the road unbroken; nothing buried in the new parts; no game of the Games Room stands wrong; no missing scripts; pictures looked at.
+- **Not covered:** frame rate on the web build; the lattice's movement was looked at shut and open, not in motion.
+- **HIS TEST:** come in by the front door and walk up; stand at the bed and look through; drive the bridge; walk the gallery with the games. Look at: how steep the stairs feel (45 degrees), whether the gallery is wide enough with the camera behind you, light on the lower steps.
+
 ## 28 Dec 2026, 15:02 — The road loop is closed (D-0637, step 1 of the house as a city)
 
-His "proceed". One road that comes back to where it began. Maker: `CourseBuilder.RoadLoop`, menu Shift Jam > House > Road Loop: Land. Numbers in `Data/House/RoadLoopLayout.asset`. New root "Road Loop"; cut walls and tiles stand beside the ones they replace, which are switched off. NOT committed.
+His "proceed". One road that comes back to where it began. Maker: `CourseBuilder.RoadLoop`, menu Shift Jam > House > Road Loop: Land. Numbers in `Data/House/RoadLoopLayout.asset`. New root "Road Loop"; cut walls and tiles stand beside the ones they replace, which are switched off. Committed as `621491b`, local.
 
 - **Way through the wall:** 14 wide, 13 high, from the hallway's tall end into the playroom at z -181. A door of slats inside it slides up once this save has been in the playroom, so the climb over the shelf still comes first.
 - **Up to the raceway:** 233 long, under the raceway's west bend, then up (15 degrees at most), joining just after the finish line.
@@ -29,7 +56,7 @@ His "jumping back into the windo triggers the end game credits, lets remove that
 - **In the cel look (`BotwCel.shader`, still uncommitted):** the bright end rolls off (Soft From 0.8, Soft Room 0.6), so sunlit colours keep their colour.
 - **Checked:** compiles; made in a hidden Unity without graphics; pads touch a body standing on the bed, nothing in the way above; ladder end measured; shader without errors; no missing scripts. No pictures of the glow and the bright end yet: he was gaming.
 - **Proposal, waits for his yes:** a great hall in the middle of the house (the Games Room's floor opened to the living room, main stairs from the front door, the toy road as a bridge across it), the landing as the garden balcony, doors 48 by 100, each room as a district. Drawn to scale on his private page "Shiftbox house plan" (source: `Dev/Claude outputs/shiftbox-house-plan`). The wider playroom door waits for this.
-- **Layout approved (28 Dec, 14:00, his "looks good"); step 1, the road loop, is built (D-0637, above), the other steps wait for his "proceed".** The plan page now has the whole house: one closed road loop (stair race road, opening in the playroom's west wall, Playroom Raceway, car lift to the kitchen, tape road back) with branches to garage, tool room, basement, garden and street; one train line on a shelf over the doors with the attic railway as top station; nine changes to the building; all 109 small games placed; build order, road loop first. No chimney upstairs (his word). Routes checked only against positions and box colliders in the scene file.
+- **Layout approved (28 Dec, 14:00, his "looks good"); step 1, the road loop (D-0637), and step 2, the great hall (D-0638), are built, above; the other steps wait for his "proceed".** The plan page now has the whole house: one closed road loop (stair race road, opening in the playroom's west wall, Playroom Raceway, car lift to the kitchen, tape road back) with branches to garage, tool room, basement, garden and street; one train line on a shelf over the doors with the attic railway as top station; nine changes to the building; all 109 small games placed; build order, road loop first. No chimney upstairs (his word). Routes checked only against positions and box colliders in the scene file.
 
 ## 28 Dec 2026, 09:18 — The stairs opened up, a deck on the landing (D-0635, step 1 of the stairs as the model section)
 

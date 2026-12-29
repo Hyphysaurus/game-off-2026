@@ -97,13 +97,13 @@ MonoBehaviour:
     what: offcuts piled up on the lumber by the wall
     player: 0
     position: {x: -82.59999, y: -155.25, z: -203}
-    turn: {x: -0, y: 9.000005, z: 0}
+    turn: {x: -0, y: 9.000006, z: 0}
   - game: Statues
     room: Attic
     what: the old bear sits at the end of a gap between the boxes
     player: 1
     position: {x: -51.000195, y: 115.99999, z: -236.99994}
-    turn: {x: 0, y: 270, z: 0}
+    turn: {x: -0, y: 270, z: 0}
   - game: Tank Battle
     room: Attic
     what: a battlefield on the bare boards, the boxes are its hills
@@ -139,7 +139,7 @@ MonoBehaviour:
     what: rolled off the rocking chair onto the rug, the cat's post behind it
     player: 0
     position: {x: 231, y: 116.31156, z: -284.99997}
-    turn: {x: 0, y: 290, z: 0}
+    turn: {x: -0, y: 290, z: 0}
   - game: Colour Call
     room: Basement
     what: the dance floor on the toys' stage, before the loudspeakers
@@ -227,28 +227,28 @@ MonoBehaviour:
     turn: {x: -0, y: 0, z: 0}
   - game: Twin Tiles
     room: Games Room
-    what: on the couch table, half cleared
+    what: on the low table by the gallery's railing, half cleared
     player: 0
-    position: {x: 161, y: 21.609798, z: -49.99997}
+    position: {x: 155.5, y: 15.6, z: -49}
     turn: {x: -0, y: 11, z: 0}
   - game: Nine Mens Morris
     room: Games Room
-    what: on the couch table, a game somebody left
+    what: on the floor before the couch, a game somebody left
     player: 0
-    position: {x: 190, y: 21.609798, z: -51.00001}
+    position: {x: 207, y: 0.05, z: 104}
     turn: {x: -0, y: 347, z: 0}
   - game: Four in a Row
     room: Games Room
     what: on the sideboard, red and yellow in their holders
     player: 2
-    position: {x: 147.20953, y: 25.787483, z: 25.915419}
+    position: {x: 147.21, y: 25.79, z: 41.4}
     turn: {x: -0, y: 274, z: 0}
   - game: Shut The Box
     room: Games Room
-    what: dice in their box on the sideboard
+    what: dice in their box on the little table in the gallery's corner
     player: 2
-    position: {x: 146.99997, y: 25.787483, z: -9.999991}
-    turn: {x: -0, y: 286, z: 0}
+    position: {x: 267, y: 26, z: 50}
+    turn: {x: -0, y: 7.999999, z: 0}
   - game: Mirror Picture
     room: Games Room
     what: a peg picture on the side table by the couch
@@ -259,13 +259,13 @@ MonoBehaviour:
     room: Games Room
     what: letters on the old school desk
     player: 2
-    position: {x: 264.4498, y: 38.69367, z: 30.063213}
-    turn: {x: -0, y: 82, z: 0}
+    position: {x: 232.06, y: 38.69, z: -105.4}
+    turn: {x: -0, y: 172, z: 0}
   - game: Sum Run
     room: Games Room
     what: the little blackboard before the school desk, sums on the floor
     player: 1
-    position: {x: 238.10599, y: -0.000006015279, z: 5.830386}
+    position: {x: 217, y: 0, z: -80}
     turn: {x: -0, y: 328, z: 0}
   - game: Spot The Difference
     room: Games Room
@@ -273,31 +273,31 @@ MonoBehaviour:
       door
     player: 2
     position: {x: 332, y: 25.940271, z: 45.8}
-    turn: {x: 0, y: 174, z: 0}
+    turn: {x: -0, y: 174, z: 0}
   - game: Mancala
     room: Games Room
-    what: between two cushions under the hall's first window
+    what: before two cushions under the hall's first window
     player: 0
-    position: {x: 171, y: -0.000009043464, z: 139}
-    turn: {x: 0, y: 344, z: 0}
+    position: {x: 155.5, y: 0, z: 150}
+    turn: {x: -0, y: 354, z: 0}
   - game: Reversi
     room: Games Room
     what: on the hall's rug, two cushions beside it
     player: 0
-    position: {x: 240, y: 0.7964476, z: 145}
-    turn: {x: -0, y: 9.000003, z: 0}
+    position: {x: 264, y: 0.8, z: 82}
+    turn: {x: -0, y: 9.000001, z: 0}
   - game: Cross The Traffic
     room: Garage
     what: a street of the toy town on the garage floor
     player: 1
     position: {x: -45.53306, y: -160.04999, z: -79.67935}
-    turn: {x: -0, y: 9.000005, z: 0}
+    turn: {x: -0, y: 9.000006, z: 0}
   - game: Parking Jam
     room: Garage
     what: the toy town's car park, at the end of its street
     player: 0
     position: {x: -21.299994, y: -160.04999, z: -73.799965}
-    turn: {x: -0, y: 9.000005, z: 0}
+    turn: {x: -0, y: 9.000006, z: 0}
   - game: Slot Race
     room: Garage
     what: a slot car track set up on the garage floor, cones at its bends
@@ -327,7 +327,7 @@ MonoBehaviour:
     what: under the shelf's edge, where the box of blocks has tipped over
     player: 1
     position: {x: -12.500001, y: -160.04999, z: 82}
-    turn: {x: -0, y: 3.9999979, z: 0}
+    turn: {x: -0, y: 3.9999974, z: 0}
   - game: Crumbling Floor
     room: Garage
     what: glass tiles laid out on blocks to dry
@@ -447,7 +447,7 @@ MonoBehaviour:
     what: marbles in the sandpit, a ring drawn round them
     player: 0
     position: {x: 800.13434, y: -159.80946, z: -32.531403}
-    turn: {x: -0, y: 16.000004, z: 0}
+    turn: {x: -0, y: 16.000006, z: 0}
   - game: Sumo Ring
     room: Garden
     what: a wrestling ring stamped flat in the sandpit
@@ -477,7 +477,7 @@ MonoBehaviour:
     what: over the edge of the flower bed
     player: 1
     position: {x: 838.00006, y: -160.23395, z: -83.999985}
-    turn: {x: 0, y: 340, z: 0}
+    turn: {x: -0, y: 340, z: 0}
   - game: Mine Field
     room: Garden
     what: a patch of new turf nobody should step on
@@ -507,31 +507,31 @@ MonoBehaviour:
     what: a landing strip mown into the lawn beside the path
     player: 1
     position: {x: 870.99976, y: -160.4639, z: -21.999994}
-    turn: {x: 0, y: 270, z: 0}
+    turn: {x: -0, y: 270, z: 0}
   - game: Fruit Catch
     room: Garden
     what: the picnic cloth, under the fruit
     player: 1
     position: {x: 592, y: -160.30305, z: 163.00003}
-    turn: {x: -0, y: 18.999996, z: 0}
+    turn: {x: -0, y: 18.999994, z: 0}
   - game: Five Dice
     room: Garden
     what: on the picnic table
     player: 2
     position: {x: 582, y: -128.95749, z: 232.00005}
-    turn: {x: 0, y: 344, z: 0}
+    turn: {x: -0, y: 344, z: 0}
   - game: Bridges
     room: Garden
     what: on the picnic table, a game half played
     player: 2
     position: {x: 619, y: -128.95749, z: 245.00003}
-    turn: {x: 0, y: 336, z: 0}
+    turn: {x: -0, y: 336, z: 0}
   - game: Marble Solitaire
     room: Garden
     what: on a sawn log by the path
     player: 0
     position: {x: 514, y: -144.01054, z: 196.00002}
-    turn: {x: -0, y: 7.999999, z: 0}
+    turn: {x: -0, y: 7.999998, z: 0}
   - game: Paint Mixing
     room: Garden
     what: a palette on the garden stool, the paint pots round it
@@ -555,7 +555,7 @@ MonoBehaviour:
     what: the chicks got out of the hen yard
     player: 1
     position: {x: 476.00003, y: -158.30305, z: 99.00001}
-    turn: {x: 0, y: 343, z: 0}
+    turn: {x: -0, y: 343, z: 0}
   - game: Bull Ring
     room: Garden
     what: the toy farm's bull has the ring to himself
@@ -573,7 +573,7 @@ MonoBehaviour:
     what: rings to stack, before the veranda's bench
     player: 1
     position: {x: 269.99997, y: -158.30305, z: 113.99999}
-    turn: {x: 0, y: 339, z: 0}
+    turn: {x: -0, y: 339, z: 0}
   - game: Memory Path
     room: Garden
     what: stepping stones set in the garden path
@@ -931,7 +931,7 @@ MonoBehaviour:
     name: Board
     prefab: {fileID: 0}
     position: {x: -82.4, y: -157.59999, z: -188}
-    turn: {x: -0, y: 0.80000025, z: -0}
+    turn: {x: -0, y: 0.8000003, z: -0}
     scale: {x: 5.6, y: 1.5, z: 53}
     paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
     solid: 1
@@ -963,7 +963,7 @@ MonoBehaviour:
     name: Stool
     prefab: {fileID: 5166716410169907534, guid: 83b854de2af80bd4995e0a8955880207, type: 3}
     position: {x: -52, y: 0, z: -301}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 36.666664, y: 36.666664, z: 36.666664}
     paint: {fileID: 0}
     solid: 1
@@ -1019,7 +1019,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 29.366446, y: 17.01508, z: -265.95227}
-    turn: {x: 34.565235, y: 55.98019, z: -0.0000031103589}
+    turn: {x: 34.565235, y: 55.98019, z: -0.0000051839315}
     scale: {x: 1.35, y: 0.8, z: 1.0343312}
     paint: {fileID: 0}
     solid: 1
@@ -1027,7 +1027,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 36.36985, y: 11.047883, z: -261.22504}
-    turn: {x: 35.208763, y: 55.980907, z: 0.000003134814}
+    turn: {x: 35.208763, y: 55.98091, z: 0.0000041797516}
     scale: {x: 1.35, y: 0.8, z: 1.1038984}
     paint: {fileID: 0}
     solid: 1
@@ -1035,7 +1035,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 43.143963, y: 5.5904565, z: -256.6525}
-    turn: {x: 33.78438, y: 55.98068, z: 0.0000071906575}
+    turn: {x: 33.784386, y: 55.98068, z: 0.000008217895}
     scale: {x: 1.35, y: 0.8, z: 1.0538843}
     paint: {fileID: 0}
     solid: 1
@@ -1123,7 +1123,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 45.803936, y: 9.053295, z: -319.93735}
-    turn: {x: 35.59959, y: 266.58334, z: 0.0000105001645}
+    turn: {x: 35.599594, y: 266.58334, z: 0.000012600198}
     scale: {x: 1.35, y: 0.8, z: 1.0470253}
     paint: {fileID: 0}
     solid: 1
@@ -1219,7 +1219,7 @@ MonoBehaviour:
     name: Side table
     prefab: {fileID: 2932639709048915655, guid: 413b689723d91cd4f96748b6b6a096ff, type: 3}
     position: {x: 212.74136, y: 0.13386822, z: -327.01614}
-    turn: {x: -0, y: 7.9999957, z: -0}
+    turn: {x: -0, y: 7.9999948, z: -0}
     scale: {x: 45.218307, y: 45.218307, z: 45.218307}
     paint: {fileID: 0}
     solid: 1
@@ -1411,7 +1411,7 @@ MonoBehaviour:
     name: Marker
     prefab: {fileID: 8006586759746626912, guid: 4373d12a7f2f3a24f9ca632cc70a0180, type: 3}
     position: {x: 22.452595, y: 0.48498335, z: -73.433205}
-    turn: {x: -0, y: 9.999995, z: -0}
+    turn: {x: -0, y: 9.999994, z: -0}
     scale: {x: 1.5510702, y: 1.5510702, z: 1.5510702}
     paint: {fileID: 0}
     solid: 1
@@ -1491,7 +1491,7 @@ MonoBehaviour:
     name: Ice cube
     prefab: {fileID: 0}
     position: {x: 634, y: -157.8, z: -291}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 4.4, y: 4.4, z: 4.4}
     paint: {fileID: 2100000, guid: ed7b52194cbbf024bbab558e7671b9f4, type: 2}
     solid: 1
@@ -1611,7 +1611,7 @@ MonoBehaviour:
     name: Record sleeve
     prefab: {fileID: 2854398550009520238, guid: b80918c53104f974c8c456726923d368, type: 3}
     position: {x: 224, y: -248.03474, z: -37}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 1.5, y: 1.5, z: 1.5}
     paint: {fileID: 0}
     solid: 0
@@ -1643,7 +1643,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 156.62546, y: -266.02493, z: -117.87502}
-    turn: {x: 33.041695, y: 127.23479, z: -0.000004073959}
+    turn: {x: 33.041702, y: 127.23479, z: -0.00000611094}
     scale: {x: 1.35, y: 0.8, z: 0.9845886}
     paint: {fileID: 0}
     solid: 1
@@ -1787,7 +1787,7 @@ MonoBehaviour:
     name: Cable drum
     prefab: {fileID: 1244968505435760089, guid: 336d781305a8db94ea9b20a9c9cc3316, type: 3}
     position: {x: 375.99994, y: -271.8519, z: -172}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 40.951225, y: 29.484884, z: 40.951225}
     paint: {fileID: 0}
     solid: 1
@@ -1835,7 +1835,7 @@ MonoBehaviour:
     name: Toy house
     prefab: {fileID: 8171410634475633590, guid: 0cd0e09ea28be304eae00f533b94ffd9, type: 3}
     position: {x: -51.28012, y: -160, z: -92.76767}
-    turn: {x: -0, y: 9.000005, z: -0}
+    turn: {x: -0, y: 9.000006, z: -0}
     scale: {x: 0.4973167, y: 0.4973167, z: 0.4973167}
     paint: {fileID: 0}
     solid: 1
@@ -1859,7 +1859,7 @@ MonoBehaviour:
     name: Toy car
     prefab: {fileID: 3666913695680765912, guid: 65e0ff3e297bd2940b19e2a6f568b02e, type: 3}
     position: {x: -60.010017, y: -160, z: -78.02752}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 0.8928345, y: 0.8928345, z: 0.8928345}
     paint: {fileID: 0}
     solid: 0
@@ -1891,7 +1891,7 @@ MonoBehaviour:
     name: Cone
     prefab: {fileID: 3364949607962613385, guid: 76042316f622af6418bd764fd7f24774, type: 3}
     position: {x: -53.000004, y: -159.97153, z: 55.99999}
-    turn: {x: -0, y: 9.999995, z: -0}
+    turn: {x: -0, y: 9.999994, z: -0}
     scale: {x: 8.302653, y: 8.302653, z: 8.302653}
     paint: {fileID: 0}
     solid: 1
@@ -1923,7 +1923,7 @@ MonoBehaviour:
     name: Block
     prefab: {fileID: 7393615783925906260, guid: 61ce982e0d340b34cb2d5ec730d93059, type: 3}
     position: {x: -0.99999547, y: -104, z: 74.000015}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 0.88, y: 0.88, z: 0.88}
     paint: {fileID: 0}
     solid: 1
@@ -1979,7 +1979,7 @@ MonoBehaviour:
     name: Tile
     prefab: {fileID: 0}
     position: {x: -94.2, y: -158.20001, z: -92}
-    turn: {x: -0, y: 7.9999957, z: -0}
+    turn: {x: -0, y: 7.9999948, z: -0}
     scale: {x: 9, y: 0.6, z: 9}
     paint: {fileID: 2100000, guid: 5edd90315fef9504080370b62f379baa, type: 2}
     solid: 1
@@ -2019,7 +2019,7 @@ MonoBehaviour:
     name: Bucket
     prefab: {fileID: 7196302677536897787, guid: 1e406e545aea3d54580a8ca865fde070, type: 3}
     position: {x: 22, y: -160, z: 48}
-    turn: {x: -0, y: 20.00001, z: -0}
+    turn: {x: -0, y: 20.000011, z: -0}
     scale: {x: 15.989288, y: 15.989288, z: 15.989288}
     paint: {fileID: 0}
     solid: 1
@@ -2040,101 +2040,21 @@ MonoBehaviour:
     paint: {fileID: 2100000, guid: 9584b5eb675ffa14ea52b6cffdb82531, type: 2}
     solid: 1
   - room: Games Room
-    name: Couch table
-    prefab: {fileID: 7181403738152375531, guid: 5dbba2efdef8cad40ba13f35ebaeb4fc, type: 3}
-    position: {x: 178, y: -0.0000009536743, z: -48.999985}
-    turn: {x: -0, y: 92.99999, z: -0}
-    scale: {x: 45.690903, y: 45.690903, z: 45.690903}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
     name: Mug
     prefab: {fileID: 1352823000263608323, guid: 8f5fb92204bb7ab459fd3ca44494fd07, type: 3}
-    position: {x: 175.72766, y: 21.609798, z: -41.579887}
+    position: {x: 145, y: 15.5, z: -41.5}
     turn: {x: -0, y: 60.000004, z: -0}
     scale: {x: 1.0088722, y: 1.0088722, z: 1.0088722}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 179.92049, y: 21.919832, z: -34.659153}
-    turn: {x: 0, y: 346.90814, z: 0}
-    scale: {x: 1.35, y: 0.8, z: 0.4699998}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 178.73553, y: 20.193436, z: -29.563938}
-    turn: {x: 17.39443, y: 346.90793, z: 0.00000022367207}
-    scale: {x: 1.35, y: 0.8, z: 0.6054535}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 177.02151, y: 16.098747, z: -22.193708}
-    turn: {x: 28.041307, y: 346.90805, z: -0.00000048366473}
-    scale: {x: 1.35, y: 0.8, z: 0.92125475}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 175.02846, y: 10.872489, z: -13.623451}
-    turn: {x: 30.623116, y: 346.9082, z: 0.0000004960705}
-    scale: {x: 1.35, y: 0.8, z: 1.0912942}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 173.00473, y: 5.674005, z: -4.9214826}
-    turn: {x: 30.207727, y: 346.90808, z: -0.0000009879274}
-    scale: {x: 1.35, y: 0.8, z: 1.103986}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 171.20618, y: 1.7043927, z: 2.8123312}
-    turn: {x: 26.705793, y: 346.9081, z: 0.0000007167934}
-    scale: {x: 1.35, y: 0.8, z: 0.96046096}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 169.89577, y: 0.20125672, z: 8.447086}
-    turn: {x: 15.314514, y: 346.90817, z: -0.00000011065086}
-    scale: {x: 1.35, y: 0.8, z: 0.67606634}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
-    name: Track
-    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
-    position: {x: 168.78792, y: 0.31003344, z: 13.210887}
-    turn: {x: 0, y: 346.90808, z: 0}
-    scale: {x: 1.35, y: 0.8, z: 0.57}
-    paint: {fileID: 0}
-    solid: 1
-  - room: Games Room
     name: Sideboard
     prefab: {fileID: 4595495791732643626, guid: bc973176a63ce4e4ea9fff7e188711cb, type: 3}
-    position: {x: 135.22083, y: 0.000011444092, z: 8}
+    position: {x: 135.22, y: 0, z: 41.5}
     turn: {x: -0, y: 0, z: 0}
-    scale: {x: 32.19209, y: 32.19209, z: 32.19209}
+    scale: {x: 32.19, y: 32.19, z: 14.8}
     paint: {fileID: 0}
     solid: 1
-  - room: Games Room
-    name: Lamp
-    prefab: {fileID: 29133707606211977, guid: 11097752a3bafb941974d39291a3cbc3, type: 3}
-    position: {x: 146, y: 25.787483, z: 3.999999}
-    turn: {x: -0, y: 0, z: 0}
-    scale: {x: 35.870235, y: 35.870235, z: 35.870235}
-    paint: {fileID: 0}
-    solid: 0
   - room: Games Room
     name: Side table
     prefab: {fileID: 9007049167224401306, guid: 191584926192f1e429053fde3bccd266, type: 3}
@@ -2146,16 +2066,16 @@ MonoBehaviour:
   - room: Games Room
     name: School desk
     prefab: {fileID: 5379489741120777544, guid: 327748a05c5e40144bf8e9d2515976d4, type: 3}
-    position: {x: 252.56151, y: 0.000009536743, z: 30.000002}
-    turn: {x: -0, y: 0, z: 0}
+    position: {x: 232, y: 0, z: -93.5}
+    turn: {x: -0, y: 90, z: -0}
     scale: {x: 36.1635, y: 36.1635, z: 36.1635}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Stool
     prefab: {fileID: 5166716410169907534, guid: 83b854de2af80bd4995e0a8955880207, type: 3}
-    position: {x: 243, y: 0, z: 36}
-    turn: {x: -0, y: 20.000006, z: -0}
+    position: {x: 298, y: 0, z: 41}
+    turn: {x: -0, y: 20.000002, z: -0}
     scale: {x: 36.666664, y: 36.666664, z: 36.666664}
     paint: {fileID: 0}
     solid: 1
@@ -2170,40 +2090,120 @@ MonoBehaviour:
   - room: Games Room
     name: Pillow
     prefab: {fileID: 2743077508377417018, guid: 18c8fb13bdeabd245896748bc52a36d9, type: 3}
-    position: {x: 154.00003, y: 4.979801, z: 144.99997}
-    turn: {x: -0, y: 40.000004, z: 0}
+    position: {x: 148.4, y: 4.98, z: 130}
+    turn: {x: -0, y: 3.9999995, z: -0}
     scale: {x: 33.41572, y: 33.41572, z: 33.41572}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Pillow
     prefab: {fileID: 5004350103297657159, guid: d1f334112ce185d45a6de617150ad517, type: 3}
-    position: {x: 190, y: 3.5424616, z: 132}
-    turn: {x: -0, y: 3.9999864, z: -0}
+    position: {x: 165, y: 3.54, z: 129}
+    turn: {x: -0, y: 3.9999995, z: -0}
     scale: {x: 31.85283, y: 31.85283, z: 31.85283}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Pillow
     prefab: {fileID: 4110093075806406691, guid: a27b3300aa37d4c45b2cf4323e547340, type: 3}
-    position: {x: 219, y: 4.8186345, z: 146.00003}
-    turn: {x: -0, y: 80, z: 0}
+    position: {x: 238.5, y: 4.82, z: 83}
+    turn: {x: -0, y: 80, z: -0}
     scale: {x: 37.089058, y: 37.089058, z: 37.089058}
     paint: {fileID: 0}
     solid: 1
   - room: Games Room
     name: Pillow
     prefab: {fileID: 3519017390969245356, guid: 405a4d825fbad5848ba29c7d56b81281, type: 3}
-    position: {x: 262, y: 3.7482245, z: 146}
-    turn: {x: -0, y: 99.99999, z: 0}
+    position: {x: 286, y: 3.75, z: 83}
+    turn: {x: -0, y: 99.99999, z: -0}
     scale: {x: 29.198427, y: 29.198427, z: 29.198427}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Twin Tiles table
+    prefab: {fileID: 8003699295691350693, guid: c4c34e8d48c23bb4c9fccdfcf260b63a, type: 3}
+    position: {x: 154.4, y: 0, z: -50.6}
+    turn: {x: -0, y: 0, z: 0}
+    scale: {x: 36, y: 36, z: 36}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Shut the Box table
+    prefab: {fileID: 9007049167224401306, guid: 191584926192f1e429053fde3bccd266, type: 3}
+    position: {x: 267, y: 0, z: 60.4}
+    turn: {x: -0, y: 90, z: -0}
+    scale: {x: 32.46, y: 32.46, z: 32.46}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 165.5, y: 15.7, z: -61.2}
+    turn: {x: -0, y: 90, z: -0}
+    scale: {x: 1.35, y: 0.8, z: 0.52000064}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 169.7, y: 14.5, z: -61.2}
+    turn: {x: 15.945405, y: 90, z: 0}
+    scale: {x: 1.35, y: 0.8, z: 0.4968063}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 175.7, y: 11.6, z: -61.2}
+    turn: {x: 25.796022, y: 90, z: 0}
+    scale: {x: 1.35, y: 0.8, z: 0.72640824}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 182.8, y: 7.9, z: -61.2}
+    turn: {x: 27.525208, y: 90, z: 0.0000009627496}
+    scale: {x: 1.35, y: 0.8, z: 0.8606253}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 189.9, y: 4.2, z: -61.2}
+    turn: {x: 27.525267, y: 90, z: 0}
+    scale: {x: 1.35, y: 0.8, z: 0.860624}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 196.3, y: 1.3, z: -61.2}
+    turn: {x: 24.37644, y: 90, z: -0.0000009373335}
+    scale: {x: 1.35, y: 0.8, z: 0.76263875}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 200.9, y: 0.25, z: -61.199997}
+    turn: {x: 12.858115, y: 89.99995, z: -0.00000087573335}
+    scale: {x: 1.35, y: 0.8, z: 0.53183067}
+    paint: {fileID: 0}
+    solid: 1
+  - room: Games Room
+    name: Track
+    prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
+    position: {x: 204.79999, y: 0.31, z: -61.199997}
+    turn: {x: 359.1186, y: 90, z: -0.000000026683585}
+    scale: {x: 1.35, y: 0.8, z: 0.45004556}
     paint: {fileID: 0}
     solid: 1
   - room: Attic
     name: Box
     prefab: {fileID: 234021633901515382, guid: a342d5d90fd9f114e9ce9182099ca99f, type: 3}
     position: {x: -104.27403, y: 116.048775, z: -210.34288}
-    turn: {x: -0, y: 7.999999, z: -0}
+    turn: {x: -0, y: 7.999998, z: -0}
     scale: {x: 0.9766915, y: 0.9766915, z: 0.9766915}
     paint: {fileID: 0}
     solid: 1
@@ -2211,7 +2211,7 @@ MonoBehaviour:
     name: Box
     prefab: {fileID: 8988920942663269516, guid: e3c55049078b8b04080aac274e1881e5, type: 3}
     position: {x: -78.58839, y: 116.43672, z: -211.63977}
-    turn: {x: -0, y: 354, z: 0}
+    turn: {x: 0, y: 354, z: 0}
     scale: {x: 0.9136195, y: 0.9136195, z: 0.9136195}
     paint: {fileID: 0}
     solid: 1
@@ -2227,7 +2227,7 @@ MonoBehaviour:
     name: Box
     prefab: {fileID: 6874062554217644524, guid: ed4d9e58b2092a74887f9d4e98594efa, type: 3}
     position: {x: -89.782555, y: 116.00073, z: -255.90369}
-    turn: {x: -0, y: 336, z: 0}
+    turn: {x: 0, y: 336, z: 0}
     scale: {x: 0.86185545, y: 0.86185545, z: 0.86185545}
     paint: {fileID: 0}
     solid: 1
@@ -2243,7 +2243,7 @@ MonoBehaviour:
     name: Old picture
     prefab: {fileID: 5550814089855638023, guid: 50c85669dee724743af0dd73e54da0f9, type: 3}
     position: {x: -5.999999, y: 135.40591, z: -318}
-    turn: {x: 346, y: 12, z: -0.00000021997768}
+    turn: {x: 346, y: 12, z: -0.0000002199777}
     scale: {x: 0.76277626, y: 0.76277626, z: 0.76277626}
     paint: {fileID: 0}
     solid: 1
@@ -2259,7 +2259,7 @@ MonoBehaviour:
     name: Tall mirror
     prefab: {fileID: 7060815594909312294, guid: 29df6141251af41498d9764c8fa1f00e, type: 3}
     position: {x: 33.454525, y: 116, z: -307.875}
-    turn: {x: -0, y: 292, z: 0}
+    turn: {x: 0, y: 292, z: 0}
     scale: {x: 28.060974, y: 28.060974, z: 28.060974}
     paint: {fileID: 0}
     solid: 1
@@ -2267,7 +2267,7 @@ MonoBehaviour:
     name: Crate
     prefab: {fileID: 2831897454589342235, guid: 6b103665f6621004a8be0189fa0583a7, type: 3}
     position: {x: 145.99998, y: 116.01484, z: -217}
-    turn: {x: -0, y: 3.9999995, z: -0}
+    turn: {x: -0, y: 3.999999, z: -0}
     scale: {x: 54.875534, y: 23.047724, z: 43.90043}
     paint: {fileID: 0}
     solid: 1
@@ -2275,7 +2275,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 129.1566, y: 128.9522, z: -217.06758}
-    turn: {x: -0, y: 258.90637, z: 0}
+    turn: {x: 0, y: 258.90637, z: 0}
     scale: {x: 1.35, y: 0.8, z: 0.27000034}
     paint: {fileID: 0}
     solid: 1
@@ -2283,7 +2283,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 124.02796, y: 126.81884, z: -218.0732}
-    turn: {x: 21.235277, y: 258.90634, z: -0.0000018319336}
+    turn: {x: 21.235277, y: 258.90637, z: -0.0000027479005}
     scale: {x: 1.35, y: 0.8, z: 0.6153734}
     paint: {fileID: 0}
     solid: 1
@@ -2291,7 +2291,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 116.60929, y: 122.39424, z: -219.52785}
-    turn: {x: 30.024641, y: 258.90622, z: 0.0000019721958}
+    turn: {x: 30.024641, y: 258.90622, z: 0.0000019721956}
     scale: {x: 1.35, y: 0.8, z: 0.9385013}
     paint: {fileID: 0}
     solid: 1
@@ -2299,7 +2299,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 109.04142, y: 118.05437, z: -221.01175}
-    turn: {x: 29.393589, y: 258.90628, z: -0.0000009799198}
+    turn: {x: 29.393589, y: 258.90625, z: -0.00000097992}
     scale: {x: 1.35, y: 0.8, z: 0.9554291}
     paint: {fileID: 0}
     solid: 1
@@ -2307,7 +2307,7 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 103.52716, y: 116.16923, z: -222.09296}
-    turn: {x: 19.213451, y: 258.9063, z: -0.0000009041346}
+    turn: {x: 19.213453, y: 258.9063, z: 0}
     scale: {x: 1.35, y: 0.8, z: 0.67024434}
     paint: {fileID: 0}
     solid: 1
@@ -2315,15 +2315,15 @@ MonoBehaviour:
     name: Track
     prefab: {fileID: 8182512050469848378, guid: 67174d9d996fb3145895cae98a8dc4ca, type: 3}
     position: {x: 98.750015, y: 116.310036, z: -223.02965}
-    turn: {x: -0, y: 258.90634, z: 0}
+    turn: {x: 0, y: 258.90637, z: 0}
     scale: {x: 1.35, y: 0.8, z: 0.57000005}
     paint: {fileID: 0}
     solid: 1
   - room: Attic
     name: Oval rug
     prefab: {fileID: 8172462342696755652, guid: bcaa1bf032370b24585c1d90243bc773, type: 3}
-    position: {x: 241.00067, y: 116, z: -282.9962}
-    turn: {x: -0, y: 9.999999, z: -0}
+    position: {x: 241.00067, y: 115.96, z: -282.9962}
+    turn: {x: -0, y: 9.999998, z: -0}
     scale: {x: 31.206139, y: 9.361842, z: 31.206139}
     paint: {fileID: 0}
     solid: 1
@@ -2347,7 +2347,7 @@ MonoBehaviour:
     name: Ball of wool
     prefab: {fileID: 1862571943973623856, guid: fd33c1d2a77d37e4ba57c763376b1a0f, type: 3}
     position: {x: 247, y: 118.7597, z: -262}
-    turn: {x: -0, y: 50.000004, z: -0}
+    turn: {x: -0, y: 50.000008, z: -0}
     scale: {x: 0.30259034, y: 0.30259034, z: 0.30259034}
     paint: {fileID: 2100000, guid: 865259fc1bbcf0f4380afe3223aa655b, type: 2}
     solid: 0
@@ -2427,7 +2427,7 @@ MonoBehaviour:
     name: Plank
     prefab: {fileID: 0}
     position: {x: 773.9631, y: -158.95409, z: -10}
-    turn: {x: 10.793671, y: 270, z: 0}
+    turn: {x: 10.79367, y: 270, z: 0}
     scale: {x: 5, y: 0.9, z: 16.641369}
     paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
     solid: 1
@@ -2435,7 +2435,7 @@ MonoBehaviour:
     name: Batten
     prefab: {fileID: 0}
     position: {x: 774.4735, y: -158.31725, z: -10}
-    turn: {x: 10.793671, y: 270, z: 0}
+    turn: {x: 10.79367, y: 270, z: 0}
     scale: {x: 3.8, y: 0.2, z: 0.7}
     paint: {fileID: 2100000, guid: 10aba3d358378e142b9561688f443662, type: 2}
     solid: 1
@@ -2587,7 +2587,7 @@ MonoBehaviour:
     name: Visitor
     prefab: {fileID: 8718761692380629109, guid: 15b41e49a4e94d44697d5450ccd02ac5, type: 3}
     position: {x: 788.008, y: -160.36356, z: 93.90804}
-    turn: {x: -0, y: 355, z: 0}
+    turn: {x: 0, y: 354.99997, z: 0}
     scale: {x: 0.2593013, y: 0.2593013, z: 0.2593013}
     paint: {fileID: 0}
     solid: 1
@@ -2595,7 +2595,7 @@ MonoBehaviour:
     name: Visitor
     prefab: {fileID: 1011662988030684314, guid: 529e680e6962e37419aa2393366c8c5e, type: 3}
     position: {x: 737.9152, y: -160.36346, z: 97.47992}
-    turn: {x: -0, y: 350, z: 0}
+    turn: {x: 0, y: 349.99997, z: 0}
     scale: {x: 0.30149382, y: 0.30149382, z: 0.30149382}
     paint: {fileID: 0}
     solid: 1
@@ -2611,7 +2611,7 @@ MonoBehaviour:
     name: Fruit crate
     prefab: {fileID: 1824709304364890298, guid: bff74aad27c10f14782353b1a1dfc7d7, type: 3}
     position: {x: 616.0001, y: -160.2921, z: 177.9998}
-    turn: {x: -0, y: 330, z: 0}
+    turn: {x: 0, y: 330, z: 0}
     scale: {x: 34.243732, y: 34.243732, z: 34.243732}
     paint: {fileID: 0}
     solid: 1
@@ -2755,7 +2755,7 @@ MonoBehaviour:
     name: Hay
     prefab: {fileID: 652619328955715535, guid: 3266e8955461bd44793579e3f47a4a1d, type: 3}
     position: {x: 419.84247, y: -158.1537, z: 85.14556}
-    turn: {x: -0, y: 320, z: 0}
+    turn: {x: 0, y: 320, z: 0}
     scale: {x: 15.414962, y: 15.414962, z: 15.414962}
     paint: {fileID: 0}
     solid: 1

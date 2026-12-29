@@ -105,7 +105,7 @@ MonoBehaviour:
     room: Games Room
     what: on the page of a maths book, homework on the floor
     danger: the book shuts
-    position: {x: 242.8, y: 5.6299996, z: -32.8}
+    position: {x: 255.8, y: 5.63, z: -41.8}
     turn: {x: -0, y: 0, z: 0}
     size: 0
     off: 0
@@ -820,7 +820,7 @@ MonoBehaviour:
   - room: Games Room
     name: Maths book
     prefab: {fileID: 4971130934143626424, guid: fba59f59966b3ac4f90409f2073520d9, type: 3}
-    position: {x: 249, y: 0, z: -30}
+    position: {x: 262, y: 0, z: -39}
     turn: {x: -0, y: 336, z: 0}
     scale: {x: 1, y: 1, z: 1}
     paint: {fileID: 0}
@@ -829,7 +829,7 @@ MonoBehaviour:
   - room: Games Room
     name: Pencil
     prefab: {fileID: 7499938112186421713, guid: 9f8a99ad800442148b3746ee98013bbc, type: 3}
-    position: {x: 261.98462, y: 0.6809011, z: -13.987083}
+    position: {x: 262, y: 0.68, z: -62}
     turn: {x: -0, y: 310, z: 0}
     scale: {x: 2.26824, y: 2.26824, z: 2.26824}
     paint: {fileID: 0}
@@ -838,7 +838,7 @@ MonoBehaviour:
   - room: Games Room
     name: Eraser
     prefab: {fileID: 7141180290607905809, guid: 8b5e7d03f3a4d4347994b211c31ea13a, type: 3}
-    position: {x: 231, y: 0.30829602, z: -22}
+    position: {x: 243, y: 0.31, z: -70}
     turn: {x: -0, y: 15.000001, z: -0}
     scale: {x: 1.2269424, y: 1.2269424, z: 1.2269424}
     paint: {fileID: 0}
@@ -847,7 +847,7 @@ MonoBehaviour:
   - room: Games Room
     name: Calculator
     prefab: {fileID: 8846757495189811419, guid: 69962bf2c8d382544b873bfc9516d525, type: 3}
-    position: {x: 227.94823, y: 0.019048572, z: -38.116295}
+    position: {x: 239, y: 0.02, z: -82}
     turn: {x: -0, y: 24, z: -0}
     scale: {x: 1.4454682, y: 1.4454682, z: 1.4454682}
     paint: {fileID: 0}

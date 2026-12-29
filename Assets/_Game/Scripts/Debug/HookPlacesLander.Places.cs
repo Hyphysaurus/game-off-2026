@@ -263,7 +263,7 @@ namespace ShiftJam
             Spot(p, "The star", V(79.5f, -46.5f, -99f), 70f, 2.5f);
             var goal = new GameObject("Goal").transform; goal.SetParent(p, false);
             Star(goal, "hook-tree", V(76f, -46f, -100f)); Wide(goal, 8f, false);
-            foreach (var (name, at, yaw, size) in new[] { ("Present_002", V(121f, -160f, -112f), 20f, 7.5f), ("Present_005", V(113f, -160f, -141f), -30f, 13f), ("Present_004", V(124f, -160f, -84f), 60f, 11f), ("Present_006", V(84f, -160f, -152f), 10f, 12f) })
+            foreach (var (name, at, yaw, size) in new[] { ("Present_002", V(121f, -160f, -112f), 20f, 7.5f), ("Present_005", V(113f, -160f, -141f), -30f, 13f), ("Present_004", V(151f, -160f, -96f), 60f, 11f), ("Present_006", V(84f, -160f, -152f), 10f, 12f) })
             {
                 Vector3 on = OnTop(at + Vector3.up); if (Physics.CheckBox(on + Vector3.up * 6f, V(6f, 5f, 6f), Quaternion.identity, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) { _l.Say("no room for " + name + " at " + at.ToString("F0")); continue; }
                 Model(p, name, on, V(0f, yaw, 0f), size);

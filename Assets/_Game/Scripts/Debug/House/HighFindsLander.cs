@@ -27,9 +27,9 @@ namespace ShiftJam
         /// <summary>Name, a point on its top, the way out into the room (degrees), coins up there, what else is up there.</summary>
         private static readonly Find[] Finds =
         {
-            new Find("Bedroom shelf", -121f, 41f, -45f, 90f), new Find("Bedside table", 114f, 32f, -71f, 200f),
+            new Find("Bedroom shelf", -121f, 41f, -45f, 90f), new Find("Bedside table", 96.7f, 32f, -113.4f, 290f),
             new Find("Playroom wardrobe", 654f, 113f, -265f, 315f, 6, "MouseTrap", 3, "high-wardrobe"), new Find("Playroom window sill", 480f, 43f, 15f, 180f), new Find("Playroom sofa", 665f, 44f, -118f, 270f),
-            new Find("Games room couch", 199f, 47f, -105f, 0f),
+            new Find("Games room couch", 235f, 47f, 147.8f, 180f),
             new Find("Last bookcase", 213f, 92f, -215f, 180f, 6),
             new Find("Attic trunk", 60f, 141f, -317f, 20f),
             new Find("Living room closet", 180f, -74.6f, 48f, 180f, 5, "Cobweb"), new Find("Living room lamp", 268f, -83f, -149f, 90f, 3), new Find("Armchair", 94f, -102f, -275f, 60f),

@@ -3,6 +3,17 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 11:20 — Codes, old stairs for toys only, grinding (D-0643 to D-0645), committed on `post-jam`, not pushed
+
+His "full rebuild" go-ahead, plus his notes from the 10:35 playtest. Five commits, `9cba1f2` to `1a171b0`.
+
+- **Codes in the console (D-0643):** `unlock` opens every door and gate, `relock` shuts them all, `locks` puts them back to what the save has earned, `devices` gives everything for getting around. Four buttons too. Nothing is written to the save. Checked on copies: kitchen gate, 5 toy doors, 4 house doors. The 7 road gates, the bedroom gate and the stairway car lock were not part of that check.
+- **Old stairs (D-0644):** life size has one staircase now, the great hall's. The old one is a toy way: wall across the landing, toy door in it. Couch has its room again, basement stairs got the missing railing. Maker `CourseBuilder.ToyStairs`, menu Shift Jam > House > Toy Stairs. `DropCheck` looks at the ground floor as well now (it missed that hole): 0.
+- **Garage way:** pegs over the whole board that can be climbed; the running light on a rail fades before it reaches the view (that was the teal cylinder).
+- **Grinding (D-0645):** sparks, hot streak, scrape and ring that rise with speed, wider view with speed, kick at the landing, buzz on the pad, a push when landing on a rail, Jump up to 0.16 s after the end still counts. `Player/GrindJuice`, numbers in `Resources/Grind`, off switch `Juice`. Sounds are generated (`docs/tools/grind_sounds.py`). Seen in still pictures only; sound and feel are his to judge.
+- **His notes:** five closed, the stadium's distance is a question back to him.
+- **Next on the plan page:** more open rooms, the lift, the highways. The corner map still shows the old floor plan. Slow frames (2.8 s once, 31 over 100 ms in 24 min) are not looked into.
+
 ## 29 Dec 2026, 01:37 — First hidden route and the battle stadium in the garden (D-0641, D-0642), committed on `post-jam`, not pushed
 
 His "proceed" to building both, in that order. Neither needs the lift.

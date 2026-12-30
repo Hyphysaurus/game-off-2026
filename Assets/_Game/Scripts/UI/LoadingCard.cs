@@ -39,8 +39,10 @@ namespace ShiftJam
             _card = go.AddComponent<LoadingCard>();
             _card.Build();
             _card.Show();
-            SceneManager.sceneLoaded += (s, m) => { if (_card == null) return; _card.Show(); if (m == LoadSceneMode.Single) _card.StartCoroutine(FirstLook.Run(s)); };
+            SceneManager.sceneLoaded -= Loaded; SceneManager.sceneLoaded += Loaded;
         }
+
+        private static void Loaded(Scene s, LoadSceneMode m) { if (_card == null) return; _card.Show(); if (m == LoadSceneMode.Single) _card.StartCoroutine(FirstLook.Run(s)); }
 
         private void Build()
         {

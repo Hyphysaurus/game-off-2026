@@ -54,8 +54,10 @@ namespace ShiftJam
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<RoomShadows>();
             // not "== Single": the scene the game starts with comes as neither, in the editor and in a build (D-0616: it never worked in the house)
-            SceneManager.sceneLoaded += (scene, mode) => { if (_instance != null && mode != LoadSceneMode.Additive) _instance.StartCoroutine(_instance.Learn(scene)); };
+            SceneManager.sceneLoaded -= Loaded; SceneManager.sceneLoaded += Loaded;
         }
+
+        private static void Loaded(Scene scene, LoadSceneMode mode) { if (_instance != null && mode != LoadSceneMode.Additive) _instance.StartCoroutine(_instance.Learn(scene)); }
 
         /// <summary>Which rooms (bits) hold or touch this box; the outside too when it pokes out of all of them.</summary>
         private int RoomsOf(Bounds b)

@@ -26,7 +26,7 @@ namespace ShiftJam
         [Header("The slimes (they walk about their own patch): x, z; half as big a patch")]
         public Vector2[] slimes = { new Vector2(109f, -150f), new Vector2(136f, -150f) }; public Vector3 patch = new Vector3(5f, 6f, 5f);
         [Header("The sign by the first rail")]
-        public Vector3 sign = new Vector3(112f, 3.2f, -140.2f); [TextArea] public string signWords = "Jump on to ride.\nHold a side and jump\nto hop to the next rail.";
+        public Vector3 sign = new Vector3(112f, 3.2f, -140.2f); [TextArea] public string signWords = "Jump on!\nHold a side + jump\nto hop across.";
 
         [Header("What moved to the playroom's fort")]
         public Vector3[] skittles = { new Vector3(593f, 0f, -78f), new Vector3(598f, 0f, -84f), new Vector3(603f, 0f, -90f) };

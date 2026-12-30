@@ -57,12 +57,7 @@ MonoBehaviour:
   - {x: 136, y: -150}
   patch: {x: 5, y: 6, z: 5}
   sign: {x: 112, y: 3.2, z: -140.2}
-  signWords: 'Jump on to ride.
-
-    Hold a side and jump
-
-    to hop to the next
-    rail.'
+  signWords: "Jump on!\nHold a side + jump\nto hop across."
   skittles:
   - {x: 593, y: 0, z: -78}
   - {x: 598, y: 0, z: -84}

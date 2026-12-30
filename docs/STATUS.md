@@ -3,13 +3,19 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 22:00 - D-0653 and D-0654: hallway notes, Play starts fast, gates shut on a New Game, committed on `post-jam`, not pushed
+
+- **Fast Play:** Shift Jam > Fast Play is on. In the hidden copy Play was up in 7 to 8 s, about 30 before. Three Plays in a row had the same listeners (198) and one title menu, and the whole route ran in the third without an error. In his own editor not timed yet: the game view, the loading card, room shadows and the objective steps do not run in the hidden copy. If something behaves oddly only from the second Play on, switch it off there and see whether it goes away. Changing a script still loads everything, as before.
+- **New Game over an old slot:** the bedroom door, the hallway gate and the net stood open when the slot had been in the playroom. Fixed, checked with a slot like that: the toy is stopped at the gate, the bedroom door is shut, both open once the playroom counts as visited. The log's shutter in the yard had the same fault: fixed the same way, not tried in Play.
+- **Hallway:** five paper notes (light, first rail, core, room to grow, way out). Looked at each in Play. Again: Shift Jam > House > Hallway Notes, Lay Them Again; needed after a maker that lays one of those signs anew.
+
 ## 29 Dec 2026, 21:30 - D-0652, ChatGPT's route played live, and small notes fixed, local on post-jam
 
 - The live test that D-0651 asked for ran in the hidden copy (Play Mode, fresh save, no errors logged). Passed: the hallway exit after its switch leads to the wardrobe start; the top of the climb leads to the roof; the reveal takes 7.1 s, never puts the camera inside anything, hands back to the toy and does not run twice; the string of lights opens the window at 70 %; the hole behind the safe leads to the wardrobe start; the window stays shut before the ride. The climb inside the wardrobe was not replayed there; he climbed it himself at 19:23.
 - Found by that test and by his own 19:23 play: after the ride one walked into a gutter in the window frame. Fixed with a block beside the step and teal arrows up the ruler. Following the arrows on foot now ends outside.
 - Fixed from his notes: bedroom door shut at the start, tower blocks touch, double arrows on the tunnel's boosts, wall run on the playroom's brick outer wall (20 along in Play, none without the mark), the stray grab edge on the ruler. All of it: Shift Jam > House > Notes of 29 Dec, Lay Them Again (`Debug/House/NotesDec29Lander.cs`).
 - Not checked, needs a real window or his hands: grabbing and throwing, rope climb, how the trellis looks, the claw machine's hatch, crossing the downstairs road, step texts and star messages.
-- Still there: about 38 s of freezes when Play starts (23, 11 and 3.8 s in his 19:23 play). Cause unknown.
+- The freezes at the start of Play (23, 11 and 3.8 s in his 19:23 play): see D-0654.
 - D-0649 to D-0652 are committed on `post-jam` (his "yes, commit all to post jam", 29 Dec 21:19), not pushed. The notes he has not decided on are still "new" in `.devnotes`.
 
 ## 29 Dec 2026 - D-0651, wardrobe before playroom, local on post-jam

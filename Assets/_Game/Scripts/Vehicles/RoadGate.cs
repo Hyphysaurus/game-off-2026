@@ -37,7 +37,7 @@ namespace ShiftJam
         private Vector3 _slideHome; private Quaternion _boomHome;
         private Renderer[] _slideLook;
         private float _open, _lookAt, _toldAt;
-        private bool _want, _seen;
+        private bool _want, _seen; private int _seenAt = -1;
 
         private void Start()
         {
@@ -50,7 +50,8 @@ namespace ShiftJam
         /// <summary>Why it is shut, in words, or null when nothing keeps it shut.</summary>
         private string Why()
         {
-            if (!_seen) _seen = string.IsNullOrEmpty(unseenRoom) || NetSession.Online || MapRoom.Been(unseenRoom);
+            // asked again when the save changes: New Game over an old slot starts in the scene that is already open (D-0654)
+            if (!_seen || _seenAt != SaveGame.SeenVersion) { _seenAt = SaveGame.SeenVersion; _seen = string.IsNullOrEmpty(unseenRoom) || NetSession.Online || MapRoom.Been(unseenRoom); }
             if (!(string.IsNullOrEmpty(unseenRoom) || (LockCode.Says ?? _seen))) return unseenWords;   // D-0643: a console code counts before the save
             if (inRace && RaceField.Line != null && (RaceField.Now == RaceField.Stage.Countdown || RaceField.Now == RaceField.Stage.Racing)) return raceWords;
             if (lift == null || liftNeed == LiftNeed.None) return null;

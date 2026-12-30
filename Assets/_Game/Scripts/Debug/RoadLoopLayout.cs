@@ -15,6 +15,7 @@ namespace ShiftJam
         [Tooltip("The opening's middle (z), its width and its height.")] public float archZ = -181f; public float archWide = 14f, archHigh = 13f;
         [Tooltip("The door inside it stands here (x), in the thick of the shelf, and slides up into it.")] public float archDoorX = 272f;
         [Tooltip("The room on the house map that must have been visited before it opens: the climb over the shelf comes first.")] public string archRoom = "playroom";
+        internal const string ArchWords = "Shut from here. Try the little door up on the shelf.";
 
         [Header("Road up on to the raceway")]
         [Tooltip("Its line on the floor (x, z): straight from the first point to the second, then in one bend to the third, running along the raceway there.")] public Vector2 upFrom = new Vector2(262f, -181f); public Vector2 upStraightTo = new Vector2(400f, -181f), upJoins = new Vector2(490f, -208f);

@@ -36,9 +36,11 @@ namespace ShiftJam
         private static void Boot()
         {
             IsOpen = false;
-            SceneManager.sceneLoaded += (s, m) => Spawn();
+            SceneManager.sceneLoaded -= Loaded; SceneManager.sceneLoaded += Loaded;
             Spawn();
         }
+
+        private static void Loaded(Scene s, LoadSceneMode m) => Spawn();
 
         private static void Spawn()
         {

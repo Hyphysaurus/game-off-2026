@@ -331,7 +331,7 @@ namespace ShiftJam
                 // the door in the wall: slats, up into the shelf
                 RoadGate door = Gate("Door in the wall", V(s.archDoorX, 0f, s.archZ), Quaternion.Euler(0f, 90f, 0f), V(s.archWide - 1f, 8f, 22f)); Transform slats = Child(door.transform, "Slats"); int n = 6; float each = s.archHigh / n;
                 for (int i = 0; i < n; i++) Cube("Slat", slats, V(s.archDoorX, each * (i + 0.5f), s.archZ), V(i % 2 == 0 ? 0.8f : 0.6f, each - 0.12f, s.archWide - 0.1f), i == 1 ? red : DownMats.Trim).transform.rotation = Quaternion.identity;   // sizes are the world's
-                l.Set(door, ("unseenRoom", s.archRoom), ("slide", slats), ("slideBy", Vector3.up * (s.archHigh - 0.3f)), ("seconds", 1.4f), ("blocks", slats.GetComponentsInChildren<Collider>().Cast<Object>().ToArray()));
+                l.Set(door, ("unseenRoom", s.archRoom), ("unseenWords", RoadLoopLayout.ArchWords), ("slide", slats), ("slideBy", Vector3.up * (s.archHigh - 0.3f)), ("seconds", 1.4f), ("blocks", slats.GetComponentsInChildren<Collider>().Cast<Object>().ToArray()));
 
                 up.At(s.upBarrierX - s.upFrom.x, out Vector3 p, out Quaternion q); RoadGate foot = Gate("Barrier to the raceway", p, Quaternion.Euler(0f, q.eulerAngles.y, 0f), V(wide + 4f, 6f, 16f)); var (arm, block) = Boom(foot.transform, wide);
                 l.Set(foot, ("inRace", true), ("slide", up.Strip.transform), ("slideBy", Vector3.down * (RwWall + 0.6f)), ("boom", arm), ("blocks", new Object[] { block, up.Strip.GetComponent<Collider>() }));

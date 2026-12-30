@@ -4,14 +4,14 @@ using UnityEngine;
 namespace ShiftJam
 {
     /// <summary>
-    /// The toy's way into the claw machine's glass case and out again (D-0421). In: hop into the bucket on the machine's roof
-    /// (this object's trigger) and you drop into the case. Out: E at the chute's hole (ClawCaseExit) and you slide out of the
+    /// The toy's way into the claw machine's glass case and out again (D-0421). Use the sliding service hatch on the roof
+    /// to drop into the case. Out: E at the chute's hole (ClawCaseExit) and you slide out of the
     /// machine's flap. Toy only; nothing happens while a claw round runs. A drop either way is never a fall that resets you.
     /// The case's checkpoint is never set, so a reset from inside goes back to where you were before. Made by
     /// Shift Jam > Mini Games > Land Claw Star (D-0421).
     /// </summary>
     [RequireComponent(typeof(Collider))]
-    public sealed class ClawCaseDoor : MonoBehaviour, ISizeGated
+    public sealed class ClawCaseDoor : MonoBehaviour, ISizeGated, IInteractable
     {
         private const string ToldKey = "claw-case:told";
 
@@ -19,10 +19,15 @@ namespace ShiftJam
         [SerializeField, Tooltip("Where the toy drops into the case: position and facing.")] private Transform inside;
         [SerializeField, Tooltip("Where the toy comes out, in front of the flap: position and facing.")] private Transform outside;
         [SerializeField, Min(0.1f)] private float cooldown = 1f;
+        [SerializeField] private Transform leftPanel, rightPanel;
+        [SerializeField, Min(0.1f)] private float slideSeconds = 0.24f;
+        [SerializeField, Min(0f)] private float travel = 1.55f;
 
         private ClawGameSettings _s;
         private AudioSource _voice;
-        private Interactor _leaving;
+        private Interactor _leaving, _entering;
+        private Vector3 _leftClosed, _rightClosed;
+        private float _slide;
         private float _readyAt;
 
         public bool AnySize => false;
@@ -32,18 +37,44 @@ namespace ShiftJam
         {
             _s = ClawGameSettings.Load();
             GetComponent<Collider>().isTrigger = true;
+            if (leftPanel != null) _leftClosed = leftPanel.localPosition;
+            if (rightPanel != null) _rightClosed = rightPanel.localPosition;
         }
 
         private static bool IsToy(Shifter s) => s != null && !s.Shifting && s.Size == ShiftSize.Toy;
 
-        private void OnTriggerEnter(Collider other) => TryIn(other);
-        private void OnTriggerStay(Collider other) => TryIn(other);
-
-        private void TryIn(Collider other)
+        private bool CanEnter(Interactor who)
         {
-            if (Time.time < _readyAt || game == null || game.Occupied) return;
-            Shifter shifter = other.GetComponentInParent<Shifter>();
-            if (!IsToy(shifter)) return;
+            if (who == null || !IsToy(who.Shifter) || game == null || game.Occupied ||
+                inside == null || Time.time < _readyAt || _leaving != null) return false;
+            Vector3 delta = who.transform.position - transform.position;
+            return Mathf.Abs(delta.y) < 1.5f && delta.x * delta.x + delta.z * delta.z <= 2.6f * 2.6f;
+        }
+
+        public string PromptFor(Interactor who) =>
+            _entering == null && CanEnter(who) ? "Drop into the claw machine" : "";
+
+        public void Interact(Interactor who)
+        {
+            if (_entering == null && CanEnter(who)) _entering = who;
+        }
+
+        private void Slide()
+        {
+            // Recheck at the end of the animation. A size shift or a new round cancels entry.
+            if (!CanEnter(_entering)) _entering = null;
+            _slide = Mathf.MoveTowards(_slide, _entering != null ? 1f : 0f, Time.deltaTime / Mathf.Max(0.1f, slideSeconds));
+            Vector3 shift = Vector3.right * (travel * Mathf.SmoothStep(0f, 1f, _slide));
+            if (leftPanel != null) leftPanel.localPosition = _leftClosed - shift;
+            if (rightPanel != null) rightPanel.localPosition = _rightClosed + shift;
+            if (_entering == null || _slide < 1f) return;
+            var who = _entering;
+            _entering = null;
+            Enter(who.Shifter);
+        }
+
+        private void Enter(Shifter shifter)
+        {
             if (!Move(shifter, inside)) return;
             game.ToyCameIn();
             Play(_s.toyIn);
@@ -64,6 +95,7 @@ namespace ShiftJam
 
         private void Update()
         {
+            if (_entering != null || _slide > 0f) Slide();
             if (_leaving == null) return;
             Interactor who = _leaving;
             _leaving = null;

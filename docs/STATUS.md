@@ -3,6 +3,38 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 21:30 - D-0652, ChatGPT's route played live, and small notes fixed, local on post-jam
+
+- The live test that D-0651 asked for ran in the hidden copy (Play Mode, fresh save, no errors logged). Passed: the hallway exit after its switch leads to the wardrobe start; the top of the climb leads to the roof; the reveal takes 7.1 s, never puts the camera inside anything, hands back to the toy and does not run twice; the string of lights opens the window at 70 %; the hole behind the safe leads to the wardrobe start; the window stays shut before the ride. The climb inside the wardrobe was not replayed there; he climbed it himself at 19:23.
+- Found by that test and by his own 19:23 play: after the ride one walked into a gutter in the window frame. Fixed with a block beside the step and teal arrows up the ruler. Following the arrows on foot now ends outside.
+- Fixed from his notes: bedroom door shut at the start, tower blocks touch, double arrows on the tunnel's boosts, wall run on the playroom's brick outer wall (20 along in Play, none without the mark), the stray grab edge on the ruler. All of it: Shift Jam > House > Notes of 29 Dec, Lay Them Again (`Debug/House/NotesDec29Lander.cs`).
+- Not checked, needs a real window or his hands: grabbing and throwing, rope climb, how the trellis looks, the claw machine's hatch, crossing the downstairs road, step texts and star messages.
+- Still there: about 38 s of freezes when Play starts (23, 11 and 3.8 s in his 19:23 play). Cause unknown.
+- D-0649 to D-0652 are committed on `post-jam` (his "yes, commit all to post jam", 29 Dec 21:19), not pushed. The notes he has not decided on are still "new" in `.devnotes`.
+
+## 29 Dec 2026 - D-0651, wardrobe before playroom, local on post-jam
+
+- From the tall shelf in the flat hallway, use the toy door. Expect the first scarf inside the wardrobe. Climb through the hangers to the lit opening. The first playroom reveal sweeps out from the roof and returns to the toy beside the arrows. Ride the string from the start past 70% to open the window to the garden.
+- The fort, safe and desk are optional. A slot already on the playroom floor can reach the wardrobe from behind the safe. The step marker selects that entrance in the playroom. Slots that saw the playroom keep that flag and skip the reveal.
+- Both assemblies compiled. Checked the serialized portals, hook receivers, objective paths, simulated prior progress, roof checkpoint, window lock and 501 camera positions. No intersections with the checked scene box colliders. Prefab geometry, movement and camera handoff still need Play Mode. Shift Jam > House > Check The Scene now reports all three wardrobe portals. Batch licensing was unavailable.
+
+## 29 Dec 2026 - D-0650, upper hallway and prize hatch, local on post-jam
+
+- Greybox > Environment > Zones > R2_FlatzoneHallway > Upper hallway (D-0650). Between x -20 and 66 the room is now 24 high and 24 wide. The front wall, toy lane at z -150, entrances, trapdoor, book stairs, ropes and low rail stay in place. The rope rack supports the original ropes at y 14. The camera uses Data/House/HallwayView for this zone only.
+- From the entrance, hold Up at the gold lattice (x -16), climb to the top and jump right to the first shelf. The first three brass rings pass over the books. The cork board behind the last book (x 13.1) leads to the higher shelf. Jump right from the board and try the other three rings over the rope rack. The upper swings use the existing hook and its ownership rules. Try the old route on a save without it.
+- TrellisPose alternates planted hands, pairs a moving foot with the opposite hand, limits reach prediction and transfers weight toward the support. The base clip and grip lift are softer. Also try the wardrobe holes, reverse direction and cross onto the underside of the roof.
+- The bucket instance under Claw Star (D-0421) is disabled. Its old trigger now serves a red sliding hatch at (-98.55, 85.03, 105.24). At toy size press Interact near the seam. Moving away, shifting or starting a round cancels the slide. The drop, hunt, exit chute, cooldown and first-time message use the original game flow.
+- Checked without Unity Play Mode. Both assemblies compiled. Checked changed scene records, ring reach and nominal 16:9 framing, both jump arcs, trellis step timing and hatch state transitions. Last batch launch could not connect to Unity licensing. Check actual body contact, view occlusion, hook chaining, landing on the grind rail and hatch art in Play Mode. Original playtest notes left open.
+
+## 29 Dec 2026 - D-0649, local changes on post-jam, pending playtest
+
+- The 16:16 Greybox session recorded 26 notes and 1,139 warnings. The editor log points to 559 pairs of velocity writes in SpringHold.Drive. Carryable used to freeze the body immediately after the spring took it. The spring now retains a dynamic body and the caller handles cleanup after a slip. Direct aim wins before the wider grab assist. The guide yields to the grabbed prop.
+- The first three recorded hitches were 34.77, 15.85 and 4.82 seconds. The third had a 768 MB allocation sample. Cause still unknown. HitchCatcher now looks for additional render, script, job, loading and physics markers.
+- Disabled the old sprint sign at x 56. On-foot controller ignores only the side guards on the downstairs StairwayRun Floor_ straights. Verify crossing at (195, -156, -104), then drive the same section. Preserve car containment.
+- Grind shoes are automatic sole plates during a ride. Check alignment and the transition back to spring coils. While swinging, hold Sprint to shorten and Crouch to extend to the original safe limit. Check the wall swing, moving anchors, side view, jump release and a short ceiling catch.
+- Compile passed for both C# assemblies. Isolated checks used simulated inputs and body state. Unity batch licensing failed before SceneCheck. Verify grabbing the safe, dropping, regrabbing, throwing, switching size, a forced slip, flashlight and first-person grab. Check the warning counts on a fresh run.
+- Next work includes the roof entrance (ClawCaseDoor uses the bucket), trellis motion, hallway expansion and grapple anchors. The current hallway is 20 wide and 14 high below the ceiling. FlatZone_Hall spans x -23 to 81, with a camera ceiling of 16. Preserve toy entrances, the trapdoor event and the existing rail. No dev notes closed.
+
 ## 29 Dec 2026, 15:35 — Every move works side-on (D-0648), committed on `post-jam`, not pushed
 
 His "we want ALL of those in 2D as well". Nothing new in the level; the block on Flat Zones is gone from every move that had it.
@@ -354,7 +386,7 @@ His words after playing D-0631: "side flip and rolling animations can be polishe
 
 ## 26 Dec: BotW-style cel look on characters (every skinned (animated) body; rooms untouched)
 
-- In `Assets/_Game/BotwLook` (URP port of atsaturn's MIT shader). Swapped in at run time; no prefab or material changed. NOT committed.
+- In `Assets/_Game/BotwLook` (URP port of atsaturn's MIT shader). Swapped in at run time; no prefab or material changed. Committed 29 Dec with everything else.
 - Off switch and tuning: `Assets/_Game/BotwLook/Resources/BotwLook/BotwLookSettings.asset` (On, Rim, shadow colour). Rim is off on web.
 - Checked: compiles and renders on one character in a headless editor shot. Not run in play mode or in a build.
 

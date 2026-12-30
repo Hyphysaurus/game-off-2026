@@ -55,7 +55,7 @@ MonoBehaviour:
   view: {x: -113, y: -65}
   viewHigh: 100
   viewRoom: playroom
-  viewWords: You can see through. It opens once you have been in the playroom.
+  viewWords: Shut. It opens once you have been in the playroom.
   chandelier: {x: 208, y: 92, z: -30}
   chandelierScale: 42
   groups:

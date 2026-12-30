@@ -41,11 +41,10 @@ namespace ShiftJam
                 case "wardrobe":
                     switch (index)
                     {
-                        case 0: IconBookStairs(mesh, mark); break;
+                        case 0: case 3: IconDoor(mesh, mark, Rose, WoodSide); break;
                         case 1: IconShelf(mesh, mark); break;
-                        case 2: IconPillow(mesh, mark, 0f, 0f, 0.48f, 0.45f, 0.815f, 1f); break;
-                        case 3: IconFlashlight(mesh, mark); break;
-                        case 4: IconCore(mesh, mark, 0.647f); break;
+                        case 2: IconCrate(mesh, mark); break;
+                        case 4: IconPortal(mesh, mark, HallPaper, HallShade); break;
                     }
                     break;
                 case "window-sill":

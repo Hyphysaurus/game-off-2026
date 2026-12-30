@@ -43,8 +43,8 @@ namespace ShiftJam
         {
             new ChartZone { id = "bedroom", title = Bedroom, room = Bedroom, order = 0, fromStart = true },
             new ChartZone { id = "hallway", title = Hallway, room = Hallway, order = 1 },
-            new ChartZone { id = "playroom", title = Playroom, room = Playroom, order = 2 },
-            new ChartZone { id = "wardrobe", title = Wardrobe, room = Wardrobe, order = 3 },
+            new ChartZone { id = "playroom", title = Playroom, room = Playroom, order = 3 },
+            new ChartZone { id = "wardrobe", title = Wardrobe, room = Wardrobe, order = 2 },
             new ChartZone { id = "window", title = Window, room = Window, order = 4 },
             new ChartZone { id = "downstairs", title = Downstairs, room = Downstairs, order = 5 },
             new ChartZone { id = "raceway", title = Raceway, room = Raceway, order = 6, scene = ObjectiveSet.Raceway, wholeScene = true },
@@ -57,8 +57,7 @@ namespace ShiftJam
             switch (stepId)
             {
                 case "wake-box": case "little-door": case "through-door": return Bedroom;
-                case "tall-end": return Hallway;
-                case "core-a": case "safe": case "core-b": case "wardrobe": return Playroom;
+                case "tall-end": case "wardrobe": return Hallway;
                 case "core-c": return Wardrobe;
                 case "sill": return Window;
                 default: return "";

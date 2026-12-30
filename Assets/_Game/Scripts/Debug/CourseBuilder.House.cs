@@ -432,13 +432,13 @@ namespace ShiftJam
             var course = GameObject.Find("Room/Course");
             var r3 = course != null ? course.transform.Find("R3_SkirtingRun") : null;
             var r4 = course != null ? course.transform.Find("R4_Playroom") : null;
-            var entry = r4 != null ? r4.Find("Entry") : null;
-            if (r3 == null || r4 == null || entry == null) { Debug.LogError("D-0090: no R3 / R4 / R4 Entry in " + ScenePath); EditorApplication.Exit(1); return; }
+            var start = course != null ? course.transform.Find("R5_Wardrobe/Start") : null;
+            if (r3 == null || r4 == null || start == null) { Debug.LogError("D-0090: no R3 / R4 / wardrobe start in " + ScenePath); EditorApplication.Exit(1); return; }
             Material dark = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/Greybox_Dark.mat");
             Material glowMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/DoorGlow.mat");
             foreach (Transform t in r3.Cast<Transform>().ToArray()) Object.DestroyImmediate(t.gameObject);
             Transform r3Start = BuildHallway(r3, dark, glowMat);
-            WireLane(r3, r3Start, r4, entry);
+            WireLane(r3, r3Start, start);
             var stand = GameObject.Find("Room/Bedroom/PistolStand"); if (stand != null) { Object.DestroyImmediate(stand); Log.AppendLine("R2: the bedroom pistol stand taken out"); }
             var coreB = r4.Find("CoreB_Shrink"); if (coreB != null) { ReachColumn(coreB.gameObject, 28f); Log.AppendLine("R4: core B has its reach column (28 up)"); }   // D-0093
             var taken = PlayroomDoors(r4);

@@ -172,6 +172,7 @@ namespace ShiftJam
             Line(sb, Kb("Dodge"), "Dodge roll", Pad("Dodge"));
             Line(sb, Kb("Block"), "Block (hold)", Pad("Block"));
             Line(sb, Kb("Block") + " in the air", "Grappling hook, when it is in your slot: onto a ledge, or a swing from a wall", Pad("Block"));   // D-0572
+            Line(sb, Kb("Sprint") + " / " + Kb("Crouch"), "While swinging, hold to climb / descend", Pad("Sprint") + " / " + Pad("Crouch"));
             Line(sb, Kb("Holster"), "Put down what you hold; holster or draw the weapon", Pad("Holster"));
             Line(sb, "V", "First person on / off");
             if (!NetSession.InParty) Line(sb, "I", "The toy box: gear, weapons, map, stars", "View");   // D-0576

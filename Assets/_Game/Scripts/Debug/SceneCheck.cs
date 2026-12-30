@@ -35,6 +35,7 @@ namespace ShiftJam
 
             var report = new StringBuilder();
             Objectives(scene, set, report);
+            WardrobeRoute(scene, report);
             Counts(scene, set, report);
             Links(scene, report);
 
@@ -85,6 +86,46 @@ namespace ShiftJam
 
             report.AppendLine($"OBJECTIVE PATHS: {checkedPaths} checked, {missing.Count} missing");
             foreach (string line in missing.OrderBy(x => x, StringComparer.Ordinal)) report.AppendLine("  " + line);
+        }
+
+        // A valid target path alone cannot detect a portal skipping the whole climb.
+        private static void WardrobeRoute(Scene scene, StringBuilder report)
+        {
+            const string rooms = "Environment/Zones/", playroom = rooms + "R3_Playroom/";
+            const string start = playroom + "Playroom Wardrobe/Start", roof = "House Wardrobe Climb/6 The string of lights/";
+            var reveal = ShiftJam.Objectives.Resolve(scene, playroom + "Reveal")?.GetComponent<RoomReveal>();
+
+            void Check(string from, string to, string step, bool showsRoom)
+            {
+                var door = ShiftJam.Objectives.Resolve(scene, from)?.GetComponent<Portal>();
+                var landing = ShiftJam.Objectives.Resolve(scene, to);
+                bool valid = door != null && door.isActiveAndEnabled && !door.AnySize && door.RequiredSize == ShiftSize.Toy &&
+                    landing != null && landing.gameObject.activeInHierarchy && reveal != null && reveal.isActiveAndEnabled;
+                int reveals = 0, hooks = 0;
+                if (valid)
+                {
+                    using var so = new SerializedObject(door);
+                    valid = so.FindProperty("target").objectReferenceValue == landing;
+                    var calls = so.FindProperty("onUsed.m_PersistentCalls.m_Calls");
+                    for (int i = 0; i < calls.arraySize; i++)
+                    {
+                        var call = calls.GetArrayElementAtIndex(i);
+                        if (call.FindPropertyRelative("m_CallState").intValue == 0) continue;
+                        var receiver = call.FindPropertyRelative("m_Target").objectReferenceValue;
+                        string method = call.FindPropertyRelative("m_MethodName").stringValue;
+                        if (receiver == reveal && method == nameof(RoomReveal.Play)) reveals++;
+                        if (receiver is ObjectiveHook h && h.isActiveAndEnabled && h.What == ObjectiveHook.Kind.Step &&
+                            h.Id == step && method == nameof(ObjectiveHook.Fire)) hooks++;
+                    }
+                }
+                valid &= hooks == 1 && reveals == (showsRoom ? 1 : 0);
+                report.AppendLine($"  {(valid ? "OK" : "FAILED")} {from} -> {to} ({step} hooks {hooks}, reveals {reveals})");
+            }
+
+            report.AppendLine("WARDROBE ROUTE");
+            Check(rooms + "R2_FlatzoneHallway/ExitPortal", start, "wardrobe", false);
+            Check(playroom + "WardrobeHole", start, "wardrobe", false);
+            Check(roof + "Out on top", roof + "Way out", "core-c", true);
         }
 
         private static void Counts(Scene scene, ObjectiveSet set, StringBuilder report)

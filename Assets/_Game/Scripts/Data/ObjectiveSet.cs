@@ -86,7 +86,7 @@ namespace ShiftJam
         [Tooltip("Where it happens (a path in its scene): Objectives.CurrentTarget. Empty = the first object of the first rule.")]
         public string target = "";
         [Tooltip("Any one of these finishes it.")] public ObjectiveRule[] doneWhen = new ObjectiveRule[0];
-        [Tooltip("The zone it happens in (a Zones row's Room word): its row on the Sticker Chart (D-0224). Empty = the default for its id (wake-box, little-door, through-door: Bedroom; tall-end: Hallway; core-a, safe, core-b, wardrobe: Playroom; core-c: Wardrobe; sill: Window).")]
+        [Tooltip("The zone it happens in (a Zones row's Room word): its row on the Sticker Chart (D-0224). Empty = the default for its id (wake-box, little-door, through-door: Bedroom; tall-end, wardrobe: Hallway; core-c: Wardrobe; sill: Window).")]
         public string room = "";
         [Tooltip("D-0570: what the toy says to itself when this step stalls (a thought, not an order: D-0253), in place of the nudge's tip. Empty = the tip. PLACEHOLDER words, his to rewrite.")]
         public string thought = "";
@@ -266,9 +266,8 @@ namespace ShiftJam
 
         private static ObjectiveRule Rule(ObjectiveEvent when, params string[] objects) => Rule(when, House, 1, objects);
 
-        /// <summary>The route as built on 25 Nov (every object checked by name in Greybox): the defaults the maker writes.
-        /// D-0241: the box core's words, and two new steps after it (the dart gun under the bed, the monsters knocked out:
-        /// the bedroom gate), placed by Land Bedroom Gate.</summary>
+        /// <summary>Default route for Greybox. The wardrobe climb precedes the playroom.
+        /// Keep the step ids stable so previously reached checkpoints still count.</summary>
         public static ObjectiveStep[] DefaultSteps() => new[]
         {
             new ObjectiveStep { id = "wake-box", text = "Turn the light onto the core",
@@ -283,18 +282,16 @@ namespace ShiftJam
                 doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R1_Bedroom/Goal"), Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R2_FlatzoneHallway/CP_start") } },
             new ObjectiveStep { id = "tall-end", text = "Follow the hallway to its tall end",
                 doneWhen = new[] { Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R2_FlatzoneHallway/CP_tall") } },
-            new ObjectiveStep { id = "core-a", text = "Grow: the core in the army fort",
-                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Environment/Zones/R3_Playroom/CoreA_Grow") } },
-            new ObjectiveStep { id = "safe", text = "Lift the safe off the wardrobe hole",
-                doneWhen = new[] { Rule(ObjectiveEvent.PickedUp, "Environment/Zones/R3_Playroom/Safe") } },
-            new ObjectiveStep { id = "core-b", text = "Shrink: the core on the desk",
-                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Environment/Zones/R3_Playroom/CoreB_Shrink") } },
-            new ObjectiveStep { id = "wardrobe", text = "Go into the hole under the wardrobe", target = "Environment/Zones/R3_Playroom/WardrobeHole",
-                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R3_Playroom/WardrobeHole"), Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/CP_start") } },
-            new ObjectiveStep { id = "core-c", text = "Grow: the core at the top", target = "Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow",
-                doneWhen = new[] { Rule(ObjectiveEvent.CoreUsed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow"), Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/TopPortal") } },
-            new ObjectiveStep { id = "sill", text = "Get onto the window sill",
-                doneWhen = new[] { Rule(ObjectiveEvent.GoalReached, "Environment/Zones/R3_Playroom/PlayroomWindow/Goal") } },
+            new ObjectiveStep { id = "wardrobe", text = "Enter the wardrobe at toy size", target = "Environment/Zones/R2_FlatzoneHallway/ExitPortal",
+                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "Environment/Zones/R2_FlatzoneHallway/ExitPortal", "Environment/Zones/R3_Playroom/WardrobeHole"),
+                    Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R3_Playroom/Playroom Wardrobe/CP_start") } },
+            new ObjectiveStep { id = "core-c", text = "Climb up through the wardrobe", target = "House Wardrobe Climb/6 The string of lights/Out on top",
+                doneWhen = new[] { Rule(ObjectiveEvent.PortalUsed, "House Wardrobe Climb/6 The string of lights/Out on top"),
+                    Rule(ObjectiveEvent.CheckpointClaimed, "House Wardrobe Climb/6 The string of lights/Checkpoint") } },
+            new ObjectiveStep { id = "sill", text = "Ride the lights to the window, then out", target = "Environment/Zones/R3_Playroom/PlayroomWindow/Window",
+                doneWhen = new[] { Rule(ObjectiveEvent.CheckpointClaimed, "Environment/Zones/R0_Outside/Garden Gameplay/CP_landing"), Rule(ObjectiveEvent.ZoneEntered, "garden") } },
+            new ObjectiveStep { id = "window-home", text = "Climb back up to the bedroom window", room = "Garden", target = "Environment/Zones/R0_Outside/Garden Gameplay/Window Goal",
+                doneWhen = new[] { Rule(ObjectiveEvent.GoalReached, "Environment/Zones/R0_Outside/Garden Gameplay/Window Goal") } },
         };
 
         /// <summary>The ten gold stars (every trigger checked against the game as it stands, 25 Nov; NOTES.md has the

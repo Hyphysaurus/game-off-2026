@@ -108,7 +108,7 @@ namespace ShiftJam
                     new("Charge core", 162f, -145f, 5f, 5f, 4f),
                     new("Pencil bridge", 189f, -150f, 34f, 7f, 1f),
                     new("Tall shelf", 272f, -168f, 18f, 56f, 40f)
-                }, new[] { LivingRoom, Playroom, StairwayTunnel }, InHallway),
+                }, new[] { LivingRoom, Wardrobe, Playroom, StairwayTunnel }, InHallway),
 
             new(Playroom, "Playroom", Upstairs, Greybox, Footprint(285f, -302.5f, 675f, YardHouseEdge),
                 UpperFloor, UpperFloor - GroundAllowance, UpperCeiling,
@@ -121,16 +121,18 @@ namespace ShiftJam
                     new("Wardrobe", 650f, -265f, 44f, 58f, 36f)
                 }, new[] { Hallway, Wardrobe, Window, Raceway, ColourCorner }),
 
-            new(Wardrobe, "Wardrobe", Upstairs, Greybox, Footprint(382.5f, -760f, 577.5f, -640f),
+            // The wardrobe was moved next to the house. Use the world bounds of the climb,
+            // including the entry and last landing, rather than the old prefab's local space.
+            new(Wardrobe, "Wardrobe", Upstairs, Greybox, Footprint(279.5f, -489.2f, 475.5f, -368.2f),
                 UpperFloor, UpperFloor - GroundAllowance, 170f,
                 new Landmark[]
                 {
-                    new("Book stairs", 438f, -706f, 91f, 11f, 27f),
-                    new("Lower shelf", 480f, -670f, 195f, 60f, 22f),
-                    new("Bounce pillow", 547.5f, -679f, 25f, 16f, 27f),
-                    new("Flashlight", 460f, -656.8f, 12f, 5f, 30f),
-                    new("Light-woken core", 560f, -656.8f, 7f, 7f, 34f)
-                }, new[] { Playroom }),
+                    new("First scarf", 318f, -429.35f, 8f, 4f, 40f),
+                    new("Shoe boxes", 379f, -414f, 75f, 17f, 12f),
+                    new("Hat boxes", 452f, -439f, 24f, 20f, 25f),
+                    new("Second scarf", 331.3f, -450f, 6f, 8f, 24f),
+                    new("Roof exit", 432f, -370.5f, 9f, 4f, 12f)
+                }, new[] { Hallway, Playroom }),
 
             // This small R6 route wins only in the sill/lower-pane band, not on the playroom floor directly below.
             new(Window, "Window Sill", Upstairs, Greybox, Footprint(458f, 9.5f, 502f, 27.2f),
@@ -250,7 +252,8 @@ namespace ShiftJam
         private static bool InHallway(Vector3 point)
         {
             if (point.x >= HallShaftStart) return point.y >= UpperFloor - GroundAllowance;
-            if (point.z < -160f || point.y > HallLowCeiling) return false;
+            bool highRoute = InRange(point.x, -20f, 66f);
+            if (point.z < (highRoute ? -164f : -160f) || point.y > (highRoute ? 24f : HallLowCeiling)) return false;
             return point.y >= UpperFloor - GroundAllowance || InRange(point.x, SprintGapWest, SprintGapEast) ||
                 InRange(point.x, BridgeGapWest, BridgeGapEast);
         }

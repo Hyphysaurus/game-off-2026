@@ -42,6 +42,9 @@ namespace ShiftJam
                 TitleMenu.IsOpen || PauseMenu.IsOpen || KeyHelp.IsOpen || StickerChart.IsOpen || DebugConsole.IsOpen ||
                 Time.timeScale <= 0f || (GameMode.Current != GameMode.Mode.Play && GameMode.Current != GameMode.Mode.FirstPerson))
             { Hide(); return; }
+            var grab = _interactor.Grab;
+            if (GameMode.Current == GameMode.Mode.Play && grab != null && (grab.Holding || grab.TargetTransform != null))
+            { Hide(); _scanAt = 0f; return; }
             if (_camera == null) _camera = PlayerSlot.ViewFor(this);
             if (_camera == null || !_camera.isActiveAndEnabled) { Hide(); return; }
             if (_canvas != null && _pixel != PixelKit.On) { Destroy(_canvas.gameObject); _canvas = null; _caption = null; }   // the look was switched: built again

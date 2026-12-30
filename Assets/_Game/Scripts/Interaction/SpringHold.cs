@@ -86,7 +86,7 @@ namespace ShiftJam
         public bool Drive(Vector3 centre, Quaternion heading, float scale, Tuning t, float dt)
         {
             var rb = Held;
-            if (rb == null) return false;
+            if (rb == null || rb.isKinematic) return false;
             Quaternion targetRot = heading * Turn;
             Vector3 targetPos = centre - targetRot * _centreLocal;
 
@@ -102,7 +102,8 @@ namespace ShiftJam
 
             // Stuck behind something for a moment: it slips from the hands.
             _strain = gap.magnitude > t.breakDistance * scale ? _strain + dt : 0f;
-            if (_strain > 0.25f) { Release(); return false; }
+            // The caller releases once so it can restore temporary bodies and mesh colliders.
+            if (_strain > 0.25f) return false;
             return true;
         }
 
@@ -117,14 +118,15 @@ namespace ShiftJam
         public void Spin(float degrees) => Turn = Quaternion.Euler(0f, degrees, 0f) * Turn;
 
         /// <summary>The box around a body's solid colliders (triggers left out).</summary>
-        public static Bounds BoundsOf(Rigidbody rb)
+        public static Bounds BoundsOf(Rigidbody rb) => BoundsOf(rb, rb.GetComponentsInChildren<Collider>());
+
+        public static Bounds BoundsOf(Rigidbody rb, Collider[] cols)
         {
-            var cols = rb.GetComponentsInChildren<Collider>();
             Bounds b = new Bounds(rb.position, Vector3.zero);
             bool any = false;
             foreach (var c in cols)
             {
-                if (c.isTrigger || c.attachedRigidbody != rb) continue;
+                if (c == null || !c.enabled || !c.gameObject.activeInHierarchy || c.isTrigger || c.attachedRigidbody != rb) continue;
                 if (!any) { b = c.bounds; any = true; } else b.Encapsulate(c.bounds);
             }
             return b;

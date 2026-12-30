@@ -45,7 +45,8 @@ namespace ShiftJam
         private PlayerInput _input; private Shifter _shifter; private Interactor _interactor; private Carrier _carrier;
         private CharacterController _capsule; private ShoulderCamera _camera; private Transform _view;
         private readonly SpringHold _hold = new SpringHold();
-        private readonly RaycastHit[] _hits = new RaycastHit[24];
+        private RaycastHit[] _hits = new RaycastHit[24];
+        private readonly System.Collections.Generic.List<Collider> _solids = new System.Collections.Generic.List<Collider>();
         private GrabSettle.Original _was;
         private Carryable _heldCarry;
         private GameObject _target;
@@ -120,7 +121,8 @@ namespace ShiftJam
             if (!Listening) return false;
             if (Holding) { StartSetDown(); return true; }
             if (_target == null) return false;
-            Grab(_target);
+            // Never substitute a different prop for the one that was outlined when E was pressed.
+            if (FindView() && Aim(out _) == _target) Grab(_target);
             return true;
         }
 
@@ -185,7 +187,7 @@ namespace ShiftJam
         private Vector3 CarrySpot()
         {
             float s = Scale;
-            Bounds b = SpringHold.BoundsOf(_hold.Held);
+            Bounds b = SpringHold.BoundsOf(_hold.Held, _heldColliders);
             Vector3 fwd = Heading * Vector3.forward;
             float y = Mathf.Max(carryHeight * s, b.extents.y + 0.05f * s);
             return transform.position + Vector3.up * y + fwd * (Radius + carryGap * s + HalfDepth(b, fwd));
@@ -199,7 +201,7 @@ namespace ShiftJam
         {
             float s = Scale;
             var rb = _hold.Held;
-            b = SpringHold.BoundsOf(rb);
+            b = SpringHold.BoundsOf(rb, _heldColliders);
             Vector3 fwd = Heading * Vector3.forward;
             Vector3 spot = transform.position + fwd * (Radius + _gap * s + HalfDepth(b, fwd));
             float top = Mathf.Max(b.max.y, transform.position.y + chestHeight * s) + 0.05f * s;
@@ -247,15 +249,43 @@ namespace ShiftJam
             float s = Scale;
             Vector3 chest = transform.position + Vector3.up * (chestHeight * s);
             float far = Vector3.Distance(_view.position, chest) + reach * s;
-            int n = Physics.SphereCastNonAlloc(_view.position, 0.12f * s, _view.forward, _hits, far, Layers.Seen(~0), QueryTriggerInteraction.Ignore);
-            float nearest = float.MaxValue; RaycastHit best = default; bool found = false;
+            // A direct sight line wins over a neighbouring prop grazing the assist sphere.
+            if (FirstHit(0f, far, out var direct))
+            {
+                var exact = InReach(direct, chest, s, out why);
+                if (exact != null || why != null || direct.collider.GetComponentInParent<IInteractable>() != null)
+                    return exact;
+            }
+            if (!FirstHit(0.12f * s, far, out var assisted)) return null;
+            return InReach(assisted, chest, s, out why);
+        }
+
+        private bool FirstHit(float radius, float far, out RaycastHit best)
+        {
+            int n;
+            while (true)
+            {
+                n = radius == 0f
+                    ? Physics.RaycastNonAlloc(_view.position, _view.forward, _hits, far, Layers.Seen(~0), QueryTriggerInteraction.Ignore)
+                    : Physics.SphereCastNonAlloc(_view.position, radius, _view.forward, _hits, far, Layers.Seen(~0), QueryTriggerInteraction.Ignore);
+                if (n < _hits.Length || _hits.Length >= 384) break;
+                System.Array.Resize(ref _hits, _hits.Length * 2);
+            }
+            best = default;
+            if (n == _hits.Length) return false;
+            float nearest = float.MaxValue; bool found = false;
             for (int i = 0; i < n; i++)
             {
                 var h = _hits[i];
                 if (h.distance <= 0f || h.transform.IsChildOf(transform)) continue;   // started inside it, or ourselves
                 if (h.distance < nearest) { nearest = h.distance; best = h; found = true; }
             }
-            if (!found) return null;
+            return found;
+        }
+
+        private GameObject InReach(RaycastHit best, Vector3 chest, float s, out string why)
+        {
+            why = null;
             Vector3 toHit = best.point - chest;
             if (toHit.magnitude > reach * s) return null;   // out of reach of the hands
             Vector3 ahead = Vector3.ProjectOnPlane(_view.forward, Vector3.up);
@@ -289,10 +319,11 @@ namespace ShiftJam
             return root;
         }
 
-        private static Bounds SolidBounds(GameObject root)
+        private Bounds SolidBounds(GameObject root)
         {
             Bounds b = new Bounds(root.transform.position, Vector3.zero); bool any = false;
-            foreach (var c in root.GetComponentsInChildren<Collider>())
+            root.GetComponentsInChildren(false, _solids);
+            foreach (var c in _solids)
             {
                 if (c.isTrigger || !c.enabled) continue;
                 if (!any) { b = c.bounds; any = true; } else b.Encapsulate(c.bounds);
@@ -313,13 +344,13 @@ namespace ShiftJam
             _hold.Grab(rb, Heading, _capsule);
             _heldColliders = SolidCollidersOf(rb);
             // Reach: it travels from where it lies into the arms while the hands come to it.
-            _reachFrom = SpringHold.BoundsOf(rb).center;
+            _reachFrom = SpringHold.BoundsOf(rb, _heldColliders).center;
             _phase = reachTime > 0f ? Phase.Reaching : Phase.Holding;
             _t0 = Time.time;
             _gap = setDownGap;
             _releasedAt = float.NegativeInfinity;
             _heldCarry = root.GetComponent<Carryable>();
-            if (_heldCarry != null) _heldCarry.SetCarried(true);
+            if (_heldCarry != null) _heldCarry.SetCarried(true, springDriven: true);
             _target = null;
             _busyFrame = Time.frameCount;
             GameEvents.RaisePickedUp(rb.transform);
@@ -363,6 +394,7 @@ namespace ShiftJam
             if (carry != null) carry.SetCarried(false);
             if (rb == null) { FreezeHands(null); return; }
             FreezeHands(rb);
+            if (rb.isKinematic) { was?.Restore(rb); return; }
             float massFactor = Mathf.Clamp(throwFullSpeedMass / Mathf.Max(0.01f, rb.mass), 0.25f, 1f);
             rb.linearVelocity = _view.forward * (throwSpeed * Scale * massFactor);
             rb.angularVelocity = Random.insideUnitSphere * 4f;
@@ -416,9 +448,9 @@ namespace ShiftJam
             var rb = _hold.Held;
             if (rb == null) { ShowFootprint(false); return; }
             if (!MakeFootprint()) return;
-            Bounds b = SpringHold.BoundsOf(rb);
+            Bounds b;
             Vector3 spot; float floor;
-            if (_phase == Phase.Lowering) { spot = _lowerTo; floor = _lowerFloor; }
+            if (_phase == Phase.Lowering) { spot = _lowerTo; floor = _lowerFloor; b = SpringHold.BoundsOf(rb, _heldColliders); }
             else spot = SetDownSpot(out floor, out b);
             _footprint.position = new Vector3(spot.x, floor + 0.02f * Scale, spot.z);
             _footprint.rotation = Quaternion.Euler(90f, 0f, 0f);
@@ -483,7 +515,7 @@ namespace ShiftJam
         /// <summary>Palms on the prop's two sides (as the body sees them), a little back from its middle, fingers ahead.</summary>
         private void HandsOn(Rigidbody rb, out HandGoal right, out HandGoal left)
         {
-            Bounds b = SpringHold.BoundsOf(rb);
+            Bounds b = SpringHold.BoundsOf(rb, _heldColliders);
             Vector3 fwd = Heading * Vector3.forward, side = Heading * Vector3.right;
             float far = b.extents.magnitude + Scale;
             Vector3 back = -fwd * (handsBack * HalfDepth(b, fwd));

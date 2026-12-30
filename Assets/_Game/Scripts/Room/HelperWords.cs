@@ -61,7 +61,7 @@ namespace ShiftJam
         {
             new ArrivalWords { id = "hallway", title = "THE HALLWAY", line = "Follow it to the tall end", colour = Hex(0x8ECAE6),
                 centre = new Vector3(86f, 7f, -150f), size = new Vector3(292f, 16f, 21f) },
-            new ArrivalWords { id = "playroom", title = "THE PLAYROOM", line = "Grow, lift the safe, shrink into the wardrobe", colour = Hex(0xFFD166),
+            new ArrivalWords { id = "playroom", title = "THE PLAYROOM", line = "Ride the lights to the window. The safe hides a way back.", colour = Hex(0xFFD166),
                 centre = new Vector3(480f, 65f, -140f), size = new Vector3(390f, 130f, 325f) },
             new ArrivalWords { id = "wardrobe", title = "THE WARDROBE", line = "Climb the clothes, all the way out on top", colour = Hex(0xC4B5FD),
                 centre = new Vector3(377.5f, 85f, -428.7f), size = new Vector3(196f, 170f, 121f) },
@@ -98,10 +98,7 @@ namespace ShiftJam
             new StepTalk { step = "little-door", line = "The switch on the shelf opens the little door." },
             new StepTalk { step = "through-door", line = "The little door is open. Go on through." },
             new StepTalk { step = "tall-end", line = "Follow the hallway to its tall end. There's room to grow there." },
-            new StepTalk { step = "core-a", line = "There's a grow core in the army fort." },
-            new StepTalk { step = "safe", line = "Lift the safe off the hole under the wardrobe." },
-            new StepTalk { step = "core-b", line = "The shrink core is up on the desk." },
-            new StepTalk { step = "wardrobe", line = "Small again? In you go, under the wardrobe." },
+            new StepTalk { step = "wardrobe", line = "Try the high shelf in the hall or the gap behind the playroom safe." },
             new StepTalk { step = "core-c", line = "Scarves, shoe boxes, hangers... I can climb all of that." },
             new StepTalk { step = "sill", line = "Those lights go all the way to the window!" },
         };

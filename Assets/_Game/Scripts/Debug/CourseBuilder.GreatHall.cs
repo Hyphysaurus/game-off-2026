@@ -189,6 +189,7 @@ namespace ShiftJam
                 var bars = new Carpentry(screen, "GreatHallLattice"); Vector3 low = screen.position + V(0f, 1f, -wide * 0.5f), end = screen.position + V(0f, high - 0.5f, wide * 0.5f);
                 foreach (float z in new[] { low.z, end.z - 3f }) bars.Box(wood, V(at - 0.8f, low.y, z), V(at + 0.8f, end.y, z + 3f)); foreach (float y in new[] { low.y, 38f, end.y - 3f }) bars.Box(wood, V(at - 0.8f, y, low.z + 3f), V(at + 0.8f, y + 3f, end.z - 3f));
                 for (float z = low.z + 9f; z < end.z - 5f; z += (wide - 6f) / 6f) bars.Box(trim, V(at - 0.4f, low.y + 3f, z - 0.5f), V(at + 0.4f, end.y - 3f, z + 0.5f)); for (float y = 14f; y < end.y - 5f; y += 12f) bars.Box(trim, V(at - 0.35f, y, low.z + 3f), V(at + 0.35f, y + 1f, end.z - 3f));
+                bars.Box(paint, V(at - 0.2f, low.y + 3f, low.z + 3f), V(at + 0.2f, end.y - 3f, end.z - 3f));   // D-0652: a shut door, not a view
                 bars.Lay(); foreach (MeshFilter f in screen.GetComponentsInChildren<MeshFilter>()) f.transform.position = Vector3.zero;   // its boards are in world places
                 var block = l.Child("Block", gate, gate.position, Quaternion.identity).gameObject.AddComponent<BoxCollider>(); block.center = V((a + b2) * -0.5f + at, high * 0.5f, 0f); block.size = V(1.6f, high, wide);
                 var opens = gate.gameObject.AddComponent<RoadGate>(); l.Set(opens, ("unseenRoom", s.viewRoom), ("unseenWords", s.viewWords), ("slide", screen), ("slideBy", Vector3.forward * wide), ("seconds", 1.8f), ("blocks", new Object[] { block }));

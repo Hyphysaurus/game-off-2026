@@ -31,24 +31,20 @@ namespace ShiftJam
             var course = GameObject.Find("Room/Course");
             var r3 = course != null ? course.transform.Find("R3_SkirtingRun") : null;
             var r4 = course != null ? course.transform.Find("R4_Playroom") : null;
-            var entry = r4 != null ? r4.Find("Entry") : null;
-            if (r3 == null || r4 == null || entry == null) { Debug.LogError("D-0081: no R3 / R4 / R4 Entry in " + ScenePath); EditorApplication.Exit(1); return; }
+            var r5 = course != null ? course.transform.Find("R5_Wardrobe") : null;
+            var front = r4 != null ? r4.Find("WardrobeFront") : null;
+            if (r3 == null || r5 == null || front == null) { Debug.LogError("D-0081: missing hallway, playroom or wardrobe in " + ScenePath); EditorApplication.Exit(1); return; }
             Material dark = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/Greybox_Dark.mat");
             Material glowMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/DoorGlow.mat");
             foreach (Transform t in r3.Cast<Transform>().ToArray()) Object.DestroyImmediate(t.gameObject);
             Transform r3Start = BuildLane(r3, dark, glowMat);
-            WireLane(r3, r3Start, r4, entry);
             // the wardrobe (R5): its book flight had uneven risers too, and its trampoline pillow sat too far from shelf 2
-            var r5 = course.transform.Find("R5_Wardrobe"); var front = r4.Find("WardrobeFront");
-            if (r5 != null && front != null)
-            {
-                foreach (Transform t in r5.Cast<Transform>().ToArray()) Object.DestroyImmediate(t.gameObject);
-                Material wood = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/Wardrobe_Wood.mat");
-                Material coreMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/ShiftCore.mat");
-                Transform r5Start = BuildWardrobe(r5, wood, glowMat, coreMat);
-                WireWardrobe(r4, r5, r5Start, front);
-            }
-            else Log.AppendLine("R5 NOT laid again: no R5_Wardrobe or no WardrobeFront");
+            foreach (Transform t in r5.Cast<Transform>().ToArray()) Object.DestroyImmediate(t.gameObject);
+            Material wood = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/Wardrobe_Wood.mat");
+            Material coreMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Data/ShiftCore.mat");
+            Transform r5Start = BuildWardrobe(r5, wood, glowMat, coreMat);
+            WireLane(r3, r3Start, r5Start);
+            WireWardrobe(r4, r5, r5Start, front);
             int bags = 0; foreach (Transform t in r4.Cast<Transform>().Where(t => t.name == "Sandbag").ToArray()) { Object.DestroyImmediate(t.gameObject); bags++; }
             SandbagRing(r4, MazeCentre, 36f, 90f);
             SandbagRing(r4, MazeCentre, 18f, 270f);

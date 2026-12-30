@@ -57,9 +57,9 @@ namespace ShiftJam
         private static bool _writing;
         private static readonly HashSet<string> StepScenes = new HashSet<string>();
         private static readonly List<ColourCorner> Corners = new List<ColourCorner>();
-        // CurrentTarget's cache: which step and which scene it was found for.
+        // CurrentTarget's cache: the step, scene and zone of the entrance it points to.
         private static Transform _target;
-        private static int _targetStep = -2, _targetScene = -1;
+        private static int _targetStep = -2, _targetScene = -1, _targetZone = -1;
         // Zones (D-0224): each zone's save key and visit, the rows in chart order, each zone's steps and stars, each step's
         // and star's zone; the zone now, the scene it was found for, that scene's whole-scene zone and start zone.
         private static string[] _zoneKeys;
@@ -112,7 +112,7 @@ namespace ShiftJam
         public static ObjectiveStep Current { get { Ensure(); return _current >= 0 ? _set.steps[_current] : null; } }
 
         /// <summary>Where the current step happens in the open scene (its Target, or its first rule's first object), or
-        /// null: no step, or not in this scene. Found once per step and scene, not every frame.</summary>
+        /// null: no step, or not in this scene. Recomputed when the step, scene or zone changes.</summary>
         public static Transform CurrentTarget
         {
             get
@@ -120,9 +120,9 @@ namespace ShiftJam
                 Ensure();
                 if (_current < 0 || !Application.isPlaying) return null;
                 Scene scene = SceneManager.GetActiveScene();
-                if (_targetStep != _current || _targetScene != scene.handle)
+                if (_targetStep != _current || _targetScene != scene.handle || _targetZone != _zone)
                 {
-                    _targetStep = _current; _targetScene = scene.handle;
+                    _targetStep = _current; _targetScene = scene.handle; _targetZone = _zone;
                     _target = FindTarget(_set.steps[_current], scene);
                 }
                 return _target != null ? _target : null;
@@ -453,13 +453,20 @@ namespace ShiftJam
         {
             if (step == null) return null;
             string path = step.target;
-            string sceneName = "";
-            if (step.doneWhen != null && step.doneWhen.Length > 0 && step.doneWhen[0] != null)
+            var rule = step.doneWhen != null && step.doneWhen.Length > 0 ? step.doneWhen[0] : null;
+            if (!string.IsNullOrEmpty(rule?.scene) && rule.scene != scene.name) return null;
+            if (string.IsNullOrWhiteSpace(path) && rule?.objects != null && rule.objects.Length > 0) path = rule.objects[0];
+            // A portal step may have several entrances. A save on the playroom floor
+            // can use the safe shortcut even if the main target is back in the hall.
+            if (rule != null && rule.when == ObjectiveEvent.PortalUsed && rule.needed == 1 &&
+                rule.objects != null && rule.objects.Length > 1 && path == rule.objects[0] && _zone >= 0)
             {
-                sceneName = step.doneWhen[0].scene ?? "";
-                if (string.IsNullOrWhiteSpace(path) && step.doneWhen[0].objects != null && step.doneWhen[0].objects.Length > 0) path = step.doneWhen[0].objects[0];
+                for (int i = 1; i < rule.objects.Length; i++)
+                {
+                    Transform door = Resolve(scene, rule.objects[i]);
+                    if (door != null && ZoneBox.ZoneAt(door.position, scene.handle, _set.zones) == _zone) return door;
+                }
             }
-            if (sceneName.Length > 0 && sceneName != scene.name) return null;
             return Resolve(scene, path);
         }
 

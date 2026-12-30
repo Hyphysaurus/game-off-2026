@@ -139,7 +139,10 @@ namespace ShiftJam
             private void Out()
             {
                 Transform on = Child(root, "6 The string of lights"); float cx = (s.lastWide.x + s.lastWide.y) * 0.5f; exit = l.Child("Way out", on, s.exit, Quaternion.Euler(0f, s.exitYaw, 0f)); Mark(on, s.exit.y - 0.1f, s.exit, V(10f, 5f, 10f), s.exitYaw);
-                Transform door = l.Child("Out on top", on, V(cx, s.lastTop.z + 2f, -370.5f), Quaternion.identity); door.gameObject.layer = 2; var box = door.gameObject.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = V(6f, 4f, 2.4f); l.Set(door.gameObject.AddComponent<Portal>(), ("anySize", false), ("requiredSize", ShiftSize.Toy), ("target", exit), ("cooldown", 2f));
+                Transform door = l.Child("Out on top", on, V(cx, s.lastTop.z + 2f, -370.5f), Quaternion.identity); door.gameObject.layer = 2; var box = door.gameObject.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = V(6f, 4f, 2.4f);
+                var summit = door.gameObject.AddComponent<Portal>();
+                l.Set(summit, ("anySize", false), ("requiredSize", ShiftSize.Toy), ("cooldown", 2f));
+                WirePassage(summit);
                 Transform shine = Object.Instantiate(old.Find("EntryGlow").gameObject, on).transform; shine.name = "Light from outside"; shine.SetPositionAndRotation(V(cx, s.lastTop.z + 1.9f, -368.95f), Quaternion.identity); shine.localScale = V(5f, 3.8f, 1f);
 
                 Transform t = Child(on, "String"); for (int i = 0; i < s.lights.Length; i++) Point(t, i, s.lights[i]); lights = t.gameObject.AddComponent<GrindRail>(); t.GetComponent<MeshRenderer>().sharedMaterial = cable; lights.Set(false, false, s.cable);
@@ -152,6 +155,44 @@ namespace ShiftJam
                 }
                 var cue = t.gameObject.AddComponent<TravelCue>(); var lamps = new List<Light>(); foreach (float k in new[] { 0.04f, 0.3f, 0.6f, 0.93f }) lamps.Add(Lamp(on, lights.Point(lights.Length * k, out _) + Vector3.down * 3f, 40f, 260f)); l.Set(cue, ("rail", lights), ("over", s.cable + 0.05f), ("lamps", lamps.Cast<Object>().ToArray()));
                 for (float d = 30f; d < lights.Length - 24f; d += 42f) for (int i = 0; i < 4; i++) Coin(on, "wardrobe-lights", lights.Point(d + i * 4f, out _) + Vector3.up * (s.cable + 1.15f)); l.Say($"the string of lights is {lights.Length:F0} long, {n} bulbs");
+            }
+
+            // Rebuilding the climb replaces its summit portal. Keep the hall and the
+            // safe as two ways into the same climb, with a single reveal on the way out.
+            private void WirePassage(Portal summit)
+            {
+                var start = old.Find("Start");
+                var hall = Objectives.Resolve(l.Scene, "Environment/Zones/R2_FlatzoneHallway/ExitPortal")?.GetComponent<Portal>();
+                var shortcut = old.parent.Find("WardrobeHole")?.GetComponent<Portal>();
+                var reveal = old.parent.Find("Reveal")?.GetComponent<RoomReveal>();
+                if (!l.Check(start != null && hall != null && shortcut != null && reveal != null, "wardrobe entrances and rooftop reveal")) return;
+
+                var hooks = Objectives.Resolve(l.Scene, ObjectivesBuilder.HooksName)?.GetComponentsInChildren<ObjectiveHook>(true);
+                ObjectiveHook Step(string id) => hooks?.FirstOrDefault(h => h.What == ObjectiveHook.Kind.Step && h.Id == id);
+                var enter = Step("wardrobe");
+                var climb = Step("core-c");
+                if (!l.Check(enter != null && climb != null, "wardrobe step hooks")) return;
+
+                void Wire(Portal portal, Transform to, ObjectiveHook hook, bool showRoom)
+                {
+                    var so = new SerializedObject(portal);
+                    so.FindProperty("target").objectReferenceValue = to;
+                    var calls = so.FindProperty("onUsed.m_PersistentCalls.m_Calls");
+                    for (int i = calls.arraySize - 1; i >= 0; --i)
+                    {
+                        var target = calls.GetArrayElementAtIndex(i).FindPropertyRelative("m_Target").objectReferenceValue;
+                        if (target == reveal || target == enter || target == climb) calls.DeleteArrayElementAtIndex(i);
+                    }
+                    int add = calls.arraySize;
+                    calls.arraySize = add + (showRoom ? 2 : 1);
+                    Listener(calls.GetArrayElementAtIndex(add), hook, typeof(ObjectiveHook).AssemblyQualifiedName, nameof(ObjectiveHook.Fire));
+                    if (showRoom) Listener(calls.GetArrayElementAtIndex(add + 1), reveal, typeof(RoomReveal).AssemblyQualifiedName, nameof(RoomReveal.Play));
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                Wire(hall, start, enter, false);
+                Wire(shortcut, start, enter, false);
+                Wire(summit, exit, climb, true);
             }
 
             /// <summary>What says "in here" from the playroom: light in the crack of the doors, a sock hanging out, and marks on the floor where the safe was pushed.</summary>

@@ -48,6 +48,8 @@ namespace ShiftJam
         [Header("From a wall or a ceiling: the swing")]
         [Tooltip("The longest rope it swings on; bitten further away, the winch reels in to this.")] public float swingRope = 21f;
         public float swingRopeLeast = 5f;
+        [Min(0f), Tooltip("Rope length changed per second at toy size. Sprint climbs, Crouch descends. Zero disables manual adjustment.")]
+        public float swingClimbSpeed = 7f;
         [Tooltip("The feet stay this far over the floor at the bottom of the swing, if the rope can be that short.")] public float swingFloor = 2.5f;
         public float swingReel = 24f;
         [Tooltip("On top of that, a second: this share of what is still to be wound in. A long rope comes in fast and slows as it gets short.")] public float swingReelMore = 0.9f;

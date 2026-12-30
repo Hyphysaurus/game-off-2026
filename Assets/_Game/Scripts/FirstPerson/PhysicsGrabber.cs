@@ -226,7 +226,7 @@ namespace ShiftJam
         {
             var rb = Held;
             Release();
-            if (rb == null) return;
+            if (rb == null || rb.isKinematic) return;
             float massFactor = Mathf.Clamp(_s.throwFullSpeedMass / Mathf.Max(0.01f, rb.mass), 0.25f, 1f);
             rb.linearVelocity = _eye.forward * (_s.throwSpeed * Scale * massFactor) + _body.Velocity * 0.5f;
             rb.angularVelocity = Random.insideUnitSphere * 4f;
@@ -264,7 +264,8 @@ namespace ShiftJam
         {
             if (Held == null || _eye == null) return;
             var t = new SpringHold.Tuning { stiffness = _s.holdStiffness, maxSpeed = _s.maxHoldSpeed, breakDistance = _s.breakDistance };
-            _hold.Drive(_eye.position + _eye.forward * _hold.Distance, Quaternion.Euler(0f, _eye.eulerAngles.y, 0f), Scale, t, Time.fixedDeltaTime);
+            if (!_hold.Drive(_eye.position + _eye.forward * _hold.Distance, Quaternion.Euler(0f, _eye.eulerAngles.y, 0f), Scale, t, Time.fixedDeltaTime))
+                Release();
         }
 
         /// <summary>True while the dot in the middle of the view is drawn: not while a gun's own sight is up at the

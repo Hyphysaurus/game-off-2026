@@ -444,9 +444,21 @@ namespace ShiftJam
             if (have < want) body.AddForce(dir * (want - have), ForceMode.VelocityChange);
         }
 
-        private void OnEnable() { input.Jump += OnJumpPressed; Stands(); }
+        private void OnEnable()
+        {
+            input.Jump += OnJumpPressed;
+            Stands();
+            Layers.AllowFloorCrossing(_controller);
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnFloorLoaded;
+        }
+
+        private void OnFloorLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            if (scene.name == "Greybox") Layers.AllowFloorCrossing(_controller);
+        }
         private void OnDisable()
         {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnFloorLoaded;
             input.Jump -= OnJumpPressed;
             _flung = false;   // parked (a car seat, first person): whatever comes after is not that fling
             if (_respawn != null) _respawn.EndStairwayDrop();
@@ -835,6 +847,7 @@ namespace ShiftJam
             _controller.enabled = false;
             transform.SetPositionAndRotation(position, rotation);
             _controller.enabled = wasEnabled;
+            if (wasEnabled) Layers.AllowFloorCrossing(_controller);
             _planar = Vector3.zero;
             _vertical = 0f; Lift = null; _owed = 0f; Stands();
             _lastScale = Scale;   // at rest at its size as it is now: a hit in this same frame is not blown up by a change of size just before

@@ -200,17 +200,20 @@ namespace ShiftJam
 
         private bool _hadBody, _wasKinematic;
 
-        internal void SetCarried(bool carried)
+        internal void SetCarried(bool carried, bool springDriven = false)
         {
             if (IsCarried == carried) return;
             IsCarried = carried;
             // A thing with its own physics body (a giant flashlight a toy pushes about, D-0155) is held still in the hand:
             // its body stops moving it while carried and goes back to what it was when set down.
-            if (TryGetComponent(out Rigidbody body))
+            // SpringHold already owns the dynamic body. Only the hand pose needs a frozen body.
+            if (carried) _hadBody = false;
+            if (!springDriven && TryGetComponent(out Rigidbody body))
             {
                 if (carried) { _hadBody = true; _wasKinematic = body.isKinematic; body.isKinematic = true; }
                 else if (_hadBody) { body.isKinematic = _wasKinematic; if (!body.isKinematic) { body.linearVelocity = Vector3.zero; body.angularVelocity = Vector3.zero; } }
             }
+            if (!carried) _hadBody = false;
             if (carried) onPickedUp?.Invoke(); else onPutDown?.Invoke();
         }
 

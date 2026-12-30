@@ -43,7 +43,8 @@ namespace ShiftJam
         [Header("The long view, from the bedroom through the hall to the playroom")]
         public Vector2 view = new Vector2(-113f, -65f); public float viewHigh = 100f;
         [Tooltip("The lattice in it slides away once this room has been visited: the way out of the bedroom comes first.")] public string viewRoom = "playroom";
-        public string viewWords = "You can see through. It opens once you have been in the playroom.";
+        public string viewWords = ShutWords;
+        internal const string ShutWords = "Shut. It opens once you have been in the playroom.";
 
         [Header("Chandelier")]
         public Vector3 chandelier = new Vector3(208f, 92f, -30f); public float chandelierScale = 42f;

@@ -163,7 +163,7 @@ namespace ShiftJam
             TapeSign("Zone_Desk", root, new Vector3(c.x - 80f, y + 30f, n), Vector3.back, "DESK\nthe paper plane", w, h);
             TapeSign("Zone_Army", root, new Vector3(c.x + 125f, y + 20f, n), Vector3.back, "ARMY FORT\ncore inside", w, h);
             TapeSign("Zone_Couch", root, new Vector3(e, y + 40f, c.z + 20f), Vector3.left, "COUCH\nride the fan up", w, h);
-            TapeSign("Zone_Wardrobe", root, new Vector3(c.x + 150f, y, s), Vector3.forward, "WARDROBE\nhole at its foot", w, h);
+            TapeSign("Zone_Wardrobe", root, new Vector3(c.x + 150f, y, s), Vector3.forward, "WARDROBE\nbehind the safe", w, h);
             TapeSign("Zone_Castle", root, new Vector3(c.x + 40f, y, s), Vector3.forward, "CASTLE", w, h * 0.6f);
             TapeSign("Zone_Blocks", root, new Vector3(c.x - 120f, y, s), Vector3.forward, "BLOCKS", w, h * 0.6f);
             Log.AppendLine("hub: 6 zone signs");

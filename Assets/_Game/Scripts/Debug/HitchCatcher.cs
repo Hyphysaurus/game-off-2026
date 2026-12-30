@@ -27,7 +27,15 @@ namespace ShiftJam
         private const float QuietAfterFocus = 1.5f;  // nor the frames around losing or getting back the window
         private const int MostPerRun = 200;          // a game stuck in long frames must not fill the disk
         private const int MostRecent = 16;
-        private static readonly string[] DevTimers = { "Shader.CreateGPUProgram", "Loading.ReadObject", "Loading.AwakeFromLoad", "Instantiate", "GC.Collect" };
+        // These samples can overlap (for example a script can instantiate a prefab).
+        // Only start recorders for markers this particular player exposes.
+        private static readonly string[] DevTimers =
+        {
+            "Shader.CreateGPUProgram", "Loading.ReadObject", "Loading.AwakeFromLoad", "Instantiate", "GC.Collect",
+            "BehaviourUpdate", "ScriptRunBehaviourUpdate", "ScriptRunBehaviourLateUpdate", "Physics.Simulate",
+            "Camera.Render", "RenderPipelineManager.DoRenderLoop_Internal", "Gfx.WaitForPresentOnGfxThread",
+            "WaitForJobGroupID", "PreloadManager.UpdatePreloading", "Loading.UpdatePreloading", "ResourceManager.Update"
+        };
 
         private readonly List<(float at, string what, int times)> _recent = new List<(float, string, int)>();
         private readonly List<(float at, string line)> _logs = new List<(float, string)>();
@@ -190,12 +198,12 @@ namespace ShiftJam
 
             long bytes = _allocated.Valid ? _allocated.LastValue : 0;
             string cleanups = quick + middle + full == 0 ? "no garbage collection" : $"garbage collections: {quick} quick, {middle} middle, {full} full";
-            sb.AppendLine($"  memory: {cleanups}; {bytes / 1048576f:0.0} MB allocated that frame");
+            sb.AppendLine($"  memory: {cleanups}; last allocation sample {bytes / 1048576f:0.0} MB");
 
             var timers = new List<string>();
             foreach (var (name, timer) in _timers)
                 if (timer.Valid && timer.LastValue >= 5_000_000) timers.Add($"{name} {timer.LastValue / 1e9:0.00} s");   // 5 ms or more
-            if (timers.Count > 0) sb.AppendLine("  Unity's timers: " + string.Join(", ", timers));
+            if (timers.Count > 0) sb.AppendLine("  Unity's latest timers (may overlap): " + string.Join(", ", timers));
 
             if (_recent.Count > 0)
             {

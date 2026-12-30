@@ -42,14 +42,14 @@ MonoBehaviour:
   climbs: {fileID: 7400000, guid: b7593d029a1e64d4b82c370f634d11b5, type: 2}
   hangs: {fileID: -203655887218126122, guid: 6ed89b2c1f76cfe44b7213b90005d95b, type: 3}
   fade: 0.14
-  pace: 1.6
+  pace: 1.22
   bodyIn: 0.14
   handsApart: 0.24
   feetApart: 0.15
   feetBelow: 1.18
   stride: 0.42
   swing: {x: 0.2, y: 0.1}
-  lifts: 0.16
+  lifts: 0.095
   wrist: 0.08
   ankle: 0.12
   legs: {x: 24, y: 44}
@@ -74,7 +74,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8d22dcdd66b6d7047b21bce98258f9ad, type: 3}
   - {fileID: 8300000, guid: 62fde1f3079254943a46b7fcbc4affef, type: 3}
   - {fileID: 8300000, guid: e2a56c315adec6d459bf97e6c8c46b92, type: 3}
-  handsLoud: 0.14
+  handsLoud: 0.1
   leaps:
   - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
   - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}

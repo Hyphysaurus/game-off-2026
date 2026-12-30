@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace ShiftJam
 {
     /// <summary>
-    /// The playroom's first look: a camera move that takes over for a few seconds when the toy comes through the mouse
-    /// hole. It flies through its child keys in order (each child = a camera pose: move and turn them in the editor to
+    /// The playroom's first look: a camera move that takes over for a few seconds when the toy emerges on the wardrobe roof.
+    /// It flies through its child keys in order (each child = a camera pose: move and turn them in the editor to
     /// re-shoot it), letterboxes the screen, brings the room's lights up from dim, swells the music, then hands back
     /// to the shoulder camera with a blend. Plays once per save slot; any key skips after the first second.
     /// While its own music sounds (from the start until its fade-out ends) the scene's music dips under it
@@ -52,7 +52,7 @@ namespace ShiftJam
             for (int i = 0; i < _base.Length; i++) if (lights[i] != null) _base[i] = lights[i].intensity;
         }
 
-        /// <summary>Plays the reveal (the mouse hole's portal calls this). Force = even if this slot has seen it.</summary>
+        /// <summary>Plays the reveal (the wardrobe summit portal calls this). Force = even if this slot has seen it.</summary>
         public void Play() => Play(false);
         public void Play(bool force)
         {

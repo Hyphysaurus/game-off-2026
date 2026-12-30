@@ -9,6 +9,13 @@ namespace ShiftJam
         [Tooltip("OFF SWITCH.")] public bool on = true;
         [Tooltip("Who may.")] public bool toy = true, lifeSize;
 
+        [Header("Automatic grind shoes")]
+        public bool showShoes = true;
+        public Material outsole, grindPlate;
+        [Min(0.01f)] public float shoeWidth = 0.19f;
+        [Min(0.01f)] public float shoeLength = 0.36f;
+        public float ankleDrop = 0.095f;
+
         [Header("Landing on a rail")]
         [Tooltip("How far beside the rail the feet may come down.")] [Min(0.05f)] public float catchWide = 0.8f;
         [Tooltip("The same while jumping from one rail to another: more forgiving.")] [Min(0.05f)] public float catchWideHop = 1.5f;

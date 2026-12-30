@@ -33,6 +33,7 @@ MonoBehaviour:
   snagSeconds: 0.28
   swingRope: 21
   swingRopeLeast: 5
+  swingClimbSpeed: 7
   swingFloor: 2.5
   swingReel: 24
   swingReelMore: 0.9

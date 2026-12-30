@@ -79,8 +79,10 @@ namespace ShiftJam
         private static readonly Vector3 Hands = new Vector3(0f, 1.68f, 0.24f);   // overhead, so the body hangs from them (D-0590; before, in front of the face)
         public Vector3 Line { get; private set; } = Vector3.down;
         public Vector3 Push { get; private set; }
-        public bool Climbing => false;
-        public bool Sliding => false;
+        private float _ropeLimit;
+        private int _adjust;
+        public bool Climbing => _state == State.Swinging && _adjust < 0;
+        public bool Sliding => _state == State.Swinging && _adjust > 0;
         public float Scale => Mathf.Max(1e-4f, _motor.Scale);
         /// <summary>Degrees the view widens by now: more with speed (ShoulderCamera).</summary>
         public float ViewWiden => _widen;
@@ -410,6 +412,10 @@ namespace ShiftJam
             }
             float most = _to.spot != null && _to.spot.Rope > 0f ? _to.spot.Rope : _s.swingRope;
             _ropeWant = Mathf.Clamp(under - (_s.swingFloor + Hands.y) * s, Mathf.Min(_s.swingRopeLeast, most) * s, most * s);
+            // Keep the original landing clearance, including any shorter authored rope.
+            _ropeLimit = _ropeWant;
+            _ropeWant = Mathf.Min(_ropeLength, _ropeLimit);
+            _adjust = 0;
             Vector3 v = new Vector3(_velocity.x, 0f, _velocity.z);
             if (v.sqrMagnitude < s * s) v = new Vector3(tip.x - transform.position.x, 0f, tip.z - transform.position.z);
             if (v.sqrMagnitude > 1e-4f) _yaw = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg;
@@ -431,6 +437,21 @@ namespace ShiftJam
                 Vector3 off = missed.normalized; float into = Vector3.Dot(_velocity, off);
                 if (into > 0f) _velocity -= off * (into * (1f + _s.wallBounce));
                 if (into > 9f * s) Tell(Moment.Missed, hands + off * (0.6f * s));   // a knock
+            }
+            _adjust = 0;
+            // Finish the automatic catch before accepting a climb. A snag can leave
+            // more line out than is safe to pay out again.
+            if (_input != null && _ropeLength <= _ropeWant + 0.001f * s && _s.swingClimbSpeed > 0f)
+            {
+                int direction = (_input.CrouchHeld ? 1 : 0) - (_input.Sprint ? 1 : 0);
+                float least = Mathf.Min(_ropeLimit, _s.swingRopeLeast * s);
+                if ((direction < 0 && _ropeLength > least) || (direction > 0 && _ropeLength < _ropeLimit))
+                {
+                    _adjust = direction;
+                    _ropeWant = Mathf.MoveTowards(_ropeLength, direction < 0 ? least : _ropeLimit,
+                        _s.swingClimbSpeed * s * dt);
+                    if (direction > 0) _ropeLength = _ropeWant;
+                }
             }
             float over = Mathf.Max(0f, _ropeLength - _ropeWant);   // still to be wound in
             if (over < 0.5f * s && _on != null) _on.Hung();

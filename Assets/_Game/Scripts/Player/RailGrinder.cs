@@ -168,9 +168,14 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            if (_s == null || _stance.Weight <= 0f) return; float lean = (_lean + _bend + _juice.Sway) * _stance.Weight; if (Mathf.Abs(lean) < 0.1f) return;
-            BodyLean.Tip(Body, transform.position, _side * Mathf.Sign(lean), Mathf.Abs(lean), Vector3.zero);
+            if (_s == null || _stance.Weight <= 0f) return;
+            float lean = (_lean + _bend + _juice.Sway) * _stance.Weight;
+            if (Mathf.Abs(lean) >= 0.1f)
+                BodyLean.Tip(Body, transform.position, _side * Mathf.Sign(lean), Mathf.Abs(lean), Vector3.zero);
+            if (Riding && _s.showShoes) _shoes.Draw(Body, _s, Scale);
         }
+
+        private readonly GrindShoes _shoes = new GrindShoes();
 
         private void Spark(float share) => MiniGameBursts.Play(_s.sparks, transform.position, _s.sparksSize * Scale * share);
 

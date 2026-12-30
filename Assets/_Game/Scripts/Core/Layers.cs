@@ -21,5 +21,25 @@ namespace ShiftJam
 
         /// <summary><paramref name="mask"/> without the layers nobody can see (the car guards).</summary>
         public static int Seen(int mask) => CarGuard < 0 ? mask : mask & ~(1 << CarGuard);
+
+        // The downstairs straight crosses walkable floor. Its tall side guards
+        // must still catch cars. Leave all boundary, tunnel and bridge guards alone.
+        internal static void AllowFloorCrossing(CharacterController body)
+        {
+            if (body == null || !body.enabled || CarGuard < 0) return;
+            const string path = "Environment/Zones/Downstairs/StairwayRun (D-0265)/Track";
+            var track = GameObject.Find(path);
+            if (track == null) return;
+            foreach (Transform section in track.transform)
+            {
+                if (!section.name.StartsWith("Floor_", System.StringComparison.Ordinal)) continue;
+                foreach (Transform side in section)
+                {
+                    if (side.gameObject.layer != CarGuard || (side.name != "GuardLeft" && side.name != "GuardRight")) continue;
+                    if (side.TryGetComponent(out BoxCollider guard) && guard.enabled && guard.gameObject.activeInHierarchy)
+                        Physics.IgnoreCollision(body, guard, true);
+                }
+            }
+        }
     }
 }

@@ -9,6 +9,8 @@ namespace ShiftJam
     public sealed class TrellisPose
     {
         private struct Limb { public Vector2Int on; public Vector3 from; public float t; public bool known, swings; public float there; }
+        private float _balance;
+        private bool _rightNext;
 
         private readonly DangleLegs _legs = new DangleLegs(); private Limb _rightHand, _leftHand, _rightFoot, _leftFoot; private Vector3 _give; private float _clock, _draw, _on;
 
@@ -17,7 +19,7 @@ namespace ShiftJam
         /// <summary>For a check: how far the worse of the holding hands was from its crossing in the last picture, world units.</summary>
         public float Miss { get; private set; }
 
-        public void Begin() { _rightHand = _leftHand = _rightFoot = _leftFoot = default; _give = Vector3.zero; _draw = _on = 0f; Grips = 0; _legs.Begin(); }
+        public void Begin() { _rightHand = _leftHand = _rightFoot = _leftFoot = default; _give = Vector3.zero; _clock = _balance = _draw = _on = 0f; _rightNext = true; Grips = 0; _legs.Begin(); }
 
         /// <param name="holds">It holds the lattice. False: it has let go, and this only fades.</param>
         public void Put(Animator body, TrellisMotion m, TrellisSettings s, float scale, bool holds, float weight, float dt)
@@ -27,7 +29,10 @@ namespace ShiftJam
             hips.position += wall * (s.bodyIn * scale * weight); _draw = Mathf.MoveTowards(_draw, m.Speed.magnitude > 0.3f * scale ? 1f : 0f, dt * 5f); _on = Mathf.MoveTowards(_on, holds ? 1f : 0f, dt / 0.1f);
 
             // where the hands belong: beside the middle, a little ahead of the way it goes
-            Vector3 right = Vector3.ProjectOnPlane(body.transform.right, n).normalized, lead = m.Going.sqrMagnitude > 0.01f ? m.Going.normalized * (s.stride * 0.6f * scale * Mathf.Clamp01(pace * 2f)) : Vector3.zero;
+            Vector3 right = Vector3.ProjectOnPlane(body.transform.right, n).normalized;
+            // On the way in the body can still face sideways. Keep the hands on their own sides.
+            right = Vector3.Slerp(m.On.Across, right, roof).normalized;
+            Vector3 lead = m.Going.normalized * (s.stride * 0.22f * scale * Mathf.Clamp01(pace * 2f));
             Vector2 side = Flat(m, right) * (s.handsApart * scale), on = Flat(m, lead), at = new Vector2(m.Along, m.Aside);
             
             if (holds) { Pair(m, s, scale, at + on + side, at + on - side, pace, dt, ref _rightHand, ref _leftHand, true); }
@@ -35,7 +40,11 @@ namespace ShiftJam
 
             // the body gives way a little, so that the arm that holds reaches
             Vector3 give = Vector3.zero; if (r && !_rightHand.swings) give += Over(body, true, rightAt); if (l && !_leftHand.swings) give += Over(body, false, leftAt);
-            _give = Vector3.Lerp(_give, holds ? Vector3.ClampMagnitude(give, 0.4f * scale) : Vector3.zero, 1f - Mathf.Exp(-24f * dt)); hips.position += _give * weight;
+            // Shift over the supporting arm without dragging the pelvis after every missed rung.
+            float support = _rightHand.swings ? -1f : _leftHand.swings ? 1f : 0f;
+            _balance = Mathf.Lerp(_balance, support, 1f - Mathf.Exp(-12f * dt));
+            _give = Vector3.Lerp(_give, holds ? Vector3.ClampMagnitude(give, 0.18f * scale) : Vector3.zero, 1f - Mathf.Exp(-16f * dt));
+            hips.position += (_give + right * (_balance * 0.065f * scale * (1f - roof))) * weight;
 
             // the legs: dangling, and on a wall each foot on a crossing where there is one
             float dangles = roof;
@@ -44,7 +53,7 @@ namespace ShiftJam
                 Vector2 low = new Vector2(m.Along - s.feetBelow * scale, m.Aside), apart = new Vector2(0f, s.feetApart * scale);
                 Pair(m, s, scale, low + on + apart, low + on - apart, pace, dt, ref _rightFoot, ref _leftFoot, false); if (!_rightFoot.known && !_leftFoot.known) dangles = 1f;
             }
-            _clock += dt; float sways = Mathf.Sin(_clock * 1.7f) * 2.5f, apart_ = _rightHand.swings ? 0.45f : _leftHand.swings ? -0.45f : 0f; Vector2 bent = Vector2.Lerp(s.legsStill, s.legs, _draw);
+            _clock += dt; float sways = Mathf.Sin(_clock * 1.7f) * 2.5f, apart_ = -0.26f * _balance; Vector2 bent = Vector2.Lerp(s.legsStill, s.legs, _draw);
             var look = new DangleLegs.Look { trail = s.legsTrail, swing = s.legsSwing, settle = s.legsSettle, toes = s.toes }; _legs.Put(body, Vector3.down, ahead, m.Going, bent * (1f + apart_) + Vector2.one * sways, bent * (1f - apart_) - Vector2.one * sways, look, weight * dangles, dt);
             Foot(body, m, s, scale, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, ref _rightFoot, holds, weight * (1f - roof), dt); Foot(body, m, s, scale, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, ref _leftFoot, holds, weight * (1f - roof), dt);
 
@@ -60,15 +69,38 @@ namespace ShiftJam
         /// <summary>Two limbs that take turns: the one farther from where it belongs goes, when the other holds.</summary>
         private void Pair(TrellisMotion m, TrellisSettings s, float scale, Vector2 rightHome, Vector2 leftHome, float pace, float dt, ref Limb right, ref Limb left, bool hands)
         {
-            float seconds = Mathf.Lerp(s.swing.x, s.swing.y, pace); Runs(ref right, seconds, dt, hands); Runs(ref left, seconds, dt, hands);
-            float a = Late(m, right, rightHome), b = Late(m, left, leftHome), step = s.stride * scale, far = step * 1.7f; bool first = a >= b;
-            for (int i = 0; i < 2; i++, first = !first)
+            float step = s.stride * scale;
+            float seconds = Mathf.Min(Mathf.Lerp(s.swing.x, s.swing.y, pace),
+                1.45f * step / Mathf.Max(0.01f, m.Speed.magnitude));
+            Runs(ref right, seconds, dt, hands);
+            Runs(ref left, seconds, dt, hands);
+            if (!right.known) Goes(m, s, scale, rightHome, 0f, ref right, left, hands);
+            if (!left.known) Goes(m, s, scale, leftHome, 0f, ref left, right, hands);
+            float a = Late(m, right, rightHome), b = Late(m, left, leftHome);
+            if (!hands && !right.swings && !left.swings && (_rightHand.swings || _leftHand.swings))
             {
-                if (first) { if (!right.known || !right.swings && a > step && (!left.swings || a > far)) Goes(m, s, scale, rightHome, seconds, ref right, left, hands); }
-                else if (!left.known || !left.swings && b > step && (!right.swings || b > far)) Goes(m, s, scale, leftHome, seconds, ref left, right, hands);
+                // Start the diagonal together, even when the feet are between rows.
+                if (_leftHand.swings && _leftHand.t == 0f && a > step * 0.55f)
+                    Goes(m, s, scale, rightHome, seconds, ref right, left, false);
+                if (_rightHand.swings && _rightHand.t == 0f && b > step * 0.55f)
+                    Goes(m, s, scale, leftHome, seconds, ref left, right, false);
             }
-            // nothing left within reach (the lattice's foot, a hole): it lets go
-            if (right.known && !right.swings && a > far * 1.6f) right.known = false; if (left.known && !left.swings && b > far * 1.6f) left.known = false;
+            else if (!right.swings && !left.swings)
+            {
+                // Lead with the opposite foot. Let the farther limb take priority at a turn or a hole.
+                bool first = hands ? _rightNext : !_rightNext;
+                if (Mathf.Abs(a - b) > step * 1.4f) first = a > b;
+                for (int i = 0; i < 2; i++, first = !first)
+                {
+                    if (first && a > step) Goes(m, s, scale, rightHome, seconds, ref right, left, hands);
+                    if (!first && b > step) Goes(m, s, scale, leftHome, seconds, ref left, right, hands);
+                    if (!right.swings && !left.swings) continue;
+                    if (hands) _rightNext = !first;
+                    break;
+                }
+            }
+            if (!right.swings && a > step * 2.7f) right.known = false;
+            if (!left.swings && b > step * 2.7f) left.known = false;
         }
 
         private void Runs(ref Limb limb, float seconds, float dt, bool hand) { if (!limb.swings) return; limb.t += dt / Mathf.Max(0.02f, seconds); if (limb.t < 1f) return; limb.swings = false; limb.t = 1f; if (hand) Grips++; }
@@ -77,7 +109,8 @@ namespace ShiftJam
 
         private static void Goes(TrellisMotion m, TrellisSettings s, float scale, Vector2 home, float seconds, ref Limb limb, in Limb other, bool hand)
         {
-            home += m.Speed * seconds; /* where the body will be when it lands: aimed at where it is now, it came down behind it at speed */ if (!m.On.Nearest(home.x, home.y, other.known ? other.on : new Vector2Int(-99, -99), out Vector2Int to)) return;
+            home += Vector2.ClampMagnitude(m.Speed * seconds, s.stride * 1.4f * scale);
+            if (!m.On.Nearest(home.x, home.y, other.known ? other.on : new Vector2Int(-99, -99), out Vector2Int to)) return;
             var was = limb; limb.on = to; if (Late(m, new Limb { on = to, known = true }, home) > s.stride * scale * 1.8f) { limb = was; return; }
             if (was.known && was.on == to) return; bool had = was.known; limb.from = had ? Hold(m, was, hand ? s.wrist * scale : s.ankle * scale) : Vector3.zero; limb.known = true; limb.swings = had; limb.t = had ? 0f : 1f;
         }
@@ -88,7 +121,10 @@ namespace ShiftJam
         private static bool Where(TrellisMotion m, TrellisSettings s, float scale, in Limb limb, float off, out Vector3 at)
         {
             at = default; if (!limb.known) return false; at = Hold(m, limb, off * scale); if (!limb.swings) return true;
-            float k = Mathf.SmoothStep(0f, 1f, limb.t); at = Vector3.Lerp(limb.from, at, k) + m.Out * (Mathf.Sin(k * Mathf.PI) * s.lifts * scale); return true;
+            float k = Mathf.SmoothStep(0f, 1f, limb.t);
+            float lift = Mathf.Min(s.lifts * scale, Vector3.Distance(limb.from, at) * 0.16f);
+            at = Vector3.Lerp(limb.from, at, k) + m.Out * (Mathf.Sin(k * Mathf.PI) * lift);
+            return true;
         }
 
         private static Vector3 Over(Animator body, bool right, Vector3 at)

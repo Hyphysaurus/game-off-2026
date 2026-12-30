@@ -15,6 +15,12 @@ MonoBehaviour:
   on: 1
   toy: 1
   lifeSize: 0
+  showShoes: 1
+  outsole: {fileID: 2100000, guid: ed234413d95effc4abab450c63997acc, type: 2}
+  grindPlate: {fileID: 2100000, guid: 58c0a66ef24397448b842a55131691d9, type: 2}
+  shoeWidth: 0.19
+  shoeLength: 0.36
+  ankleDrop: 0.095
   catchWide: 0.8
   catchWideHop: 1.5
   catchAbove: 0.3

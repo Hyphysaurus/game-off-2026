@@ -66,7 +66,7 @@ namespace ShiftJam
             BuildExpressway(r4);   // the raised loop round the room (D-0048), after everything it has to route round is standing
 
             // ---- portals between rooms ----
-            WireLane(r3, r3Start, r4, r4Entry);
+            WireLane(r3, r3Start, r5Start);
             WireWardrobe(r4, r5, r5Start, wardrobeFront);
             PuzzleCues();
             PlaceRides(course);
@@ -87,14 +87,19 @@ namespace ShiftJam
                 var doors = r4.GetComponentsInChildren<Door>();
                 var so = new SerializedObject(tp); var calls = so.FindProperty("onUsed.m_PersistentCalls.m_Calls"); calls.arraySize = doors.Length;
                 for (int i = 0; i < doors.Length; i++) Listener(calls.GetArrayElementAtIndex(i), doors[i], typeof(Door).AssemblyQualifiedName, "Open");
+                var reveal = r4.Find("Reveal")?.GetComponent<RoomReveal>();
+                if (reveal != null)
+                {
+                    calls.arraySize = doors.Length + 1;
+                    Listener(calls.GetArrayElementAtIndex(doors.Length), reveal, typeof(RoomReveal).AssemblyQualifiedName, nameof(RoomReveal.Play));
+                }
                 so.ApplyModifiedPropertiesWithoutUndo();
                 Log.AppendLine("R5 top -> wardrobe front, opens " + doors.Length + " doors");
             }
         }
 
-        /// <summary>The lane's two doors: the bedroom's toy door (its old Goal becomes a Portal) to the lane's start, the
-        /// lane's exit to the playroom entry, and the first time through the exit the playroom reveal plays (D-0023).</summary>
-        static void WireLane(Transform r3, Transform r3Start, Transform r4, Transform r4Entry)
+        /// <summary>Bedroom toy door to the hall, hall shelf to the wardrobe.</summary>
+        static void WireLane(Transform r3, Transform r3Start, Transform wardrobeStart)
         {
             var toyGoal = GameObject.Find("Room/Bedroom/Goal");
             if (toyGoal != null)
@@ -104,13 +109,8 @@ namespace ShiftJam
                 Set(p, "target", r3Start); Set(p, "requiredSize", (int)ShiftSize.Toy);
                 Log.AppendLine("toy door -> R3");
             }
-            var laneExit = r3.Find("ExitPortal"); if (laneExit != null) Set(laneExit.GetComponent<Portal>(), "target", r4Entry);
-            var reveal = r4.Find("Reveal"); if (laneExit != null && reveal != null)
-            {
-                var pso = new SerializedObject(laneExit.GetComponent<Portal>()); var calls = pso.FindProperty("onUsed.m_PersistentCalls.m_Calls");
-                calls.arraySize = 1; Listener(calls.GetArrayElementAtIndex(0), reveal.GetComponent<RoomReveal>(), typeof(RoomReveal).AssemblyQualifiedName, "Play"); pso.ApplyModifiedPropertiesWithoutUndo();
-                Log.AppendLine("lane exit -> playroom reveal");
-            }
+            var laneExit = r3.Find("ExitPortal");
+            if (laneExit != null) Set(laneExit.GetComponent<Portal>(), "target", wardrobeStart);
         }
 
         // =====================================================================================

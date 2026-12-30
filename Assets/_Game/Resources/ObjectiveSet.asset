@@ -116,45 +116,13 @@ MonoBehaviour:
       needed: 1
     room: Hallway
     thought: 
-  - id: core-a
-    text: 'Grow: the core in the army fort'
-    target: 
-    doneWhen:
-    - when: 7
-      objects:
-      - Environment/Zones/R3_Playroom/CoreA_Grow
-      scene: Greybox
-      needed: 1
-    room: Playroom
-    thought: 
-  - id: safe
-    text: Lift the safe off the wardrobe hole
-    target: 
-    doneWhen:
-    - when: 5
-      objects:
-      - Environment/Zones/R3_Playroom/Safe
-      scene: Greybox
-      needed: 1
-    room: Playroom
-    thought: 
-  - id: core-b
-    text: 'Shrink: the core on the desk'
-    target: 
-    doneWhen:
-    - when: 7
-      objects:
-      - Environment/Zones/R3_Playroom/CoreB_Shrink
-      scene: Greybox
-      needed: 1
-    room: Playroom
-    thought: 
   - id: wardrobe
-    text: Go into the hole under the wardrobe
-    target: Environment/Zones/R3_Playroom/WardrobeHole
+    text: Enter the wardrobe at toy size
+    target: Environment/Zones/R2_FlatzoneHallway/ExitPortal
     doneWhen:
     - when: 8
       objects:
+      - Environment/Zones/R2_FlatzoneHallway/ExitPortal
       - Environment/Zones/R3_Playroom/WardrobeHole
       scene: Greybox
       needed: 1
@@ -163,20 +131,15 @@ MonoBehaviour:
       - Environment/Zones/R3_Playroom/Playroom Wardrobe/CP_start
       scene: Greybox
       needed: 1
-    room: Playroom
+    room: Hallway
     thought: 
   - id: core-c
     text: Climb up through the wardrobe
     target: House Wardrobe Climb/6 The string of lights/Out on top
     doneWhen:
-    - when: 7
-      objects:
-      - Environment/Zones/R3_Playroom/Playroom Wardrobe/CoreC_Grow
-      scene: Greybox
-      needed: 1
     - when: 8
       objects:
-      - Environment/Zones/R3_Playroom/Playroom Wardrobe/TopPortal
+      - House Wardrobe Climb/6 The string of lights/Out on top
       scene: Greybox
       needed: 1
     - when: 3
@@ -1009,7 +972,7 @@ MonoBehaviour:
     size: {x: 292, y: 16, z: 21}
   - id: playroom
     title: THE PLAYROOM
-    line: Grow, lift the safe, shrink into the wardrobe
+    line: Ride the lights to the window. The safe hides a way back.
     colour: {r: 1, g: 0.81960785, b: 0.4, a: 1}
     onGround: 0
     centre: {x: 480, y: 65, z: -140}
@@ -1123,14 +1086,8 @@ MonoBehaviour:
     line: The little door is open. Go on through.
   - step: tall-end
     line: Follow the hallway to its tall end. There's room to grow there.
-  - step: core-a
-    line: There's a grow core in the army fort.
-  - step: safe
-    line: Lift the safe off the hole under the wardrobe.
-  - step: core-b
-    line: The shrink core is up on the desk.
   - step: wardrobe
-    line: Small again? In you go, under the wardrobe.
+    line: Try the high shelf in the hall or the gap behind the playroom safe.
   - step: core-c
     line: Scarves, shoe boxes, hangers... I can climb all of that.
   - step: sill
@@ -1196,7 +1153,7 @@ MonoBehaviour:
   - id: playroom
     title: Playroom
     room: Playroom
-    order: 2
+    order: 3
     scene: Greybox
     wholeScene: 0
     fromStart: 0
@@ -1204,7 +1161,7 @@ MonoBehaviour:
   - id: wardrobe
     title: Wardrobe
     room: Wardrobe
-    order: 3
+    order: 2
     scene: Greybox
     wholeScene: 0
     fromStart: 0

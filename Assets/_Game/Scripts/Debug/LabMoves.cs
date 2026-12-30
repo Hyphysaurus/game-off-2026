@@ -47,7 +47,7 @@ namespace ShiftJam
             if (!EditorPrefs.GetBool(Key, false)) return;
             foreach (PlayerMotor motor in Object.FindObjectsByType<PlayerMotor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
-                if (motor.TryGetComponent(out Acrobat _)) continue;
+                if (motor.TryGetComponent(out Acrobat _) && motor.TryGetComponent(out Jetpack _)) continue;   // D-0659: the game gives them itself now
                 DeviceLab.Give(motor.gameObject); PlayLog.Tell("lab moves on: triple jump, long jump, backflip, side flip, spin, rolling ball, wall run (marked walls), climbing, rails, monkey bars, trellis, ground pound, dive, jetpack (not worn)");
             }
         }

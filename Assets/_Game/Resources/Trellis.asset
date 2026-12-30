@@ -43,12 +43,15 @@ MonoBehaviour:
   hangs: {fileID: -203655887218126122, guid: 6ed89b2c1f76cfe44b7213b90005d95b, type: 3}
   fade: 0.14
   pace: 1.22
-  bodyIn: 0.14
-  handsApart: 0.24
-  feetApart: 0.15
-  feetBelow: 1.18
-  stride: 0.42
-  swing: {x: 0.2, y: 0.1}
+  bodyIn: 0.05
+  handsApart: 0.21
+  feetApart: 0.12
+  feetBelow: 1.36
+  handsUp: 0.24
+  kneesOut: 0.28
+  elbowsOut: 0.45
+  stride: 0.6
+  swing: {x: 0.24, y: 0.15}
   lifts: 0.095
   wrist: 0.08
   ankle: 0.12

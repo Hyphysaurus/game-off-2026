@@ -91,7 +91,7 @@ namespace ShiftJam
             _count = goesOn ? _count + 1 : 1; if (_count == 1) return false;
             bool third = _count == 3; if (own > _motor.WalkSpeed + 0.5f) Keep(Mathf.Max(own, _motor.Momentum) + _s.gains);
             _motor.Leap(third ? _s.third : _s.second, !(third && _s.thirdFull));
-            if (third) { if (_antics != null) _antics.FlipNow(); Shows(_s.view); } else Shows(0f);
+            if (third) { if (_antics != null) _antics.FlipNow(); Shows(_s.view, MoveJuice.Move.Third); } else Shows(0f, MoveJuice.Move.Second);
             Playtest.PlayLog.Tell($"jump: {(third ? "third" : "second")} in a row at {own:F0}"); return true;
         }
 
@@ -100,7 +100,7 @@ namespace ShiftJam
             if (!_s.longJump || _stance == null || !_stance.Crouched || own < _s.longFrom || Time.time - _stance.CrouchedAt > _s.longWindow) return false;
             float s = Scale; Vector3 way = _motor.Stick(_input.Move); if (way.sqrMagnitude < 0.05f) way = _motor.PlanarVelocity; way.y = 0f;
             _motor.Kick(way.normalized * (Mathf.Min(_s.fastest, Mathf.Max(own, _s.longSpeed)) * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.longHeight * s), _s.steer * s, _s.drag);
-            _stance.SpendCrouch(); _count = 0; _long = true; Shows(_s.view);
+            _stance.SpendCrouch(); _count = 0; _long = true; Shows(_s.view, MoveJuice.Move.Long);
             Playtest.PlayLog.Tell($"jump: long, from {own:F0}"); return true;
         }
 
@@ -112,7 +112,7 @@ namespace ShiftJam
             Vector3 wish = _motor.Stick(_input.Move); wish.y = 0f; bool asks = wish.sqrMagnitude >= 0.2f;
             if (own >= _s.sideFrom && (!asks || Vector3.Angle(wish, _motor.PlanarVelocity) < 90f)) { _ran = _motor.PlanarVelocity; _ranAt = Time.time; }   // kept a moment: between two keys the stick is let go, and he brakes hard
             if (!asks || Time.time - _ranAt > 0.2f || Vector3.Angle(wish, _ran) < _s.sideAngle) return;
-            _ranAt = -10f; _turnedAt = Time.time; _turnTo = wish.normalized; MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale); if (_s.skid != null) { Ear.pitch = Random.Range(0.95f, 1.1f); Ear.PlayOneShot(_s.skid, _s.skidLoud); }
+            _ranAt = -10f; _turnedAt = Time.time; _turnTo = wish.normalized; if (!MoveJuice.Did(this, MoveJuice.Move.Skid, _ran)) MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale); if (_s.skid != null) { Ear.pitch = Random.Range(0.95f, 1.1f); Ear.PlayOneShot(_s.skid, _s.skidLoud); }
         }
 
         /// <summary>Over along his way, side on, and round to face it by the end (D-0632).</summary>
@@ -129,15 +129,15 @@ namespace ShiftJam
             _stance.SpendCrouch(); Flips(back * _s.backSpeed, _s.backHigh, back); Backwards = true; Playtest.PlayLog.Tell("jump: backflip"); return true;
         }
 
-        private void Flips(Vector3 goes, float high, Vector3 over, float from = 0f, float side = 0f) { _flipYaw = from; _flipSide = side; Backwards = false; float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view); }
+        private void Flips(Vector3 goes, float high, Vector3 over, float from = 0f, float side = 0f) { _flipYaw = from; _flipSide = side; Backwards = false; float s = Scale; _count = 0; _motor.Kick(goes * s + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * high * s), _s.steer * s, _s.drag); _flip = 0f; _flipWay = over; Shows(_s.view, side != 0f || from != 0f ? MoveJuice.Move.Side : MoveJuice.Move.Back); }
 
         // ---------- what is seen and heard ----------
 
         private AudioSource Ear { get { if (_ear == null) { _ear = gameObject.AddComponent<AudioSource>(); _ear.playOnAwake = false; _ear.spatialBlend = 0f; } return _ear; } }
 
-        private void Shows(float view)
+        private void Shows(float view, MoveJuice.Move move)
         {
-            _motor.KeepAirJump(_s.planeWaits); MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale);
+            _motor.KeepAirJump(_s.planeWaits); if (MoveJuice.Did(this, move)) return; MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale);
             if (view > 0f) { ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null) rig.PunchFov(view, 0.35f); }
             AudioClip c = _s.jumps.Length > 0 ? _s.jumps[Random.Range(0, _s.jumps.Length)] : null; if (c == null) return;
             Ear.pitch = Random.Range(0.94f, 1.08f); Ear.PlayOneShot(c, _s.loud);

@@ -84,7 +84,8 @@ namespace ShiftJam
                 float along = r.Nearest(feet, out Vector3 p); if (!r.Closed && (along <= 0f || along >= r.Length)) continue;   // past its end
                 Vector3 off = feet - p; float high = off.y - r.Thick; off.y = 0f; if (off.magnitude > wide || high > over || high < -under || off.sqrMagnitude >= near) continue; near = off.sqrMagnitude; best = r; at = along;
             }
-            if (best != null) On(best, at);
+            if (best == null) return; if (_skates == null) TryGetComponent(out _skates); if (_skates != null && !_skates.Owned) { _skates.Missed(); return; }   // D-0657
+            On(best, at);
         }
 
         private void On(GrindRail rail, float at)
@@ -115,7 +116,7 @@ namespace ShiftJam
             _lean = Mathf.Lerp(_lean, push * _s.lean, 1f - Mathf.Exp(-9f * dt)); _bend = Mathf.Lerp(_bend, bend, 1f - Mathf.Exp(-7f * dt)); Way = next; Strain = Mathf.Max(Mathf.Abs(_bend) / Mathf.Max(1f, _s.bendMost), _input.CrouchHeld && Speed > (_s.braked + 1f) * s ? 1f : 0f);
             // something in the way: for a moment it is pushed past, then it lets go
             if (Time.time - _since > Settle && (transform.position - _expected).sqrMagnitude > s * s) { _stuck += dt; if (_stuck > 0.25f) { Off(-flat * (3f * s) + Vector3.up * (3f * s), "ran into something"); return; } } else _stuck = 0f;
-            Vector3 feet = p + Vector3.up * (r.Thick + 0.02f * s); float on = (Time.time - _since) / Settle; if (on < 1f) feet = Vector3.Lerp(_from + (feet - _from) * on, feet, on);
+            Vector3 feet = p + Vector3.up * (r.Thick + (0.02f + (_skates != null ? _skates.Lift : 0f)) * s); float on = (Time.time - _since) / Settle; if (on < 1f) feet = Vector3.Lerp(_from + (feet - _from) * on, feet, on);
             Vector3 pull = Vector3.ClampMagnitude((feet - transform.position) / dt, _s.fastest * 2f * s); _expected = transform.position + pull * dt;
             _motor.SetPull(pull); _motor.PullYaw = Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg; _motor.PullOwnsJump = true;
             if (_s.juice && _s.stream != null) return; _spark -= dt * Speed / Mathf.Max(0.1f, _s.cruise * s); if (_spark <= 0f) { _spark = _s.sparksEvery; Spark(1f); }   // (without the stream: single sparks)
@@ -169,13 +170,14 @@ namespace ShiftJam
         private void LateUpdate()
         {
             if (_s == null || _stance.Weight <= 0f) return;
+            BodyLean.AlongFeet(Body, transform.position, Way, _stance.Weight);   // both skates on the rail (D-0657)
             float lean = (_lean + _bend + _juice.Sway) * _stance.Weight;
             if (Mathf.Abs(lean) >= 0.1f)
                 BodyLean.Tip(Body, transform.position, _side * Mathf.Sign(lean), Mathf.Abs(lean), Vector3.zero);
-            if (Riding && _s.showShoes) _shoes.Draw(Body, _s, Scale);
+            if (Riding && _s.showShoes && (_skates == null || !_skates.Shown)) _shoes.Draw(Body, _s, Scale);
         }
 
-        private readonly GrindShoes _shoes = new GrindShoes();
+        private readonly GrindShoes _shoes = new GrindShoes(); private Skates _skates;
 
         private void Spark(float share) => MiniGameBursts.Play(_s.sparks, transform.position, _s.sparksSize * Scale * share);
 

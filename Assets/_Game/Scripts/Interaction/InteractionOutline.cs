@@ -32,7 +32,7 @@ namespace ShiftJam
         private Camera _camera;
         private Transform _target;
         private Material _ink, _gold;
-        private bool _loaded;
+        private bool _loaded; private float _since;
         private readonly List<Renderer> _renderers = new List<Renderer>();
         private readonly List<Material> _materials = new List<Material>();
         private readonly List<Part> _parts = new List<Part>();
@@ -67,6 +67,7 @@ namespace ShiftJam
             bool kid = _interactor.Shifter != null && _interactor.Shifter.Size == ShiftSize.Kid;
             float width = kid ? 4.5f : 3f;
             if (!PlayerOptions.StrongOutline) width *= 0.6f;
+            width *= 1f + 1.1f * Mathf.Pow(1f - Mathf.Clamp01((Time.unscaledTime - _since) / 0.22f), 2f);   // D-0661: a thick edge that settles, so the eye catches what was chosen
             _gold.SetFloat(WidthId, width);
             _ink.SetFloat(WidthId, width + 1.75f);
             int surfaces = 0;
@@ -122,7 +123,7 @@ namespace ShiftJam
         private void Track(Transform target)
         {
             Clear();
-            _target = target;
+            _target = target; _since = Time.unscaledTime;
             target.GetComponentsInChildren(false, _renderers);
             int skinnedParts = 0;
             foreach (Renderer source in _renderers)

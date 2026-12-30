@@ -40,6 +40,12 @@ namespace ShiftJam
             if (s.bars && !p.TryGetComponent(out BarSwinger _)) p.AddComponent<BarSwinger>();
             if (s.rails && !p.TryGetComponent(out RailGrinder _)) p.AddComponent<RailGrinder>();
             if (s.wallRun && !p.TryGetComponent(out WallRunner _)) p.AddComponent<WallRunner>();
+            // D-0659, his rule of 30 Dec: what the body can do is there from the start, gear is found along the way
+            if (s.bigJumps && !p.TryGetComponent(out Acrobat _)) p.AddComponent<Acrobat>();
+            if (s.pound && !p.TryGetComponent(out GroundPound _)) p.AddComponent<GroundPound>();
+            if (s.spin && !p.TryGetComponent(out AirSpin _)) p.AddComponent<AirSpin>();
+            if (s.ball && p.TryGetComponent(out PlayerMoves _) && !p.TryGetComponent(out BallRoll _)) p.AddComponent<BallRoll>();
+            if (s.jetpack && !p.TryGetComponent(out Jetpack _)) p.AddComponent<Jetpack>();   // not his until he finds it
             if (!p.TryGetComponent(out PlayerTravel _)) p.AddComponent<PlayerTravel>();
         }
 

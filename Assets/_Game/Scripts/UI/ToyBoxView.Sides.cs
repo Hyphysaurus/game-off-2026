@@ -51,23 +51,25 @@ namespace ShiftJam
         private readonly Dictionary<int, PixelStage.Model> _gearModels = new Dictionary<int, PixelStage.Model>();
         private int _gearPick;
 
-        private static Rect GearPx(int i) => new Rect(i % 4 * PixelStage.GearSquare, PixelStage.BoardHigh + i / 4 * PixelStage.GearSquare, PixelStage.GearSquare, PixelStage.GearSquare);
-        private static Rect HollowAt(int i) => new Rect(30f + i % 4 * (PlateWide + 14f), 22f + i / 4 * 202f, PlateWide, 190f);
+        private static int _across = 4;   // five in a row when there are more than eight (the pixel sheet is five wide)
+        private static float Plate => _across == 4 ? PlateWide : (4f * PlateWide - 14f) / 5f;
+        private static Rect GearPx(int i) => new Rect(i % _across * PixelStage.GearSquare, PixelStage.BoardHigh + i / _across * PixelStage.GearSquare, PixelStage.GearSquare, PixelStage.GearSquare);
+        private static Rect HollowAt(int i) => new Rect(30f + i % _across * (Plate + 14f), 22f + i / _across * 202f, Plate, 190f);
         private PixelStage.Model GearModel(int i) => _gearModels.TryGetValue(i, out PixelStage.Model m) ? m : null;
 
         private void BuildGear(RectTransform wall)
         {
             var shown = new List<ToyBoxSettings.Gear>();
-            foreach (ToyBoxSettings.Gear g in _s.gear) if (g != null && shown.Count < 8) shown.Add(g);
+            foreach (ToyBoxSettings.Gear g in _s.gear) if (g != null && shown.Count < 10) shown.Add(g); _across = shown.Count > 8 ? 5 : 4;
             _gear = new Hollow[shown.Count];
             for (int i = 0; i < _gear.Length; i++)
             {
                 Rect at = HollowAt(i); var h = _gear[i] = new Hollow { Gear = shown[i] };
                 h.Plate = Framed(Box(wall, shown[i].title, at.x, at.y, at.width, at.height), TealLit, TealDark, 5f, out h.Face);
                 RectTransform on = h.Plate.rectTransform;
-                h.Look = Picture4(Box(on, "Look", (PlateWide - 128f) * 0.5f, 30f, 128f, 128f), GearPx(i));
-                h.Key = Text(Box(on, "Key", 12f, 7f, 160f, 24f), 16, Gold);
-                h.Name = Text(Box(on, "Name", 0f, 160f, PlateWide, 24f), 16, Cream, TextAlignmentOptions.Center);
+                h.Look = Picture4(Box(on, "Look", (Plate - 128f) * 0.5f, 30f, 128f, 128f), GearPx(i));
+                h.Key = Text(Box(on, "Key", 12f, 7f, Plate - 24f, 24f), 16, Gold);
+                h.Name = Text(Box(on, "Name", 0f, 160f, Plate, 24f), 16, Cream, TextAlignmentOptions.Center);
             }
         }
 
@@ -93,6 +95,7 @@ namespace ShiftJam
                 case ToyBoxSettings.GearKind.Charge: return _player.TryGetComponent(out ShiftCharge _);
                 case ToyBoxSettings.GearKind.Grenades: return _player.TryGetComponent(out GrenadeThrower _);
                 case ToyBoxSettings.GearKind.Springs: return _player.TryGetComponent(out SpringShoes springs) && springs.Owned;
+                case ToyBoxSettings.GearKind.Skates: return _player.TryGetComponent(out Skates skates) && skates.Owned;
                 default: return false;
             }
         }
@@ -104,7 +107,7 @@ namespace ShiftJam
                 Hollow h = _gear[i]; bool found = Found(i), picked = i == _gearPick && _side == Side.Gear;
                 h.Plate.color = picked ? Gold : found ? TealLit : Teal; h.Face.color = picked ? Teal : TealDark;
                 h.Name.text = found ? h.Gear.title : _s.unknown; h.Name.color = found ? Cream : Mist;
-                h.Name.characterSpacing = 0f; float wide = h.Name.GetPreferredValues(h.Name.text).x; if (wide > PlateWide - 10f) h.Name.characterSpacing = -Mathf.Min(12f, (wide - PlateWide + 10f) / Mathf.Max(1, h.Name.text.Length) / 16f * 100f);
+                h.Name.characterSpacing = 0f; float wide = h.Name.GetPreferredValues(h.Name.text).x; if (wide > Plate - 10f) h.Name.characterSpacing = -Mathf.Min(12f, (wide - Plate + 10f) / Mathf.Max(1, h.Name.text.Length) / 16f * 100f);
                 h.Key.text = found ? Key(h.Gear.key, h.Gear.padKey) + (InSlot(h.Gear.kind) ? "  " + _s.inSlot : "") : ""; h.Key.color = Gold;
                 h.Look.enabled = GearModel(i) != null;
                 h.Look.color = found ? Color.white : new Color(0.01f, 0.05f, 0.07f, 1f);   // a dark shape: something goes here
@@ -128,7 +131,7 @@ namespace ShiftJam
             if (_gear.Length == 0) return Ask.Nothing;
             int over = Over(h.Mouse, _gear.Length, HollowAt), to = _gearPick;
             if ((h.MouseMoved || h.Pressed) && over >= 0) to = over;
-            if (h.X != 0 || h.Y != 0) { int x = Mathf.Clamp(to % 4 + h.X, 0, 3), y = Mathf.Clamp(to / 4 + h.Y, 0, 1); to = Mathf.Min(_gear.Length - 1, y * 4 + x); }
+            if (h.X != 0 || h.Y != 0) { int x = Mathf.Clamp(to % _across + h.X, 0, _across - 1), y = Mathf.Clamp(to / _across + h.Y, 0, 1); to = Mathf.Min(_gear.Length - 1, y * _across + x); }
             if (to != _gearPick) { _gearPick = to; UiAudio.Play(UiAudio.Kind.Move); FillGear(); GearWords(); }
             if (h.Look) LookAtGear();
             else if (h.Ok || (h.Pressed && over >= 0)) return UseGear();

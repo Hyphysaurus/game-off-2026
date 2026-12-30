@@ -33,9 +33,9 @@ namespace ShiftJam
             private static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);
             private Material Mat(string path) { var m = AssetDatabase.LoadAssetAtPath<Material>(path); l.Check(m != null, path); return m; }
 
-            internal ClimbsMaker(MiniGameLanding landing)
+            internal ClimbsMaker(MiniGameLanding landing, string asset = "Climbs")
             {
-                l = landing; root = l.Root; look = new Carpentry(Child(root, "Wool, cloth and rope"), "Climbs"); over = new Carpentry(Child(root, "Lights on edges"), "ClimbsGo");
+                l = landing; root = l.Root; look = new Carpentry(Child(root, "Wool, cloth and rope"), asset); over = new Carpentry(Child(root, "Lights on edges"), asset + "Go");
                 wool = new[] { "Red", "Cream", "Green", "Blue", "Plum" }.Select(n => Mat(House + "Wool_" + n + ".mat")).ToArray(); glow = Mat(House + "Travel_Glow.mat"); hanger = Mat(House + "Wardrobe_Hanger.mat"); paper = Mat(Data + "PaperSheet.mat"); tape = Mat(Data + "PackingTape.mat"); wood = DownMats.Stair;
                 Transform line = Objectives.Resolve(l.Scene, Yard + "Clothesline 1/Rope"); l.Check(line != null, "the first washing line's rope"); rope = line != null ? line.GetComponent<Renderer>().sharedMaterial : null;
             }

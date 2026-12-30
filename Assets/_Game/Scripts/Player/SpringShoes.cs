@@ -87,13 +87,13 @@ namespace ShiftJam
 
         // ---------- the coils under the feet ----------
 
-        private RailGrinder _rail;
+        private RailGrinder _rail; private Skates _skates;
         private void Show(bool on) { if (_coils != null) foreach (Transform c in _coils) if (c != null && c.gameObject.activeSelf != on) c.gameObject.SetActive(on); }
 
         private void LateUpdate()
         {
             if (_s == null || _s.coil == null || _s.coilMaterial == null) return;
-            if (Owned && _rail == null) TryGetComponent(out _rail);
+            if (Owned && _rail == null) TryGetComponent(out _rail); if (Owned && _skates == null) TryGetComponent(out _skates); if (_skates != null && _skates.Shown) { Show(false); return; }
             if (_rail != null && _rail.Riding && GrindSettings.Load() is GrindSettings grind && grind.showShoes)
             { Show(false); return; }
             bool on = Owned && (_shifter == null || _shifter.Size == ShiftSize.Toy) && Feet(); Show(on); if (!on) return; if (_coils == null) Make();

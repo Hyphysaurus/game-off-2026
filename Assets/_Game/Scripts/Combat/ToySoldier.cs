@@ -763,6 +763,7 @@ namespace ShiftJam
         {
             aim = Vector3.zero; root = null;
             if (GameMode.Current == GameMode.Mode.Build) return false;   // the builder is not a target
+            if (TreasureGet.Playing || RoomReveal.Playing) return false;   // D-0664: nobody shoots at him while the game has his hands
             float chest;   // above the target's feet
             var fp = FirstPersonMode.Active;
             if (fp != null && fp.Body != null && fp.Body.isActiveAndEnabled)

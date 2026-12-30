@@ -131,6 +131,7 @@ namespace ShiftJam
                 case TreasureItem.Grants.Hook: return who.TryGetComponent(out Grapple h) && h.Owned;
                 case TreasureItem.Grants.PaperPlane: return who.TryGetComponent(out Glider g) && g.Owned;
                 case TreasureItem.Grants.SpringShoes: return who.TryGetComponent(out SpringShoes s) && s.Owned;
+                case TreasureItem.Grants.Skates: return who.TryGetComponent(out Skates k) && k.Owned;
                 case TreasureItem.Grants.Jetpack: return who.TryGetComponent(out Jetpack j) && j.Owned;
                 default: return false;
             }
@@ -148,6 +149,9 @@ namespace ShiftJam
                     break;
                 case TreasureItem.Grants.SpringShoes:
                     if (player.TryGetComponent(out SpringShoes s)) { if (_preview) s.SetOwned(true); else s.Give(); }
+                    break;
+                case TreasureItem.Grants.Skates:
+                    if (player.TryGetComponent(out Skates k)) { if (_preview) k.SetOwned(true); else k.Give(); }
                     break;
                 case TreasureItem.Grants.Jetpack:
                     if (player.TryGetComponent(out Jetpack j)) { if (_preview) { j.SetOwned(true); j.Wear(true); } else j.Give(); }

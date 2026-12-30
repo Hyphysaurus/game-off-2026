@@ -18,6 +18,10 @@ namespace ShiftJam
         [Header("Reach, in units at toy size (scaled with size)")]
         [SerializeField, Tooltip("How far from the chest a thing can be grabbed.")] private float reach = 3.5f;
         [SerializeField, Tooltip("Height of the chest above the feet.")] private float chestHeight = 1.1f;
+        [Header("Help with choosing (D-0661, his note of 29 Dec: \"very clunky\")")]
+        [SerializeField, Min(0f), Tooltip("With nothing right under the aim: the loose thing nearest to the aim within this. Units at toy size.")] private float helps = 0.55f;
+        [SerializeField, Min(0f), Tooltip("And with nothing there: what lies right before the feet, this far ahead.")] private float helpsAhead = 1.1f;
+        [SerializeField, Min(0f), Tooltip("What was chosen stays chosen this long after the aim has left it, seconds.")] private float keeps = 0.18f;
         [Header("Carry in the arms (D-0042), units at toy size (scaled with size)")]
         [SerializeField, Tooltip("Height of a carried prop's middle above the feet (raised when a tall prop would touch the ground).")] private float carryHeight = 0.8f;
         [SerializeField, Tooltip("Gap between the body and a carried prop's near side.")] private float carryGap = 0.1f;
@@ -49,7 +53,7 @@ namespace ShiftJam
         private readonly System.Collections.Generic.List<Collider> _solids = new System.Collections.Generic.List<Collider>();
         private GrabSettle.Original _was;
         private Carryable _heldCarry;
-        private GameObject _target;
+        private GameObject _target; private float _seenAt = -10f, _lookAt; private GameObject _helped;
         private int _busyFrame = -1;
         private Transform _footprint; private Renderer _footprintRenderer; private MaterialPropertyBlock _block;
 
@@ -122,7 +126,7 @@ namespace ShiftJam
             if (Holding) { StartSetDown(); return true; }
             if (_target == null) return false;
             // Never substitute a different prop for the one that was outlined when E was pressed.
-            if (FindView() && Aim(out _) == _target) Grab(_target);
+            if (FindView() && Choose(out _) == _target) Grab(_target);
             return true;
         }
 
@@ -156,7 +160,7 @@ namespace ShiftJam
             }
             ShowFootprint(false);
             if (!Listening) { Hint = Why = null; _target = null; return; }
-            _target = Aim(out string why);
+            _target = Choose(out string why);
             Hint = _target != null ? "E  Grab" : null;
             Why = why;
         }
@@ -241,6 +245,61 @@ namespace ShiftJam
         }
 
         // ---------- what can be grabbed ----------
+
+        /// <summary>What E would grab: what is under the aim; else, when nothing with its own E is in reach, the loose thing nearest to the aim, or right before the
+        /// feet. What was chosen a moment ago stays, so a shaking hand does not lose it.</summary>
+        private GameObject Choose(out string why)
+        {
+            GameObject on = Aim(out why); if (on != null) { _seenAt = Time.unscaledTime; _helped = null; return on; }
+            if (why != null) return null; IInteractable own = _interactor.Target; if (own != null && !(own is IHintOnly) && !(own is Carried)) return null;
+            if (Time.unscaledTime >= _lookAt || _helped == null) { _lookAt = Time.unscaledTime + 0.07f; _helped = Help(); }
+            if (_helped != null) { _seenAt = Time.unscaledTime; return _helped; }
+            return _target != null && Time.unscaledTime - _seenAt < keeps && Reaches(_target) ? _target : null;
+        }
+
+        private bool Reaches(GameObject root) { Bounds b = SolidBounds(root); Vector3 chest = transform.position + Vector3.up * (chestHeight * Scale); return (b.ClosestPoint(chest) - chest).magnitude <= reach * Scale; }
+
+        private GameObject Help()
+        {
+            float s = Scale, best = float.MaxValue; Vector3 chest = transform.position + Vector3.up * (chestHeight * s), eye = _view.position, way = _view.forward; GameObject found = null; float far = Vector3.Distance(eye, chest) + reach * s;
+            if (helps > 0f)
+            {
+                int n = Physics.SphereCastNonAlloc(eye, helps * s, way, _hits, far, Layers.Seen(~0), QueryTriggerInteraction.Ignore);
+                for (int i = 0; i < n; i++)
+                {
+                    Collider c = _hits[i].collider; if (!Loose(c)) continue; Vector3 at = c.bounds.center, to = at - eye; float along = Vector3.Dot(to, way), aside = (to - way * along).magnitude / s; if (along <= 0f) continue;
+                    GameObject root = Within(c, at, chest, s); if (root == null || !Clear(eye, at, root)) continue; float score = aside - (root == _target ? 0.2f : 0f) + 0.08f * (at - chest).magnitude / s; if (score < best) { best = score; found = root; }
+                }
+                if (found != null) return found;
+            }
+            if (helpsAhead > 0f)
+            {
+                Vector3 middle = transform.position + transform.forward * (helpsAhead * s) + Vector3.up * (0.45f * s); int n = Physics.OverlapSphereNonAlloc(middle, 0.75f * s, Beside, Layers.Seen(~0), QueryTriggerInteraction.Ignore);
+                for (int i = 0; i < n; i++)
+                {
+                    Collider c = Beside[i]; if (!Loose(c)) continue; Vector3 at = c.bounds.center; GameObject root = Within(c, at, chest, s); if (root == null || !Clear(chest, at, root)) continue;
+                    float score = (at - middle).magnitude / s - (root == _target ? 0.2f : 0f); if (score < best) { best = score; found = root; }
+                }
+            }
+            return found;
+        }
+
+        private static readonly Collider[] Beside = new Collider[128];
+        /// <summary>Quickly: could it be lifted at all? Most of a room could not.</summary>
+        private bool Loose(Collider c) => c != null && !c.transform.IsChildOf(transform) && (c.attachedRigidbody != null || c.GetComponentInParent<Carryable>() != null);
+
+        private GameObject Within(Collider c, Vector3 at, Vector3 chest, float s)
+        {
+            if ((c.bounds.ClosestPoint(chest) - chest).magnitude > reach * s) return null; Vector3 ahead = Vector3.ProjectOnPlane(_view.forward, Vector3.up);
+            return Vector3.Dot(at - chest, ahead) < -0.25f * s ? null : Grabbable(c, out _);
+        }
+
+        /// <summary>Nothing solid between: never through a wall or the board of a shelf.</summary>
+        private bool Clear(Vector3 from, Vector3 at, GameObject root)
+        {
+            Vector3 to = at - from; foreach (RaycastHit h in Physics.RaycastAll(from, to.normalized, to.magnitude, Layers.Seen(Physics.DefaultRaycastLayers), QueryTriggerInteraction.Ignore)) if (!h.transform.IsChildOf(root.transform) && !h.transform.IsChildOf(transform) && h.distance < to.magnitude - 0.05f * Scale) return false;
+            return true;
+        }
 
         /// <summary>The grabbable thing on the camera's aim, within reach of the hands and ahead of the player.</summary>
         private GameObject Aim(out string why)

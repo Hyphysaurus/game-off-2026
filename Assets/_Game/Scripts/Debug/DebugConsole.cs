@@ -150,6 +150,7 @@ namespace ShiftJam
                         Say("chest <hook|plane|springs|jetpack|shiftbox>: a treasure chest in front of you, to try the get scene (never saved)");
                         Say("glider: gives (or takes back) the paper-plane glider; as a toy, Jump in the air opens it");
                         Say("hook: gives (or takes back) the grappling hook; as a toy, Q in the air fires it");
+                        Say("skates: gives (or takes back) the skates");
                         Say("springs: gives (or takes back) the spring shoes; as a toy, Jump again in the air");
                         Say("workshop (load the Workshop sandbox) | course (back to the course scene)");
                         Say("save (here, active slot) | save clear (empties the active slot)");
@@ -235,6 +236,10 @@ namespace ShiftJam
                         Say(shoes.Owned ? "spring shoes ON (as a toy, Jump again in the air)" : "spring shoes off");
                         break;
                     }
+                    case "skates":
+                    {
+                        var skates = _player.GetComponent<Skates>(); if (skates == null) { Say("no skates on the player"); break; } skates.SetOwned(!skates.Owned); Say(skates.Owned ? "skates ON (jump on a rail)" : "skates off: no rail holds you"); break;
+                    }
                     case "unlock": Locks(LockCode.Mode.Open, "unlock: every door, gate and hatch stands open"); break;   // D-0643
                     case "relock": Locks(LockCode.Mode.Shut, "relock: everything is shut. Doors open by hand again; gates stay shut until \"unlock\" or \"locks\""); break;
                     case "locks": Locks(LockCode.Mode.Earned, "locks: back to what your save has earned"); break;
@@ -242,7 +247,7 @@ namespace ShiftJam
                     {
                         var g = _player.GetComponent<Glider>(); if (g != null) g.SetOwned(true);
                         var h = _player.GetComponent<Grapple>(); if (h != null) h.SetOwned(true);
-                        var shoes = _player.GetComponent<SpringShoes>(); if (shoes != null) shoes.SetOwned(true);
+                        var shoes = _player.GetComponent<SpringShoes>(); if (shoes != null) shoes.SetOwned(true); var skates = _player.GetComponent<Skates>(); if (skates != null) skates.SetOwned(true);
                         var pack = _player.GetComponent<Jetpack>(); if (pack != null) pack.SetOwned(true);
                         if (cmd == "devices")
                         {

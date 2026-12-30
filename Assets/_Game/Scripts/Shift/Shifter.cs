@@ -67,6 +67,8 @@ namespace ShiftJam
             if (GetComponent<PlayerMotor>() != null && GetComponent<Grapple>() == null) gameObject.AddComponent<Grapple>();
             // The spring shoes (D-0582): nothing until they are found.
             if (GetComponent<PlayerMotor>() != null && GetComponent<SpringShoes>() == null) gameObject.AddComponent<SpringShoes>();
+            // The skates (D-0657): found once, on the feet when a rail is under them.
+            if (GetComponent<PlayerMotor>() != null && GetComponent<Skates>() == null) gameObject.AddComponent<Skates>();
             // The jetpack (D-0628): nothing until its chest is opened.
             if (GetComponent<PlayerMotor>() != null && GetComponent<PlayerInput>() != null && GetComponent<Jetpack>() == null) gameObject.AddComponent<Jetpack>();
             // The air rushing by, on the plane, the parachute, the hook and a rope (D-0573).

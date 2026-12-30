@@ -967,6 +967,18 @@ MonoBehaviour:
     title: The crow's treasure
     room: Garden
     doneWhen: []
+  - id: box-in-a-box
+    title: A box in a box
+    room: Bedroom
+    doneWhen: []
+  - id: nail
+    title: Hit it on the head
+    room: Hallway
+    doneWhen: []
+  - id: seesaw
+    title: What goes up
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

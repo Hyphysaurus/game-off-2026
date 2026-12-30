@@ -129,8 +129,8 @@ MonoBehaviour:
     centre: {x: 300, y: 185, z: -120}
     size: {x: 1600, y: 140, z: 1200}
   - place: upstairs
-    words: The knights in the playroom have one. It lies under the wall of their
-      castle.
+    words: The knights in the playroom have one. It is in a
+      chest on top of their castle.
     centre: {x: 300, y: 54, z: -150}
     size: {x: 1600, y: 122, z: 1200}
   - place: the garden, downstairs, and everywhere else

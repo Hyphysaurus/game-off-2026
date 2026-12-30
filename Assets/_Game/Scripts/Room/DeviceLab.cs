@@ -35,7 +35,8 @@ namespace ShiftJam
             if (player == null) { Debug.LogWarning("DeviceLab: no player set.", this); return; }
             GameObject p = player.gameObject;
             Give(p, wallRun, railGrind, bigJumps, climbing, bars, jetpack, trellis, pound, spin, ball);
-            if (p.TryGetComponent(out Glider plane)) plane.SetOwned(lendTools); if (p.TryGetComponent(out Grapple hook)) hook.SetOwned(lendTools); if (p.TryGetComponent(out SpringShoes shoes)) shoes.SetOwned(lendTools); if (p.TryGetComponent(out Jetpack pack)) pack.SetOwned(false);   // here it is on its stand and in its chest, whatever the save holds
+            if (p.TryGetComponent(out Glider plane)) plane.SetOwned(lendTools); if (p.TryGetComponent(out Grapple hook)) hook.SetOwned(lendTools); if (p.TryGetComponent(out SpringShoes shoes)) shoes.SetOwned(lendTools); if (p.TryGetComponent(out Skates skates)) skates.SetOwned(true);   // a course on rails is done with them
+             if (p.TryGetComponent(out Jetpack pack)) pack.SetOwned(false);   // here it is on its stand and in its chest, whatever the save holds
         }
     }
 }

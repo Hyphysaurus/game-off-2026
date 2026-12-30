@@ -175,6 +175,9 @@ namespace ShiftJam
             }
         }
 
+        /// <summary>A ring for somebody else's moment (MoveJuice).</summary>
+        internal void Ringed(Vector3 at, Vector3 normal, float size, float seconds, Color colour) { if (isActiveAndEnabled && _s != null && _s.on) Burst(at, normal, size, seconds, colour); }
+
         private void Burst(Vector3 at, Vector3 normal, float size, float seconds, Color colour)
         {
             if (_s.ring <= 0f) return;

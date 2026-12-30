@@ -22,6 +22,7 @@ namespace ShiftJam
         private TravelSettings _s; private readonly List<Vector3> _at = new List<Vector3>(); private readonly List<Vector3> _way = new List<Vector3>(); private float[] _bright; private float _length, _lookAt, _far = float.MaxValue, _run, _on;
         private bool _back, _chimed, _near; private int _here; private AudioSource _hum, _bell; private Camera _view; private float _viewAt; private RenderParams _look;
 
+        private bool _ridden;
         /// <summary>The view is near enough for it to be seen.</summary>
         public bool Near => _near;
 
@@ -37,7 +38,7 @@ namespace ShiftJam
         /// <summary>The line cut into even steps.</summary>
         private void Line()
         {
-            if (rail != null) { if (rail.Length <= 0f) rail.Build(); int n = Mathf.Max(1, Mathf.RoundToInt(rail.Length / Every)); for (int i = 0; i <= n; i++) { _at.Add(rail.Point(rail.Length * i / n, out Vector3 to) + Vector3.up * over); _way.Add(to); } _length = rail.Length; return; }
+            if (rail != null) { if (rail.Length <= 0f) rail.Build(); if (_s.railOver > 0f) over = rail.Thick + _s.railOver; int n = Mathf.Max(1, Mathf.RoundToInt(rail.Length / Every)); for (int i = 0; i <= n; i++) { _at.Add(rail.Point(rail.Length * i / n, out Vector3 to) + Vector3.up * over); _way.Add(to); } _length = rail.Length; return; }
             for (int c = 1; c < transform.childCount; c++)
             {
                 Vector3 a = transform.GetChild(c - 1).position, b = transform.GetChild(c).position; float far = Vector3.Distance(a, b); if (far < 0.01f) continue; int n = Mathf.Max(1, Mathf.RoundToInt(far / Every)); Vector3 to = (b - a) / far;
@@ -50,14 +51,15 @@ namespace ShiftJam
             float dt = Time.deltaTime; if (dt <= 0f) return;
             if (Time.time >= _lookAt) { _lookAt = Time.time + (_near ? 0.08f : 0.3f); Look(); }
             _on = Mathf.MoveTowards(_on, _far <= _s.lampsWithin ? 1f : 0f, dt / _s.lampsFade);
-            for (int i = 0; i < lamps.Length; i++) if (lamps[i] != null) { lamps[i].enabled = _on > 0.01f; lamps[i].intensity = _bright[i] * _on; }
-            Hum(dt); if (!_near || _s.pulse == null || _s.pulseLook == null) return;
+            for (int i = 0; i < lamps.Length; i++) if (lamps[i] != null) { lamps[i].enabled = _on > 0.01f; lamps[i].intensity = _bright[i] * _on * _s.lampsShare; }
+            Hum(dt); if (!_near || _s.pulse == null || _s.pulseLook == null) return; if (rail == null && !_s.onWays) return;
+            if (rail != null && _s.untilRidden) { if (!_ridden) for (int i = 0; i < RailGrinder.All.Count; i++) if (RailGrinder.All[i].Current == rail) _ridden = true; if (_ridden) return; }
             _run = Mathf.Repeat(_run + _s.pulsesSpeed * dt, _s.pulsesEvery); float step = _length / (_at.Count - 1), seen = _s.seen * _s.seen; Vector3 eye = _view.transform.position;
             for (float d = _run; d < _length; d += _s.pulsesEvery)
             {
                 float along = _back ? _length - d : d; int i = Mathf.Clamp((int)(along / step), 0, _at.Count - 2); Vector3 p = Vector3.Lerp(_at[i], _at[i + 1], along / step - i); float off = (p - eye).magnitude; if (off * off > seen) continue;
                 float close = Mathf.Clamp01((off - _s.pulseGone) / Mathf.Max(0.1f, _s.pulseWhole - _s.pulseGone)); if (close <= 0f) continue;   // one that ran past the view filled it (his note, 29 Dec)
-                float end = Mathf.Clamp01(Mathf.Min(d, _length - d) / 5f); Vector3 size = new Vector3(_s.pulseSize.x, _s.pulseSize.x, _s.pulseSize.y) * (2f * end * close);   // it grows out of one end and into the other
+                float end = Mathf.Clamp01(Mathf.Min(d, _length - d) / 5f); Vector3 size = new Vector3(_s.pulseSize.x, _s.pulseSize.x * (rail != null ? 0.4f : 1f), _s.pulseSize.y) * (2f * end * close);   // it grows out of one end and into the other
                 Graphics.RenderMesh(_look, _s.pulse, 0, Matrix4x4.TRS(p, Quaternion.LookRotation(_way[i]), size));
             }
         }

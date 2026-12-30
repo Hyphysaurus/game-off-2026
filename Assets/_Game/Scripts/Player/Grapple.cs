@@ -444,7 +444,7 @@ namespace ShiftJam
             if (_input != null && _ropeLength <= _ropeWant + 0.001f * s && _s.swingClimbSpeed > 0f)
             {
                 int direction = (_input.CrouchHeld ? 1 : 0) - (_input.Sprint ? 1 : 0);
-                float least = Mathf.Min(_ropeLimit, _s.swingRopeLeast * s);
+                float least = Mathf.Min(_ropeLimit, _s.climbLeast * s);
                 if ((direction < 0 && _ropeLength > least) || (direction > 0 && _ropeLength < _ropeLimit))
                 {
                     _adjust = direction;
@@ -455,6 +455,7 @@ namespace ShiftJam
             }
             float over = Mathf.Max(0f, _ropeLength - _ropeWant);   // still to be wound in
             if (over < 0.5f * s && _on != null) _on.Hung();
+            if (over < 0.1f * s && Time.time - _at > 0.8f) Toasts.OnceFor(this, "hook-rope", "<b>Sprint</b> climbs the rope, <b>Crouch</b> slides down it. <b>Jump</b> lets go with your swing.", ToastKind.Tip, "On the rope");   // D-0664, his "climb up and down it": it could, and nothing said so
             if (_cc.isGrounded && over < 0.5f * s && Time.time - _at > 0.25f && _velocity.y <= 0.5f * s) { Stop(Moment.Dropped, new Vector3(_velocity.x, 0f, _velocity.z) * 0.6f, true); return; }
 
             // caught under something on the way in: the winch gives up, and it hangs there on as much rope as there is

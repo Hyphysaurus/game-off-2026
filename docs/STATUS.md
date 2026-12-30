@@ -3,6 +3,30 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 30 Dec 2026, 04:25 - D-0664 and D-0665: the hook moment, and juice for every move, local on `post-jam`, NOT committed
+
+- Played by the autopilot in the hidden copy, no errors logged: banner climbed in 2.5 s, chest gives the hook, look round runs and hands back, he stays alive on the keep; crane's ring held, rope climbed from 7.6 to 10.8 and down to 7.2. All 16 moves showed theirs in one full run; looked at in pictures. After the last change to the dust two of three moves were run again: pound right, the kept-going roll and the dive were missed by the autopilot's timing that time.
+- Not checked: how loud and how fitting the sounds are (nobody has listened), the pad's rumble, Continue.
+- Seen on the way: on a pad, Crouch (right stick press) also lines up a grenade throw, so its arc shows during pounds and long jumps. Not changed, his call.
+- Words of mine to rewrite: the rope tip in `Player/Grapple.cs`, the hint in Resources/Grapple ("It is in a chest on top of their castle.").
+- Next: a wall run in the flat hallway, a picture for the old staircase, zone maps and compass. As it was before: `AgentScripts/before_20261230d`.
+
+## 30 Dec 2026, 03:58 - D-0659 to D-0663: moves from the start, pound targets, grabbing, climbing pose, claw hatch, local on `post-jam`, NOT committed
+
+- Played by the autopilot in the hidden copy, no errors logged: all body moves there on a fresh save, jumps 1.8 / 2.4 / 3.6 high; both lids give way and the door lets him out; nail in three, up the board on to the shelf; the ruler threw him 13.2 high and was ready again. Grabbing: 8 of 10 loose things chosen with the aim on them and as many beside them, the other two are cars, which are left out on purpose. Climbing looked at in nine pictures.
+- Gutter ride stutters: 9 of the slowest 10 frames looked at were the editor itself or code being compiled the first time, one was memory being cleared (35 ms). Nothing in the game to fix there; a build should not have them, not measured in a build.
+- Not checked: the stars and coins being taken, dropping in through the moved hatch, Continue, sounds' loudness, whether big jumps skip parts of locked rooms.
+- Words of mine to rewrite: star titles "A box in a box", "Hit it on the head", "What goes up"; the note "Every box has a box in it."
+- As it was before: `AgentScripts/before_20261230c`.
+
+## 30 Dec 2026, 02:45 - D-0657 and D-0658: inline skates, both feet on the rail, quiet rails, local on `post-jam`, NOT committed
+
+- Played in the hidden copy on a fresh save, no errors logged: the first rail does not hold without skates; the chest gives them and the save keeps them; on the rail they are on the feet, about a second after it the toy's own shoes are back; gutter and bunting to the end. Looked at: the pair on both rails, the chest scene, the toy box page with nine things.
+- Not checked: Continue after quitting, the girl's body (her pair is made the same way), the chime's loudness.
+- Words of mine to rewrite: Resources/Skates, Resources/Treasure/skates, the SKATES entry in Resources/ToyBox. Console: `skates` gives or takes them.
+- He says traversal feels good (30 Dec, 02:19). Seen in his play of 02:04: 102 to 136 ms stutters four times on the gutter ride, cause not looked for. He wonders about rolling on the ground (heelys, inline) but fears too much traversal (02:55): nothing built, answered with a small version to try.
+- Again: Shift Jam > House > Skates And Quiet Rails. As it was before: `AgentScripts/before_20261230a` (without skates), `before_20261230b` (with the sneakers).
+
 ## 29 Dec 2026, 23:35 - D-0656: the roofs under the wardrobe's window, committed on `post-jam`, not pushed
 
 - Played by the autopilot in the hidden copy, no errors logged: lattice up from the balcony 8 s, landing from the window on the cushion, gutter and bunting down to the lawn 18 s (fastest 30), a walk up the slates into the nest. Not checked: the star "The crow's treasure" and the coins being taken, how the crows feel.

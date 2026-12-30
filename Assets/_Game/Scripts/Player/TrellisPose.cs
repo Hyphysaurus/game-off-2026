@@ -8,7 +8,7 @@ namespace ShiftJam
     /// </summary>
     public sealed class TrellisPose
     {
-        private struct Limb { public Vector2Int on; public Vector3 from; public float t; public bool known, swings; public float there; }
+        private struct Limb { public Vector2Int on; public float aside; public Vector3 from; public float t; public bool known, swings; public float there; }
         private float _balance;
         private bool _rightNext;
 
@@ -33,7 +33,7 @@ namespace ShiftJam
             // On the way in the body can still face sideways. Keep the hands on their own sides.
             right = Vector3.Slerp(m.On.Across, right, roof).normalized;
             Vector3 lead = m.Going.normalized * (s.stride * 0.22f * scale * Mathf.Clamp01(pace * 2f));
-            Vector2 side = Flat(m, right) * (s.handsApart * scale), on = Flat(m, lead), at = new Vector2(m.Along, m.Aside);
+            Vector2 side = Flat(m, right) * (s.handsApart * scale), on = Flat(m, lead), at = new Vector2(m.Along + s.handsUp * scale * (1f - roof), m.Aside);
             
             if (holds) { Pair(m, s, scale, at + on + side, at + on - side, pace, dt, ref _rightHand, ref _leftHand, true); }
             bool r = Where(m, s, scale, _rightHand, s.wrist, out Vector3 rightAt), l = Where(m, s, scale, _leftHand, s.wrist, out Vector3 leftAt); float hands = weight * _on;
@@ -58,7 +58,21 @@ namespace ShiftJam
             Foot(body, m, s, scale, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, ref _rightFoot, holds, weight * (1f - roof), dt); Foot(body, m, s, scale, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, ref _leftFoot, holds, weight * (1f - roof), dt);
 
             if (r) Arm(body, true, rightAt, hands); if (l) Arm(body, false, leftAt, hands);
+            float walls = weight * _on * (1f - roof); if (walls > 0f)   // elbows down, knees to the wall: a climber, not a spider
+            {
+                Vector3 up = m.On.On(m.Along).normalized, across = Vector3.ProjectOnPlane(body.transform.right, n).normalized;
+                if (r) Points(body, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, -up + across * s.elbowsOut + n * 0.3f, walls); if (l) Points(body, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, -up - across * s.elbowsOut + n * 0.3f, walls);
+                if (_rightFoot.known) Points(body, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, -n + up * 0.4f + across * s.kneesOut, walls * _rightFoot.there); if (_leftFoot.known) Points(body, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, -n + up * 0.4f - across * s.kneesOut, walls * _leftFoot.there);
+            }
             if (holds) { if (r && !_rightHand.swings) Miss = Mathf.Max(Miss, Off(body, HumanBodyBones.RightHand, rightAt)); if (l && !_leftHand.swings) Miss = Mathf.Max(Miss, Off(body, HumanBodyBones.LeftHand, leftAt)); }
+        }
+
+        /// <summary>Turns a limb about the line from its root to its end, so that its joint points this way. The end stays where it is.</summary>
+        private static void Points(Animator body, HumanBodyBones root, HumanBodyBones joint, HumanBodyBones end, Vector3 way, float weight)
+        {
+            Transform a = body.GetBoneTransform(root), b = body.GetBoneTransform(joint), c = body.GetBoneTransform(end); if (a == null || b == null || c == null) return; Vector3 line = (c.position - a.position).normalized;
+            Vector3 now = Vector3.ProjectOnPlane(b.position - a.position, line), want = Vector3.ProjectOnPlane(way, line); if (now.sqrMagnitude < 1e-8f || want.sqrMagnitude < 1e-6f) return;
+            Quaternion was = c.rotation; a.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(now, want, line) * weight, line) * a.rotation; c.rotation = was;
         }
 
         private static float Off(Animator body, HumanBodyBones bone, Vector3 at) { Transform t = body.GetBoneTransform(bone); return t != null ? Vector3.Distance(t.position, at) : 0f; }
@@ -69,7 +83,7 @@ namespace ShiftJam
         /// <summary>Two limbs that take turns: the one farther from where it belongs goes, when the other holds.</summary>
         private void Pair(TrellisMotion m, TrellisSettings s, float scale, Vector2 rightHome, Vector2 leftHome, float pace, float dt, ref Limb right, ref Limb left, bool hands)
         {
-            float step = s.stride * scale;
+            float step = s.stride * scale * (m.Speed.magnitude < 0.3f * scale ? 0.5f : 1f);   // at rest he gathers himself
             float seconds = Mathf.Min(Mathf.Lerp(s.swing.x, s.swing.y, pace),
                 1.45f * step / Mathf.Max(0.01f, m.Speed.magnitude));
             Runs(ref right, seconds, dt, hands);
@@ -105,17 +119,20 @@ namespace ShiftJam
 
         private void Runs(ref Limb limb, float seconds, float dt, bool hand) { if (!limb.swings) return; limb.t += dt / Mathf.Max(0.02f, seconds); if (limb.t < 1f) return; limb.swings = false; limb.t = 1f; if (hand) Grips++; }
 
-        private static float Late(TrellisMotion m, in Limb limb, Vector2 home) => !limb.known ? 0f : (new Vector2(limb.on.x * m.On.CellAlong, limb.on.y * m.On.CellAside - m.On.Wide * 0.5f) - home).magnitude;
+        private static float Late(TrellisMotion m, in Limb limb, Vector2 home) => !limb.known ? 0f : (new Vector2(limb.on.x * m.On.CellAlong, limb.aside) - home).magnitude;
+
+        /// <summary>Along the lath, not only where two cross: as near to its own side as the lattice lets it.</summary>
+        private static float Beside(TrellisMotion m, Vector2Int on, float home) { float at = on.y * m.On.CellAside - m.On.Wide * 0.5f; return at + Mathf.Clamp(home - at, -0.5f * m.On.CellAside, 0.5f * m.On.CellAside); }
 
         private static void Goes(TrellisMotion m, TrellisSettings s, float scale, Vector2 home, float seconds, ref Limb limb, in Limb other, bool hand)
         {
             home += Vector2.ClampMagnitude(m.Speed * seconds, s.stride * 1.4f * scale);
             if (!m.On.Nearest(home.x, home.y, other.known ? other.on : new Vector2Int(-99, -99), out Vector2Int to)) return;
-            var was = limb; limb.on = to; if (Late(m, new Limb { on = to, known = true }, home) > s.stride * scale * 1.8f) { limb = was; return; }
-            if (was.known && was.on == to) return; bool had = was.known; limb.from = had ? Hold(m, was, hand ? s.wrist * scale : s.ankle * scale) : Vector3.zero; limb.known = true; limb.swings = had; limb.t = had ? 0f : 1f;
+            var was = limb; limb.on = to; limb.aside = Beside(m, to, home.y); if (Late(m, limb.known ? limb : new Limb { on = to, aside = limb.aside, known = true }, home) > s.stride * scale * 1.8f) { limb = was; return; }
+            if (was.known && was.on.x == to.x && Mathf.Abs(was.aside - limb.aside) < 0.08f * scale) { limb = was; return; } bool had = was.known; limb.from = had ? Hold(m, was, hand ? s.wrist * scale : s.ankle * scale) : Vector3.zero; limb.known = true; limb.swings = had; limb.t = had ? 0f : 1f;
         }
 
-        private static Vector3 Hold(TrellisMotion m, in Limb limb, float off) => m.On.CrossingAt(limb.on.x, limb.on.y) + m.On.Out(limb.on.x * m.On.CellAlong) * off;
+        private static Vector3 Hold(TrellisMotion m, in Limb limb, float off) => m.On.CrossingAt(limb.on.x, limb.on.y) + m.On.Across * (limb.aside - (limb.on.y * m.On.CellAside - m.On.Wide * 0.5f)) + m.On.Out(limb.on.x * m.On.CellAlong) * off;
 
         /// <summary>Where a wrist or an ankle is to be now.</summary>
         private static bool Where(TrellisMotion m, TrellisSettings s, float scale, in Limb limb, float off, out Vector3 at)

@@ -11,6 +11,12 @@ namespace ShiftJam
         public bool climb = true;
         public bool trellis = true, bars = true, rails = true, wallRun = true;
 
+        [Header("What the body can do from the start (his rule, 30 Dec: moves from the start, gear is found)")]
+        [Tooltip("Triple jump, long jump, backflip, side flip.")] public bool bigJumps = true;
+        [Tooltip("Ground pound and dive.")] public bool pound = true;
+        public bool spin = true, ball = true;
+        [Tooltip("The jetpack can be worn once it is found; it is not his from the start.")] public bool jetpack = true;
+
         [Header("A boost taken on a way")]
         [Tooltip("At least this fast on a rail after it (a rail holds 30 at most).")] [Min(0f)] public float railSpeed = 26f;
         [Tooltip("The same on a wall; the run also starts anew.")] [Min(0f)] public float wallSpeed = 17f;
@@ -28,6 +34,10 @@ namespace ShiftJam
         [Header("How a way shows: pulses of light that run along it")]
         [Tooltip("This one colour means: here you can travel. Nothing else wears it.")] public Color colour = new Color(0.15f, 0.95f, 0.85f);
         public Mesh pulse; public Material pulseLook;
+        [Tooltip("Also on ways that are no rail (climbs, wall runs). Off: only their lamps show them (his note, 30 Dec: the globs were too obvious).")] public bool onWays;
+        [Tooltip("A rail stops showing itself once it has been ridden.")] public bool untilRidden = true;
+        [Tooltip("So far over a rail's skin the glint runs.")] public float railOver = 0.02f;
+        [Tooltip("The lamps' share of their own brightness.")] [Range(0f, 1f)] public float lampsShare = 0.65f;
         [Tooltip("Seen from so far away.")] [Min(1f)] public float seen = 90f;
         [Min(2f)] public float pulsesEvery = 22f; [Min(0f)] public float pulsesSpeed = 26f;
         [Tooltip("Half as thick, and half as long.")] public Vector2 pulseSize = new Vector2(0.32f, 1.5f);

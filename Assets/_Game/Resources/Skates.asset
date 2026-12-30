@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd33c41b7f1da1b43845ac40c6e04b87, type: 3}
+  m_Name: Skates
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.SkatesSettings
+  on: 1
+  pairs:
+  - shoes: {fileID: -760992391849821609, guid: 6bf49f659db6d00488fd08c470774aeb, type: 3}
+    skates: {fileID: 4300000, guid: f8975f830f465114d85729f3f8bff0cc, type: 2}
+  - shoes: {fileID: 8367887712448935175, guid: 393092928dd083e47b28f8f40367fb85, type: 3}
+    skates: {fileID: 4300000, guid: 6f417a7580188e740888149b6408fccf, type: 2}
+  materials:
+  - {fileID: 2100000, guid: e1a4da172318cb34b84e283a439bedfc, type: 2}
+  lift: 0.106139295
+  comes: 0.26
+  goes: 0.12
+  lingers: 0.9
+  sparkle: {fileID: 876288096957355117, guid: 20339093db9987044bcc227f46d139e9, type: 3}
+  sparkleSize: 0.35
+  chime: {fileID: 8300000, guid: 6eb042ea6be742b4855a75ce910385db, type: 3}
+  chimeLoud: 0.22
+  chimePitch: 1.35
+  chimeEvery: 4
+  gotTitle: Got the skates!
+  gotWords: Jump on a rail and they are on your feet.
+  missing: These shoes slide right off. There was a chest on the books by the way
+    in...

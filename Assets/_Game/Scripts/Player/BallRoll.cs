@@ -43,7 +43,7 @@ namespace ShiftJam
             float own = Own; if (_on || !May || own < _s.leastSpeed || !_moves.TurnBall(_s.seconds)) return false;
             _on = true; _turns = Turns; _deg = 0f; _again = _jump = false; _began = Time.frameCount; _rolls = 1; _stuck = 0f; _askedAt = -10f; _last = transform.position; _way = _motor.PlanarVelocity; _way.y = 0f; _way.Normalize();
             Vector3 wish = _motor.Stick(_input.Move); wish.y = 0f; if (wish.sqrMagnitude > 0.05f) _way = wish.normalized;
-            _speed = Mathf.Max(own, _s.starts); Face(); _moves.RollBall(_way * (_speed * Scale), 0f); Shows(0f); Toasts.OnceFor(this, "ball", _s.hint, ToastKind.Tip, _s.title); return true;
+            _speed = Mathf.Max(own, _s.starts); Face(); _moves.RollBall(_way * (_speed * Scale), 0f); Shows(0f, MoveJuice.Move.Roll); Toasts.OnceFor(this, "ball", _s.hint, ToastKind.Tip, _s.title); return true;
         }
 
         private void Update()
@@ -68,7 +68,7 @@ namespace ShiftJam
             if (_moves.BallShare >= 1f)
             {
                 bool slope = down >= Mathf.Sin(_s.rollsOn * Mathf.Deg2Rad); if (!_again && !slope) { Ends("stood up"); return; }
-                if (_again) { float was = _speed; _speed = BallMotion.Next(_speed, _s.gains, _s.most); Shows(_speed > was ? _s.view : 0f); } else Shows(0f);
+                if (_again) { float was = _speed; _speed = BallMotion.Next(_speed, _s.gains, _s.most); Shows(_speed > was ? _s.view : 0f, MoveJuice.Move.RollOn); } else Shows(0f, MoveJuice.Move.Roll);
                 _again = false; _rolls++; if (!_moves.TurnBall(_s.seconds)) { Ends("not free"); return; } _turns = Turns;
             }
             _moves.RollBall(_way * (_speed * s), down > 0f ? _speed * down / Mathf.Sqrt(Mathf.Max(0.05f, 1f - down * down)) : 0f);
@@ -88,7 +88,7 @@ namespace ShiftJam
         private void Leaps(float s)
         {
             float fast = _speed; Ends("jumped out"); _motor.Kick(_way * (fast * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * _s.jumpHigh * s), _s.steer * s, _s.drag); _motor.KeepAirJump(_s.planeWaits);
-            _goal = Mathf.Ceil((_deg + 200f) / 360f) * 360f; Shows(_s.view);   // once more round in the air, then he opens
+            _goal = Mathf.Ceil((_deg + 200f) / 360f) * 360f; Shows(_s.view, MoveJuice.Move.RollLeap);   // once more round in the air, then he opens
         }
 
         /// <summary>He stands up out of it; the run keeps the speed for a moment.</summary>
@@ -113,8 +113,9 @@ namespace ShiftJam
             FlipPose.Balls(Body, transform.position, _way, _deg, _stance != null ? _stance.BodyHeight : 1.8f * Scale, _weight * _weight * (3f - 2f * _weight), _holder == null || !_holder.Armed);
         }
 
-        private void Shows(float view)
+        private void Shows(float view, MoveJuice.Move move)
         {
+            if (MoveJuice.Did(this, move, _way)) return;
             MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.dustSize * Scale); if (view > 0f) { ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null) rig.PunchFov(view, 0.3f); }
             AudioClip c = _s.rolls.Length > 0 ? _s.rolls[Random.Range(0, _s.rolls.Length)] : null; if (c == null) return;
             if (_ear == null) { _ear = gameObject.AddComponent<AudioSource>(); _ear.playOnAwake = false; _ear.spatialBlend = 0f; } _ear.pitch = Mathf.Lerp(0.85f, 1.15f, Mathf.InverseLerp(_s.starts, _s.mostDown, _speed)); _ear.PlayOneShot(c, _s.loud);

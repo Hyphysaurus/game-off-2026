@@ -11,7 +11,7 @@ namespace ShiftJam
     {
         public const string Folder = "Treasure";
 
-        public enum Grants { Nothing, Hook, PaperPlane, SpringShoes, Jetpack }
+        public enum Grants { Nothing, Hook, PaperPlane, SpringShoes, Jetpack, Skates }
 
         [Header("The card")]
         public string title = "New item";

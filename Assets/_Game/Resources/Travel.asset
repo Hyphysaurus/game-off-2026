@@ -36,17 +36,21 @@ MonoBehaviour:
   leaveSpeed: 14
   colour: {r: 0.15, g: 0.95, b: 0.85, a: 1}
   pulse: {fileID: 10200, guid: 0000000000000000e000000000000000, type: 0}
-  pulseLook: {fileID: 2100000, guid: d643dc0105a06d744a48afe7354619f1, type: 2}
-  seen: 90
-  pulsesEvery: 22
-  pulsesSpeed: 26
-  pulseSize: {x: 0.32, y: 1.5}
-  pulseGone: 9
-  pulseWhole: 22
+  pulseLook: {fileID: 2100000, guid: 61e106cd83bff7e43b579359d068e4fd, type: 2}
+  onWays: 0
+  untilRidden: 1
+  railOver: 0.02
+  lampsShare: 0.65
+  seen: 60
+  pulsesEvery: 46
+  pulsesSpeed: 20
+  pulseSize: {x: 0.075, y: 1.7}
+  pulseGone: 5
+  pulseWhole: 12
   lampsWithin: 70
   lampsFade: 2.5
   hum: 34
-  humLoud: 0.35
+  humLoud: 0.2
   reach: 9
   chime: {fileID: 8300000, guid: 3ae8d5f5fb42fb744a8295a303001bf5, type: 3}
-  chimeLoud: 0.4
+  chimeLoud: 0.25

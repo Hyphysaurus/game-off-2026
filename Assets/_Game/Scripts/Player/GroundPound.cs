@@ -25,6 +25,9 @@ namespace ShiftJam
         /// <summary>Pounds and dives so far (for checks).</summary>
         public int Pounds { get; private set; }
         public int Dives { get; private set; }
+        /// <summary>A pound has hit the ground: who, where, and how far down it came (own units). What waits to be pounded listens (PoundTarget).</summary>
+        public static event System.Action<GroundPound, Vector3, float> Struck;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Forget() => Struck = null;
         private float Scale => Mathf.Max(1e-4f, _motor.Scale);
         private float Tall => _stance != null ? _stance.BodyHeight : _cc.height * Scale;
         private bool Line => _motor.Pull.HasValue || _motor.HoldAt.HasValue || _motor.Glide != null;
@@ -79,7 +82,7 @@ namespace ShiftJam
             _was = _motor.LandingSpeedAfter(0f); _fromY = _lowest = transform.position.y; _flat = _motor.PlanarVelocity; _own = _flat.magnitude / s; _rises = _motor.MoveRise(_s.rises, false);   // read before the line has the body
             Now = Stage.Flips; if (_stance != null) _stance.SpendCrouch(); Pull(Vector3.zero);
             if (_animation != null && _animation.Has(PlayerAnimation.Flip)) _animation.Play(PlayerAnimation.Flip, AnticsSettings.Load().flipClip / Mathf.Max(0.05f, _s.flip), 0f, 0.05f);
-            Say(_s.flips, _s.flipsLoud); Toasts.OnceFor(this, "pound", _s.hint, ToastKind.Tip, _s.title);
+            if (!MoveJuice.Did(this, MoveJuice.Move.PoundFlip)) Say(_s.flips, _s.flipsLoud); Toasts.OnceFor(this, "pound", _s.hint, ToastKind.Tip, _s.title);
         }
 
         /// <summary>A line of its own making: nothing holds him, so nothing is filled up again by it.</summary>
@@ -93,7 +96,7 @@ namespace ShiftJam
             if (Now == Stage.Flips)
             {
                 if (_t < _s.flip) { Pull(PoundMotion.Flip(_flat, _t, _s.flip, _s.carries, _rises * s)); _t += dt; return; }
-                Now = Stage.Slams; _t = 0f; _lowest = transform.position.y; if (_animation != null && _animation.On == PlayerAnimation.Flip) _animation.ResumeInto(PlayerAnimation.Air);
+                Now = Stage.Slams; MoveJuice.Did(this, MoveJuice.Move.PoundFalls, Vector3.down); _t = 0f; _lowest = transform.position.y; if (_animation != null && _animation.On == PlayerAnimation.Flip) _animation.ResumeInto(PlayerAnimation.Air);
             }
             else
             {
@@ -112,20 +115,20 @@ namespace ShiftJam
 
         private void OnLanded(float speed)
         {
-            if (Now == Stage.Dives) { Playtest.PlayLog.Tell($"dive: lands at {_motor.PlanarVelocity.magnitude / Scale:F0}"); Now = Stage.None; return; }
+            if (Now == Stage.Dives) { MoveJuice.Did(this, MoveJuice.Move.DiveLands, _motor.PlanarVelocity); Playtest.PlayLog.Tell($"dive: lands at {_motor.PlanarVelocity.magnitude / Scale:F0}"); Now = Stage.None; return; }
             if (Now != Stage.Touches) return; Now = Stage.None; float s = Scale, drop = (_fromY - transform.position.y) / s;
             if (_respawn != null && _respawn.Busy) { Playtest.PlayLog.Tell($"pound: from too high, {drop:F1}"); return; }
-            _landedAt = Time.time; if (_s.cue != null) MiniGameBursts.Play(_s.cue, transform.position + Vector3.up * (0.15f * s), _s.cueSize * s); _staysTill = Time.time + _s.stays; if (Time.time - _askedAt <= _s.early) _motor.PressJump(); _askedAt = -10f;
+            _landedAt = Time.time; bool shown = MoveJuice.Did(this, MoveJuice.Move.PoundLands, Vector3.down); if (!shown && _s.cue != null) MiniGameBursts.Play(_s.cue, transform.position + Vector3.up * (0.15f * s), _s.cueSize * s); _staysTill = Time.time + _s.stays; if (Time.time - _askedAt <= _s.early) _motor.PressJump(); _askedAt = -10f;
             int hit = 0, tossed = 0; if (!NetSession.InParty) hit = KidStomp.Ring(transform, transform.position, _s.radius * s, s, _s.damage, _s.edgeShare, _s.knock, _s.toss, _s.heaviest, out tossed);   // online the host has the props
-            MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * s), _s.slamDust * s); Say(_s.slams, _s.slamsLoud); ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null && _s.shake > 0f) rig.Shake(_s.shake, _s.shakeSeconds);
-            Playtest.PlayLog.Tell($"pound: {drop:F1} down, lands as {speed:F0}, hit {hit}, tossed {tossed}");
+            if (!shown) { MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * s), _s.slamDust * s); Say(_s.slams, _s.slamsLoud); ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null && _s.shake > 0f) rig.Shake(_s.shake, _s.shakeSeconds); }
+            Playtest.PlayLog.Tell($"pound: {drop:F1} down, lands as {speed:F0}, hit {hit}, tossed {tossed}"); Struck?.Invoke(this, transform.position, drop);
         }
 
         /// <summary>The motor asks first of all as a jump leaves the ground. True: it is the high one.</summary>
         private bool OnTakeOff()
         {
             if (Time.time - _landedAt > _s.window || !May) return false; _landedAt = -10f; _staysTill = 0f;
-            _motor.Leap(_s.high, false); Shows(); Playtest.PlayLog.Tell("pound: high jump out of it"); return true;
+            _motor.Leap(_s.high, false); Shows(MoveJuice.Move.PoundLeap); Playtest.PlayLog.Tell("pound: high jump out of it"); return true;
         }
 
         // ---------- the dive ----------
@@ -136,7 +139,7 @@ namespace ShiftJam
             if (_animation != null && _animation.On == PlayerAnimation.Flip) _animation.ResumeInto(PlayerAnimation.Air);
             Now = Stage.Dives; Dives++; _askedAt = -10f; _kicks = true; _motor.Kick(way * (fast * s) + Vector3.up * Mathf.Sqrt(2f * _motor.Gravity * up * s), _s.steer * s, _s.drag); _kicks = false;
             _motor.Owe(PoundMotion.Owes(_was, drop, up, _motor.OwnGravity)); if (_moves != null) _moves.NextLanding = true;
-            transform.rotation = Quaternion.LookRotation(way, Vector3.up); Shows(); Playtest.PlayLog.Tell($"dive: at {fast:F0}, came with {_own:F0}");
+            transform.rotation = Quaternion.LookRotation(way, Vector3.up); Shows(MoveJuice.Move.Dive, way); Playtest.PlayLog.Tell($"dive: at {fast:F0}, came with {_own:F0}");
         }
 
         /// <summary>The one way out: <paramref name="speed"/> to go on with; null: something else has the body, or it is flying already.</summary>
@@ -150,9 +153,9 @@ namespace ShiftJam
 
         // ---------- what is seen and heard ----------
 
-        private void Shows()
+        private void Shows(MoveJuice.Move move, Vector3 way = default)
         {
-            _motor.KeepAirJump(_s.planeWaits); MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.jumpDust * Scale); Say(_s.leaps, _s.leapsLoud);
+            _motor.KeepAirJump(_s.planeWaits); if (MoveJuice.Did(this, move, way)) return; MiniGameBursts.Play(_s.dust, transform.position + Vector3.up * (0.1f * Scale), _s.jumpDust * Scale); Say(_s.leaps, _s.leapsLoud);
             if (_s.view > 0f) { ShoulderCamera rig = PlayerSlot.RigFor(_input); if (rig != null) rig.PunchFov(_s.view, 0.35f); }
         }
 

@@ -27,7 +27,7 @@ namespace ShiftJam
             [TextArea, Tooltip("What is on its back, under Look Closer.")] public string clue = "";
         }
 
-        public enum GearKind { Flashlight, Parachute, Plane, Hook, Map, Charge, Grenades, Later, Springs }
+        public enum GearKind { Flashlight, Parachute, Plane, Hook, Map, Charge, Grenades, Later, Springs, Skates }
 
         /// <summary>One hollow of the gear side.</summary>
         [Serializable]

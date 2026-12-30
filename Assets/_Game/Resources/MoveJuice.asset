@@ -1,0 +1,453 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43be1dcd3da8cea4c8048bdc03e6a9f0, type: 3}
+  m_Name: MoveJuice
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftJam.MoveJuiceSettings
+  on: 1
+  rumble: 1
+  looks:
+  - move: 0
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 0.8
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    hands: 0
+    feet: 0.18
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0.1
+    holds: 0
+    view: 2
+    shake: 0
+    rumble: 0
+    sounds:
+    - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
+    - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
+    loud: 0.4
+    pitch: {x: 1, y: 1.08}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 1
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1.1
+    burstAt: 0.05
+    more: {fileID: 5466009084228372940, guid: 11bf208d0f0cbf44da10adf763184004, type: 3}
+    moreSize: 1
+    moreAt: 0.5
+    ring: 1.3
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0.55
+    feet: 0.55
+    ribbon: {r: 1, g: 0.72, b: 0.35, a: 0.75}
+    squash: 0.2
+    holds: 0
+    view: 6
+    shake: 0
+    rumble: 0.25
+    sounds:
+    - {fileID: 8300000, guid: e411ac92fa784ed4ea3245dbd6dec6ef, type: 3}
+    loud: 0.4
+    pitch: {x: 1.05, y: 1.12}
+    under: {fileID: 8300000, guid: ca77d13bf4f3b7442b324e68259c72e1, type: 3}
+    underLoud: 0.32
+    underPitch: 1.15
+  - move: 2
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1.2
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 1.1
+    ringFacesWay: 1
+    ringAt: 0.5
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0.5
+    feet: 0.5
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0.14
+    holds: 0
+    view: 9
+    shake: 0
+    rumble: 0.25
+    sounds:
+    - {fileID: 8300000, guid: 8420c57f41dbb2143bc020e23766eac6, type: 3}
+    - {fileID: 8300000, guid: b2725f29f03b2ec459da2abf1baf71e2, type: 3}
+    loud: 0.42
+    pitch: {x: 0.95, y: 1.08}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 3
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 0.9
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0.9
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0
+    feet: 0.55
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0.18
+    holds: 0
+    view: 4
+    shake: 0
+    rumble: 0.2
+    sounds:
+    - {fileID: 8300000, guid: 95b3b6fd60c500b4aadc02cfeba6e8a8, type: 3}
+    loud: 0.42
+    pitch: {x: 1, y: 1.08}
+    under: {fileID: 8300000, guid: ca77d13bf4f3b7442b324e68259c72e1, type: 3}
+    underLoud: 0.25
+    underPitch: 0.95
+  - move: 4
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0.9
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0.5
+    feet: 0.5
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0.18
+    holds: 0
+    view: 5
+    shake: 0
+    rumble: 0.2
+    sounds:
+    - {fileID: 8300000, guid: 95b3b6fd60c500b4aadc02cfeba6e8a8, type: 3}
+    loud: 0.42
+    pitch: {x: 1.08, y: 1.16}
+    under: {fileID: 8300000, guid: ca77d13bf4f3b7442b324e68259c72e1, type: 3}
+    underLoud: 0.25
+    underPitch: 1.05
+  - move: 5
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    hands: 0
+    feet: 0
+    ribbon: {r: 1, g: 1, b: 1, a: 0.7}
+    squash: 0.08
+    holds: 0
+    view: 0
+    shake: 0
+    rumble: 0.12
+    sounds:
+    - {fileID: 8300000, guid: a5190bbe75944374281e68820d784429, type: 3}
+    loud: 0.35
+    pitch: {x: 0.95, y: 1.08}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 6
+    burst: {fileID: 0}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 1.25
+    ringFacesWay: 0
+    ringAt: 0.5
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0.42
+    feet: 0
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0
+    holds: 0
+    view: 3
+    shake: 0
+    rumble: 0.15
+    sounds:
+    - {fileID: 8300000, guid: e411ac92fa784ed4ea3245dbd6dec6ef, type: 3}
+    loud: 0.42
+    pitch: {x: 1.2, y: 1.3}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 7
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 0.8
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    hands: 0
+    feet: 0
+    ribbon: {r: 1, g: 1, b: 1, a: 0.7}
+    squash: 0.12
+    holds: 0
+    view: 0
+    shake: 0
+    rumble: 0
+    sounds:
+    - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+    - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+    loud: 0.4
+    pitch: {x: 0.9, y: 0.98}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 8
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0.8
+    ringFacesWay: 1
+    ringAt: 0.35
+    ringColour: {r: 1, g: 0.82, b: 0.42, a: 0.9}
+    hands: 0
+    feet: 0
+    ribbon: {r: 1, g: 1, b: 1, a: 0.7}
+    squash: 0
+    holds: 0
+    view: 4
+    shake: 0
+    rumble: 0.2
+    sounds:
+    - {fileID: 8300000, guid: 791ee0c4d455c834fa04e31a319d2952, type: 3}
+    - {fileID: 8300000, guid: 9f910d69b6f6252458947b804640c653, type: 3}
+    loud: 0.45
+    pitch: {x: 1, y: 1.03}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 9
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1.1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 1
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0
+    feet: 0.45
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0
+    holds: 0
+    view: 5
+    shake: 0
+    rumble: 0.2
+    sounds:
+    - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
+    - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
+    loud: 0.42
+    pitch: {x: 0.95, y: 1.08}
+    under: {fileID: 8300000, guid: ca77d13bf4f3b7442b324e68259c72e1, type: 3}
+    underLoud: 0.3
+    underPitch: 1.05
+  - move: 10
+    burst: {fileID: 0}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    hands: 0
+    feet: 0.3
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0
+    holds: 0
+    view: 0
+    shake: 0
+    rumble: 0
+    sounds:
+    - {fileID: 8300000, guid: 006297ba9b8fee14a84fd1376626af96, type: 3}
+    - {fileID: 8300000, guid: 60a409532e27210459681b613ebd633c, type: 3}
+    loud: 0.42
+    pitch: {x: 1.15, y: 1.25}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 11
+    burst: {fileID: 0}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    hands: 0.6
+    feet: 0.25
+    ribbon: {r: 1, g: 0.72, b: 0.35, a: 0.75}
+    squash: 0
+    holds: 0
+    view: -5
+    shake: 0
+    rumble: 0
+    sounds:
+    - {fileID: 8300000, guid: 49e531030c75bc44194285c22e35dfdd, type: 3}
+    loud: 0.4
+    pitch: {x: 0.78, y: 0.84}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 12
+    burst: {fileID: 7211160005909387010, guid: 0e50d7c63353cfe4b89f553c3e33dcca, type: 3}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 2.7
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 0.82, b: 0.42, a: 0.9}
+    hands: 0
+    feet: 0
+    ribbon: {r: 1, g: 1, b: 1, a: 0.7}
+    squash: 0.2
+    holds: 0.07
+    view: 5
+    shake: 0.3
+    rumble: 0.9
+    sounds:
+    - {fileID: 8300000, guid: 975407159c3a4444b85459db57d28ad7, type: 3}
+    - {fileID: 8300000, guid: f65d7599c27e4d440be30360bc6d0acf, type: 3}
+    - {fileID: 8300000, guid: 362db4ea39f07b84aaebf6041f3e7434, type: 3}
+    - {fileID: 8300000, guid: 8b720f87c7ef1fd4396dd23a6657603f, type: 3}
+    loud: 0.8
+    pitch: {x: 0.95, y: 1.08}
+    under: {fileID: 8300000, guid: 395ec2849bab7c94e98b511866f04e6b, type: 3}
+    underLoud: 0.55
+    underPitch: 0.72
+  - move: 13
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1.2
+    burstAt: 0.05
+    more: {fileID: 5466009084228372940, guid: 11bf208d0f0cbf44da10adf763184004, type: 3}
+    moreSize: 1
+    moreAt: 0.4
+    ring: 1.4
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 0.82, b: 0.42, a: 0.9}
+    hands: 0.6
+    feet: 0.6
+    ribbon: {r: 1, g: 0.72, b: 0.35, a: 0.75}
+    squash: 0.22
+    holds: 0
+    view: 6
+    shake: 0
+    rumble: 0.35
+    sounds:
+    - {fileID: 8300000, guid: f7c217662276bb646bbb109eee7d3c0d, type: 3}
+    loud: 0.5
+    pitch: {x: 0.95, y: 1.08}
+    under: {fileID: 8300000, guid: 7dce4e9db45f4b04a8a3e26233896f03, type: 3}
+    underLoud: 0.22
+    underPitch: 1.1
+  - move: 14
+    burst: {fileID: 0}
+    burstSize: 1
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 1
+    ringFacesWay: 1
+    ringAt: 0.5
+    ringColour: {r: 1, g: 1, b: 1, a: 0.65}
+    hands: 0.5
+    feet: 0.4
+    ribbon: {r: 1, g: 1, b: 1, a: 0.55}
+    squash: 0
+    holds: 0
+    view: 7
+    shake: 0
+    rumble: 0.2
+    sounds:
+    - {fileID: 8300000, guid: cb26b63a975ed124fa347c9b9c18dd96, type: 3}
+    loud: 0.42
+    pitch: {x: 1, y: 1.08}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  - move: 15
+    burst: {fileID: 3849326836270600662, guid: 261c8422b8f0d9845a45a248dd7a8a2c, type: 3}
+    burstSize: 1.2
+    burstAt: 0.05
+    more: {fileID: 0}
+    moreSize: 1
+    moreAt: 0.6
+    ring: 0
+    ringFacesWay: 0
+    ringAt: 0.05
+    ringColour: {r: 1, g: 1, b: 1, a: 1}
+    hands: 0
+    feet: 0
+    ribbon: {r: 1, g: 1, b: 1, a: 0.7}
+    squash: 0.16
+    holds: 0
+    view: 0
+    shake: 0.08
+    rumble: 0.3
+    sounds:
+    - {fileID: 8300000, guid: ec33bc15e0db5c449ac28b263641648b, type: 3}
+    - {fileID: 8300000, guid: b94aa5a5d27329f4d82b81f31a15644a, type: 3}
+    - {fileID: 8300000, guid: ecebfc6fd408f4f41a0a5284688d39a3, type: 3}
+    loud: 0.5
+    pitch: {x: 0.95, y: 1.08}
+    under: {fileID: 0}
+    underLoud: 0.4
+    underPitch: 1
+  ribbonWidth: 0.1
+  ribbonSeconds: 0.2
+  ribbonMaterial: {fileID: 2100000, guid: 1b030f1759839064bb75782be1586675, type: 2}
+  puffEvery: 0.11
+  puff: {fileID: 1821229138911633866, guid: c8c9ec7b48bf44946b52c8a697048a9d, type: 3}
+  puffSize: 0.55
+  rolls: {fileID: 8300000, guid: d9e1bf44e705b07488b60e2e75c397ca, type: 3}
+  rollsLoud: 0.35
+  higher: 1.5

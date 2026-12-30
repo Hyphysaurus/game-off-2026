@@ -37,6 +37,9 @@ namespace ShiftJam
         private bool _swelling;   // this reveal's music is sounding: GameEvents.RevealSwell said true and owes a false
 
         public bool Running => _running;
+        /// <summary>One of them has the view right now.</summary>
+        public static bool Playing => _now != null && _now._running;
+        private static RoomReveal _now;
         /// <summary>D-0347: seconds since the move began (a skip jumps it to the end of the path); ColourHeist runs on it.</summary>
         public float Clock => _t;
 
@@ -78,7 +81,7 @@ namespace ShiftJam
                 Swell(true);
             }
             onStart?.Invoke();
-            _running = true; _t = 0f;
+            _running = true; _now = this; _t = 0f;
             float total = duration + handBack;
             while (_t < total)
             {

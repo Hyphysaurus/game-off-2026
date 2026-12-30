@@ -3,6 +3,20 @@
 
 **Design handoff for Claude · 26 Dec 2026** — [Can life size carry 30 minutes of play?](superpowers/specs/2026-12-26-life-size-play-handoff.md) First playtest, marble course and a kid-shaped character comparison. Proposed experiments, pending playtest.
 
+## 29 Dec 2026, 23:35 - D-0656: the roofs under the wardrobe's window, committed on `post-jam`, not pushed
+
+- Played by the autopilot in the hidden copy, no errors logged: lattice up from the balcony 8 s, landing from the window on the cushion, gutter and bunting down to the lawn 18 s (fastest 30), a walk up the slates into the nest. Not checked: the star "The crow's treasure" and the coins being taken, how the crows feel.
+- Next: the hook moment in the playroom, a wall run in the flat hallway, the old staircase, the sneakers, zone maps. As it was before: `AgentScripts/before_20261229d`.
+
+## 29 Dec 2026, 23:05 - D-0655: bed climb, washing lines, clubhouse boards, trapdoor, committed on `post-jam`, not pushed
+
+- **Played by the autopilot in the hidden copy (fresh save, no errors logged):** trapdoor shut on the last letter, open once the garden counts as visited. Throw 6 s, headboard 3.4 s, plane from the headboard to 2 to 4 from the little door. Basket to the sheet, sheet to either line in two bounces, slack line > hangers > other end in one go. Clubhouse: through a gap on to the net, up the scarf, each of the three boards drops under a toy after about 1.8 s. Life size stands on the deck.
+- **Not checked:** the star "Hung out to dry" and the coins being taken (stars do not run in the hidden copy); how it feels in his hands; the trapdoor's new line of text on screen.
+- **Words of mine to rewrite:** "The wool holds! Push into it to climb.", "Something clicked under these boards... but they hold. For now.", the star's title.
+- **Run it again** (Shift Jam > House > Climbs And Lines) after the Treehouse or the Grounds were laid anew: it narrows the deck's slabs, hides the washing among the hangers and lets the second line hang.
+- His notes 16-56-25, 17-10-32 and 17-12-55 are "processed". Next in the queue: the hook moment in the playroom, a wall run in the flat hallway, the old staircase, the sneakers, zone maps.
+- As it was before: `AgentScripts/before_20261229c`.
+
 ## 29 Dec 2026, 22:00 - D-0653 and D-0654: hallway notes, Play starts fast, gates shut on a New Game, committed on `post-jam`, not pushed
 
 - **Fast Play:** Shift Jam > Fast Play is on. In the hidden copy Play was up in 7 to 8 s, about 30 before. Three Plays in a row had the same listeners (198) and one title menu, and the whole route ran in the third without an error. In his own editor not timed yet: the game view, the loading card, room shadows and the objective steps do not run in the hidden copy. If something behaves oddly only from the second Play on, switch it off there and see whether it goes away. Changing a script still loads everything, as before.

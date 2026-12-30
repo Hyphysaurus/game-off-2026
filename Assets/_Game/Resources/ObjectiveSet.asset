@@ -959,6 +959,14 @@ MonoBehaviour:
     title: Extra sprinkles
     room: Cul-de-sac
     doneWhen: []
+  - id: washing-line
+    title: Hung out to dry
+    room: Garden
+    doneWhen: []
+  - id: roof-crow
+    title: The crow's treasure
+    room: Garden
+    doneWhen: []
   arrivalsOn: 1
   arrivalLineSize: 40
   arrivalSettle: 0.6

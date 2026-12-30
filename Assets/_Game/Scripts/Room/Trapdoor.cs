@@ -10,6 +10,8 @@ namespace ShiftJam
     /// the living room, toward the couch dive. The drop is the way on, not a fall: a toy that goes down through the opened
     /// doors lands safely however far it falls (Respawn.SoftLandingOnce), so a glide is a choice, not a must.
     /// A slot that has the letters' reward finds the doors open (a way down kept); a New Game shuts them again.
+    /// D-0655: before this save has been in the garden the letters do not open it: the drop led past the rest of act one. The boards
+    /// say so once, and the doors stand open as soon as the garden has been seen.
     /// Made by Shift Jam > Build Up > Land Hallway Trapdoor (D-0359).
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
@@ -27,6 +29,10 @@ namespace ShiftJam
         [SerializeField] private Color glowColour = new Color(1f, 0.82f, 0.45f);
         [SerializeField, TextArea, Tooltip("Said once per save slot the first time the toy stands on the shut doors. PLACEHOLDER words, his to rewrite.")]
         private string standLine = "Huh... these boards are hollow. I wonder what's down there? Might need something to glide...";
+        [Header("Not before (D-0655)")]
+        [SerializeField, Tooltip("The room on the house map this save must have been in before the letters open the doors. Empty: at once.")] private string notBefore = "garden";
+        [SerializeField, TextArea, Tooltip("Said when the last letter is found and the doors stay shut. PLACEHOLDER words, his to rewrite.")]
+        private string stuckLine = "Something clicked under these boards... but they hold. For now.";
         private const string SaidKey = "trapdoor:said";
         private Light _glowLight;
         private ParticleSystem _sparks;
@@ -104,7 +110,7 @@ namespace ShiftJam
         /// <summary>The toy stands on the shut doors: its line, once per slot.</summary>
         private void Nudge()
         {
-            if (_open || string.IsNullOrWhiteSpace(standLine) || SaveGame.Seen(SaveGame.Slot, SaidKey)) return;
+            if (_open || !May || string.IsNullOrWhiteSpace(standLine) || SaveGame.Seen(SaveGame.Slot, SaidKey)) return;
             GameObject player = GameObject.Find("Player");
             if (player == null) return;
             Vector3 p = player.transform.position;
@@ -120,12 +126,14 @@ namespace ShiftJam
         // looked at a frame later: the reward is kept a moment before On All Found opens the doors, which must be heard
         private void Relook() => _relook = true;
 
-        private bool Earned() => zone != null && SaveGame.Seen(SaveGame.Slot, FlatLetter.RewardKeyOf(zone.Id));
+        private bool Earned() => May && zone != null && SaveGame.Seen(SaveGame.Slot, FlatLetter.RewardKeyOf(zone.Id));
+        private bool May => LockCode.Says ?? (string.IsNullOrEmpty(notBefore) || NetSession.InParty || MapRoom.Been(notBefore));
 
         /// <summary>The letters are all found: the doors drop open (On All Found calls this).</summary>
         public void Open()
         {
             if (_open) return;
+            if (!May) { if (!string.IsNullOrWhiteSpace(stuckLine)) Toasts.Say(stuckLine, SayStyle.Default); Playtest.PlayLog.Tell("trapdoor: the letters are found, the doors wait for the garden"); return; }
             Set(true, false);
             if (creak != null)
             {
@@ -163,7 +171,7 @@ namespace ShiftJam
 
         private void LateUpdate()
         {
-            ShowGlow(glow && !_open);
+            ShowGlow(glow && !_open && May);
             if (!_open && Time.time >= _nudgeAt) { _nudgeAt = Time.time + 0.25f; Nudge(); }
             if (_relook) { _relook = false; bool e = Earned(); if (e != _open) Set(e, true); }
             float t = Time.time - _openedAt;

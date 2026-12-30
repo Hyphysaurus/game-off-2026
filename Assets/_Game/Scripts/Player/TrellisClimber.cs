@@ -81,7 +81,8 @@ namespace ShiftJam
 
         private void On(Trellis to, float along, float aside)
         {
-            Vector3 came = _motor.Velocity; _on = to; _way.Take(to.Shape, along, aside, came); _late = transform.position - _motor.OnLane(_way.Feet(to.Shape, along, aside)); _downWas = _motor.StickUp(_input.Move) < 0f; _pose.Begin(); _grips = 0; _push = _stuck = _went = 0f; _since = Time.time; _yaw = transform.eulerAngles.y;
+            Vector3 came = _motor.Velocity; if (_motor.Grounded && came.y < 0f) came.y = 0f;   // what holds him to the floor is no climbing down: he was off again at once (D-0655)
+            _on = to; _way.Take(to.Shape, along, aside, came); _late = transform.position - _motor.OnLane(_way.Feet(to.Shape, along, aside)); _downWas = _motor.StickUp(_input.Move) < 0f; _pose.Begin(); _grips = 0; _push = _stuck = _went = 0f; _since = Time.time; _yaw = transform.eulerAngles.y;
             _jump = false; _crouchWas = _input.CrouchHeld; _expected = transform.position; _motor.SetPull(Vector3.zero); _motor.PullOwnsJump = true; Hands(true); Say(_s.grabs, _s.grabsLoud); Toasts.OnceFor(this, "trellis", _s.keysHint, ToastKind.Tip, _s.keysTitle);
             Playtest.PlayLog.Tell($"trellis: on {to.name}, {along:F0} of {to.Shape.Length:F0} along, {(_way.Hangs ? "under the roof" : "on the wall")}, speed {came.magnitude:F0}");
         }
